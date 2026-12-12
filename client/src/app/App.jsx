@@ -32,6 +32,7 @@ function Game({ identity, onSignOut }) {
         <HomeScreen
           me={state.me}
           profile={state.profile}
+          arenas={state.arenas}
           screen={screen}
           queue={state.queue}
           lastQueue={state.lastQueue}
@@ -48,6 +49,7 @@ function Game({ identity, onSignOut }) {
           characterId={state.players.find((p) => p.uid === state.me.uid)?.characterId ?? state.profile?.characterId}
           profile={state.profile}
           profileAtStart={state.profileAtStart}
+          notes={state.notes}
           onHome={actions.goHome}
           onPlayAgain={() => {
             actions.goHome();

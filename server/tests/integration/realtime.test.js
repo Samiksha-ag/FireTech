@@ -50,7 +50,11 @@ describe('a full match over real sockets', () => {
 
       h.tick(starts[0].deadlineAt + ANSWER_GRACE_MS - h.clock.now());
       const results = await Promise.all(live.map((p) => p.inbox.waitFor(S.ROUND_RESULT)));
-      for (const r of results) assert.ok(r.correctOptionId, 'the answer exists client-side only after the round closes');
+      for (const r of results) {
+        assert.ok(r.correctOptionId, 'the answer exists client-side only after the round closes');
+        assert.equal(typeof r.topic, 'string', 'the topic for Battle Notes arrives with the result');
+        assert.notEqual(r.topic, 'sample');
+      }
       alive = new Set(results[0].players.filter((p) => p.alive && !p.isBot).map((p) => p.uid));
 
       h.tick(REVEAL_MS);
@@ -91,6 +95,14 @@ describe('characters, ranks and profiles', () => {
     assert.equal(profile.rank.to, 1250, 'next division boundary is Gold III');
     assert.equal(profile.level.level, 1);
     assert.equal(profile.blocked, undefined, 'internal fields stay on the server');
+
+    const { arenas } = await p.inbox.waitFor(S.ARENAS_STATUS);
+    assert.deepEqual(
+      arenas.map((a) => a.id),
+      ['dsa', 'core-cs', 'development', 'ai'],
+      'an arena opens once the bank can run it',
+    );
+    for (const a of arenas) assert.deepEqual(a.difficulties, ['easy', 'medium', 'hard']);
   });
 
   test('a chosen character rides into the match roster; locked characters are refused', async () => {
@@ -134,7 +146,7 @@ describe('the gateway rejects what it should', () => {
     await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa' }, 'INVALID_PAYLOAD');
     await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy', uid: '1' }, 'INVALID_PAYLOAD');
     await expectError(C.QUEUE_JOIN, { mode: 'duo', arena: 'dsa', difficulty: 'easy' }, 'MODE_UNAVAILABLE');
-    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'ai', difficulty: 'easy' }, 'ARENA_UNAVAILABLE');
+    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'cybersecurity', difficulty: 'easy' }, 'ARENA_UNAVAILABLE');
     await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy', ranked: true }, 'LEVEL_TOO_LOW');
     await expectError(C.QUEUE_LEAVE, {}, 'NOT_QUEUED');
     await expectError(C.ANSWER_SUBMIT, { matchId: 'm', roundIndex: 0, optionId: 'a' }, 'MATCH_OVER');

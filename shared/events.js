@@ -26,6 +26,7 @@ export const SERVER_EVENTS = Object.freeze({
   MATCH_STATE: 'match:state', // full resumable snapshot, on rejoin only
   MATCH_END: 'match:end',
   PROFILE_UPDATE: 'profile:update', // your own profile: on connect and after every match
+  ARENAS_STATUS: 'arenas:status', // which arenas and difficulties the question bank can run, on connect
   ERROR: 'error',
 });
 

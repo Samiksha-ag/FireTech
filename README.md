@@ -27,7 +27,7 @@ shared/                      contracts both sides must agree on
   events.js                  every socket event name and error code
   schemas/                   zod schema for every client payload (strict: unknown keys rejected)
   constants/                 HP curve, scoring, rank tiers, matchmaking, arenas
-content/questions/           question bank as reviewed JSON (*.sample.json = 30 dev questions)
+content/questions/           question bank as reviewed JSON (*.sample.json = 60 dev questions: DSA, Core CS, Development, AI)
 server/src/
   index.js  app.js           boot; app.js wires everything without timers so tests drive the clock
   realtime/
@@ -55,7 +55,7 @@ server/scripts/
 client/src/
   realtime/                  socket.js (one connection), matchReducer.js (pure: server events → UI state),
                              useMatchState.js (wires the two; auto-ready, auto-rejoin)
-  features/                  auth (dev sign-in), home (arena/difficulty + search), arena, results
+  features/                  auth (dev sign-in), home (arena/difficulty + search), arena (battle HUD), results (+ Battle Notes)
   components/                CharacterAvatar (SVG neon portraits), RankBadge (SVG insignia), CountdownRing,
                              HPBar (with lag bar), OptionCard, PlayerTile
 client/tests/                reducer tests: clock offset, lock-in, rejoin rebuild, errors
@@ -83,11 +83,15 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 - **Rank badges** are drawn client-side from rating with the same `rankFor` the server uses (moved to `shared/constants/progression.js`). The insignia grows with the tier: shield → winged shield → gem → winged gem → star → crowned star.
 - **New event `profile:update`** (your own profile, sent to your user room on connect and after every match). It carries rank and level progress. It stands in for `GET /me` until REST exists.
 - **Public player data now includes `rating` and `characterId`**, so everyone's rank badge and character show in the lineup and arena.
+- **Development and AI arenas open early** (the PRD puts them in Phases 2–3), because players should learn current skills: Git, HTTP, JavaScript, React, Docker, LLMs, RAG and embeddings. Each has 15 sample questions, and every code answer was checked by running it.
+- **New event `arenas:status`** (on connect): `[{ id, difficulties }]` from `QuestionBank.openArenas()`. The home screen enables arenas and difficulties from this instead of a hard-coded phase.
+- **Battle Notes.** `round:result` now also carries `topic` (the question's first non-`sample` tag), sent only after answers lock. The client keeps every answered question (prompt, code, your pick, the answer, why) and shows it on the result screen, with "Revise" and "Strong" topic lists. It is client memory only; saving notes per user needs the database.
+- **Battle HUD.** It shows players alive (updated in step with the staged reveal), the zone meter (this round's miss damage against `DAMAGE_CAP`), score and streak. A screen-edge flash marks a hit or a miss, a streak burst appears at ×2 and above, and an "Eliminated" overlay offers Spectate. The lineup stays up through the first countdown, because the lobby itself ends as soon as everyone has loaded.
 - **`clientSentAt` is validated but not stored yet.** It's for the cheat-detection log, which doesn't exist yet.
 
 ## Next
 
 1. Client polish: sounds (CC0 pack, mute toggle), profile/leaderboard screens once REST exists, and tuning from real play.
-2. Content generator for output-prediction questions (PRD Day 2). The sample bank has only 5 questions per difficulty, so players see repeats within a match.
+2. Content generator for output-prediction questions (PRD Day 2). The sample bank has only 5 questions per difficulty per arena, so players see repeats within a match. This is now the biggest gap in play.
 3. Auth + Atlas: JWT handshake replacing `devAuth`, repos behind `profileStore` and `persistence` (snapshots make restarts resumable).
 4. Not code: Oracle VM + overnight WebSocket check (PRD Day 1).

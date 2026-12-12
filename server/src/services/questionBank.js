@@ -48,6 +48,13 @@ export class QuestionBank {
     const pool = this.pool(arena);
     return matchFormatFor(queueDifficulty).bands.every((b) => pool.some((q) => q.difficulty === b.difficulty));
   }
+
+  /** Every arena with the queue difficulties it can run, in catalogue order. */
+  openArenas() {
+    return ARENAS.map((a) => ({ id: a.id, difficulties: DIFFICULTIES.filter((d) => this.supports(a.id, d)) })).filter(
+      (a) => a.difficulties.length > 0,
+    );
+  }
 }
 
 export async function loadQuestionBank(dir) {

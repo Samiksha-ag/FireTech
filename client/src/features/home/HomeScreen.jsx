@@ -6,11 +6,24 @@ import CharacterPicker from './CharacterPicker.jsx';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import { useNow } from '../../lib/useNow.js';
 
-const OPEN_PHASE = 1;
+// What each arena teaches, so players pick by the skill they want to sharpen.
+const ARENA_INFO = {
+  dsa: { icon: '⟨/⟩', skills: 'Complexity · arrays · trees · recursion' },
+  'core-cs': { icon: '⚙', skills: 'OS · DBMS · networks · OOP' },
+  development: { icon: '⌘', skills: 'Git · HTTP · JavaScript · React · Docker', fresh: true },
+  debugging: { icon: '🐞', skills: 'Find the bug, fix the line' },
+  ai: { icon: '✦', skills: 'LLMs · tokens · RAG · embeddings · ML', fresh: true },
+  'system-design': { icon: '⛁', skills: 'Caching · queues · scaling' },
+  cybersecurity: { icon: '⛨', skills: 'OWASP · auth · crypto basics' },
+  'mixed-tech': { icon: '✱', skills: 'A bit of everything' },
+};
 
-export default function HomeScreen({ me, profile, screen, queue, lastQueue, onQueue, onLeaveQueue, onSignOut }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, onQueue, onLeaveQueue, onSignOut }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
   const [difficulty, setDifficulty] = useState(lastQueue?.difficulty ?? 'easy');
+  // The server says which arenas its question bank can run; until it does, nothing is playable.
+  const openDifficulties = (id) => arenas?.find((a) => a.id === id)?.difficulties ?? [];
+  const canStart = openDifficulties(arena).includes(difficulty);
   const [picked, setPicked] = useState(lastQueue?.characterId ?? null);
   const characterId = picked ?? profile?.characterId ?? DEFAULT_CHARACTER_ID;
   const level = profile?.level.level ?? 1;
@@ -41,21 +54,35 @@ export default function HomeScreen({ me, profile, screen, queue, lastQueue, onQu
             <h2 className="text-xs font-bold uppercase tracking-widest text-muted">Arena</h2>
             <div className="mt-2 grid grid-cols-2 gap-2">
               {ARENAS.map((a) => {
-                const open = a.phase <= OPEN_PHASE;
+                const open = openDifficulties(a.id).length > 0;
                 const active = arena === a.id;
+                const info = ARENA_INFO[a.id] ?? { icon: '•', skills: '' };
                 return (
                   <button
                     key={a.id}
                     type="button"
                     disabled={!open}
-                    onClick={() => setArena(a.id)}
+                    onClick={() => {
+                      setArena(a.id);
+                      if (!openDifficulties(a.id).includes(difficulty)) setDifficulty(openDifficulties(a.id)[0]);
+                    }}
                     aria-pressed={active}
-                    className={`clip-corner-sm border-2 px-3 py-3 text-left ${
+                    className={`clip-corner-sm relative border-2 px-3 py-2.5 text-left ${
                       active ? 'border-accent bg-accent/10' : 'border-line bg-panel'
                     } disabled:opacity-40`}
                   >
-                    <div className="text-sm font-bold">{a.name.replace(' Arena', '')}</div>
-                    <div className="text-[11px] text-muted">{open ? 'Open' : `Phase ${a.phase}`}</div>
+                    {info.fresh && open && (
+                      <span className="absolute right-1.5 top-1.5 bg-warn px-1 text-[9px] font-black uppercase tracking-wider text-ink">
+                        New skills
+                      </span>
+                    )}
+                    <div className="flex items-center gap-1.5 text-sm font-bold">
+                      <span aria-hidden className={`font-mono ${active ? 'text-accent' : 'text-muted'}`}>
+                        {info.icon}
+                      </span>
+                      {a.name.replace(' Arena', '')}
+                    </div>
+                    <div className="mt-0.5 text-[11px] leading-tight text-muted">{open ? info.skills : '🔒 Coming soon'}</div>
                   </button>
                 );
               })}
@@ -71,8 +98,9 @@ export default function HomeScreen({ me, profile, screen, queue, lastQueue, onQu
                   type="button"
                   role="radio"
                   aria-checked={difficulty === d}
+                  disabled={!openDifficulties(arena).includes(d)}
                   onClick={() => setDifficulty(d)}
-                  className={`clip-corner-sm border-2 py-2.5 text-sm font-bold capitalize ${
+                  className={`clip-corner-sm border-2 py-2.5 text-sm font-bold capitalize disabled:opacity-40 ${
                     difficulty === d ? 'border-accent bg-accent/10' : 'border-line bg-panel'
                   }`}
                 >
@@ -83,16 +111,18 @@ export default function HomeScreen({ me, profile, screen, queue, lastQueue, onQu
           </section>
 
           <section className="clip-corner mt-6 border border-line bg-panel p-4 text-sm text-muted">
-            <span className="font-bold text-fg">Solo · Casual.</span> 8 players, 100 HP. Wrong or late answers cost HP,
-            and the damage grows every round. Last one standing wins. Ranked unlocks at level 5.
+            <span className="font-bold text-fg">Battle royale · Solo.</span> 8 players drop in with 100 HP. Every wrong or late
+            answer costs HP, and the zone tightens each round, so the damage grows. Last one standing wins. After the match,{' '}
+            <span className="font-bold text-fg">Battle Notes</span> explain every question you faced. Ranked unlocks at level 5.
           </section>
 
           <button
             type="button"
+            disabled={!canStart}
             onClick={() => onQueue({ arena, difficulty, characterId })}
-            className="clip-corner mt-6 w-full bg-accent py-4 text-lg font-black uppercase tracking-wider text-ink active:scale-[0.99]"
+            className="clip-corner mt-6 w-full bg-accent py-4 text-lg font-black uppercase tracking-wider text-ink active:scale-[0.99] disabled:opacity-40"
           >
-            Find match
+            {arenas ? 'Find match' : 'Connecting…'}
           </button>
         </>
       )}

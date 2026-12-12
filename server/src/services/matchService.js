@@ -78,6 +78,7 @@ export class MatchService {
   connected(identity) {
     this.profiles.ensure(identity);
     this.#sendProfile(identity.uid);
+    this.out.toUser(identity.uid, S.ARENAS_STATUS, { arenas: this.questionBank.openArenas() });
     return this.matchIdFor(identity.uid);
   }
 

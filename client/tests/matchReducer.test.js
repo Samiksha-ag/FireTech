@@ -119,6 +119,46 @@ describe('match reducer', () => {
     assert.equal(s.players[0].characterId, undefined, 'roster fields pass through as sent');
   });
 
+  test('Battle Notes keep each answered question with your pick, the answer, the topic and why', () => {
+    const start = (i) => ev('round:start', { roundIndex: i, totalRounds: 12, difficulty: 'easy', damage: 12, question, deadlineAt: 40_000, serverNow: 10_000 });
+    const result = (i, correct) =>
+      ev('round:result', { roundIndex: i, players: [], eliminated: [], correctOptionId: 'a', explanation: 'Because.', topic: 'stack', you: { correct, points: 0, damage: 0, hp: 100 } });
+    let s = run(
+      initialState(me),
+      found,
+      start(0),
+      { type: 'local:submit', payload: { optionId: 'b' } },
+      result(0, false),
+      result(0, false), // a duplicate result never doubles a note
+      start(1),
+      result(1, false), // no answer given: still a note, with no pick
+    );
+    assert.equal(s.notes.length, 2);
+    assert.deepEqual(
+      { picked: s.notes[0].picked, correct: s.notes[0].correct, answer: s.notes[0].correctOptionId, topic: s.notes[0].topic, why: s.notes[0].explanation },
+      { picked: 'b', correct: false, answer: 'a', topic: 'stack', why: 'Because.' },
+    );
+    assert.equal(s.notes[1].picked, null);
+    assert.equal(s.notes[0].question.prompt, 'Q?');
+
+    s = run(s, ev('match:end', { void: false }));
+    assert.equal(s.notes.length, 2, 'notes survive to the result screen');
+    s = run(s, found);
+    assert.equal(s.notes.length, 0, 'a new match starts a fresh notebook');
+  });
+
+  test('a spectator result (no `you`) adds no note; arenas:status is stored', () => {
+    const s = run(
+      initialState(me),
+      ev('arenas:status', { arenas: [{ id: 'dsa', difficulties: ['easy'] }] }),
+      found,
+      ev('round:start', { roundIndex: 0, totalRounds: 12, difficulty: 'easy', damage: 12, question, deadlineAt: 40_000, serverNow: 10_000 }),
+      ev('round:result', { roundIndex: 0, players: [], eliminated: [] }),
+    );
+    assert.equal(s.notes.length, 0);
+    assert.deepEqual(s.arenas, [{ id: 'dsa', difficulties: ['easy'] }]);
+  });
+
   test('queue status never pulls a player out of a live match', () => {
     const s = run(initialState(me), found, ev('queue:status', { position: 1, elapsedMs: 0, searchWidth: 100 }));
     assert.equal(s.screen, 'match');

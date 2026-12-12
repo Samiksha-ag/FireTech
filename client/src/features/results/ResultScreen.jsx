@@ -3,8 +3,9 @@ import { CHARACTERS, characterById } from '@firetech/shared/constants';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 import { Bar } from '../home/ProfileCard.jsx';
+import BattleNotes from './BattleNotes.jsx';
 
-export default function ResultScreen({ me, end, characterId, profile, profileAtStart, onPlayAgain, onHome }) {
+export default function ResultScreen({ me, end, characterId, profile, profileAtStart, notes = [], onPlayAgain, onHome }) {
   const reduce = useReducedMotion();
 
   if (end.void) {
@@ -41,11 +42,11 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
           initial={reduce ? false : { y: 30, opacity: 0, scale: 0.9 }}
           animate={{ y: 0, opacity: 1, scale: 1 }}
           transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-          className="mx-auto w-44"
+          className="mx-auto w-48"
         >
-          <CharacterAvatar characterId={c.id} size={176} className="block h-auto w-full" />
+          <CharacterAvatar characterId={c.id} size={192} className="block h-auto w-full" />
         </motion.div>
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/90 to-transparent pb-3 pt-10">
+        <div className="relative -mt-6 bg-gradient-to-t from-ink via-ink/90 to-transparent pb-3 pt-6">
           <p className="text-[11px] font-bold uppercase tracking-[0.3em]" style={{ color: won ? c.primary : 'var(--color-muted)' }}>
             {won ? 'Last one standing' : 'Match over'}
           </p>
@@ -132,6 +133,8 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
           </motion.li>
         ))}
       </ol>
+
+      <BattleNotes notes={notes} />
 
       <div className="mt-6 grid grid-cols-2 gap-2">
         <button type="button" onClick={onHome} className="clip-corner-sm border border-line py-3 font-bold uppercase">

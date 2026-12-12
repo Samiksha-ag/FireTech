@@ -1,0 +1,129 @@
+[
+  {
+    "id": "dev-e-001", "arena": "development", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "git"],
+    "prompt": "Which Git command creates a new branch called feature and switches to it?",
+    "options": [{ "id": "a", "text": "git branch -d feature" }, { "id": "b", "text": "git switch -c feature" }, { "id": "c", "text": "git merge feature" }, { "id": "d", "text": "git push feature" }],
+    "correctOptionId": "b",
+    "explanation": "git switch -c creates the branch and moves you onto it (the older form is git checkout -b). git branch -d deletes a branch."
+  },
+  {
+    "id": "dev-e-002", "arena": "development", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "http"],
+    "prompt": "Which HTTP status code means the requested resource was not found?",
+    "options": [{ "id": "a", "text": "200" }, { "id": "b", "text": "301" }, { "id": "c", "text": "404" }, { "id": "d", "text": "500" }],
+    "correctOptionId": "c",
+    "explanation": "4xx codes are client errors and 404 is Not Found. 200 is OK, 301 is a permanent redirect, and 500 is a server error."
+  },
+  {
+    "id": "dev-e-003", "arena": "development", "difficulty": "easy", "format": "output-prediction", "status": "live", "tags": ["sample", "javascript"],
+    "prompt": "What does this print?",
+    "language": "javascript",
+    "codeBlock": "console.log(typeof null);",
+    "options": [{ "id": "a", "text": "null" }, { "id": "b", "text": "undefined" }, { "id": "c", "text": "object" }, { "id": "d", "text": "TypeError" }],
+    "correctOptionId": "c",
+    "explanation": "A famous JavaScript quirk from its first version: typeof null is \"object\". To check for null, compare with === null."
+  },
+  {
+    "id": "dev-e-004", "arena": "development", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "rest-api"],
+    "prompt": "In a REST API, which HTTP method is normally used to create a new resource?",
+    "options": [{ "id": "a", "text": "GET" }, { "id": "b", "text": "POST" }, { "id": "c", "text": "DELETE" }, { "id": "d", "text": "HEAD" }],
+    "correctOptionId": "b",
+    "explanation": "POST sends a new resource to a collection, for example POST /users. GET reads, DELETE removes, and HEAD fetches only headers."
+  },
+  {
+    "id": "dev-e-005", "arena": "development", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "npm"],
+    "prompt": "Which file does npm install read to know which packages a Node project needs?",
+    "options": [{ "id": "a", "text": "package.json" }, { "id": "b", "text": ".gitignore" }, { "id": "c", "text": "README.md" }, { "id": "d", "text": "index.html" }],
+    "correctOptionId": "a",
+    "explanation": "package.json lists dependencies and scripts. package-lock.json then pins the exact versions that were installed."
+  },
+  {
+    "id": "dev-m-001", "arena": "development", "difficulty": "medium", "format": "output-prediction", "status": "live", "tags": ["sample", "javascript"],
+    "prompt": "What does this print?",
+    "language": "javascript",
+    "codeBlock": "const n = [1, 2, 3]\n  .map((x) => x * 2)\n  .filter((x) => x > 2).length;\nconsole.log(n);",
+    "options": [{ "id": "a", "text": "1" }, { "id": "b", "text": "2" }, { "id": "c", "text": "3" }, { "id": "d", "text": "6" }],
+    "correctOptionId": "b",
+    "explanation": "map gives [2, 4, 6] and filter keeps the values greater than 2, which leaves [4, 6]. Its length is 2."
+  },
+  {
+    "id": "dev-m-002", "arena": "development", "difficulty": "medium", "format": "output-prediction", "status": "live", "tags": ["sample", "javascript"],
+    "prompt": "What does this print?",
+    "language": "javascript",
+    "codeBlock": "console.log(0.1 + 0.2 === 0.3);",
+    "options": [{ "id": "a", "text": "true" }, { "id": "b", "text": "false" }, { "id": "c", "text": "NaN" }, { "id": "d", "text": "SyntaxError" }],
+    "correctOptionId": "b",
+    "explanation": "Floating-point numbers can't store 0.1 or 0.2 exactly, so the sum is 0.30000000000000004. To compare decimals, check whether the difference is below a small tolerance."
+  },
+  {
+    "id": "dev-m-003", "arena": "development", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "react"],
+    "prompt": "With const [count, setCount] = useState(0), what is the safest way to add 1 based on the previous value?",
+    "options": [{ "id": "a", "text": "count++" }, { "id": "b", "text": "setCount((c) => c + 1)" }, { "id": "c", "text": "this.state.count = count + 1" }, { "id": "d", "text": "useState(count + 1)" }],
+    "correctOptionId": "b",
+    "explanation": "React state must be changed through the setter. The function form receives the latest value, so several quick updates don't overwrite each other."
+  },
+  {
+    "id": "dev-m-004", "arena": "development", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "docker"],
+    "prompt": "What is the difference between a Docker image and a Docker container?",
+    "options": [
+      { "id": "a", "text": "An image is a read-only template; a container is a running instance of it" },
+      { "id": "b", "text": "They are two names for the same thing" },
+      { "id": "c", "text": "A container is the template; an image is what runs" },
+      { "id": "d", "text": "Images run on Linux only; containers run on Windows only" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "You build an image once (for example with docker build) and can start many containers from it. Each container gets its own writable layer."
+  },
+  {
+    "id": "dev-m-005", "arena": "development", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "http"],
+    "prompt": "A request arrives with no valid login token. Which status code should the API return?",
+    "options": [{ "id": "a", "text": "401 Unauthorized" }, { "id": "b", "text": "403 Forbidden" }, { "id": "c", "text": "404 Not Found" }, { "id": "d", "text": "500 Internal Server Error" }],
+    "correctOptionId": "a",
+    "explanation": "401 means the server doesn't know who you are, so you need to authenticate. 403 means it knows who you are, but you aren't allowed."
+  },
+  {
+    "id": "dev-h-001", "arena": "development", "difficulty": "hard", "format": "output-prediction", "status": "live", "tags": ["sample", "event-loop"],
+    "prompt": "In what order are the letters printed?",
+    "language": "javascript",
+    "codeBlock": "console.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');",
+    "options": [{ "id": "a", "text": "A B C D" }, { "id": "b", "text": "A D B C" }, { "id": "c", "text": "A D C B" }, { "id": "d", "text": "A C D B" }],
+    "correctOptionId": "c",
+    "explanation": "Synchronous code runs first (A, D). Promise callbacks are microtasks and run before timer callbacks, which are macrotasks. So C comes before B, even with a 0 ms timeout."
+  },
+  {
+    "id": "dev-h-002", "arena": "development", "difficulty": "hard", "format": "output-prediction", "status": "live", "tags": ["sample", "javascript"],
+    "prompt": "What does this print?",
+    "language": "javascript",
+    "codeBlock": "const a = [10, 1, 2];\na.sort();\nconsole.log(a.join(','));",
+    "options": [{ "id": "a", "text": "1,2,10" }, { "id": "b", "text": "1,10,2" }, { "id": "c", "text": "10,2,1" }, { "id": "d", "text": "10,1,2" }],
+    "correctOptionId": "b",
+    "explanation": "With no compare function, sort() compares values as strings, and \"10\" comes before \"2\". Use a.sort((x, y) => x - y) to sort numbers."
+  },
+  {
+    "id": "dev-h-003", "arena": "development", "difficulty": "hard", "format": "mcq", "status": "live", "tags": ["sample", "git"],
+    "prompt": "On a feature branch, what does git rebase main do?",
+    "options": [
+      { "id": "a", "text": "Replays the feature branch's commits on top of main, giving them new hashes" },
+      { "id": "b", "text": "Creates a merge commit that joins main and the feature branch" },
+      { "id": "c", "text": "Deletes main and renames the feature branch to main" },
+      { "id": "d", "text": "Pushes the feature branch to the remote main branch" }
+    ],
+    "correctOptionId": "a",
+    "explanation": "A rebase rewrites history into a straight line. Because the commits get new hashes, avoid rebasing branches that others have already pulled."
+  },
+  {
+    "id": "dev-h-004", "arena": "development", "difficulty": "hard", "format": "mcq", "status": "live", "tags": ["sample", "cors"],
+    "prompt": "A page on app.example.com calls api.example.com with fetch. Which response header lets the browser hand the response to the page?",
+    "options": [{ "id": "a", "text": "Access-Control-Allow-Origin" }, { "id": "b", "text": "Content-Security-Policy" }, { "id": "c", "text": "X-Frame-Options" }, { "id": "d", "text": "Strict-Transport-Security" }],
+    "correctOptionId": "a",
+    "explanation": "CORS is enforced by the browser. Unless the API answers with Access-Control-Allow-Origin naming the page's origin (or *), the page can't read the response."
+  },
+  {
+    "id": "dev-h-005", "arena": "development", "difficulty": "hard", "format": "output-prediction", "status": "live", "tags": ["sample", "closures"],
+    "prompt": "What does this print?",
+    "language": "javascript",
+    "codeBlock": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
+    "options": [{ "id": "a", "text": "0 1 2" }, { "id": "b", "text": "3 3 3" }, { "id": "c", "text": "0 0 0" }, { "id": "d", "text": "undefined undefined undefined" }],
+    "correctOptionId": "b",
+    "explanation": "var is function-scoped, so all three callbacks share one i, and the loop has already finished (i = 3) when they run. With let, each iteration gets its own i and it prints 0 1 2."
+  }
+]

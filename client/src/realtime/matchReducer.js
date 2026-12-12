@@ -24,6 +24,8 @@ export function initialState(me) {
     toast: null,
     profile: null, // profile:update — rank, level, character
     profileAtStart: null, // the profile when the match began, to show what changed
+    arenas: null, // arenas:status — [{ id, difficulties }] the server can run; null until it arrives
+    notes: [], // Battle Notes: every question you answered this match, with the answer and why
   };
 }
 
@@ -31,6 +33,26 @@ const toLocal = (serverTime, serverNow, receivedAt) => serverTime - (serverNow -
 
 function updatePlayer(players, uid, patch) {
   return players.map((p) => (p.uid === uid ? { ...p, ...patch } : p));
+}
+
+/** One Battle Notes entry per answered round: the question, your pick, the right answer and why. */
+function addNote(notes, round, result) {
+  if (!result.you || !round?.question || round.roundIndex !== result.roundIndex) return notes;
+  if (notes.some((n) => n.roundIndex === result.roundIndex)) return notes;
+  const picked = round.submitted && round.submitted !== 'unknown' ? round.submitted : null;
+  return [
+    ...notes,
+    {
+      roundIndex: result.roundIndex,
+      difficulty: round.difficulty,
+      question: round.question,
+      picked,
+      correctOptionId: result.correctOptionId,
+      correct: result.you.correct,
+      explanation: result.explanation ?? null,
+      topic: result.topic ?? null,
+    },
+  ];
 }
 
 export function matchReducer(state, action) {
@@ -46,6 +68,8 @@ export function matchReducer(state, action) {
 
     case S.PROFILE_UPDATE:
       return { ...state, profile: payload };
+    case S.ARENAS_STATUS:
+      return { ...state, arenas: payload.arenas };
 
     // --------------------------------------------------------------- queue
     case 'local:queue':
@@ -86,6 +110,7 @@ export function matchReducer(state, action) {
         reveal: null,
         feed: [],
         end: null,
+        notes: [],
       };
 
     case S.MATCH_COUNTDOWN:
@@ -139,6 +164,7 @@ export function matchReducer(state, action) {
         match: { ...state.match, phase: 'ROUND_RESOLVE' },
         players: payload.players,
         reveal: payload,
+        notes: addNote(state.notes, state.round, payload),
       };
 
     case S.PLAYER_ELIMINATED:
@@ -156,6 +182,7 @@ export function matchReducer(state, action) {
       const r = payload.round;
       return {
         ...state,
+        notes: state.match?.matchId === payload.matchId ? state.notes : [],
         screen: 'match',
         queue: null,
         match: {
@@ -190,7 +217,7 @@ export function matchReducer(state, action) {
       return { ...state, screen: 'end', end: payload, round: null };
 
     case 'local:home':
-      return { ...state, screen: 'home', match: null, players: [], round: null, reveal: null, end: null, feed: [] };
+      return { ...state, screen: 'home', match: null, players: [], round: null, reveal: null, end: null, feed: [], notes: [] };
 
     // ------------------------------------------------------------- errors
     case S.ERROR: {

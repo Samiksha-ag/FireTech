@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ARENAS, characterById } from '@firetech/shared/constants';
+import { ARENAS, DAMAGE_CAP, characterById } from '@firetech/shared/constants';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 import CountdownRing from '../../components/CountdownRing.jsx';
@@ -17,6 +17,7 @@ export default function ArenaScreen({ state, actions }) {
   const ordered = [...players].sort((a, b) => (a.uid === me.uid ? -1 : b.uid === me.uid ? 1 : 0));
   const resolving = match.phase === 'ROUND_RESOLVE';
   const spectating = mine && !mine.alive;
+  const inRounds = match.phase !== 'LOBBY' && !(match.phase === 'COUNTDOWN' && !round);
 
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col px-3 pb-6 pt-3 sm:px-4">
@@ -26,13 +27,20 @@ export default function ArenaScreen({ state, actions }) {
         </div>
       )}
 
-      <section aria-label="Players" className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0">
+      {inRounds && <BattleHud players={players} mine={mine} round={round} resolving={resolving} />}
+      {resolving && reveal?.you && <HitFlash key={reveal.roundIndex} correct={reveal.you.correct} />}
+      <AnimatePresence>
+        {resolving && reveal?.you?.correct && mine?.streak >= 2 && <StreakBurst key={`s${reveal.roundIndex}`} streak={mine.streak} />}
+      </AnimatePresence>
+      {spectating && <EliminatedBanner key={mine.placement} placement={mine.placement} total={players.length} notes={state.notes} />}
+
+      {inRounds && <section aria-label="Players" className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0">
         {ordered.map((p) => (
           <div key={p.uid} className="w-36 shrink-0 sm:w-auto">
             <PlayerTile player={p} isMe={p.uid === me.uid} revealDelay={resolving ? STAGE.hp : 0} />
           </div>
         ))}
-      </section>
+      </section>}
 
       {spectating && (
         <div className="clip-corner-sm mt-3 border border-line bg-panel-2 px-3 py-2 text-center text-sm">
@@ -41,8 +49,11 @@ export default function ArenaScreen({ state, actions }) {
       )}
 
       <div className="mt-3 flex-1">
-        {match.phase === 'LOBBY' && <Lobby match={match} players={players} me={me} />}
-        {match.phase === 'COUNTDOWN' && <Countdown endsAt={match.phaseEndsAt} resuming={Boolean(round)} />}
+        {/* The lineup stays up through the first countdown; the lobby itself lasts only until everyone loads. */}
+        {(match.phase === 'LOBBY' || (match.phase === 'COUNTDOWN' && !round)) && (
+          <Lobby match={match} players={players} me={me} startsAt={match.phase === 'COUNTDOWN' ? match.phaseEndsAt : null} />
+        )}
+        {match.phase === 'COUNTDOWN' && round && <Countdown endsAt={match.phaseEndsAt} resuming />}
         {/* Spectators don't get new questions; they still see the round that knocked them out. */}
         {(match.phase === 'ROUND_ACTIVE' || resolving) && round && (!spectating || reveal?.you) && (
           <Round round={round} reveal={resolving ? reveal : null} spectating={spectating} actions={actions} />
@@ -61,9 +72,13 @@ export default function ArenaScreen({ state, actions }) {
             {feed
               .filter((e) => reveal?.eliminated?.includes(e.uid))
               .map((e) => (
-                <li key={e.uid} className="clip-corner-sm border border-danger/50 bg-danger/10 px-3 py-1.5">
-                  ✗ {players.find((p) => p.uid === e.uid)?.username ?? e.uid} eliminated — #{e.placement}
-                  {e.reason === 'disconnect' ? ' (disconnected)' : ''}
+                <li key={e.uid} className="clip-corner-sm flex items-center gap-2 border border-danger/50 bg-danger/10 px-3 py-1.5">
+                  <span aria-hidden>💀</span>
+                  <span className="flex-1">
+                    <b>{players.find((p) => p.uid === e.uid)?.username ?? e.uid}</b>{' '}
+                    {e.reason === 'disconnect' ? 'dropped out (disconnected)' : 'knocked out by the zone'}
+                  </span>
+                  <span className="font-mono font-bold">#{e.placement}</span>
                 </li>
               ))}
           </motion.ul>
@@ -74,7 +89,7 @@ export default function ArenaScreen({ state, actions }) {
 }
 
 /** The lineup: every fighter's card drops in, one after another. */
-function Lobby({ match, players, me }) {
+function Lobby({ match, players, me, startsAt }) {
   const reduce = useReducedMotion();
   const arena = ARENAS.find((a) => a.id === match.arena)?.name;
   return (
@@ -112,8 +127,30 @@ function Lobby({ match, players, me }) {
           );
         })}
       </div>
-      <p className="mt-4 text-sm text-muted">Waiting for everyone to load in…</p>
+      {startsAt ? <DropIn endsAt={startsAt} /> : <p className="mt-4 text-sm text-muted">Waiting for everyone to load in…</p>}
     </section>
+  );
+}
+
+function DropIn({ endsAt }) {
+  const now = useNow(100);
+  const n = Math.max(0, Math.ceil((endsAt - now) / 1000));
+  return (
+    <div className="mt-4 flex items-center justify-center gap-3" aria-live="assertive">
+      <span className="text-xs font-bold uppercase tracking-widest text-muted">Dropping in</span>
+      <AnimatePresence mode="popLayout">
+        <motion.span
+          key={n}
+          initial={{ scale: 1.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.6, opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          className="font-mono text-5xl font-black tabular-nums text-accent"
+        >
+          {n || 'GO'}
+        </motion.span>
+      </AnimatePresence>
+    </div>
   );
 }
 
@@ -183,9 +220,7 @@ function Round({ round, reveal, spectating, actions }) {
             {round.totalRounds ? ` / ${round.totalRounds}` : ''}
             {round.difficulty && <span className="ml-2 capitalize text-fg">{round.difficulty}</span>}
           </div>
-          <div className="text-sm">
-            Miss costs <span className="font-mono font-bold text-danger">−{round.damage} HP</span>
-          </div>
+          <div className="truncate text-sm text-muted">{question.format === 'output-prediction' ? 'Predict the output' : 'Pick one answer'}</div>
         </div>
       </header>
 
@@ -225,13 +260,13 @@ function Round({ round, reveal, spectating, actions }) {
         {!reveal && !round.submitted && !spectating && (
           <p className="hidden text-center text-xs text-muted sm:block">Tap an answer, or press 1–{question.options.length} then Enter.</p>
         )}
-        {reveal && <Outcome reveal={reveal} />}
+        {reveal && <Outcome reveal={reveal} answered={Boolean(round.submitted)} />}
       </div>
     </section>
   );
 }
 
-function Outcome({ reveal }) {
+function Outcome({ reveal, answered }) {
   const you = reveal.you;
   return (
     <motion.div
@@ -245,14 +280,152 @@ function Outcome({ reveal }) {
           {you.correct ? (
             <span className="text-success">✓ Correct</span>
           ) : (
-            <span className="text-danger">✗ {you.points === 0 && you.damage ? 'Wrong or too late' : 'Wrong'}</span>
+            <span className="text-danger">{answered ? '✗ Wrong' : '⏱ Too late'}</span>
           )}
           <span className="font-mono tabular-nums">
             {you.correct ? <span className="text-success">+{you.points} pts</span> : <span className="text-danger">−{you.damage} HP</span>}
           </span>
         </p>
       )}
-      {reveal.explanation && <p className="mt-1.5 text-sm text-muted">{reveal.explanation}</p>}
+      {reveal.explanation && (
+        <div className="mt-2 border-l-2 border-accent pl-2.5 text-sm">
+          <div className="text-[10px] font-black uppercase tracking-widest text-accent">
+            💡 Learn{reveal.topic && <span className="ml-1.5 font-mono normal-case tracking-normal text-muted">#{reveal.topic}</span>}
+          </div>
+          <p className="mt-0.5 text-fg/85">{reveal.explanation}</p>
+        </div>
+      )}
     </motion.div>
+  );
+}
+
+/** Delays a value, so counters change in step with the staged reveal instead of spoiling it. */
+function useDelayed(value, ms) {
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    if (ms <= 0) {
+      setShown(value);
+      return undefined;
+    }
+    const id = setTimeout(() => setShown(value), ms);
+    return () => clearTimeout(id);
+  }, [value, ms]);
+  return shown;
+}
+
+/** Battle-royale strip: survivors, the zone (this round's miss damage), your score and streak. */
+function BattleHud({ players, mine, round, resolving }) {
+  const alive = useDelayed(
+    players.filter((p) => p.alive).length,
+    resolving ? STAGE.eliminations * 1000 : 0,
+  );
+  const damage = round?.damage ?? 0;
+  const zone = Math.min(1, damage / DAMAGE_CAP);
+  return (
+    <section aria-label="Battle status" className="clip-corner-sm mb-2 grid grid-cols-[auto_1fr_auto] items-center gap-3 border border-line bg-panel px-3 py-1.5">
+      <div className="text-center leading-none">
+        <motion.div key={alive} initial={{ scale: 1.5, color: '#f43f5e' }} animate={{ scale: 1, color: '#e6edf3' }} className="font-mono text-xl font-black tabular-nums">
+          {alive}
+        </motion.div>
+        <div className="mt-0.5 text-[9px] font-bold uppercase tracking-widest text-muted">Alive</div>
+      </div>
+      <div className="min-w-0">
+        <div className="flex items-baseline justify-between text-[10px] font-bold uppercase tracking-widest">
+          <span className="text-danger">Zone</span>
+          <span className="font-mono normal-case tracking-normal text-muted">miss = −{damage} HP</span>
+        </div>
+        <div className="mt-1 h-1.5 overflow-hidden bg-ink" role="meter" aria-label="Zone damage" aria-valuemin={0} aria-valuemax={DAMAGE_CAP} aria-valuenow={damage}>
+          <motion.div
+            className="h-full"
+            style={{ background: 'linear-gradient(90deg, #f59e0b, #f43f5e)' }}
+            initial={false}
+            animate={{ width: `${Math.max(6, zone * 100)}%` }}
+            transition={{ duration: 0.6 }}
+          />
+        </div>
+      </div>
+      <div className="text-right leading-none">
+        <div className="font-mono text-xl font-black tabular-nums text-accent">{mine?.score ?? 0}</div>
+        <div className="mt-0.5 text-[9px] font-bold uppercase tracking-widest text-muted">
+          {mine?.streak >= 2 ? <span className="text-warn">🔥 ×{mine.streak}</span> : 'Points'}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** A screen-edge flash as the outcome lands: green for a hit, red for taking damage. */
+function HitFlash({ correct }) {
+  const reduce = useReducedMotion();
+  if (reduce) return null;
+  const color = correct ? '34,197,94' : '244,63,94';
+  return (
+    <motion.div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 z-40"
+      style={{ boxShadow: `inset 0 0 120px 30px rgba(${color},0.55)` }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: [0, 1, 0] }}
+      transition={{ delay: STAGE.outcome, duration: 0.7, times: [0, 0.25, 1] }}
+    />
+  );
+}
+
+function StreakBurst({ streak }) {
+  return (
+    <motion.div
+      aria-hidden
+      className="pointer-events-none fixed inset-x-0 top-1/3 z-40 text-center"
+      initial={{ opacity: 0, scale: 2.2 }}
+      animate={{ opacity: [0, 1, 1, 0], scale: [2.2, 1, 1, 0.9] }}
+      transition={{ delay: STAGE.outcome + 0.1, duration: 1.4, times: [0, 0.2, 0.75, 1] }}
+    >
+      <span className="text-5xl font-black uppercase italic tracking-wider text-warn" style={{ textShadow: '0 0 24px rgba(245,158,11,.7)' }}>
+        🔥 Streak ×{streak}
+      </span>
+    </motion.div>
+  );
+}
+
+/** Shown once when you're knocked out; dismissing leaves you spectating. */
+function EliminatedBanner({ placement, total, notes }) {
+  const [open, setOpen] = useState(true);
+  const reduce = useReducedMotion();
+  const right = notes.filter((n) => n.correct).length;
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          role="dialog"
+          aria-label="Eliminated"
+          className="fixed inset-0 z-50 grid place-items-center bg-ink/80 px-6 backdrop-blur-sm"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, transition: { delay: reduce ? 0 : STAGE.eliminations + 0.5 } }}
+          exit={{ opacity: 0 }}
+        >
+          <div className="w-full max-w-sm text-center">
+            <motion.p
+              initial={reduce ? false : { scale: 2, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1, transition: { delay: STAGE.eliminations + 0.6 } }}
+              className="text-4xl font-black uppercase italic tracking-wider text-danger"
+              style={{ textShadow: '0 0 24px rgba(244,63,94,.6)' }}
+            >
+              Eliminated
+            </motion.p>
+            <p className="mt-2 font-mono text-5xl font-black">
+              #{placement}
+              <span className="text-lg text-muted"> / {total}</span>
+            </p>
+            <p className="mt-3 text-sm text-muted">
+              {right} of {notes.length} answered right. Every question is waiting in your <b className="text-fg">Battle Notes</b> at the
+              end, with the answer and why.
+            </p>
+            <button type="button" onClick={() => setOpen(false)} className="clip-corner-sm mt-6 w-full border border-line bg-panel py-3 font-bold uppercase">
+              Spectate
+            </button>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
