@@ -25,6 +25,7 @@ export const SERVER_EVENTS = Object.freeze({
   PLAYER_CONNECTION: 'player:connection',
   MATCH_STATE: 'match:state', // full resumable snapshot, on rejoin only
   MATCH_END: 'match:end',
+  PROFILE_UPDATE: 'profile:update', // your own profile: on connect and after every match
   ERROR: 'error',
 });
 
@@ -53,6 +54,7 @@ export const ERROR_CODES = Object.freeze({
   LEVEL_TOO_LOW: 'LEVEL_TOO_LOW',
   ARENA_UNAVAILABLE: 'ARENA_UNAVAILABLE',
   MODE_UNAVAILABLE: 'MODE_UNAVAILABLE',
+  CHARACTER_LOCKED: 'CHARACTER_LOCKED',
   INTERNAL: 'INTERNAL',
 });
 
@@ -74,5 +76,6 @@ export const ERROR_MESSAGES = Object.freeze({
   LEVEL_TOO_LOW: 'Ranked play unlocks at level 5.',
   ARENA_UNAVAILABLE: 'That arena is not open yet.',
   MODE_UNAVAILABLE: 'That mode is not open yet.',
+  CHARACTER_LOCKED: 'That character unlocks at a higher level.',
   INTERNAL: 'Something went wrong on our side.',
 });

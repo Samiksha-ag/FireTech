@@ -1,4 +1,4 @@
-import { START_HP, START_RATING } from '@firetech/shared/constants';
+import { START_HP, START_RATING, DEFAULT_CHARACTER_ID } from '@firetech/shared/constants';
 
 /**
  * One participant. Plain data so the whole match can be snapshotted as JSON.
@@ -11,6 +11,7 @@ export function createMatchPlayer({
   rankedMatches = 0,
   isBot = false,
   bot = null,
+  characterId = DEFAULT_CHARACTER_ID,
 }) {
   if (!uid) throw new TypeError('A match player needs a uid');
   return {
@@ -20,6 +21,7 @@ export function createMatchPlayer({
     rankedMatches,
     isBot,
     bot,
+    characterId,
     hp: START_HP,
     score: 0,
     streak: 0,
@@ -41,6 +43,8 @@ export function publicPlayer(p, answered = false) {
     uid: p.uid,
     username: p.username,
     isBot: p.isBot,
+    characterId: p.characterId,
+    rating: p.rating,
     hp: p.hp,
     score: p.score,
     streak: p.streak,

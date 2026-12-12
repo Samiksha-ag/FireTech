@@ -1,13 +1,19 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ARENAS, DIFFICULTIES, MATCHMAKING } from '@firetech/shared/constants';
+import { ARENAS, DIFFICULTIES, MATCHMAKING, DEFAULT_CHARACTER_ID } from '@firetech/shared/constants';
+import ProfileCard from './ProfileCard.jsx';
+import CharacterPicker from './CharacterPicker.jsx';
+import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import { useNow } from '../../lib/useNow.js';
 
 const OPEN_PHASE = 1;
 
-export default function HomeScreen({ me, screen, queue, lastQueue, onQueue, onLeaveQueue, onSignOut }) {
+export default function HomeScreen({ me, profile, screen, queue, lastQueue, onQueue, onLeaveQueue, onSignOut }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
   const [difficulty, setDifficulty] = useState(lastQueue?.difficulty ?? 'easy');
+  const [picked, setPicked] = useState(lastQueue?.characterId ?? null);
+  const characterId = picked ?? profile?.characterId ?? DEFAULT_CHARACTER_ID;
+  const level = profile?.level.level ?? 1;
   const searching = screen === 'queue';
 
   return (
@@ -16,21 +22,21 @@ export default function HomeScreen({ me, screen, queue, lastQueue, onQueue, onLe
         <h1 className="text-2xl font-black uppercase tracking-wider">
           Fire<span className="text-accent">Tech</span>
         </h1>
-        <div className="text-right">
-          <div className="text-sm font-semibold">{me.username}</div>
-          <div className="font-mono text-[11px] text-muted">
-            UID {me.uid} ·{' '}
-            <button type="button" onClick={onSignOut} className="underline hover:text-fg">
-              switch
-            </button>
-          </div>
-        </div>
+        <button type="button" onClick={onSignOut} className="text-xs text-muted underline hover:text-fg">
+          Switch player
+        </button>
       </header>
 
+      <div className="mt-4">
+        <ProfileCard me={me} profile={profile} characterId={characterId} />
+      </div>
+
       {searching ? (
-        <SearchPanel queue={queue} arena={arena} difficulty={difficulty} onCancel={onLeaveQueue} />
+        <SearchPanel queue={queue} arena={arena} difficulty={difficulty} characterId={characterId} onCancel={onLeaveQueue} />
       ) : (
         <>
+          <CharacterPicker level={level} selected={characterId} onSelect={setPicked} />
+
           <section className="mt-6">
             <h2 className="text-xs font-bold uppercase tracking-widest text-muted">Arena</h2>
             <div className="mt-2 grid grid-cols-2 gap-2">
@@ -83,7 +89,7 @@ export default function HomeScreen({ me, screen, queue, lastQueue, onQueue, onLe
 
           <button
             type="button"
-            onClick={() => onQueue({ arena, difficulty })}
+            onClick={() => onQueue({ arena, difficulty, characterId })}
             className="clip-corner mt-6 w-full bg-accent py-4 text-lg font-black uppercase tracking-wider text-ink active:scale-[0.99]"
           >
             Find match
@@ -94,7 +100,7 @@ export default function HomeScreen({ me, screen, queue, lastQueue, onQueue, onLe
   );
 }
 
-function SearchPanel({ queue, arena, difficulty, onCancel }) {
+function SearchPanel({ queue, arena, difficulty, characterId, onCancel }) {
   const now = useNow(250);
   const elapsed = queue ? queue.elapsedMs + (now - queue.receivedAt) : 0;
   const seconds = Math.floor(elapsed / 1000);
@@ -103,13 +109,21 @@ function SearchPanel({ queue, arena, difficulty, onCancel }) {
 
   return (
     <section className="clip-corner mt-8 border border-line bg-panel p-6 text-center" aria-live="polite">
-      <motion.div
-        className="mx-auto size-16 border-4 border-line border-t-accent"
-        style={{ borderRadius: '50%' }}
-        animate={{ rotate: 360 }}
-        transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
-        aria-hidden
-      />
+      <div className="relative mx-auto grid size-28 place-items-center" aria-hidden>
+        {[0, 0.6, 1.2].map((delay) => (
+          <motion.span
+            key={delay}
+            className="absolute inset-0 border-2 border-accent"
+            style={{ borderRadius: '50%' }}
+            initial={{ scale: 0.6, opacity: 0.8 }}
+            animate={{ scale: 1.25, opacity: 0 }}
+            transition={{ repeat: Infinity, duration: 1.8, delay, ease: 'easeOut' }}
+          />
+        ))}
+        <div className="overflow-hidden" style={{ borderRadius: '50%' }}>
+          <CharacterAvatar characterId={characterId} size={80} />
+        </div>
+      </div>
       <h2 className="mt-5 text-xl font-black uppercase tracking-wider">Searching</h2>
       <p className="mt-1 text-sm capitalize text-muted">
         {ARENAS.find((a) => a.id === arena)?.name} · {difficulty}

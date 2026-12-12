@@ -56,7 +56,8 @@ client/src/
   realtime/                  socket.js (one connection), matchReducer.js (pure: server events → UI state),
                              useMatchState.js (wires the two; auto-ready, auto-rejoin)
   features/                  auth (dev sign-in), home (arena/difficulty + search), arena, results
-  components/                CountdownRing, HPBar (with lag bar), OptionCard, PlayerTile
+  components/                CharacterAvatar (SVG neon portraits), RankBadge (SVG insignia), CountdownRing,
+                             HPBar (with lag bar), OptionCard, PlayerTile
 client/tests/                reducer tests: clock offset, lock-in, rejoin rebuild, errors
 ```
 
@@ -78,6 +79,10 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 - **An arena opens when the bank can fill its ramp.** There's no phase flag: once content exists for every difficulty a queue needs, the arena is playable.
 - **Errors for match actions after the match is gone return `MATCH_OVER`**. Acting in someone else's match returns `NOT_A_PARTICIPANT`.
 - **Only the last tab closing counts as a disconnect.** Each socket joins `user:{uid}`, so every tab gets the player's events.
+- **Characters are cosmetic only.** There are 8 original characters (`CHARACTERS` in `shared/constants/catalogue.js`). Kernel, Cipher, Pixel and Vector are available from the start; Lambda, Glitch, Quanta and Nibble unlock at levels 5, 10, 15 and 20. No abilities or stats, per the PRD's "coins never buy an edge" rule. The character is chosen with `queue:join { characterId }`; the server checks the unlock level and remembers the choice.
+- **Rank badges** are drawn client-side from rating with the same `rankFor` the server uses (moved to `shared/constants/progression.js`). The insignia grows with the tier: shield → winged shield → gem → winged gem → star → crowned star.
+- **New event `profile:update`** (your own profile, sent to your user room on connect and after every match). It carries rank and level progress. It stands in for `GET /me` until REST exists.
+- **Public player data now includes `rating` and `characterId`**, so everyone's rank badge and character show in the lineup and arena.
 - **`clientSentAt` is validated but not stored yet.** It's for the cheat-detection log, which doesn't exist yet.
 
 ## Next

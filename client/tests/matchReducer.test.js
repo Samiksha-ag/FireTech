@@ -110,6 +110,15 @@ describe('match reducer', () => {
     assert.equal(stale.match, null);
   });
 
+  test('the profile at match start is kept, so the result screen can show what changed', () => {
+    const before = { level: { level: 4 }, rating: 1200 };
+    const after = { level: { level: 5 }, rating: 1200 };
+    const s = run(initialState(me), ev('profile:update', before), found, ev('profile:update', after));
+    assert.equal(s.profileAtStart.level.level, 4);
+    assert.equal(s.profile.level.level, 5);
+    assert.equal(s.players[0].characterId, undefined, 'roster fields pass through as sent');
+  });
+
   test('queue status never pulls a player out of a live match', () => {
     const s = run(initialState(me), found, ev('queue:status', { position: 1, elapsedMs: 0, searchWidth: 100 }));
     assert.equal(s.screen, 'match');

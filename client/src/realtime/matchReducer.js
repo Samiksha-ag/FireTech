@@ -22,6 +22,8 @@ export function initialState(me) {
     feed: [], // eliminations, newest last
     end: null,
     toast: null,
+    profile: null, // profile:update — rank, level, character
+    profileAtStart: null, // the profile when the match began, to show what changed
   };
 }
 
@@ -42,6 +44,9 @@ export function matchReducer(state, action) {
     case 'conn:failed':
       return { ...state, connection: 'failed', toast: { code: 'CONNECT', message: payload.message } };
 
+    case S.PROFILE_UPDATE:
+      return { ...state, profile: payload };
+
     // --------------------------------------------------------------- queue
     case 'local:queue':
       return { ...state, screen: 'queue', lastQueue: payload, queue: null, toast: null };
@@ -55,6 +60,7 @@ export function matchReducer(state, action) {
     case S.MATCH_FOUND:
       return {
         ...state,
+        profileAtStart: state.profile,
         screen: 'match',
         queue: null,
         match: {

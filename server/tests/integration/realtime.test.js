@@ -62,6 +62,8 @@ describe('a full match over real sockets', () => {
     assert.equal(benEnd.you.placement, 1);
     assert.ok(anaEnd.you.placement > 1);
     assert.equal(benEnd.you.ratingAfter, benEnd.you.ratingBefore, 'bot matches never move rating');
+    const benProfileUpdate = await ben.inbox.waitFor(S.PROFILE_UPDATE, (p) => p.xp > 0);
+    assert.equal(benProfileUpdate.xp, benEnd.you.xp, 'the fresh profile arrives right after the match');
 
     for (const p of humans) {
       const leaked = p.inbox.all.filter((e) => Object.values(INTERNAL_EVENTS).includes(e.type));
@@ -76,6 +78,41 @@ describe('a full match over real sockets', () => {
     assert.equal(benProfile.wins, 1);
     assert.ok(benProfile.xp > 0);
     assert.equal(h.app.service.liveMatches, 0);
+  });
+});
+
+describe('characters, ranks and profiles', () => {
+  test('a player gets their profile on connect, with rank and level progress', async () => {
+    const p = await h.player('100000031', 'lena');
+    const profile = await p.inbox.waitFor(S.PROFILE_UPDATE);
+    assert.equal(profile.uid, p.uid);
+    assert.equal(profile.characterId, 'kernel');
+    assert.equal(profile.rank.label, 'Silver I', 'everyone starts at 1200');
+    assert.equal(profile.rank.to, 1250, 'next division boundary is Gold III');
+    assert.equal(profile.level.level, 1);
+    assert.equal(profile.blocked, undefined, 'internal fields stay on the server');
+  });
+
+  test('a chosen character rides into the match roster; locked characters are refused', async () => {
+    const a = await h.player('100000032', 'mira');
+    const b = await h.player('100000033', 'noor');
+
+    a.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy', characterId: 'nibble' });
+    assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'CHARACTER_LOCKED', 'Nibble unlocks at level 20');
+
+    a.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy', characterId: 'pixel' });
+    b.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy', characterId: 'cipher' });
+    await Promise.all([a, b].map((p) => p.inbox.waitFor(S.QUEUE_STATUS)));
+    h.clock.advance(20_000);
+    h.app.service.tickQueues();
+
+    const found = await a.inbox.waitFor(S.MATCH_FOUND);
+    const byUid = Object.fromEntries(found.players.map((p) => [p.uid, p]));
+    assert.equal(byUid[a.uid].characterId, 'pixel');
+    assert.equal(byUid[b.uid].characterId, 'cipher');
+    assert.equal(byUid[a.uid].rating, 1200);
+    for (const bot of found.players.filter((p) => p.isBot)) assert.ok(bot.characterId, 'bots get a character too');
+    assert.equal(h.profiles.get(a.uid).characterId, 'pixel', 'the choice is remembered');
   });
 });
 

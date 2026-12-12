@@ -3,7 +3,7 @@
 // through the `out` port (realtime/emitters.js) and to storage only through
 // `persistence` and `profiles`.
 import { randomUUID } from 'node:crypto';
-import { MODES, RANKED_MIN_LEVEL, matchFormatFor } from '@firetech/shared/constants';
+import { MODES, RANKED_MIN_LEVEL, CHARACTERS, characterById, matchFormatFor } from '@firetech/shared/constants';
 import { SERVER_EVENTS as S, INTERNAL_EVENTS as I, ERROR_CODES as ERR } from '@firetech/shared/events';
 import { Match } from '../game/Match.js';
 import { MatchRegistry } from '../game/MatchRegistry.js';
@@ -77,16 +77,21 @@ export class MatchService {
 
   connected(identity) {
     this.profiles.ensure(identity);
+    this.#sendProfile(identity.uid);
     return this.matchIdFor(identity.uid);
   }
 
-  joinQueue(uid, { mode, arena, difficulty, ranked, partyId }) {
+  joinQueue(uid, { mode, arena, difficulty, ranked, partyId, characterId }) {
     if (mode !== MODES.SOLO || partyId) return ERR.MODE_UNAVAILABLE;
     if (!this.questionBank.supports(arena, difficulty)) return ERR.ARENA_UNAVAILABLE;
     if (this.matchIdFor(uid)) return ERR.ALREADY_IN_MATCH;
     if (this.#queued.has(uid)) return ERR.ALREADY_QUEUED;
     const profile = this.profiles.get(uid);
     if (ranked && profile.level < RANKED_MIN_LEVEL) return ERR.LEVEL_TOO_LOW;
+    if (characterId) {
+      if (characterById(characterId).unlockLevel > profile.level) return ERR.CHARACTER_LOCKED;
+      this.profiles.setCharacter(uid, characterId);
+    }
 
     const now = this.clock.now();
     const key = queueKey({ mode, arena, difficulty, ranked });
@@ -181,6 +186,11 @@ export class MatchService {
 
   // -------------------------------------------------------------- private
 
+  #sendProfile(uid) {
+    const view = this.profiles.view(uid);
+    if (view) this.out.toUser(uid, S.PROFILE_UPDATE, view);
+  }
+
   #ownMatch(uid, matchId) {
     const current = this.matchIdFor(uid);
     if (!current) return ERR.MATCH_OVER;
@@ -199,15 +209,28 @@ export class MatchService {
     });
     const botRating = Math.round(humans.reduce((sum, h) => sum + h.rating, 0) / humans.length);
     const players = [
-      ...humans.map((h) => ({ uid: h.uid, username: h.username, rating: h.rating, rankedMatches: h.rankedMatches })),
+      ...humans.map((h) => ({
+        uid: h.uid,
+        username: h.username,
+        rating: h.rating,
+        rankedMatches: h.rankedMatches,
+        characterId: h.characterId,
+      })),
       ...botUids.map((uid, i) => ({
         ...createBotPlayer({ uid, plan, rng: this.rng, rating: botRating }),
         username: `Bot ${i + 1}`,
+        characterId: CHARACTERS[Math.floor(this.rng() * CHARACTERS.length)].id,
       })),
     ];
     const match = this.#registry.add(new Match({ id: randomUUID(), mode, arena, difficulty, ranked, players, plan }));
 
-    const roster = players.map((p) => ({ uid: p.uid, username: p.username, isBot: Boolean(p.isBot) }));
+    const roster = players.map((p) => ({
+      uid: p.uid,
+      username: p.username,
+      isBot: Boolean(p.isBot),
+      characterId: p.characterId,
+      rating: p.rating,
+    }));
     for (const h of humans) {
       this.#queued.delete(h.uid);
       this.out.joinMatch(h.uid, match.id);
@@ -233,6 +256,7 @@ export class MatchService {
       } else if (e.type === I.MATCH_FINISHED) {
         const { summary } = e.payload;
         this.profiles.applyMatchSummary(summary);
+        for (const p of summary.players) if (!p.isBot) this.#sendProfile(p.uid);
         this.#write(matchId, () => this.persistence.saveMatchSummary(summary));
         this.#write(matchId, () => this.persistence.deleteSnapshot(matchId), { last: true });
         this.out.closeMatch(matchId);

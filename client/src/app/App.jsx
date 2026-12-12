@@ -31,6 +31,7 @@ function Game({ identity, onSignOut }) {
       {(screen === 'home' || screen === 'queue') && (
         <HomeScreen
           me={state.me}
+          profile={state.profile}
           screen={screen}
           queue={state.queue}
           lastQueue={state.lastQueue}
@@ -44,6 +45,9 @@ function Game({ identity, onSignOut }) {
         <ResultScreen
           me={state.me}
           end={state.end}
+          characterId={state.players.find((p) => p.uid === state.me.uid)?.characterId ?? state.profile?.characterId}
+          profile={state.profile}
+          profileAtStart={state.profileAtStart}
           onHome={actions.goHome}
           onPlayAgain={() => {
             actions.goHome();

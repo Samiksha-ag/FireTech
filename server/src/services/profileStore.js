@@ -1,6 +1,6 @@
 // In-memory stand-in for the `profiles` collection, with the same shape the
 // repository will have. Replaced by repos/profiles.js when Atlas is wired in.
-import { START_RATING } from '@firetech/shared/constants';
+import { START_RATING, DEFAULT_CHARACTER_ID, rankProgress, levelProgress } from '@firetech/shared/constants';
 import { levelForXp } from '../game/rating.js';
 
 export class MemoryProfileStore {
@@ -18,6 +18,7 @@ export class MemoryProfileStore {
         rankedMatches: 0,
         matchesPlayed: 0,
         wins: 0,
+        characterId: DEFAULT_CHARACTER_ID,
         blocked: [],
       });
     }
@@ -27,6 +28,29 @@ export class MemoryProfileStore {
   get(uid) {
     const p = this.#profiles.get(uid);
     return p ? structuredClone(p) : null;
+  }
+
+  setCharacter(uid, characterId) {
+    const p = this.#profiles.get(uid);
+    if (p) p.characterId = characterId;
+  }
+
+  /** What the player sees about themselves. Never includes block lists or internal fields. */
+  view(uid) {
+    const p = this.#profiles.get(uid);
+    if (!p) return null;
+    return {
+      uid: p.uid,
+      username: p.username,
+      characterId: p.characterId,
+      level: levelProgress(p.xp),
+      xp: p.xp,
+      coins: p.coins,
+      rating: p.rating,
+      rank: rankProgress(p.rating),
+      matchesPlayed: p.matchesPlayed,
+      wins: p.wins,
+    };
   }
 
   /** One aggregated update per player per match — never per answer. */

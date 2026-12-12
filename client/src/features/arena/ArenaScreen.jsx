@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ARENAS } from '@firetech/shared/constants';
+import { ARENAS, characterById } from '@firetech/shared/constants';
+import CharacterAvatar from '../../components/CharacterAvatar.jsx';
+import RankBadge from '../../components/RankBadge.jsx';
 import CountdownRing from '../../components/CountdownRing.jsx';
 import OptionCard from '../../components/OptionCard.jsx';
 import PlayerTile from '../../components/PlayerTile.jsx';
@@ -39,7 +41,7 @@ export default function ArenaScreen({ state, actions }) {
       )}
 
       <div className="mt-3 flex-1">
-        {match.phase === 'LOBBY' && <Lobby match={match} players={players} />}
+        {match.phase === 'LOBBY' && <Lobby match={match} players={players} me={me} />}
         {match.phase === 'COUNTDOWN' && <Countdown endsAt={match.phaseEndsAt} resuming={Boolean(round)} />}
         {/* Spectators don't get new questions; they still see the round that knocked them out. */}
         {(match.phase === 'ROUND_ACTIVE' || resolving) && round && (!spectating || reveal?.you) && (
@@ -71,16 +73,46 @@ export default function ArenaScreen({ state, actions }) {
   );
 }
 
-function Lobby({ match, players }) {
+/** The lineup: every fighter's card drops in, one after another. */
+function Lobby({ match, players, me }) {
+  const reduce = useReducedMotion();
   const arena = ARENAS.find((a) => a.id === match.arena)?.name;
   return (
-    <section className="clip-corner border border-line bg-panel p-6 text-center">
+    <section className="text-center">
       <p className="text-xs font-bold uppercase tracking-widest text-accent">Match found</p>
-      <h2 className="mt-2 text-2xl font-black uppercase tracking-wider">{arena}</h2>
-      <p className="mt-1 text-sm capitalize text-muted">
+      <h2 className="mt-1 text-2xl font-black uppercase tracking-wider">{arena}</h2>
+      <p className="mt-0.5 text-sm capitalize text-muted">
         {match.difficulty} · {players.length} players · {players.filter((p) => p.isBot).length} bots
       </p>
-      <p className="mt-5 text-sm text-muted">Waiting for everyone to load in…</p>
+      <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {players.map((p, i) => {
+          const c = characterById(p.characterId);
+          const isMe = p.uid === me.uid;
+          return (
+            <motion.div
+              key={p.uid}
+              initial={reduce ? false : { opacity: 0, y: -24, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ delay: i * 0.12, type: 'spring', stiffness: 380, damping: 26 }}
+              className="clip-corner relative overflow-hidden border-2 bg-panel"
+              style={{ borderColor: isMe ? c.primary : 'var(--color-line)', boxShadow: isMe ? `0 0 18px ${c.primary}55` : undefined }}
+            >
+              <CharacterAvatar characterId={p.characterId} size={160} className="block h-auto w-full" />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/85 to-transparent px-2 pb-1.5 pt-6 text-left">
+                <div className="truncate text-sm font-black uppercase">
+                  {p.username}
+                  {isMe && <span style={{ color: c.primary }}> ★</span>}
+                </div>
+                <div className="flex items-center gap-1 text-[10px] text-muted">
+                  {p.rating != null && <RankBadge rating={p.rating} size={14} />}
+                  <span className="truncate">{p.isBot ? 'BOT · ' : ''}{c.name}</span>
+                </div>
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+      <p className="mt-4 text-sm text-muted">Waiting for everyone to load in…</p>
     </section>
   );
 }

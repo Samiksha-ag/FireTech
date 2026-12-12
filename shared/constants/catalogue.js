@@ -23,3 +23,26 @@ export const QUESTION_FORMATS = Object.freeze([
   'puzzle',
   'team-challenge',
 ]);
+
+/**
+ * Playable characters. Cosmetic only — no abilities, no stat changes — so a
+ * character can never decide a ranked match. Later characters unlock by level;
+ * the coin shop (Phase 4) adds outfits on top.
+ * `gear` selects the portrait silhouette; colours drive the neon rim and visor.
+ */
+export const CHARACTERS = Object.freeze([
+  { id: 'kernel', name: 'Kernel', title: 'The root process', unlockLevel: 1, gear: 'helmet', glyph: '{ }', primary: '#22d3ee', secondary: '#0e7490' },
+  { id: 'cipher', name: 'Cipher', title: 'No lock stays shut', unlockLevel: 1, gear: 'hood', glyph: '#', primary: '#a3e635', secondary: '#3f6212' },
+  { id: 'pixel', name: 'Pixel', title: 'Frontend sharpshooter', unlockLevel: 1, gear: 'headset', glyph: '</>', primary: '#f472b6', secondary: '#9d174d' },
+  { id: 'vector', name: 'Vector', title: 'Always takes the shortest path', unlockLevel: 1, gear: 'cap', glyph: '→', primary: '#fb923c', secondary: '#9a3412' },
+  { id: 'lambda', name: 'Lambda', title: 'Pure function, zero side effects', unlockLevel: 5, gear: 'visor', glyph: 'λ', primary: '#a78bfa', secondary: '#5b21b6' },
+  { id: 'glitch', name: 'Glitch', title: 'Found the bug before you did', unlockLevel: 10, gear: 'mohawk', glyph: '!?', primary: '#f43f5e', secondary: '#9f1239' },
+  { id: 'quanta', name: 'Quanta', title: 'Right and wrong until observed', unlockLevel: 15, gear: 'halo', glyph: 'ψ', primary: '#38bdf8', secondary: '#075985' },
+  { id: 'nibble', name: 'Nibble', title: 'Four bits of pure chaos', unlockLevel: 20, gear: 'antenna', glyph: '01', primary: '#facc15', secondary: '#854d0e' },
+]);
+
+export const DEFAULT_CHARACTER_ID = 'kernel';
+
+export function characterById(id) {
+  return CHARACTERS.find((c) => c.id === id) ?? CHARACTERS.find((c) => c.id === DEFAULT_CHARACTER_ID);
+}

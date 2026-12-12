@@ -1,6 +1,12 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+import { CHARACTERS, characterById } from '@firetech/shared/constants';
+import CharacterAvatar from '../../components/CharacterAvatar.jsx';
+import RankBadge from '../../components/RankBadge.jsx';
+import { Bar } from '../home/ProfileCard.jsx';
 
-export default function ResultScreen({ me, end, onPlayAgain, onHome }) {
+export default function ResultScreen({ me, end, characterId, profile, profileAtStart, onPlayAgain, onHome }) {
+  const reduce = useReducedMotion();
+
   if (end.void) {
     return (
       <main className="mx-auto max-w-md px-4 pt-16 text-center">
@@ -13,44 +19,111 @@ export default function ResultScreen({ me, end, onPlayAgain, onHome }) {
     );
   }
 
+  const c = characterById(characterId);
   const { you, placements } = end;
   const won = you.placement === 1;
   const ratingDelta = you.ratingAfter - you.ratingBefore;
+  const levelBefore = profileAtStart?.level.level ?? null;
+  const levelNow = profile?.level.level ?? null;
+  const levelledUp = levelBefore !== null && levelNow !== null && levelNow > levelBefore;
+  const unlocked = levelledUp ? CHARACTERS.filter((x) => x.unlockLevel > levelBefore && x.unlockLevel <= levelNow) : [];
 
   return (
-    <main className="mx-auto max-w-md px-4 pb-10 pt-10">
-      <motion.section
-        initial={{ opacity: 0, scale: 0.92 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.35 }}
-        className="text-center"
+    <main className="mx-auto max-w-md px-4 pb-10 pt-6">
+      <section
+        className="clip-corner relative overflow-hidden border-2 text-center"
+        style={{
+          borderColor: won ? c.primary : 'var(--color-line)',
+          background: `radial-gradient(circle at 50% 35%, ${c.primary}${won ? '44' : '22'}, transparent 65%), var(--color-panel)`,
+        }}
       >
-        <p className="text-xs font-bold uppercase tracking-widest text-muted">{won ? 'Last one standing' : 'Match over'}</p>
-        <h1 className={`mt-1 text-5xl font-black uppercase tracking-wider ${won ? 'text-accent' : ''}`}>
-          {won ? 'Victory' : `#${you.placement}`}
-        </h1>
-        <p className="mt-1 text-sm text-muted">of {placements.length}</p>
-      </motion.section>
+        <motion.div
+          initial={reduce ? false : { y: 30, opacity: 0, scale: 0.9 }}
+          animate={{ y: 0, opacity: 1, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+          className="mx-auto w-44"
+        >
+          <CharacterAvatar characterId={c.id} size={176} className="block h-auto w-full" />
+        </motion.div>
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/90 to-transparent pb-3 pt-10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.3em]" style={{ color: won ? c.primary : 'var(--color-muted)' }}>
+            {won ? 'Last one standing' : 'Match over'}
+          </p>
+          <motion.h1
+            initial={reduce ? false : { scale: 1.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 0.25, duration: 0.3 }}
+            className="text-5xl font-black uppercase tracking-wider"
+            style={won ? { color: c.primary, textShadow: `0 0 24px ${c.primary}88` } : undefined}
+          >
+            {won ? 'Champion' : `#${you.placement}`}
+          </motion.h1>
+          <p className="text-xs text-muted">
+            {me.username} · {c.name} · placed {you.placement} of {placements.length}
+          </p>
+        </div>
+      </section>
 
-      <dl className="mt-6 grid grid-cols-3 gap-2 text-center">
-        <Stat label="XP" value={`+${you.xp}`} />
-        <Stat label="Coins" value={`+${you.coins}`} />
-        <Stat label="Rating" value={ratingDelta === 0 ? '±0' : ratingDelta > 0 ? `+${ratingDelta}` : `${ratingDelta}`} />
-      </dl>
+      {levelledUp && (
+        <motion.div
+          initial={reduce ? false : { opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.6, type: 'spring' }}
+          className="clip-corner-sm mt-3 border border-accent bg-accent/15 px-3 py-2 text-center"
+          role="status"
+        >
+          <span className="font-black uppercase tracking-widest text-accent">Level up! LV {levelNow}</span>
+          {unlocked.map((u) => (
+            <div key={u.id} className="text-sm">
+              New character unlocked: <b style={{ color: u.primary }}>{u.name}</b>
+            </div>
+          ))}
+        </motion.div>
+      )}
+
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className="clip-corner-sm border border-line bg-panel p-3">
+          <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Rank</div>
+          <div className="mt-1 flex items-center gap-2">
+            <RankBadge rating={you.ratingAfter} size={36} />
+            <div className="min-w-0">
+              <div className="truncate text-sm font-black uppercase">{profile?.rank.label ?? '…'}</div>
+              <div className="font-mono text-xs text-muted">
+                {you.ratingAfter}{' '}
+                <span className={ratingDelta > 0 ? 'text-success' : ratingDelta < 0 ? 'text-danger' : ''}>
+                  ({ratingDelta > 0 ? '+' : ratingDelta < 0 ? '' : '±'}
+                  {ratingDelta})
+                </span>
+              </div>
+            </div>
+          </div>
+          {profile && <Bar fraction={profile.rank.fraction} color="var(--color-warn)" label="Rank progress" delay={0.5} />}
+        </div>
+        <div className="clip-corner-sm border border-line bg-panel p-3">
+          <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Rewards</div>
+          <div className="mt-1 font-mono text-lg font-bold tabular-nums">
+            +{you.xp} <span className="text-xs text-muted">XP</span>
+          </div>
+          <div className="font-mono text-sm tabular-nums">
+            <span className="text-warn">◆</span> +{you.coins}
+          </div>
+          {profile && <Bar fraction={profile.level.fraction} color="var(--color-accent)" label="Level progress" delay={0.7} />}
+        </div>
+      </div>
       {ratingDelta === 0 && <p className="mt-2 text-center text-xs text-muted">Casual and bot matches never change rating.</p>}
 
-      <ol className="mt-6 space-y-1.5">
+      <ol className="mt-4 space-y-1.5">
         {placements.map((p, i) => (
           <motion.li
             key={p.uid}
-            initial={{ opacity: 0, x: -8 }}
+            initial={reduce ? false : { opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.25 + i * 0.05 }}
-            className={`clip-corner-sm flex items-center gap-3 border px-3 py-2 text-sm ${
+            transition={{ delay: 0.4 + i * 0.06 }}
+            className={`clip-corner-sm flex items-center gap-3 border px-3 py-1.5 text-sm ${
               p.uid === me.uid ? 'border-accent bg-accent/10' : 'border-line bg-panel'
             }`}
           >
-            <span className="w-6 font-mono font-bold tabular-nums">#{p.placement}</span>
+            <span className="w-7 font-mono font-bold tabular-nums">#{p.placement}</span>
             <span className="flex-1 truncate font-semibold">
               {p.username}
               {p.isBot && <span className="ml-2 border border-line px-1 text-[10px] uppercase text-muted">bot</span>}
@@ -60,7 +133,7 @@ export default function ResultScreen({ me, end, onPlayAgain, onHome }) {
         ))}
       </ol>
 
-      <div className="mt-8 grid grid-cols-2 gap-2">
+      <div className="mt-6 grid grid-cols-2 gap-2">
         <button type="button" onClick={onHome} className="clip-corner-sm border border-line py-3 font-bold uppercase">
           Home
         </button>
@@ -69,14 +142,5 @@ export default function ResultScreen({ me, end, onPlayAgain, onHome }) {
         </button>
       </div>
     </main>
-  );
-}
-
-function Stat({ label, value }) {
-  return (
-    <div className="clip-corner-sm border border-line bg-panel py-3">
-      <dt className="text-[10px] font-bold uppercase tracking-widest text-muted">{label}</dt>
-      <dd className="mt-0.5 font-mono text-lg font-bold tabular-nums">{value}</dd>
-    </div>
   );
 }

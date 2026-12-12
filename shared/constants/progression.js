@@ -43,3 +43,51 @@ export const COINS_TOURNAMENT_WIN = 200;
 
 export const SEASON_LENGTH_DAYS = 56;
 export const SEASON_SOFT_RESET_FACTOR = 0.6;
+
+// ---------------------------------------------------------------------------
+// Display helpers shared by server and client, so a badge never disagrees
+// with the server's maths.
+
+/** { tier, division, label } — tiers are a display layer over rating. */
+export function rankFor(rating) {
+  let index = 0;
+  for (let i = 0; i < RANK_TIERS.length; i++) if (rating >= RANK_TIERS[i].min) index = i;
+  const tier = RANK_TIERS[index];
+  if (index === RANK_TIERS.length - 1) return { tier: tier.name, tierIndex: index, division: null, label: tier.name };
+  const lower = Number.isFinite(tier.min) ? tier.min : RANK_TIERS[1].min - 3 * DIVISION_WIDTH;
+  const step = Math.min(2, Math.max(0, Math.floor((rating - lower) / DIVISION_WIDTH)));
+  const division = ['III', 'II', 'I'][step];
+  return { tier: tier.name, tierIndex: index, division, label: `${tier.name} ${division}` };
+}
+
+/** Progress through the current division toward the next one. `to` is null at Legend. */
+export function rankProgress(rating) {
+  const rank = rankFor(rating);
+  if (rank.division === null) return { ...rank, from: RANK_TIERS[rank.tierIndex].min, to: null, fraction: 1 };
+  const tier = RANK_TIERS[rank.tierIndex];
+  const lower = Number.isFinite(tier.min) ? tier.min : RANK_TIERS[1].min - 3 * DIVISION_WIDTH;
+  const step = ['III', 'II', 'I'].indexOf(rank.division);
+  const from = lower + step * DIVISION_WIDTH;
+  const to = step < 2 ? from + DIVISION_WIDTH : RANK_TIERS[rank.tierIndex + 1].min;
+  return { ...rank, from, to, fraction: Math.min(1, Math.max(0, (rating - from) / (to - from))) };
+}
+
+/** Cumulative XP needed to reach `level`. */
+export function xpForLevel(level) {
+  return Math.ceil(LEVEL_XP_SCALE * level ** LEVEL_XP_EXPONENT);
+}
+
+export function levelForXp(xp) {
+  let level = Math.max(1, Math.floor((Math.max(0, xp) / LEVEL_XP_SCALE) ** (1 / LEVEL_XP_EXPONENT)));
+  while (xpForLevel(level + 1) <= xp) level++;
+  while (level > 1 && xpForLevel(level) > xp) level--;
+  return level;
+}
+
+/** XP progress inside the current level (level 1 starts at 0 XP). */
+export function levelProgress(xp) {
+  const level = levelForXp(xp);
+  const from = level === 1 ? 0 : xpForLevel(level);
+  const to = xpForLevel(level + 1);
+  return { level, from, to, into: xp - from, needed: to - from, fraction: Math.min(1, (xp - from) / (to - from)) };
+}

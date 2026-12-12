@@ -2,7 +2,7 @@
 // Strict objects: unknown keys are rejected, never silently passed through.
 import { z } from 'zod';
 import { CLIENT_EVENTS as C } from '../events.js';
-import { MODES, DIFFICULTIES, ARENAS, ROUND_CAP } from '../constants/index.js';
+import { MODES, DIFFICULTIES, ARENAS, ROUND_CAP, CHARACTERS } from '../constants/index.js';
 
 const id = z.string().min(1).max(64);
 
@@ -14,6 +14,7 @@ export const CLIENT_SCHEMAS = Object.freeze({
       difficulty: z.enum(DIFFICULTIES),
       ranked: z.boolean().default(false),
       partyId: id.optional(),
+      characterId: z.enum(CHARACTERS.map((ch) => ch.id)).optional(),
     })
     .strict(),
   [C.QUEUE_LEAVE]: z.object({}).strict(),

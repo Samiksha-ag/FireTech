@@ -3,7 +3,6 @@ import {
   K_FACTORS,
   PLACEMENT_MATCHES,
   RANK_TIERS,
-  DIVISION_WIDTH,
   XP_BASE,
   XP_PER_CORRECT,
   XP_PER_PLACE,
@@ -11,8 +10,6 @@ import {
   XP_WIN_BONUS,
   XP_BOT_MATCH_FACTOR,
   XP_MATCH_WINDOW_FACTOR,
-  LEVEL_XP_SCALE,
-  LEVEL_XP_EXPONENT,
   COINS_PER_XP,
   COINS_WIN_BONUS,
   START_RATING,
@@ -54,17 +51,6 @@ export function ratingDeltas(players) {
   return deltas;
 }
 
-export function rankFor(rating) {
-  let index = 0;
-  for (let i = 0; i < RANK_TIERS.length; i++) if (rating >= RANK_TIERS[i].min) index = i;
-  const tier = RANK_TIERS[index];
-  if (index === RANK_TIERS.length - 1) return { tier: tier.name, division: null, label: tier.name };
-  const lower = Number.isFinite(tier.min) ? tier.min : RANK_TIERS[1].min - 3 * DIVISION_WIDTH;
-  const step = Math.min(2, Math.max(0, Math.floor((rating - lower) / DIVISION_WIDTH)));
-  const division = ['III', 'II', 'I'][step];
-  return { tier: tier.name, division, label: `${tier.name} ${division}` };
-}
-
 /** Lowest rating of the tier that `rating` sits in. Bronze has no floor. */
 export function tierFloor(rating) {
   let floor = -Infinity;
@@ -96,14 +82,5 @@ export function coinsForMatch({ xp, placement }) {
   return Math.floor(xp * COINS_PER_XP) + (placement === 1 ? COINS_WIN_BONUS : 0);
 }
 
-/** Cumulative XP needed to reach `level`. */
-export function xpForLevel(level) {
-  return Math.ceil(LEVEL_XP_SCALE * level ** LEVEL_XP_EXPONENT);
-}
-
-export function levelForXp(xp) {
-  let level = Math.max(1, Math.floor((Math.max(0, xp) / LEVEL_XP_SCALE) ** (1 / LEVEL_XP_EXPONENT)));
-  while (xpForLevel(level + 1) <= xp) level++;
-  while (level > 1 && xpForLevel(level) > xp) level--;
-  return level;
-}
+// Moved to shared so the client draws exactly what the server computes.
+export { rankFor, rankProgress, xpForLevel, levelForXp, levelProgress } from '@firetech/shared/constants';

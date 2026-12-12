@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion';
+import CharacterAvatar from './CharacterAvatar.jsx';
+import RankBadge from './RankBadge.jsx';
 import HPBar from './HPBar.jsx';
 
-/** Presence: avatar, HP, and whether they've answered — never what they answered. */
+/** Presence: character, rank, HP, and whether they've answered — never what they answered. */
 export default function PlayerTile({ player, isMe, revealDelay = 0 }) {
   const out = !player.alive;
   return (
@@ -9,37 +11,35 @@ export default function PlayerTile({ player, isMe, revealDelay = 0 }) {
       layout
       animate={{ opacity: out ? 0.4 : 1, filter: out ? 'grayscale(1)' : 'grayscale(0)' }}
       transition={{ duration: 0.4, delay: out ? revealDelay + 0.6 : 0 }}
-      className={`clip-corner-sm min-w-0 border bg-panel px-2 py-1.5 ${isMe ? 'border-accent/70' : 'border-line'}`}
+      className={`clip-corner-sm min-w-0 border bg-panel py-1 pl-1 pr-2 ${isMe ? 'border-accent/70' : 'border-line'}`}
     >
       <div className="flex items-center gap-1.5">
-        <span
-          aria-hidden
-          className={`grid size-6 shrink-0 place-items-center text-[11px] font-black uppercase ${isMe ? 'bg-accent text-ink' : 'bg-panel-2 text-muted'}`}
-        >
-          {player.isBot ? '⚙' : player.username.slice(0, 2)}
-        </span>
-        <span className="min-w-0 flex-1 truncate text-xs font-semibold">
-          {player.username}
-          {isMe && <span className="text-accent"> (you)</span>}
-        </span>
-        <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide">
-          {player.isBot && <span className="border border-line px-1 text-muted">bot</span>}
-          {!player.connected && !out && (
-            <span className="text-warn" title="Reconnecting">
-              ⚠<span className="sr-only">disconnected</span>
+        <CharacterAvatar characterId={player.characterId} size={30} className="shrink-0" />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-1">
+            <span className="min-w-0 flex-1 truncate text-xs font-semibold">
+              {player.username}
+              {isMe && <span className="text-accent"> (you)</span>}
             </span>
-          )}
-          {player.answered && !out && (
-            <span className="text-accent" title="Answered">
-              ●<span className="sr-only">answered</span>
-            </span>
-          )}
-          {out && <span className="text-muted">#{player.placement}</span>}
-        </span>
-      </div>
-      <div className="mt-1.5 flex items-center gap-1.5">
-        <HPBar hp={player.hp} own={isMe} delay={revealDelay} thin />
-        <span className="w-7 text-right font-mono text-[11px] tabular-nums text-muted">{player.hp}</span>
+            {player.isBot && <span className="border border-line px-1 text-[9px] font-bold uppercase text-muted">bot</span>}
+            {!player.connected && !out && (
+              <span className="text-[11px] text-warn" title="Reconnecting">
+                ⚠<span className="sr-only">disconnected</span>
+              </span>
+            )}
+            {player.answered && !out && (
+              <span className="text-[11px] text-accent" title="Answered">
+                ●<span className="sr-only">answered</span>
+              </span>
+            )}
+            {out && <span className="font-mono text-[10px] font-bold text-muted">#{player.placement}</span>}
+          </div>
+          <div className="mt-1 flex items-center gap-1">
+            {player.rating != null && <RankBadge rating={player.rating} size={14} />}
+            <HPBar hp={player.hp} own={isMe} delay={revealDelay} thin />
+            <span className="w-6 text-right font-mono text-[10px] tabular-nums text-muted">{player.hp}</span>
+          </div>
+        </div>
       </div>
     </motion.div>
   );
