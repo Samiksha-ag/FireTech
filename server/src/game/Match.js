@@ -480,7 +480,7 @@ export class Match {
         const q = this.questionFor(p.uid);
         payload.correctOptionId = q.correctOptionId;
         payload.explanation = q.explanation ?? null;
-        payload.topic = q.tags?.find((t) => t !== 'sample') ?? null; // for Battle Notes; sent only after answers lock
+        payload.topic = q.tags?.find((t) => t !== 'sample' && t !== 'generated') ?? null; // for Battle Notes; sent only after answers lock
         payload.you = outcome;
       }
       events.push(event(S.ROUND_RESULT, toPlayer(p.uid), payload));

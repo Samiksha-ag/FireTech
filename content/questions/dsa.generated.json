@@ -1,0 +1,4082 @@
+[
+ {
+  "id": "gen-py-range-sum-b09cf793",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "total = 0\nfor i in range(3, 9):\n    total += i\nprint(total)",
+  "options": [
+   {
+    "id": "a",
+    "text": "33"
+   },
+   {
+    "id": "b",
+    "text": "30"
+   },
+   {
+    "id": "c",
+    "text": "42"
+   },
+   {
+    "id": "d",
+    "text": "25"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "range(3, 9) gives 3, 4, 5, 6, 7, 8. It stops before 9, and those numbers add up to 33."
+ },
+ {
+  "id": "gen-py-alias-d64c2998",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [8, 4, 6, 5, 9]\nb = a[:]\nb.append(30)\nprint(len(a))",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "7"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "a[:] makes a new list, so appending to b leaves a with its original 5 elements."
+ },
+ {
+  "id": "gen-py-find-6317c21c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"python\"\nprint(s.find(\"n\"))",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "-1"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "None"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "find returns the index of the first \"n\", counting from 0. In \"python\" that is index 5."
+ },
+ {
+  "id": "gen-py-slice-e3d4fe76",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [1, 22, 7, 16, 24, 3]\nprint(a[2:5])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[16, 24, 3]"
+   },
+   {
+    "id": "b",
+    "text": "[7, 16, 24]"
+   },
+   {
+    "id": "c",
+    "text": "[16, 24]"
+   },
+   {
+    "id": "d",
+    "text": "[7, 16, 24, 3]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "a[2:5] starts at index 2 and stops just before index 5, so it takes 3 elements: [7, 16, 24]."
+ },
+ {
+  "id": "gen-py-range-sum-c9b353db",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "total = 0\nfor i in range(5, 10):\n    total += i\nprint(total)",
+  "options": [
+   {
+    "id": "a",
+    "text": "45"
+   },
+   {
+    "id": "b",
+    "text": "35"
+   },
+   {
+    "id": "c",
+    "text": "30"
+   },
+   {
+    "id": "d",
+    "text": "26"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "range(5, 10) gives 5, 6, 7, 8, 9. It stops before 10, and those numbers add up to 35."
+ },
+ {
+  "id": "gen-py-alias-d1e58f6b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [5, 6, 2]\nb = a.copy()\nb.append(88)\nprint(len(a))",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "a.copy() makes a new list, so appending to b leaves a with its original 3 elements."
+ },
+ {
+  "id": "gen-py-find-da25c35b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"integer\"\nprint(s.find(\"n\"))",
+  "options": [
+   {
+    "id": "a",
+    "text": "None"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "-1"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "find returns the index of the first \"n\", counting from 0. In \"integer\" that is index 1."
+ },
+ {
+  "id": "gen-py-range-sum-4e20073d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "total = 0\nfor i in range(4, 11):\n    total += i\nprint(total)",
+  "options": [
+   {
+    "id": "a",
+    "text": "49"
+   },
+   {
+    "id": "b",
+    "text": "60"
+   },
+   {
+    "id": "c",
+    "text": "45"
+   },
+   {
+    "id": "d",
+    "text": "39"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "range(4, 11) gives 4, 5, 6, 7, 8, 9, 10. It stops before 11, and those numbers add up to 49."
+ },
+ {
+  "id": "gen-py-alias-eba720b9",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [5, 8, 1, 2]\nb = list(a)\nb.append(67)\nb.append(52)\nprint(len(a))",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "7"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "list(a) makes a new list, so appending to b leaves a with its original 4 elements."
+ },
+ {
+  "id": "gen-py-find-db9faf59",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"python\"\nprint(s.find(\"p\"))",
+  "options": [
+   {
+    "id": "a",
+    "text": "0"
+   },
+   {
+    "id": "b",
+    "text": "-1"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "None"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "find returns the index of the first \"p\", counting from 0. In \"python\" that is index 0."
+ },
+ {
+  "id": "gen-py-slice-282f65d0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [15, 14, 11, 9, 1, 28]\nprint(a[1:3])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[11, 9]"
+   },
+   {
+    "id": "b",
+    "text": "[14, 11]"
+   },
+   {
+    "id": "c",
+    "text": "[11]"
+   },
+   {
+    "id": "d",
+    "text": "[14, 11, 9]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "a[1:3] starts at index 1 and stops just before index 3, so it takes 2 elements: [14, 11]."
+ },
+ {
+  "id": "gen-py-range-sum-49c84179",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "total = 0\nfor i in range(0, 6):\n    total += i\nprint(total)",
+  "options": [
+   {
+    "id": "a",
+    "text": "22"
+   },
+   {
+    "id": "b",
+    "text": "10"
+   },
+   {
+    "id": "c",
+    "text": "15"
+   },
+   {
+    "id": "d",
+    "text": "21"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "range(0, 6) gives 0, 1, 2, 3, 4, 5. It stops before 6, and those numbers add up to 15."
+ },
+ {
+  "id": "gen-py-alias-0ae81862",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [1, 3, 2]\nb = a.copy()\nb.append(17)\nb.append(84)\nprint(len(a))",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "a.copy() makes a new list, so appending to b leaves a with its original 3 elements."
+ },
+ {
+  "id": "gen-py-find-3f3bbb50",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"iterate\"\nprint(s.find(\"t\"))",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "-1"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "find returns the index of the first \"t\", counting from 0. In \"iterate\" that is index 1."
+ },
+ {
+  "id": "gen-py-range-sum-dbab6a5f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "total = 0\nfor i in range(0, 4):\n    total += i\nprint(total)",
+  "options": [
+   {
+    "id": "a",
+    "text": "10"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "11"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "range(0, 4) gives 0, 1, 2, 3. It stops before 4, and those numbers add up to 6."
+ },
+ {
+  "id": "gen-py-alias-568c4a8d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [9, 7, 3, 4]\nb = a[:]\nb.append(34)\nb.append(78)\nprint(len(a))",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "a[:] makes a new list, so appending to b leaves a with its original 4 elements."
+ },
+ {
+  "id": "gen-py-find-d0960b55",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"socket\"\nprint(s.find(\"z\"))",
+  "options": [
+   {
+    "id": "a",
+    "text": "ValueError"
+   },
+   {
+    "id": "b",
+    "text": "-1"
+   },
+   {
+    "id": "c",
+    "text": "None"
+   },
+   {
+    "id": "d",
+    "text": "0"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "\"z\" does not appear in \"socket\", so find returns -1. (s.index() would raise ValueError instead.)"
+ },
+ {
+  "id": "gen-py-alias-97230a8c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [4, 9, 6]\nb = a[:]\nb.append(35)\nprint(len(a))",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "a[:] makes a new list, so appending to b leaves a with its original 3 elements."
+ },
+ {
+  "id": "gen-py-find-9860f533",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"pattern\"\nprint(s.find(\"t\"))",
+  "options": [
+   {
+    "id": "a",
+    "text": "None"
+   },
+   {
+    "id": "b",
+    "text": "-1"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "find returns the index of the first \"t\", counting from 0. In \"pattern\" that is index 2."
+ },
+ {
+  "id": "gen-py-slice-78a57d7c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [9, 10, 25, 7, 26, 23]\nprint(a[0:5])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[9, 10, 25, 7, 26, 23]"
+   },
+   {
+    "id": "b",
+    "text": "[10, 25, 7, 26]"
+   },
+   {
+    "id": "c",
+    "text": "[9, 10, 25, 7, 26]"
+   },
+   {
+    "id": "d",
+    "text": "[10, 25, 7, 26, 23]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "a[0:5] starts at index 0 and stops just before index 5, so it takes 5 elements: [9, 10, 25, 7, 26]."
+ },
+ {
+  "id": "gen-py-range-sum-531ffcbe",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "total = 0\nfor i in range(4, 7):\n    total += i\nprint(total)",
+  "options": [
+   {
+    "id": "a",
+    "text": "11"
+   },
+   {
+    "id": "b",
+    "text": "9"
+   },
+   {
+    "id": "c",
+    "text": "15"
+   },
+   {
+    "id": "d",
+    "text": "22"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "range(4, 7) gives 4, 5, 6. It stops before 7, and those numbers add up to 15."
+ },
+ {
+  "id": "gen-py-alias-18c8f3c0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [1, 6, 3, 7, 8]\nb = a[:]\nb.append(85)\nb.append(55)\nprint(len(a))",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "a[:] makes a new list, so appending to b leaves a with its original 5 elements."
+ },
+ {
+  "id": "gen-py-find-6cb1c94a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"buffer\"\nprint(s.find(\"u\"))",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "None"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "-1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "find returns the index of the first \"u\", counting from 0. In \"buffer\" that is index 1."
+ },
+ {
+  "id": "gen-py-slice-dac3dd31",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [9, 10, 6, 23, 28, 11]\nprint(a[2:4])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[23, 28]"
+   },
+   {
+    "id": "b",
+    "text": "[23]"
+   },
+   {
+    "id": "c",
+    "text": "[6, 23, 28]"
+   },
+   {
+    "id": "d",
+    "text": "[6, 23]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "a[2:4] starts at index 2 and stops just before index 4, so it takes 2 elements: [6, 23]."
+ },
+ {
+  "id": "gen-py-range-sum-e2b526c9",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "total = 0\nfor i in range(1, 5):\n    total += i\nprint(total)",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "15"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "range(1, 5) gives 1, 2, 3, 4. It stops before 5, and those numbers add up to 10."
+ },
+ {
+  "id": "gen-py-alias-20f92286",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [8, 7]\nb = a\nb.append(23)\nb.append(98)\nprint(len(a))",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "b = a does not copy the list. It gives the same list a second name, so appending through b also changes a, and len(a) is 4."
+ },
+ {
+  "id": "gen-py-find-ffc1aaa3",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"binary\"\nprint(s.find(\"b\"))",
+  "options": [
+   {
+    "id": "a",
+    "text": "0"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "None"
+   },
+   {
+    "id": "d",
+    "text": "-1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "find returns the index of the first \"b\", counting from 0. In \"binary\" that is index 0."
+ },
+ {
+  "id": "gen-py-slice-cfbd2030",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [16, 27, 24, 23, 3, 28]\nprint(a[0:4])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[16, 27, 24, 23, 3]"
+   },
+   {
+    "id": "b",
+    "text": "[16, 27, 24, 23]"
+   },
+   {
+    "id": "c",
+    "text": "[27, 24, 23, 3]"
+   },
+   {
+    "id": "d",
+    "text": "[27, 24, 23]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "a[0:4] starts at index 0 and stops just before index 4, so it takes 4 elements: [16, 27, 24, 23]."
+ },
+ {
+  "id": "gen-py-range-sum-f0e97733",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "total = 0\nfor i in range(3, 7):\n    total += i\nprint(total)",
+  "options": [
+   {
+    "id": "a",
+    "text": "12"
+   },
+   {
+    "id": "b",
+    "text": "18"
+   },
+   {
+    "id": "c",
+    "text": "25"
+   },
+   {
+    "id": "d",
+    "text": "15"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "range(3, 7) gives 3, 4, 5, 6. It stops before 7, and those numbers add up to 18."
+ },
+ {
+  "id": "gen-py-alias-31ff337c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [5, 6, 8, 9]\nb = a.copy()\nb.append(54)\nprint(len(a))",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "a.copy() makes a new list, so appending to b leaves a with its original 4 elements."
+ },
+ {
+  "id": "gen-py-find-f7537c21",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"recursion\"\nprint(s.find(\"r\"))",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "-1"
+   },
+   {
+    "id": "d",
+    "text": "0"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "find returns the index of the first \"r\", counting from 0. In \"recursion\" that is index 0."
+ },
+ {
+  "id": "gen-py-slice-acb6519c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [24, 19, 20, 8, 23, 25]\nprint(a[0:3])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[24, 19, 20]"
+   },
+   {
+    "id": "b",
+    "text": "[19, 20, 8]"
+   },
+   {
+    "id": "c",
+    "text": "[19, 20]"
+   },
+   {
+    "id": "d",
+    "text": "[24, 19, 20, 8]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "a[0:3] starts at index 0 and stops just before index 3, so it takes 3 elements: [24, 19, 20]."
+ },
+ {
+  "id": "gen-py-alias-aa5d597a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [2, 5, 6]\nb = list(a)\nb.append(53)\nprint(len(a))",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "list(a) makes a new list, so appending to b leaves a with its original 3 elements."
+ },
+ {
+  "id": "gen-py-find-a7e37fa4",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"buffer\"\nprint(s.find(\"f\"))",
+  "options": [
+   {
+    "id": "a",
+    "text": "-1"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "None"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "find returns the index of the first \"f\", counting from 0. In \"buffer\" that is index 2."
+ },
+ {
+  "id": "gen-py-slice-aecd3e9b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [10, 27, 6, 14, 1, 22]\nprint(a[0:3])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[27, 6, 14]"
+   },
+   {
+    "id": "b",
+    "text": "[10, 27, 6]"
+   },
+   {
+    "id": "c",
+    "text": "[27, 6]"
+   },
+   {
+    "id": "d",
+    "text": "[10, 27, 6, 14]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "a[0:3] starts at index 0 and stops just before index 3, so it takes 3 elements: [10, 27, 6]."
+ },
+ {
+  "id": "gen-py-alias-21a443cf",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [2, 4, 9]\nb = a.copy()\nb.append(22)\nprint(len(a))",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "a.copy() makes a new list, so appending to b leaves a with its original 3 elements."
+ },
+ {
+  "id": "gen-py-find-357b3404",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"python\"\nprint(s.find(\"y\"))",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "None"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "-1"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "find returns the index of the first \"y\", counting from 0. In \"python\" that is index 1."
+ },
+ {
+  "id": "gen-py-slice-32dac8e5",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [21, 9, 6, 10, 27, 28]\nprint(a[0:3])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[9, 6, 10]"
+   },
+   {
+    "id": "b",
+    "text": "[9, 6]"
+   },
+   {
+    "id": "c",
+    "text": "[21, 9, 6, 10]"
+   },
+   {
+    "id": "d",
+    "text": "[21, 9, 6]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "a[0:3] starts at index 0 and stops just before index 3, so it takes 3 elements: [21, 9, 6]."
+ },
+ {
+  "id": "gen-py-range-sum-876be05e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "total = 0\nfor i in range(0, 5):\n    total += i\nprint(total)",
+  "options": [
+   {
+    "id": "a",
+    "text": "10"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "16"
+   },
+   {
+    "id": "d",
+    "text": "15"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "range(0, 5) gives 0, 1, 2, 3, 4. It stops before 5, and those numbers add up to 10."
+ },
+ {
+  "id": "gen-py-alias-eb3491c5",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [8, 1, 4, 6, 3]\nb = a.copy()\nb.append(21)\nprint(len(a))",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "7"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "a.copy() makes a new list, so appending to b leaves a with its original 5 elements."
+ },
+ {
+  "id": "gen-py-slice-step-fabbd647",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"pointer\"\nprint(s[::-3])",
+  "options": [
+   {
+    "id": "a",
+    "text": "pnr"
+   },
+   {
+    "id": "b",
+    "text": "retniop"
+   },
+   {
+    "id": "c",
+    "text": "ei"
+   },
+   {
+    "id": "d",
+    "text": "rnp"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A negative step walks backwards from the last character, 3 at a time: indices 6, 3, 0 give \"rnp\"."
+ },
+ {
+  "id": "gen-py-floordiv-a85469b3",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "print(-22 // 4, -22 % 4)",
+  "options": [
+   {
+    "id": "a",
+    "text": "-5 2"
+   },
+   {
+    "id": "b",
+    "text": "-6 -2"
+   },
+   {
+    "id": "c",
+    "text": "-5 -2"
+   },
+   {
+    "id": "d",
+    "text": "-6 2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "// rounds down, towards negative infinity: -22 / 4 ≈ -5.50, so -22 // 4 = -6. % follows from x == y * (x // y) + x % y, so -22 − 4×(-6) = 2. C, Java and JavaScript truncate towards zero instead, which is why they give a different answer."
+ },
+ {
+  "id": "gen-py-count-dict-f41ebb23",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "counts = {}\nfor ch in \"bookkeeper\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(len(counts))",
+  "options": [
+   {
+    "id": "a",
+    "text": "7"
+   },
+   {
+    "id": "b",
+    "text": "10"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The dictionary gets one key per distinct letter (b, o, k, e, p, r), which makes 6 keys. A repeated letter only raises its count."
+ },
+ {
+  "id": "gen-py-stack-queue-ec197d0b",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\nq = deque()\nq.append(6)\nq.append(25)\nq.append(16)\nq.popleft()\nq.append(14)\nq.popleft()\nprint(q[0], len(q))",
+  "options": [
+   {
+    "id": "a",
+    "text": "14 3"
+   },
+   {
+    "id": "b",
+    "text": "16 3"
+   },
+   {
+    "id": "c",
+    "text": "14 2"
+   },
+   {
+    "id": "d",
+    "text": "16 2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "deque.popleft() removes from the front (first in, first out). Afterwards the queue holds [16, 14], so the front is 16 and the length is 2."
+ },
+ {
+  "id": "gen-py-recursion-5b326dd8",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def f(n):\n    if n <= 1:\n        return 1\n    return 2 * f(n - 1)\n\nprint(f(5))",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "17"
+   },
+   {
+    "id": "c",
+    "text": "32"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Work up from the base case: f(1) = 1, f(2) = 2, f(3) = 4, f(4) = 8, f(5) = 16."
+ },
+ {
+  "id": "gen-py-range-step-c45c87ba",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "out = []\nfor i in range(2, 10, 3):\n    out.append(i)\nprint(out)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[2, 5, 8]"
+   },
+   {
+    "id": "b",
+    "text": "[2, 5, 8, 11]"
+   },
+   {
+    "id": "c",
+    "text": "[5, 8]"
+   },
+   {
+    "id": "d",
+    "text": "[8, 5, 2]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "range(2, 10, 3) starts at 2 and adds 3 each step, stopping before it reaches 10: [2, 5, 8]."
+ },
+ {
+  "id": "gen-py-slice-step-d6e2155e",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"vector\"\nprint(s[::-3])",
+  "options": [
+   {
+    "id": "a",
+    "text": "vt"
+   },
+   {
+    "id": "b",
+    "text": "rc"
+   },
+   {
+    "id": "c",
+    "text": "oe"
+   },
+   {
+    "id": "d",
+    "text": "rotcev"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A negative step walks backwards from the last character, 3 at a time: indices 5, 2 give \"rc\"."
+ },
+ {
+  "id": "gen-py-floordiv-cee85935",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "print(-29 // 2, -29 % 2)",
+  "options": [
+   {
+    "id": "a",
+    "text": "-14 -1"
+   },
+   {
+    "id": "b",
+    "text": "-15 1"
+   },
+   {
+    "id": "c",
+    "text": "-14 1"
+   },
+   {
+    "id": "d",
+    "text": "-15 -1"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "// rounds down, towards negative infinity: -29 / 2 ≈ -14.50, so -29 // 2 = -15. % follows from x == y * (x // y) + x % y, so -29 − 2×(-15) = 1. C, Java and JavaScript truncate towards zero instead, which is why they give a different answer."
+ },
+ {
+  "id": "gen-py-count-dict-57a52d32",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "counts = {}\nfor ch in \"success\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts[\"e\"])",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "1"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "get(ch, 0) returns 0 the first time a letter appears, so each letter's count rises once per occurrence. \"e\" appears 1 time in \"success\"."
+ },
+ {
+  "id": "gen-py-stack-queue-25eb1b24",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "st = []\nst.append(7)\nst.append(26)\nst.append(31)\nst.append(42)\nst.pop()\nst.append(27)\nprint(st[-1], len(st))",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 5"
+   },
+   {
+    "id": "b",
+    "text": "27 5"
+   },
+   {
+    "id": "c",
+    "text": "27 4"
+   },
+   {
+    "id": "d",
+    "text": "7 4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A list used as a stack pops from the end (last in, first out). Afterwards it holds [7, 26, 31, 27], so the top is 27 and the length is 4."
+ },
+ {
+  "id": "gen-py-recursion-194e5c17",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 1)\n\nprint(f(3))",
+  "options": [
+   {
+    "id": "a",
+    "text": "7"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "24"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Work up from the base case: f(1) = 1, f(2) = 2, f(3) = 6."
+ },
+ {
+  "id": "gen-py-range-step-a5961d48",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "out = []\nfor i in range(5, 13, 2):\n    out.append(i)\nprint(out)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[11, 9, 7, 5]"
+   },
+   {
+    "id": "b",
+    "text": "[7, 9, 11]"
+   },
+   {
+    "id": "c",
+    "text": "[5, 7, 9, 11]"
+   },
+   {
+    "id": "d",
+    "text": "[5, 7, 9, 11, 13]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "range(5, 13, 2) starts at 5 and adds 2 each step, stopping before it reaches 13: [5, 7, 9, 11]."
+ },
+ {
+  "id": "gen-py-floordiv-884529ee",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "print(-7 // 4, -7 % 4)",
+  "options": [
+   {
+    "id": "a",
+    "text": "-2 -3"
+   },
+   {
+    "id": "b",
+    "text": "-1 1"
+   },
+   {
+    "id": "c",
+    "text": "-2 1"
+   },
+   {
+    "id": "d",
+    "text": "-1 -3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "// rounds down, towards negative infinity: -7 / 4 ≈ -1.75, so -7 // 4 = -2. % follows from x == y * (x // y) + x % y, so -7 − 4×(-2) = 1. C, Java and JavaScript truncate towards zero instead, which is why they give a different answer."
+ },
+ {
+  "id": "gen-py-count-dict-41c2f970",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "counts = {}\nfor ch in \"banana\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts[\"a\"])",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "get(ch, 0) returns 0 the first time a letter appears, so each letter's count rises once per occurrence. \"a\" appears 3 times in \"banana\"."
+ },
+ {
+  "id": "gen-py-stack-queue-824d7b14",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "st = []\nst.append(23)\nst.append(31)\nst.append(48)\nst.append(21)\nst.append(14)\nst.append(37)\nprint(st[-1], len(st))",
+  "options": [
+   {
+    "id": "a",
+    "text": "37 6"
+   },
+   {
+    "id": "b",
+    "text": "37 7"
+   },
+   {
+    "id": "c",
+    "text": "23 7"
+   },
+   {
+    "id": "d",
+    "text": "23 6"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A list used as a stack pops from the end (last in, first out). Afterwards it holds [23, 31, 48, 21, 14, 37], so the top is 37 and the length is 6."
+ },
+ {
+  "id": "gen-py-recursion-47014035",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def f(n):\n    if n <= 1:\n        return 1\n    return 2 * f(n - 1)\n\nprint(f(6))",
+  "options": [
+   {
+    "id": "a",
+    "text": "32"
+   },
+   {
+    "id": "b",
+    "text": "33"
+   },
+   {
+    "id": "c",
+    "text": "64"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Work up from the base case: f(1) = 1, f(2) = 2, f(3) = 4, f(4) = 8, f(5) = 16, f(6) = 32."
+ },
+ {
+  "id": "gen-py-range-step-fe6f02d0",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "out = []\nfor i in range(8, -2, -3):\n    out.append(i)\nprint(out)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[8, 5, 2, -1, -4]"
+   },
+   {
+    "id": "b",
+    "text": "[-1, 2, 5, 8]"
+   },
+   {
+    "id": "c",
+    "text": "[8, 5, 2, -1]"
+   },
+   {
+    "id": "d",
+    "text": "[5, 2, -1]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "range(8, -2, -3) starts at 8 and adds -3 each step, stopping before it reaches -2: [8, 5, 2, -1]."
+ },
+ {
+  "id": "gen-py-slice-step-0cc9320c",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"buffer\"\nprint(s[::-3])",
+  "options": [
+   {
+    "id": "a",
+    "text": "reffub"
+   },
+   {
+    "id": "b",
+    "text": "bf"
+   },
+   {
+    "id": "c",
+    "text": "eu"
+   },
+   {
+    "id": "d",
+    "text": "rf"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A negative step walks backwards from the last character, 3 at a time: indices 5, 2 give \"rf\"."
+ },
+ {
+  "id": "gen-py-count-dict-cb10de6b",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "counts = {}\nfor ch in \"programming\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(len(counts))",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "7"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "11"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The dictionary gets one key per distinct letter (p, r, o, g, a, m, i, n), which makes 8 keys. A repeated letter only raises its count."
+ },
+ {
+  "id": "gen-py-stack-queue-057a8857",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "st = []\nst.append(6)\nst.append(34)\nst.append(9)\nst.append(22)\nst.append(37)\nst.append(27)\nprint(st[-1], len(st))",
+  "options": [
+   {
+    "id": "a",
+    "text": "27 7"
+   },
+   {
+    "id": "b",
+    "text": "27 6"
+   },
+   {
+    "id": "c",
+    "text": "6 6"
+   },
+   {
+    "id": "d",
+    "text": "6 7"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A list used as a stack pops from the end (last in, first out). Afterwards it holds [6, 34, 9, 22, 37, 27], so the top is 27 and the length is 6."
+ },
+ {
+  "id": "gen-py-recursion-8ff9862b",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def f(n):\n    if n <= 1:\n        return 2\n    return f(n - 1) + 3\n\nprint(f(3))",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "11"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Work up from the base case: f(1) = 2, f(2) = 5, f(3) = 8."
+ },
+ {
+  "id": "gen-py-range-step-44079679",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "out = []\nfor i in range(3, 10, 3):\n    out.append(i)\nprint(out)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[3, 6, 9]"
+   },
+   {
+    "id": "b",
+    "text": "[6, 9]"
+   },
+   {
+    "id": "c",
+    "text": "[9, 6, 3]"
+   },
+   {
+    "id": "d",
+    "text": "[3, 6, 9, 12]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "range(3, 10, 3) starts at 3 and adds 3 each step, stopping before it reaches 10: [3, 6, 9]."
+ },
+ {
+  "id": "gen-py-slice-step-0cca38b5",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"socket\"\nprint(s[1::2])",
+  "options": [
+   {
+    "id": "a",
+    "text": "oe"
+   },
+   {
+    "id": "b",
+    "text": "okt"
+   },
+   {
+    "id": "c",
+    "text": "sce"
+   },
+   {
+    "id": "d",
+    "text": "ce"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "s[1::2] starts at index 1 and takes every 2th character: indices 1, 3, 5 give \"okt\"."
+ },
+ {
+  "id": "gen-py-count-dict-4f247fe5",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "counts = {}\nfor ch in \"coffee\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(len(counts))",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The dictionary gets one key per distinct letter (c, o, f, e), which makes 4 keys. A repeated letter only raises its count."
+ },
+ {
+  "id": "gen-py-stack-queue-e82f20fa",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\nq = deque()\nq.append(12)\nq.append(8)\nq.append(44)\nq.append(36)\nq.popleft()\nq.popleft()\nprint(q[0], len(q))",
+  "options": [
+   {
+    "id": "a",
+    "text": "36 2"
+   },
+   {
+    "id": "b",
+    "text": "44 3"
+   },
+   {
+    "id": "c",
+    "text": "44 2"
+   },
+   {
+    "id": "d",
+    "text": "36 3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "deque.popleft() removes from the front (first in, first out). Afterwards the queue holds [44, 36], so the front is 44 and the length is 2."
+ },
+ {
+  "id": "gen-py-range-step-eaf8191f",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "out = []\nfor i in range(4, 13, 2):\n    out.append(i)\nprint(out)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[4, 6, 8, 10, 12, 14]"
+   },
+   {
+    "id": "b",
+    "text": "[12, 10, 8, 6, 4]"
+   },
+   {
+    "id": "c",
+    "text": "[4, 6, 8, 10, 12]"
+   },
+   {
+    "id": "d",
+    "text": "[6, 8, 10, 12]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "range(4, 13, 2) starts at 4 and adds 2 each step, stopping before it reaches 13: [4, 6, 8, 10, 12]."
+ },
+ {
+  "id": "gen-py-floordiv-08c64d36",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "print(-29 // 6, -29 % 6)",
+  "options": [
+   {
+    "id": "a",
+    "text": "-5 -5"
+   },
+   {
+    "id": "b",
+    "text": "-4 -5"
+   },
+   {
+    "id": "c",
+    "text": "-5 1"
+   },
+   {
+    "id": "d",
+    "text": "-4 1"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "// rounds down, towards negative infinity: -29 / 6 ≈ -4.83, so -29 // 6 = -5. % follows from x == y * (x // y) + x % y, so -29 − 6×(-5) = 1. C, Java and JavaScript truncate towards zero instead, which is why they give a different answer."
+ },
+ {
+  "id": "gen-py-count-dict-8888f6c5",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "counts = {}\nfor ch in \"banana\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts[\"b\"])",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "get(ch, 0) returns 0 the first time a letter appears, so each letter's count rises once per occurrence. \"b\" appears 1 time in \"banana\"."
+ },
+ {
+  "id": "gen-py-stack-queue-05bde5b1",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "st = []\nst.append(24)\nst.append(20)\nst.append(1)\nst.pop()\nst.pop()\nst.append(41)\nprint(st[-1], len(st))",
+  "options": [
+   {
+    "id": "a",
+    "text": "24 2"
+   },
+   {
+    "id": "b",
+    "text": "24 3"
+   },
+   {
+    "id": "c",
+    "text": "41 2"
+   },
+   {
+    "id": "d",
+    "text": "41 3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A list used as a stack pops from the end (last in, first out). Afterwards it holds [24, 41], so the top is 41 and the length is 2."
+ },
+ {
+  "id": "gen-py-range-step-ae7a45e4",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "out = []\nfor i in range(10, 5, -2):\n    out.append(i)\nprint(out)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[6, 8, 10]"
+   },
+   {
+    "id": "b",
+    "text": "[8, 6]"
+   },
+   {
+    "id": "c",
+    "text": "[10, 8, 6]"
+   },
+   {
+    "id": "d",
+    "text": "[10, 8, 6, 4]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "range(10, 5, -2) starts at 10 and adds -2 each step, stopping before it reaches 5: [10, 8, 6]."
+ },
+ {
+  "id": "gen-py-slice-step-7128c8bc",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"integer\"\nprint(s[0::3])",
+  "options": [
+   {
+    "id": "a",
+    "text": "ier"
+   },
+   {
+    "id": "b",
+    "text": "rei"
+   },
+   {
+    "id": "c",
+    "text": "ig"
+   },
+   {
+    "id": "d",
+    "text": "ng"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "s[0::3] starts at index 0 and takes every 3th character: indices 0, 3, 6 give \"ier\"."
+ },
+ {
+  "id": "gen-py-floordiv-6d0c0905",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "print(-3 // 4, -3 % 4)",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 1"
+   },
+   {
+    "id": "b",
+    "text": "-1 1"
+   },
+   {
+    "id": "c",
+    "text": "-1 -3"
+   },
+   {
+    "id": "d",
+    "text": "0 -3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "// rounds down, towards negative infinity: -3 / 4 ≈ -0.75, so -3 // 4 = -1. % follows from x == y * (x // y) + x % y, so -3 − 4×(-1) = 1. C, Java and JavaScript truncate towards zero instead, which is why they give a different answer."
+ },
+ {
+  "id": "gen-py-stack-queue-d17e8c23",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\nq = deque()\nq.append(11)\nq.append(23)\nq.append(21)\nq.append(45)\nq.append(43)\nq.popleft()\nprint(q[0], len(q))",
+  "options": [
+   {
+    "id": "a",
+    "text": "43 5"
+   },
+   {
+    "id": "b",
+    "text": "43 4"
+   },
+   {
+    "id": "c",
+    "text": "23 4"
+   },
+   {
+    "id": "d",
+    "text": "23 5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "deque.popleft() removes from the front (first in, first out). Afterwards the queue holds [23, 21, 45, 43], so the front is 23 and the length is 4."
+ },
+ {
+  "id": "gen-py-recursion-0ac4facf",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def f(n):\n    if n <= 0:\n        return 2\n    return f(n - 1) + 3\n\nprint(f(2))",
+  "options": [
+   {
+    "id": "a",
+    "text": "11"
+   },
+   {
+    "id": "b",
+    "text": "10"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Work up from the base case: f(0) = 2, f(1) = 5, f(2) = 8."
+ },
+ {
+  "id": "gen-py-range-step-cf9808c2",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "out = []\nfor i in range(13, 2, -3):\n    out.append(i)\nprint(out)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[13, 10, 7, 4]"
+   },
+   {
+    "id": "b",
+    "text": "[13, 10, 7, 4, 1]"
+   },
+   {
+    "id": "c",
+    "text": "[10, 7, 4]"
+   },
+   {
+    "id": "d",
+    "text": "[4, 7, 10, 13]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "range(13, 2, -3) starts at 13 and adds -3 each step, stopping before it reaches 2: [13, 10, 7, 4]."
+ },
+ {
+  "id": "gen-py-slice-step-7aba1461",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"vector\"\nprint(s[::-2])",
+  "options": [
+   {
+    "id": "a",
+    "text": "rotcev"
+   },
+   {
+    "id": "b",
+    "text": "vco"
+   },
+   {
+    "id": "c",
+    "text": "rte"
+   },
+   {
+    "id": "d",
+    "text": "ocv"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A negative step walks backwards from the last character, 2 at a time: indices 5, 3, 1 give \"rte\"."
+ },
+ {
+  "id": "gen-py-floordiv-70a76872",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "print(-5 // 3, -5 % 3)",
+  "options": [
+   {
+    "id": "a",
+    "text": "-2 1"
+   },
+   {
+    "id": "b",
+    "text": "-1 -2"
+   },
+   {
+    "id": "c",
+    "text": "-1 1"
+   },
+   {
+    "id": "d",
+    "text": "-2 -2"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "// rounds down, towards negative infinity: -5 / 3 ≈ -1.67, so -5 // 3 = -2. % follows from x == y * (x // y) + x % y, so -5 − 3×(-2) = 1. C, Java and JavaScript truncate towards zero instead, which is why they give a different answer."
+ },
+ {
+  "id": "gen-py-count-dict-002799a9",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "counts = {}\nfor ch in \"programming\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts[\"p\"])",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "8"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "1"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "get(ch, 0) returns 0 the first time a letter appears, so each letter's count rises once per occurrence. \"p\" appears 1 time in \"programming\"."
+ },
+ {
+  "id": "gen-py-stack-queue-fc74996a",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "st = []\nst.append(16)\nst.append(26)\nst.append(44)\nst.pop()\nst.append(48)\nst.append(42)\nprint(st[-1], len(st))",
+  "options": [
+   {
+    "id": "a",
+    "text": "16 5"
+   },
+   {
+    "id": "b",
+    "text": "16 4"
+   },
+   {
+    "id": "c",
+    "text": "42 5"
+   },
+   {
+    "id": "d",
+    "text": "42 4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A list used as a stack pops from the end (last in, first out). Afterwards it holds [16, 26, 48, 42], so the top is 42 and the length is 4."
+ },
+ {
+  "id": "gen-py-recursion-b563df4a",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def f(n):\n    if n <= 0:\n        return 1\n    return n + f(n - 1)\n\nprint(f(4))",
+  "options": [
+   {
+    "id": "a",
+    "text": "11"
+   },
+   {
+    "id": "b",
+    "text": "16"
+   },
+   {
+    "id": "c",
+    "text": "7"
+   },
+   {
+    "id": "d",
+    "text": "12"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Work up from the base case: f(0) = 1, f(1) = 2, f(2) = 4, f(3) = 7, f(4) = 11."
+ },
+ {
+  "id": "gen-py-fib-207305bf",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def f(n):\n    if n < 2:\n        return n\n    return f(n - 1) + f(n - 2)\n\nprint(f(6))",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "13"
+   },
+   {
+    "id": "c",
+    "text": "9"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "f(0) = 0 and f(1) = 1, and every later value is the sum of the two before it: 0, 1, 1, 2, 3, 5, 8. So f(6) = 8."
+ },
+ {
+  "id": "gen-py-fib-calls-79335a8e",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "calls = 0\n\ndef f(n):\n    global calls\n    calls += 1\n    if n < 2:\n        return n\n    return f(n - 1) + f(n - 2)\n\nf(7)\nprint(calls)",
+  "options": [
+   {
+    "id": "a",
+    "text": "128"
+   },
+   {
+    "id": "b",
+    "text": "41"
+   },
+   {
+    "id": "c",
+    "text": "13"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, 9, 15, 25, 41, so f(7) makes 41 calls. This exponential blow-up is why memoisation helps."
+ },
+ {
+  "id": "gen-py-nested-loops-2ece8bad",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 3\ncount = 0\nfor i in range(n):\n    for j in range(i, n):\n        count += 1\nprint(count)",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "9"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "For i = 0…2 the inner loop runs 3 + 2 + 1 times, 6 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-py-binary-search-11bd461a",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [3, 7, 17, 19, 35, 39, 40, 45]\nt = 7\nlo, hi = 0, len(a) - 1\nsteps = 0\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    steps += 1\n    if a[mid] == t:\n        break\n    if a[mid] < t:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(steps)",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It checks index 3 (19), then 1 (7), where it finds 7. That is 2 steps. For 8 items, binary search never needs more than ⌊log₂ 8⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-py-fib-d36a549c",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def f(n):\n    if n < 2:\n        return n\n    return f(n - 1) + f(n - 2)\n\nprint(f(10))",
+  "options": [
+   {
+    "id": "a",
+    "text": "34"
+   },
+   {
+    "id": "b",
+    "text": "56"
+   },
+   {
+    "id": "c",
+    "text": "55"
+   },
+   {
+    "id": "d",
+    "text": "89"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "f(0) = 0 and f(1) = 1, and every later value is the sum of the two before it: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55. So f(10) = 55."
+ },
+ {
+  "id": "gen-py-fib-calls-1ce38ba4",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "calls = 0\n\ndef f(n):\n    global calls\n    calls += 1\n    if n < 2:\n        return n\n    return f(n - 1) + f(n - 2)\n\nf(9)\nprint(calls)",
+  "options": [
+   {
+    "id": "a",
+    "text": "34"
+   },
+   {
+    "id": "b",
+    "text": "109"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "512"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, 9, 15, 25, 41, 67, 109, so f(9) makes 109 calls. This exponential blow-up is why memoisation helps."
+ },
+ {
+  "id": "gen-py-nested-loops-822c391c",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 8\ncount = 0\nfor i in range(1, n):\n    for j in range(i, n):\n        count += 1\nprint(count)",
+  "options": [
+   {
+    "id": "a",
+    "text": "36"
+   },
+   {
+    "id": "b",
+    "text": "49"
+   },
+   {
+    "id": "c",
+    "text": "28"
+   },
+   {
+    "id": "d",
+    "text": "64"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "For i = 1…7 the inner loop runs 7 + 6 + 5 + 4 + 3 + 2 + 1 times, 28 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-py-binary-search-60ae065d",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [4, 9, 13, 14, 15, 22, 24, 28, 37, 43, 47, 50, 53, 59]\nt = 18\nlo, hi = 0, len(a) - 1\nsteps = 0\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    steps += 1\n    if a[mid] == t:\n        break\n    if a[mid] < t:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(steps)",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "14"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It checks index 6 (24), then 2 (13), then 4 (15), then 5 (22), and then lo passes hi because 18 is not in the list. That is 4 steps. For 14 items, binary search never needs more than ⌊log₂ 14⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-py-fib-455a0219",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def f(n):\n    if n < 2:\n        return 1\n    return f(n - 1) + f(n - 2)\n\nprint(f(11))",
+  "options": [
+   {
+    "id": "a",
+    "text": "233"
+   },
+   {
+    "id": "b",
+    "text": "145"
+   },
+   {
+    "id": "c",
+    "text": "144"
+   },
+   {
+    "id": "d",
+    "text": "89"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "f(0) = 1 and f(1) = 1, and every later value is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. So f(11) = 144."
+ },
+ {
+  "id": "gen-py-fib-calls-654fb451",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "calls = 0\n\ndef f(n):\n    global calls\n    calls += 1\n    if n < 2:\n        return n\n    return f(n - 1) + f(n - 2)\n\nf(3)\nprint(calls)",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, so f(3) makes 5 calls. This exponential blow-up is why memoisation helps."
+ },
+ {
+  "id": "gen-py-nested-loops-e95b3970",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 4\ncount = 0\nfor i in range(n):\n    for j in range(i + 1, n):\n        count += 1\nprint(count)",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "9"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "For i = 0…3 the inner loop runs 3 + 2 + 1 + 0 times, 6 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-py-binary-search-f3f6c093",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [3, 6, 11, 20, 21, 22, 23, 26, 38, 46, 53, 54, 59, 60]\nt = 46\nlo, hi = 0, len(a) - 1\nsteps = 0\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    steps += 1\n    if a[mid] == t:\n        break\n    if a[mid] < t:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(steps)",
+  "options": [
+   {
+    "id": "a",
+    "text": "10"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It checks index 6 (23), then 10 (53), then 8 (38), then 9 (46), where it finds 46. That is 4 steps. For 14 items, binary search never needs more than ⌊log₂ 14⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-py-fib-50140e86",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def f(n):\n    if n < 2:\n        return 1\n    return f(n - 1) + f(n - 2)\n\nprint(f(10))",
+  "options": [
+   {
+    "id": "a",
+    "text": "90"
+   },
+   {
+    "id": "b",
+    "text": "55"
+   },
+   {
+    "id": "c",
+    "text": "144"
+   },
+   {
+    "id": "d",
+    "text": "89"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "f(0) = 1 and f(1) = 1, and every later value is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. So f(10) = 89."
+ },
+ {
+  "id": "gen-py-nested-loops-4573bb3b",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 9\ncount = 0\nfor i in range(1, n):\n    for j in range(i):\n        count += 1\nprint(count)",
+  "options": [
+   {
+    "id": "a",
+    "text": "64"
+   },
+   {
+    "id": "b",
+    "text": "81"
+   },
+   {
+    "id": "c",
+    "text": "36"
+   },
+   {
+    "id": "d",
+    "text": "45"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "For i = 1…8 the inner loop runs 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 times, 36 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-py-binary-search-4fa6433c",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [4, 5, 7, 19, 21, 30, 39, 41, 46, 48, 49, 50, 56, 59]\nt = 41\nlo, hi = 0, len(a) - 1\nsteps = 0\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    steps += 1\n    if a[mid] == t:\n        break\n    if a[mid] < t:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(steps)",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It checks index 6 (39), then 10 (49), then 8 (46), then 7 (41), where it finds 41. That is 4 steps. For 14 items, binary search never needs more than ⌊log₂ 14⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-py-fib-5d41081c",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def f(n):\n    if n < 2:\n        return n\n    return f(n - 1) + f(n - 2)\n\nprint(f(12))",
+  "options": [
+   {
+    "id": "a",
+    "text": "89"
+   },
+   {
+    "id": "b",
+    "text": "233"
+   },
+   {
+    "id": "c",
+    "text": "144"
+   },
+   {
+    "id": "d",
+    "text": "145"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "f(0) = 0 and f(1) = 1, and every later value is the sum of the two before it: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. So f(12) = 144."
+ },
+ {
+  "id": "gen-py-fib-calls-ac74d9ac",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "calls = 0\n\ndef f(n):\n    global calls\n    calls += 1\n    if n < 2:\n        return n\n    return f(n - 1) + f(n - 2)\n\nf(4)\nprint(calls)",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, 9, so f(4) makes 9 calls. This exponential blow-up is why memoisation helps."
+ },
+ {
+  "id": "gen-py-nested-loops-4653ed7f",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 6\ncount = 0\nfor i in range(n):\n    for j in range(i):\n        count += 1\nprint(count)",
+  "options": [
+   {
+    "id": "a",
+    "text": "21"
+   },
+   {
+    "id": "b",
+    "text": "25"
+   },
+   {
+    "id": "c",
+    "text": "36"
+   },
+   {
+    "id": "d",
+    "text": "15"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "For i = 0…5 the inner loop runs 0 + 1 + 2 + 3 + 4 + 5 times, 15 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-py-binary-search-6756d821",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [1, 8, 9, 11, 13, 30, 44, 51, 60]\nt = 29\nlo, hi = 0, len(a) - 1\nsteps = 0\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    steps += 1\n    if a[mid] == t:\n        break\n    if a[mid] < t:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(steps)",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "9"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "It checks index 4 (13), then 6 (44), then 5 (30), and then lo passes hi because 29 is not in the list. That is 3 steps. For 9 items, binary search never needs more than ⌊log₂ 9⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-py-fib-f8799e01",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def f(n):\n    if n < 2:\n        return 1\n    return f(n - 1) + f(n - 2)\n\nprint(f(9))",
+  "options": [
+   {
+    "id": "a",
+    "text": "56"
+   },
+   {
+    "id": "b",
+    "text": "89"
+   },
+   {
+    "id": "c",
+    "text": "34"
+   },
+   {
+    "id": "d",
+    "text": "55"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "f(0) = 1 and f(1) = 1, and every later value is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55. So f(9) = 55."
+ },
+ {
+  "id": "gen-py-fib-calls-89959691",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "calls = 0\n\ndef f(n):\n    global calls\n    calls += 1\n    if n < 2:\n        return n\n    return f(n - 1) + f(n - 2)\n\nf(5)\nprint(calls)",
+  "options": [
+   {
+    "id": "a",
+    "text": "32"
+   },
+   {
+    "id": "b",
+    "text": "15"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, 9, 15, so f(5) makes 15 calls. This exponential blow-up is why memoisation helps."
+ },
+ {
+  "id": "gen-py-nested-loops-49e78fa6",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 5\ncount = 0\nfor i in range(n):\n    for j in range(i):\n        count += 1\nprint(count)",
+  "options": [
+   {
+    "id": "a",
+    "text": "16"
+   },
+   {
+    "id": "b",
+    "text": "15"
+   },
+   {
+    "id": "c",
+    "text": "25"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "For i = 0…4 the inner loop runs 0 + 1 + 2 + 3 + 4 times, 10 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-py-binary-search-13efd6c9",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [8, 12, 15, 24, 30, 34, 35, 37, 40, 41]\nt = 40\nlo, hi = 0, len(a) - 1\nsteps = 0\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    steps += 1\n    if a[mid] == t:\n        break\n    if a[mid] < t:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(steps)",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It checks index 4 (30), then 7 (37), then 8 (40), where it finds 40. That is 3 steps. For 10 items, binary search never needs more than ⌊log₂ 10⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-py-fib-d2ff8600",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def f(n):\n    if n < 2:\n        return 1\n    return f(n - 1) + f(n - 2)\n\nprint(f(8))",
+  "options": [
+   {
+    "id": "a",
+    "text": "35"
+   },
+   {
+    "id": "b",
+    "text": "21"
+   },
+   {
+    "id": "c",
+    "text": "34"
+   },
+   {
+    "id": "d",
+    "text": "55"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "f(0) = 1 and f(1) = 1, and every later value is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13, 21, 34. So f(8) = 34."
+ },
+ {
+  "id": "gen-py-nested-loops-f0cea50a",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 7\ncount = 0\nfor i in range(1, n):\n    for j in range(i):\n        count += 1\nprint(count)",
+  "options": [
+   {
+    "id": "a",
+    "text": "28"
+   },
+   {
+    "id": "b",
+    "text": "49"
+   },
+   {
+    "id": "c",
+    "text": "36"
+   },
+   {
+    "id": "d",
+    "text": "21"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "For i = 1…6 the inner loop runs 1 + 2 + 3 + 4 + 5 + 6 times, 21 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-py-binary-search-0a6890fb",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [26, 28, 30, 36, 44, 48, 56, 60]\nt = 56\nlo, hi = 0, len(a) - 1\nsteps = 0\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    steps += 1\n    if a[mid] == t:\n        break\n    if a[mid] < t:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(steps)",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "It checks index 3 (36), then 5 (48), then 6 (56), where it finds 56. That is 3 steps. For 8 items, binary search never needs more than ⌊log₂ 8⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-py-fib-ed6a4c6f",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def f(n):\n    if n < 2:\n        return n\n    return f(n - 1) + f(n - 2)\n\nprint(f(5))",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "f(0) = 0 and f(1) = 1, and every later value is the sum of the two before it: 0, 1, 1, 2, 3, 5. So f(5) = 5."
+ },
+ {
+  "id": "gen-py-binary-search-205be350",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [7, 10, 22, 25, 31, 32, 42, 44, 50, 56]\nt = 22\nlo, hi = 0, len(a) - 1\nsteps = 0\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    steps += 1\n    if a[mid] == t:\n        break\n    if a[mid] < t:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(steps)",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It checks index 4 (31), then 1 (10), then 2 (22), where it finds 22. That is 3 steps. For 10 items, binary search never needs more than ⌊log₂ 10⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-py-nested-loops-0fd42c81",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 3\ncount = 0\nfor i in range(1, n):\n    for j in range(i + 1, n):\n        count += 1\nprint(count)",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "9"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "For i = 1…2 the inner loop runs 1 + 0 times, 1 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-py-binary-search-1503098f",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [7, 11, 13, 14, 16, 19, 24, 28, 31, 34, 43, 48, 51, 53, 56]\nt = 13\nlo, hi = 0, len(a) - 1\nsteps = 0\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    steps += 1\n    if a[mid] == t:\n        break\n    if a[mid] < t:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(steps)",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It checks index 7 (28), then 3 (14), then 1 (11), then 2 (13), where it finds 13. That is 4 steps. For 15 items, binary search never needs more than ⌊log₂ 15⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-py-fib-calls-f9bc835b",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "calls = 0\n\ndef f(n):\n    global calls\n    calls += 1\n    if n < 2:\n        return n\n    return f(n - 1) + f(n - 2)\n\nf(6)\nprint(calls)",
+  "options": [
+   {
+    "id": "a",
+    "text": "64"
+   },
+   {
+    "id": "b",
+    "text": "7"
+   },
+   {
+    "id": "c",
+    "text": "25"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, 9, 15, 25, so f(6) makes 25 calls. This exponential blow-up is why memoisation helps."
+ },
+ {
+  "id": "gen-py-binary-search-0d8dd7d0",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [7, 20, 25, 26, 34, 42, 54]\nt = 34\nlo, hi = 0, len(a) - 1\nsteps = 0\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    steps += 1\n    if a[mid] == t:\n        break\n    if a[mid] < t:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(steps)",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It checks index 3 (26), then 5 (42), then 4 (34), where it finds 34. That is 3 steps. For 7 items, binary search never needs more than ⌊log₂ 7⌋ + 1 = 3."
+ },
+ {
+  "id": "gen-py-nested-loops-cf607e3a",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 9\ncount = 0\nfor i in range(n):\n    for j in range(n):\n        count += 1\nprint(count)",
+  "options": [
+   {
+    "id": "a",
+    "text": "45"
+   },
+   {
+    "id": "b",
+    "text": "81"
+   },
+   {
+    "id": "c",
+    "text": "36"
+   },
+   {
+    "id": "d",
+    "text": "64"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "For i = 0…8 the inner loop runs 9 + 9 + 9 + 9 + 9 + 9 + 9 + 9 + 9 times, 81 in total."
+ },
+ {
+  "id": "gen-py-binary-search-50691f64",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [2, 8, 15, 24, 28, 29, 31, 42, 46, 52, 54]\nt = 54\nlo, hi = 0, len(a) - 1\nsteps = 0\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    steps += 1\n    if a[mid] == t:\n        break\n    if a[mid] < t:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(steps)",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "11"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It checks index 5 (29), then 8 (46), then 9 (52), then 10 (54), where it finds 54. That is 4 steps. For 11 items, binary search never needs more than ⌊log₂ 11⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-py-nested-loops-913789f4",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 7\ncount = 0\nfor i in range(1, n):\n    for j in range(i, n):\n        count += 1\nprint(count)",
+  "options": [
+   {
+    "id": "a",
+    "text": "21"
+   },
+   {
+    "id": "b",
+    "text": "49"
+   },
+   {
+    "id": "c",
+    "text": "36"
+   },
+   {
+    "id": "d",
+    "text": "28"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "For i = 1…6 the inner loop runs 6 + 5 + 4 + 3 + 2 + 1 times, 21 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-py-binary-search-aefdc21a",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [4, 11, 17, 19, 23, 24, 50]\nt = 24\nlo, hi = 0, len(a) - 1\nsteps = 0\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    steps += 1\n    if a[mid] == t:\n        break\n    if a[mid] < t:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(steps)",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It checks index 3 (19), then 5 (24), where it finds 24. That is 2 steps. For 7 items, binary search never needs more than ⌊log₂ 7⌋ + 1 = 3."
+ },
+ {
+  "id": "gen-py-fib-7180c5e9",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def f(n):\n    if n < 2:\n        return 1\n    return f(n - 1) + f(n - 2)\n\nprint(f(12))",
+  "options": [
+   {
+    "id": "a",
+    "text": "234"
+   },
+   {
+    "id": "b",
+    "text": "233"
+   },
+   {
+    "id": "c",
+    "text": "144"
+   },
+   {
+    "id": "d",
+    "text": "377"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "f(0) = 1 and f(1) = 1, and every later value is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233. So f(12) = 233."
+ },
+ {
+  "id": "gen-py-nested-loops-20c5ac76",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 7\ncount = 0\nfor i in range(n):\n    for j in range(i + 1, n):\n        count += 1\nprint(count)",
+  "options": [
+   {
+    "id": "a",
+    "text": "21"
+   },
+   {
+    "id": "b",
+    "text": "28"
+   },
+   {
+    "id": "c",
+    "text": "49"
+   },
+   {
+    "id": "d",
+    "text": "36"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "For i = 0…6 the inner loop runs 6 + 5 + 4 + 3 + 2 + 1 + 0 times, 21 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-py-binary-search-72109c63",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [2, 3, 4, 6, 16, 18, 24, 26, 29, 37, 38, 40, 45]\nt = 32\nlo, hi = 0, len(a) - 1\nsteps = 0\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    steps += 1\n    if a[mid] == t:\n        break\n    if a[mid] < t:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(steps)",
+  "options": [
+   {
+    "id": "a",
+    "text": "13"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It checks index 6 (24), then 9 (37), then 7 (26), then 8 (29), and then lo passes hi because 32 is not in the list. That is 4 steps. For 13 items, binary search never needs more than ⌊log₂ 13⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-py-nested-loops-2dfd1d4a",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 9\ncount = 0\nfor i in range(n):\n    for j in range(i, n):\n        count += 1\nprint(count)",
+  "options": [
+   {
+    "id": "a",
+    "text": "36"
+   },
+   {
+    "id": "b",
+    "text": "81"
+   },
+   {
+    "id": "c",
+    "text": "45"
+   },
+   {
+    "id": "d",
+    "text": "64"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "For i = 0…8 the inner loop runs 9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 times, 45 in total. Triangular loops like this are still O(n²): about half of n × n."
+ }
+]

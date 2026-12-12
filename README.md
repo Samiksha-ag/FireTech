@@ -12,6 +12,7 @@ npm test             # server (unit + integration over real sockets) and client 
 npm run dev          # server on :3000 with dev auth
 npm run client       # React client on http://localhost:5173 (second terminal)
 npm run bots -- --count 2    # scripted players to fill a lobby; add --loop for load
+npm run questions            # regenerate content/questions/*.generated.json (needs Python 3; ~10 s)
 ```
 
 **Play in two tabs:** start both, open http://localhost:5173 in two tabs, pick a different name in each, and both click Find match. With two players, bots fill the empty seats after 20 s. Each tab is its own dev player (sessionStorage). Reloading a tab mid-match rejoins it.
@@ -27,7 +28,7 @@ shared/                      contracts both sides must agree on
   events.js                  every socket event name and error code
   schemas/                   zod schema for every client payload (strict: unknown keys rejected)
   constants/                 HP curve, scoring, rank tiers, matchmaking, arenas
-content/questions/           question bank as reviewed JSON (*.sample.json = 60 dev questions: DSA, Core CS, Development, AI)
+content/questions/           question bank as JSON: *.sample.json (60 hand-written), *.generated.json (360 generated)
 server/src/
   index.js  app.js           boot; app.js wires everything without timers so tests drive the clock
   realtime/
@@ -52,6 +53,8 @@ server/tests/integration/    full match, rejections, rate limit, rejoin, multi-t
 server/scripts/
   bot-client.js              scripted players (E2E, load, abuse)
   answerOracle.js            dev-only: finds answers in content files; never imported by src/
+  generate-questions/        output-prediction generator: templates (Python DSA, JS Development, Python AI),
+                             each answer modelled AND executed; any disagreement fails the run
 client/src/
   realtime/                  socket.js (one connection), matchReducer.js (pure: server events → UI state),
                              useMatchState.js (wires the two; auto-ready, auto-rejoin)
@@ -87,11 +90,12 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 - **New event `arenas:status`** (on connect): `[{ id, difficulties }]` from `QuestionBank.openArenas()`. The home screen enables arenas and difficulties from this instead of a hard-coded phase.
 - **Battle Notes.** `round:result` now also carries `topic` (the question's first non-`sample` tag), sent only after answers lock. The client keeps every answered question (prompt, code, your pick, the answer, why) and shows it on the result screen, with "Revise" and "Strong" topic lists. It is client memory only; saving notes per user needs the database.
 - **Battle HUD.** It shows players alive (updated in step with the staged reveal), the zone meter (this round's miss damage against `DAMAGE_CAP`), score and streak. A screen-edge flash marks a hit or a miss, a streak burst appears at ×2 and above, and an "Eliminated" overlay offers Spectate. The lineup stays up through the first countdown, because the lobby itself ends as soon as everyone has loaded.
+- **Generated questions (PRD Day 2).** 33 templates produce 120 questions per arena (40 per difficulty) for DSA, Development and AI. Every answer key is checked twice: the template computes the output itself, and the snippet is then run for real (`node`, `python -I`). Any disagreement fails the run and writes nothing. The same seed always gives the same files, so a diff shows exactly what changed. Execution happens only offline, at generation time. Ranked matches still never run code. Core CS stays hand-written, as the PRD intends.
 - **`clientSentAt` is validated but not stored yet.** It's for the cheat-detection log, which doesn't exist yet.
 
 ## Next
 
 1. Client polish: sounds (CC0 pack, mute toggle), profile/leaderboard screens once REST exists, and tuning from real play.
-2. Content generator for output-prediction questions (PRD Day 2). The sample bank has only 5 questions per difficulty per arena, so players see repeats within a match. This is now the biggest gap in play.
+2. More content: Core CS is still 15 hand-written questions, and every arena needs MCQ concept questions beside the generated output questions. More generator templates are cheap to add (see `templates/`).
 3. Auth + Atlas: JWT handshake replacing `devAuth`, repos behind `profileStore` and `persistence` (snapshots make restarts resumable).
 4. Not code: Oracle VM + overnight WebSocket check (PRD Day 1).

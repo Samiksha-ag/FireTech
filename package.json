@@ -13,7 +13,8 @@
     "client": "npm run dev --workspace client",
     "bots": "npm run bots --workspace server --",
     "test": "npm test --workspaces --if-present",
-    "build": "npm run build --workspace client"
+    "build": "npm run build --workspace client",
+    "questions": "npm run generate --workspace server --"
   },
   "engines": {
     "node": ">=20"

@@ -7,7 +7,8 @@
     "start": "node src/index.js",
     "dev": "node --watch src/index.js --dev-auth",
     "bots": "node scripts/bot-client.js",
-    "test": "node --test"
+    "test": "node --test",
+    "generate": "node scripts/generate-questions/index.js"
   },
   "dependencies": {
     "@firetech/shared": "*",

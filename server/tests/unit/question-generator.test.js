@@ -1,0 +1,71 @@
+import { test, describe } from 'node:test';
+import assert from 'node:assert/strict';
+import { validateQuestion } from '../../src/services/questionBank.js';
+import { buildQuestion, makeRand, pickDistractors, pyFloat, pyRound } from '../../scripts/generate-questions/lib.js';
+import { normalizeOutput, pythonAvailable, runAll } from '../../scripts/generate-questions/execute.js';
+import { generate } from '../../scripts/generate-questions/index.js';
+import { TEMPLATES } from '../../scripts/generate-questions/templates/index.js';
+
+describe('question generator', () => {
+  test('every template yields valid questions: 4 distinct options, one key, a topic and a why', () => {
+    for (const t of TEMPLATES) {
+      const r = makeRand(11);
+      let built = 0;
+      for (let i = 0; i < 25; i++) {
+        const q = buildQuestion(t, r);
+        if (!q) continue;
+        built++;
+        validateQuestion(q, t.id);
+        assert.equal(q.options.length, 4, t.id);
+        assert.equal(new Set(q.options.map((o) => o.text)).size, 4, `${t.id}: options are distinct`);
+        assert.ok(q.explanation.length > 20, `${t.id}: has an explanation`);
+        assert.equal(q.tags[1], 'generated');
+        assert.notEqual(q.tags[0], 'generated');
+        assert.ok(!q.explanation.includes('undefined') || t.id.startsWith('js-'), `${t.id}: no "undefined" leaking into text`);
+      }
+      assert.ok(built >= 15, `${t.id}: most variants should build (${built}/25)`);
+    }
+  });
+
+  test('the same seed gives the same questions', () => {
+    const a = TEMPLATES.map((t) => buildQuestion(t, makeRand(3)));
+    const b = TEMPLATES.map((t) => buildQuestion(t, makeRand(3)));
+    assert.deepEqual(a, b);
+  });
+
+  test('a template with few variants is exhausted instead of looping forever', () => {
+    const typeOf = TEMPLATES.filter((t) => t.id === 'js-typeof');
+    const made = generate({ templates: typeOf, per: 500, rand: makeRand(1), taken: new Set() });
+    assert.ok(made.length > 5 && made.length < 30, `got ${made.length}`);
+    assert.equal(new Set(made.map((m) => m.q.codeBlock)).size, made.length, 'no duplicates');
+  });
+
+  test('Python formatting helpers match Python', () => {
+    assert.equal(pyFloat(3), '3.0');
+    assert.equal(pyFloat(0.6), '0.6');
+    assert.equal(pyRound(2.5), 2, 'ties go to even');
+    assert.equal(pyRound(3.5), 4);
+    assert.equal(pyRound(76.92), 77);
+    assert.equal(normalizeOutput('C\r\nA\r\nB\r\n'), 'C A B');
+    assert.deepEqual(pickDistractors('5', ['5', '6', '6']), ['6', '4', '7'], 'dedupe, never the answer, numeric fallback');
+  });
+
+  test("each template's model agrees with a real interpreter", async (t) => {
+    const hasPython = await pythonAvailable();
+    if (!hasPython) t.diagnostic('python not found: Python templates skipped');
+    const r = makeRand(29);
+    const sample = [];
+    for (const tpl of TEMPLATES) {
+      if (tpl.language === 'python' && !hasPython) continue;
+      for (let i = 0; i < 2; i++) {
+        const q = buildQuestion(tpl, r);
+        if (q) sample.push(q);
+      }
+    }
+    const outputs = await runAll(sample.map((q) => ({ language: q.language, code: q.codeBlock })), 8);
+    sample.forEach((q, i) => {
+      const expected = q.options.find((o) => o.id === q.correctOptionId).text;
+      assert.equal(outputs[i], expected, `${q.id}\n${q.codeBlock}`);
+    });
+  });
+});
