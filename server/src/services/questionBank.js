@@ -1,0 +1,62 @@
+// Live questions held in memory, loaded from content/questions/*.json.
+// Until the database exists this is the question bank; afterwards the same
+// files feed it through the import script, and this becomes a cache.
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { ARENAS, DIFFICULTIES, QUESTION_FORMATS, matchFormatFor } from '@firetech/shared/constants';
+
+const ARENA_IDS = new Set(ARENAS.map((a) => a.id));
+
+export function validateQuestion(q, where = 'question') {
+  const fail = (why) => {
+    throw new TypeError(`${where} (${q?.id ?? 'no id'}): ${why}`);
+  };
+  if (typeof q?.id !== 'string' || !q.id) fail('missing id');
+  if (!ARENA_IDS.has(q.arena)) fail(`unknown arena "${q.arena}"`);
+  if (!DIFFICULTIES.includes(q.difficulty)) fail(`unknown difficulty "${q.difficulty}"`);
+  if (!QUESTION_FORMATS.includes(q.format)) fail(`unknown format "${q.format}"`);
+  if (typeof q.prompt !== 'string' || !q.prompt.trim()) fail('missing prompt');
+  if (!Array.isArray(q.options) || q.options.length < 2) fail('needs at least two options');
+  const optionIds = new Set(q.options.map((o) => o.id));
+  if (optionIds.size !== q.options.length) fail('duplicate option ids');
+  if (q.options.some((o) => typeof o.text !== 'string' || !o.text)) fail('an option has no text');
+  if (!optionIds.has(q.correctOptionId)) fail('correctOptionId is not one of the options');
+}
+
+export class QuestionBank {
+  #byArena = new Map();
+
+  /** @param {object[]} questions */
+  constructor(questions) {
+    const seen = new Set();
+    for (const q of questions) {
+      validateQuestion(q);
+      if (seen.has(q.id)) throw new TypeError(`Duplicate question id ${q.id}`);
+      seen.add(q.id);
+      if ((q.status ?? 'live') !== 'live') continue;
+      if (!this.#byArena.has(q.arena)) this.#byArena.set(q.arena, []);
+      this.#byArena.get(q.arena).push(Object.freeze(structuredClone(q)));
+    }
+  }
+
+  pool(arena) {
+    return this.#byArena.get(arena) ?? [];
+  }
+
+  /** True when every difficulty the queue's ramp needs has at least one question. */
+  supports(arena, queueDifficulty) {
+    const pool = this.pool(arena);
+    return matchFormatFor(queueDifficulty).bands.every((b) => pool.some((q) => q.difficulty === b.difficulty));
+  }
+}
+
+export async function loadQuestionBank(dir) {
+  const files = (await readdir(dir)).filter((f) => f.endsWith('.json')).sort();
+  const questions = [];
+  for (const file of files) {
+    const parsed = JSON.parse(await readFile(path.join(dir, file), 'utf8'));
+    if (!Array.isArray(parsed)) throw new TypeError(`${file} must contain an array of questions`);
+    questions.push(...parsed);
+  }
+  return new QuestionBank(questions);
+}

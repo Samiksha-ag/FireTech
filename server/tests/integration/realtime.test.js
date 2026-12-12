@@ -1,0 +1,168 @@
+import { test, describe, beforeEach, afterEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { ANSWER_GRACE_MS, REVEAL_MS } from '@firetech/shared/constants';
+import { CLIENT_EVENTS as C, SERVER_EVENTS as S, INTERNAL_EVENTS } from '@firetech/shared/events';
+import { startHarness } from './harness.js';
+
+let h;
+beforeEach(async () => {
+  h = await startHarness();
+});
+afterEach(async () => {
+  await h.stop();
+});
+
+describe('a full match over real sockets', () => {
+  test('two humans and two backfilled bots play to the end; nothing leaks; one summary is written', async () => {
+    const ana = await h.player('100000001', 'ana');
+    const ben = await h.player('100000002', 'ben');
+    const humans = [ana, ben];
+
+    const found = await h.formMatch(humans);
+    assert.equal(found.players.length, 4, 'two humans plus two bots');
+    assert.deepEqual(found.botFlags.filter(Boolean).length, 2, 'bots are labelled');
+
+    for (const p of humans) p.socket.emit(C.MATCH_READY, { matchId: found.matchId });
+    const [countdown] = await Promise.all(humans.map((p) => p.inbox.waitFor(S.MATCH_COUNTDOWN)));
+    h.tick(countdown.startsAt - h.clock.now());
+
+    // ana always answers wrong, ben always right: ana is eliminated, ben survives to the end.
+    const strategy = { [ana.uid]: 'wrong', [ben.uid]: 'correct' };
+    let alive = new Set(humans.map((p) => p.uid));
+    let ended = false;
+
+    for (let round = 0; !ended && round < 12; round++) {
+      const live = humans.filter((p) => alive.has(p.uid));
+      const starts = await Promise.all(live.map((p) => p.inbox.waitFor(S.ROUND_START)));
+
+      for (const [i, p] of live.entries()) {
+        const start = starts[i];
+        assert.equal(start.roundIndex, round);
+        assert.ok(!JSON.stringify(start).includes('correctOptionId'), 'round:start never carries the answer');
+        assert.equal(start.question.id, undefined, 'question ids are never sent');
+
+        const pick = h.oracle.optionsFor(start.question)[strategy[p.uid]];
+        assert.ok(pick, 'oracle recognised the question');
+        p.socket.emit(C.ANSWER_SUBMIT, { matchId: found.matchId, roundIndex: round, optionId: pick, clientSentAt: 0 });
+        const ack = await p.inbox.waitFor(S.ANSWER_ACK);
+        assert.deepEqual(ack, { roundIndex: round, received: true }, 'the ack carries no verdict');
+      }
+
+      h.tick(starts[0].deadlineAt + ANSWER_GRACE_MS - h.clock.now());
+      const results = await Promise.all(live.map((p) => p.inbox.waitFor(S.ROUND_RESULT)));
+      for (const r of results) assert.ok(r.correctOptionId, 'the answer exists client-side only after the round closes');
+      alive = new Set(results[0].players.filter((p) => p.alive && !p.isBot).map((p) => p.uid));
+
+      h.tick(REVEAL_MS);
+      ended = h.app.service.matchIdFor(ben.uid) === null;
+    }
+
+    const [anaEnd, benEnd] = await Promise.all(humans.map((p) => p.inbox.waitFor(S.MATCH_END)));
+    assert.equal(anaEnd.void, false);
+    assert.equal(benEnd.you.placement, 1);
+    assert.ok(anaEnd.you.placement > 1);
+    assert.equal(benEnd.you.ratingAfter, benEnd.you.ratingBefore, 'bot matches never move rating');
+
+    for (const p of humans) {
+      const leaked = p.inbox.all.filter((e) => Object.values(INTERNAL_EVENTS).includes(e.type));
+      assert.equal(leaked.length, 0, 'snapshots and summaries never reach a client');
+    }
+
+    await h.app.service.flush();
+    assert.equal(h.persistence.summaries.length, 1, 'exactly one summary per match');
+    assert.equal(h.persistence.snapshots.size, 0, 'the snapshot is deleted when the match ends');
+    const benProfile = h.profiles.get(ben.uid);
+    assert.equal(benProfile.matchesPlayed, 1);
+    assert.equal(benProfile.wins, 1);
+    assert.ok(benProfile.xp > 0);
+    assert.equal(h.app.service.liveMatches, 0);
+  });
+});
+
+describe('the gateway rejects what it should', () => {
+  test('a connection without valid identity is refused at the handshake', async () => {
+    const { ready } = h.connect(null, null, { auth: { devUid: 'not-a-uid', username: 'x' } });
+    await assert.rejects(ready, /UNAUTHENTICATED/);
+  });
+
+  test('malformed, unknown-key and out-of-scope requests get stable error codes', async () => {
+    const p = await h.player('100000003', 'cara');
+    const expectError = async (event, payload, code) => {
+      p.socket.emit(event, payload);
+      const err = await p.inbox.waitFor(S.ERROR);
+      assert.equal(err.code, code, `${event} ${JSON.stringify(payload)}`);
+      assert.equal(typeof err.message, 'string');
+    };
+
+    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa' }, 'INVALID_PAYLOAD');
+    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy', uid: '1' }, 'INVALID_PAYLOAD');
+    await expectError(C.QUEUE_JOIN, { mode: 'duo', arena: 'dsa', difficulty: 'easy' }, 'MODE_UNAVAILABLE');
+    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'ai', difficulty: 'easy' }, 'ARENA_UNAVAILABLE');
+    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy', ranked: true }, 'LEVEL_TOO_LOW');
+    await expectError(C.QUEUE_LEAVE, {}, 'NOT_QUEUED');
+    await expectError(C.ANSWER_SUBMIT, { matchId: 'm', roundIndex: 0, optionId: 'a' }, 'MATCH_OVER');
+
+    p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy' });
+    await p.inbox.waitFor(S.QUEUE_STATUS);
+    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy' }, 'ALREADY_QUEUED');
+  });
+
+  test('a flood of events is rate limited per socket', async () => {
+    const p = await h.player('100000004', 'dev');
+    for (let i = 0; i < 30; i++) p.socket.emit(C.QUEUE_LEAVE, {});
+    await new Promise((r) => setTimeout(r, 150));
+    const codes = p.inbox.all.filter((e) => e.type === S.ERROR).map((e) => e.payload.code);
+    assert.equal(codes.length, 30);
+    assert.equal(codes.filter((c) => c === 'RATE_LIMITED').length, 10, 'capacity 20, no refill while the clock is frozen');
+  });
+
+  test('a player cannot act in a match they are not part of', async () => {
+    const [a, b] = [await h.player('100000005', 'eve'), await h.player('100000006', 'fin')];
+    const { found } = await h.startMatch([a, b]);
+    const outsider = await h.player('100000007', 'gus');
+    outsider.socket.emit(C.MATCH_REJOIN, { matchId: found.matchId });
+    assert.equal((await outsider.inbox.waitFor(S.ERROR)).code, 'MATCH_OVER');
+    a.socket.emit(C.MATCH_REJOIN, { matchId: 'someone-elses-match' });
+    assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'NOT_A_PARTICIPANT');
+  });
+});
+
+describe('disconnection', () => {
+  test('a dropped player is shown as disconnected, rejoins from a new socket and gets the live round back', async () => {
+    const a = await h.player('100000011', 'hana');
+    const b = await h.player('100000012', 'ivan');
+    const { found, starts } = await h.startMatch([a, b]);
+
+    a.socket.disconnect();
+    const lost = await b.inbox.waitFor(S.PLAYER_CONNECTION, (p) => p.uid === a.uid);
+    assert.equal(lost.connected, false);
+
+    const a2 = await h.player('100000011', 'hana');
+    a2.socket.emit(C.MATCH_REJOIN, { matchId: found.matchId });
+    const state = await a2.inbox.waitFor(S.MATCH_STATE);
+    assert.equal(state.phase, 'ROUND_ACTIVE');
+    assert.equal(state.round.roundIndex, 0);
+    assert.deepEqual(state.round.question, starts[0].question, 'the same question, in the same option order');
+    assert.equal(state.round.deadlineAt, starts[0].deadlineAt, 'the true remaining time, not a fresh timer');
+    assert.ok(!JSON.stringify(state).includes('correctOptionId'));
+
+    const back = await b.inbox.waitFor(S.PLAYER_CONNECTION, (p) => p.uid === a.uid);
+    assert.equal(back.connected, true);
+
+    // The rejoined socket is back in the match room and can answer.
+    const pick = h.oracle.optionsFor(state.round.question).correct;
+    a2.socket.emit(C.ANSWER_SUBMIT, { matchId: found.matchId, roundIndex: 0, optionId: pick });
+    await a2.inbox.waitFor(S.ANSWER_ACK);
+    await b.inbox.waitFor(S.PLAYER_ANSWERED, (p) => p.uid === a.uid);
+  });
+
+  test('closing one of two tabs does not count as leaving', async () => {
+    const a = await h.player('100000021', 'jay');
+    const b = await h.player('100000022', 'kim');
+    await h.startMatch([a, b]);
+
+    const secondTab = await h.player('100000021', 'jay');
+    secondTab.socket.disconnect();
+    assert.ok(await b.inbox.none(S.PLAYER_CONNECTION), 'no disconnect shown while another tab is open');
+  });
+});

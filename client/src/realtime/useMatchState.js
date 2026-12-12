@@ -1,0 +1,76 @@
+// Owns the socket for the session and turns server events into reducer
+// actions. Components get `state` and a small set of actions — never the socket.
+import { useEffect, useMemo, useReducer, useRef } from 'react';
+import { CLIENT_EVENTS as C, SERVER_EVENTS as S } from '@firetech/shared/events';
+import { createSocket } from './socket.js';
+import { matchReducer, initialState } from './matchReducer.js';
+import { storedMatch } from '../lib/identity.js';
+
+export function useMatchState(identity) {
+  const [state, dispatch] = useReducer(matchReducer, identity, initialState);
+  const socketRef = useRef(null);
+  const stateRef = useRef(state);
+  stateRef.current = state;
+
+  useEffect(() => {
+    const socket = createSocket(identity);
+    socketRef.current = socket;
+    const at = () => Date.now();
+
+    socket.on('connect', () => {
+      dispatch({ type: 'conn:connected' });
+      const matchId = storedMatch.get();
+      if (matchId) socket.emit(C.MATCH_REJOIN, { matchId });
+    });
+    socket.on('disconnect', () => dispatch({ type: 'conn:lost' }));
+    socket.on('connect_error', (err) => dispatch({ type: 'conn:failed', payload: { message: `Cannot reach the server (${err.message}).` } }));
+
+    for (const type of Object.values(S)) {
+      socket.on(type, (payload) => {
+        if (type === S.MATCH_FOUND) {
+          storedMatch.set(payload.matchId);
+          socket.emit(C.MATCH_READY, { matchId: payload.matchId });
+        }
+        if (type === S.MATCH_END) storedMatch.clear();
+        if (type === S.ERROR && ['MATCH_OVER', 'NOT_A_PARTICIPANT', 'GRACE_EXPIRED'].includes(payload.code)) storedMatch.clear();
+        dispatch({ type, payload, receivedAt: at() });
+      });
+    }
+
+    return () => {
+      socket.removeAllListeners();
+      socket.disconnect();
+    };
+  }, [identity]);
+
+  const actions = useMemo(() => {
+    const emit = (event, payload) => socketRef.current?.emit(event, payload);
+    return {
+      joinQueue(settings) {
+        dispatch({ type: 'local:queue', payload: settings });
+        emit(C.QUEUE_JOIN, { mode: 'solo', ranked: false, ...settings });
+      },
+      leaveQueue() {
+        emit(C.QUEUE_LEAVE, {});
+        dispatch({ type: 'local:leaveQueue' });
+      },
+      select(optionId) {
+        dispatch({ type: 'local:select', payload: { optionId } });
+      },
+      submit(optionId) {
+        const { match, round } = stateRef.current;
+        if (!match || !round || round.submitted) return;
+        dispatch({ type: 'local:submit', payload: { optionId } });
+        emit(C.ANSWER_SUBMIT, { matchId: match.matchId, roundIndex: round.roundIndex, optionId, clientSentAt: Date.now() });
+      },
+      goHome() {
+        dispatch({ type: 'local:home' });
+      },
+      clearToast() {
+        dispatch({ type: 'local:clearToast' });
+      },
+    };
+  }, []);
+
+  return { state, actions };
+}

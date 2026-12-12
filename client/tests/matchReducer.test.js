@@ -1,0 +1,117 @@
+import { test, describe } from 'node:test';
+import assert from 'node:assert/strict';
+import { matchReducer, initialState } from '../src/realtime/matchReducer.js';
+
+const me = { uid: '100000001', username: 'ana' };
+const run = (state, ...actions) => actions.reduce(matchReducer, state);
+const ev = (type, payload, receivedAt = 10_000) => ({ type, payload, receivedAt });
+
+const found = ev('match:found', {
+  matchId: 'm1',
+  mode: 'solo',
+  arena: 'dsa',
+  difficulty: 'easy',
+  ranked: false,
+  players: [
+    { uid: me.uid, username: 'ana', isBot: false },
+    { uid: 'bot-1', username: 'Bot 1', isBot: true },
+  ],
+  botFlags: [false, true],
+});
+
+const question = { format: 'mcq', prompt: 'Q?', codeBlock: null, options: [{ id: 'a', text: 'A' }, { id: 'b', text: 'B' }] };
+
+describe('match reducer', () => {
+  test('server times are converted to local time with the offset measured on receipt', () => {
+    // Server clock is 5 s ahead of ours: serverNow 15_000 arrives at local 10_000.
+    const s = run(
+      initialState(me),
+      found,
+      ev('round:start', { roundIndex: 0, totalRounds: 12, difficulty: 'easy', damage: 12, question, deadlineAt: 45_000, serverNow: 15_000 }),
+    );
+    assert.equal(s.round.deadlineAt, 40_000, 'deadline lands 30 s after local receipt');
+    assert.equal(s.round.windowMs, 30_000);
+  });
+
+  test('a submission locks the round; a second pick is ignored', () => {
+    const s = run(
+      initialState(me),
+      found,
+      ev('round:start', { roundIndex: 0, totalRounds: 12, difficulty: 'easy', damage: 12, question, deadlineAt: 40_000, serverNow: 10_000 }),
+      { type: 'local:submit', payload: { optionId: 'a' } },
+      { type: 'local:submit', payload: { optionId: 'b' } },
+      { type: 'local:select', payload: { optionId: 'b' } },
+      ev('answer:ack', { roundIndex: 0, received: true }),
+    );
+    assert.equal(s.round.submitted, 'a');
+    assert.equal(s.round.selected, 'a');
+    assert.equal(s.round.acked, true);
+  });
+
+  test('an ack for another round is ignored', () => {
+    const s = run(
+      initialState(me),
+      found,
+      ev('round:start', { roundIndex: 1, totalRounds: 12, difficulty: 'easy', damage: 15, question, deadlineAt: 40_000, serverNow: 10_000 }),
+      ev('answer:ack', { roundIndex: 0, received: true }),
+    );
+    assert.equal(s.round.acked, false);
+  });
+
+  test('match:state alone rebuilds a resumable screen after a reload', () => {
+    const s = run(
+      initialState(me),
+      ev('match:state', {
+        matchId: 'm1',
+        mode: 'solo',
+        arena: 'dsa',
+        difficulty: 'easy',
+        ranked: false,
+        phase: 'ROUND_ACTIVE',
+        roundIndex: 3,
+        totalRounds: 12,
+        serverNow: 10_000,
+        phaseEndsAt: 30_300,
+        players: [{ uid: me.uid, username: 'ana', isBot: false, hp: 70, score: 300, streak: 0, alive: true, placement: null, connected: true, answered: true }],
+        round: { roundIndex: 3, question, deadlineAt: 30_000, damage: 21, answered: true },
+      }),
+    );
+    assert.equal(s.screen, 'match');
+    assert.equal(s.round.roundIndex, 3);
+    assert.equal(s.round.deadlineAt, 30_000);
+    assert.ok(s.round.submitted, 'already answered before the reload: stays locked');
+    assert.equal(s.players[0].hp, 70);
+  });
+
+  test('answered flags reset each round; eliminations land in the feed', () => {
+    let s = run(
+      initialState(me),
+      found,
+      ev('round:start', { roundIndex: 0, totalRounds: 12, difficulty: 'easy', damage: 12, question, deadlineAt: 40_000, serverNow: 10_000 }),
+      ev('player:answered', { uid: 'bot-1', roundIndex: 0 }),
+    );
+    assert.equal(s.players.find((p) => p.uid === 'bot-1').answered, true);
+    s = run(
+      s,
+      ev('player:eliminated', { uid: 'bot-1', placement: 2, reason: 'hp' }),
+      ev('round:start', { roundIndex: 1, totalRounds: 12, difficulty: 'easy', damage: 15, question, deadlineAt: 70_000, serverNow: 40_000 }),
+    );
+    assert.equal(s.players.find((p) => p.uid === 'bot-1').answered, false);
+    assert.deepEqual(s.feed.map((e) => e.uid), ['bot-1']);
+  });
+
+  test('a refused queue:join returns to home; a stale match sends the player home', () => {
+    const refused = run(initialState(me), { type: 'local:queue', payload: { arena: 'ai', difficulty: 'easy' } }, ev('error', { code: 'ARENA_UNAVAILABLE', message: 'x' }));
+    assert.equal(refused.screen, 'home');
+    assert.equal(refused.toast.code, 'ARENA_UNAVAILABLE');
+
+    const stale = run(initialState(me), found, ev('error', { code: 'MATCH_OVER', message: 'x' }));
+    assert.equal(stale.screen, 'home');
+    assert.equal(stale.match, null);
+  });
+
+  test('queue status never pulls a player out of a live match', () => {
+    const s = run(initialState(me), found, ev('queue:status', { position: 1, elapsedMs: 0, searchWidth: 100 }));
+    assert.equal(s.screen, 'match');
+  });
+});

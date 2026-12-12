@@ -1,0 +1,253 @@
+// Application layer for live play: queues → round plan → bots → Match, and the
+// loops that drive them. Knows nothing about sockets; it talks to clients only
+// through the `out` port (realtime/emitters.js) and to storage only through
+// `persistence` and `profiles`.
+import { randomUUID } from 'node:crypto';
+import { MODES, RANKED_MIN_LEVEL, matchFormatFor } from '@firetech/shared/constants';
+import { SERVER_EVENTS as S, INTERNAL_EVENTS as I, ERROR_CODES as ERR } from '@firetech/shared/events';
+import { Match } from '../game/Match.js';
+import { MatchRegistry } from '../game/MatchRegistry.js';
+import { buildRoundPlan } from '../game/RoundPlanner.js';
+import { createBotPlayer } from '../game/bots/BotDirector.js';
+import { MatchmakingQueue } from '../matchmaking/MatchmakingQueue.js';
+import { createTicket } from '../matchmaking/Ticket.js';
+
+const queueKey = ({ mode, arena, difficulty, ranked }) => `${mode}:${arena}:${difficulty}:${ranked ? 'ranked' : 'casual'}`;
+
+export class MatchService {
+  #registry = new MatchRegistry();
+  /** key → { queue, mode, arena, difficulty, ranked } */
+  #queues = new Map();
+  /** uid → { key, ticketId } */
+  #queued = new Map();
+  /** matchId → promise chain, so a match's writes land in order */
+  #writes = new Map();
+
+  /**
+   * @param {object} a
+   * @param {{ now(): number }} a.clock
+   * @param {() => number} a.rng
+   * @param {import('./questionBank.js').QuestionBank} a.questionBank
+   * @param {import('./profileStore.js').MemoryProfileStore} a.profiles
+   * @param {object} a.persistence see persistence.js
+   * @param {ReturnType<import('../realtime/emitters.js').createEmitters>} a.out
+   * @param {object} a.log
+   * @param {object} [a.matchmakingConfig] overrides for MATCHMAKING constants
+   */
+  constructor({ clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig = {} }) {
+    Object.assign(this, { clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig });
+  }
+
+  // ------------------------------------------------------------ lifecycle
+
+  /** Rebuilds matches that were live when the process stopped. Clients rejoin on their own. */
+  async rehydrate() {
+    const now = this.clock.now();
+    for (const snapshot of await this.persistence.loadLiveSnapshots()) {
+      try {
+        this.#registry.add(Match.fromSnapshot(snapshot, now));
+      } catch (err) {
+        this.log.error('could not rehydrate match', { matchId: snapshot?.id, err });
+      }
+    }
+    return this.#registry.size;
+  }
+
+  /** Every write queued so far has settled. For shutdown and tests. */
+  async flush() {
+    await Promise.all([...this.#writes.values()]);
+  }
+
+  // -------------------------------------------------------------- queries
+
+  matchIdFor(uid) {
+    return this.#registry.matchIdForPlayer(uid);
+  }
+
+  isQueued(uid) {
+    return this.#queued.has(uid);
+  }
+
+  get liveMatches() {
+    return this.#registry.size;
+  }
+
+  // ------------------------------------------------------------- commands
+  // Each returns an error code for the caller to send back, or null.
+
+  connected(identity) {
+    this.profiles.ensure(identity);
+    return this.matchIdFor(identity.uid);
+  }
+
+  joinQueue(uid, { mode, arena, difficulty, ranked, partyId }) {
+    if (mode !== MODES.SOLO || partyId) return ERR.MODE_UNAVAILABLE;
+    if (!this.questionBank.supports(arena, difficulty)) return ERR.ARENA_UNAVAILABLE;
+    if (this.matchIdFor(uid)) return ERR.ALREADY_IN_MATCH;
+    if (this.#queued.has(uid)) return ERR.ALREADY_QUEUED;
+    const profile = this.profiles.get(uid);
+    if (ranked && profile.level < RANKED_MIN_LEVEL) return ERR.LEVEL_TOO_LOW;
+
+    const now = this.clock.now();
+    const key = queueKey({ mode, arena, difficulty, ranked });
+    if (!this.#queues.has(key)) {
+      this.#queues.set(key, {
+        queue: new MatchmakingQueue({ key, config: this.matchmakingConfig }),
+        mode,
+        arena,
+        difficulty,
+        ranked,
+      });
+    }
+    const { queue } = this.#queues.get(key);
+    const ticket = createTicket({
+      id: randomUUID(),
+      members: [{ uid, rating: profile.rating, blocked: profile.blocked }],
+      joinedAt: now,
+    });
+    queue.enqueue(ticket);
+    this.#queued.set(uid, { key, ticketId: ticket.id });
+    this.out.toUser(uid, S.QUEUE_STATUS, queue.status(ticket.id, now));
+    return null;
+  }
+
+  leaveQueue(uid) {
+    const entry = this.#queued.get(uid);
+    if (!entry) return ERR.NOT_QUEUED;
+    this.#queues.get(entry.key).queue.removePlayer(uid);
+    this.#queued.delete(uid);
+    return null;
+  }
+
+  ready(uid, { matchId }) {
+    const match = this.#ownMatch(uid, matchId);
+    if (typeof match === 'string') return match;
+    this.#dispatch(match.id, match.markReady(uid, this.clock.now()));
+    return null;
+  }
+
+  submitAnswer(uid, { matchId, roundIndex, optionId }) {
+    const match = this.#ownMatch(uid, matchId);
+    if (typeof match === 'string') return match;
+    this.#dispatch(match.id, match.submitAnswer(uid, { roundIndex, optionId }, this.clock.now()));
+    return null;
+  }
+
+  rejoin(uid, { matchId }) {
+    const match = this.#ownMatch(uid, matchId);
+    if (typeof match === 'string') return match;
+    this.out.joinMatch(uid, match.id);
+    this.#dispatch(match.id, match.rejoinPlayer(uid, this.clock.now()));
+    return null;
+  }
+
+  /** The player's last open socket closed. */
+  disconnected(uid) {
+    if (this.#queued.has(uid)) this.leaveQueue(uid);
+    const matchId = this.matchIdFor(uid);
+    if (matchId) this.#dispatch(matchId, this.#registry.get(matchId).dropPlayer(uid, this.clock.now()));
+  }
+
+  // ---------------------------------------------------------------- loops
+
+  /** Every ENGINE_TICK_MS. */
+  tickMatches() {
+    for (const { matchId, events } of this.#registry.tick(this.clock.now())) this.#dispatch(matchId, events);
+  }
+
+  /** Every MATCHMAKING.TICK_MS. */
+  tickQueues() {
+    const now = this.clock.now();
+    for (const meta of this.#queues.values()) {
+      for (const formed of meta.queue.tryForm(now)) {
+        try {
+          this.#formMatch(meta, formed, now);
+        } catch (err) {
+          this.log.error('match formation failed', { queue: meta.queue.key, err });
+          for (const t of formed.tickets) {
+            for (const m of t.members) {
+              this.#queued.delete(m.uid);
+              this.out.toUser(m.uid, S.ERROR, { code: ERR.INTERNAL, message: 'Could not start the match.' });
+            }
+          }
+        }
+      }
+    }
+    for (const [uid, { key, ticketId }] of this.#queued) {
+      const status = this.#queues.get(key).queue.status(ticketId, now);
+      if (status) this.out.toUser(uid, S.QUEUE_STATUS, status);
+    }
+  }
+
+  // -------------------------------------------------------------- private
+
+  #ownMatch(uid, matchId) {
+    const current = this.matchIdFor(uid);
+    if (!current) return ERR.MATCH_OVER;
+    if (current !== matchId) return ERR.NOT_A_PARTICIPANT;
+    return this.#registry.get(current);
+  }
+
+  #formMatch({ mode, arena, difficulty, ranked }, { tickets, bots }, now) {
+    const humans = tickets.flatMap((t) => t.members).map(({ uid }) => this.profiles.get(uid));
+    const botUids = Array.from({ length: bots }, (_, i) => `bot-${i + 1}`);
+    const plan = buildRoundPlan({
+      pool: this.questionBank.pool(arena),
+      playerIds: [...humans.map((h) => h.uid), ...botUids],
+      format: matchFormatFor(difficulty),
+      rng: this.rng,
+    });
+    const botRating = Math.round(humans.reduce((sum, h) => sum + h.rating, 0) / humans.length);
+    const players = [
+      ...humans.map((h) => ({ uid: h.uid, username: h.username, rating: h.rating, rankedMatches: h.rankedMatches })),
+      ...botUids.map((uid, i) => ({
+        ...createBotPlayer({ uid, plan, rng: this.rng, rating: botRating }),
+        username: `Bot ${i + 1}`,
+      })),
+    ];
+    const match = this.#registry.add(new Match({ id: randomUUID(), mode, arena, difficulty, ranked, players, plan }));
+
+    const roster = players.map((p) => ({ uid: p.uid, username: p.username, isBot: Boolean(p.isBot) }));
+    for (const h of humans) {
+      this.#queued.delete(h.uid);
+      this.out.joinMatch(h.uid, match.id);
+      this.out.toUser(h.uid, S.MATCH_FOUND, {
+        matchId: match.id,
+        mode,
+        arena,
+        difficulty,
+        ranked,
+        players: roster,
+        botFlags: roster.map((p) => p.isBot),
+      });
+    }
+    this.log.info('match formed', { matchId: match.id, humans: humans.length, bots });
+    this.#dispatch(match.id, match.open(now));
+  }
+
+  #dispatch(matchId, events) {
+    if (!events.length) return;
+    for (const e of this.out.matchEvents(matchId, events)) {
+      if (e.type === I.MATCH_SNAPSHOT) {
+        this.#write(matchId, () => this.persistence.saveSnapshot(matchId, e.payload.snapshot));
+      } else if (e.type === I.MATCH_FINISHED) {
+        const { summary } = e.payload;
+        this.profiles.applyMatchSummary(summary);
+        this.#write(matchId, () => this.persistence.saveMatchSummary(summary));
+        this.#write(matchId, () => this.persistence.deleteSnapshot(matchId), { last: true });
+        this.out.closeMatch(matchId);
+        this.log.info('match ended', { matchId, void: summary.void, rated: summary.rated });
+      }
+    }
+  }
+
+  /** Writes for one match run in order; a failed write is logged, never thrown into the game loop. */
+  #write(matchId, fn, { last = false } = {}) {
+    const prev = this.#writes.get(matchId) ?? Promise.resolve();
+    const next = prev
+      .then(fn)
+      .catch((err) => this.log.error('persistence write failed', { matchId, err }));
+    this.#writes.set(matchId, next);
+    if (last) next.then(() => this.#writes.get(matchId) === next && this.#writes.delete(matchId));
+  }
+}

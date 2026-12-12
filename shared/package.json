@@ -1,0 +1,14 @@
+{
+  "name": "@firetech/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./constants": "./constants/index.js",
+    "./events": "./events.js",
+    "./schemas": "./schemas/index.js"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

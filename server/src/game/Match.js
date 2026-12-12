@@ -1,0 +1,626 @@
+// One game. Pure: no sockets, no database, no Date.now(). Every command takes
+// `now` and returns a list of events; the gateway turns them into socket emits
+// and the services persist the internal ones.
+//
+// Event shape: { type, to, payload } where `to` is
+//   { room: 'match' }   broadcast to everyone in the match
+//   { player: uid }     one player only
+//   { system: true }    server-internal (snapshots, final summary) — never sent to clients
+import {
+  PHASES,
+  LOBBY_TIMEOUT_MS,
+  COUNTDOWN_MS,
+  RESUME_COUNTDOWN_MS,
+  REVEAL_MS,
+  RECONNECT_GRACE_MS,
+  ANSWER_GRACE_MS,
+  MODES,
+} from '@firetech/shared/constants';
+import {
+  SERVER_EVENTS as S,
+  INTERNAL_EVENTS as I,
+  ERROR_CODES as ERR,
+  ERROR_MESSAGES,
+} from '@firetech/shared/events';
+import { createMatchPlayer, publicPlayer, byStanding } from './MatchPlayer.js';
+import { damageForRound, pointsForAnswer } from './scoring.js';
+import { ratingDeltas, xpForMatch, coinsForMatch } from './rating.js';
+
+const SNAPSHOT_VERSION = 1;
+const ROOM = Object.freeze({ room: 'match' });
+const SYSTEM = Object.freeze({ system: true });
+const toPlayer = (uid) => ({ player: uid });
+const event = (type, to, payload = {}) => ({ type, to, payload });
+const LIVE_PHASES = new Set([PHASES.LOBBY, PHASES.COUNTDOWN, PHASES.ROUND_ACTIVE, PHASES.ROUND_RESOLVE]);
+
+const average = (xs) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null);
+
+export class Match {
+  /**
+   * @param {object} a
+   * @param {string} a.id
+   * @param {object[]} a.players  { uid, username?, rating?, rankedMatches?, isBot?, bot? }
+   * @param {object} a.plan       from buildRoundPlan(), answer keys included
+   * @param {boolean} [a.ranked]  ranked matches change rating unless a bot took part
+   * @param {boolean} [a.inMatchWindow] XP bonus for playing in an announced window
+   */
+  constructor({ id, mode = MODES.SOLO, arena, difficulty, ranked = false, inMatchWindow = false, players, plan }) {
+    if (!id) throw new TypeError('A match needs an id');
+    if (!Array.isArray(players) || players.length < 2) throw new TypeError('A match needs at least two players');
+    if (!plan?.rounds?.length) throw new TypeError('A match needs a round plan');
+    for (const p of players) {
+      if (!plan.rounds.every((r) => r.assignments[p.uid])) {
+        throw new Error(`Round plan is missing questions for player ${p.uid}`);
+      }
+    }
+
+    this.id = id;
+    this.mode = mode;
+    this.arena = arena;
+    this.difficulty = difficulty;
+    this.ranked = ranked;
+    this.inMatchWindow = inMatchWindow;
+    this.plan = plan;
+    this.players = new Map(players.map((p) => [p.uid, createMatchPlayer(p)]));
+
+    this.phase = PHASES.CREATED;
+    this.roundIndex = 0;
+    this.phaseEndsAt = null;
+    /** { index, dispatchedAt, deadlineAt, closesAt, answers: { uid: { optionId, receivedAt } } } */
+    this.round = null;
+    this.history = [];
+    this.startedAt = null;
+    this.endedAt = null;
+  }
+
+  // ---------------------------------------------------------------- queries
+
+  isLive() {
+    return LIVE_PHASES.has(this.phase);
+  }
+
+  get hasBots() {
+    return [...this.players.values()].some((p) => p.isBot);
+  }
+
+  /** Server-side question for a player, answer key included. Never send this to a client. */
+  questionFor(uid, roundIndex = this.roundIndex) {
+    const assignment = this.plan.rounds[roundIndex]?.assignments[uid];
+    return assignment ? this.plan.questions[assignment.questionId] : null;
+  }
+
+  /** Everything a (re)connecting client needs to rebuild its UI from one event. */
+  stateFor(uid, now) {
+    const p = this.players.get(uid);
+    const state = {
+      matchId: this.id,
+      mode: this.mode,
+      arena: this.arena,
+      difficulty: this.difficulty,
+      ranked: this.ranked,
+      phase: this.phase,
+      roundIndex: this.roundIndex,
+      totalRounds: this.plan.rounds.length,
+      serverNow: now,
+      phaseEndsAt: this.phaseEndsAt,
+      you: p ? { hp: p.hp, score: p.score, streak: p.streak, alive: p.alive, placement: p.placement } : null,
+      players: this.#publicPlayers(),
+      round: null,
+    };
+    if (this.phase === PHASES.ROUND_ACTIVE && p?.alive) {
+      state.round = {
+        roundIndex: this.roundIndex,
+        question: this.#publicQuestion(uid),
+        deadlineAt: this.round.deadlineAt,
+        damage: damageForRound(this.roundIndex + 1),
+        answered: Boolean(this.round.answers[uid]),
+      };
+    }
+    return state;
+  }
+
+  // --------------------------------------------------------------- commands
+
+  /** Players have been told about the match; start waiting for them. */
+  open(now) {
+    if (this.phase !== PHASES.CREATED) return [];
+    this.phase = PHASES.LOBBY;
+    this.phaseEndsAt = now + LOBBY_TIMEOUT_MS;
+    const events = [this.#snapshotEvent()];
+    if (this.#allHumansReady()) events.push(...this.#startCountdown(now, COUNTDOWN_MS));
+    return events;
+  }
+
+  markReady(uid, now) {
+    const p = this.players.get(uid);
+    if (!p || p.isBot) return [this.#error(uid, ERR.NOT_A_PARTICIPANT)];
+    if (this.phase !== PHASES.LOBBY) return [this.#error(uid, ERR.WRONG_PHASE)];
+    p.ready = true;
+    p.connected = true;
+    p.disconnectedAt = null;
+    return this.#allHumansReady() ? this.#startCountdown(now, COUNTDOWN_MS) : [];
+  }
+
+  /** Records an answer. Grading waits until the round closes for everyone. */
+  submitAnswer(uid, { roundIndex, optionId }, now) {
+    const p = this.players.get(uid);
+    if (!p || p.isBot) return [this.#error(uid, ERR.NOT_A_PARTICIPANT)];
+    if (this.phase !== PHASES.ROUND_ACTIVE) {
+      return [this.#error(uid, roundIndex < this.roundIndex ? ERR.STALE_ROUND : ERR.WRONG_PHASE)];
+    }
+    if (roundIndex !== this.roundIndex) return [this.#error(uid, ERR.STALE_ROUND)];
+    if (!p.alive) return [this.#error(uid, ERR.PLAYER_ELIMINATED)];
+    if (this.round.answers[uid]) return [this.#error(uid, ERR.ALREADY_ANSWERED)];
+    if (now > this.round.closesAt) return [this.#error(uid, ERR.ROUND_CLOSED)];
+    if (!this.questionFor(uid).options.some((o) => o.id === optionId)) {
+      return [this.#error(uid, ERR.INVALID_OPTION)];
+    }
+
+    this.round.answers[uid] = { optionId, receivedAt: now };
+    const events = [
+      event(S.ANSWER_ACK, toPlayer(uid), { roundIndex, received: true }),
+      event(S.PLAYER_ANSWERED, ROOM, { uid, roundIndex }),
+    ];
+    if (this.#allAliveAnswered()) events.push(...this.#resolveRound(now));
+    return events;
+  }
+
+  dropPlayer(uid, now) {
+    const p = this.players.get(uid);
+    if (!p || p.isBot || !p.connected || !this.isLive()) return [];
+    p.connected = false;
+    p.disconnectedAt = now;
+    if (this.phase === PHASES.LOBBY) p.ready = false;
+    return [event(S.PLAYER_CONNECTION, ROOM, { uid, connected: false })];
+  }
+
+  rejoinPlayer(uid, now) {
+    const p = this.players.get(uid);
+    if (!p || p.isBot) return [this.#error(uid, ERR.NOT_A_PARTICIPANT)];
+    if (!this.isLive()) return [this.#error(uid, ERR.MATCH_OVER)];
+    if (p.eliminatedReason === 'disconnect') return [this.#error(uid, ERR.GRACE_EXPIRED)];
+
+    p.connected = true;
+    p.disconnectedAt = null;
+    if (this.phase === PHASES.LOBBY) p.ready = true;
+    const events = [
+      event(S.MATCH_STATE, toPlayer(uid), this.stateFor(uid, now)),
+      event(S.PLAYER_CONNECTION, ROOM, { uid, connected: true }),
+    ];
+    if (this.phase === PHASES.LOBBY && this.#allHumansReady()) {
+      events.push(...this.#startCountdown(now, COUNTDOWN_MS));
+    }
+    return events;
+  }
+
+  /** Called by the registry's global loop. The only thing that moves time-based phases. */
+  tick(now) {
+    if (!this.isLive()) return [];
+    if (this.#shouldAbandon(now)) return this.#abandon(now);
+
+    const events = this.#expireDisconnected(now);
+    if ((this.phase === PHASES.COUNTDOWN || this.phase === PHASES.ROUND_ACTIVE) && this.#isDecided()) {
+      events.push(...this.#finish(now));
+      return events;
+    }
+
+    switch (this.phase) {
+      case PHASES.LOBBY:
+        if (now >= this.phaseEndsAt) {
+          for (const p of this.#humans()) {
+            if (!p.ready && p.connected) {
+              p.connected = false;
+              p.disconnectedAt = now;
+            }
+          }
+          events.push(...this.#startCountdown(now, COUNTDOWN_MS));
+        }
+        break;
+      case PHASES.COUNTDOWN:
+        if (now >= this.phaseEndsAt) events.push(...this.#beginRound(now));
+        break;
+      case PHASES.ROUND_ACTIVE:
+        events.push(...this.#botAnswers(now));
+        if (this.#allAliveAnswered() || now >= this.round.closesAt) events.push(...this.#resolveRound(now));
+        break;
+      case PHASES.ROUND_RESOLVE:
+        if (now >= this.phaseEndsAt) {
+          if (this.#isDecided() || this.roundIndex + 1 >= this.plan.rounds.length) {
+            events.push(...this.#finish(now));
+          } else {
+            this.roundIndex += 1;
+            events.push(...this.#beginRound(now));
+          }
+        }
+        break;
+    }
+    return events;
+  }
+
+  // ------------------------------------------------------------ persistence
+
+  /** JSON-safe resumable state, including answer keys. Server-side storage only. */
+  snapshot() {
+    return structuredClone({
+      v: SNAPSHOT_VERSION,
+      id: this.id,
+      mode: this.mode,
+      arena: this.arena,
+      difficulty: this.difficulty,
+      ranked: this.ranked,
+      inMatchWindow: this.inMatchWindow,
+      phase: this.phase,
+      roundIndex: this.roundIndex,
+      phaseEndsAt: this.phaseEndsAt,
+      players: [...this.players.values()],
+      plan: this.plan,
+      history: this.history,
+      startedAt: this.startedAt,
+    });
+  }
+
+  /**
+   * Rebuilds a match after a restart. The interrupted phase restarts from `now`:
+   * an active round is replayed with the same questions after a resume countdown,
+   * and every human starts their reconnect grace window.
+   */
+  static fromSnapshot(snapshot, now) {
+    const s = structuredClone(snapshot);
+    if (s.v !== SNAPSHOT_VERSION) throw new Error(`Unsupported match snapshot version ${s.v}`);
+    const match = new Match({
+      id: s.id,
+      mode: s.mode,
+      arena: s.arena,
+      difficulty: s.difficulty,
+      ranked: s.ranked,
+      inMatchWindow: s.inMatchWindow,
+      players: s.players,
+      plan: s.plan,
+    });
+    match.players = new Map(s.players.map((p) => [p.uid, p]));
+    match.roundIndex = s.roundIndex;
+    match.history = s.history;
+    match.startedAt = s.startedAt;
+
+    switch (s.phase) {
+      case PHASES.CREATED:
+      case PHASES.LOBBY:
+        match.phase = PHASES.LOBBY;
+        match.phaseEndsAt = now + LOBBY_TIMEOUT_MS;
+        break;
+      case PHASES.COUNTDOWN:
+      case PHASES.ROUND_ACTIVE:
+        match.phase = PHASES.COUNTDOWN;
+        match.phaseEndsAt = now + RESUME_COUNTDOWN_MS;
+        break;
+      case PHASES.ROUND_RESOLVE:
+        match.phase = PHASES.ROUND_RESOLVE;
+        match.phaseEndsAt = now + REVEAL_MS;
+        break;
+      default:
+        throw new Error(`Cannot rehydrate a match in phase ${s.phase}`);
+    }
+
+    for (const p of match.#humans()) {
+      p.connected = false;
+      p.disconnectedAt = now;
+      if (match.phase === PHASES.LOBBY) p.ready = false;
+    }
+    return match;
+  }
+
+  // ---------------------------------------------------------------- private
+
+  #humans() {
+    return [...this.players.values()].filter((p) => !p.isBot);
+  }
+
+  #alive() {
+    return [...this.players.values()].filter((p) => p.alive);
+  }
+
+  #allHumansReady() {
+    return this.#humans().every((p) => p.ready);
+  }
+
+  #allAliveAnswered() {
+    return this.#alive().every((p) => this.round.answers[p.uid]);
+  }
+
+  /** One survivor left, or no humans left to play for. */
+  #isDecided() {
+    const alive = this.#alive();
+    if (alive.length <= 1) return true;
+    return this.#humans().length > 0 && alive.every((p) => p.isBot);
+  }
+
+  #shouldAbandon(now) {
+    const aliveHumans = this.#humans().filter((p) => p.alive);
+    return (
+      aliveHumans.length > 0 &&
+      aliveHumans.every((p) => !p.connected && p.disconnectedAt !== null && now - p.disconnectedAt >= RECONNECT_GRACE_MS)
+    );
+  }
+
+  #error(uid, code) {
+    return event(S.ERROR, toPlayer(uid), { code, message: ERROR_MESSAGES[code] });
+  }
+
+  #snapshotEvent() {
+    return event(I.MATCH_SNAPSHOT, SYSTEM, { matchId: this.id, snapshot: this.snapshot() });
+  }
+
+  #publicPlayers() {
+    const answers = this.phase === PHASES.ROUND_ACTIVE ? this.round?.answers ?? {} : {};
+    return [...this.players.values()].map((p) => publicPlayer(p, Boolean(answers[p.uid])));
+  }
+
+  /** The question as a client sees it: shuffled options, no id, no answer key. */
+  #publicQuestion(uid) {
+    const assignment = this.plan.rounds[this.roundIndex].assignments[uid];
+    const q = this.plan.questions[assignment.questionId];
+    const text = new Map(q.options.map((o) => [o.id, o.text]));
+    return {
+      format: q.format ?? 'mcq',
+      prompt: q.prompt,
+      codeBlock: q.codeBlock ?? null,
+      language: q.language ?? null,
+      options: assignment.optionOrder.map((id) => ({ id, text: text.get(id) })),
+    };
+  }
+
+  #startCountdown(now, durationMs) {
+    this.phase = PHASES.COUNTDOWN;
+    this.phaseEndsAt = now + durationMs;
+    return [
+      event(S.MATCH_COUNTDOWN, ROOM, { startsAt: this.phaseEndsAt, serverNow: now }),
+      this.#snapshotEvent(),
+    ];
+  }
+
+  #beginRound(now) {
+    const plan = this.plan.rounds[this.roundIndex];
+    this.startedAt ??= now;
+    this.phase = PHASES.ROUND_ACTIVE;
+    this.round = {
+      index: this.roundIndex,
+      dispatchedAt: now,
+      deadlineAt: now + plan.windowMs,
+      closesAt: now + plan.windowMs + ANSWER_GRACE_MS,
+      answers: {},
+    };
+    this.phaseEndsAt = this.round.closesAt;
+
+    const damage = damageForRound(this.roundIndex + 1);
+    const events = [];
+    for (const p of this.#humans()) {
+      if (!p.alive) continue;
+      events.push(
+        event(S.ROUND_START, toPlayer(p.uid), {
+          roundIndex: this.roundIndex,
+          totalRounds: this.plan.rounds.length,
+          difficulty: plan.difficulty,
+          damage,
+          question: this.#publicQuestion(p.uid),
+          deadlineAt: this.round.deadlineAt,
+          serverNow: now,
+        }),
+      );
+    }
+    events.push(this.#snapshotEvent());
+    return events;
+  }
+
+  /** Bots answer at their recorded latency, stamped exactly, independent of tick timing. */
+  #botAnswers(now) {
+    const events = [];
+    const cutoff = Math.min(now, this.round.closesAt);
+    for (const p of this.#alive()) {
+      if (!p.isBot || this.round.answers[p.uid]) continue;
+      const perf = p.bot?.performances?.[this.roundIndex];
+      if (!perf) continue;
+      const answeredAt = this.round.dispatchedAt + perf.latencyMs;
+      if (answeredAt > cutoff) continue;
+      const q = this.questionFor(p.uid);
+      const optionId = perf.correct ? q.correctOptionId : q.options.find((o) => o.id !== q.correctOptionId).id;
+      this.round.answers[p.uid] = { optionId, receivedAt: answeredAt };
+      events.push(event(S.PLAYER_ANSWERED, ROOM, { uid: p.uid, roundIndex: this.roundIndex }));
+    }
+    return events;
+  }
+
+  /** Grades every answer in one pass, so packet arrival order never decides anything. */
+  #resolveRound(now) {
+    const round = this.round;
+    const plan = this.plan.rounds[this.roundIndex];
+    const damage = damageForRound(this.roundIndex + 1);
+    const outcomes = new Map();
+    const answers = [];
+
+    for (const p of this.#alive()) {
+      const q = this.questionFor(p.uid);
+      const a = round.answers[p.uid];
+      const correct = Boolean(a) && a.optionId === q.correctOptionId;
+      const latencyMs = a ? a.receivedAt - round.dispatchedAt : null;
+      let points = 0;
+      let damageTaken = 0;
+      if (correct) {
+        points = pointsForAnswer({
+          remainingMs: round.deadlineAt - a.receivedAt,
+          windowMs: plan.windowMs,
+          streak: p.streak,
+        });
+        p.score += points;
+        p.streak += 1;
+        p.correctCount += 1;
+      } else {
+        damageTaken = Math.min(p.hp, damage);
+        p.hp -= damageTaken;
+        p.streak = 0;
+      }
+      if (a) p.latencies.push(latencyMs);
+      outcomes.set(p.uid, { correct, points, damage: damageTaken, hp: p.hp });
+      answers.push({ uid: p.uid, isBot: p.isBot, questionId: q.id, optionId: a?.optionId ?? null, correct, latencyMs });
+    }
+    this.history.push({ roundIndex: this.roundIndex, difficulty: plan.difficulty, answers });
+
+    this.phase = PHASES.ROUND_RESOLVE;
+    this.phaseEndsAt = now + REVEAL_MS;
+
+    const dead = this.#alive().filter((p) => p.hp <= 0);
+    const eliminationEvents = this.#eliminate(dead, 'hp');
+    const players = this.#publicPlayers();
+    const eliminated = dead.map((p) => p.uid);
+
+    const events = [];
+    for (const p of this.#humans()) {
+      const payload = { roundIndex: this.roundIndex, players, eliminated };
+      const outcome = outcomes.get(p.uid);
+      if (outcome) {
+        const q = this.questionFor(p.uid);
+        payload.correctOptionId = q.correctOptionId;
+        payload.explanation = q.explanation ?? null;
+        payload.you = outcome;
+      }
+      events.push(event(S.ROUND_RESULT, toPlayer(p.uid), payload));
+    }
+    events.push(...eliminationEvents, this.#snapshotEvent());
+    return events;
+  }
+
+  /** Players knocked out together are placed among themselves by standing. */
+  #eliminate(list, reason) {
+    if (!list.length) return [];
+    const ordered = [...list].sort(byStanding);
+    const aliveAfter = this.#alive().length - ordered.length;
+    ordered.forEach((p, i) => {
+      p.alive = false;
+      p.placement = aliveAfter + i + 1;
+      p.eliminatedRound = this.roundIndex;
+      p.eliminatedReason = reason;
+    });
+    return ordered.map((p) => event(S.PLAYER_ELIMINATED, ROOM, { uid: p.uid, placement: p.placement, reason }));
+  }
+
+  #expireDisconnected(now) {
+    const expired = this.#humans().filter(
+      (p) => p.alive && !p.connected && p.disconnectedAt !== null && now - p.disconnectedAt >= RECONNECT_GRACE_MS,
+    );
+    return this.#eliminate(expired, 'disconnect');
+  }
+
+  #finish(now) {
+    this.phase = PHASES.FINISHED;
+    this.endedAt = now;
+    this.phaseEndsAt = null;
+    this.round = null;
+
+    this.#alive()
+      .sort(byStanding)
+      .forEach((p, i) => {
+        p.placement = i + 1;
+      });
+
+    const all = [...this.players.values()];
+    const rated = this.ranked && !this.hasBots;
+    const deltas = rated
+      ? ratingDeltas(all.map(({ uid, rating, placement, rankedMatches }) => ({ uid, rating, placement, rankedMatches })))
+      : new Map();
+
+    const results = all
+      .map((p) => {
+        const xp = p.isBot
+          ? 0
+          : xpForMatch({
+              correct: p.correctCount,
+              placement: p.placement,
+              vsBots: this.hasBots,
+              inMatchWindow: this.inMatchWindow,
+            });
+        return {
+          uid: p.uid,
+          isBot: p.isBot,
+          placement: p.placement,
+          score: p.score,
+          hpLeft: p.hp,
+          correct: p.correctCount,
+          avgLatencyMs: average(p.latencies),
+          ratingBefore: p.rating,
+          ratingAfter: p.rating + (deltas.get(p.uid) ?? 0),
+          xp,
+          coins: p.isBot ? 0 : coinsForMatch({ xp, placement: p.placement }),
+        };
+      })
+      .sort((a, b) => a.placement - b.placement);
+
+    const placements = results.map((r) => ({
+      uid: r.uid,
+      username: this.players.get(r.uid).username,
+      isBot: r.isBot,
+      placement: r.placement,
+      score: r.score,
+      hp: r.hpLeft,
+    }));
+    const ratingChanges = Object.fromEntries(deltas);
+
+    const events = this.#humans().map((p) => {
+      const r = results.find((x) => x.uid === p.uid);
+      return event(S.MATCH_END, toPlayer(p.uid), {
+        void: false,
+        placements,
+        ratingDeltas: ratingChanges,
+        you: {
+          placement: r.placement,
+          xp: r.xp,
+          coins: r.coins,
+          ratingBefore: r.ratingBefore,
+          ratingAfter: r.ratingAfter,
+        },
+        badges: [],
+      });
+    });
+    events.push(event(I.MATCH_FINISHED, SYSTEM, { summary: this.#summary(now, { rated, isVoid: false, results }) }));
+    return events;
+  }
+
+  #abandon(now) {
+    this.phase = PHASES.ABANDONED;
+    this.endedAt = now;
+    this.phaseEndsAt = null;
+    this.round = null;
+    const results = [...this.players.values()].map((p) => ({
+      uid: p.uid,
+      isBot: p.isBot,
+      placement: p.placement,
+      score: p.score,
+      hpLeft: p.hp,
+      correct: p.correctCount,
+      avgLatencyMs: average(p.latencies),
+      ratingBefore: p.rating,
+      ratingAfter: p.rating,
+      xp: 0,
+      coins: 0,
+    }));
+    return [
+      event(S.MATCH_END, ROOM, { void: true, placements: [], ratingDeltas: {} }),
+      event(I.MATCH_FINISHED, SYSTEM, { summary: this.#summary(now, { rated: false, isVoid: true, results }) }),
+    ];
+  }
+
+  /** The single document written to `matches` when the game ends. */
+  #summary(now, { rated, isVoid, results }) {
+    return {
+      matchId: this.id,
+      mode: this.mode,
+      arena: this.arena,
+      difficulty: this.difficulty,
+      ranked: this.ranked,
+      rated,
+      void: isVoid,
+      startedAt: this.startedAt,
+      endedAt: now,
+      players: results,
+      rounds: structuredClone(this.history),
+    };
+  }
+}

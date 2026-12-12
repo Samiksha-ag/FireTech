@@ -1,0 +1,113 @@
+[
+  {
+    "id": "cs-e-001", "arena": "core-cs", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "networks"],
+    "prompt": "Which OSI layer is responsible for routing packets between networks?",
+    "options": [{ "id": "a", "text": "Data link" }, { "id": "b", "text": "Network" }, { "id": "c", "text": "Transport" }, { "id": "d", "text": "Session" }],
+    "correctOptionId": "b",
+    "explanation": "Layer 3, the network layer, handles logical addressing (IP) and routing."
+  },
+  {
+    "id": "cs-e-002", "arena": "core-cs", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "dbms"],
+    "prompt": "Which SQL clause filters groups after aggregation?",
+    "options": [{ "id": "a", "text": "WHERE" }, { "id": "b", "text": "HAVING" }, { "id": "c", "text": "GROUP BY" }, { "id": "d", "text": "ORDER BY" }],
+    "correctOptionId": "b",
+    "explanation": "WHERE filters rows before grouping; HAVING filters the groups produced by GROUP BY."
+  },
+  {
+    "id": "cs-e-003", "arena": "core-cs", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "networks"],
+    "prompt": "What does DNS primarily translate?",
+    "options": [{ "id": "a", "text": "MAC addresses to IP addresses" }, { "id": "b", "text": "Domain names to IP addresses" }, { "id": "c", "text": "IP addresses to port numbers" }, { "id": "d", "text": "URLs to file paths" }],
+    "correctOptionId": "b",
+    "explanation": "DNS resolves human-readable names like example.com to IP addresses. ARP handles IP-to-MAC."
+  },
+  {
+    "id": "cs-e-004", "arena": "core-cs", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "oop"],
+    "prompt": "In OOP, bundling data together with the methods that operate on it, and hiding internal state, is called:",
+    "options": [{ "id": "a", "text": "Inheritance" }, { "id": "b", "text": "Polymorphism" }, { "id": "c", "text": "Encapsulation" }, { "id": "d", "text": "Abstraction" }],
+    "correctOptionId": "c",
+    "explanation": "Encapsulation keeps state and behaviour together and controls access to internals."
+  },
+  {
+    "id": "cs-e-005", "arena": "core-cs", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "networks"],
+    "prompt": "What is the default port for HTTPS?",
+    "options": [{ "id": "a", "text": "80" }, { "id": "b", "text": "8080" }, { "id": "c", "text": "443" }, { "id": "d", "text": "22" }],
+    "correctOptionId": "c",
+    "explanation": "HTTPS defaults to 443. HTTP uses 80 and SSH uses 22."
+  },
+
+  {
+    "id": "cs-m-001", "arena": "core-cs", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "os", "deadlock"],
+    "prompt": "Which of these is NOT one of the four necessary conditions for deadlock?",
+    "options": [{ "id": "a", "text": "Mutual exclusion" }, { "id": "b", "text": "Hold and wait" }, { "id": "c", "text": "No preemption" }, { "id": "d", "text": "Starvation" }],
+    "correctOptionId": "d",
+    "explanation": "The four Coffman conditions are mutual exclusion, hold and wait, no preemption and circular wait."
+  },
+  {
+    "id": "cs-m-002", "arena": "core-cs", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "dbms", "normalization"],
+    "prompt": "A relation in 2NF that has no transitive dependency of a non-prime attribute on a candidate key is in:",
+    "options": [{ "id": "a", "text": "1NF only" }, { "id": "b", "text": "3NF" }, { "id": "c", "text": "4NF" }, { "id": "d", "text": "5NF" }],
+    "correctOptionId": "b",
+    "explanation": "3NF is exactly 2NF plus no transitive dependencies of non-prime attributes on keys."
+  },
+  {
+    "id": "cs-m-003", "arena": "core-cs", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "networks", "tcp"],
+    "prompt": "Which TCP mechanism stops a fast sender from overwhelming a slow receiver?",
+    "options": [{ "id": "a", "text": "Congestion control" }, { "id": "b", "text": "Flow control (receive window)" }, { "id": "c", "text": "Three-way handshake" }, { "id": "d", "text": "Checksum" }],
+    "correctOptionId": "b",
+    "explanation": "Flow control uses the receiver's advertised window. Congestion control protects the network, not the receiver."
+  },
+  {
+    "id": "cs-m-004", "arena": "core-cs", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "os", "paging"],
+    "prompt": "Which page replacement algorithm can suffer from Belady's anomaly?",
+    "options": [{ "id": "a", "text": "FIFO" }, { "id": "b", "text": "LRU" }, { "id": "c", "text": "Optimal (OPT)" }],
+    "correctOptionId": "a",
+    "explanation": "With FIFO, adding frames can increase page faults. LRU and OPT are stack algorithms and cannot."
+  },
+  {
+    "id": "cs-m-005", "arena": "core-cs", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "dbms", "transactions"],
+    "prompt": "Which isolation level prevents dirty reads but still allows non-repeatable reads?",
+    "options": [{ "id": "a", "text": "READ UNCOMMITTED" }, { "id": "b", "text": "READ COMMITTED" }, { "id": "c", "text": "REPEATABLE READ" }, { "id": "d", "text": "SERIALIZABLE" }],
+    "correctOptionId": "b",
+    "explanation": "READ COMMITTED only shows committed data, but a row can change between two reads in the same transaction."
+  },
+
+  {
+    "id": "cs-h-001", "arena": "core-cs", "difficulty": "hard", "format": "output-prediction", "status": "live", "tags": ["sample", "java", "strings"],
+    "prompt": "What does this print?",
+    "language": "java",
+    "codeBlock": "String a = \"fire\";\nString b = \"fi\" + \"re\";\nSystem.out.println(a == b);",
+    "options": [{ "id": "a", "text": "true" }, { "id": "b", "text": "false" }, { "id": "c", "text": "Compile error" }, { "id": "d", "text": "Runtime exception" }],
+    "correctOptionId": "a",
+    "explanation": "\"fi\" + \"re\" is a compile-time constant, so it is interned and refers to the same object as \"fire\"."
+  },
+  {
+    "id": "cs-h-002", "arena": "core-cs", "difficulty": "hard", "format": "mcq", "status": "live", "tags": ["sample", "os", "paging"],
+    "prompt": "With 3 page frames and FIFO replacement, how many page faults occur for the reference string 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5?",
+    "options": [{ "id": "a", "text": "8" }, { "id": "b", "text": "9" }, { "id": "c", "text": "10" }, { "id": "d", "text": "12" }],
+    "correctOptionId": "b",
+    "explanation": "9 faults. This is the classic Belady string: with 4 frames it causes 10."
+  },
+  {
+    "id": "cs-h-003", "arena": "core-cs", "difficulty": "hard", "format": "output-prediction", "status": "live", "tags": ["sample", "java", "oop"],
+    "prompt": "What does this print?",
+    "language": "java",
+    "codeBlock": "class A { static void show() { System.out.print(\"A\"); } }\nclass B extends A { static void show() { System.out.print(\"B\"); } }\n\n// in main:\nA obj = new B();\nobj.show();",
+    "options": [{ "id": "a", "text": "A" }, { "id": "b", "text": "B" }, { "id": "c", "text": "AB" }, { "id": "d", "text": "Compile error" }],
+    "correctOptionId": "a",
+    "explanation": "Static methods are hidden, not overridden: the call is bound to the declared type A at compile time."
+  },
+  {
+    "id": "cs-h-004", "arena": "core-cs", "difficulty": "hard", "format": "mcq", "status": "live", "tags": ["sample", "networks", "subnetting"],
+    "prompt": "How many usable host addresses does a /26 IPv4 subnet have?",
+    "options": [{ "id": "a", "text": "64" }, { "id": "b", "text": "62" }, { "id": "c", "text": "30" }, { "id": "d", "text": "126" }],
+    "correctOptionId": "b",
+    "explanation": "/26 leaves 6 host bits: 2⁶ = 64 addresses, minus the network and broadcast addresses."
+  },
+  {
+    "id": "cs-h-005", "arena": "core-cs", "difficulty": "hard", "format": "mcq", "status": "live", "tags": ["sample", "os", "scheduling"],
+    "prompt": "All processes arrive at time 0. Which non-preemptive scheduling algorithm minimises the average waiting time?",
+    "options": [{ "id": "a", "text": "FCFS" }, { "id": "b", "text": "Round Robin" }, { "id": "c", "text": "Shortest Job First" }, { "id": "d", "text": "Priority" }],
+    "correctOptionId": "c",
+    "explanation": "Running shorter jobs first reduces how long every later job waits. SJF is provably optimal for this case."
+  }
+]

@@ -1,0 +1,88 @@
+# FireTech
+
+Real-time competitive battles on technical challenges. Design: *FireTech — Feasibility, PRD & System Architecture* (9 Dec 2026).
+
+## Status
+
+Phase 1: the pure core, the realtime layer and the first React client. A full match is playable in the browser against other tabs, scripted players and labelled bots. No database yet. Profiles and snapshots live in memory behind the interfaces the Atlas repositories will implement.
+
+```
+npm install          # links the workspaces
+npm test             # server (unit + integration over real sockets) and client reducer, ~3 s
+npm run dev          # server on :3000 with dev auth
+npm run client       # React client on http://localhost:5173 (second terminal)
+npm run bots -- --count 2    # scripted players to fill a lobby; add --loop for load
+```
+
+**Play in two tabs:** start both, open http://localhost:5173 in two tabs, pick a different name in each, and both click Find match. With two players, bots fill the empty seats after 20 s. Each tab is its own dev player (sessionStorage). Reloading a tab mid-match rejoins it.
+
+Without `--dev-auth` the server rejects every socket. That is deliberate until JWT auth exists.
+
+**Node:** the client uses Vite 6 because the machine runs Node 20.11, which reached end-of-life in April 2026 and is too old for Vite 8 (needs ≥ 20.19). After upgrading to Node 22/24 LTS, Vite and its React plugin can be bumped to 8 and 6.
+
+## Layout
+
+```
+shared/                      contracts both sides must agree on
+  events.js                  every socket event name and error code
+  schemas/                   zod schema for every client payload (strict: unknown keys rejected)
+  constants/                 HP curve, scoring, rank tiers, matchmaking, arenas
+content/questions/           question bank as reviewed JSON (*.sample.json = 30 dev questions)
+server/src/
+  index.js  app.js           boot; app.js wires everything without timers so tests drive the clock
+  realtime/
+    gateway.js               handshake auth, per-socket rate limit, schema validation, handlers
+    handlers/                one file per client event; identity comes from the socket, never the payload
+    emitters.js              the ONLY place that emits; refuses internal events
+  services/
+    matchService.js          queues → plan → bots → Match; tick loops; ordered persistence writes
+    questionBank.js          validates and serves content/questions
+    profileStore.js  persistence.js  devAuth.js    in-memory stand-ins with the real interfaces
+  game/                      pure: never touches network, DB or Date.now()
+    Match.js                 state machine; commands in, events out
+    MatchRegistry.js         holds live matches, drives the 250 ms tick
+    RoundPlanner.js          all 12 rounds chosen up front, per-player questions
+    scoring.js  rating.js    points, damage, Elo, tiers, XP, levels, coins
+    bots/BotDirector.js      replay bots, falling back to question stats
+  matchmaking/               widening-window queue, indivisible parties, backfill
+  tournaments/               seeding and byes, idempotent runner, dueAt sweeper
+  lib/clock.js               the only place real time enters
+server/tests/unit/           all eleven PRD test scenarios, plus maths and anti-leak checks
+server/tests/integration/    full match, rejections, rate limit, rejoin, multi-tab, over real sockets
+server/scripts/
+  bot-client.js              scripted players (E2E, load, abuse)
+  answerOracle.js            dev-only: finds answers in content files; never imported by src/
+client/src/
+  realtime/                  socket.js (one connection), matchReducer.js (pure: server events → UI state),
+                             useMatchState.js (wires the two; auto-ready, auto-rejoin)
+  features/                  auth (dev sign-in), home (arena/difficulty + search), arena, results
+  components/                CountdownRing, HPBar (with lag bar), OptionCard, PlayerTile
+client/tests/                reducer tests: clock offset, lock-in, rejoin rebuild, errors
+```
+
+Client rules: the client never enforces a timer or knows an answer before `round:result`. Correctness is always an icon plus a colour. The arena is designed at 360 px first and is keyboard-playable (1–4, Enter). Round results are revealed in stages: correct option, then your outcome, then HP drains, then eliminations.
+
+Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }`, `{ player: uid }` or `{ system: true }`. System events (snapshots, final summary) are for persistence and must never reach a client.
+
+## Decisions made while building (not settled by the PRD)
+
+- **Queue difficulty shifts the ramp.** Every match still runs from easy to hard. Easy queue: easy/easy/medium. Medium: easy/medium/hard. Hard: medium/hard/hard. (`shared/constants/game.js`)
+- **Answer grace of 300 ms** after the displayed deadline. Answers in that window count but earn no speed bonus.
+- **`round:start` and `round:result` go to each player separately**, because players get different questions. The PRD describes them as match-room broadcasts. Question ids are never sent.
+- **Extra event `player:answered`** for the "who has answered" presence in the UI section. It never says what they answered.
+- **Restart behaviour.** A rehydrated match replays the interrupted round with the same questions after a 10 s resume countdown. Answers given before the crash are discarded.
+- **A match ends when no humans are left alive**, rather than bots playing on alone.
+- **XP formula as written** (`25·max(0, 9−p)`). The PRD's "last place with 2 correct earns 70" example does not match it; the formula gives 95. Pick one.
+- **Team balancing (snake draft) is not built yet.** The PRD's version drafts individuals, which would split parties across teams. It needs a party-aware design in Phase 2.
+- **`queue:join` carries `ranked`** (the PRD payload has no way to choose Ranked vs Casual). Ranked and casual players queue separately.
+- **An arena opens when the bank can fill its ramp.** There's no phase flag: once content exists for every difficulty a queue needs, the arena is playable.
+- **Errors for match actions after the match is gone return `MATCH_OVER`**. Acting in someone else's match returns `NOT_A_PARTICIPANT`.
+- **Only the last tab closing counts as a disconnect.** Each socket joins `user:{uid}`, so every tab gets the player's events.
+- **`clientSentAt` is validated but not stored yet.** It's for the cheat-detection log, which doesn't exist yet.
+
+## Next
+
+1. Client polish: sounds (CC0 pack, mute toggle), profile/leaderboard screens once REST exists, and tuning from real play.
+2. Content generator for output-prediction questions (PRD Day 2). The sample bank has only 5 questions per difficulty, so players see repeats within a match.
+3. Auth + Atlas: JWT handshake replacing `devAuth`, repos behind `profileStore` and `persistence` (snapshots make restarts resumable).
+4. Not code: Oracle VM + overnight WebSocket check (PRD Day 1).

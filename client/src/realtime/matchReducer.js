@@ -1,0 +1,204 @@
+// Reduces server events into UI state. Pure, so every screen renders from one
+// object and a rejoin (match:state) rebuilds it through the same code path.
+//
+// Times: the server sends its own timestamps plus `serverNow`. We keep
+// offset = serverNow - localReceivedAt and convert server times to local ones
+// once, so the client never needs its own clock to be right.
+import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
+
+const LEAVE_MATCH_ERRORS = new Set([ERR.MATCH_OVER, ERR.NOT_A_PARTICIPANT, ERR.GRACE_EXPIRED]);
+
+export function initialState(me) {
+  return {
+    me, // { uid, username }
+    connection: 'connecting', // connected | reconnecting | failed
+    screen: 'home', // home | queue | match | end
+    lastQueue: null,
+    queue: null, // { position, elapsedMs, searchWidth, receivedAt }
+    match: null, // { matchId, mode, arena, difficulty, ranked, phase, phaseEndsAt (local) }
+    players: [],
+    round: null, // { roundIndex, totalRounds, difficulty, damage, question, deadlineAt (local), windowMs, selected, submitted, acked }
+    reveal: null, // round:result payload
+    feed: [], // eliminations, newest last
+    end: null,
+    toast: null,
+  };
+}
+
+const toLocal = (serverTime, serverNow, receivedAt) => serverTime - (serverNow - receivedAt);
+
+function updatePlayer(players, uid, patch) {
+  return players.map((p) => (p.uid === uid ? { ...p, ...patch } : p));
+}
+
+export function matchReducer(state, action) {
+  const { type, payload, receivedAt } = action;
+  switch (type) {
+    // ---------------------------------------------------------- connection
+    case 'conn:connected':
+      return { ...state, connection: 'connected' };
+    case 'conn:lost':
+      return { ...state, connection: 'reconnecting' };
+    case 'conn:failed':
+      return { ...state, connection: 'failed', toast: { code: 'CONNECT', message: payload.message } };
+
+    // --------------------------------------------------------------- queue
+    case 'local:queue':
+      return { ...state, screen: 'queue', lastQueue: payload, queue: null, toast: null };
+    case 'local:leaveQueue':
+      return { ...state, screen: 'home', queue: null };
+    case S.QUEUE_STATUS:
+      if (state.screen === 'match') return state;
+      return { ...state, screen: 'queue', queue: { ...payload, receivedAt } };
+
+    // --------------------------------------------------------------- match
+    case S.MATCH_FOUND:
+      return {
+        ...state,
+        screen: 'match',
+        queue: null,
+        match: {
+          matchId: payload.matchId,
+          mode: payload.mode,
+          arena: payload.arena,
+          difficulty: payload.difficulty,
+          ranked: payload.ranked,
+          phase: 'LOBBY',
+          phaseEndsAt: null,
+        },
+        players: payload.players.map((p) => ({
+          ...p,
+          hp: 100,
+          score: 0,
+          streak: 0,
+          alive: true,
+          placement: null,
+          connected: true,
+          answered: false,
+        })),
+        round: null,
+        reveal: null,
+        feed: [],
+        end: null,
+      };
+
+    case S.MATCH_COUNTDOWN:
+      if (!state.match) return state;
+      return {
+        ...state,
+        match: { ...state.match, phase: 'COUNTDOWN', phaseEndsAt: toLocal(payload.startsAt, payload.serverNow, receivedAt) },
+        reveal: null,
+      };
+
+    case S.ROUND_START:
+      if (!state.match) return state;
+      return {
+        ...state,
+        match: { ...state.match, phase: 'ROUND_ACTIVE' },
+        players: state.players.map((p) => ({ ...p, answered: false })),
+        round: {
+          roundIndex: payload.roundIndex,
+          totalRounds: payload.totalRounds,
+          difficulty: payload.difficulty,
+          damage: payload.damage,
+          question: payload.question,
+          deadlineAt: toLocal(payload.deadlineAt, payload.serverNow, receivedAt),
+          windowMs: payload.deadlineAt - payload.serverNow,
+          selected: null,
+          submitted: null,
+          acked: false,
+        },
+        reveal: null,
+      };
+
+    case 'local:select':
+      if (!state.round || state.round.submitted) return state;
+      return { ...state, round: { ...state.round, selected: payload.optionId } };
+
+    case 'local:submit':
+      if (!state.round || state.round.submitted) return state;
+      return { ...state, round: { ...state.round, selected: payload.optionId, submitted: payload.optionId } };
+
+    case S.ANSWER_ACK:
+      if (state.round?.roundIndex !== payload.roundIndex) return state;
+      return { ...state, round: { ...state.round, acked: true } };
+
+    case S.PLAYER_ANSWERED:
+      return { ...state, players: updatePlayer(state.players, payload.uid, { answered: true }) };
+
+    case S.ROUND_RESULT:
+      if (!state.match) return state;
+      return {
+        ...state,
+        match: { ...state.match, phase: 'ROUND_RESOLVE' },
+        players: payload.players,
+        reveal: payload,
+      };
+
+    case S.PLAYER_ELIMINATED:
+      return {
+        ...state,
+        players: updatePlayer(state.players, payload.uid, { alive: false, placement: payload.placement }),
+        feed: [...state.feed, payload].slice(-6),
+      };
+
+    case S.PLAYER_CONNECTION:
+      return { ...state, players: updatePlayer(state.players, payload.uid, { connected: payload.connected }) };
+
+    case S.MATCH_STATE: {
+      // The one resume path: rebuild everything from the snapshot.
+      const r = payload.round;
+      return {
+        ...state,
+        screen: 'match',
+        queue: null,
+        match: {
+          matchId: payload.matchId,
+          mode: payload.mode,
+          arena: payload.arena,
+          difficulty: payload.difficulty,
+          ranked: payload.ranked,
+          phase: payload.phase,
+          phaseEndsAt: payload.phaseEndsAt ? toLocal(payload.phaseEndsAt, payload.serverNow, receivedAt) : null,
+        },
+        players: payload.players,
+        round: r
+          ? {
+              roundIndex: r.roundIndex,
+              totalRounds: payload.totalRounds,
+              difficulty: null,
+              damage: r.damage,
+              question: r.question,
+              deadlineAt: toLocal(r.deadlineAt, payload.serverNow, receivedAt),
+              windowMs: null,
+              selected: null,
+              submitted: r.answered ? 'unknown' : null,
+              acked: r.answered,
+            }
+          : null,
+        reveal: null,
+      };
+    }
+
+    case S.MATCH_END:
+      return { ...state, screen: 'end', end: payload, round: null };
+
+    case 'local:home':
+      return { ...state, screen: 'home', match: null, players: [], round: null, reveal: null, end: null, feed: [] };
+
+    // ------------------------------------------------------------- errors
+    case S.ERROR: {
+      const toast = { code: payload.code, message: payload.message, at: receivedAt };
+      if (LEAVE_MATCH_ERRORS.has(payload.code) && state.screen === 'match') {
+        return { ...state, toast, screen: 'home', match: null, round: null, reveal: null };
+      }
+      if (state.screen === 'queue' && !state.queue) return { ...state, toast, screen: 'home' }; // queue:join was refused
+      return { ...state, toast };
+    }
+    case 'local:clearToast':
+      return { ...state, toast: null };
+
+    default:
+      return state;
+  }
+}

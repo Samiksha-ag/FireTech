@@ -1,0 +1,38 @@
+// Every client payload is validated here before the server looks at it.
+// Strict objects: unknown keys are rejected, never silently passed through.
+import { z } from 'zod';
+import { CLIENT_EVENTS as C } from '../events.js';
+import { MODES, DIFFICULTIES, ARENAS, ROUND_CAP } from '../constants/index.js';
+
+const id = z.string().min(1).max(64);
+
+export const CLIENT_SCHEMAS = Object.freeze({
+  [C.QUEUE_JOIN]: z
+    .object({
+      mode: z.enum(Object.values(MODES)),
+      arena: z.enum(ARENAS.map((a) => a.id)),
+      difficulty: z.enum(DIFFICULTIES),
+      ranked: z.boolean().default(false),
+      partyId: id.optional(),
+    })
+    .strict(),
+  [C.QUEUE_LEAVE]: z.object({}).strict(),
+  [C.MATCH_READY]: z.object({ matchId: id }).strict(),
+  [C.ANSWER_SUBMIT]: z
+    .object({
+      matchId: id,
+      roundIndex: z.number().int().min(0).max(ROUND_CAP - 1),
+      optionId: z.string().min(1).max(32),
+      clientSentAt: z.number().optional(), // logged for cheat detection, never trusted
+    })
+    .strict(),
+  [C.MATCH_REJOIN]: z.object({ matchId: id }).strict(),
+});
+
+/** @returns {{ ok: true, data: object } | { ok: false }} */
+export function parseClientEvent(eventName, payload) {
+  const schema = CLIENT_SCHEMAS[eventName];
+  if (!schema) return { ok: false };
+  const result = schema.safeParse(payload ?? {});
+  return result.success ? { ok: true, data: result.data } : { ok: false };
+}

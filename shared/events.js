@@ -1,0 +1,78 @@
+// Every socket event name, one source of truth for client and server.
+
+/** Events the client may send. Every one is an attack surface, so the list stays short. */
+export const CLIENT_EVENTS = Object.freeze({
+  QUEUE_JOIN: 'queue:join',
+  QUEUE_LEAVE: 'queue:leave',
+  PARTY_INVITE: 'party:invite',
+  PARTY_RESPOND: 'party:respond',
+  MATCH_READY: 'match:ready',
+  ANSWER_SUBMIT: 'answer:submit',
+  MATCH_REJOIN: 'match:rejoin',
+  ROOM_ACTION: 'room:action',
+});
+
+/** Events the server sends to clients. */
+export const SERVER_EVENTS = Object.freeze({
+  QUEUE_STATUS: 'queue:status',
+  MATCH_FOUND: 'match:found',
+  MATCH_COUNTDOWN: 'match:countdown',
+  ROUND_START: 'round:start',
+  ANSWER_ACK: 'answer:ack', // never carries a verdict
+  PLAYER_ANSWERED: 'player:answered', // presence only: who answered, never what
+  ROUND_RESULT: 'round:result', // first moment a correct answer exists client-side
+  PLAYER_ELIMINATED: 'player:eliminated',
+  PLAYER_CONNECTION: 'player:connection',
+  MATCH_STATE: 'match:state', // full resumable snapshot, on rejoin only
+  MATCH_END: 'match:end',
+  ERROR: 'error',
+});
+
+/** Events the engine emits for the server itself (persistence), never sent to clients. */
+export const INTERNAL_EVENTS = Object.freeze({
+  MATCH_SNAPSHOT: 'match:snapshot',
+  MATCH_FINISHED: 'match:finished',
+});
+
+export const ERROR_CODES = Object.freeze({
+  NOT_A_PARTICIPANT: 'NOT_A_PARTICIPANT',
+  WRONG_PHASE: 'WRONG_PHASE',
+  STALE_ROUND: 'STALE_ROUND',
+  PLAYER_ELIMINATED: 'PLAYER_ELIMINATED',
+  ALREADY_ANSWERED: 'ALREADY_ANSWERED',
+  ROUND_CLOSED: 'ROUND_CLOSED',
+  INVALID_OPTION: 'INVALID_OPTION',
+  MATCH_OVER: 'MATCH_OVER',
+  GRACE_EXPIRED: 'GRACE_EXPIRED',
+  // Gateway and queue
+  INVALID_PAYLOAD: 'INVALID_PAYLOAD',
+  RATE_LIMITED: 'RATE_LIMITED',
+  ALREADY_QUEUED: 'ALREADY_QUEUED',
+  ALREADY_IN_MATCH: 'ALREADY_IN_MATCH',
+  NOT_QUEUED: 'NOT_QUEUED',
+  LEVEL_TOO_LOW: 'LEVEL_TOO_LOW',
+  ARENA_UNAVAILABLE: 'ARENA_UNAVAILABLE',
+  MODE_UNAVAILABLE: 'MODE_UNAVAILABLE',
+  INTERNAL: 'INTERNAL',
+});
+
+export const ERROR_MESSAGES = Object.freeze({
+  NOT_A_PARTICIPANT: 'You are not in this match.',
+  WRONG_PHASE: 'That action is not available right now.',
+  STALE_ROUND: 'That round is already over.',
+  PLAYER_ELIMINATED: 'You have been eliminated.',
+  ALREADY_ANSWERED: 'You already answered this round.',
+  ROUND_CLOSED: 'Time is up for this round.',
+  INVALID_OPTION: 'That option is not part of your question.',
+  MATCH_OVER: 'This match has ended.',
+  GRACE_EXPIRED: 'You were away too long and were eliminated.',
+  INVALID_PAYLOAD: 'That request was malformed.',
+  RATE_LIMITED: 'Slow down — too many actions.',
+  ALREADY_QUEUED: 'You are already searching for a match.',
+  ALREADY_IN_MATCH: 'You are already in a match.',
+  NOT_QUEUED: 'You are not searching for a match.',
+  LEVEL_TOO_LOW: 'Ranked play unlocks at level 5.',
+  ARENA_UNAVAILABLE: 'That arena is not open yet.',
+  MODE_UNAVAILABLE: 'That mode is not open yet.',
+  INTERNAL: 'Something went wrong on our side.',
+});
