@@ -20,7 +20,24 @@ try {
 }
 for (const w of config.warnings) log.warn(w);
 
-const db = config.mongoUri ? await (await import('./repos/mongo/index.js')).connectMongo(config.mongoUri, { log }) : null;
+let db = null;
+if (config.mongoUri) {
+  try {
+    db = await (await import('./repos/mongo/index.js')).connectMongo(config.mongoUri, { log });
+  } catch (err) {
+    const tls = /SSL|TLS|whitelist/i.test(err.message);
+    const auth = /auth/i.test(err.message);
+    log.error('could not connect to MongoDB', {
+      reason: err.message.split('\n')[0],
+      hint: auth
+        ? 'Check the username and password in MONGODB_URI (no < > brackets).'
+        : tls
+          ? "Atlas refused this computer's IP: add it under Atlas → Network Access, wait until it is Active, then retry."
+          : 'Could not reach the database: check MONGODB_URI in server/.env, Atlas → Network Access, and your internet connection.',
+    });
+    process.exit(1);
+  }
+}
 const users = db?.users ?? new MemoryUserRepo();
 const auth = new AuthService({
   users,
