@@ -33,11 +33,15 @@ export const XP_WIN_BONUS = 100;
 export const XP_BOT_MATCH_FACTOR = 0.4;
 export const XP_MATCH_WINDOW_FACTOR = 1.5;
 
-// Everyone starts at level 0. Level L needs 100 * L^1.7 XP in total, so each
-// level costs more than the one before: about one good match for level 1,
-// ~10 for level 5 (ranked), ~35 for level 10, ~110 for level 20.
+// Everyone starts at level 0 and the journey runs to MAX_LEVEL. Level L needs
+// 100 * L^1.5 XP in total, so each level costs more than the one before
+// (level L → L+1 takes about 150·√L XP). At ~150 XP a match: ~1 match for
+// level 1, ~7 for level 5 (ranked), ~20 for 10, ~85 for 25, ~310 for 60 and
+// ~670 for 100. Steeper (1.7) would put level 100 out of reach (~2,500 matches).
 export const LEVEL_XP_SCALE = 100;
-export const LEVEL_XP_EXPONENT = 1.7;
+export const LEVEL_XP_EXPONENT = 1.5;
+/** The top level. XP keeps counting beyond it (the level leaderboard sorts by XP). */
+export const MAX_LEVEL = 100;
 
 // Leaving a match while still alive: placed last among the players still in,
 // no XP or coins for the match, and these are taken off. Rating loss applies
@@ -89,13 +93,14 @@ export function levelForXp(xp) {
   let level = Math.max(0, Math.floor((Math.max(0, xp) / LEVEL_XP_SCALE) ** (1 / LEVEL_XP_EXPONENT)));
   while (xpForLevel(level + 1) <= xp) level++;
   while (level > 0 && xpForLevel(level) > xp) level--;
-  return level;
+  return Math.min(level, MAX_LEVEL);
 }
 
-/** XP progress inside the current level. Level 0 starts at 0 XP. */
+/** XP progress inside the current level. Level 0 starts at 0 XP; at MAX_LEVEL the bar stays full. */
 export function levelProgress(xp) {
   const level = levelForXp(xp);
   const from = xpForLevel(level);
+  if (level >= MAX_LEVEL) return { level, from, to: null, into: xp - from, needed: null, fraction: 1, max: true };
   const to = xpForLevel(level + 1);
-  return { level, from, to, into: xp - from, needed: to - from, fraction: Math.min(1, (xp - from) / (to - from)) };
+  return { level, from, to, into: xp - from, needed: to - from, fraction: Math.min(1, (xp - from) / (to - from)), max: false };
 }

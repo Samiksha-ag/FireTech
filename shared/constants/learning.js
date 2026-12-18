@@ -12,12 +12,13 @@
 /** Ordered by minLevel. `ladder` is the difficulty of rounds 1–3, 4–7 and 8–12. */
 export const LEARNING_TIERS = Object.freeze([
   { id: 'starter', name: 'Starter', minLevel: 0, ladder: ['easy', 'easy', 'easy'], blurb: 'Only the basics. Every question is easy.' },
-  { id: 'beginner', name: 'Beginner', minLevel: 2, ladder: ['easy', 'easy', 'medium'], blurb: 'The last rounds get a little harder.' },
-  { id: 'learner', name: 'Learner', minLevel: 4, ladder: ['easy', 'medium', 'medium'], blurb: 'Medium questions from round 4.' },
-  { id: 'builder', name: 'Builder', minLevel: 7, ladder: ['easy', 'medium', 'hard'], blurb: 'The full ramp: easy to hard.' },
-  { id: 'solver', name: 'Problem Solver', minLevel: 10, ladder: ['medium', 'medium', 'hard'], blurb: 'No more easy rounds.' },
-  { id: 'pro', name: 'Pro', minLevel: 15, ladder: ['medium', 'hard', 'hard'], blurb: 'Hard questions from round 4.' },
-  { id: 'master', name: 'Master', minLevel: 20, ladder: ['hard', 'hard', 'hard'], blurb: 'Every question is hard.' },
+  { id: 'beginner', name: 'Beginner', minLevel: 3, ladder: ['easy', 'easy', 'medium'], blurb: 'The last rounds get a little harder.' },
+  { id: 'learner', name: 'Learner', minLevel: 8, ladder: ['easy', 'medium', 'medium'], blurb: 'Medium questions from round 4.' },
+  { id: 'builder', name: 'Builder', minLevel: 15, ladder: ['easy', 'medium', 'hard'], blurb: 'The full ramp: easy to hard.' },
+  { id: 'solver', name: 'Problem Solver', minLevel: 25, ladder: ['medium', 'medium', 'hard'], blurb: 'No more easy rounds.' },
+  { id: 'developer', name: 'Developer', minLevel: 40, ladder: ['medium', 'hard', 'hard'], blurb: 'Hard questions from round 4.' },
+  { id: 'pro', name: 'Pro', minLevel: 60, ladder: ['hard', 'hard', 'hard'], blurb: 'Every question is hard.' },
+  { id: 'master', name: 'Master', minLevel: 80, ladder: ['hard', 'hard', 'hard'], blurb: 'Every question is hard, against the strongest players.' },
 ]);
 
 export function tierForLevel(level) {
@@ -43,31 +44,31 @@ export function nextTier(level) {
 export const CURRICULUM = Object.freeze({
   dsa: [
     { level: 0, title: 'Basics', topics: ['loops', 'strings', 'operators', 'arithmetic', 'arrays', 'slicing'] },
-    { level: 1, title: 'Values and references', topics: ['references', 'types'] },
-    { level: 3, title: 'Stacks, queues and hashing', topics: ['stack', 'queue', 'deque', 'hashing'] },
-    { level: 5, title: 'Sorting and recursion', topics: ['sorting', 'recursion', 'python-gotchas'] },
-    { level: 7, title: 'Searching', topics: ['searching'] },
-    { level: 9, title: 'Complexity and trees', topics: ['complexity', 'amortized', 'trees'] },
-    { level: 12, title: 'Graphs and greedy', topics: ['graphs', 'greedy'] },
+    { level: 2, title: 'Values and references', topics: ['references', 'types'] },
+    { level: 6, title: 'Stacks, queues and hashing', topics: ['stack', 'queue', 'deque', 'hashing'] },
+    { level: 12, title: 'Sorting and recursion', topics: ['sorting', 'recursion', 'python-gotchas'] },
+    { level: 18, title: 'Searching', topics: ['searching'] },
+    { level: 25, title: 'Complexity and trees', topics: ['complexity', 'amortized', 'trees'] },
+    { level: 35, title: 'Graphs and greedy', topics: ['graphs', 'greedy'] },
   ],
   development: [
     { level: 0, title: 'JavaScript basics', topics: ['types', 'strings', 'arrays', 'javascript'] },
-    { level: 1, title: 'Tools of the trade', topics: ['git', 'npm', 'http', 'rest-api'] },
-    { level: 2, title: 'Objects and coercion', topics: ['objects', 'coercion'] },
-    { level: 4, title: 'Scope, React and Docker', topics: ['scope', 'react', 'docker'] },
-    { level: 6, title: 'Closures and CORS', topics: ['closures', 'cors'] },
-    { level: 8, title: 'Async and the event loop', topics: ['async', 'event-loop'] },
+    { level: 2, title: 'Tools of the trade', topics: ['git', 'npm', 'http', 'rest-api'] },
+    { level: 5, title: 'Objects and coercion', topics: ['objects', 'coercion'] },
+    { level: 10, title: 'Scope, React and Docker', topics: ['scope', 'react', 'docker'] },
+    { level: 16, title: 'Closures and CORS', topics: ['closures', 'cors'] },
+    { level: 22, title: 'Async and the event loop', topics: ['async', 'event-loop'] },
   ],
   ai: [
     { level: 0, title: 'What ML is', topics: ['ml-basics', 'llm-basics', 'classification'] },
-    { level: 1, title: 'Neurons and metrics', topics: ['activation-functions', 'metrics'] },
-    { level: 3, title: 'Embeddings and data prep', topics: ['embeddings', 'feature-scaling', 'rag'] },
-    { level: 6, title: 'Training and transformers', topics: ['loss-functions', 'transformers', 'fine-tuning'] },
+    { level: 2, title: 'Neurons and metrics', topics: ['activation-functions', 'metrics'] },
+    { level: 8, title: 'Embeddings and data prep', topics: ['embeddings', 'feature-scaling', 'rag'] },
+    { level: 16, title: 'Training and transformers', topics: ['loss-functions', 'transformers', 'fine-tuning'] },
   ],
   'core-cs': [
     { level: 0, title: 'Networks and databases', topics: ['networks', 'dbms', 'oop'] },
-    { level: 3, title: 'Operating systems', topics: ['os'] },
-    { level: 6, title: 'Language internals', topics: ['java'] },
+    { level: 8, title: 'Operating systems', topics: ['os'] },
+    { level: 16, title: 'Language internals', topics: ['java'] },
   ],
 });
 

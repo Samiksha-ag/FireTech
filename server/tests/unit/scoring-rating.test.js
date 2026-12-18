@@ -12,6 +12,7 @@ import {
   xpForLevel,
   levelForXp,
 } from '../../src/game/rating.js';
+import { MAX_LEVEL, levelProgress } from '@firetech/shared/constants';
 
 describe('scoring', () => {
   test('damage ramps with the round and caps at 40', () => {
@@ -82,11 +83,20 @@ describe('progression', () => {
   test('levels start at 0, and each one costs more XP than the last', () => {
     assert.equal(levelForXp(0), 0);
     assert.equal(xpForLevel(1), 100, 'level 1 after about one good match');
-    assert.equal(xpForLevel(5), 1543, 'the ranked gate');
-    assert.equal(levelForXp(1542), 4);
-    assert.equal(levelForXp(1543), 5);
-    for (const level of [0, 2, 10, 20, 50]) assert.equal(levelForXp(xpForLevel(level)), level);
+    assert.equal(xpForLevel(5), 1119, 'the ranked gate');
+    assert.equal(levelForXp(1118), 4);
+    assert.equal(levelForXp(1119), 5);
+    assert.equal(xpForLevel(100), 100_000, 'the top level: a long road, but within reach');
+    for (const level of [0, 2, 10, 20, 50, 99, 100]) assert.equal(levelForXp(xpForLevel(level)), level);
     const step = (l) => xpForLevel(l + 1) - xpForLevel(l);
-    for (let l = 0; l < 40; l++) assert.ok(step(l + 1) > step(l), `level ${l + 2} costs more than level ${l + 1}`);
+    for (let l = 0; l < 98; l++) assert.ok(step(l + 1) > step(l), `level ${l + 2} costs more than level ${l + 1}`);
+  });
+
+  test('level 100 is the top: XP keeps counting, the bar stays full', () => {
+    assert.equal(MAX_LEVEL, 100);
+    assert.equal(levelForXp(5_000_000), 100);
+    const top = levelProgress(150_000);
+    assert.deepEqual([top.level, top.max, top.fraction, top.needed], [100, true, 1, null]);
+    assert.equal(levelProgress(99_999).max, false);
   });
 });

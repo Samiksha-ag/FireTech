@@ -6,7 +6,7 @@ export default function CharacterPicker({ level, selected, onSelect }) {
   return (
     <section className="mt-6">
       <h2 className="text-xs font-bold uppercase tracking-widest text-muted">Character</h2>
-      <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-8 sm:px-0" role="radiogroup">
+      <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-5 sm:px-0" role="radiogroup">
         {CHARACTERS.map((c) => {
           const locked = c.unlockLevel > level;
           const active = c.id === selected;

@@ -36,7 +36,8 @@ export default function LearningPath({ arena, level }) {
           </div>
         </div>
 
-        <ol className="mt-3 grid grid-cols-7 gap-1" aria-label={`Tier ${LEARNING_TIERS.indexOf(tier) + 1} of ${LEARNING_TIERS.length}`}>
+        <ol className="mt-3 grid gap-1"
+          style={{ gridTemplateColumns: `repeat(${LEARNING_TIERS.length}, minmax(0, 1fr))` }} aria-label={`Tier ${LEARNING_TIERS.indexOf(tier) + 1} of ${LEARNING_TIERS.length}`}>
           {LEARNING_TIERS.map((t) => (
             <li
               key={t.id}

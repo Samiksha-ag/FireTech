@@ -42,7 +42,7 @@ export default function ProfileCard({ me, profile, characterId }) {
           <div>
             <Bar fraction={profile.level.fraction} color="var(--color-accent)" label="Level progress" />
             <div className="mt-0.5 font-mono text-[10px] text-muted">
-              {profile.level.into} / {profile.level.needed} XP
+              {profile.level.max ? `MAX LEVEL · ${profile.xp} XP` : `${profile.level.into} / ${profile.level.needed} XP`}
             </div>
           </div>
           <div className="text-right font-mono text-[11px] leading-tight text-muted">

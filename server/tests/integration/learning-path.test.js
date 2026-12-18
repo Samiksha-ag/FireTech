@@ -60,9 +60,9 @@ describe('the level picks the questions (learning path)', () => {
     assert.deepEqual(locked, [], 'no recursion, hashing or other later topics yet');
   });
 
-  test('a level 7 player gets the Builder tier: the full ramp up to hard', async () => {
+  test('a level 15 player gets the Builder tier: the full ramp up to hard', async () => {
     const p = await h.player('100000092', 'builder');
-    raiseTo(p.uid, 7);
+    raiseTo(p.uid, 15);
     const found = await queueAlone(p);
     assert.equal(found.difficulty, 'builder');
   });
@@ -70,7 +70,7 @@ describe('the level picks the questions (learning path)', () => {
   test('players in different tiers never share a match', async () => {
     const rookie = await h.player('100000093', 'rookie');
     const vet = await h.player('100000094', 'veteran');
-    raiseTo(vet.uid, 12);
+    raiseTo(vet.uid, 30);
     for (const p of [rookie, vet]) {
       p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa' });
       await p.inbox.waitFor(S.QUEUE_STATUS);
