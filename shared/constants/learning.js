@@ -70,9 +70,21 @@ export const CURRICULUM = Object.freeze({
   ],
   ai: [
     { level: 0, title: 'What ML is', topics: ['ml-basics', 'llm-basics', 'classification'] },
+    { level: 1, title: 'Python for data', topics: ['python-data'] },
     { level: 2, title: 'Neurons and metrics', topics: ['activation-functions', 'metrics'] },
+    { level: 4, title: 'Statistics and probability', topics: ['statistics'] },
     { level: 8, title: 'Embeddings and data prep', topics: ['embeddings', 'feature-scaling', 'rag'] },
+    { level: 12, title: 'Classic algorithms', topics: ['regression', 'decision-trees', 'knn', 'clustering'] },
     { level: 16, title: 'Training and transformers', topics: ['loss-functions', 'transformers', 'fine-tuning'] },
+    { level: 22, title: 'Neural networks', topics: ['neural-networks', 'gradient-descent'] },
+    { level: 28, title: 'Prompting and LLM apps', topics: ['prompting', 'llm-apps'] },
+    { level: 34, title: 'Evaluation', topics: ['evaluation'] },
+    { level: 40, title: 'Vision and language', topics: ['vision', 'nlp'] },
+    { level: 50, title: 'Agents and vector search', topics: ['agents', 'vector-search'] },
+    { level: 60, title: 'ML systems', topics: ['ml-systems'] },
+    { level: 70, title: 'MLOps', topics: ['mlops'] },
+    { level: 80, title: 'Responsible AI', topics: ['responsible-ai'] },
+    { level: 90, title: 'Frontiers', topics: ['frontiers'] },
   ],
   'core-cs': [
     // A beginner-to-developer road: how a computer works first, then the three

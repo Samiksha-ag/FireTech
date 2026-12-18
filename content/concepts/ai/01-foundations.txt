@@ -1,0 +1,627 @@
+# Early chapters: What ML is (0), Python for data (1), Neurons and metrics (2),
+# Statistics (4), Embeddings and data prep (8). All easy.
+
+@topic ml-basics
+@difficulty easy
+
+? What is machine learning?
+= Getting computers to learn patterns from data instead of following hand-written rules
+- Programming robots to move
+- Storing data in the cloud
+- Writing code faster with shortcuts
+: A spam filter learns from thousands of labelled emails rather than a list of hand-written rules.
+
+? In machine learning, what is a "feature"?
+= An input variable the model uses, such as a house's size
+- The answer the model predicts
+- A bug in the model
+- The model's name
+: Features are the inputs (size, rooms, location); the label is what you want to predict (price).
+
+? What is a "label" in supervised learning?
+= The correct answer for a training example
+- The name of the dataset
+- A column that is always empty
+- The model's accuracy
+: An image of a cat with the label "cat" teaches a classifier what cats look like.
+
+? Which type of learning finds groups in data that has no labels?
+= Unsupervised learning
+- Supervised learning
+- Reinforcement learning
+- Transfer learning
+: Clustering customers by behaviour, without telling the model any groups in advance, is unsupervised.
+
+? What does reinforcement learning learn from?
+= Rewards and penalties received for its actions
+- Labelled examples only
+- Unlabelled clusters
+- Hand-written rules
+: A game-playing agent learns which moves lead to winning by trial and reward.
+
+? What is "training" a model?
+= Adjusting its parameters so its predictions match the training data better
+- Writing its source code
+- Deploying it to users
+- Deleting wrong data
+: Training repeatedly measures the error and nudges the parameters to reduce it.
+
+? What is "inference"?
+= Using a trained model to make predictions on new inputs
+- Training a model from scratch
+- Cleaning the data
+- Choosing the model's architecture
+: Every time a chatbot answers you, it runs inference.
+
+? What is a dataset?
+= A collection of examples used to train or evaluate a model
+- A single prediction
+- A programming language
+- A type of neural network
+: Datasets are usually split into training, validation and test parts.
+
+? What is underfitting?
+= The model is too simple to capture the patterns, so it does badly even on training data
+- The model memorises the training data
+- The model has too much data
+- The model runs too slowly
+: A straight line through clearly curved data underfits. A more expressive model or better features help.
+
+? What is the difference between regression and classification?
+= Regression predicts a number; classification predicts a category
+- Regression predicts a category; classification predicts a number
+- They are the same
+- Regression needs no data
+: Predicting a price is regression; predicting "spam or not" is classification.
+
+? What is a "model" in machine learning?
+= A function with learned parameters that maps inputs to predictions
+- The dataset itself
+- The computer that runs the code
+- A chart of the results
+: After training, the model is the set of learned numbers plus the structure that uses them.
+
+? Why is more (good) data usually helpful?
+= The model sees more variety and can generalise better
+- It always makes training faster
+- It removes the need for testing
+- It makes models smaller
+: More diverse examples reduce overfitting, but noisy or biased data can hurt.
+
+? What is a validation set used for?
+= Tuning choices like hyperparameters without touching the final test set
+- Training the model's weights
+- Storing the model
+- Replacing the test set
+: Train on the training set, tune on validation, and report once on the test set.
+
+? What is a hyperparameter?
+= A setting chosen before training, such as the learning rate
+- A parameter the model learns
+- The model's output
+- A very large parameter
+: Weights are learned; hyperparameters (learning rate, depth, batch size) are chosen by you.
+
+@topic llm-basics
+@difficulty easy
+
+? What does LLM stand for?
+= Large Language Model
+- Linear Learning Machine
+- Logical Language Module
+- Long Lookup Memory
+: LLMs are neural networks trained on huge amounts of text to predict the next token.
+
+? What is an LLM fundamentally trained to do?
+= Predict the next token in text
+- Search the internet live
+- Store facts in a database
+- Translate only between two languages
+: Chat, coding and summarising all emerge from very good next-token prediction plus further fine-tuning.
+
+? What is a "prompt"?
+= The input text you give a language model
+- The model's training data
+- The model's internal weights
+- An error message
+: Clear prompts with context and examples usually get better answers.
+
+? What is a "system prompt"?
+= Instructions that set the model's role and rules for the whole conversation
+- The first message from the user
+- The model's reply
+- A command to restart the model
+: "You are a helpful tutor; answer in simple words" is a system prompt.
+
+? Why can an LLM give a different answer to the same prompt?
+= It samples from a probability distribution over next tokens
+- It forgets its training every time
+- It searches a different website each time
+- It is broken
+: Lower temperature makes outputs more deterministic; higher temperature more varied.
+
+? What is a "knowledge cutoff"?
+= The date after which the model's training data has no information
+- The maximum length of a prompt
+- The time an API request takes
+- The point where a model stops learning during a chat
+: A model can't know events after its cutoff unless you give it that information, for example with search or RAG.
+
+? What is "few-shot prompting"?
+= Including a few examples of the task in the prompt
+- Asking very short questions
+- Training a model on few examples for weeks
+- Limiting the model to a few tokens
+: Showing two or three input→output examples often makes the format and style much more reliable.
+
+? Why should you check an LLM's answers on important facts?
+= LLMs can produce fluent but wrong statements
+- LLMs never make mistakes, but checking is polite
+- LLMs refuse to answer factual questions
+- Checking makes the model learn
+: Verify against trusted sources, or ground the model with retrieved documents.
+
+? What is a "multimodal" model?
+= One that handles more than one kind of input, such as text and images
+- One that runs on several computers
+- One with several system prompts
+- One trained in several languages only
+: Multimodal models can describe a photo, read a chart or answer questions about a screenshot.
+
+? Roughly how many English words are 100 tokens?
+= About 75 words
+- About 10 words
+- About 300 words
+- Exactly 100 words
+: A token is often a word piece; in English one token averages about ¾ of a word.
+
+? What does "open-weight" mean for a model?
+= Its trained weights are published, so anyone can download and run it
+- It can only be used through an API
+- It has no weights
+- Its training data is secret but the weights are encrypted
+: Open-weight models can be run locally and fine-tuned; closed models are used through a provider's API.
+
+? What is "streaming" an LLM response?
+= Sending tokens to the user as they are generated instead of waiting for the full answer
+- Training the model on a video stream
+- Running the model on many GPUs
+- Saving the response to a file
+: Streaming makes apps feel faster, because the first words appear almost at once.
+
+? What is a "chatbot" built on an LLM, at its simplest?
+= A loop that sends the conversation so far to the model and shows its reply
+- A database of fixed answers
+- A program that searches Google
+- A model that runs only once
+: The model has no memory of its own between calls; the app resends the history each time.
+
+? What is an "AI assistant tool call" (function calling)?
+= The model asks the app to run a function, like a weather lookup, and uses the result
+- The model calls a phone number
+- The model edits its own code
+- The model trains itself on new data
+: The app runs the function and returns the result, letting the model act on live data.
+
+@topic classification
+@difficulty easy
+
+? What is binary classification?
+= Predicting one of two classes, like spam or not spam
+- Classifying binary files
+- Predicting a number in binary
+- Using two models at once
+: Many problems are binary: fraud or not, pass or fail, click or no click.
+
+? What does a classifier usually output before the final decision?
+= A score or probability for each class
+- A sentence
+- A new dataset
+- An image
+: The class with the highest probability, or a probability above a threshold, becomes the prediction.
+
+? What is multi-class classification?
+= Choosing one class out of three or more
+- Assigning several labels at once
+- Using several datasets
+- Training several models
+: Recognising handwritten digits 0–9 is multi-class: ten possible classes.
+
+? What is multi-label classification?
+= An example can belong to several classes at once
+- There are exactly two classes
+- Each class has many examples
+- The labels are numbers
+: A movie can be both "comedy" and "romance". Each label gets its own yes/no decision.
+
+? What is a decision threshold?
+= The probability cut-off above which an example is labelled positive
+- The maximum number of classes
+- The training time limit
+- The size of the test set
+: Raising the threshold makes a model stricter: fewer positives, higher precision, lower recall.
+
+? What does "class imbalance" mean?
+= One class has far more examples than the others
+- Classes have different names
+- The model is unstable
+- Labels are missing
+: Fraud datasets might be 99.9% legitimate. Accuracy then misleads; use precision, recall or F1.
+
+? Which simple baseline should any classifier beat?
+= Always predicting the most common class
+- A random number generator that outputs 7
+- The test set itself
+- A perfect model
+: If 90% of emails are not spam, "never spam" already scores 90% accuracy.
+
+? What is a confusion matrix?
+= A table counting predictions against true classes (TP, FP, FN, TN)
+- A matrix that confuses the model
+- A list of training errors
+- The model's weights
+: It shows exactly which classes get mixed up, which accuracy alone hides.
+
+@topic python-data
+@difficulty easy
+
+? Which Python library is most used for arrays and fast numerical maths?
+= NumPy
+- Flask
+- Pygame
+- Requests
+: NumPy arrays power pandas, scikit-learn and most ML code.
+
+? Which library gives Python DataFrames for tabular data?
+= pandas
+- matplotlib
+- NumPy only
+- Django
+: A DataFrame is like a spreadsheet in code: rows, named columns, filtering and grouping.
+
+? What does len(xs) return for a list?
+= The number of items
+- The last item
+- The largest item
+- The memory size
+: len([3, 1, 4]) is 3.
+
+? What does a Python dict store?
+= Key-value pairs
+- Only numbers
+- Ordered numbers without keys
+- Files
+: {"cat": 3, "dog": 2} maps each label to a count.
+
+? What does df.head() show in pandas?
+= The first few rows of the DataFrame
+- The column names only
+- The last row
+- A chart
+: It's the quickest way to look at new data. df.shape gives (rows, columns).
+
+? Which library is commonly used to plot charts in Python?
+= matplotlib
+- NumPy
+- pickle
+- os
+: plt.plot(xs, ys) draws a line chart; seaborn builds nicer statistical plots on top of it.
+
+? What is a Jupyter notebook?
+= An interactive document mixing code cells, their output and notes
+- A paper notebook for drawing models
+- A database
+- A Python compiler
+: Popular for exploring data, since you can run one cell at a time and see results immediately.
+
+? What does import numpy as np do?
+= Imports NumPy under the short name np
+- Installs NumPy
+- Renames the numpy file on disk
+- Creates a variable called numpy
+: Install packages with pip install numpy; import makes them available in your code.
+
+? Why are NumPy operations like a * 2 faster than a Python loop?
+= They run in optimised compiled code over the whole array at once
+- They skip some elements
+- They use less precise numbers
+- Python loops are not allowed in NumPy
+: This "vectorisation" can be 10–100× faster.
+
+? What does df.isnull().sum() tell you?
+= How many missing values each column has
+- The total of every column
+- The number of rows
+- Which columns are numbers
+: Missing data must be dropped or filled before most models can train.
+
+@topic activation-functions
+@difficulty easy
+
+? Why do neural networks need non-linear activation functions?
+= Without them, stacked layers collapse into a single linear function
+- They make training data smaller
+- They store the weights
+- They speed up the internet
+: Non-linearities like ReLU let networks model curved, complex patterns.
+
+? What range does the sigmoid function output?
+= Between 0 and 1
+- Between -1 and 1
+- Any real number
+- Only 0 or 1
+: That's why sigmoid is used for probabilities in binary classification.
+
+? What range does tanh output?
+= Between -1 and 1
+- Between 0 and 1
+- Only positive numbers
+- Between 0 and 100
+: tanh is a scaled, centred sigmoid.
+
+? Which activation is usually used on the output layer for multi-class classification?
+= Softmax
+- ReLU
+- Linear
+- Step
+: Softmax turns raw scores into probabilities that add up to 1.
+
+? What does ReLU output for a negative input?
+= 0
+- The same negative number
+- 1
+- -1
+: ReLU(x) = max(0, x): negatives become 0, positives pass through.
+
+@topic metrics
+@difficulty easy
+
+? What does accuracy measure?
+= The share of all predictions that were correct
+- The share of positives found
+- How fast the model runs
+- The size of the model
+: accuracy = correct / total. It misleads when classes are imbalanced.
+
+? What does recall measure?
+= Of the real positives, how many the model found
+- Of the predicted positives, how many were right
+- How many predictions were made
+- How long training took
+: recall = TP / (TP + FN). A cancer screen needs high recall: missing a case is costly.
+
+? What does precision measure?
+= Of the predicted positives, how many were really positive
+- Of the real positives, how many were found
+- The number of decimals in the output
+- The training loss
+: precision = TP / (TP + FP). A spam filter needs high precision so real mail isn't lost.
+
+? What is a false positive?
+= Predicting positive when the truth is negative
+- Predicting negative when the truth is positive
+- A correct positive prediction
+- A missing label
+: A legitimate email flagged as spam is a false positive.
+
+? What is a false negative?
+= Predicting negative when the truth is positive
+- Predicting positive when the truth is negative
+- A correct negative prediction
+- A duplicate example
+: A fraud transaction the model lets through is a false negative.
+
+? What does the F1 score combine?
+= Precision and recall, as their harmonic mean
+- Accuracy and loss
+- Training and test accuracy
+- Speed and size
+: F1 is high only when both precision and recall are high.
+
+? Which metric is commonly used for regression?
+= Mean absolute error (MAE)
+- Accuracy
+- Precision
+- F1 score
+: MAE averages |prediction − truth|; MSE squares the errors, punishing big ones more.
+
+? What does "loss" measure during training?
+= How wrong the model's predictions are on the training data
+- How much data was deleted
+- The model's memory use
+- How many epochs are left
+: Training tries to make the loss smaller.
+
+@topic statistics
+@difficulty easy
+
+? What is the mean of a list of numbers?
+= Their sum divided by how many there are
+- The middle value after sorting
+- The most common value
+- The largest minus the smallest
+: The mean of 2, 4 and 9 is 15 / 3 = 5.
+
+? What is the median?
+= The middle value when the numbers are sorted
+- The average of all values
+- The most frequent value
+- The smallest value
+: The median of 1, 3, 100 is 3, so it resists outliers better than the mean (34.67).
+
+? What is the mode of a dataset?
+= The most frequent value
+- The middle value
+- The average
+- The range
+: In 2, 3, 3, 5 the mode is 3.
+
+? What does standard deviation describe?
+= How spread out the values are around the mean
+- The average value
+- The number of values
+- The largest value
+: Small standard deviation means values cluster near the mean.
+
+? What is an outlier?
+= A value far away from the rest of the data
+- The first value in a dataset
+- A missing value
+- The median
+: Outliers can be errors or rare real events; they can distort means and model training.
+
+? What is a probability of 0.25 as a percentage?
+= 25%
+- 2.5%
+- 0.25%
+- 250%
+: Probabilities run from 0 (impossible) to 1 (certain).
+
+? Two fair coins are tossed. What is the probability both land heads?
+= 1/4
+- 1/2
+- 1/3
+- 3/4
+: The tosses are independent, so multiply: ½ × ½ = ¼.
+
+? What does "correlation" between two variables mean?
+= They tend to move together (or in opposite directions)
+- One causes the other
+- They are the same variable
+- They are unrelated
+: Correlation is not causation: ice-cream sales and sunburn rise together because of summer.
+
+? What is a histogram?
+= A bar chart showing how many values fall into each range
+- A chart of one value over time
+- A table of correlations
+- A pie chart of categories
+: Histograms reveal the shape of a distribution: skewed, bell-shaped, or with two peaks.
+
+? What does a normal (Gaussian) distribution look like?
+= A symmetric bell curve around the mean
+- A flat line
+- A single spike at zero
+- A steadily rising line
+: Heights and measurement errors are often roughly normal.
+
+@topic embeddings
+@difficulty easy
+
+? What does it mean when two embeddings are close together?
+= The things they represent are similar in meaning
+- They were created at the same time
+- They have the same length in characters
+- They are stored in the same file
+: "puppy" and "dog" sit close together; "puppy" and "invoice" far apart.
+
+? What is an embedding model used for?
+= Turning text (or images) into vectors that capture meaning
+- Generating long essays
+- Compressing videos
+- Translating code to machine code
+: The vectors power semantic search, clustering and recommendations.
+
+? What is a vector database used for?
+= Storing embeddings and quickly finding the ones most similar to a query
+- Storing spreadsheets
+- Drawing vector graphics
+- Hosting websites
+: It answers "which stored items are nearest to this vector?" fast, even for millions of items.
+
+? What is semantic search?
+= Search by meaning rather than exact keywords
+- Search that only matches exact spelling
+- Searching inside images only
+- A faster SQL query
+: A search for "cheap flights" can find "budget airfare" because their embeddings are close.
+
+? Roughly how many numbers are in a typical text embedding?
+= Hundreds to a few thousand
+- Exactly one
+- Exactly ten
+- Billions
+: Common sizes are 384, 768, 1024 or 1536 dimensions.
+
+? Which similarity measure is most often used to compare text embeddings?
+= Cosine similarity
+- Character count
+- Alphabetical order
+- File size
+: Cosine similarity compares the angle between vectors, ignoring their length.
+
+@topic feature-scaling
+@difficulty easy
+
+? Why scale features to similar ranges before training many models?
+= Features with big numbers would otherwise dominate distances and gradients
+- It makes the dataset smaller
+- Models can only read numbers between 0 and 1
+- It removes outliers automatically
+: Salary in lakhs and age in years differ by orders of magnitude; scaling puts them on equal footing.
+
+? What does min-max scaling do?
+= Maps values into the range 0 to 1
+- Sorts the values
+- Removes the minimum and maximum
+- Rounds every value
+: x' = (x − min) / (max − min).
+
+? What does standardisation (z-score scaling) do?
+= Gives a feature mean 0 and standard deviation 1
+- Makes every value positive
+- Turns numbers into categories
+- Keeps only the largest values
+: z = (x − mean) / std.
+
+? Which model usually does NOT need feature scaling?
+= A decision tree
+- k-nearest neighbours
+- Linear regression trained with gradient descent
+- A neural network
+: Trees split on one feature at a time by thresholds, so the scale doesn't matter.
+
+@topic rag
+@difficulty easy
+
+? Why are documents split into chunks for RAG?
+= So only the relevant small pieces are retrieved and fit in the prompt
+- Because models can't read PDFs
+- To make documents look nicer
+- To encrypt them
+: Whole books won't fit in a context window, and smaller chunks match questions more precisely.
+
+? In RAG, what happens before the model writes its answer?
+= Relevant passages are retrieved and added to the prompt
+- The model is retrained
+- The user's question is deleted
+- The answer is translated
+: The model then answers using those passages, which reduces made-up facts.
+
+? What is a main benefit of RAG over fine-tuning for company documents?
+= Updating knowledge is as simple as updating the documents
+- It needs no data at all
+- It always makes the model faster
+- It changes the model's weights
+: New policies are searchable immediately; no retraining is needed.
+
+? Why should a RAG app show sources with its answer?
+= So users can check the answer against the original text
+- To make the answer longer
+- Because the model requires it
+- To hide mistakes
+: Citations build trust and make errors easy to spot.
+
+? What is a "retriever" in a RAG system?
+= The component that finds the most relevant chunks for a query
+- The model that writes the answer
+- The user interface
+- A backup tool
+: It is usually a vector search, sometimes combined with keyword search.
+
+? What happens if the retriever returns the wrong chunks?
+= The model may answer confidently from irrelevant text, or say it doesn't know
+- Nothing: the model ignores retrieved text
+- The model retrains itself
+- The query fails with an error
+: RAG quality depends heavily on retrieval quality.

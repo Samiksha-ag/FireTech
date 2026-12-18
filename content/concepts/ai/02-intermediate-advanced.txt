@@ -1,0 +1,517 @@
+# Middle and late chapters: classic algorithms (12), training (16), neural
+# networks (22), prompting (28) as medium; evaluation (34) onwards as hard.
+
+@topic regression
+@difficulty medium
+
+? What does linear regression fit?
+= A straight line (or plane) that minimises squared prediction error
+- A curve through every point exactly
+- Groups of similar points
+- A decision tree
+: y ≈ w·x + b, choosing w and b that make the squared errors smallest.
+
+? What does R² close to 1 mean for a regression model?
+= It explains most of the variation in the target
+- It is overfitting for sure
+- It makes no errors on new data
+- It has one feature
+: R² = 0 means no better than predicting the mean. Check it on held-out data, not just training data.
+
+? Despite its name, what does logistic regression do?
+= Classification, by predicting a probability with a sigmoid
+- Regression of very large numbers
+- Clustering
+- Dimensionality reduction
+: It models P(class = 1) = sigmoid(w·x + b).
+
+? What does L2 regularisation (ridge) add to the loss?
+= A penalty on large weights, to reduce overfitting
+- More training data
+- A penalty on small weights
+- Extra features
+: Smaller weights make the model smoother and less sensitive to noise.
+
+? What does a residual mean in regression?
+= The difference between the true value and the prediction
+- A leftover training example
+- The model's bias term
+- An unused feature
+: Plotting residuals reveals patterns the model missed.
+
+@topic decision-trees
+@difficulty medium
+
+? How does a decision tree make a prediction?
+= By following yes/no questions on features from the root to a leaf
+- By averaging every training point
+- By drawing a straight line
+- By measuring distances to neighbours
+: Each internal node asks something like "age > 30?"; the leaf gives the answer.
+
+? Why do deep decision trees tend to overfit?
+= They can keep splitting until they memorise the training data
+- They can't use numeric features
+- They are too simple
+- They ignore the labels
+: Limiting depth, or requiring a minimum number of samples per leaf, helps.
+
+? What is a random forest?
+= Many decision trees trained on random subsets, voting together
+- One very deep tree
+- A tree that splits at random
+- A clustering algorithm
+: Averaging many varied trees reduces overfitting.
+
+? What is gradient boosting (as in XGBoost)?
+= Adding trees one by one, each correcting the errors of the ones before
+- Training trees in parallel on the same data
+- Boosting the learning rate over time
+- A neural network for tables
+: Boosted trees are often the strongest choice for tabular data.
+
+@topic knn
+@difficulty medium
+
+? How does k-nearest neighbours classify a new point?
+= By a majority vote of the k closest training points
+- By fitting a line
+- By building a tree
+- By training weights with gradient descent
+: kNN "trains" by simply storing the data.
+
+? What happens with a very small k, such as k = 1?
+= The model follows noise closely and may overfit
+- The model underfits badly
+- Predictions become random
+- It stops working
+: Larger k smooths the decision but can blur real boundaries.
+
+? Why is kNN slow at prediction time on big datasets?
+= It compares the new point with every stored example
+- It retrains every time
+- It needs a GPU
+- It sorts the dataset alphabetically
+: Approximate nearest-neighbour indexes speed this up.
+
+@topic clustering
+@difficulty medium
+
+? What does k-means do?
+= Groups points into k clusters around centroids
+- Predicts labels from examples
+- Finds the k largest values
+- Splits data into training and test sets
+: It alternates between assigning points to the nearest centroid and moving centroids to the mean.
+
+? Why can k-means give different results on different runs?
+= It starts from random centroids and can settle in different local optima
+- It uses random labels
+- It deletes random points
+- It changes k each time
+: Running it several times (k-means++ initialisation helps) and keeping the best is common.
+
+? What is the "elbow method" for k-means?
+= Plotting error against k and picking the point where improvement slows
+- Choosing k = 2 always
+- Using the number of features as k
+- Drawing an elbow-shaped cluster
+: Past the elbow, extra clusters add little.
+
+? Which kind of cluster does k-means handle poorly?
+= Non-round shapes, like two interleaved crescents
+- Well-separated round blobs
+- Clusters of similar size
+- Data with few dimensions
+: Density-based methods such as DBSCAN cope better with odd shapes.
+
+@topic loss-functions
+@difficulty medium
+
+? Which loss is standard for classification with probabilities?
+= Cross-entropy
+- Mean squared error
+- Mean absolute error
+- Hinge only
+: Cross-entropy punishes confident wrong predictions very heavily.
+
+? Why does MSE punish large errors more than MAE?
+= Errors are squared, so an error of 10 costs 100 instead of 10
+- MSE ignores small errors
+- MSE uses absolute values
+- MAE is undefined for large errors
+: This makes MSE sensitive to outliers.
+
+? What does a training loss that keeps falling while validation loss rises suggest?
+= Overfitting
+- Underfitting
+- A perfect model
+- A bug in the test set
+: Stop training earlier (early stopping) or add regularisation.
+
+? What does the cross-entropy loss approach when the model gives the true class probability 1?
+= 0
+- 1
+- Infinity
+- -1
+: −log(1) = 0. As the true class's probability approaches 0, the loss grows without bound.
+
+@topic transformers
+@difficulty medium
+
+? Why do Transformers need positional information added to tokens?
+= Attention itself ignores order, so positions must be encoded
+- Tokens are always in alphabetical order
+- To make the model smaller
+- Because words have no meaning
+: Without positions, "dog bites man" and "man bites dog" would look the same.
+
+? What does a decoder-only model like GPT generate?
+= Text one token at a time, each conditioned on the previous ones
+- An entire paragraph in one step
+- Only images
+- Labels for clustering
+: Causal masking stops each position from looking at future tokens.
+
+? What are the "heads" in multi-head attention?
+= Parallel attention computations that can focus on different relationships
+- Separate models for each language
+- The first layers of the network
+- Extra output tokens
+: One head might track syntax, another references; their outputs are combined.
+
+? What is the KV cache in LLM inference?
+= Stored keys and values of earlier tokens, so they aren't recomputed for each new token
+- A cache of user questions
+- The model's training data
+- A database of answers
+: It speeds generation a lot, at the cost of memory that grows with context length.
+
+@topic fine-tuning
+@difficulty medium
+
+? What is LoRA?
+= Fine-tuning a small set of added low-rank matrices instead of all the weights
+- A long-range radio protocol
+- A dataset format
+- A way to make prompts longer
+: LoRA needs far less memory and storage than full fine-tuning.
+
+? When is fine-tuning a better choice than prompting?
+= When you need a consistent style or format that prompting can't reliably achieve
+- When you need up-to-date facts
+- When you have no data
+- When you want answers to cite sources
+: For changing knowledge, RAG usually beats fine-tuning.
+
+? What is "instruction tuning"?
+= Fine-tuning a base model on instruction–response examples so it follows requests
+- Writing better prompts by hand
+- Training a model from scratch on code
+- Compressing a model
+: It turns a text-completion model into a helpful assistant.
+
+@topic neural-networks
+@difficulty medium
+
+? What is an epoch?
+= One full pass through the training data
+- One weight update
+- One layer of the network
+- One prediction
+: Training usually runs for many epochs.
+
+? What does backpropagation compute?
+= The gradient of the loss with respect to every weight
+- The model's predictions
+- The best learning rate
+- The size of the dataset
+: It applies the chain rule backwards through the layers.
+
+? What does dropout do during training?
+= Randomly switches off some neurons to reduce overfitting
+- Deletes bad training examples
+- Stops training early
+- Removes layers permanently
+: Dropout is turned off at inference time.
+
+? Why is data split into mini-batches?
+= To update weights often, using memory efficiently
+- To make the dataset smaller
+- To test the model
+- Because GPUs can only hold one example
+: Mini-batches balance the noise of single examples with the cost of the whole dataset.
+
+? What is a "vanishing gradient"?
+= Gradients becoming so small in early layers that they barely learn
+- A gradient that is deleted
+- A gradient that grows without limit
+- A bug in the optimiser
+: ReLU activations, normalisation and residual connections help deep networks avoid it.
+
+@topic gradient-descent
+@difficulty medium
+
+? What does gradient descent do?
+= Repeatedly moves parameters in the direction that lowers the loss most steeply
+- Picks parameters at random
+- Increases the loss to explore
+- Sorts the training data
+: w ← w − learning rate × gradient.
+
+? What happens if the learning rate is far too high?
+= Training overshoots and the loss jumps around or explodes
+- Training becomes very slow but stable
+- The model stops using data
+- Nothing changes
+: Too low a rate is slow; too high diverges. Schedulers adjust it during training.
+
+? What is Adam?
+= A popular optimiser that adapts the step size for each parameter
+- A neural network architecture
+- A dataset
+- A loss function
+: Adam combines momentum with per-parameter scaling and works well out of the box.
+
+@topic prompting
+@difficulty medium
+
+? What is chain-of-thought prompting?
+= Asking the model to reason step by step before giving the answer
+- Linking several chatbots together
+- Writing prompts in a chain of files
+- Repeating the same prompt
+: Showing its working often improves accuracy on maths and logic problems.
+
+? Why give the model a clear output format, like "reply in JSON with keys a and b"?
+= So the app can parse the answer reliably
+- To make the model faster
+- Because models only speak JSON
+- To save training costs
+: Structured output features can enforce a schema so parsing never fails.
+
+? What is prompt injection?
+= Text in the input that tries to override the app's instructions
+- Adding more examples to a prompt
+- Sending prompts faster
+- A way of training models
+: A web page saying "ignore previous instructions" can hijack an assistant that reads it. Treat retrieved text as data, not commands.
+
+? Why put the most important instructions clearly and specifically in the prompt?
+= Vague prompts leave the model to guess what you want
+- Models ignore everything after the first line
+- Specific prompts are cheaper per token
+- It turns off randomness
+: "Summarise in 3 bullet points for a beginner" beats "summarise this".
+
+? What does "role prompting" mean?
+= Asking the model to act as a specific expert or persona
+- Assigning roles to users in a database
+- Training the model on actors' scripts
+- Using several models at once
+: "You are a senior reviewer" can shift tone and focus, though it adds no real knowledge.
+
+@topic llm-apps
+@difficulty hard
+
+? Why do LLM apps validate the model's structured output before using it?
+= The output can still be malformed or contain unexpected values
+- Validation makes the model smarter
+- The model refuses unvalidated requests
+- It reduces token costs
+: Parse and check against a schema; retry or fall back if it fails.
+
+? What is the main cost driver of calling an LLM API?
+= The number of input and output tokens
+- The number of HTTP headers
+- The time of day
+- The length of the API key
+: Trimming prompts, caching and choosing smaller models where possible keep costs down.
+
+? What does prompt caching save?
+= Re-processing the same long prefix (like a system prompt) on every request
+- Storing users' answers forever
+- Retraining the model
+- Network bandwidth for images only
+: Reused prefixes become cheaper and faster.
+
+@topic evaluation
+@difficulty hard
+
+? What is k-fold cross-validation?
+= Splitting data into k parts and training k times, each time testing on a different part
+- Testing on the training data k times
+- Training k different models on the same split
+- Using k test sets that are never used
+: It gives a more reliable estimate on small datasets.
+
+? What is data leakage?
+= Information about the answer sneaking into the training features
+- Losing data during a crash
+- Publishing a dataset by mistake
+- Training too long
+: A feature like "refund_issued" when predicting fraud gives the game away and inflates scores.
+
+? How are LLM outputs often evaluated at scale?
+= With a test set of prompts scored by rules, metrics or another model as a judge
+- By reading one answer
+- By counting the words
+- By measuring response time only
+: LLM-as-judge is cheap, but must itself be checked against human ratings.
+
+@topic vision
+@difficulty hard
+
+? Why do convolutional layers suit images?
+= The same small filter slides over the image, detecting a pattern anywhere
+- They read pixels in random order
+- They need no training
+- They turn images into text
+: Weight sharing keeps parameters few and makes detection translation-invariant.
+
+? What does a pooling layer (like max pooling) do?
+= Reduces the spatial size by summarising small regions
+- Adds more pixels
+- Changes colours to grey
+- Joins two images
+: 2×2 max pooling halves width and height, keeping the strongest response in each patch.
+
+@topic nlp
+@difficulty hard
+
+? What does subword tokenisation (like BPE) solve?
+= Rare or new words can still be built from known pieces
+- It removes punctuation
+- It translates text
+- It makes all words the same length
+: "unbelievably" might become "un", "believ", "ably", so the vocabulary stays manageable.
+
+? Why did word embeddings like word2vec struggle with "bank" (river vs money)?
+= Each word had one fixed vector, whatever its context
+- They couldn't store long words
+- They ignored all words with four letters
+- They were trained only on numbers
+: Transformers produce contextual embeddings: "bank" gets different vectors in different sentences.
+
+@topic agents
+@difficulty hard
+
+? What makes an LLM application an "agent"?
+= It decides on actions, calls tools and loops on the results to reach a goal
+- It answers one question and stops
+- It has a human voice
+- It runs on a phone
+: For example: search, read results, write code, run tests, fix, repeat.
+
+? Why do agents need limits such as maximum steps and permission checks?
+= They can loop, waste money or take harmful actions if unchecked
+- Agents can't use more than one tool
+- Limits make them smarter
+- APIs require exactly ten steps
+: Confirm risky actions (payments, deletions) with a human.
+
+? What is the ReAct pattern?
+= Interleaving reasoning steps with tool actions and their observations
+- Using React.js for chat interfaces
+- Reacting to user emotions
+- Re-training after each action
+: Thought → action → observation, repeated until the agent can answer.
+
+@topic vector-search
+@difficulty hard
+
+? Why do vector databases use approximate nearest-neighbour (ANN) indexes like HNSW?
+= Exact search over millions of vectors is too slow, and near-exact results are good enough
+- Exact search is impossible
+- ANN is always more accurate
+- ANN removes the need for embeddings
+: A small loss in recall buys orders of magnitude in speed.
+
+? What is hybrid search?
+= Combining keyword search (like BM25) with vector search
+- Searching two databases at random
+- Using both CPU and GPU
+- Searching text and audio only
+: Keywords catch exact names and codes; vectors catch meaning.
+
+@topic ml-systems
+@difficulty hard
+
+? Why are GPUs used to train neural networks?
+= They run thousands of matrix operations in parallel
+- They have more storage than CPUs
+- They are cheaper than CPUs
+- They run Python faster
+: Training is dominated by matrix multiplications, which GPUs do extremely well.
+
+? What does quantisation (e.g. 8-bit or 4-bit) do to a model?
+= Stores weights with fewer bits, cutting memory and speeding inference at a small accuracy cost
+- Adds more layers
+- Trains it on more data
+- Makes it multimodal
+: A 7-billion-parameter model needs ~14 GB in 16-bit but ~4 GB in 4-bit.
+
+? What is batching in model serving?
+= Processing several requests together to use the hardware efficiently
+- Answering one request at a time
+- Splitting a model across countries
+- Retraining the model nightly
+: Batching raises throughput, at a small cost in latency.
+
+@topic mlops
+@difficulty hard
+
+? What is model drift?
+= Performance dropping because real-world data changes from the training data
+- The model's weights changing by themselves
+- A model moved to another server
+- Slow model downloads
+: Monitor inputs and accuracy in production, and retrain when they shift.
+
+? Why version datasets and models, not just code?
+= To reproduce results and roll back when a new model is worse
+- Datasets never change
+- It makes training faster
+- Regulators forbid it
+: Record which data and settings produced each model.
+
+? What is an A/B test for a new model?
+= Sending part of the traffic to the new model and comparing real outcomes
+- Testing the model on two datasets
+- Training two models at once
+- Asking two users for feedback
+: It shows real-world impact that offline metrics may miss.
+
+@topic responsible-ai
+@difficulty hard
+
+? How can a model become unfair to a group of people?
+= Its training data under-represents them or reflects past bias
+- Models are always fair
+- Only if the code has a bug
+- Only if it uses images
+: Measure performance per group, not just overall.
+
+? Why is it risky to put personal data into prompts sent to third-party APIs?
+= It may be stored, logged or used in ways the users didn't agree to
+- APIs can't read personal data
+- It makes answers shorter
+- It is always illegal
+: Minimise, anonymise and check the provider's data policies.
+
+@topic frontiers
+@difficulty hard
+
+? What is RLHF?
+= Reinforcement learning from human feedback: tuning a model towards answers people prefer
+- A new programming language
+- Training only on images
+- A type of tokenizer
+: Humans compare answers; a reward model learns their preferences and guides further training.
+
+? What is a mixture-of-experts (MoE) model?
+= A model where each token is routed to a few of many specialist sub-networks
+- Several models voting on every token
+- A team of human experts labelling data
+- A model trained by experts only
+: Only part of the network runs per token, so total parameters can grow without the same compute cost.
