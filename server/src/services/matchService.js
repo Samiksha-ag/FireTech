@@ -21,7 +21,7 @@ export class MatchService {
   #registry = new MatchRegistry();
   /** key → { queue, mode, arena, difficulty, ranked } */
   #queues = new Map();
-  /** uid → { key, ticketId } */
+  /** uid → { key, ticketId, language } */
   #queued = new Map();
   /** matchId → promise chain, so a match's writes land in order */
   #writes = new Map();
@@ -103,9 +103,10 @@ export class MatchService {
     return this.matchIdFor(identity.uid);
   }
 
-  joinQueue(uid, { mode, arena, difficulty, ranked, partyId, characterId }) {
+  joinQueue(uid, { mode, arena, difficulty, ranked, partyId, characterId, language = null }) {
     if (mode !== MODES.SOLO || partyId) return ERR.MODE_UNAVAILABLE;
     if (!this.questionBank.supports(arena, difficulty)) return ERR.ARENA_UNAVAILABLE;
+    if (language && !this.questionBank.languages(arena).includes(language)) return ERR.LANGUAGE_UNAVAILABLE;
     if (this.matchIdFor(uid)) return ERR.ALREADY_IN_MATCH;
     if (this.#queued.has(uid)) return ERR.ALREADY_QUEUED;
     const profile = this.profiles.get(uid);
@@ -133,7 +134,9 @@ export class MatchService {
       joinedAt: now,
     });
     queue.enqueue(ticket);
-    this.#queued.set(uid, { key, ticketId: ticket.id });
+    // Language doesn't split the queue: questions are chosen per player, so a
+    // C++ player and a Python player can share a match.
+    this.#queued.set(uid, { key, ticketId: ticket.id, language });
     this.out.toUser(uid, S.QUEUE_STATUS, queue.status(ticket.id, now));
     return null;
   }
@@ -165,6 +168,20 @@ export class MatchService {
     if (typeof match === 'string') return match;
     this.out.joinMatch(uid, match.id);
     this.#dispatch(match.id, match.rejoinPlayer(uid, this.clock.now()));
+    return null;
+  }
+
+  /** Exit button. The match plays on without them; they are free to queue again. */
+  leave(uid, { matchId }) {
+    const match = this.#ownMatch(uid, matchId);
+    if (typeof match === 'string') return match;
+    const events = match.leave(uid, this.clock.now());
+    if (match.players.get(uid)?.left) {
+      this.#registry.release(uid, match.id);
+      this.out.leaveMatch(uid, match.id);
+      this.log.info('player left match', { matchId: match.id, uid });
+    }
+    this.#dispatch(match.id, events);
     return null;
   }
 
@@ -223,10 +240,16 @@ export class MatchService {
   #formMatch({ mode, arena, difficulty, ranked }, { tickets, bots }, now) {
     const humans = tickets.flatMap((t) => t.members).map(({ uid }) => this.profiles.get(uid));
     const botUids = Array.from({ length: bots }, (_, i) => `bot-${i + 1}`);
+    const languages = {};
+    for (const h of humans) {
+      const language = this.#queued.get(h.uid)?.language;
+      if (language) languages[h.uid] = language;
+    }
     const plan = buildRoundPlan({
       pool: this.questionBank.pool(arena),
       playerIds: [...humans.map((h) => h.uid), ...botUids],
       format: matchFormatFor(difficulty),
+      languages,
       rng: this.rng,
     });
     const botRating = Math.round(humans.reduce((sum, h) => sum + h.rating, 0) / humans.length);
@@ -262,6 +285,7 @@ export class MatchService {
         arena,
         difficulty,
         ranked,
+        language: languages[h.uid] ?? null,
         players: roster,
         botFlags: roster.map((p) => p.isBot),
       });

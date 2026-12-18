@@ -47,6 +47,10 @@ export function createEmitters(io) {
       io.in(userRoom(uid)).socketsJoin(matchRoom(matchId));
     },
 
+    leaveMatch(uid, matchId) {
+      io.in(userRoom(uid)).socketsLeave(matchRoom(matchId));
+    },
+
     closeMatch(matchId) {
       io.in(matchRoom(matchId)).socketsLeave(matchRoom(matchId));
     },

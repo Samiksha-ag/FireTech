@@ -50,7 +50,7 @@ export default function App() {
 function Splash() {
   return (
     <main className="grid min-h-screen place-items-center" aria-busy="true">
-      <p className="text-2xl font-black uppercase tracking-wider">
+      <p className="text-2xl font-display font-bold uppercase tracking-wider">
         Fire<span className="text-accent">Tech</span>
       </p>
     </main>

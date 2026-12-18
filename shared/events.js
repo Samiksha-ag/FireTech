@@ -9,6 +9,7 @@ export const CLIENT_EVENTS = Object.freeze({
   MATCH_READY: 'match:ready',
   ANSWER_SUBMIT: 'answer:submit',
   MATCH_REJOIN: 'match:rejoin',
+  MATCH_LEAVE: 'match:leave', // exit mid-match: a player still alive takes the leave penalty
   ROOM_ACTION: 'room:action',
 });
 
@@ -25,6 +26,7 @@ export const SERVER_EVENTS = Object.freeze({
   PLAYER_CONNECTION: 'player:connection',
   MATCH_STATE: 'match:state', // full resumable snapshot, on rejoin only
   MATCH_END: 'match:end',
+  MATCH_LEFT: 'match:left', // to the leaver only: you are out of the match, with your placement and penalty
   PROFILE_UPDATE: 'profile:update', // your own profile: on connect and after every match
   ARENAS_STATUS: 'arenas:status', // which arenas and difficulties the question bank can run, on connect
   ERROR: 'error',
@@ -54,6 +56,7 @@ export const ERROR_CODES = Object.freeze({
   NOT_QUEUED: 'NOT_QUEUED',
   LEVEL_TOO_LOW: 'LEVEL_TOO_LOW',
   ARENA_UNAVAILABLE: 'ARENA_UNAVAILABLE',
+  LANGUAGE_UNAVAILABLE: 'LANGUAGE_UNAVAILABLE',
   MODE_UNAVAILABLE: 'MODE_UNAVAILABLE',
   CHARACTER_LOCKED: 'CHARACTER_LOCKED',
   INTERNAL: 'INTERNAL',
@@ -84,6 +87,7 @@ export const ERROR_MESSAGES = Object.freeze({
   NOT_QUEUED: 'You are not searching for a match.',
   LEVEL_TOO_LOW: 'Ranked play unlocks at level 5.',
   ARENA_UNAVAILABLE: 'That arena is not open yet.',
+  LANGUAGE_UNAVAILABLE: 'That language is not available in this arena yet.',
   MODE_UNAVAILABLE: 'That mode is not open yet.',
   CHARACTER_LOCKED: 'That character unlocks at a higher level.',
   INTERNAL: 'Something went wrong on our side.',

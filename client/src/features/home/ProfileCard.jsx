@@ -15,7 +15,7 @@ export default function ProfileCard({ me, profile, characterId }) {
           <CharacterAvatar characterId={c.id} size={112} />
         </motion.div>
         <div className="min-w-0 flex-1 p-3">
-          <div className="truncate text-lg font-black uppercase tracking-wide">{me.username}</div>
+          <div className="truncate text-lg font-display font-bold uppercase tracking-wide">{me.username}</div>
           <div className="font-mono text-[11px] text-muted">UID {me.uid}</div>
           <div className="text-xs" style={{ color: c.primary }}>
             {c.name} · <span className="text-muted">{c.title}</span>
@@ -25,7 +25,7 @@ export default function ProfileCard({ me, profile, characterId }) {
               <RankBadge rating={profile.rating} size={34} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between text-xs">
-                  <span className="font-black uppercase tracking-wider">{profile.rank.label}</span>
+                  <span className="font-display font-bold uppercase tracking-wider">{profile.rank.label}</span>
                   <span className="font-mono text-muted">{profile.rating}</span>
                 </div>
                 <Bar fraction={profile.rank.fraction} color="var(--color-warn)" label="Rank progress" />

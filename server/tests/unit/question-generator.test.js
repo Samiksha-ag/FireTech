@@ -2,7 +2,9 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateQuestion } from '../../src/services/questionBank.js';
 import { buildQuestion, makeRand, pickDistractors, pyFloat, pyRound } from '../../scripts/generate-questions/lib.js';
-import { normalizeOutput, pythonAvailable, runAll } from '../../scripts/generate-questions/execute.js';
+import { cleanupRunners, cppAvailable, normalizeOutput, pythonAvailable, runAll } from '../../scripts/generate-questions/execute.js';
+import { coutDouble } from '../../scripts/generate-questions/templates/cppDsa.js';
+import { jsArr } from '../../scripts/generate-questions/templates/jsDsa.js';
 import { generate } from '../../scripts/generate-questions/index.js';
 import { TEMPLATES } from '../../scripts/generate-questions/templates/index.js';
 
@@ -21,7 +23,7 @@ describe('question generator', () => {
         assert.ok(q.explanation.length > 20, `${t.id}: has an explanation`);
         assert.equal(q.tags[1], 'generated');
         assert.notEqual(q.tags[0], 'generated');
-        assert.ok(!q.explanation.includes('undefined') || t.id.startsWith('js-'), `${t.id}: no "undefined" leaking into text`);
+        assert.ok(!q.explanation.includes('undefined') || t.language === 'javascript', `${t.id}: no "undefined" leaking into text`);
       }
       assert.ok(built >= 15, `${t.id}: most variants should build (${built}/25)`);
     }
@@ -50,19 +52,31 @@ describe('question generator', () => {
     assert.deepEqual(pickDistractors('5', ['5', '6', '6']), ['6', '4', '7'], 'dedupe, never the answer, numeric fallback');
   });
 
+  test('C++ and Node formatting helpers', () => {
+    assert.equal(coutDouble(3.5), '3.5');
+    assert.equal(coutDouble(7 / 3), '2.33333', 'six significant digits');
+    assert.equal(coutDouble(4), '4', 'no trailing .0, unlike Python');
+    assert.equal(jsArr([1, 22]), '[ 1, 22 ]');
+    assert.equal(jsArr([]), '[]');
+    assert.throws(() => jsArr([1, 2, 3, 4, 5, 6, 7]), /several lines/);
+  });
+
   test("each template's model agrees with a real interpreter", async (t) => {
     const hasPython = await pythonAvailable();
     if (!hasPython) t.diagnostic('python not found: Python templates skipped');
+    const hasCpp = await cppAvailable();
+    if (!hasCpp) t.diagnostic('g++ not found: C++ templates skipped');
     const r = makeRand(29);
     const sample = [];
     for (const tpl of TEMPLATES) {
       if (tpl.language === 'python' && !hasPython) continue;
+      if (tpl.language === 'cpp' && !hasCpp) continue;
       for (let i = 0; i < 2; i++) {
         const q = buildQuestion(tpl, r);
         if (q) sample.push(q);
       }
     }
-    const outputs = await runAll(sample.map((q) => ({ language: q.language, code: q.codeBlock })), 8);
+    const outputs = await runAll(sample.map((q) => ({ language: q.language, code: q.codeBlock })), 8).finally(cleanupRunners);
     sample.forEach((q, i) => {
       const expected = q.options.find((o) => o.id === q.correctOptionId).text;
       assert.equal(outputs[i], expected, `${q.id}\n${q.codeBlock}`);

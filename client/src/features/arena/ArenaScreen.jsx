@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ARENAS, DAMAGE_CAP, characterById } from '@firetech/shared/constants';
+import { ARENAS, DAMAGE_CAP, LEAVE_XP_PENALTY, LEAVE_RATING_PENALTY, characterById, languageName } from '@firetech/shared/constants';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 import CountdownRing from '../../components/CountdownRing.jsx';
 import OptionCard from '../../components/OptionCard.jsx';
 import PlayerTile from '../../components/PlayerTile.jsx';
+import CodeBlock from '../../components/CodeBlock.jsx';
 import { useNow } from '../../lib/useNow.js';
 
 // Staged reveal: correct option → your outcome → HP drains → eliminations.
@@ -18,9 +19,36 @@ export default function ArenaScreen({ state, actions }) {
   const resolving = match.phase === 'ROUND_RESOLVE';
   const spectating = mine && !mine.alive;
   const inRounds = match.phase !== 'LOBBY' && !(match.phase === 'COUNTDOWN' && !round);
+  const [confirmLeave, setConfirmLeave] = useState(false);
 
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col px-3 pb-6 pt-3 sm:px-4">
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <span className="truncate text-[11px] font-bold uppercase tracking-widest text-muted">
+          {ARENAS.find((a) => a.id === match.arena)?.name.replace(' Arena', '')} · {match.difficulty}
+          {match.language && <span className="normal-case"> · {languageName(match.language)}</span>}
+        </span>
+        <button
+          type="button"
+          onClick={() => setConfirmLeave(true)}
+          className="clip-corner-sm shrink-0 border border-danger/50 px-3 py-1 font-display text-sm font-bold uppercase tracking-wider text-danger hover:bg-danger/10"
+        >
+          Exit
+        </button>
+      </div>
+      {confirmLeave && (
+        <LeaveDialog
+          spectating={spectating}
+          placement={players.filter((p) => p.alive).length}
+          rated={match.ranked && !players.some((p) => p.isBot)}
+          onStay={() => setConfirmLeave(false)}
+          onLeave={() => {
+            setConfirmLeave(false);
+            actions.leaveMatch();
+          }}
+        />
+      )}
+
       {connection !== 'connected' && (
         <div className="clip-corner-sm mb-2 border border-warn/60 bg-warn/10 px-3 py-2 text-center text-sm text-warn" role="status">
           Connection lost — reconnecting. Your HP is safe for 45 s.
@@ -32,7 +60,7 @@ export default function ArenaScreen({ state, actions }) {
       <AnimatePresence>
         {resolving && reveal?.you?.correct && mine?.streak >= 2 && <StreakBurst key={`s${reveal.roundIndex}`} streak={mine.streak} />}
       </AnimatePresence>
-      {spectating && <EliminatedBanner key={mine.placement} placement={mine.placement} total={players.length} notes={state.notes} />}
+      {spectating && <EliminatedBanner key={mine.placement} placement={mine.placement} total={players.length} notes={state.notes} onLeave={actions.leaveMatch} />}
 
       {inRounds && <section aria-label="Players" className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0">
         {ordered.map((p) => (
@@ -76,7 +104,7 @@ export default function ArenaScreen({ state, actions }) {
                   <span aria-hidden>💀</span>
                   <span className="flex-1">
                     <b>{players.find((p) => p.uid === e.uid)?.username ?? e.uid}</b>{' '}
-                    {e.reason === 'disconnect' ? 'dropped out (disconnected)' : 'knocked out by the zone'}
+                    {e.reason === 'disconnect' ? 'dropped out (disconnected)' : e.reason === 'left' ? 'left the match' : 'knocked out by the zone'}
                   </span>
                   <span className="font-mono font-bold">#{e.placement}</span>
                 </li>
@@ -95,7 +123,7 @@ function Lobby({ match, players, me, startsAt }) {
   return (
     <section className="text-center">
       <p className="text-xs font-bold uppercase tracking-widest text-accent">Match found</p>
-      <h2 className="mt-1 text-2xl font-black uppercase tracking-wider">{arena}</h2>
+      <h2 className="mt-1 text-2xl font-display font-bold uppercase tracking-wider">{arena}</h2>
       <p className="mt-0.5 text-sm capitalize text-muted">
         {match.difficulty} · {players.length} players · {players.filter((p) => p.isBot).length} bots
       </p>
@@ -114,7 +142,7 @@ function Lobby({ match, players, me, startsAt }) {
             >
               <CharacterAvatar characterId={p.characterId} size={160} className="block h-auto w-full" />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/85 to-transparent px-2 pb-1.5 pt-6 text-left">
-                <div className="truncate text-sm font-black uppercase">
+                <div className="truncate text-sm font-display font-bold uppercase">
                   {p.username}
                   {isMe && <span style={{ color: c.primary }}> ★</span>}
                 </div>
@@ -232,11 +260,7 @@ function Round({ round, reveal, spectating, actions }) {
         className="clip-corner mt-3 border border-line bg-panel p-4"
       >
         <p className="text-[15px] font-semibold leading-snug">{question.prompt}</p>
-        {question.codeBlock && (
-          <pre className="mt-3 max-h-64 overflow-auto border border-line bg-ink p-3 font-mono text-[13px] leading-relaxed">
-            <code>{question.codeBlock}</code>
-          </pre>
-        )}
+        {question.codeBlock && <CodeBlock code={question.codeBlock} language={question.language} className="mt-3" />}
       </motion.div>
 
       <div className="mt-3 space-y-2">
@@ -289,7 +313,7 @@ function Outcome({ reveal, answered }) {
       )}
       {reveal.explanation && (
         <div className="mt-2 border-l-2 border-accent pl-2.5 text-sm">
-          <div className="text-[10px] font-black uppercase tracking-widest text-accent">
+          <div className="text-[10px] font-display font-bold uppercase tracking-widest text-accent">
             💡 Learn{reveal.topic && <span className="ml-1.5 font-mono normal-case tracking-normal text-muted">#{reveal.topic}</span>}
           </div>
           <p className="mt-0.5 text-fg/85">{reveal.explanation}</p>
@@ -380,15 +404,67 @@ function StreakBurst({ streak }) {
       animate={{ opacity: [0, 1, 1, 0], scale: [2.2, 1, 1, 0.9] }}
       transition={{ delay: STAGE.outcome + 0.1, duration: 1.4, times: [0, 0.2, 0.75, 1] }}
     >
-      <span className="text-5xl font-black uppercase italic tracking-wider text-warn" style={{ textShadow: '0 0 24px rgba(245,158,11,.7)' }}>
+      <span className="text-5xl font-display font-bold uppercase italic tracking-wider text-warn" style={{ textShadow: '0 0 24px rgba(245,158,11,.7)' }}>
         🔥 Streak ×{streak}
       </span>
     </motion.div>
   );
 }
 
+/**
+ * Confirms the Exit button. Leaving while alive is a forfeit with a real cost;
+ * once you are knocked out it is free, you only stop watching.
+ */
+function LeaveDialog({ spectating, placement, rated, onStay, onLeave }) {
+  const stayRef = useRef(null);
+  useEffect(() => {
+    stayRef.current?.focus();
+    const onKey = (e) => e.key === 'Escape' && onStay();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onStay]);
+
+  return (
+    <div role="dialog" aria-modal="true" aria-labelledby="leave-title" className="fixed inset-0 z-50 grid place-items-center bg-ink/80 px-6 backdrop-blur-sm">
+      <div className="clip-corner w-full max-w-sm border border-danger/50 bg-panel p-5">
+        <h2 id="leave-title" className="font-display text-2xl font-bold uppercase tracking-wider">
+          {spectating ? 'Leave the match?' : 'Quit the match?'}
+        </h2>
+        {spectating ? (
+          <p className="mt-2 text-sm text-muted">You are already out, so leaving costs nothing. Your place still counts when the match ends.</p>
+        ) : (
+          <>
+            <p className="mt-2 text-sm text-muted">The others keep playing. If you quit now:</p>
+            <ul className="mt-2 space-y-1 text-sm">
+              <li>
+                ⚠ You are knocked out and placed <b>#{placement}</b>, last of the players still in.
+              </li>
+              <li>
+                ⚠ You lose <b className="text-danger">{LEAVE_XP_PENALTY} XP</b> and earn no coins for this match.
+              </li>
+              {rated && (
+                <li>
+                  ⚠ You lose <b className="text-danger">{LEAVE_RATING_PENALTY} rating</b> on top of the last-place loss.
+                </li>
+              )}
+            </ul>
+          </>
+        )}
+        <div className="mt-5 grid grid-cols-2 gap-2">
+          <button ref={stayRef} type="button" onClick={onStay} className="clip-corner-sm bg-accent py-2.5 font-display font-bold uppercase tracking-wider text-ink">
+            {spectating ? 'Keep watching' : 'Keep playing'}
+          </button>
+          <button type="button" onClick={onLeave} className="clip-corner-sm border border-danger/60 py-2.5 font-display font-bold uppercase tracking-wider text-danger hover:bg-danger/10">
+            {spectating ? 'Leave' : 'Quit'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** Shown once when you're knocked out; dismissing leaves you spectating. */
-function EliminatedBanner({ placement, total, notes }) {
+function EliminatedBanner({ placement, total, notes, onLeave }) {
   const [open, setOpen] = useState(true);
   const reduce = useReducedMotion();
   const right = notes.filter((n) => n.correct).length;
@@ -407,7 +483,7 @@ function EliminatedBanner({ placement, total, notes }) {
             <motion.p
               initial={reduce ? false : { scale: 2, opacity: 0 }}
               animate={{ scale: 1, opacity: 1, transition: { delay: STAGE.eliminations + 0.6 } }}
-              className="text-4xl font-black uppercase italic tracking-wider text-danger"
+              className="text-4xl font-display font-bold uppercase italic tracking-wider text-danger"
               style={{ textShadow: '0 0 24px rgba(244,63,94,.6)' }}
             >
               Eliminated
@@ -420,9 +496,15 @@ function EliminatedBanner({ placement, total, notes }) {
               {right} of {notes.length} answered right. Every question is waiting in your <b className="text-fg">Battle Notes</b> at the
               end, with the answer and why.
             </p>
-            <button type="button" onClick={() => setOpen(false)} className="clip-corner-sm mt-6 w-full border border-line bg-panel py-3 font-bold uppercase">
-              Spectate
-            </button>
+            <div className="mt-6 grid grid-cols-2 gap-2">
+              <button type="button" onClick={() => setOpen(false)} className="clip-corner-sm border border-line bg-panel py-3 font-bold uppercase">
+                Spectate
+              </button>
+              <button type="button" onClick={onLeave} className="clip-corner-sm border border-line bg-panel py-3 font-bold uppercase text-muted">
+                Leave match
+              </button>
+            </div>
+            <p className="mt-2 text-xs text-muted">Leaving now is free: you are already out.</p>
           </div>
         </motion.div>
       )}

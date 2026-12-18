@@ -1,4 +1,8 @@
 @import "tailwindcss";
+/* Self-hosted (OFL), bundled by Vite: no third-party font requests. */
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource/rajdhani/latin-600.css";
+@import "@fontsource/rajdhani/latin-700.css";
 
 /* One accent for the player's own state, one for danger, one for success. Restraint everywhere else. */
 @theme {
@@ -12,6 +16,9 @@
   --color-danger: #f43f5e;
   --color-success: #22c55e;
   --color-warn: #f59e0b;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Headings, tabs and call-to-action buttons. */
+  --font-display: Rajdhani, "Inter Variable", system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
 }
 
@@ -31,10 +38,18 @@ body,
 
 body {
   @apply bg-ink text-fg antialiased;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
 }
 
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+/* Code must read exactly as typed: no "<<" drawn as "≪", no "=>" or "!==" merged into one glyph. */
+code,
+pre,
+.font-mono {
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
 }

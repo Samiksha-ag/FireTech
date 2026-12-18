@@ -37,6 +37,12 @@ export const XP_MATCH_WINDOW_FACTOR = 1.5;
 export const LEVEL_XP_SCALE = 250;
 export const LEVEL_XP_EXPONENT = 1.5;
 
+// Leaving a match while still alive: placed last among the players still in,
+// no XP or coins for the match, and these are taken off. Rating loss applies
+// only where rating moves at all (ranked, no bots), on top of the last place.
+export const LEAVE_XP_PENALTY = 50;
+export const LEAVE_RATING_PENALTY = 20;
+
 export const COINS_PER_XP = 1 / 5;
 export const COINS_WIN_BONUS = 50;
 export const COINS_TOURNAMENT_WIN = 200;

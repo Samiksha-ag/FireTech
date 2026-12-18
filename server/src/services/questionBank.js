@@ -3,9 +3,12 @@
 // files feed it through the import script, and this becomes a cache.
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { ARENAS, DIFFICULTIES, QUESTION_FORMATS, matchFormatFor } from '@firetech/shared/constants';
+import { ARENAS, DIFFICULTIES, LANGUAGES, QUESTION_FORMATS, matchFormatFor } from '@firetech/shared/constants';
 
 const ARENA_IDS = new Set(ARENAS.map((a) => a.id));
+const LANGUAGE_IDS = new Set(LANGUAGES.map((l) => l.id));
+/** An arena offers a language once it has this many questions in it at every difficulty. */
+export const LANGUAGE_MIN_PER_DIFFICULTY = 10;
 
 export function validateQuestion(q, where = 'question') {
   const fail = (why) => {
@@ -15,6 +18,7 @@ export function validateQuestion(q, where = 'question') {
   if (!ARENA_IDS.has(q.arena)) fail(`unknown arena "${q.arena}"`);
   if (!DIFFICULTIES.includes(q.difficulty)) fail(`unknown difficulty "${q.difficulty}"`);
   if (!QUESTION_FORMATS.includes(q.format)) fail(`unknown format "${q.format}"`);
+  if (q.language != null && !LANGUAGE_IDS.has(q.language)) fail(`unknown language "${q.language}"`);
   if (typeof q.prompt !== 'string' || !q.prompt.trim()) fail('missing prompt');
   if (!Array.isArray(q.options) || q.options.length < 2) fail('needs at least two options');
   const optionIds = new Set(q.options.map((o) => o.id));
@@ -49,9 +53,21 @@ export class QuestionBank {
     return matchFormatFor(queueDifficulty).bands.every((b) => pool.some((q) => q.difficulty === b.difficulty));
   }
 
-  /** Every arena with the queue difficulties it can run, in catalogue order. */
+  /**
+   * Languages a player can pick in this arena, in catalogue order. Each one has
+   * enough code questions at every difficulty; concept questions with no
+   * language are mixed in for everyone.
+   */
+  languages(arena) {
+    const pool = this.pool(arena);
+    return LANGUAGES.map((l) => l.id).filter((lang) =>
+      DIFFICULTIES.every((d) => pool.filter((q) => q.language === lang && q.difficulty === d).length >= LANGUAGE_MIN_PER_DIFFICULTY),
+    );
+  }
+
+  /** Every arena with the queue difficulties it can run and its languages, in catalogue order. */
   openArenas() {
-    return ARENAS.map((a) => ({ id: a.id, difficulties: DIFFICULTIES.filter((d) => this.supports(a.id, d)) })).filter(
+    return ARENAS.map((a) => ({ id: a.id, difficulties: DIFFICULTIES.filter((d) => this.supports(a.id, d)), languages: this.languages(a.id) })).filter(
       (a) => a.difficulties.length > 0,
     );
   }

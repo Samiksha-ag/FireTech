@@ -4078,5 +4078,8165 @@
   ],
   "correctOptionId": "c",
   "explanation": "For i = 0…8 the inner loop runs 9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 times, 45 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-jsd-slice-5bf94af0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [1, 11, 12, 8, 29, 28];\nconsole.log(a.slice(0, 2));",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 11, 12 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 1, 11 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 1, 11, 12 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 11 ]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "slice(0, 2) copies from index 0 up to, but not including, index 2: 2 elements, [ 1, 11 ]. The original array is not changed."
+ },
+ {
+  "id": "gen-jsd-loop-sum-5ec3babd",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let total = 0;\nfor (let i = 3; i <= 9; i++) {\n  total += i;\n}\nconsole.log(total);",
+  "options": [
+   {
+    "id": "a",
+    "text": "33"
+   },
+   {
+    "id": "b",
+    "text": "52"
+   },
+   {
+    "id": "c",
+    "text": "39"
+   },
+   {
+    "id": "d",
+    "text": "42"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The loop runs for i = 3, 4, 5, 6, 7, 8, 9, including 9 because the test is <=. Those add up to 42."
+ },
+ {
+  "id": "gen-jsd-alias-97ed920c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [9, 7, 5, 3];\nconst b = [...a];\nb.push(80);\nconsole.log(a.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "[...a] makes a new array, so pushing to b leaves a with its original 4 elements."
+ },
+ {
+  "id": "gen-jsd-indexof-f39d5cc7",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = \"router\";\nconsole.log(s.indexOf(\"t\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "undefined"
+   },
+   {
+    "id": "d",
+    "text": "-1"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "indexOf returns the index of the first \"t\", counting from 0. In \"router\" that is index 3."
+ },
+ {
+  "id": "gen-jsd-slice-41b286a3",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [29, 26, 28, 21, 4, 25];\nconsole.log(a.slice(1, 4));",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 26, 28, 21, 4 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 28, 21 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 26, 28, 21 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 28, 21, 4 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "slice(1, 4) copies from index 1 up to, but not including, index 4: 3 elements, [ 26, 28, 21 ]. The original array is not changed."
+ },
+ {
+  "id": "gen-jsd-loop-sum-440d463f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let total = 0;\nfor (let i = 0; i < 7; i++) {\n  total += i;\n}\nconsole.log(total);",
+  "options": [
+   {
+    "id": "a",
+    "text": "29"
+   },
+   {
+    "id": "b",
+    "text": "15"
+   },
+   {
+    "id": "c",
+    "text": "28"
+   },
+   {
+    "id": "d",
+    "text": "21"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The loop runs for i = 0, 1, 2, 3, 4, 5, 6. It stops before 7 because the test is <. Those add up to 21."
+ },
+ {
+  "id": "gen-jsd-alias-d5295057",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [5, 9, 8];\nconst b = a;\nb.push(82);\nconsole.log(a.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "const b = a copies the reference, not the array. a and b point to the same array, so pushing through b also grows a, and a.length is 4."
+ },
+ {
+  "id": "gen-jsd-indexof-5ef8ff11",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = \"pointer\";\nconsole.log(s.indexOf(\"t\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "-1"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "undefined"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "indexOf returns the index of the first \"t\", counting from 0. In \"pointer\" that is index 4."
+ },
+ {
+  "id": "gen-jsd-loop-sum-86bd3caa",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let total = 0;\nfor (let i = 1; i <= 7; i++) {\n  total += i;\n}\nconsole.log(total);",
+  "options": [
+   {
+    "id": "a",
+    "text": "21"
+   },
+   {
+    "id": "b",
+    "text": "28"
+   },
+   {
+    "id": "c",
+    "text": "27"
+   },
+   {
+    "id": "d",
+    "text": "36"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The loop runs for i = 1, 2, 3, 4, 5, 6, 7, including 7 because the test is <=. Those add up to 28."
+ },
+ {
+  "id": "gen-jsd-alias-87280e56",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [6, 7];\nconst b = a.slice();\nb.push(58);\nb.push(97);\nconsole.log(a.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "a.slice() makes a new array, so pushing to b leaves a with its original 2 elements."
+ },
+ {
+  "id": "gen-jsd-indexof-9d77eaab",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = \"iterate\";\nconsole.log(s.indexOf(\"t\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "-1"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "indexOf returns the index of the first \"t\", counting from 0. In \"iterate\" that is index 1."
+ },
+ {
+  "id": "gen-jsd-slice-3fb922ab",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 30, 24, 6, 1, 12];\nconsole.log(a.slice(0, 4));",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 2, 30, 24, 6 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 30, 24, 6, 1 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 2, 30, 24, 6, 1 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 30, 24, 6 ]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "slice(0, 4) copies from index 0 up to, but not including, index 4: 4 elements, [ 2, 30, 24, 6 ]. The original array is not changed."
+ },
+ {
+  "id": "gen-jsd-loop-sum-f7b862a1",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let total = 0;\nfor (let i = 0; i < 4; i++) {\n  total += i;\n}\nconsole.log(total);",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "11"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The loop runs for i = 0, 1, 2, 3. It stops before 4 because the test is <. Those add up to 6."
+ },
+ {
+  "id": "gen-jsd-alias-a4ee4fd7",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [9, 5];\nconst b = a;\nb.push(51);\nconsole.log(a.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "const b = a copies the reference, not the array. a and b point to the same array, so pushing through b also grows a, and a.length is 3."
+ },
+ {
+  "id": "gen-jsd-indexof-2bfcf129",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = \"integer\";\nconsole.log(s.indexOf(\"q\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "-1"
+   },
+   {
+    "id": "b",
+    "text": "0"
+   },
+   {
+    "id": "c",
+    "text": "undefined"
+   },
+   {
+    "id": "d",
+    "text": "null"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "\"q\" does not appear in \"integer\", so indexOf returns -1. It never throws and never returns undefined."
+ },
+ {
+  "id": "gen-jsd-slice-9ba72b08",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [23, 12, 26, 9, 17, 16];\nconsole.log(a.slice(2, 4));",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 26, 9 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 26, 9, 17 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 9 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 9, 17 ]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "slice(2, 4) copies from index 2 up to, but not including, index 4: 2 elements, [ 26, 9 ]. The original array is not changed."
+ },
+ {
+  "id": "gen-jsd-loop-sum-0c49529b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let total = 0;\nfor (let i = 4; i < 11; i++) {\n  total += i;\n}\nconsole.log(total);",
+  "options": [
+   {
+    "id": "a",
+    "text": "49"
+   },
+   {
+    "id": "b",
+    "text": "60"
+   },
+   {
+    "id": "c",
+    "text": "39"
+   },
+   {
+    "id": "d",
+    "text": "45"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The loop runs for i = 4, 5, 6, 7, 8, 9, 10. It stops before 11 because the test is <. Those add up to 49."
+ },
+ {
+  "id": "gen-jsd-alias-77f8a807",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [7, 6, 4, 1];\nconst b = [...a];\nb.push(13);\nconsole.log(a.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "[...a] makes a new array, so pushing to b leaves a with its original 4 elements."
+ },
+ {
+  "id": "gen-jsd-indexof-cc4b85a8",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = \"recursion\";\nconsole.log(s.indexOf(\"v\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "null"
+   },
+   {
+    "id": "b",
+    "text": "-1"
+   },
+   {
+    "id": "c",
+    "text": "0"
+   },
+   {
+    "id": "d",
+    "text": "undefined"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "\"v\" does not appear in \"recursion\", so indexOf returns -1. It never throws and never returns undefined."
+ },
+ {
+  "id": "gen-jsd-loop-sum-59c41c91",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let total = 0;\nfor (let i = 5; i <= 11; i++) {\n  total += i;\n}\nconsole.log(total);",
+  "options": [
+   {
+    "id": "a",
+    "text": "68"
+   },
+   {
+    "id": "b",
+    "text": "56"
+   },
+   {
+    "id": "c",
+    "text": "51"
+   },
+   {
+    "id": "d",
+    "text": "45"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The loop runs for i = 5, 6, 7, 8, 9, 10, 11, including 11 because the test is <=. Those add up to 56."
+ },
+ {
+  "id": "gen-jsd-alias-5c37b6b5",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [1, 2, 9];\nconst b = a.slice();\nb.push(35);\nconsole.log(a.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "a.slice() makes a new array, so pushing to b leaves a with its original 3 elements."
+ },
+ {
+  "id": "gen-jsd-indexof-dc906911",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = \"kernel\";\nconsole.log(s.indexOf(\"r\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "-1"
+   },
+   {
+    "id": "c",
+    "text": "undefined"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "indexOf returns the index of the first \"r\", counting from 0. In \"kernel\" that is index 2."
+ },
+ {
+  "id": "gen-jsd-slice-04eec64f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 24, 17, 20, 1, 21];\nconsole.log(a.slice(0, 5));",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 24, 17, 20, 1 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 24, 17, 20, 1, 21 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 2, 24, 17, 20, 1, 21 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 2, 24, 17, 20, 1 ]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "slice(0, 5) copies from index 0 up to, but not including, index 5: 5 elements, [ 2, 24, 17, 20, 1 ]. The original array is not changed."
+ },
+ {
+  "id": "gen-jsd-loop-sum-d8c028e2",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let total = 0;\nfor (let i = 3; i <= 7; i++) {\n  total += i;\n}\nconsole.log(total);",
+  "options": [
+   {
+    "id": "a",
+    "text": "33"
+   },
+   {
+    "id": "b",
+    "text": "25"
+   },
+   {
+    "id": "c",
+    "text": "22"
+   },
+   {
+    "id": "d",
+    "text": "18"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The loop runs for i = 3, 4, 5, 6, 7, including 7 because the test is <=. Those add up to 25."
+ },
+ {
+  "id": "gen-jsd-alias-1cff2b1f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [5, 3, 1, 8, 2];\nconst b = a;\nb.push(62);\nb.push(94);\nconsole.log(a.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "const b = a copies the reference, not the array. a and b point to the same array, so pushing through b also grows a, and a.length is 7."
+ },
+ {
+  "id": "gen-jsd-indexof-9a4bf857",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = \"stack\";\nconsole.log(s.indexOf(\"a\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "undefined"
+   },
+   {
+    "id": "b",
+    "text": "-1"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "indexOf returns the index of the first \"a\", counting from 0. In \"stack\" that is index 2."
+ },
+ {
+  "id": "gen-jsd-loop-sum-0ca558b8",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let total = 0;\nfor (let i = 1; i <= 6; i++) {\n  total += i;\n}\nconsole.log(total);",
+  "options": [
+   {
+    "id": "a",
+    "text": "21"
+   },
+   {
+    "id": "b",
+    "text": "15"
+   },
+   {
+    "id": "c",
+    "text": "28"
+   },
+   {
+    "id": "d",
+    "text": "20"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The loop runs for i = 1, 2, 3, 4, 5, 6, including 6 because the test is <=. Those add up to 21."
+ },
+ {
+  "id": "gen-jsd-alias-dd63c04b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [8, 5, 6, 4];\nconst b = Array.from(a);\nb.push(72);\nconsole.log(a.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Array.from(a) makes a new array, so pushing to b leaves a with its original 4 elements."
+ },
+ {
+  "id": "gen-jsd-indexof-f1038d45",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = \"compiler\";\nconsole.log(s.indexOf(\"r\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "undefined"
+   },
+   {
+    "id": "b",
+    "text": "8"
+   },
+   {
+    "id": "c",
+    "text": "-1"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "indexOf returns the index of the first \"r\", counting from 0. In \"compiler\" that is index 7."
+ },
+ {
+  "id": "gen-jsd-slice-dd186247",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [13, 22, 3, 18, 9, 26];\nconsole.log(a.slice(0, 5));",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 22, 3, 18, 9 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 13, 22, 3, 18, 9, 26 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 13, 22, 3, 18, 9 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 22, 3, 18, 9, 26 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "slice(0, 5) copies from index 0 up to, but not including, index 5: 5 elements, [ 13, 22, 3, 18, 9 ]. The original array is not changed."
+ },
+ {
+  "id": "gen-jsd-loop-sum-789df6a9",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let total = 0;\nfor (let i = 2; i < 9; i++) {\n  total += i;\n}\nconsole.log(total);",
+  "options": [
+   {
+    "id": "a",
+    "text": "27"
+   },
+   {
+    "id": "b",
+    "text": "33"
+   },
+   {
+    "id": "c",
+    "text": "44"
+   },
+   {
+    "id": "d",
+    "text": "35"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The loop runs for i = 2, 3, 4, 5, 6, 7, 8. It stops before 9 because the test is <. Those add up to 35."
+ },
+ {
+  "id": "gen-jsd-alias-ee061096",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 5, 8, 4, 3];\nconst b = a.slice();\nb.push(39);\nconsole.log(a.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "a.slice() makes a new array, so pushing to b leaves a with its original 5 elements."
+ },
+ {
+  "id": "gen-jsd-indexof-17d435df",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = \"recursion\";\nconsole.log(s.indexOf(\"i\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "7"
+   },
+   {
+    "id": "c",
+    "text": "undefined"
+   },
+   {
+    "id": "d",
+    "text": "-1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "indexOf returns the index of the first \"i\", counting from 0. In \"recursion\" that is index 6."
+ },
+ {
+  "id": "gen-jsd-loop-sum-ea4b2f72",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let total = 0;\nfor (let i = 1; i <= 5; i++) {\n  total += i;\n}\nconsole.log(total);",
+  "options": [
+   {
+    "id": "a",
+    "text": "10"
+   },
+   {
+    "id": "b",
+    "text": "15"
+   },
+   {
+    "id": "c",
+    "text": "14"
+   },
+   {
+    "id": "d",
+    "text": "21"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The loop runs for i = 1, 2, 3, 4, 5, including 5 because the test is <=. Those add up to 15."
+ },
+ {
+  "id": "gen-jsd-alias-08739b92",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [6, 1, 7, 9, 8];\nconst b = a.slice();\nb.push(21);\nconsole.log(a.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "7"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "a.slice() makes a new array, so pushing to b leaves a with its original 5 elements."
+ },
+ {
+  "id": "gen-jsd-indexof-339fa4b0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = \"buffer\";\nconsole.log(s.indexOf(\"e\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "undefined"
+   },
+   {
+    "id": "c",
+    "text": "-1"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "indexOf returns the index of the first \"e\", counting from 0. In \"buffer\" that is index 4."
+ },
+ {
+  "id": "gen-jsd-loop-sum-fabe4f2a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let total = 0;\nfor (let i = 5; i < 12; i++) {\n  total += i;\n}\nconsole.log(total);",
+  "options": [
+   {
+    "id": "a",
+    "text": "45"
+   },
+   {
+    "id": "b",
+    "text": "56"
+   },
+   {
+    "id": "c",
+    "text": "68"
+   },
+   {
+    "id": "d",
+    "text": "51"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The loop runs for i = 5, 6, 7, 8, 9, 10, 11. It stops before 12 because the test is <. Those add up to 56."
+ },
+ {
+  "id": "gen-jsd-alias-56f01306",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [4, 9, 2];\nconst b = a.slice();\nb.push(54);\nconsole.log(a.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "a.slice() makes a new array, so pushing to b leaves a with its original 3 elements."
+ },
+ {
+  "id": "gen-jsd-indexof-3fe7f311",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = \"compiler\";\nconsole.log(s.indexOf(\"i\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "-1"
+   },
+   {
+    "id": "c",
+    "text": "undefined"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "indexOf returns the index of the first \"i\", counting from 0. In \"compiler\" that is index 4."
+ },
+ {
+  "id": "gen-jsd-loop-sum-a1fc674f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let total = 0;\nfor (let i = 0; i < 5; i++) {\n  total += i;\n}\nconsole.log(total);",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "10"
+   },
+   {
+    "id": "c",
+    "text": "15"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The loop runs for i = 0, 1, 2, 3, 4. It stops before 5 because the test is <. Those add up to 10."
+ },
+ {
+  "id": "gen-jsd-count-map-b26244fe",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const counts = new Map();\nfor (const ch of \"parallel\") {\n  counts.set(ch, (counts.get(ch) ?? 0) + 1);\n}\nconsole.log(counts.get(\"r\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "counts.get(ch) is undefined the first time a letter appears, and ?? 0 turns that into 0. Each occurrence then adds 1, and \"r\" appears 1 time in \"parallel\"."
+ },
+ {
+  "id": "gen-jsd-stack-queue-5046e78a",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const st = [];\nst.push(44);\nst.push(15);\nst.push(6);\nst.pop();\nst.pop();\nst.push(39);\nconsole.log(st[st.length - 1], st.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "44 3"
+   },
+   {
+    "id": "b",
+    "text": "39 2"
+   },
+   {
+    "id": "c",
+    "text": "44 2"
+   },
+   {
+    "id": "d",
+    "text": "39 3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "push and pop both work on the end of the array: last in, first out. Afterwards it holds 44, 39, so the top is 39 and the length is 2."
+ },
+ {
+  "id": "gen-jsd-recursion-7fd2541e",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "function f(n) {\n  if (n <= 1) return 1;\n  return n + f(n - 1);\n}\n\nconsole.log(f(5));",
+  "options": [
+   {
+    "id": "a",
+    "text": "10"
+   },
+   {
+    "id": "b",
+    "text": "21"
+   },
+   {
+    "id": "c",
+    "text": "16"
+   },
+   {
+    "id": "d",
+    "text": "15"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Work up from the base case: f(1) = 1, f(2) = 3, f(3) = 6, f(4) = 10, f(5) = 15."
+ },
+ {
+  "id": "gen-jsd-loop-step-7a2bd7a9",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const out = [];\nfor (let i = 5; i < 12; i += 2) {\n  out.push(i);\n}\nconsole.log(out);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 11, 9, 7, 5 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 7, 9, 11 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 5, 7, 9, 11 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 5, 7, 9, 11, 13 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "i starts at 5 and moves by 2 while i < 12 holds: 5, 7, 9, 11."
+ },
+ {
+  "id": "gen-jsd-sort-ebfd4996",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [143, 4, 68, 9, 29];\na.sort();\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 4, 9, 29, 68, 143 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 143, 68, 29, 9, 4 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 143, 29, 4, 68, 9 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 143, 4, 68, 9, 29 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Without a compare function, sort() compares elements as strings, character by character. So \"143\" comes before \"29\" because \"1\" < \"2\". Pass (x, y) => x - y to sort numbers by value."
+ },
+ {
+  "id": "gen-jsd-division-3b03a523",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const x = -8, y = 7;\nconsole.log(Math.floor(x / y), x % y);",
+  "options": [
+   {
+    "id": "a",
+    "text": "-1 -1"
+   },
+   {
+    "id": "b",
+    "text": "-1 6"
+   },
+   {
+    "id": "c",
+    "text": "-2 6"
+   },
+   {
+    "id": "d",
+    "text": "-2 -1"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "x / y is -1.14. Math.floor rounds down, towards negative infinity, giving -2. In JavaScript, % keeps the sign of the left operand, so -8 % 7 is -1. (Python's % follows the divisor's sign instead and would give 6.)"
+ },
+ {
+  "id": "gen-jsd-count-map-152f0e42",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const counts = new Map();\nfor (const ch of \"success\") {\n  counts.set(ch, (counts.get(ch) ?? 0) + 1);\n}\nconsole.log(counts.size);",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "7"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A Map has one key per distinct letter (s, u, c, e), so size is 4. A repeated letter only raises its count."
+ },
+ {
+  "id": "gen-jsd-stack-queue-f28269df",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const q = [];\nq.push(19);\nq.push(39);\nq.shift();\nq.push(50);\nq.shift();\nq.push(17);\nconsole.log(q[0], q.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "17 3"
+   },
+   {
+    "id": "b",
+    "text": "17 2"
+   },
+   {
+    "id": "c",
+    "text": "50 2"
+   },
+   {
+    "id": "d",
+    "text": "50 3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "push adds at the end and shift removes from the front: first in, first out. Afterwards the array holds 50, 17, so the front is 50 and the length is 2."
+ },
+ {
+  "id": "gen-jsd-recursion-5902866a",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "function f(n) {\n  if (n <= 1) return 1;\n  return n * f(n - 1);\n}\n\nconsole.log(f(5));",
+  "options": [
+   {
+    "id": "a",
+    "text": "24"
+   },
+   {
+    "id": "b",
+    "text": "120"
+   },
+   {
+    "id": "c",
+    "text": "121"
+   },
+   {
+    "id": "d",
+    "text": "720"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Work up from the base case: f(1) = 1, f(2) = 2, f(3) = 6, f(4) = 24, f(5) = 120."
+ },
+ {
+  "id": "gen-jsd-loop-step-b5188a5f",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const out = [];\nfor (let i = 2; i < 12; i += 3) {\n  out.push(i);\n}\nconsole.log(out);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 11, 8, 5, 2 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 2, 5, 8, 11 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 5, 8, 11 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 2, 5, 8, 11, 14 ]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "i starts at 2 and moves by 3 while i < 12 holds: 2, 5, 8, 11."
+ },
+ {
+  "id": "gen-jsd-sort-bb9bac39",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [20, 1, 141, 59];\na.sort((x, y) => x - y);\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 1, 141, 20, 59 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 20, 1, 141, 59 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 141, 59, 20, 1 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 1, 20, 59, 141 ]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "With a compare function, (x, y) => x - y sorts numbers by value: 1, 20, 59, 141."
+ },
+ {
+  "id": "gen-jsd-count-map-219099f2",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const counts = new Map();\nfor (const ch of \"parallel\") {\n  counts.set(ch, (counts.get(ch) ?? 0) + 1);\n}\nconsole.log(counts.get(\"l\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "counts.get(ch) is undefined the first time a letter appears, and ?? 0 turns that into 0. Each occurrence then adds 1, and \"l\" appears 3 times in \"parallel\"."
+ },
+ {
+  "id": "gen-jsd-stack-queue-36791aeb",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const st = [];\nst.push(47);\nst.push(50);\nst.pop();\nst.push(12);\nst.push(30);\nst.push(2);\nconsole.log(st[st.length - 1], st.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "47 5"
+   },
+   {
+    "id": "b",
+    "text": "2 4"
+   },
+   {
+    "id": "c",
+    "text": "2 5"
+   },
+   {
+    "id": "d",
+    "text": "47 4"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "push and pop both work on the end of the array: last in, first out. Afterwards it holds 47, 12, 30, 2, so the top is 2 and the length is 4."
+ },
+ {
+  "id": "gen-jsd-recursion-81cdf097",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "function f(n) {\n  if (n <= 0) return 3;\n  return n * f(n - 1);\n}\n\nconsole.log(f(2));",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "18"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Work up from the base case: f(0) = 3, f(1) = 3, f(2) = 6."
+ },
+ {
+  "id": "gen-jsd-loop-step-1aca3f91",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const out = [];\nfor (let i = 8; i > 2; i -= 2) {\n  out.push(i);\n}\nconsole.log(out);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 6, 4 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 4, 6, 8 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 8, 6, 4 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 8, 6, 4, 2 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "i starts at 8 and moves by -2 while i > 2 holds: 8, 6, 4."
+ },
+ {
+  "id": "gen-jsd-sort-c9c22f86",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [1, 93, 26, 8, 199];\na.sort();\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 1, 93, 26, 8, 199 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 1, 8, 26, 93, 199 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 1, 199, 26, 8, 93 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 199, 93, 26, 8, 1 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Without a compare function, sort() compares elements as strings, character by character. So \"199\" comes before \"26\" because \"1\" < \"2\". Pass (x, y) => x - y to sort numbers by value."
+ },
+ {
+  "id": "gen-jsd-count-map-36797bb5",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const counts = new Map();\nfor (const ch of \"coffee\") {\n  counts.set(ch, (counts.get(ch) ?? 0) + 1);\n}\nconsole.log(counts.get(\"c\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "1"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "counts.get(ch) is undefined the first time a letter appears, and ?? 0 turns that into 0. Each occurrence then adds 1, and \"c\" appears 1 time in \"coffee\"."
+ },
+ {
+  "id": "gen-jsd-stack-queue-6baa71a8",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const q = [];\nq.push(35);\nq.push(21);\nq.shift();\nq.push(30);\nq.push(46);\nq.shift();\nconsole.log(q[0], q.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "46 2"
+   },
+   {
+    "id": "b",
+    "text": "30 3"
+   },
+   {
+    "id": "c",
+    "text": "30 2"
+   },
+   {
+    "id": "d",
+    "text": "46 3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "push adds at the end and shift removes from the front: first in, first out. Afterwards the array holds 30, 46, so the front is 30 and the length is 2."
+ },
+ {
+  "id": "gen-jsd-recursion-71a16ad3",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "function f(n) {\n  if (n <= 1) return 3;\n  return f(n - 1) + 3;\n}\n\nconsole.log(f(5));",
+  "options": [
+   {
+    "id": "a",
+    "text": "18"
+   },
+   {
+    "id": "b",
+    "text": "14"
+   },
+   {
+    "id": "c",
+    "text": "12"
+   },
+   {
+    "id": "d",
+    "text": "15"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Work up from the base case: f(1) = 3, f(2) = 6, f(3) = 9, f(4) = 12, f(5) = 15."
+ },
+ {
+  "id": "gen-jsd-loop-step-de8a84ce",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const out = [];\nfor (let i = 9; i > 2; i -= 2) {\n  out.push(i);\n}\nconsole.log(out);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 9, 7, 5, 3 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 9, 7, 5, 3, 1 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 7, 5, 3 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 3, 5, 7, 9 ]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "i starts at 9 and moves by -2 while i > 2 holds: 9, 7, 5, 3."
+ },
+ {
+  "id": "gen-jsd-sort-3e42ee12",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [22, 67, 8, 167];\na.sort((x, y) => x - y);\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 167, 67, 22, 8 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 8, 22, 67, 167 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 22, 67, 8, 167 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 167, 22, 67, 8 ]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "With a compare function, (x, y) => x - y sorts numbers by value: 8, 22, 67, 167."
+ },
+ {
+  "id": "gen-jsd-count-map-1e2de98c",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const counts = new Map();\nfor (const ch of \"abracadabra\") {\n  counts.set(ch, (counts.get(ch) ?? 0) + 1);\n}\nconsole.log(counts.size);",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "11"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A Map has one key per distinct letter (a, b, r, c, d), so size is 5. A repeated letter only raises its count."
+ },
+ {
+  "id": "gen-jsd-stack-queue-51e3cf31",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const q = [];\nq.push(16);\nq.push(17);\nq.shift();\nq.shift();\nq.push(39);\nq.push(24);\nconsole.log(q[0], q.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "24 2"
+   },
+   {
+    "id": "b",
+    "text": "39 2"
+   },
+   {
+    "id": "c",
+    "text": "39 3"
+   },
+   {
+    "id": "d",
+    "text": "24 3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "push adds at the end and shift removes from the front: first in, first out. Afterwards the array holds 39, 24, so the front is 39 and the length is 2."
+ },
+ {
+  "id": "gen-jsd-loop-step-829741d8",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const out = [];\nfor (let i = 4; i < 8; i += 2) {\n  out.push(i);\n}\nconsole.log(out);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 4, 6, 8 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 6, 4 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 4, 6 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 6 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "i starts at 4 and moves by 2 while i < 8 holds: 4, 6."
+ },
+ {
+  "id": "gen-jsd-sort-3184f567",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [79, 22, 9, 159, 7];\na.sort();\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 7, 9, 22, 79, 159 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 79, 22, 9, 159, 7 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 159, 22, 7, 79, 9 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 159, 79, 22, 9, 7 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Without a compare function, sort() compares elements as strings, character by character. So \"159\" comes before \"22\" because \"1\" < \"2\". Pass (x, y) => x - y to sort numbers by value."
+ },
+ {
+  "id": "gen-jsd-count-map-9ea65a78",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const counts = new Map();\nfor (const ch of \"abracadabra\") {\n  counts.set(ch, (counts.get(ch) ?? 0) + 1);\n}\nconsole.log(counts.get(\"r\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "counts.get(ch) is undefined the first time a letter appears, and ?? 0 turns that into 0. Each occurrence then adds 1, and \"r\" appears 2 times in \"abracadabra\"."
+ },
+ {
+  "id": "gen-jsd-stack-queue-644d2f24",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const st = [];\nst.push(45);\nst.push(17);\nst.push(2);\nst.push(12);\nst.pop();\nst.push(6);\nconsole.log(st[st.length - 1], st.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 4"
+   },
+   {
+    "id": "b",
+    "text": "45 4"
+   },
+   {
+    "id": "c",
+    "text": "45 5"
+   },
+   {
+    "id": "d",
+    "text": "6 5"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "push and pop both work on the end of the array: last in, first out. Afterwards it holds 45, 17, 2, 6, so the top is 6 and the length is 4."
+ },
+ {
+  "id": "gen-jsd-recursion-e0e6be8e",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "function f(n) {\n  if (n <= 0) return 1;\n  return 2 * f(n - 1);\n}\n\nconsole.log(f(2));",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Work up from the base case: f(0) = 1, f(1) = 2, f(2) = 4."
+ },
+ {
+  "id": "gen-jsd-loop-step-f35c0bdb",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const out = [];\nfor (let i = 5; i < 16; i += 3) {\n  out.push(i);\n}\nconsole.log(out);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 5, 8, 11, 14 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 5, 8, 11, 14, 17 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 14, 11, 8, 5 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 8, 11, 14 ]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "i starts at 5 and moves by 3 while i < 16 holds: 5, 8, 11, 14."
+ },
+ {
+  "id": "gen-jsd-sort-53d494f5",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [127, 4, 14, 47];\na.sort((x, y) => x - y);\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 127, 47, 14, 4 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 127, 4, 14, 47 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 4, 14, 47, 127 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 127, 14, 4, 47 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "With a compare function, (x, y) => x - y sorts numbers by value: 4, 14, 47, 127."
+ },
+ {
+  "id": "gen-jsd-division-e8adc36b",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const x = -21, y = 6;\nconsole.log(Math.trunc(x / y), x % y);",
+  "options": [
+   {
+    "id": "a",
+    "text": "-3 3"
+   },
+   {
+    "id": "b",
+    "text": "-4 3"
+   },
+   {
+    "id": "c",
+    "text": "-3 -3"
+   },
+   {
+    "id": "d",
+    "text": "-4 -3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "x / y is -3.50. Math.trunc drops the fraction, towards zero, giving -3. In JavaScript, % keeps the sign of the left operand, so -21 % 6 is -3. (Python's % follows the divisor's sign instead and would give 3.)"
+ },
+ {
+  "id": "gen-jsd-count-map-ec29f6f0",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const counts = new Map();\nfor (const ch of \"coffee\") {\n  counts.set(ch, (counts.get(ch) ?? 0) + 1);\n}\nconsole.log(counts.get(\"o\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "counts.get(ch) is undefined the first time a letter appears, and ?? 0 turns that into 0. Each occurrence then adds 1, and \"o\" appears 1 time in \"coffee\"."
+ },
+ {
+  "id": "gen-jsd-stack-queue-9592f726",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const st = [];\nst.push(31);\nst.push(17);\nst.push(11);\nst.pop();\nst.push(4);\nst.pop();\nconsole.log(st[st.length - 1], st.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "17 3"
+   },
+   {
+    "id": "b",
+    "text": "31 2"
+   },
+   {
+    "id": "c",
+    "text": "31 3"
+   },
+   {
+    "id": "d",
+    "text": "17 2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "push and pop both work on the end of the array: last in, first out. Afterwards it holds 31, 17, so the top is 17 and the length is 2."
+ },
+ {
+  "id": "gen-jsd-recursion-62b26349",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "function f(n) {\n  if (n <= 0) return 1;\n  return f(n - 1) + 3;\n}\n\nconsole.log(f(5));",
+  "options": [
+   {
+    "id": "a",
+    "text": "19"
+   },
+   {
+    "id": "b",
+    "text": "13"
+   },
+   {
+    "id": "c",
+    "text": "17"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Work up from the base case: f(0) = 1, f(1) = 4, f(2) = 7, f(3) = 10, f(4) = 13, f(5) = 16."
+ },
+ {
+  "id": "gen-jsd-loop-step-aa2935d9",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const out = [];\nfor (let i = 13; i > 5; i -= 2) {\n  out.push(i);\n}\nconsole.log(out);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 13, 11, 9, 7 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 13, 11, 9, 7, 5 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 7, 9, 11, 13 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 11, 9, 7 ]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "i starts at 13 and moves by -2 while i > 5 holds: 13, 11, 9, 7."
+ },
+ {
+  "id": "gen-jsd-sort-703f63d0",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 70, 140, 1, 20];\na.sort();\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 140, 70, 20, 2, 1 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 1, 140, 2, 20, 70 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 2, 70, 140, 1, 20 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 1, 2, 20, 70, 140 ]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Without a compare function, sort() compares elements as strings, character by character. So \"140\" comes before \"2\" because \"1\" < \"2\". Pass (x, y) => x - y to sort numbers by value."
+ },
+ {
+  "id": "gen-jsd-division-c9a6c339",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const x = -26, y = 3;\nconsole.log(Math.floor(x / y), x % y);",
+  "options": [
+   {
+    "id": "a",
+    "text": "-8 1"
+   },
+   {
+    "id": "b",
+    "text": "-9 1"
+   },
+   {
+    "id": "c",
+    "text": "-9 -2"
+   },
+   {
+    "id": "d",
+    "text": "-8 -2"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "x / y is -8.67. Math.floor rounds down, towards negative infinity, giving -9. In JavaScript, % keeps the sign of the left operand, so -26 % 3 is -2. (Python's % follows the divisor's sign instead and would give 1.)"
+ },
+ {
+  "id": "gen-jsd-count-map-291b382f",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const counts = new Map();\nfor (const ch of \"programming\") {\n  counts.set(ch, (counts.get(ch) ?? 0) + 1);\n}\nconsole.log(counts.get(\"o\"));",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "8"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "1"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "counts.get(ch) is undefined the first time a letter appears, and ?? 0 turns that into 0. Each occurrence then adds 1, and \"o\" appears 1 time in \"programming\"."
+ },
+ {
+  "id": "gen-jsd-stack-queue-9d8de02e",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const st = [];\nst.push(6);\nst.push(37);\nst.pop();\nst.pop();\nst.push(15);\nst.push(45);\nconsole.log(st[st.length - 1], st.length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "45 3"
+   },
+   {
+    "id": "b",
+    "text": "15 3"
+   },
+   {
+    "id": "c",
+    "text": "15 2"
+   },
+   {
+    "id": "d",
+    "text": "45 2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "push and pop both work on the end of the array: last in, first out. Afterwards it holds 15, 45, so the top is 45 and the length is 2."
+ },
+ {
+  "id": "gen-jsd-recursion-5e04e4f4",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "function f(n) {\n  if (n <= 0) return 3;\n  return n + f(n - 1);\n}\n\nconsole.log(f(4));",
+  "options": [
+   {
+    "id": "a",
+    "text": "16"
+   },
+   {
+    "id": "b",
+    "text": "9"
+   },
+   {
+    "id": "c",
+    "text": "13"
+   },
+   {
+    "id": "d",
+    "text": "18"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Work up from the base case: f(0) = 3, f(1) = 4, f(2) = 6, f(3) = 9, f(4) = 13."
+ },
+ {
+  "id": "gen-jsd-fib-aacf427b",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "function f(n) {\n  if (n < 2) return n;\n  return f(n - 1) + f(n - 2);\n}\n\nconsole.log(f(5));",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "f(0) = 0 and f(1) = 1, and every later value is the sum of the two before it: 0, 1, 1, 2, 3, 5. So f(5) = 5."
+ },
+ {
+  "id": "gen-jsd-fib-calls-b338930a",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let calls = 0;\n\nfunction f(n) {\n  calls++;\n  if (n < 2) return n;\n  return f(n - 1) + f(n - 2);\n}\n\nf(7);\nconsole.log(calls);",
+  "options": [
+   {
+    "id": "a",
+    "text": "128"
+   },
+   {
+    "id": "b",
+    "text": "8"
+   },
+   {
+    "id": "c",
+    "text": "13"
+   },
+   {
+    "id": "d",
+    "text": "41"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, 9, 15, 25, 41, so f(7) makes 41 calls. Memoisation would cut this to 8."
+ },
+ {
+  "id": "gen-jsd-nested-loops-43687be8",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const n = 4;\nlet count = 0;\nfor (let i = 1; i < n; i++) {\n  for (let j = i + 1; j < n; j++) {\n    count++;\n  }\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "16"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "For i = 1…3 the inner loop runs 2 + 1 + 0 times, 3 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-jsd-binary-search-4450749a",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [1, 2, 3, 6, 15, 28, 33, 40, 45, 49, 51, 54, 55, 57];\nconst t = 33;\nlet lo = 0, hi = a.length - 1, steps = 0;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  steps++;\n  if (a[mid] === t) break;\n  if (a[mid] < t) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(steps);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It checks index 6 (33), where it finds 33. That is 1 step. For 14 items, binary search never needs more than ⌊log₂ 14⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-jsd-fib-3d98c522",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "function f(n) {\n  if (n < 2) return n;\n  return f(n - 1) + f(n - 2);\n}\n\nconsole.log(f(11));",
+  "options": [
+   {
+    "id": "a",
+    "text": "144"
+   },
+   {
+    "id": "b",
+    "text": "90"
+   },
+   {
+    "id": "c",
+    "text": "89"
+   },
+   {
+    "id": "d",
+    "text": "55"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "f(0) = 0 and f(1) = 1, and every later value is the sum of the two before it: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. So f(11) = 89."
+ },
+ {
+  "id": "gen-jsd-fib-calls-1b4ad9e1",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let calls = 0;\n\nfunction f(n) {\n  calls++;\n  if (n < 2) return n;\n  return f(n - 1) + f(n - 2);\n}\n\nf(6);\nconsole.log(calls);",
+  "options": [
+   {
+    "id": "a",
+    "text": "7"
+   },
+   {
+    "id": "b",
+    "text": "25"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "64"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, 9, 15, 25, so f(6) makes 25 calls. Memoisation would cut this to 7."
+ },
+ {
+  "id": "gen-jsd-nested-loops-d1612feb",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const n = 7;\nlet count = 0;\nfor (let i = 0; i < n; i++) {\n  for (let j = i + 1; j < n; j++) {\n    count++;\n  }\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "49"
+   },
+   {
+    "id": "b",
+    "text": "28"
+   },
+   {
+    "id": "c",
+    "text": "36"
+   },
+   {
+    "id": "d",
+    "text": "21"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "For i = 0…6 the inner loop runs 6 + 5 + 4 + 3 + 2 + 1 + 0 times, 21 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-jsd-binary-search-8cb44e52",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [8, 15, 25, 34, 35, 37, 42, 43, 49, 50, 56];\nconst t = 37;\nlet lo = 0, hi = a.length - 1, steps = 0;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  steps++;\n  if (a[mid] === t) break;\n  if (a[mid] < t) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(steps);",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "It checks index 5 (37), where it finds 37. That is 1 step. For 11 items, binary search never needs more than ⌊log₂ 11⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-jsd-fib-5acce2a2",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "function f(n) {\n  if (n < 2) return 1;\n  return f(n - 1) + f(n - 2);\n}\n\nconsole.log(f(5));",
+  "options": [
+   {
+    "id": "a",
+    "text": "13"
+   },
+   {
+    "id": "b",
+    "text": "9"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "f(0) = 1 and f(1) = 1, and every later value is the sum of the two before it: 1, 1, 2, 3, 5, 8. So f(5) = 8."
+ },
+ {
+  "id": "gen-jsd-fib-calls-b4014265",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let calls = 0;\n\nfunction f(n) {\n  calls++;\n  if (n < 2) return n;\n  return f(n - 1) + f(n - 2);\n}\n\nf(9);\nconsole.log(calls);",
+  "options": [
+   {
+    "id": "a",
+    "text": "34"
+   },
+   {
+    "id": "b",
+    "text": "109"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "512"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, 9, 15, 25, 41, 67, 109, so f(9) makes 109 calls. Memoisation would cut this to 10."
+ },
+ {
+  "id": "gen-jsd-nested-loops-62052a84",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const n = 8;\nlet count = 0;\nfor (let i = 1; i < n; i++) {\n  for (let j = 0; j < n; j++) {\n    count++;\n  }\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "64"
+   },
+   {
+    "id": "b",
+    "text": "56"
+   },
+   {
+    "id": "c",
+    "text": "36"
+   },
+   {
+    "id": "d",
+    "text": "28"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "For i = 1…7 the inner loop runs 8 + 8 + 8 + 8 + 8 + 8 + 8 times, 56 in total."
+ },
+ {
+  "id": "gen-jsd-binary-search-819f305d",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [7, 14, 17, 18, 19, 33, 37, 40, 43, 44, 45, 54, 55, 57];\nconst t = 24;\nlet lo = 0, hi = a.length - 1, steps = 0;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  steps++;\n  if (a[mid] === t) break;\n  if (a[mid] < t) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(steps);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "14"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It checks index 6 (37), then 2 (17), then 4 (19), then 5 (33), and then lo passes hi because 24 is not in the array. That is 4 steps. For 14 items, binary search never needs more than ⌊log₂ 14⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-jsd-nested-loops-52cde82d",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const n = 4;\nlet count = 0;\nfor (let i = 1; i < n; i++) {\n  for (let j = 0; j < i; j++) {\n    count++;\n  }\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "10"
+   },
+   {
+    "id": "b",
+    "text": "16"
+   },
+   {
+    "id": "c",
+    "text": "9"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "For i = 1…3 the inner loop runs 1 + 2 + 3 times, 6 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-jsd-binary-search-a3a82eee",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [7, 8, 25, 29, 50, 58, 59];\nconst t = 7;\nlet lo = 0, hi = a.length - 1, steps = 0;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  steps++;\n  if (a[mid] === t) break;\n  if (a[mid] < t) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(steps);",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It checks index 3 (29), then 1 (8), then 0 (7), where it finds 7. That is 3 steps. For 7 items, binary search never needs more than ⌊log₂ 7⌋ + 1 = 3."
+ },
+ {
+  "id": "gen-jsd-nested-loops-ea3a781b",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const n = 8;\nlet count = 0;\nfor (let i = 0; i < n; i++) {\n  for (let j = 0; j < i; j++) {\n    count++;\n  }\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "28"
+   },
+   {
+    "id": "b",
+    "text": "49"
+   },
+   {
+    "id": "c",
+    "text": "36"
+   },
+   {
+    "id": "d",
+    "text": "64"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "For i = 0…7 the inner loop runs 0 + 1 + 2 + 3 + 4 + 5 + 6 + 7 times, 28 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-jsd-binary-search-9eb69679",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [1, 2, 7, 8, 11, 14, 16, 17, 19, 23, 29, 38, 45, 47, 49];\nconst t = 2;\nlet lo = 0, hi = a.length - 1, steps = 0;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  steps++;\n  if (a[mid] === t) break;\n  if (a[mid] < t) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(steps);",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It checks index 7 (17), then 3 (8), then 1 (2), where it finds 2. That is 3 steps. For 15 items, binary search never needs more than ⌊log₂ 15⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-jsd-fib-5190b9f5",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "function f(n) {\n  if (n < 2) return 1;\n  return f(n - 1) + f(n - 2);\n}\n\nconsole.log(f(10));",
+  "options": [
+   {
+    "id": "a",
+    "text": "89"
+   },
+   {
+    "id": "b",
+    "text": "55"
+   },
+   {
+    "id": "c",
+    "text": "144"
+   },
+   {
+    "id": "d",
+    "text": "90"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "f(0) = 1 and f(1) = 1, and every later value is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. So f(10) = 89."
+ },
+ {
+  "id": "gen-jsd-fib-calls-a9ae3d6b",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let calls = 0;\n\nfunction f(n) {\n  calls++;\n  if (n < 2) return n;\n  return f(n - 1) + f(n - 2);\n}\n\nf(3);\nconsole.log(calls);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "8"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, so f(3) makes 5 calls. Memoisation would cut this to 4."
+ },
+ {
+  "id": "gen-jsd-nested-loops-306fd816",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const n = 8;\nlet count = 0;\nfor (let i = 0; i < n; i++) {\n  for (let j = i + 1; j < n; j++) {\n    count++;\n  }\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "36"
+   },
+   {
+    "id": "b",
+    "text": "64"
+   },
+   {
+    "id": "c",
+    "text": "28"
+   },
+   {
+    "id": "d",
+    "text": "49"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "For i = 0…7 the inner loop runs 7 + 6 + 5 + 4 + 3 + 2 + 1 + 0 times, 28 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-jsd-binary-search-6bc71d3c",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [5, 6, 8, 9, 16, 19, 21, 27, 28, 35, 36, 49, 53];\nconst t = 35;\nlet lo = 0, hi = a.length - 1, steps = 0;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  steps++;\n  if (a[mid] === t) break;\n  if (a[mid] < t) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(steps);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It checks index 6 (21), then 9 (35), where it finds 35. That is 2 steps. For 13 items, binary search never needs more than ⌊log₂ 13⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-jsd-fib-1e29470f",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "function f(n) {\n  if (n < 2) return n;\n  return f(n - 1) + f(n - 2);\n}\n\nconsole.log(f(9));",
+  "options": [
+   {
+    "id": "a",
+    "text": "55"
+   },
+   {
+    "id": "b",
+    "text": "35"
+   },
+   {
+    "id": "c",
+    "text": "21"
+   },
+   {
+    "id": "d",
+    "text": "34"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "f(0) = 0 and f(1) = 1, and every later value is the sum of the two before it: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34. So f(9) = 34."
+ },
+ {
+  "id": "gen-jsd-nested-loops-30d3166e",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const n = 5;\nlet count = 0;\nfor (let i = 0; i < n; i++) {\n  for (let j = i; j < n; j++) {\n    count++;\n  }\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "25"
+   },
+   {
+    "id": "b",
+    "text": "10"
+   },
+   {
+    "id": "c",
+    "text": "15"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "For i = 0…4 the inner loop runs 5 + 4 + 3 + 2 + 1 times, 15 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-jsd-binary-search-a283d506",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [4, 6, 13, 14, 16, 17, 19, 25, 34, 36, 40, 58, 60];\nconst t = 13;\nlet lo = 0, hi = a.length - 1, steps = 0;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  steps++;\n  if (a[mid] === t) break;\n  if (a[mid] < t) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(steps);",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It checks index 6 (19), then 2 (13), where it finds 13. That is 2 steps. For 13 items, binary search never needs more than ⌊log₂ 13⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-jsd-fib-c9621f85",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "function f(n) {\n  if (n < 2) return 1;\n  return f(n - 1) + f(n - 2);\n}\n\nconsole.log(f(12));",
+  "options": [
+   {
+    "id": "a",
+    "text": "144"
+   },
+   {
+    "id": "b",
+    "text": "234"
+   },
+   {
+    "id": "c",
+    "text": "377"
+   },
+   {
+    "id": "d",
+    "text": "233"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "f(0) = 1 and f(1) = 1, and every later value is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233. So f(12) = 233."
+ },
+ {
+  "id": "gen-jsd-fib-calls-8d729860",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let calls = 0;\n\nfunction f(n) {\n  calls++;\n  if (n < 2) return n;\n  return f(n - 1) + f(n - 2);\n}\n\nf(8);\nconsole.log(calls);",
+  "options": [
+   {
+    "id": "a",
+    "text": "256"
+   },
+   {
+    "id": "b",
+    "text": "9"
+   },
+   {
+    "id": "c",
+    "text": "21"
+   },
+   {
+    "id": "d",
+    "text": "67"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, 9, 15, 25, 41, 67, so f(8) makes 67 calls. Memoisation would cut this to 9."
+ },
+ {
+  "id": "gen-jsd-nested-loops-4e732a67",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const n = 7;\nlet count = 0;\nfor (let i = 1; i < n; i++) {\n  for (let j = 0; j < n; j++) {\n    count++;\n  }\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "21"
+   },
+   {
+    "id": "b",
+    "text": "28"
+   },
+   {
+    "id": "c",
+    "text": "42"
+   },
+   {
+    "id": "d",
+    "text": "49"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "For i = 1…6 the inner loop runs 7 + 7 + 7 + 7 + 7 + 7 times, 42 in total."
+ },
+ {
+  "id": "gen-jsd-binary-search-632944ae",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [1, 3, 9, 12, 17, 28, 32, 34, 46, 50, 51, 52, 55, 56];\nconst t = 36;\nlet lo = 0, hi = a.length - 1, steps = 0;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  steps++;\n  if (a[mid] === t) break;\n  if (a[mid] < t) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(steps);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "14"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "It checks index 6 (32), then 10 (51), then 8 (46), then 7 (34), and then lo passes hi because 36 is not in the array. That is 4 steps. For 14 items, binary search never needs more than ⌊log₂ 14⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-jsd-nested-loops-0658840f",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const n = 3;\nlet count = 0;\nfor (let i = 0; i < n; i++) {\n  for (let j = i; j < n; j++) {\n    count++;\n  }\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "9"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "For i = 0…2 the inner loop runs 3 + 2 + 1 times, 6 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-jsd-binary-search-109ebba1",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [3, 6, 21, 25, 29, 31, 33, 35, 36, 44, 49, 51, 54, 56];\nconst t = 29;\nlet lo = 0, hi = a.length - 1, steps = 0;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  steps++;\n  if (a[mid] === t) break;\n  if (a[mid] < t) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(steps);",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It checks index 6 (33), then 2 (21), then 4 (29), where it finds 29. That is 3 steps. For 14 items, binary search never needs more than ⌊log₂ 14⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-jsd-fib-3497dc8a",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "function f(n) {\n  if (n < 2) return 1;\n  return f(n - 1) + f(n - 2);\n}\n\nconsole.log(f(11));",
+  "options": [
+   {
+    "id": "a",
+    "text": "233"
+   },
+   {
+    "id": "b",
+    "text": "145"
+   },
+   {
+    "id": "c",
+    "text": "89"
+   },
+   {
+    "id": "d",
+    "text": "144"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "f(0) = 1 and f(1) = 1, and every later value is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. So f(11) = 144."
+ },
+ {
+  "id": "gen-jsd-nested-loops-55062bdf",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const n = 9;\nlet count = 0;\nfor (let i = 0; i < n; i++) {\n  for (let j = 0; j < n; j++) {\n    count++;\n  }\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "36"
+   },
+   {
+    "id": "b",
+    "text": "64"
+   },
+   {
+    "id": "c",
+    "text": "45"
+   },
+   {
+    "id": "d",
+    "text": "81"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "For i = 0…8 the inner loop runs 9 + 9 + 9 + 9 + 9 + 9 + 9 + 9 + 9 times, 81 in total."
+ },
+ {
+  "id": "gen-jsd-binary-search-fb24daf0",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [10, 11, 16, 26, 28, 51, 56, 59];\nconst t = 31;\nlet lo = 0, hi = a.length - 1, steps = 0;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  steps++;\n  if (a[mid] === t) break;\n  if (a[mid] < t) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(steps);",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "It checks index 3 (26), then 5 (51), then 4 (28), and then lo passes hi because 31 is not in the array. That is 3 steps. For 8 items, binary search never needs more than ⌊log₂ 8⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-jsd-fib-calls-2374e7e5",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let calls = 0;\n\nfunction f(n) {\n  calls++;\n  if (n < 2) return n;\n  return f(n - 1) + f(n - 2);\n}\n\nf(5);\nconsole.log(calls);",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "15"
+   },
+   {
+    "id": "d",
+    "text": "32"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, 9, 15, so f(5) makes 15 calls. Memoisation would cut this to 6."
+ },
+ {
+  "id": "gen-jsd-nested-loops-bb1402fd",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const n = 4;\nlet count = 0;\nfor (let i = 0; i < n; i++) {\n  for (let j = i; j < n; j++) {\n    count++;\n  }\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "16"
+   },
+   {
+    "id": "b",
+    "text": "10"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "9"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "For i = 0…3 the inner loop runs 4 + 3 + 2 + 1 times, 10 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-jsd-binary-search-617c89bb",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 15, 19, 27, 28, 34, 42];\nconst t = 42;\nlet lo = 0, hi = a.length - 1, steps = 0;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  steps++;\n  if (a[mid] === t) break;\n  if (a[mid] < t) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(steps);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "7"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It checks index 3 (27), then 5 (34), then 6 (42), where it finds 42. That is 3 steps. For 7 items, binary search never needs more than ⌊log₂ 7⌋ + 1 = 3."
+ },
+ {
+  "id": "gen-jsd-binary-search-645cad97",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 7, 11, 16, 18, 20, 24, 40, 48, 50, 51, 54, 55, 60];\nconst t = 21;\nlet lo = 0, hi = a.length - 1, steps = 0;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  steps++;\n  if (a[mid] === t) break;\n  if (a[mid] < t) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(steps);",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "14"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It checks index 6 (24), then 2 (11), then 4 (18), then 5 (20), and then lo passes hi because 21 is not in the array. That is 4 steps. For 14 items, binary search never needs more than ⌊log₂ 14⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-jsd-fib-2f25822e",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "function f(n) {\n  if (n < 2) return 1;\n  return f(n - 1) + f(n - 2);\n}\n\nconsole.log(f(6));",
+  "options": [
+   {
+    "id": "a",
+    "text": "13"
+   },
+   {
+    "id": "b",
+    "text": "14"
+   },
+   {
+    "id": "c",
+    "text": "21"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "f(0) = 1 and f(1) = 1, and every later value is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13. So f(6) = 13."
+ },
+ {
+  "id": "gen-jsd-fib-calls-14ade604",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let calls = 0;\n\nfunction f(n) {\n  calls++;\n  if (n < 2) return n;\n  return f(n - 1) + f(n - 2);\n}\n\nf(4);\nconsole.log(calls);",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "9"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, 9, so f(4) makes 9 calls. Memoisation would cut this to 5."
+ },
+ {
+  "id": "gen-jsd-nested-loops-9336a621",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const n = 3;\nlet count = 0;\nfor (let i = 1; i < n; i++) {\n  for (let j = i; j < n; j++) {\n    count++;\n  }\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "9"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "For i = 1…2 the inner loop runs 2 + 1 times, 3 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-jsd-binary-search-4962d5cd",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [3, 9, 13, 25, 27, 28, 33, 38, 40, 49, 50, 56, 57, 58];\nconst t = 58;\nlet lo = 0, hi = a.length - 1, steps = 0;\nwhile (lo <= hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  steps++;\n  if (a[mid] === t) break;\n  if (a[mid] < t) lo = mid + 1;\n  else hi = mid - 1;\n}\nconsole.log(steps);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "14"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "It checks index 6 (33), then 10 (50), then 12 (57), then 13 (58), where it finds 58. That is 4 steps. For 14 items, binary search never needs more than ⌊log₂ 14⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-cpp-int-division-5fd22494",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 39, b = 2;\n    cout << a / b << \" \" << a % b;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "19 1"
+   },
+   {
+    "id": "b",
+    "text": "20 1"
+   },
+   {
+    "id": "c",
+    "text": "19.5 1"
+   },
+   {
+    "id": "d",
+    "text": "19.5 0"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Both operands are int, so a / b is integer division: 39 / 2 = 19, the fraction is dropped. a % b is the remainder, 39 − 2×19 = 1."
+ },
+ {
+  "id": "gen-cpp-loop-sum-f1336d1c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int total = 0;\n    for (int i = 1; i < 6; i++) {\n        total += i;\n    }\n    cout << total;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "10"
+   },
+   {
+    "id": "b",
+    "text": "21"
+   },
+   {
+    "id": "c",
+    "text": "14"
+   },
+   {
+    "id": "d",
+    "text": "15"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The loop runs for i = 1, 2, 3, 4, 5. It stops before 6 because the test is <. Those add up to 15."
+ },
+ {
+  "id": "gen-cpp-copy-ref-020a6daf",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {5, 9, 4, 2, 1};\n    vector<int>& b = a;\n    b.push_back(57);\n    b.push_back(52);\n    cout << a.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "7"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The & makes b a reference: another name for the same vector. push_back through b grows a, so a.size() is 7."
+ },
+ {
+  "id": "gen-cpp-string-e6105691",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string s = \"router\";\n    cout << s.find('r');\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "find returns the index of the first 'r', counting from 0. In \"router\" that is index 0."
+ },
+ {
+  "id": "gen-cpp-int-division-5cf6104d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 28, b = 3;\n    cout << a / b << \" \" << a % b;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "9 2"
+   },
+   {
+    "id": "b",
+    "text": "10 1"
+   },
+   {
+    "id": "c",
+    "text": "9 1"
+   },
+   {
+    "id": "d",
+    "text": "9.33333 1"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Both operands are int, so a / b is integer division: 28 / 3 = 9, the fraction is dropped. a % b is the remainder, 28 − 3×9 = 1."
+ },
+ {
+  "id": "gen-cpp-loop-sum-6d343d42",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int total = 0;\n    for (int i = 3; i < 10; i++) {\n        total += i;\n    }\n    cout << total;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "42"
+   },
+   {
+    "id": "b",
+    "text": "52"
+   },
+   {
+    "id": "c",
+    "text": "33"
+   },
+   {
+    "id": "d",
+    "text": "39"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The loop runs for i = 3, 4, 5, 6, 7, 8, 9. It stops before 10 because the test is <. Those add up to 42."
+ },
+ {
+  "id": "gen-cpp-copy-ref-26103af8",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {1, 3};\n    auto b = a;\n    b.push_back(69);\n    b.push_back(48);\n    cout << a.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Without &, auto b = a copies the whole vector. b grows, but a keeps its 2 elements."
+ },
+ {
+  "id": "gen-cpp-string-4e5945a9",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string s = \"template\";\n    cout << s.find('t');\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "0"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "find returns the index of the first 't', counting from 0. In \"template\" that is index 0."
+ },
+ {
+  "id": "gen-cpp-int-division-69d649ca",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 26, b = 4;\n    cout << a / b << \" \" << a / (double)b;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "6.5 6.5"
+   },
+   {
+    "id": "b",
+    "text": "6 6.50"
+   },
+   {
+    "id": "c",
+    "text": "6 6"
+   },
+   {
+    "id": "d",
+    "text": "6 6.5"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "a / b uses int division and prints 6. In a / (double)b one operand is a double, so the division is done in floating point: 6.5. cout shows up to 6 significant digits by default."
+ },
+ {
+  "id": "gen-cpp-copy-ref-6007cf9a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {2, 7, 5};\n    vector<int> b = a;\n    b.push_back(25);\n    b.push_back(55);\n    cout << a.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Without &, vector<int> b = a copies the whole vector. b grows, but a keeps its 3 elements."
+ },
+ {
+  "id": "gen-cpp-string-d4348688",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string s = \"router\";\n    cout << s.substr(2, 2);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "u"
+   },
+   {
+    "id": "b",
+    "text": "ute"
+   },
+   {
+    "id": "c",
+    "text": "te"
+   },
+   {
+    "id": "d",
+    "text": "ut"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "substr(pos, count) takes 2 characters starting at index 2, so it is \"ut\". The second argument is a length, not an end index as in Python or JavaScript slices."
+ },
+ {
+  "id": "gen-cpp-int-division-dde57a38",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 16, b = 7;\n    cout << a / b << \" \" << a / (double)b;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 2.29"
+   },
+   {
+    "id": "b",
+    "text": "2 2.28571"
+   },
+   {
+    "id": "c",
+    "text": "2 2"
+   },
+   {
+    "id": "d",
+    "text": "2.28571 2.28571"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "a / b uses int division and prints 2. In a / (double)b one operand is a double, so the division is done in floating point: 2.28571. cout shows up to 6 significant digits by default."
+ },
+ {
+  "id": "gen-cpp-loop-sum-7de6fd86",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int total = 0;\n    for (int i = 0; i <= 5; i++) {\n        total += i;\n    }\n    cout << total;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "21"
+   },
+   {
+    "id": "b",
+    "text": "16"
+   },
+   {
+    "id": "c",
+    "text": "15"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The loop runs for i = 0, 1, 2, 3, 4, 5, including 5 because the test is <=. Those add up to 15."
+ },
+ {
+  "id": "gen-cpp-copy-ref-beecb94f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {4, 8, 1, 7, 5};\n    auto& b = a;\n    b.push_back(75);\n    cout << a.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "7"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The & makes b a reference: another name for the same vector. push_back through b grows a, so a.size() is 6."
+ },
+ {
+  "id": "gen-cpp-string-8a49b534",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string s = \"iterate\";\n    cout << s.find('e');\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "find returns the index of the first 'e', counting from 0. In \"iterate\" that is index 2."
+ },
+ {
+  "id": "gen-cpp-int-division-417b76e6",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 30, b = 7;\n    cout << a / b << \" \" << (double)a / b;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 4.28571"
+   },
+   {
+    "id": "b",
+    "text": "4 4.29"
+   },
+   {
+    "id": "c",
+    "text": "4 4"
+   },
+   {
+    "id": "d",
+    "text": "4.28571 4.28571"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "a / b uses int division and prints 4. In (double)a / b one operand is a double, so the division is done in floating point: 4.28571. cout shows up to 6 significant digits by default."
+ },
+ {
+  "id": "gen-cpp-loop-sum-e98cf13a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int total = 0;\n    for (int i = 2; i <= 5; i++) {\n        total += i;\n    }\n    cout << total;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "12"
+   },
+   {
+    "id": "c",
+    "text": "14"
+   },
+   {
+    "id": "d",
+    "text": "20"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The loop runs for i = 2, 3, 4, 5, including 5 because the test is <=. Those add up to 14."
+ },
+ {
+  "id": "gen-cpp-copy-ref-2c1e712b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {2, 3, 7, 6};\n    vector<int> b = a;\n    b.push_back(21);\n    cout << a.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Without &, vector<int> b = a copies the whole vector. b grows, but a keeps its 4 elements."
+ },
+ {
+  "id": "gen-cpp-string-817a1f02",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string s = \"integer\";\n    cout << s.substr(1, 2);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "nte"
+   },
+   {
+    "id": "b",
+    "text": "te"
+   },
+   {
+    "id": "c",
+    "text": "nt"
+   },
+   {
+    "id": "d",
+    "text": "n"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "substr(pos, count) takes 2 characters starting at index 1, so it is \"nt\". The second argument is a length, not an end index as in Python or JavaScript slices."
+ },
+ {
+  "id": "gen-cpp-int-division-39e5ca6d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 18, b = 7;\n    cout << a / b << \" \" << (double)a / b;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 2"
+   },
+   {
+    "id": "b",
+    "text": "2 2.57143"
+   },
+   {
+    "id": "c",
+    "text": "2.57143 2.57143"
+   },
+   {
+    "id": "d",
+    "text": "2 2.57"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "a / b uses int division and prints 2. In (double)a / b one operand is a double, so the division is done in floating point: 2.57143. cout shows up to 6 significant digits by default."
+ },
+ {
+  "id": "gen-cpp-loop-sum-99b85c38",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int total = 0;\n    for (int i = 2; i <= 6; i++) {\n        total += i;\n    }\n    cout << total;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "27"
+   },
+   {
+    "id": "b",
+    "text": "20"
+   },
+   {
+    "id": "c",
+    "text": "18"
+   },
+   {
+    "id": "d",
+    "text": "14"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The loop runs for i = 2, 3, 4, 5, 6, including 6 because the test is <=. Those add up to 20."
+ },
+ {
+  "id": "gen-cpp-copy-ref-bf2ab1f6",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {1, 6};\n    auto& b = a;\n    b.push_back(72);\n    b.push_back(68);\n    cout << a.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The & makes b a reference: another name for the same vector. push_back through b grows a, so a.size() is 4."
+ },
+ {
+  "id": "gen-cpp-string-d91fff23",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string s = \"iterate\";\n    cout << s.substr(0, 3);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "ter"
+   },
+   {
+    "id": "b",
+    "text": "it"
+   },
+   {
+    "id": "c",
+    "text": "ite"
+   },
+   {
+    "id": "d",
+    "text": "iter"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "substr(pos, count) takes 3 characters starting at index 0, so it is \"ite\". The second argument is a length, not an end index as in Python or JavaScript slices."
+ },
+ {
+  "id": "gen-cpp-int-division-fdc125d6",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 18, b = 5;\n    cout << a / b << \" \" << (double)a / b;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 3.6"
+   },
+   {
+    "id": "b",
+    "text": "3 3"
+   },
+   {
+    "id": "c",
+    "text": "3.6 3.6"
+   },
+   {
+    "id": "d",
+    "text": "3 3.60"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "a / b uses int division and prints 3. In (double)a / b one operand is a double, so the division is done in floating point: 3.6. cout shows up to 6 significant digits by default."
+ },
+ {
+  "id": "gen-cpp-loop-sum-25fb8239",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int total = 0;\n    for (int i = 3; i < 7; i++) {\n        total += i;\n    }\n    cout << total;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "15"
+   },
+   {
+    "id": "b",
+    "text": "12"
+   },
+   {
+    "id": "c",
+    "text": "25"
+   },
+   {
+    "id": "d",
+    "text": "18"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The loop runs for i = 3, 4, 5, 6. It stops before 7 because the test is <. Those add up to 18."
+ },
+ {
+  "id": "gen-cpp-copy-ref-365a8aeb",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {2, 4};\n    auto b = a;\n    b.push_back(46);\n    cout << a.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Without &, auto b = a copies the whole vector. b grows, but a keeps its 2 elements."
+ },
+ {
+  "id": "gen-cpp-string-2af04521",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string s = \"matrix\";\n    cout << s.substr(0, 4);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "matri"
+   },
+   {
+    "id": "b",
+    "text": "atri"
+   },
+   {
+    "id": "c",
+    "text": "mat"
+   },
+   {
+    "id": "d",
+    "text": "matr"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "substr(pos, count) takes 4 characters starting at index 0, so it is \"matr\". The second argument is a length, not an end index as in Python or JavaScript slices."
+ },
+ {
+  "id": "gen-cpp-int-division-15620648",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 37, b = 7;\n    cout << a / b << \" \" << a % b;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 2"
+   },
+   {
+    "id": "b",
+    "text": "5 2"
+   },
+   {
+    "id": "c",
+    "text": "5 5"
+   },
+   {
+    "id": "d",
+    "text": "5.28571 2"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Both operands are int, so a / b is integer division: 37 / 7 = 5, the fraction is dropped. a % b is the remainder, 37 − 7×5 = 2."
+ },
+ {
+  "id": "gen-cpp-loop-sum-bfcac1eb",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int total = 0;\n    for (int i = 4; i < 8; i++) {\n        total += i;\n    }\n    cout << total;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "15"
+   },
+   {
+    "id": "b",
+    "text": "30"
+   },
+   {
+    "id": "c",
+    "text": "18"
+   },
+   {
+    "id": "d",
+    "text": "22"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The loop runs for i = 4, 5, 6, 7. It stops before 8 because the test is <. Those add up to 22."
+ },
+ {
+  "id": "gen-cpp-copy-ref-d313d679",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {6, 1, 2, 7};\n    auto& b = a;\n    b.push_back(30);\n    cout << a.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "7"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The & makes b a reference: another name for the same vector. push_back through b grows a, so a.size() is 5."
+ },
+ {
+  "id": "gen-cpp-string-0f9c794e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string s = \"template\";\n    cout << s.find('e');\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "0"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "find returns the index of the first 'e', counting from 0. In \"template\" that is index 1."
+ },
+ {
+  "id": "gen-cpp-int-division-5372bb50",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 38, b = 3;\n    cout << a / b << \" \" << (double)a / b;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "12 12"
+   },
+   {
+    "id": "b",
+    "text": "12 12.6667"
+   },
+   {
+    "id": "c",
+    "text": "12.6667 12.6667"
+   },
+   {
+    "id": "d",
+    "text": "12 12.67"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "a / b uses int division and prints 12. In (double)a / b one operand is a double, so the division is done in floating point: 12.6667. cout shows up to 6 significant digits by default."
+ },
+ {
+  "id": "gen-cpp-loop-sum-b64207d7",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int total = 0;\n    for (int i = 5; i < 12; i++) {\n        total += i;\n    }\n    cout << total;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "45"
+   },
+   {
+    "id": "b",
+    "text": "68"
+   },
+   {
+    "id": "c",
+    "text": "56"
+   },
+   {
+    "id": "d",
+    "text": "51"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The loop runs for i = 5, 6, 7, 8, 9, 10, 11. It stops before 12 because the test is <. Those add up to 56."
+ },
+ {
+  "id": "gen-cpp-copy-ref-5a9c5151",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {4, 9, 1, 7, 3};\n    auto& b = a;\n    b.push_back(38);\n    cout << a.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "8"
+   },
+   {
+    "id": "c",
+    "text": "7"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The & makes b a reference: another name for the same vector. push_back through b grows a, so a.size() is 6."
+ },
+ {
+  "id": "gen-cpp-string-043080b7",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string s = \"binary\";\n    cout << s.substr(2, 2);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "na"
+   },
+   {
+    "id": "b",
+    "text": "nar"
+   },
+   {
+    "id": "c",
+    "text": "ar"
+   },
+   {
+    "id": "d",
+    "text": "n"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "substr(pos, count) takes 2 characters starting at index 2, so it is \"na\". The second argument is a length, not an end index as in Python or JavaScript slices."
+ },
+ {
+  "id": "gen-cpp-int-division-db0c4f9f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 31, b = 4;\n    cout << a / b << \" \" << a % b;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "8 3"
+   },
+   {
+    "id": "b",
+    "text": "7.75 3"
+   },
+   {
+    "id": "c",
+    "text": "7 3"
+   },
+   {
+    "id": "d",
+    "text": "7 1"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Both operands are int, so a / b is integer division: 31 / 4 = 7, the fraction is dropped. a % b is the remainder, 31 − 4×7 = 3."
+ },
+ {
+  "id": "gen-cpp-copy-ref-6c35740a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {4, 7, 8, 6};\n    auto b = a;\n    b.push_back(62);\n    cout << a.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Without &, auto b = a copies the whole vector. b grows, but a keeps its 4 elements."
+ },
+ {
+  "id": "gen-cpp-string-58b55373",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string s = \"pointer\";\n    cout << s.find('e');\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "-1"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "find returns the index of the first 'e', counting from 0. In \"pointer\" that is index 5."
+ },
+ {
+  "id": "gen-cpp-int-division-dab11430",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 35, b = 2;\n    cout << a / b << \" \" << a * 1.0 / b;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "17 17.50"
+   },
+   {
+    "id": "b",
+    "text": "17 17"
+   },
+   {
+    "id": "c",
+    "text": "17 17.5"
+   },
+   {
+    "id": "d",
+    "text": "17.5 17.5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "a / b uses int division and prints 17. In a * 1.0 / b one operand is a double, so the division is done in floating point: 17.5. cout shows up to 6 significant digits by default."
+ },
+ {
+  "id": "gen-cpp-loop-sum-5539b6c6",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int total = 0;\n    for (int i = 0; i < 7; i++) {\n        total += i;\n    }\n    cout << total;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "29"
+   },
+   {
+    "id": "b",
+    "text": "21"
+   },
+   {
+    "id": "c",
+    "text": "15"
+   },
+   {
+    "id": "d",
+    "text": "28"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The loop runs for i = 0, 1, 2, 3, 4, 5, 6. It stops before 7 because the test is <. Those add up to 21."
+ },
+ {
+  "id": "gen-cpp-neg-division-4bb7adf6",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int x = -13, y = 4;\n    cout << x / y << \" \" << x % y;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "-3 3"
+   },
+   {
+    "id": "b",
+    "text": "-3 -1"
+   },
+   {
+    "id": "c",
+    "text": "-4 3"
+   },
+   {
+    "id": "d",
+    "text": "-4 -1"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Since C++11, integer division truncates towards zero: -13 / 4 ≈ -3.25 becomes -3. The remainder then has the sign of x: -13 − 4×(-3) = -1. Python rounds down instead and would print -4 3."
+ },
+ {
+  "id": "gen-cpp-increment-7542331e",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int i = 9;\n    int a = i--;\n    int b = i++;\n    cout << a << \" \" << b << \" \" << i;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "9 9 9"
+   },
+   {
+    "id": "b",
+    "text": "8 8 9"
+   },
+   {
+    "id": "c",
+    "text": "8 9 9"
+   },
+   {
+    "id": "d",
+    "text": "9 8 9"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Postfix (i++, i--) gives the old value and then changes i. Prefix (++i, --i) changes i first and gives the new value. So a = 9, b = 8, and i ends at 9."
+ },
+ {
+  "id": "gen-cpp-map-f47e6ba8",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    map<char, int> counts;\n    for (char ch : string(\"banana\")) {\n        counts[ch]++;\n    }\n    cout << counts['a'];\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "counts[ch] creates a missing key with the value 0, so ++ works from the first occurrence. 'a' appears 3 times in \"banana\"."
+ },
+ {
+  "id": "gen-cpp-stack-queue-973377f4",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    stack<int> st;\n    st.push(23);\n    st.push(6);\n    st.pop();\n    st.pop();\n    st.push(37);\n    st.push(32);\n    cout << st.top() << \" \" << st.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "37 2"
+   },
+   {
+    "id": "b",
+    "text": "32 2"
+   },
+   {
+    "id": "c",
+    "text": "32 3"
+   },
+   {
+    "id": "d",
+    "text": "37 3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "stack::pop() removes the newest element: last in, first out. Afterwards it holds 37, 32 (bottom first), so top() is 32 and size() is 2."
+ },
+ {
+  "id": "gen-cpp-recursion-3b10c61c",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int f(int n) {\n    if (n <= 1) return 1;\n    return 2 * f(n - 1);\n}\n\nint main() {\n    cout << f(5);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "32"
+   },
+   {
+    "id": "c",
+    "text": "16"
+   },
+   {
+    "id": "d",
+    "text": "17"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Work up from the base case: f(1) = 1, f(2) = 2, f(3) = 4, f(4) = 8, f(5) = 16."
+ },
+ {
+  "id": "gen-cpp-pass-by-80ea4bdc",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "void add(vector<int>& v) {\n    v.push_back(0);\n}\n\nint main() {\n    vector<int> v = {3, 2, 1, 5};\n    add(v);\n    cout << v.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "vector<int>& passes a reference, so add() changes the caller's vector. 1 call add 1 element: size 5."
+ },
+ {
+  "id": "gen-cpp-neg-division-147cb93e",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int x = -7, y = 4;\n    cout << x / y << \" \" << x % y;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "-1 -3"
+   },
+   {
+    "id": "b",
+    "text": "-2 -3"
+   },
+   {
+    "id": "c",
+    "text": "-1 1"
+   },
+   {
+    "id": "d",
+    "text": "-2 1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Since C++11, integer division truncates towards zero: -7 / 4 ≈ -1.75 becomes -1. The remainder then has the sign of x: -7 − 4×(-1) = -3. Python rounds down instead and would print -2 1."
+ },
+ {
+  "id": "gen-cpp-increment-ad5f5a55",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int i = 3;\n    int a = --i;\n    int b = ++i;\n    cout << a << \" \" << b << \" \" << i;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 2 3"
+   },
+   {
+    "id": "b",
+    "text": "2 2 3"
+   },
+   {
+    "id": "c",
+    "text": "3 3 3"
+   },
+   {
+    "id": "d",
+    "text": "2 3 3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Postfix (i++, i--) gives the old value and then changes i. Prefix (++i, --i) changes i first and gives the new value. So a = 2, b = 3, and i ends at 3."
+ },
+ {
+  "id": "gen-cpp-map-7f1098cc",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    map<char, int> counts;\n    for (char ch : string(\"bookkeeper\")) {\n        counts[ch]++;\n    }\n    cout << counts.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The map holds one key per distinct letter (b, o, k, e, p, r), so size() is 6."
+ },
+ {
+  "id": "gen-cpp-stack-queue-8921a907",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    queue<int> q;\n    q.push(31);\n    q.push(26);\n    q.pop();\n    q.push(45);\n    q.pop();\n    q.push(30);\n    cout << q.front() << \" \" << q.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "45 2"
+   },
+   {
+    "id": "b",
+    "text": "45 3"
+   },
+   {
+    "id": "c",
+    "text": "30 2"
+   },
+   {
+    "id": "d",
+    "text": "30 3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "queue::pop() removes the oldest element: first in, first out. Afterwards the queue holds 45, 30 (front first), so front() is 45 and size() is 2."
+ },
+ {
+  "id": "gen-cpp-recursion-386ac3a4",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int f(int n) {\n    if (n <= 1) return 1;\n    return n * f(n - 1);\n}\n\nint main() {\n    cout << f(5);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "121"
+   },
+   {
+    "id": "b",
+    "text": "120"
+   },
+   {
+    "id": "c",
+    "text": "720"
+   },
+   {
+    "id": "d",
+    "text": "24"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Work up from the base case: f(1) = 1, f(2) = 2, f(3) = 6, f(4) = 24, f(5) = 120."
+ },
+ {
+  "id": "gen-cpp-pass-by-998918cf",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "void add(vector<int> v) {\n    v.push_back(0);\n}\n\nint main() {\n    vector<int> v = {3, 1, 7, 2};\n    add(v);\n    add(v);\n    cout << v.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "vector<int> without & passes a copy. add() grows its own copy, which is thrown away, so v keeps 4 elements."
+ },
+ {
+  "id": "gen-cpp-neg-division-2acaa0aa",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int x = -9, y = 7;\n    cout << x / y << \" \" << x % y;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "-2 -2"
+   },
+   {
+    "id": "b",
+    "text": "-2 5"
+   },
+   {
+    "id": "c",
+    "text": "-1 -2"
+   },
+   {
+    "id": "d",
+    "text": "-1 5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Since C++11, integer division truncates towards zero: -9 / 7 ≈ -1.29 becomes -1. The remainder then has the sign of x: -9 − 7×(-1) = -2. Python rounds down instead and would print -2 5."
+ },
+ {
+  "id": "gen-cpp-increment-a828e996",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int i = 7;\n    int a = ++i;\n    int b = i--;\n    cout << a << \" \" << b << \" \" << i;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "8 7 7"
+   },
+   {
+    "id": "b",
+    "text": "7 7 7"
+   },
+   {
+    "id": "c",
+    "text": "8 8 7"
+   },
+   {
+    "id": "d",
+    "text": "7 8 7"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Postfix (i++, i--) gives the old value and then changes i. Prefix (++i, --i) changes i first and gives the new value. So a = 8, b = 8, and i ends at 7."
+ },
+ {
+  "id": "gen-cpp-map-3278a61c",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    map<char, int> counts;\n    for (char ch : string(\"banana\")) {\n        counts[ch]++;\n    }\n    cout << counts.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The map holds one key per distinct letter (b, a, n), so size() is 3."
+ },
+ {
+  "id": "gen-cpp-stack-queue-04720a79",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    stack<int> st;\n    st.push(27);\n    st.push(36);\n    st.push(3);\n    st.push(8);\n    st.push(24);\n    st.push(4);\n    cout << st.top() << \" \" << st.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 6"
+   },
+   {
+    "id": "b",
+    "text": "27 7"
+   },
+   {
+    "id": "c",
+    "text": "4 7"
+   },
+   {
+    "id": "d",
+    "text": "27 6"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "stack::pop() removes the newest element: last in, first out. Afterwards it holds 27, 36, 3, 8, 24, 4 (bottom first), so top() is 4 and size() is 6."
+ },
+ {
+  "id": "gen-cpp-recursion-0303b5ad",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int f(int n) {\n    if (n <= 0) return 3;\n    return n * f(n - 1);\n}\n\nint main() {\n    cout << f(4);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "72"
+   },
+   {
+    "id": "b",
+    "text": "360"
+   },
+   {
+    "id": "c",
+    "text": "75"
+   },
+   {
+    "id": "d",
+    "text": "18"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Work up from the base case: f(0) = 3, f(1) = 3, f(2) = 6, f(3) = 18, f(4) = 72."
+ },
+ {
+  "id": "gen-cpp-pass-by-c4382ad9",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "void add(vector<int>& v) {\n    v.push_back(0);\n}\n\nint main() {\n    vector<int> v = {9, 8, 6, 2};\n    add(v);\n    add(v);\n    add(v);\n    cout << v.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "7"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "vector<int>& passes a reference, so add() changes the caller's vector. 3 calls add 3 elements: size 7."
+ },
+ {
+  "id": "gen-cpp-increment-c983f20c",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int i = 6;\n    int a = i++;\n    int b = i--;\n    cout << a << \" \" << b << \" \" << i;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 6 6"
+   },
+   {
+    "id": "b",
+    "text": "6 7 6"
+   },
+   {
+    "id": "c",
+    "text": "7 7 6"
+   },
+   {
+    "id": "d",
+    "text": "7 6 6"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Postfix (i++, i--) gives the old value and then changes i. Prefix (++i, --i) changes i first and gives the new value. So a = 6, b = 7, and i ends at 6."
+ },
+ {
+  "id": "gen-cpp-map-63771b38",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    map<char, int> counts;\n    for (char ch : string(\"committee\")) {\n        counts[ch]++;\n    }\n    cout << counts['m'];\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "1"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "counts[ch] creates a missing key with the value 0, so ++ works from the first occurrence. 'm' appears 2 times in \"committee\"."
+ },
+ {
+  "id": "gen-cpp-stack-queue-51723bf2",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    queue<int> q;\n    q.push(17);\n    q.push(5);\n    q.pop();\n    q.pop();\n    q.push(9);\n    q.push(22);\n    cout << q.front() << \" \" << q.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "22 2"
+   },
+   {
+    "id": "b",
+    "text": "9 2"
+   },
+   {
+    "id": "c",
+    "text": "9 3"
+   },
+   {
+    "id": "d",
+    "text": "22 3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "queue::pop() removes the oldest element: first in, first out. Afterwards the queue holds 9, 22 (front first), so front() is 9 and size() is 2."
+ },
+ {
+  "id": "gen-cpp-recursion-4c4687c2",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int f(int n) {\n    if (n <= 1) return 3;\n    return n + f(n - 1);\n}\n\nint main() {\n    cout << f(6);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "23"
+   },
+   {
+    "id": "b",
+    "text": "17"
+   },
+   {
+    "id": "c",
+    "text": "30"
+   },
+   {
+    "id": "d",
+    "text": "26"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Work up from the base case: f(1) = 3, f(2) = 5, f(3) = 8, f(4) = 12, f(5) = 17, f(6) = 23."
+ },
+ {
+  "id": "gen-cpp-pass-by-3f7b8330",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "void add(vector<int>& v) {\n    v.push_back(0);\n}\n\nint main() {\n    vector<int> v = {5, 8, 9, 3};\n    add(v);\n    cout << v.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "7"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "vector<int>& passes a reference, so add() changes the caller's vector. 1 call add 1 element: size 5."
+ },
+ {
+  "id": "gen-cpp-neg-division-abf6aed7",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int x = -27, y = 2;\n    cout << x / y << \" \" << x % y;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "-13 -1"
+   },
+   {
+    "id": "b",
+    "text": "-14 -1"
+   },
+   {
+    "id": "c",
+    "text": "-14 1"
+   },
+   {
+    "id": "d",
+    "text": "-13 1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Since C++11, integer division truncates towards zero: -27 / 2 ≈ -13.50 becomes -13. The remainder then has the sign of x: -27 − 2×(-13) = -1. Python rounds down instead and would print -14 1."
+ },
+ {
+  "id": "gen-cpp-increment-8ff86b2c",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int i = 7;\n    int a = --i;\n    int b = i--;\n    cout << a << \" \" << b << \" \" << i;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 5 5"
+   },
+   {
+    "id": "b",
+    "text": "7 6 5"
+   },
+   {
+    "id": "c",
+    "text": "6 5 5"
+   },
+   {
+    "id": "d",
+    "text": "6 6 5"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Postfix (i++, i--) gives the old value and then changes i. Prefix (++i, --i) changes i first and gives the new value. So a = 6, b = 6, and i ends at 5."
+ },
+ {
+  "id": "gen-cpp-map-50dabf81",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    map<char, int> counts;\n    for (char ch : string(\"coffee\")) {\n        counts[ch]++;\n    }\n    cout << counts.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The map holds one key per distinct letter (c, o, f, e), so size() is 4."
+ },
+ {
+  "id": "gen-cpp-stack-queue-9a6466d9",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    queue<int> q;\n    q.push(22);\n    q.push(17);\n    q.pop();\n    q.push(2);\n    q.pop();\n    q.push(7);\n    cout << q.front() << \" \" << q.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 3"
+   },
+   {
+    "id": "b",
+    "text": "2 2"
+   },
+   {
+    "id": "c",
+    "text": "7 3"
+   },
+   {
+    "id": "d",
+    "text": "7 2"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "queue::pop() removes the oldest element: first in, first out. Afterwards the queue holds 2, 7 (front first), so front() is 2 and size() is 2."
+ },
+ {
+  "id": "gen-cpp-recursion-65859f16",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int f(int n) {\n    if (n <= 1) return 1;\n    return 2 * f(n - 1);\n}\n\nint main() {\n    cout << f(6);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "64"
+   },
+   {
+    "id": "b",
+    "text": "33"
+   },
+   {
+    "id": "c",
+    "text": "32"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Work up from the base case: f(1) = 1, f(2) = 2, f(3) = 4, f(4) = 8, f(5) = 16, f(6) = 32."
+ },
+ {
+  "id": "gen-cpp-pass-by-14d2ce37",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "void add(vector<int> v) {\n    v.push_back(0);\n}\n\nint main() {\n    vector<int> v = {7, 9};\n    add(v);\n    cout << v.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "vector<int> without & passes a copy. add() grows its own copy, which is thrown away, so v keeps 2 elements."
+ },
+ {
+  "id": "gen-cpp-neg-division-8d73c343",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int x = -28, y = 6;\n    cout << x / y << \" \" << x % y;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "-5 -4"
+   },
+   {
+    "id": "b",
+    "text": "-4 2"
+   },
+   {
+    "id": "c",
+    "text": "-4 -4"
+   },
+   {
+    "id": "d",
+    "text": "-5 2"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Since C++11, integer division truncates towards zero: -28 / 6 ≈ -4.67 becomes -4. The remainder then has the sign of x: -28 − 6×(-4) = -4. Python rounds down instead and would print -5 2."
+ },
+ {
+  "id": "gen-cpp-increment-d7fadcd5",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int i = 6;\n    int a = i--;\n    int b = ++i;\n    cout << a << \" \" << b << \" \" << i;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 5 6"
+   },
+   {
+    "id": "b",
+    "text": "5 5 6"
+   },
+   {
+    "id": "c",
+    "text": "5 6 6"
+   },
+   {
+    "id": "d",
+    "text": "6 6 6"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Postfix (i++, i--) gives the old value and then changes i. Prefix (++i, --i) changes i first and gives the new value. So a = 6, b = 6, and i ends at 6."
+ },
+ {
+  "id": "gen-cpp-map-2aca72cf",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    map<char, int> counts;\n    for (char ch : string(\"mississippi\")) {\n        counts[ch]++;\n    }\n    cout << counts.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "11"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The map holds one key per distinct letter (m, i, s, p), so size() is 4."
+ },
+ {
+  "id": "gen-cpp-stack-queue-8049ba0e",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    stack<int> st;\n    st.push(38);\n    st.push(49);\n    st.push(14);\n    st.pop();\n    st.push(3);\n    st.push(7);\n    cout << st.top() << \" \" << st.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "38 4"
+   },
+   {
+    "id": "b",
+    "text": "38 5"
+   },
+   {
+    "id": "c",
+    "text": "7 5"
+   },
+   {
+    "id": "d",
+    "text": "7 4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "stack::pop() removes the newest element: last in, first out. Afterwards it holds 38, 49, 3, 7 (bottom first), so top() is 7 and size() is 4."
+ },
+ {
+  "id": "gen-cpp-recursion-fdf407e9",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int f(int n) {\n    if (n <= 1) return 2;\n    return f(n - 1) + 3;\n}\n\nint main() {\n    cout << f(6);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "14"
+   },
+   {
+    "id": "b",
+    "text": "19"
+   },
+   {
+    "id": "c",
+    "text": "20"
+   },
+   {
+    "id": "d",
+    "text": "17"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Work up from the base case: f(1) = 2, f(2) = 5, f(3) = 8, f(4) = 11, f(5) = 14, f(6) = 17."
+ },
+ {
+  "id": "gen-cpp-pass-by-b77cb126",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "void add(vector<int>& v) {\n    v.push_back(0);\n}\n\nint main() {\n    vector<int> v = {7, 8, 1};\n    add(v);\n    cout << v.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "vector<int>& passes a reference, so add() changes the caller's vector. 1 call add 1 element: size 4."
+ },
+ {
+  "id": "gen-cpp-neg-division-c554b9ca",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int x = -17, y = 2;\n    cout << x / y << \" \" << x % y;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "-8 1"
+   },
+   {
+    "id": "b",
+    "text": "-8 -1"
+   },
+   {
+    "id": "c",
+    "text": "-9 1"
+   },
+   {
+    "id": "d",
+    "text": "-9 -1"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Since C++11, integer division truncates towards zero: -17 / 2 ≈ -8.50 becomes -8. The remainder then has the sign of x: -17 − 2×(-8) = -1. Python rounds down instead and would print -9 1."
+ },
+ {
+  "id": "gen-cpp-increment-4a6a5111",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int i = 9;\n    int a = --i;\n    int b = i--;\n    cout << a << \" \" << b << \" \" << i;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "9 7 7"
+   },
+   {
+    "id": "b",
+    "text": "9 8 7"
+   },
+   {
+    "id": "c",
+    "text": "8 8 7"
+   },
+   {
+    "id": "d",
+    "text": "8 7 7"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Postfix (i++, i--) gives the old value and then changes i. Prefix (++i, --i) changes i first and gives the new value. So a = 8, b = 8, and i ends at 7."
+ },
+ {
+  "id": "gen-cpp-stack-queue-507112de",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    queue<int> q;\n    q.push(37);\n    q.push(18);\n    q.push(48);\n    q.pop();\n    q.pop();\n    q.push(40);\n    cout << q.front() << \" \" << q.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "40 3"
+   },
+   {
+    "id": "b",
+    "text": "40 2"
+   },
+   {
+    "id": "c",
+    "text": "48 2"
+   },
+   {
+    "id": "d",
+    "text": "48 3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "queue::pop() removes the oldest element: first in, first out. Afterwards the queue holds 48, 40 (front first), so front() is 48 and size() is 2."
+ },
+ {
+  "id": "gen-cpp-recursion-a7314d57",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int f(int n) {\n    if (n <= 1) return 1;\n    return 2 * f(n - 1);\n}\n\nint main() {\n    cout << f(4);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "16"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Work up from the base case: f(1) = 1, f(2) = 2, f(3) = 4, f(4) = 8."
+ },
+ {
+  "id": "gen-cpp-pass-by-15fd7995",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "void add(vector<int>& v) {\n    v.push_back(0);\n}\n\nint main() {\n    vector<int> v = {9, 8};\n    add(v);\n    add(v);\n    add(v);\n    cout << v.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "vector<int>& passes a reference, so add() changes the caller's vector. 3 calls add 3 elements: size 5."
+ },
+ {
+  "id": "gen-cpp-fib-b5c61b74",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int f(int n) {\n    if (n < 2) return n;\n    return f(n - 1) + f(n - 2);\n}\n\nint main() {\n    cout << f(8);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "22"
+   },
+   {
+    "id": "b",
+    "text": "34"
+   },
+   {
+    "id": "c",
+    "text": "13"
+   },
+   {
+    "id": "d",
+    "text": "21"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "f(0) = 0 and f(1) = 1, and every later value is the sum of the two before it: 0, 1, 1, 2, 3, 5, 8, 13, 21. So f(8) = 21."
+ },
+ {
+  "id": "gen-cpp-fib-calls-8aabe77a",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int calls = 0;\n\nint f(int n) {\n    calls++;\n    if (n < 2) return n;\n    return f(n - 1) + f(n - 2);\n}\n\nint main() {\n    f(7);\n    cout << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "128"
+   },
+   {
+    "id": "c",
+    "text": "13"
+   },
+   {
+    "id": "d",
+    "text": "41"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, 9, 15, 25, 41, so f(7) makes 41 calls. Memoisation would cut this to 8."
+ },
+ {
+  "id": "gen-cpp-nested-loops-97c3fbfa",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 4, count = 0;\n    for (int i = 1; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            count++;\n        }\n    }\n    cout << count;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "For i = 1…3 the inner loop runs 2 + 1 + 0 times, 3 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-cpp-binary-search-543dc905",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {10, 21, 28, 33, 35, 43, 47, 49, 55};\n    int t = 21, lo = 0, hi = a.size() - 1, steps = 0;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        steps++;\n        if (a[mid] == t) break;\n        if (a[mid] < t) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    cout << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "1"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It checks index 4 (35), then 1 (21), where it finds 21. That is 2 steps. lo + (hi − lo) / 2 is the overflow-safe way to write (lo + hi) / 2. For 9 items, binary search never needs more than ⌊log₂ 9⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-cpp-fib-6ff70295",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int f(int n) {\n    if (n < 2) return n;\n    return f(n - 1) + f(n - 2);\n}\n\nint main() {\n    cout << f(5);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "f(0) = 0 and f(1) = 1, and every later value is the sum of the two before it: 0, 1, 1, 2, 3, 5. So f(5) = 5."
+ },
+ {
+  "id": "gen-cpp-nested-loops-7af51fc3",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 5, count = 0;\n    for (int i = 1; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            count++;\n        }\n    }\n    cout << count;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "10"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "15"
+   },
+   {
+    "id": "d",
+    "text": "25"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "For i = 1…4 the inner loop runs 3 + 2 + 1 + 0 times, 6 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-cpp-binary-search-1d8bf9e1",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {5, 13, 14, 19, 21, 23, 27, 31, 37, 41, 43, 47, 59, 60};\n    int t = 31, lo = 0, hi = a.size() - 1, steps = 0;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        steps++;\n        if (a[mid] == t) break;\n        if (a[mid] < t) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    cout << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "It checks index 6 (27), then 10 (43), then 8 (37), then 7 (31), where it finds 31. That is 4 steps. lo + (hi − lo) / 2 is the overflow-safe way to write (lo + hi) / 2. For 14 items, binary search never needs more than ⌊log₂ 14⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-cpp-fib-253ebe92",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int f(int n) {\n    if (n < 2) return 1;\n    return f(n - 1) + f(n - 2);\n}\n\nint main() {\n    cout << f(10);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "55"
+   },
+   {
+    "id": "b",
+    "text": "144"
+   },
+   {
+    "id": "c",
+    "text": "89"
+   },
+   {
+    "id": "d",
+    "text": "90"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "f(0) = 1 and f(1) = 1, and every later value is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. So f(10) = 89."
+ },
+ {
+  "id": "gen-cpp-fib-calls-bae3577f",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int calls = 0;\n\nint f(int n) {\n    calls++;\n    if (n < 2) return n;\n    return f(n - 1) + f(n - 2);\n}\n\nint main() {\n    f(3);\n    cout << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "8"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, so f(3) makes 5 calls. Memoisation would cut this to 4."
+ },
+ {
+  "id": "gen-cpp-nested-loops-f854113b",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 8, count = 0;\n    for (int i = 1; i < n; i++) {\n        for (int j = 0; j < i; j++) {\n            count++;\n        }\n    }\n    cout << count;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "28"
+   },
+   {
+    "id": "b",
+    "text": "49"
+   },
+   {
+    "id": "c",
+    "text": "36"
+   },
+   {
+    "id": "d",
+    "text": "64"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "For i = 1…7 the inner loop runs 1 + 2 + 3 + 4 + 5 + 6 + 7 times, 28 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-cpp-binary-search-948bd5ea",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {2, 4, 10, 23, 34, 35, 51, 52, 53, 59};\n    int t = 56, lo = 0, hi = a.size() - 1, steps = 0;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        steps++;\n        if (a[mid] == t) break;\n        if (a[mid] < t) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    cout << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "10"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "It checks index 4 (34), then 7 (52), then 8 (53), then 9 (59), and then lo passes hi because 56 is not in the vector. That is 4 steps. lo + (hi − lo) / 2 is the overflow-safe way to write (lo + hi) / 2. For 10 items, binary search never needs more than ⌊log₂ 10⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-cpp-fib-46f9a440",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int f(int n) {\n    if (n < 2) return 1;\n    return f(n - 1) + f(n - 2);\n}\n\nint main() {\n    cout << f(6);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "21"
+   },
+   {
+    "id": "c",
+    "text": "13"
+   },
+   {
+    "id": "d",
+    "text": "14"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "f(0) = 1 and f(1) = 1, and every later value is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13. So f(6) = 13."
+ },
+ {
+  "id": "gen-cpp-nested-loops-524923e5",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 3, count = 0;\n    for (int i = 1; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            count++;\n        }\n    }\n    cout << count;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "For i = 1…2 the inner loop runs 1 + 0 times, 1 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-cpp-binary-search-160da307",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {3, 4, 6, 28, 36, 39, 40, 49};\n    int t = 45, lo = 0, hi = a.size() - 1, steps = 0;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        steps++;\n        if (a[mid] == t) break;\n        if (a[mid] < t) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    cout << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "8"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It checks index 3 (28), then 5 (39), then 6 (40), then 7 (49), and then lo passes hi because 45 is not in the vector. That is 4 steps. lo + (hi − lo) / 2 is the overflow-safe way to write (lo + hi) / 2. For 8 items, binary search never needs more than ⌊log₂ 8⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-cpp-fib-de4be7bd",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int f(int n) {\n    if (n < 2) return n;\n    return f(n - 1) + f(n - 2);\n}\n\nint main() {\n    cout << f(10);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "56"
+   },
+   {
+    "id": "b",
+    "text": "55"
+   },
+   {
+    "id": "c",
+    "text": "89"
+   },
+   {
+    "id": "d",
+    "text": "34"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "f(0) = 0 and f(1) = 1, and every later value is the sum of the two before it: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55. So f(10) = 55."
+ },
+ {
+  "id": "gen-cpp-fib-calls-5f151619",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int calls = 0;\n\nint f(int n) {\n    calls++;\n    if (n < 2) return n;\n    return f(n - 1) + f(n - 2);\n}\n\nint main() {\n    f(9);\n    cout << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "512"
+   },
+   {
+    "id": "b",
+    "text": "34"
+   },
+   {
+    "id": "c",
+    "text": "109"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, 9, 15, 25, 41, 67, 109, so f(9) makes 109 calls. Memoisation would cut this to 10."
+ },
+ {
+  "id": "gen-cpp-nested-loops-9fb88139",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 5, count = 0;\n    for (int i = 1; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            count++;\n        }\n    }\n    cout << count;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "20"
+   },
+   {
+    "id": "b",
+    "text": "25"
+   },
+   {
+    "id": "c",
+    "text": "15"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "For i = 1…4 the inner loop runs 5 + 5 + 5 + 5 times, 20 in total."
+ },
+ {
+  "id": "gen-cpp-binary-search-249e476e",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {1, 22, 25, 35, 39, 44, 48, 51, 58, 60};\n    int t = 42, lo = 0, hi = a.size() - 1, steps = 0;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        steps++;\n        if (a[mid] == t) break;\n        if (a[mid] < t) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    cout << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "It checks index 4 (39), then 7 (51), then 5 (44), and then lo passes hi because 42 is not in the vector. That is 3 steps. lo + (hi − lo) / 2 is the overflow-safe way to write (lo + hi) / 2. For 10 items, binary search never needs more than ⌊log₂ 10⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-cpp-nested-loops-3a9b6e68",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 4, count = 0;\n    for (int i = 1; i < n; i++) {\n        for (int j = 0; j < i; j++) {\n            count++;\n        }\n    }\n    cout << count;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "10"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "16"
+   },
+   {
+    "id": "d",
+    "text": "9"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "For i = 1…3 the inner loop runs 1 + 2 + 3 times, 6 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-cpp-binary-search-ca5446c4",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {2, 7, 11, 18, 22, 24, 26, 27, 29, 34, 39, 45, 46, 48, 50};\n    int t = 33, lo = 0, hi = a.size() - 1, steps = 0;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        steps++;\n        if (a[mid] == t) break;\n        if (a[mid] < t) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    cout << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "15"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "It checks index 7 (27), then 11 (45), then 9 (34), then 8 (29), and then lo passes hi because 33 is not in the vector. That is 4 steps. lo + (hi − lo) / 2 is the overflow-safe way to write (lo + hi) / 2. For 15 items, binary search never needs more than ⌊log₂ 15⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-cpp-fib-d5775afa",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int f(int n) {\n    if (n < 2) return 1;\n    return f(n - 1) + f(n - 2);\n}\n\nint main() {\n    cout << f(7);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "21"
+   },
+   {
+    "id": "b",
+    "text": "34"
+   },
+   {
+    "id": "c",
+    "text": "13"
+   },
+   {
+    "id": "d",
+    "text": "22"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "f(0) = 1 and f(1) = 1, and every later value is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13, 21. So f(7) = 21."
+ },
+ {
+  "id": "gen-cpp-fib-calls-3fd9eedf",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int calls = 0;\n\nint f(int n) {\n    calls++;\n    if (n < 2) return n;\n    return f(n - 1) + f(n - 2);\n}\n\nint main() {\n    f(5);\n    cout << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "32"
+   },
+   {
+    "id": "b",
+    "text": "15"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, 9, 15, so f(5) makes 15 calls. Memoisation would cut this to 6."
+ },
+ {
+  "id": "gen-cpp-nested-loops-33003e0f",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 4, count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = i; j < n; j++) {\n            count++;\n        }\n    }\n    cout << count;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "10"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "9"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "For i = 0…3 the inner loop runs 4 + 3 + 2 + 1 times, 10 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-cpp-binary-search-cfb7891b",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {9, 10, 31, 47, 49, 50, 53};\n    int t = 53, lo = 0, hi = a.size() - 1, steps = 0;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        steps++;\n        if (a[mid] == t) break;\n        if (a[mid] < t) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    cout << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "7"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It checks index 3 (47), then 5 (50), then 6 (53), where it finds 53. That is 3 steps. lo + (hi − lo) / 2 is the overflow-safe way to write (lo + hi) / 2. For 7 items, binary search never needs more than ⌊log₂ 7⌋ + 1 = 3."
+ },
+ {
+  "id": "gen-cpp-fib-032ae50c",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int f(int n) {\n    if (n < 2) return 1;\n    return f(n - 1) + f(n - 2);\n}\n\nint main() {\n    cout << f(12);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "377"
+   },
+   {
+    "id": "b",
+    "text": "144"
+   },
+   {
+    "id": "c",
+    "text": "234"
+   },
+   {
+    "id": "d",
+    "text": "233"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "f(0) = 1 and f(1) = 1, and every later value is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233. So f(12) = 233."
+ },
+ {
+  "id": "gen-cpp-fib-calls-9f0976e0",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int calls = 0;\n\nint f(int n) {\n    calls++;\n    if (n < 2) return n;\n    return f(n - 1) + f(n - 2);\n}\n\nint main() {\n    f(8);\n    cout << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "256"
+   },
+   {
+    "id": "b",
+    "text": "67"
+   },
+   {
+    "id": "c",
+    "text": "9"
+   },
+   {
+    "id": "d",
+    "text": "21"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, 9, 15, 25, 41, 67, so f(8) makes 67 calls. Memoisation would cut this to 9."
+ },
+ {
+  "id": "gen-cpp-binary-search-f0065c2d",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {2, 9, 18, 23, 34, 35, 36, 38, 40, 42, 45, 55};\n    int t = 9, lo = 0, hi = a.size() - 1, steps = 0;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        steps++;\n        if (a[mid] == t) break;\n        if (a[mid] < t) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    cout << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "It checks index 5 (35), then 2 (18), then 0 (2), then 1 (9), where it finds 9. That is 4 steps. lo + (hi − lo) / 2 is the overflow-safe way to write (lo + hi) / 2. For 12 items, binary search never needs more than ⌊log₂ 12⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-cpp-nested-loops-2ad68a4f",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 5, count = 0;\n    for (int i = 1; i < n; i++) {\n        for (int j = 0; j < i; j++) {\n            count++;\n        }\n    }\n    cout << count;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "25"
+   },
+   {
+    "id": "b",
+    "text": "16"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "15"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "For i = 1…4 the inner loop runs 1 + 2 + 3 + 4 times, 10 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-cpp-binary-search-b593fa97",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {3, 6, 10, 21, 22, 37, 41, 42, 43, 54, 60};\n    int t = 21, lo = 0, hi = a.size() - 1, steps = 0;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        steps++;\n        if (a[mid] == t) break;\n        if (a[mid] < t) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    cout << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "It checks index 5 (37), then 2 (10), then 3 (21), where it finds 21. That is 3 steps. lo + (hi − lo) / 2 is the overflow-safe way to write (lo + hi) / 2. For 11 items, binary search never needs more than ⌊log₂ 11⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-cpp-fib-calls-6c74539e",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int calls = 0;\n\nint f(int n) {\n    calls++;\n    if (n < 2) return n;\n    return f(n - 1) + f(n - 2);\n}\n\nint main() {\n    f(4);\n    cout << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Every f(n) with n ≥ 2 makes two more calls, so calls(n) = 1 + calls(n − 1) + calls(n − 2), with calls(0) = calls(1) = 1. That gives 1, 1, 3, 5, 9, so f(4) makes 9 calls. Memoisation would cut this to 5."
+ },
+ {
+  "id": "gen-cpp-nested-loops-002c7121",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 5, count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            count++;\n        }\n    }\n    cout << count;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "10"
+   },
+   {
+    "id": "b",
+    "text": "16"
+   },
+   {
+    "id": "c",
+    "text": "25"
+   },
+   {
+    "id": "d",
+    "text": "15"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "For i = 0…4 the inner loop runs 5 + 5 + 5 + 5 + 5 times, 25 in total."
+ },
+ {
+  "id": "gen-cpp-binary-search-34c83169",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {4, 8, 13, 17, 19, 23, 25, 27, 34, 36, 42, 43, 45, 46, 54};\n    int t = 39, lo = 0, hi = a.size() - 1, steps = 0;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        steps++;\n        if (a[mid] == t) break;\n        if (a[mid] < t) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    cout << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "15"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It checks index 7 (27), then 11 (43), then 9 (36), then 10 (42), and then lo passes hi because 39 is not in the vector. That is 4 steps. lo + (hi − lo) / 2 is the overflow-safe way to write (lo + hi) / 2. For 15 items, binary search never needs more than ⌊log₂ 15⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-cpp-nested-loops-ef9ed067",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 3, count = 0;\n    for (int i = 1; i < n; i++) {\n        for (int j = 0; j < i; j++) {\n            count++;\n        }\n    }\n    cout << count;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "9"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "For i = 1…2 the inner loop runs 1 + 2 times, 3 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-cpp-binary-search-d22998b2",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {7, 8, 9, 13, 28, 32, 38, 40, 47, 57};\n    int t = 38, lo = 0, hi = a.size() - 1, steps = 0;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        steps++;\n        if (a[mid] == t) break;\n        if (a[mid] < t) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    cout << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It checks index 4 (28), then 7 (40), then 5 (32), then 6 (38), where it finds 38. That is 4 steps. lo + (hi − lo) / 2 is the overflow-safe way to write (lo + hi) / 2. For 10 items, binary search never needs more than ⌊log₂ 10⌋ + 1 = 4."
+ },
+ {
+  "id": "gen-cpp-fib-8d8d1067",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int f(int n) {\n    if (n < 2) return 1;\n    return f(n - 1) + f(n - 2);\n}\n\nint main() {\n    cout << f(8);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "34"
+   },
+   {
+    "id": "b",
+    "text": "21"
+   },
+   {
+    "id": "c",
+    "text": "35"
+   },
+   {
+    "id": "d",
+    "text": "55"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "f(0) = 1 and f(1) = 1, and every later value is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13, 21, 34. So f(8) = 34."
+ },
+ {
+  "id": "gen-cpp-nested-loops-666995b0",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 7, count = 0;\n    for (int i = 1; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            count++;\n        }\n    }\n    cout << count;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "49"
+   },
+   {
+    "id": "b",
+    "text": "28"
+   },
+   {
+    "id": "c",
+    "text": "21"
+   },
+   {
+    "id": "d",
+    "text": "15"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "For i = 1…6 the inner loop runs 5 + 4 + 3 + 2 + 1 + 0 times, 15 in total. Triangular loops like this are still O(n²): about half of n × n."
+ },
+ {
+  "id": "gen-cpp-binary-search-e078df5d",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {16, 35, 36, 37, 42, 47, 51};\n    int t = 16, lo = 0, hi = a.size() - 1, steps = 0;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        steps++;\n        if (a[mid] == t) break;\n        if (a[mid] < t) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    cout << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "1"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It checks index 3 (37), then 1 (35), then 0 (16), where it finds 16. That is 3 steps. lo + (hi − lo) / 2 is the overflow-safe way to write (lo + hi) / 2. For 7 items, binary search never needs more than ⌊log₂ 7⌋ + 1 = 3."
+ },
+ {
+  "id": "gen-cpp-fib-b17c6706",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int f(int n) {\n    if (n < 2) return n;\n    return f(n - 1) + f(n - 2);\n}\n\nint main() {\n    cout << f(9);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "21"
+   },
+   {
+    "id": "b",
+    "text": "35"
+   },
+   {
+    "id": "c",
+    "text": "34"
+   },
+   {
+    "id": "d",
+    "text": "55"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "f(0) = 0 and f(1) = 1, and every later value is the sum of the two before it: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34. So f(9) = 34."
+ },
+ {
+  "id": "gen-cpp-nested-loops-a4bfa29f",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 3, count = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            count++;\n        }\n    }\n    cout << count;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "For i = 0…2 the inner loop runs 3 + 3 + 3 times, 9 in total."
+ },
+ {
+  "id": "gen-cpp-binary-search-6b42e594",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {15, 26, 42, 44, 47, 48, 55, 59};\n    int t = 32, lo = 0, hi = a.size() - 1, steps = 0;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        steps++;\n        if (a[mid] == t) break;\n        if (a[mid] < t) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    cout << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It checks index 3 (44), then 1 (26), then 2 (42), and then lo passes hi because 32 is not in the vector. That is 3 steps. lo + (hi − lo) / 2 is the overflow-safe way to write (lo + hi) / 2. For 8 items, binary search never needs more than ⌊log₂ 8⌋ + 1 = 4."
  }
 ]

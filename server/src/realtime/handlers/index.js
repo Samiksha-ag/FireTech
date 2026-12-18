@@ -7,6 +7,7 @@ import queueLeave from './queueLeave.js';
 import matchReady from './matchReady.js';
 import answerSubmit from './answerSubmit.js';
 import matchRejoin from './matchRejoin.js';
+import matchLeave from './matchLeave.js';
 
 /** Party and room events are registered when their phases land; until then they are simply ignored. */
 export const HANDLERS = Object.freeze({
@@ -15,4 +16,5 @@ export const HANDLERS = Object.freeze({
   [C.MATCH_READY]: matchReady,
   [C.ANSWER_SUBMIT]: answerSubmit,
   [C.MATCH_REJOIN]: matchRejoin,
+  [C.MATCH_LEAVE]: matchLeave,
 });

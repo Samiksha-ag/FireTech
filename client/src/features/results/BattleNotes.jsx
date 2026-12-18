@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import CodeBlock from '../../components/CodeBlock.jsx';
 
 /**
  * The learning half of the game: every question you faced, what you picked,
@@ -15,7 +16,7 @@ export default function BattleNotes({ notes }) {
   return (
     <section className="mt-6" aria-labelledby="notes-title">
       <div className="flex items-baseline justify-between">
-        <h2 id="notes-title" className="text-sm font-black uppercase tracking-widest">
+        <h2 id="notes-title" className="text-sm font-display font-bold uppercase tracking-widest">
           📘 Battle Notes
         </h2>
         <span className="font-mono text-sm tabular-nums text-muted">
@@ -53,11 +54,7 @@ export default function BattleNotes({ notes }) {
               </summary>
               <div className="border-t border-line px-3 pb-3 pt-2 text-sm">
                 <p className="font-semibold leading-snug">{n.question.prompt}</p>
-                {n.question.codeBlock && (
-                  <pre className="mt-2 max-h-48 overflow-auto border border-line bg-ink p-2.5 font-mono text-[12px] leading-relaxed">
-                    <code>{n.question.codeBlock}</code>
-                  </pre>
-                )}
+                {n.question.codeBlock && <CodeBlock code={n.question.codeBlock} language={n.question.language} compact className="mt-2" />}
                 <ul className="mt-2 space-y-1">
                   {[...n.question.options].sort((x, y) => (y.id === n.correctOptionId) - (x.id === n.correctOptionId)).map((o) => {
                     const isAnswer = o.id === n.correctOptionId;
@@ -68,7 +65,7 @@ export default function BattleNotes({ notes }) {
                         key={o.id}
                         className={`flex items-start gap-2 border px-2 py-1 ${isAnswer ? 'border-success/50 bg-success/10' : 'border-danger/50 bg-danger/10'}`}
                       >
-                        <span className={`shrink-0 text-[10px] font-black uppercase tracking-wider ${isAnswer ? 'text-success' : 'text-danger'}`}>
+                        <span className={`shrink-0 text-[10px] font-display font-bold uppercase tracking-wider ${isAnswer ? 'text-success' : 'text-danger'}`}>
                           {isAnswer ? (isPick ? '✓ You + answer' : '✓ Answer') : '✗ You'}
                         </span>
                         <span className="font-mono text-[13px]">{o.text}</span>
@@ -79,7 +76,7 @@ export default function BattleNotes({ notes }) {
                 </ul>
                 {n.explanation && (
                   <p className="mt-2 border-l-2 border-accent pl-2.5 text-fg/85">
-                    <span className="mr-1 text-[10px] font-black uppercase tracking-widest text-accent">Why</span>
+                    <span className="mr-1 text-[10px] font-display font-bold uppercase tracking-widest text-accent">Why</span>
                     {n.explanation}
                   </p>
                 )}

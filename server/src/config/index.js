@@ -10,7 +10,7 @@ const repoRoot = path.resolve(serverRoot, '..');
 
 /** Minimal .env reader (KEY=value lines, # comments). Real environment variables win. */
 export function readDotEnv(file) {
-  if (!existsSync(file)) return {};
+  if (!file || !existsSync(file)) return {};
   const out = {};
   for (const raw of readFileSync(file, 'utf8').split(/\r?\n/)) {
     const line = raw.trim();
@@ -24,7 +24,13 @@ export function readDotEnv(file) {
   return out;
 }
 
-export function loadConfig({ env = process.env, argv = process.argv, dotEnvFile = path.join(serverRoot, '.env') } = {}) {
+/** ENV_FILE picks another env file (say, on a server); ENV_FILE=none reads none at all. */
+function defaultDotEnvFile(env) {
+  if (env.ENV_FILE === 'none') return null;
+  return env.ENV_FILE ? path.resolve(env.ENV_FILE) : path.join(serverRoot, '.env');
+}
+
+export function loadConfig({ env = process.env, argv = process.argv, dotEnvFile = defaultDotEnvFile(env) } = {}) {
   const e = { ...readDotEnv(dotEnvFile), ...env };
   const production = e.NODE_ENV === 'production';
   const devAuth = argv.includes('--dev-auth');

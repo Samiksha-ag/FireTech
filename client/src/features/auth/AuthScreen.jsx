@@ -44,7 +44,7 @@ export default function AuthScreen({ onSignedIn, notice }) {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-5 py-8">
-      <h1 className="text-4xl font-black uppercase tracking-wider">
+      <h1 className="font-display text-5xl font-bold uppercase tracking-wider">
         Fire<span className="text-accent">Tech</span>
       </h1>
       <p className="mt-1 text-sm text-muted">Battle on code. Learn as you fight.</p>
@@ -63,7 +63,7 @@ export default function AuthScreen({ onSignedIn, notice }) {
               setMode(id);
               setError(null);
             }}
-            className={`clip-corner-sm border-2 py-2 text-sm font-bold uppercase tracking-wider ${mode === id ? 'border-accent bg-accent/10' : 'border-line bg-panel text-muted'}`}
+            className={`clip-corner-sm border-2 py-2 font-display text-base font-bold uppercase tracking-wider ${mode === id ? 'border-accent bg-accent/10' : 'border-line bg-panel text-muted'}`}
           >
             {label}
           </button>
@@ -105,7 +105,7 @@ export default function AuthScreen({ onSignedIn, notice }) {
         <button
           type="submit"
           disabled={!valid || busy}
-          className="clip-corner-sm w-full bg-accent py-3 font-black uppercase tracking-wider text-ink disabled:opacity-40"
+          className="clip-corner-sm w-full bg-accent py-3 font-display text-lg font-bold uppercase tracking-wider text-ink disabled:opacity-40"
         >
           {busy ? 'Please wait…' : signup ? 'Create account' : 'Sign in'}
         </button>
@@ -125,7 +125,7 @@ function Field({ id, label, hint, error, ...input }) {
   const describedBy = error?.trim() ? `${id}-error` : hint ? `${id}-hint` : undefined;
   return (
     <div>
-      <label htmlFor={id} className="text-xs font-bold uppercase tracking-widest text-muted">
+      <label htmlFor={id} className="text-xs font-semibold uppercase tracking-wider text-muted">
         {label}
       </label>
       <input
@@ -134,7 +134,7 @@ function Field({ id, label, hint, error, ...input }) {
         {...input}
         aria-invalid={Boolean(error)}
         aria-describedby={describedBy}
-        className={`mt-1.5 w-full border bg-ink px-3 py-2.5 font-mono outline-none focus:border-accent ${error ? 'border-danger' : 'border-line'}`}
+        className={`mt-1.5 w-full border bg-ink px-3 py-2.5 text-[15px] outline-none placeholder:text-muted/60 focus:border-accent ${error ? 'border-danger' : 'border-line'}`}
       />
       {error?.trim() ? (
         <p id={`${id}-error`} className="mt-1 text-xs text-danger">

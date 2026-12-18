@@ -30,7 +30,8 @@ export function createMatchPlayer({
     alive: true,
     placement: null,
     eliminatedRound: null,
-    eliminatedReason: null,
+    eliminatedReason: null, // hp | disconnect | left
+    left: false, // pressed Exit: gets no more match events and cannot rejoin
     connected: true,
     ready: isBot,
     disconnectedAt: null,

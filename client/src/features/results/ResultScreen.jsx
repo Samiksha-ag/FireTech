@@ -11,9 +11,9 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
   if (end.void) {
     return (
       <main className="mx-auto max-w-md px-4 pt-16 text-center">
-        <h1 className="text-3xl font-black uppercase tracking-wider">Match voided</h1>
+        <h1 className="text-3xl font-display font-bold uppercase tracking-wider">Match voided</h1>
         <p className="mt-2 text-muted">Everyone disconnected. No rating change.</p>
-        <button type="button" onClick={onHome} className="clip-corner mt-8 w-full bg-accent py-3 font-black uppercase text-ink">
+        <button type="button" onClick={onHome} className="clip-corner mt-8 w-full bg-accent py-3 font-display font-bold uppercase text-ink">
           Home
         </button>
       </main>
@@ -54,7 +54,7 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
             initial={reduce ? false : { scale: 1.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.25, duration: 0.3 }}
-            className="text-5xl font-black uppercase tracking-wider"
+            className="text-5xl font-display font-bold uppercase tracking-wider"
             style={won ? { color: c.primary, textShadow: `0 0 24px ${c.primary}88` } : undefined}
           >
             {won ? 'Champion' : `#${you.placement}`}
@@ -73,7 +73,7 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
           className="clip-corner-sm mt-3 border border-accent bg-accent/15 px-3 py-2 text-center"
           role="status"
         >
-          <span className="font-black uppercase tracking-widest text-accent">Level up! LV {levelNow}</span>
+          <span className="font-display font-bold uppercase tracking-widest text-accent">Level up! LV {levelNow}</span>
           {unlocked.map((u) => (
             <div key={u.id} className="text-sm">
               New character unlocked: <b style={{ color: u.primary }}>{u.name}</b>
@@ -88,7 +88,7 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
           <div className="mt-1 flex items-center gap-2">
             <RankBadge rating={you.ratingAfter} size={36} />
             <div className="min-w-0">
-              <div className="truncate text-sm font-black uppercase">{profile?.rank.label ?? '…'}</div>
+              <div className="truncate text-sm font-display font-bold uppercase">{profile?.rank.label ?? '…'}</div>
               <div className="font-mono text-xs text-muted">
                 {you.ratingAfter}{' '}
                 <span className={ratingDelta > 0 ? 'text-success' : ratingDelta < 0 ? 'text-danger' : ''}>
@@ -140,7 +140,7 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
         <button type="button" onClick={onHome} className="clip-corner-sm border border-line py-3 font-bold uppercase">
           Home
         </button>
-        <button type="button" onClick={onPlayAgain} className="clip-corner-sm bg-accent py-3 font-black uppercase text-ink">
+        <button type="button" onClick={onPlayAgain} className="clip-corner-sm bg-accent py-3 font-display font-bold uppercase text-ink">
           Play again
         </button>
       </div>

@@ -127,15 +127,25 @@ export class MongoPersistence {
       await session.withTransaction(async () => {
         await this.Match.create([{ _id: matchId, ...rest }], { session });
         if (summary.void) return;
+        // An update pipeline, so a leave penalty (negative xp) is clamped at zero in the same atomic write.
+        const add = (field, n) => ({ $add: [`$${field}`, n] });
         const ops = summary.players
           .filter((p) => !p.isBot)
           .map((p) => ({
             updateOne: {
               filter: { uid: p.uid },
-              update: {
-                $inc: { xp: p.xp, coins: p.coins, matchesPlayed: 1, wins: p.placement === 1 ? 1 : 0, rankedMatches: summary.rated ? 1 : 0 },
-                ...(summary.rated ? { $set: { rating: p.ratingAfter } } : {}),
-              },
+              update: [
+                {
+                  $set: {
+                    xp: { $max: [0, add('xp', p.xp)] },
+                    coins: add('coins', p.coins),
+                    matchesPlayed: add('matchesPlayed', 1),
+                    wins: add('wins', p.placement === 1 ? 1 : 0),
+                    rankedMatches: add('rankedMatches', summary.rated ? 1 : 0),
+                    ...(summary.rated ? { rating: { $literal: p.ratingAfter } } : {}),
+                  },
+                },
+              ],
             },
           }));
         if (ops.length) await this.User.bulkWrite(ops, { session });

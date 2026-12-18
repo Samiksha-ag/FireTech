@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { matchReducer, initialState } from '../src/realtime/matchReducer.js';
+import { matchReducer, initialState, leftMessage } from '../src/realtime/matchReducer.js';
 
 const me = { uid: '100000001', username: 'ana' };
 const run = (state, ...actions) => actions.reduce(matchReducer, state);
@@ -162,5 +162,29 @@ describe('match reducer', () => {
   test('queue status never pulls a player out of a live match', () => {
     const s = run(initialState(me), found, ev('queue:status', { position: 1, elapsedMs: 0, searchWidth: 100 }));
     assert.equal(s.screen, 'match');
+  });
+});
+
+describe('leaving a match', () => {
+  test('match:left takes you home with a toast that says what it cost', () => {
+    const s = run(initialState(me), found, ev('match:left', { matchId: 'm1', placement: 8, totalPlayers: 8, penalty: { xp: 50, rating: 20 } }));
+    assert.equal(s.screen, 'home');
+    assert.equal(s.match, null);
+    assert.equal(s.toast.message, 'You left the match and were placed #8. You lose 50 XP and 20 rating when it ends.');
+  });
+
+  test('no rating line when rating could not move, and no penalty once you were out', () => {
+    assert.equal(leftMessage({ placement: 5, penalty: { xp: 50, rating: 0 } }), 'You left the match and were placed #5. You lose 50 XP when it ends.');
+    assert.equal(leftMessage({ placement: 3, penalty: null }), 'You left the match. Your #3 finish still counts.');
+  });
+
+  test('a match:left for some other match is ignored', () => {
+    const s = run(initialState(me), found, ev('match:left', { matchId: 'old', placement: 2, penalty: null }));
+    assert.equal(s.screen, 'match');
+  });
+
+  test('the chosen language rides along from match:found', () => {
+    const s = run(initialState(me), ev('match:found', { ...found.payload, language: 'cpp' }));
+    assert.equal(s.match.language, 'cpp');
   });
 });

@@ -37,7 +37,7 @@ export function useMatchState(identity, { onAuthLost } = {}) {
           storedMatch.set(payload.matchId);
           socket.emit(C.MATCH_READY, { matchId: payload.matchId });
         }
-        if (type === S.MATCH_END) storedMatch.clear();
+        if (type === S.MATCH_END || type === S.MATCH_LEFT) storedMatch.clear();
         if (type === S.ERROR && ['MATCH_OVER', 'NOT_A_PARTICIPANT', 'GRACE_EXPIRED'].includes(payload.code)) storedMatch.clear();
         dispatch({ type, payload, receivedAt: at() });
       });
@@ -68,6 +68,11 @@ export function useMatchState(identity, { onAuthLost } = {}) {
         if (!match || !round || round.submitted) return;
         dispatch({ type: 'local:submit', payload: { optionId } });
         emit(C.ANSWER_SUBMIT, { matchId: match.matchId, roundIndex: round.roundIndex, optionId, clientSentAt: Date.now() });
+      },
+      /** Exit button. The server answers with match:left, which takes us home. */
+      leaveMatch() {
+        const { match } = stateRef.current;
+        if (match) emit(C.MATCH_LEAVE, { matchId: match.matchId });
       },
       goHome() {
         dispatch({ type: 'local:home' });

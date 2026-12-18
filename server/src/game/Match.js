@@ -15,6 +15,8 @@ import {
   RECONNECT_GRACE_MS,
   ANSWER_GRACE_MS,
   MODES,
+  LEAVE_XP_PENALTY,
+  LEAVE_RATING_PENALTY,
 } from '@firetech/shared/constants';
 import {
   SERVER_EVENTS as S,
@@ -81,6 +83,11 @@ export class Match {
 
   get hasBots() {
     return [...this.players.values()].some((p) => p.isBot);
+  }
+
+  /** Rating moves only in ranked matches between humans. */
+  get rated() {
+    return this.ranked && !this.hasBots;
   }
 
   /** Server-side question for a player, answer key included. Never send this to a client. */
@@ -177,7 +184,7 @@ export class Match {
   rejoinPlayer(uid, now) {
     const p = this.players.get(uid);
     if (!p || p.isBot) return [this.#error(uid, ERR.NOT_A_PARTICIPANT)];
-    if (!this.isLive()) return [this.#error(uid, ERR.MATCH_OVER)];
+    if (!this.isLive() || p.left) return [this.#error(uid, ERR.MATCH_OVER)];
     if (p.eliminatedReason === 'disconnect') return [this.#error(uid, ERR.GRACE_EXPIRED)];
 
     p.connected = true;
@@ -190,6 +197,37 @@ export class Match {
     if (this.phase === PHASES.LOBBY && this.#allHumansReady()) {
       events.push(...this.#startCountdown(now, COUNTDOWN_MS));
     }
+    return events;
+  }
+
+  /**
+   * The player pressed Exit. Still alive: knocked out on the spot, placed last
+   * among the players still in, and penalised when the match ends (see #finish).
+   * Already knocked out: just stops spectating, no penalty. Either way they get
+   * no further events from this match and cannot rejoin it.
+   */
+  leave(uid, now) {
+    const p = this.players.get(uid);
+    if (!p || p.isBot) return [this.#error(uid, ERR.NOT_A_PARTICIPANT)];
+    if (!this.isLive() || p.left) return [this.#error(uid, ERR.MATCH_OVER)];
+
+    const penalised = p.alive;
+    p.left = true;
+    p.connected = false;
+    p.disconnectedAt = null;
+    const events = penalised ? this.#eliminate([p], 'left') : [];
+    events.push(
+      event(S.MATCH_LEFT, toPlayer(uid), {
+        matchId: this.id,
+        placement: p.placement,
+        totalPlayers: this.players.size,
+        penalty: penalised ? { xp: LEAVE_XP_PENALTY, rating: this.rated ? LEAVE_RATING_PENALTY : 0 } : null,
+      }),
+    );
+    // The leaver may have been the last one the lobby or the round was waiting for.
+    if (this.phase === PHASES.LOBBY && this.#allHumansReady()) events.push(...this.#startCountdown(now, COUNTDOWN_MS));
+    else if (this.phase === PHASES.ROUND_ACTIVE && this.#allAliveAnswered()) events.push(...this.#resolveRound(now));
+    else events.push(this.#snapshotEvent());
     return events;
   }
 
@@ -315,12 +353,17 @@ export class Match {
     return [...this.players.values()].filter((p) => !p.isBot);
   }
 
+  /** Humans still following the match: everyone who hasn't pressed Exit. */
+  #watchers() {
+    return this.#humans().filter((p) => !p.left);
+  }
+
   #alive() {
     return [...this.players.values()].filter((p) => p.alive);
   }
 
   #allHumansReady() {
-    return this.#humans().every((p) => p.ready);
+    return this.#humans().every((p) => p.ready || p.left);
   }
 
   #allAliveAnswered() {
@@ -473,7 +516,7 @@ export class Match {
     const eliminated = dead.map((p) => p.uid);
 
     const events = [];
-    for (const p of this.#humans()) {
+    for (const p of this.#watchers()) {
       const payload = { roundIndex: this.roundIndex, players, eliminated };
       const outcome = outcomes.get(p.uid);
       if (outcome) {
@@ -523,21 +566,25 @@ export class Match {
       });
 
     const all = [...this.players.values()];
-    const rated = this.ranked && !this.hasBots;
+    const rated = this.rated;
     const deltas = rated
       ? ratingDeltas(all.map(({ uid, rating, placement, rankedMatches }) => ({ uid, rating, placement, rankedMatches })))
       : new Map();
 
     const results = all
       .map((p) => {
+        const quit = p.eliminatedReason === 'left'; // left while still alive
         const xp = p.isBot
           ? 0
-          : xpForMatch({
-              correct: p.correctCount,
-              placement: p.placement,
-              vsBots: this.hasBots,
-              inMatchWindow: this.inMatchWindow,
-            });
+          : quit
+            ? -LEAVE_XP_PENALTY
+            : xpForMatch({
+                correct: p.correctCount,
+                placement: p.placement,
+                vsBots: this.hasBots,
+                inMatchWindow: this.inMatchWindow,
+              });
+        const ratingDelta = (deltas.get(p.uid) ?? 0) - (quit && rated ? LEAVE_RATING_PENALTY : 0);
         return {
           uid: p.uid,
           isBot: p.isBot,
@@ -547,9 +594,10 @@ export class Match {
           correct: p.correctCount,
           avgLatencyMs: average(p.latencies),
           ratingBefore: p.rating,
-          ratingAfter: p.rating + (deltas.get(p.uid) ?? 0),
+          ratingAfter: p.rating + ratingDelta,
           xp,
-          coins: p.isBot ? 0 : coinsForMatch({ xp, placement: p.placement }),
+          coins: p.isBot || quit ? 0 : coinsForMatch({ xp, placement: p.placement }),
+          left: p.left,
         };
       })
       .sort((a, b) => a.placement - b.placement);
@@ -562,9 +610,9 @@ export class Match {
       score: r.score,
       hp: r.hpLeft,
     }));
-    const ratingChanges = Object.fromEntries(deltas);
+    const ratingChanges = Object.fromEntries(results.filter((r) => deltas.has(r.uid)).map((r) => [r.uid, r.ratingAfter - r.ratingBefore]));
 
-    const events = this.#humans().map((p) => {
+    const events = this.#watchers().map((p) => {
       const r = results.find((x) => x.uid === p.uid);
       return event(S.MATCH_END, toPlayer(p.uid), {
         void: false,

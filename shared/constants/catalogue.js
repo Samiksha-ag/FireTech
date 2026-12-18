@@ -14,6 +14,22 @@ export const ARENAS = Object.freeze([
   { id: 'mixed-tech', name: 'Mixed Tech Arena', phase: 4 },
 ]);
 
+/**
+ * Programming languages a code question can be written in. An arena offers a
+ * language picker once its question bank has enough of that language (see
+ * QuestionBank.languages); language-free questions (concept MCQs) go to everyone.
+ */
+export const LANGUAGES = Object.freeze([
+  { id: 'python', name: 'Python' },
+  { id: 'javascript', name: 'JavaScript' },
+  { id: 'cpp', name: 'C++' },
+  { id: 'java', name: 'Java' },
+]);
+
+export function languageName(id) {
+  return LANGUAGES.find((l) => l.id === id)?.name ?? id;
+}
+
 export const QUESTION_FORMATS = Object.freeze([
   'mcq',
   'output-prediction',

@@ -29,6 +29,11 @@ export class MatchRegistry {
     return this.#matchByPlayer.get(uid) ?? null;
   }
 
+  /** The player left the match early: they may queue for another while it plays on. */
+  release(uid, matchId) {
+    if (this.#matchByPlayer.get(uid) === matchId) this.#matchByPlayer.delete(uid);
+  }
+
   remove(matchId) {
     const match = this.#matches.get(matchId);
     if (!match) return;

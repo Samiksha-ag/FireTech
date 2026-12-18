@@ -25,10 +25,12 @@ function validateQuestion(q) {
  * @param {string[]} a.playerIds    every participant, bots included
  * @param {object}   a.format       from matchFormatFor()
  * @param {Object<string, Iterable<string>>} [a.recentlySeen] question ids each player saw in the last 30 days
+ * @param {Object<string, string>} [a.languages] uid → chosen language. That player gets code
+ *   questions in that language plus language-free ones; no entry means the whole pool.
  * @param {() => number} a.rng
  * @returns {{ rounds: object[], questions: Object<string, object> }}
  */
-export function buildRoundPlan({ pool, playerIds, format, recentlySeen = {}, rng }) {
+export function buildRoundPlan({ pool, playerIds, format, recentlySeen = {}, languages = {}, rng }) {
   if (!playerIds?.length) throw new TypeError('buildRoundPlan needs at least one player');
   pool.forEach(validateQuestion);
 
@@ -55,10 +57,12 @@ export function buildRoundPlan({ pool, playerIds, format, recentlySeen = {}, rng
     for (const uid of playerIds) {
       const used = usedByPlayer.get(uid);
       const seen = seenByPlayer.get(uid);
+      const lang = languages[uid];
+      const own = lang ? candidates.filter((q) => q.language == null || q.language === lang) : candidates;
       let best = null;
       let bestPenalty = Infinity;
       let ties = 0;
-      for (const q of candidates) {
+      for (const q of own.length ? own : candidates) {
         const penalty =
           (used.has(q.id) ? PENALTY_USED_IN_MATCH : 0) +
           (seen.has(q.id) ? PENALTY_SEEN_RECENTLY : 0) +

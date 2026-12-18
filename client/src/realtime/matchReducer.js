@@ -6,6 +6,13 @@
 // once, so the client never needs its own clock to be right.
 import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
 
+/** What leaving cost, in one sentence for the toast. */
+export function leftMessage({ placement, penalty }) {
+  if (!penalty) return `You left the match. Your #${placement} finish still counts.`;
+  const loss = [`${penalty.xp} XP`, penalty.rating ? `${penalty.rating} rating` : null].filter(Boolean).join(' and ');
+  return `You left the match and were placed #${placement}. You lose ${loss} when it ends.`;
+}
+
 const LEAVE_MATCH_ERRORS = new Set([ERR.MATCH_OVER, ERR.NOT_A_PARTICIPANT, ERR.GRACE_EXPIRED]);
 
 export function initialState(me) {
@@ -15,7 +22,7 @@ export function initialState(me) {
     screen: 'home', // home | queue | match | end
     lastQueue: null,
     queue: null, // { position, elapsedMs, searchWidth, receivedAt }
-    match: null, // { matchId, mode, arena, difficulty, ranked, phase, phaseEndsAt (local) }
+    match: null, // { matchId, mode, arena, difficulty, ranked, language, phase, phaseEndsAt (local) }
     players: [],
     round: null, // { roundIndex, totalRounds, difficulty, damage, question, deadlineAt (local), windowMs, selected, submitted, acked }
     reveal: null, // round:result payload
@@ -93,6 +100,7 @@ export function matchReducer(state, action) {
           arena: payload.arena,
           difficulty: payload.difficulty,
           ranked: payload.ranked,
+          language: payload.language ?? null,
           phase: 'LOBBY',
           phaseEndsAt: null,
         },
@@ -191,6 +199,7 @@ export function matchReducer(state, action) {
           arena: payload.arena,
           difficulty: payload.difficulty,
           ranked: payload.ranked,
+          language: state.match?.matchId === payload.matchId ? state.match.language : null,
           phase: payload.phase,
           phaseEndsAt: payload.phaseEndsAt ? toLocal(payload.phaseEndsAt, payload.serverNow, receivedAt) : null,
         },
@@ -215,6 +224,21 @@ export function matchReducer(state, action) {
 
     case S.MATCH_END:
       return { ...state, screen: 'end', end: payload, round: null };
+
+    case S.MATCH_LEFT:
+      if (state.match?.matchId !== payload.matchId) return state;
+      return {
+        ...state,
+        screen: 'home',
+        match: null,
+        players: [],
+        round: null,
+        reveal: null,
+        end: null,
+        feed: [],
+        notes: [],
+        toast: { code: 'LEFT', message: leftMessage(payload), at: receivedAt },
+      };
 
     case 'local:home':
       return { ...state, screen: 'home', match: null, players: [], round: null, reveal: null, end: null, feed: [], notes: [] };

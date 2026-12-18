@@ -148,4 +148,25 @@ describe('match persistence', () => {
     assert.equal(view.rating, 1228);
     assert.ok(view.level.level >= 1);
   });
+
+  test('a leave penalty takes XP off, but never below zero', async () => {
+    await db.users.create(user(12)); // a brand-new player with 0 XP
+    await db.persistence.saveMatchSummary(
+      summary('m-leave', {
+        ranked: false,
+        rated: false,
+        players: [
+          { uid: '100000010', isBot: false, placement: 8, xp: -50, coins: 0, left: true },
+          { uid: '100000012', isBot: false, placement: 7, xp: -50, coins: 0, left: true },
+        ],
+      }),
+    );
+    const veteran = await db.users.findProfile('100000010');
+    assert.equal(veteran.xp, 850, '900 − 50');
+    assert.equal(veteran.matchesPlayed, 3, 'm-1, m-2 and this one; the void m-3 does not count');
+    const rookie = await db.users.findProfile('100000012');
+    assert.equal(rookie.xp, 0, 'clamped at zero, not −50');
+    assert.equal(rookie.coins, 0);
+    assert.equal(rookie.rating, 1200, 'casual: rating untouched');
+  });
 });

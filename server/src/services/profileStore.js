@@ -75,7 +75,7 @@ export class ProfileStore {
       if (r.isBot) continue;
       const p = this.#profiles.get(r.uid);
       if (!p) continue;
-      p.xp += r.xp;
+      p.xp = Math.max(0, p.xp + r.xp); // a leave penalty never takes XP below zero
       p.level = levelForXp(p.xp);
       p.coins += r.coins;
       p.matchesPlayed += 1;

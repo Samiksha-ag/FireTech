@@ -77,3 +77,29 @@ test('bots replay recorded performances when they exist, and fall back to questi
     assert.ok(p.latencyMs >= 1200 && p.latencyMs <= plan.rounds[i + 1].windowMs);
   }
 });
+
+test('each player gets code in their own language, plus language-free questions', () => {
+  const pool = makePool(10).flatMap((q) => [
+    { ...q, id: `${q.id}-py`, language: 'python' },
+    { ...q, id: `${q.id}-cpp`, language: 'cpp' },
+    { ...q, id: `${q.id}-mcq` }, // no language: a concept question, fine for everyone
+  ]);
+  const plan = buildRoundPlan({
+    pool,
+    playerIds: ['py', 'cpp', 'any'],
+    format: matchFormatFor('medium'),
+    languages: { py: 'python', cpp: 'cpp' },
+    rng: mulberry32(9),
+  });
+  const langsOf = (uid) => new Set(plan.rounds.map((r) => plan.questions[r.assignments[uid].questionId].language ?? null));
+  assert.ok([...langsOf('py')].every((l) => l === 'python' || l === null));
+  assert.ok([...langsOf('cpp')].every((l) => l === 'cpp' || l === null));
+  assert.ok(langsOf('cpp').has('cpp'));
+  assert.ok(langsOf('any').size >= 2, 'no language chosen: the whole pool');
+});
+
+test('a language with no questions at a difficulty falls back to the whole pool instead of failing', () => {
+  const pool = makePool(6).map((q) => ({ ...q, language: q.difficulty === 'hard' ? 'python' : 'cpp' }));
+  const plan = buildRoundPlan({ pool, playerIds: ['a'], format: matchFormatFor('hard'), languages: { a: 'cpp' }, rng: mulberry32(3) });
+  assert.equal(plan.rounds.length, 12);
+});

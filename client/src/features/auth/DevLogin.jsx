@@ -9,7 +9,7 @@ export default function DevLogin({ onSignIn, onBack }) {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-5">
-      <h1 className="text-4xl font-black uppercase tracking-wider">
+      <h1 className="font-display text-5xl font-bold uppercase tracking-wider">
         Fire<span className="text-accent">Tech</span>
       </h1>
       <p className="mt-1 text-sm text-muted">Play. Compete. Learn. Dominate.</p>
@@ -31,7 +31,7 @@ export default function DevLogin({ onSignIn, onBack }) {
           value={name}
           onChange={(e) => setName(e.target.value.trim())}
           maxLength={20}
-          className="mt-2 w-full border border-line bg-ink px-3 py-2.5 font-mono outline-none focus:border-accent"
+          className="mt-2 w-full border border-line bg-ink px-3 py-2.5 text-[15px] outline-none focus:border-accent"
           placeholder="e.g. code_ninja"
         />
         <p className={`mt-2 text-xs ${name && !valid ? 'text-danger' : 'text-muted'}`}>
@@ -40,7 +40,7 @@ export default function DevLogin({ onSignIn, onBack }) {
         <button
           type="submit"
           disabled={!valid}
-          className="clip-corner-sm mt-4 w-full bg-accent py-3 font-black uppercase tracking-wider text-ink disabled:opacity-40"
+          className="clip-corner-sm mt-4 w-full bg-accent py-3 font-display font-bold uppercase tracking-wider text-ink disabled:opacity-40"
         >
           Enter
         </button>

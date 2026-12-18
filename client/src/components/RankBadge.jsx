@@ -66,7 +66,7 @@ export default function RankBadge({ rating, size = 40, showLabel = false, classN
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
       {badge}
-      <span className="text-sm font-black uppercase tracking-wider" style={{ color: light }}>
+      <span className="text-sm font-display font-bold uppercase tracking-wider" style={{ color: light }}>
         {rank.label}
       </span>
     </span>
