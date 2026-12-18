@@ -7,7 +7,7 @@
 // One process owns all live state (PRD), so the cache can't go stale.
 import { DEFAULT_CHARACTER_ID, rankProgress, levelProgress } from '@firetech/shared/constants';
 import { levelForXp } from '../game/rating.js';
-import { NEW_PROFILE } from '../repos/memory.js';
+import { NEW_PROFILE, BOARD_FIELD, onBoard, byBoard } from '../repos/memory.js';
 
 export class ProfileStore {
   #profiles = new Map();
@@ -68,6 +68,42 @@ export class ProfileStore {
       for (const stored of await this.#repo.findProfiles(missing)) out.set(stored.uid, publicCard(stored));
     }
     return out;
+  }
+
+  /**
+   * Top players on a board. The repository has everyone with an account; the
+   * cache has fresher numbers for players online now, and dev players who exist
+   * only here. Both are merged, cache winning.
+   */
+  async leaderboard(board, limit) {
+    const byUid = new Map();
+    if (this.#repo?.top) for (const p of await this.#repo.top(board, limit)) byUid.set(p.uid, p);
+    for (const p of this.#profiles.values()) byUid.set(p.uid, p);
+    return [...byUid.values()]
+      .filter(onBoard(board))
+      .sort(byBoard(board))
+      .slice(0, limit)
+      .map((p, i) => ({ position: i + 1, ...publicCard(p), xp: p.xp }));
+  }
+
+  /** Where an online player stands on a board: their row if listed, else a count. Null if not on that board. */
+  async standing(board, uid, listed) {
+    const row = listed.find((e) => e.uid === uid);
+    if (row) return row;
+    const p = this.#profiles.get(uid);
+    if (!p || !onBoard(board)(p)) return null;
+    const value = p[BOARD_FIELD[board]];
+    const ahead = this.#repo?.countAbove
+      ? await this.#repo.countAbove(board, value)
+      : [...this.#profiles.values()].filter((q) => onBoard(board)(q) && q[BOARD_FIELD[board]] > value).length;
+    return { position: ahead + 1, ...publicCard(p), xp: p.xp };
+  }
+
+  /** Another player's public profile: their card plus match stats. Null if there is no such player. */
+  async publicProfile(uid) {
+    const p = this.#profiles.get(uid) ?? (this.#repo ? await this.#repo.findProfile(uid) : null);
+    if (!p) return null;
+    return { ...publicCard(p), xp: p.xp, matchesPlayed: p.matchesPlayed ?? 0, wins: p.wins ?? 0, rankedMatches: p.rankedMatches ?? 0 };
   }
 
   /** What the player sees about themselves. Never includes block lists or internal fields. */

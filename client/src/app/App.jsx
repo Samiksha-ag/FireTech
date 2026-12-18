@@ -5,6 +5,9 @@ import HomeScreen from '../features/home/HomeScreen.jsx';
 import ArenaScreen from '../features/arena/ArenaScreen.jsx';
 import ResultScreen from '../features/results/ResultScreen.jsx';
 import FriendsDock from '../features/friends/FriendsPanel.jsx';
+import PartyInvite from '../features/party/PartyInvite.jsx';
+import LeaderboardScreen from '../features/leaderboard/LeaderboardScreen.jsx';
+import ProfileModal from '../features/leaderboard/ProfileModal.jsx';
 import { useMatchState } from '../realtime/useMatchState.js';
 import { loadIdentity, clearIdentity } from '../lib/identity.js';
 import { resume, signOut } from '../lib/session.js';
@@ -61,10 +64,22 @@ function Splash() {
 function Game({ identity, onSignOut, onAuthLost }) {
   const { state, actions } = useMatchState(identity, { onAuthLost });
   const { screen } = state;
+  // Pages beside the main flow. A search or a match always takes over.
+  const [page, setPage] = useState('home');
+  const onPage = page !== 'home' && screen === 'home';
 
   return (
     <>
-      {(screen === 'home' || screen === 'queue') && (
+      {onPage && page === 'leaderboard' && (
+        <LeaderboardScreen
+          me={state.me}
+          leaderboards={state.leaderboards}
+          onLoad={actions.getLeaderboard}
+          onOpenProfile={actions.openProfile}
+          onBack={() => setPage('home')}
+        />
+      )}
+      {!onPage && (screen === 'home' || screen === 'queue') && (
         <HomeScreen
           me={state.me}
           profile={state.profile}
@@ -72,6 +87,9 @@ function Game({ identity, onSignOut, onAuthLost }) {
           screen={screen}
           queue={state.queue}
           lastQueue={state.lastQueue}
+          party={state.party}
+          onLeaveParty={actions.leaveParty}
+          onOpenLeaderboard={() => setPage('leaderboard')}
           onQueue={actions.joinQueue}
           onLeaveQueue={actions.leaveQueue}
           onSignOut={onSignOut}
@@ -92,12 +110,16 @@ function Game({ identity, onSignOut, onAuthLost }) {
           onHome={actions.goHome}
           onPlayAgain={() => {
             actions.goHome();
-            if (state.lastQueue) actions.joinQueue(state.lastQueue);
+            // In a party only the leader starts the search; the others follow automatically.
+            const follower = state.party && state.party.leader !== state.me.uid;
+            if (state.lastQueue && !follower) actions.joinQueue(state.lastQueue);
           }}
         />
       )}
       {/* Friends live beside the lobby and the results, never over a round in play. */}
-      {screen !== 'match' && <FriendsDock me={state.me} friends={state.friends} search={state.friendSearch} actions={actions} />}
+      {screen !== 'match' && <FriendsDock me={state.me} friends={state.friends} search={state.friendSearch} party={state.party} actions={actions} />}
+      {screen !== 'match' && <PartyInvite invites={state.partyInvites} onRespond={actions.respondParty} />}
+      {screen !== 'match' && <ProfileModal view={state.profileView} me={state.me} friends={state.friends} actions={actions} />}
       <Toast toast={state.toast} onClear={actions.clearToast} />
     </>
   );

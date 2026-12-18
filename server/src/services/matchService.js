@@ -42,6 +42,7 @@ export class MatchService {
    * @param {number[]} [a.writeRetryDelaysMs] waits between attempts when a database write fails
    * @param {(ms: number) => Promise<void>} [a.sleep]
    * @param {(uid: string) => void} [a.onPresence] a player entered or left a match (friends see it)
+   * @param {(uid: string) => { leader: string, members: string[] } | null} [a.partyOf] the player's party
    */
   constructor({
     clock,
@@ -55,8 +56,9 @@ export class MatchService {
     writeRetryDelaysMs = WRITE_RETRY_DELAYS_MS,
     sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
     onPresence = () => {},
+    partyOf = () => null,
   }) {
-    Object.assign(this, { clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig, writeRetryDelaysMs, sleep, onPresence });
+    Object.assign(this, { clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig, writeRetryDelaysMs, sleep, onPresence, partyOf });
   }
 
   // ------------------------------------------------------------ lifecycle
@@ -108,15 +110,23 @@ export class MatchService {
     return this.matchIdFor(identity.uid);
   }
 
-  joinQueue(uid, { mode, arena, ranked, partyId, characterId, language = null }) {
-    if (mode !== MODES.SOLO || partyId) return ERR.MODE_UNAVAILABLE;
+  /** Queues the player, or their whole party if they lead one (one indivisible ticket). */
+  joinQueue(uid, { mode, arena, ranked, characterId, language = null }) {
+    if (mode !== MODES.SOLO) return ERR.MODE_UNAVAILABLE;
+    const party = this.partyOf(uid);
+    if (party && party.leader !== uid) return ERR.PARTY_LEADER_ONLY;
+    const members = (party?.members ?? [uid]).map((m) => this.profiles.get(m)).filter(Boolean);
     const profile = this.profiles.get(uid);
-    const tier = tierForLevel(profile.level).id; // the level decides the questions, not a menu
+    // The level decides the questions, not a menu. In a party the newest player
+    // sets the tier, so nobody meets questions beyond their own path.
+    const tier = tierForLevel(Math.min(...members.map((m) => m.level))).id;
     if (!this.questionBank.supports(arena, tier)) return ERR.ARENA_UNAVAILABLE;
     if (language && !this.questionBank.languages(arena).includes(language)) return ERR.LANGUAGE_UNAVAILABLE;
-    if (this.matchIdFor(uid)) return ERR.ALREADY_IN_MATCH;
-    if (this.#queued.has(uid)) return ERR.ALREADY_QUEUED;
-    if (ranked && profile.level < RANKED_MIN_LEVEL) return ERR.LEVEL_TOO_LOW;
+    for (const m of members) {
+      if (this.matchIdFor(m.uid)) return m.uid === uid ? ERR.ALREADY_IN_MATCH : ERR.PLAYER_BUSY;
+      if (this.#queued.has(m.uid)) return m.uid === uid ? ERR.ALREADY_QUEUED : ERR.PLAYER_BUSY;
+    }
+    if (ranked && members.some((m) => m.level < RANKED_MIN_LEVEL)) return ERR.LEVEL_TOO_LOW;
     if (characterId) {
       if (characterById(characterId).unlockLevel > profile.level) return ERR.CHARACTER_LOCKED;
       this.profiles.setCharacter(uid, characterId);
@@ -137,20 +147,38 @@ export class MatchService {
     const { queue } = this.#queues.get(key);
     const ticket = createTicket({
       id: randomUUID(),
-      members: [{ uid, rating: profile.rating, blocked: profile.blocked }],
+      members: members.map((m) => ({ uid: m.uid, rating: m.rating, blocked: m.blocked })),
       joinedAt: now,
     });
     queue.enqueue(ticket);
-    this.#queued.set(uid, { key, ticketId: ticket.id });
-    this.out.toUser(uid, S.QUEUE_STATUS, queue.status(ticket.id, now));
+    const status = queue.status(ticket.id, now);
+    for (const m of members) {
+      this.#queued.set(m.uid, { key, ticketId: ticket.id });
+      this.out.toUser(m.uid, S.QUEUE_STATUS, status); // party members' screens switch to "Searching" too
+    }
     return null;
   }
 
+  /** The player cancelled. A party searches as one, so everyone else in it is told. */
   leaveQueue(uid) {
+    return this.#cancel(uid, { tellSelf: false });
+  }
+
+  /** The search ended for a reason other than the player's own Cancel (their party changed): tell everyone. */
+  cancelSearch(uid) {
+    return this.#cancel(uid, { tellSelf: true });
+  }
+
+  #cancel(uid, { tellSelf }) {
     const entry = this.#queued.get(uid);
     if (!entry) return ERR.NOT_QUEUED;
     this.#queues.get(entry.key).queue.removePlayer(uid);
-    this.#queued.delete(uid);
+    const by = this.profiles.get(uid)?.username ?? null;
+    for (const [m, e] of this.#queued) {
+      if (e.ticketId !== entry.ticketId) continue;
+      this.#queued.delete(m);
+      if (m !== uid || tellSelf) this.out.toUser(m, S.QUEUE_CANCELLED, { by: tellSelf ? null : by });
+    }
     return null;
   }
 
@@ -275,6 +303,9 @@ export class MatchService {
     // `difficulty` on a match is the format key: here the learning tier id.
     const match = this.#registry.add(new Match({ id: randomUUID(), mode, arena, difficulty: tier, ranked, players, plan }));
 
+    // Who came in together, so the line-up can mark each party.
+    const partyOf = {};
+    for (const t of tickets) if (t.members.length > 1) for (const m of t.members) partyOf[m.uid] = t.members.map((x) => x.uid);
     const roster = players.map((p) => ({
       uid: p.uid,
       username: p.username,
@@ -292,6 +323,7 @@ export class MatchService {
         difficulty: tier,
         ranked,
         language,
+        party: partyOf[h.uid] ?? [],
         players: roster,
         botFlags: roster.map((p) => p.isBot),
       });

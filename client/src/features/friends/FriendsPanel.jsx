@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { rankFor, PRESENCE } from '@firetech/shared/constants';
+import { rankFor, PRESENCE, MAX_PARTY_SIZE } from '@firetech/shared/constants';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 
@@ -23,7 +23,7 @@ export function sortFriends(list) {
  * The friends section: a fixed column on the right of wide screens, and a
  * button that opens the same panel as a drawer on phones and narrow windows.
  */
-export default function FriendsDock({ me, friends, search, actions }) {
+export default function FriendsDock({ me, friends, search, party, actions }) {
   const [open, setOpen] = useState(false);
   const online = friends?.friends.filter((f) => f.status !== PRESENCE.OFFLINE).length ?? 0;
   const requests = friends?.incoming.length ?? 0;
@@ -38,7 +38,7 @@ export default function FriendsDock({ me, friends, search, actions }) {
   return (
     <>
       <aside className="fixed inset-y-0 right-0 hidden w-80 border-l border-line bg-panel xl:flex xl:flex-col" aria-label="Friends">
-        <FriendsPanel me={me} friends={friends} search={search} actions={actions} />
+        <FriendsPanel me={me} friends={friends} search={search} party={party} actions={actions} />
       </aside>
 
       <button
@@ -69,7 +69,7 @@ export default function FriendsDock({ me, friends, search, actions }) {
               exit={{ x: '100%' }}
               transition={{ type: 'tween', duration: 0.2 }}
             >
-              <FriendsPanel me={me} friends={friends} search={search} actions={actions} onClose={() => setOpen(false)} />
+              <FriendsPanel me={me} friends={friends} search={search} party={party} actions={actions} onClose={() => setOpen(false)} />
             </motion.aside>
           </motion.div>
         )}
@@ -78,7 +78,7 @@ export default function FriendsDock({ me, friends, search, actions }) {
   );
 }
 
-export function FriendsPanel({ me, friends, search, actions, onClose }) {
+export function FriendsPanel({ me, friends, search, party, actions, onClose }) {
   const [tab, setTab] = useState('friends');
   const underlineId = useId(); // the column and the drawer are both mounted: each needs its own underline
   const list = sortFriends(friends?.friends ?? []);
@@ -125,7 +125,7 @@ export function FriendsPanel({ me, friends, search, actions, onClose }) {
         {!friends ? (
           <p className="p-3 text-sm text-muted">Loading…</p>
         ) : tab === 'friends' ? (
-          <FriendList list={list} onRemove={actions.removeFriend} onAdd={() => setTab('add')} />
+          <FriendList list={list} me={me} party={party} actions={actions} onAdd={() => setTab('add')} />
         ) : tab === 'requests' ? (
           <Requests incoming={incoming} outgoing={outgoing} actions={actions} />
         ) : (
@@ -136,15 +136,27 @@ export function FriendsPanel({ me, friends, search, actions, onClose }) {
   );
 }
 
-function PlayerLine({ player, children, sub }) {
+function PlayerLine({ player, children, sub, onOpen }) {
   return (
     <li className="clip-corner-sm flex items-center gap-2.5 border border-line bg-panel-2 p-2">
-      <div className="overflow-hidden border border-line">
+      <button
+        type="button"
+        onClick={() => onOpen?.(player.uid)}
+        disabled={!onOpen}
+        className="overflow-hidden border border-line disabled:cursor-default"
+        aria-label={`View ${player.username}'s profile`}
+      >
         <CharacterAvatar characterId={player.characterId} size={40} />
-      </div>
+      </button>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
-          <span className="truncate font-bold">{player.username}</span>
+          {onOpen ? (
+            <button type="button" onClick={() => onOpen(player.uid)} className="truncate font-bold hover:text-accent">
+              {player.username}
+            </button>
+          ) : (
+            <span className="truncate font-bold">{player.username}</span>
+          )}
           <span className="clip-corner-sm shrink-0 bg-accent/15 px-1 font-mono text-[10px] font-bold text-accent">LV {player.level}</span>
         </div>
         <div className="flex items-center gap-1.5 text-[11px]">
@@ -158,7 +170,17 @@ function PlayerLine({ player, children, sub }) {
   );
 }
 
-function FriendList({ list, onRemove, onAdd }) {
+/** Online friends can be invited by the party leader (or by anyone not in a party yet). */
+function inviteState(friend, me, party) {
+  if (party?.members.some((m) => m.uid === friend.uid)) return 'member';
+  if (party?.invited.includes(friend.uid)) return 'invited';
+  if (friend.status !== PRESENCE.ONLINE) return null;
+  if (party && (party.leader !== me.uid || party.members.length >= MAX_PARTY_SIZE)) return null;
+  return 'can';
+}
+
+function FriendList({ list, me, party, actions, onAdd }) {
+  const onRemove = actions.removeFriend;
   const [confirming, setConfirming] = useState(null);
   if (!list.length) {
     return (
@@ -178,6 +200,7 @@ function FriendList({ list, onRemove, onAdd }) {
           <PlayerLine
             key={f.uid}
             player={f}
+            onOpen={actions.openProfile}
             sub={
               <span className={`ml-auto flex items-center gap-1 ${s.text}`}>
                 <span aria-hidden className={`size-1.5 rounded-full ${s.dot}`} />
@@ -185,6 +208,18 @@ function FriendList({ list, onRemove, onAdd }) {
               </span>
             }
           >
+            {inviteState(f, me, party) === 'can' && confirming !== f.uid && (
+              <button
+                type="button"
+                onClick={() => actions.inviteToParty(f.uid)}
+                className="clip-corner-sm border border-success px-2 py-1 font-display text-[11px] font-bold uppercase text-success hover:bg-success/10"
+                aria-label={`Invite ${f.username} to your party`}
+              >
+                Invite
+              </button>
+            )}
+            {inviteState(f, me, party) === 'invited' && <span className="text-[11px] text-muted">Invited</span>}
+            {inviteState(f, me, party) === 'member' && <span className="text-[11px] text-success">In party</span>}
             {confirming === f.uid ? (
               <span className="flex flex-col gap-1">
                 <button type="button" onClick={() => onRemove(f.uid)} className="bg-danger px-2 py-0.5 text-[11px] font-bold text-white">

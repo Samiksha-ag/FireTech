@@ -226,3 +226,56 @@ describe('friends', () => {
     assert.equal(s.toast.code, 'RATE_LIMITED');
   });
 });
+
+describe('party', () => {
+  const me = { uid: '100000001', username: 'me' };
+  const view = { id: 'p1', leader: '100000002', members: [{ uid: '100000002', username: 'lead' }, { uid: '100000001', username: 'me' }], invited: [] };
+
+  test('an invite gets a local expiry, and joining that party clears it', () => {
+    let s = matchReducer(initialState(me), { type: S.PARTY_INVITED, payload: { partyId: 'p1', from: { uid: '100000002', username: 'lead' }, size: 1, expiresInMs: 60_000 }, receivedAt: 1_000 });
+    assert.equal(s.partyInvites[0].expiresAt, 61_000);
+    s = matchReducer(s, { type: S.PARTY_UPDATE, payload: { party: view } });
+    assert.deepEqual(s.partyInvites, []);
+    assert.equal(s.party.leader, '100000002');
+  });
+
+  test('a cancelled party search goes home with a reason', () => {
+    let s = matchReducer(initialState(me), { type: S.QUEUE_STATUS, payload: { position: 1, elapsedMs: 0, searchWidth: 100 }, receivedAt: 1 });
+    assert.equal(s.screen, 'queue');
+    s = matchReducer(s, { type: S.QUEUE_CANCELLED, payload: { by: 'lead' }, receivedAt: 2 });
+    assert.equal(s.screen, 'home');
+    assert.equal(s.toast.message, 'lead cancelled the search.');
+  });
+});
+
+describe('sounds', () => {
+  test('each event maps to the sound it deserves', async () => {
+    const { soundFor } = await import('../src/lib/sound.js');
+    const me = '100000001';
+    assert.equal(soundFor('round:result', { you: { correct: true } }, me), 'correct');
+    assert.equal(soundFor('round:result', { you: { correct: false } }, me), 'wrong');
+    assert.equal(soundFor('round:result', {}, me), null, 'spectators hear nothing');
+    assert.equal(soundFor('player:eliminated', { uid: me }, me), 'eliminated');
+    assert.equal(soundFor('player:eliminated', { uid: 'bot-1' }, me), 'knockout');
+    assert.equal(soundFor('match:end', { you: { placement: 1 } }, me), 'victory');
+    assert.equal(soundFor('match:end', { you: { placement: 3 } }, me), 'matchEnd');
+    assert.equal(soundFor('friends:update', { friends: [] }, me), null);
+    assert.equal(soundFor('friends:update', { notice: { kind: 'request', username: 'x' } }, me), 'notify');
+    assert.equal(soundFor('answer:ack', {}, me), null);
+  });
+});
+
+describe('leaderboards and profiles', () => {
+  const me = { uid: '100000001', username: 'me' };
+  test('boards are kept per board; a profile answer for another uid is ignored', () => {
+    let s = matchReducer(initialState(me), { type: S.LEADERBOARD, payload: { board: 'level', entries: [{ uid: 'x', position: 1 }], you: null } });
+    s = matchReducer(s, { type: S.LEADERBOARD, payload: { board: 'rank', entries: [], you: null } });
+    assert.equal(s.leaderboards.level.entries.length, 1);
+    assert.deepEqual(s.leaderboards.rank.entries, []);
+    s = matchReducer(s, { type: 'local:openProfile', payload: { uid: '100000009' } });
+    s = matchReducer(s, { type: S.PROFILE_VIEW, payload: { uid: '100000008', player: { uid: '100000008' } } });
+    assert.equal(s.profileView.pending, true);
+    s = matchReducer(s, { type: S.PROFILE_VIEW, payload: { uid: '100000009', player: { uid: '100000009', username: 'z' } } });
+    assert.equal(s.profileView.player.username, 'z');
+  });
+});

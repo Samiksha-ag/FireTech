@@ -205,3 +205,20 @@ describe('friends', () => {
     assert.deepEqual(cards.get('100000041'), { uid: '100000041', username: 'player_41', characterId: 'kernel', level: 0, rating: 1200 });
   });
 });
+
+describe('leaderboards', () => {
+  test('top and countAbove use the stored numbers; the rank board needs a ranked match', async () => {
+    for (const [n, xp, rating, rankedMatches] of [[61, 900, 1300, 3], [62, 400, 1350, 0], [63, 50, 1250, 1]]) {
+      await db.users.create(user(n));
+      await db.models.User.updateOne({ uid: user(n).uid }, { $set: { xp, rating, rankedMatches } });
+    }
+    const level = await db.users.top('level', 3);
+    assert.deepEqual(level.map((p) => p.uid).slice(0, 1), ['100000061']);
+    assert.ok(level.every((p, i) => i === 0 || level[i - 1].xp >= p.xp));
+    assert.equal(await db.users.countAbove('level', 400) >= 1, true);
+    const rank = await db.users.top('rank', 10);
+    assert.ok(!rank.some((p) => p.uid === '100000062'), 'no ranked match: not on the rank board');
+    assert.equal(rank.find((p) => p.uid === '100000061').rating, 1300);
+    assert.equal(await db.users.countAbove('rank', 1260), rank.filter((p) => p.rating > 1260).length);
+  });
+});

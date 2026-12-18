@@ -35,6 +35,11 @@ export class FriendService {
     return this.inMatch(uid) ? PRESENCE.IN_MATCH : PRESENCE.ONLINE;
   }
 
+  /** From the in-memory set: answers only while `uid` is online, which is when it is asked. */
+  areFriends(uid, other) {
+    return Boolean(this.#friendsOf.get(uid)?.has(other));
+  }
+
   // ----------------------------------------------------------- lifecycle
 
   /** A socket opened. The first one marks the player online. */

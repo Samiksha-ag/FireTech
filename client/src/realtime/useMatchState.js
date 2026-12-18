@@ -5,6 +5,7 @@ import { CLIENT_EVENTS as C, SERVER_EVENTS as S } from '@firetech/shared/events'
 import { createSocket } from './socket.js';
 import { matchReducer, initialState } from './matchReducer.js';
 import { storedMatch } from '../lib/identity.js';
+import { play, soundFor } from '../lib/sound.js';
 
 export function useMatchState(identity, { onAuthLost } = {}) {
   const [state, dispatch] = useReducer(matchReducer, identity, initialState);
@@ -40,6 +41,8 @@ export function useMatchState(identity, { onAuthLost } = {}) {
         if (type === S.MATCH_END || type === S.MATCH_LEFT) storedMatch.clear();
         if (type === S.ERROR && ['MATCH_OVER', 'NOT_A_PARTICIPANT', 'GRACE_EXPIRED'].includes(payload.code)) storedMatch.clear();
         dispatch({ type, payload, receivedAt: at() });
+        const sound = soundFor(type, payload, identity.uid);
+        if (sound) play(sound);
       });
     }
 
@@ -67,6 +70,7 @@ export function useMatchState(identity, { onAuthLost } = {}) {
         const { match, round } = stateRef.current;
         if (!match || !round || round.submitted) return;
         dispatch({ type: 'local:submit', payload: { optionId } });
+        play('lockIn');
         emit(C.ANSWER_SUBMIT, { matchId: match.matchId, roundIndex: round.roundIndex, optionId, clientSentAt: Date.now() });
       },
       /** Exit button. The server answers with match:left, which takes us home. */
@@ -95,6 +99,26 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       },
       removeFriend(uid) {
         emit(C.FRIEND_REMOVE, { uid });
+      },
+      inviteToParty(uid) {
+        emit(C.PARTY_INVITE, { uid });
+      },
+      respondParty(partyId, accept) {
+        dispatch({ type: 'local:partyAnswered', payload: { partyId } });
+        emit(C.PARTY_RESPOND, { partyId, accept });
+      },
+      leaveParty() {
+        emit(C.PARTY_LEAVE, {});
+      },
+      getLeaderboard(board) {
+        emit(C.LEADERBOARD_GET, { board });
+      },
+      openProfile(uid) {
+        dispatch({ type: 'local:openProfile', payload: { uid } });
+        emit(C.PROFILE_GET, { uid });
+      },
+      closeProfile() {
+        dispatch({ type: 'local:closeProfile' });
       },
     };
   }, []);

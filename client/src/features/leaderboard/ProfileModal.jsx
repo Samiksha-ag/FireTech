@@ -1,0 +1,86 @@
+import { useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { characterById, rankFor } from '@firetech/shared/constants';
+import CharacterAvatar from '../../components/CharacterAvatar.jsx';
+import RankBadge from '../../components/RankBadge.jsx';
+import { RelationButton } from '../friends/FriendsPanel.jsx';
+import { relationIn } from '../../realtime/matchReducer.js';
+
+/** Another player's public profile, from the leaderboard or the friends list. */
+export default function ProfileModal({ view, me, friends, actions }) {
+  useEffect(() => {
+    if (!view) return undefined;
+    const onKey = (e) => e.key === 'Escape' && actions.closeProfile();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [view, actions]);
+
+  const p = view?.player;
+  const c = p ? characterById(p.characterId) : null;
+  const winRate = p?.matchesPlayed ? Math.round((p.wins / p.matchesPlayed) * 100) : 0;
+
+  return (
+    <AnimatePresence>
+      {view && (
+        <motion.div className="fixed inset-0 z-50 grid place-items-center p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <button type="button" aria-label="Close profile" className="absolute inset-0 bg-ink/75" onClick={actions.closeProfile} />
+          <motion.section
+            role="dialog"
+            aria-modal="true"
+            aria-label="Player profile"
+            initial={{ scale: 0.95, y: 10 }}
+            animate={{ scale: 1, y: 0 }}
+            className="clip-corner relative w-full max-w-sm overflow-hidden border border-line bg-panel"
+            style={c ? { background: `linear-gradient(160deg, ${c.secondary}66, transparent 50%), var(--color-panel)` } : undefined}
+          >
+            <button type="button" onClick={actions.closeProfile} className="absolute right-2 top-1 z-10 px-2 text-xl text-muted hover:text-fg" aria-label="Close profile">
+              ×
+            </button>
+            {view.pending ? (
+              <p className="p-8 text-center text-sm text-muted">Loading…</p>
+            ) : !p ? (
+              <p className="p-8 text-center text-sm text-muted">That player could not be found.</p>
+            ) : (
+              <div className="p-5">
+                <div className="flex items-center gap-4">
+                  <div className="overflow-hidden border-2" style={{ borderColor: c.primary }}>
+                    <CharacterAvatar characterId={p.characterId} size={96} />
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="truncate font-display text-2xl font-bold uppercase tracking-wide">{p.username}</h2>
+                    <div className="font-mono text-[11px] text-muted">UID {p.uid}</div>
+                    <div className="mt-1 text-xs" style={{ color: c.primary }}>
+                      {c.name} · <span className="text-muted">{c.title}</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-4 flex items-center gap-3">
+                  <span className="clip-corner-sm bg-accent px-2 py-0.5 font-mono text-sm font-black text-ink">LV {p.level}</span>
+                  <RankBadge rating={p.rating} size={30} />
+                  <span className="font-display font-bold uppercase tracking-wider">{rankFor(p.rating).label}</span>
+                  <span className="ml-auto font-mono text-sm text-muted">{p.rating}</span>
+                </div>
+                <dl className="mt-4 grid grid-cols-4 gap-2 text-center">
+                  {[
+                    ['Matches', p.matchesPlayed],
+                    ['Wins', p.wins],
+                    ['Win rate', `${winRate}%`],
+                    ['XP', p.xp],
+                  ].map(([label, value]) => (
+                    <div key={label} className="clip-corner-sm border border-line bg-panel-2 py-2">
+                      <dt className="text-[9px] font-bold uppercase tracking-widest text-muted">{label}</dt>
+                      <dd className="font-mono text-sm font-bold tabular-nums">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-4 flex justify-end">
+                  <RelationButton player={{ ...p, relation: relationIn(friends, p.uid, me.uid) }} actions={actions} />
+                </div>
+              </div>
+            )}
+          </motion.section>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

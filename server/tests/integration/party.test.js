@@ -1,0 +1,160 @@
+import { test, describe, beforeEach, afterEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { xpForLevel, PARTY_INVITE_TTL_MS } from '@firetech/shared/constants';
+import { CLIENT_EVENTS as C, SERVER_EVENTS as S } from '@firetech/shared/events';
+import { startHarness } from './harness.js';
+
+let h;
+beforeEach(async () => {
+  h = await startHarness();
+});
+afterEach(async () => {
+  await h.stop();
+});
+
+async function online(uid, name) {
+  const p = await h.player(uid, name);
+  await p.inbox.waitFor(S.FRIENDS_UPDATE);
+  return p;
+}
+
+async function befriend(a, b) {
+  a.socket.emit(C.FRIEND_REQUEST, { uid: b.uid });
+  await b.inbox.waitFor(S.FRIENDS_UPDATE, (v) => v.incoming.length > 0);
+  b.socket.emit(C.FRIEND_RESPOND, { uid: a.uid, accept: true });
+  await a.inbox.waitFor(S.FRIENDS_UPDATE, (v) => v.friends.some((f) => f.uid === b.uid));
+  await b.inbox.waitFor(S.FRIENDS_UPDATE, (v) => v.friends.some((f) => f.uid === a.uid));
+}
+
+/** a invites b, b accepts; resolves once both see the party with both in it. */
+async function party(a, b) {
+  a.socket.emit(C.PARTY_INVITE, { uid: b.uid });
+  const invite = await b.inbox.waitFor(S.PARTY_INVITED);
+  b.socket.emit(C.PARTY_RESPOND, { partyId: invite.partyId, accept: true });
+  const has = (v) => v.party?.members.some((m) => m.uid === b.uid);
+  await a.inbox.waitFor(S.PARTY_UPDATE, has);
+  return b.inbox.waitFor(S.PARTY_UPDATE, has);
+}
+
+describe('parties', () => {
+  test('invite → accept: both see the party, the inviter leads', async () => {
+    const a = await online('100000401', 'leader_a');
+    const b = await online('100000402', 'member_b');
+    await befriend(a, b);
+    a.socket.emit(C.PARTY_INVITE, { uid: b.uid });
+    const pending = await a.inbox.waitFor(S.PARTY_UPDATE);
+    assert.deepEqual(pending.party.invited, [b.uid]);
+    const invite = await b.inbox.waitFor(S.PARTY_INVITED);
+    assert.equal(invite.from.username, 'leader_a');
+    b.socket.emit(C.PARTY_RESPOND, { partyId: invite.partyId, accept: true });
+    const view = (await b.inbox.waitFor(S.PARTY_UPDATE)).party;
+    assert.equal(view.leader, a.uid);
+    assert.deepEqual(view.members.map((m) => m.username), ['leader_a', 'member_b']);
+    assert.deepEqual(view.invited, []);
+  });
+
+  test('only online friends can be invited', async () => {
+    const a = await online('100000403', 'asker');
+    const stranger = await online('100000404', 'stranger');
+    a.socket.emit(C.PARTY_INVITE, { uid: stranger.uid });
+    assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'NOT_FRIENDS');
+    await befriend(a, stranger);
+    stranger.socket.disconnect();
+    await a.inbox.waitFor(S.FRIEND_PRESENCE, (e) => e.status === 'offline');
+    a.socket.emit(C.PARTY_INVITE, { uid: stranger.uid });
+    assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'PLAYER_OFFLINE');
+  });
+
+  test('an invite lapses after a minute', async () => {
+    const a = await online('100000405', 'slowpoke_a');
+    const b = await online('100000406', 'slowpoke_b');
+    await befriend(a, b);
+    a.socket.emit(C.PARTY_INVITE, { uid: b.uid });
+    const invite = await b.inbox.waitFor(S.PARTY_INVITED);
+    h.clock.advance(PARTY_INVITE_TTL_MS + 1);
+    b.socket.emit(C.PARTY_RESPOND, { partyId: invite.partyId, accept: true });
+    assert.equal((await b.inbox.waitFor(S.ERROR)).code, 'INVITE_EXPIRED');
+  });
+
+  test('the leader queues the whole party into one match; members cannot start it', async () => {
+    const a = await online('100000407', 'squad_a');
+    const b = await online('100000408', 'squad_b');
+    await befriend(a, b);
+    await party(a, b);
+    b.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', language: 'python' });
+    assert.equal((await b.inbox.waitFor(S.ERROR)).code, 'PARTY_LEADER_ONLY');
+
+    a.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', language: 'python' });
+    await a.inbox.waitFor(S.QUEUE_STATUS);
+    await b.inbox.waitFor(S.QUEUE_STATUS); // the member's screen switches to searching too
+    h.clock.advance(21_000); // two humans waiting: bots fill after 20 s
+    h.app.service.tickQueues();
+    const [fa, fb] = await Promise.all([a.inbox.waitFor(S.MATCH_FOUND), b.inbox.waitFor(S.MATCH_FOUND)]);
+    assert.equal(fa.matchId, fb.matchId);
+    assert.deepEqual([...fa.party].sort(), [a.uid, b.uid]);
+  });
+
+  test('the newest player in the party sets the tier', async () => {
+    const vet = await online('100000409', 'vet_lead');
+    const rookie = await online('100000410', 'rookie');
+    h.profiles.applyMatchSummary({ void: false, rated: false, players: [{ uid: vet.uid, isBot: false, xp: xpForLevel(12), coins: 0, placement: 2 }] });
+    await befriend(vet, rookie);
+    await party(vet, rookie);
+    vet.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa' });
+    await vet.inbox.waitFor(S.QUEUE_STATUS);
+    h.clock.advance(21_000);
+    h.app.service.tickQueues();
+    assert.equal((await vet.inbox.waitFor(S.MATCH_FOUND)).difficulty, 'starter');
+  });
+
+  test('cancelling, or a member leaving, stops the search for everyone', async () => {
+    const a = await online('100000411', 'cancel_a');
+    const b = await online('100000412', 'cancel_b');
+    await befriend(a, b);
+    await party(a, b);
+    a.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa' });
+    await b.inbox.waitFor(S.QUEUE_STATUS);
+    b.socket.emit(C.QUEUE_LEAVE, {});
+    assert.equal((await a.inbox.waitFor(S.QUEUE_CANCELLED)).by, 'cancel_b');
+
+    a.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa' });
+    await b.inbox.waitFor(S.QUEUE_STATUS);
+    b.socket.emit(C.PARTY_LEAVE, {});
+    await a.inbox.waitFor(S.QUEUE_CANCELLED);
+    await b.inbox.waitFor(S.QUEUE_CANCELLED);
+    assert.equal((await b.inbox.waitFor(S.PARTY_UPDATE, (v) => v.party === null)).party, null);
+    assert.equal((await a.inbox.waitFor(S.PARTY_UPDATE, (v) => v.party === null)).party, null, 'a party of one disbands');
+  });
+
+  test('when the leader goes offline the next member leads', async () => {
+    const a = await online('100000413', 'lead_gone');
+    const b = await online('100000414', 'heir_b');
+    const c = await online('100000415', 'third_c');
+    await befriend(a, b);
+    await befriend(a, c);
+    await party(a, b);
+    await party(a, c);
+    a.socket.disconnect();
+    const view = await b.inbox.waitFor(S.PARTY_UPDATE, (v) => v.party?.members.length === 2 && !v.party.members.some((m) => m.uid === a.uid));
+    assert.equal(view.party.leader, b.uid);
+  });
+
+  test('the party stays together after a match', async () => {
+    const a = await online('100000416', 'stay_a');
+    const b = await online('100000417', 'stay_b');
+    await befriend(a, b);
+    await party(a, b);
+    a.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa' });
+    await a.inbox.waitFor(S.QUEUE_STATUS);
+    h.clock.advance(21_000);
+    h.app.service.tickQueues();
+    const found = await a.inbox.waitFor(S.MATCH_FOUND);
+    await b.inbox.waitFor(S.MATCH_FOUND);
+    for (const p of [a, b]) p.socket.emit(C.MATCH_LEAVE, { matchId: found.matchId });
+    await a.inbox.waitFor(S.MATCH_LEFT);
+    await b.inbox.waitFor(S.MATCH_LEFT);
+    assert.deepEqual(h.app.parties.of(b.uid)?.members.sort(), [a.uid, b.uid].sort());
+    a.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa' });
+    await b.inbox.waitFor(S.QUEUE_STATUS); // straight back in, together
+  });
+});

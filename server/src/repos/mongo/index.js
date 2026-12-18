@@ -2,7 +2,7 @@
 // services/persistence.js, backed by Mongoose.
 import mongoose from 'mongoose';
 import { bindModels } from './models.js';
-import { DuplicateKeyError, PROFILE_FIELDS, pairKey, friendView } from '../memory.js';
+import { DuplicateKeyError, PROFILE_FIELDS, pairKey, friendView, BOARD_FIELD } from '../memory.js';
 
 const PROFILE_PROJECTION = ['uid', 'username', ...PROFILE_FIELDS].join(' ');
 
@@ -71,6 +71,19 @@ export class MongoUserRepo {
 
   async setCharacter(uid, characterId) {
     await this.User.updateOne({ uid }, { $set: { characterId } });
+  }
+
+  async top(board, limit) {
+    const field = BOARD_FIELD[board];
+    const filter = board === 'rank' ? { rankedMatches: { $gt: 0 } } : {};
+    const docs = await this.User.find(filter, PROFILE_PROJECTION).sort({ [field]: -1, matchesPlayed: 1, uid: 1 }).limit(limit).lean();
+    return docs.map(({ _id, ...doc }) => doc);
+  }
+
+  async countAbove(board, value) {
+    const field = BOARD_FIELD[board];
+    const filter = board === 'rank' ? { rankedMatches: { $gt: 0 } } : {};
+    return this.User.countDocuments({ ...filter, [field]: { $gt: value } });
   }
 }
 

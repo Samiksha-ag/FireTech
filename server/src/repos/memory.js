@@ -7,6 +7,8 @@
 //   findProfile(uid): Promise<StoredProfile | null>
 //   findProfiles(uids): Promise<StoredProfile[]>        // unknown uids are skipped
 //   setCharacter(uid, characterId): Promise<void>
+//   top(board, limit): Promise<StoredProfile[]>          // board 'level': by xp; 'rank': by rating, ranked players only
+//   countAbove(board, value): Promise<number>            // players strictly ahead of `value` on that board
 // }
 // interface FriendRepo {                                 // one link per pair of players
 //   list(uid): Promise<{ uid, status: 'friends' | 'incoming' | 'outgoing', since: Date }[]>
@@ -75,7 +77,24 @@ export class MemoryUserRepo {
     const u = this.#byUid.get(uid);
     if (u) u.characterId = characterId;
   }
+
+  async top(board, limit) {
+    return [...this.#byUid.values()].filter(onBoard(board)).sort(byBoard(board)).slice(0, limit).map(pick);
+  }
+
+  async countAbove(board, value) {
+    const field = BOARD_FIELD[board];
+    return [...this.#byUid.values()].filter((u) => onBoard(board)(u) && u[field] > value).length;
+  }
 }
+
+/** The profile field each leaderboard sorts by. */
+export const BOARD_FIELD = Object.freeze({ level: 'xp', rank: 'rating' });
+/** Who appears on a board: everyone for level; only players with a ranked match for rank. */
+export const onBoard = (board) => (p) => (board === 'rank' ? p.rankedMatches > 0 : true);
+/** Highest first; ties go to whoever has played less (got there faster), then by uid so the order is stable. */
+export const byBoard = (board) => (a, b) =>
+  b[BOARD_FIELD[board]] - a[BOARD_FIELD[board]] || a.matchesPlayed - b.matchesPlayed || (a.uid < b.uid ? -1 : 1);
 
 /** Both orders of a pair map to one key, so a pair can never have two links. */
 export const pairKey = (a, b) => (a < b ? `${a}:${b}` : `${b}:${a}`);

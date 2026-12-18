@@ -35,6 +35,10 @@ export function initialState(me) {
     notes: [], // Battle Notes: every question you answered this match, with the answer and why
     friends: null, // friends:update — { friends: [{ uid, username, characterId, level, rating, status }], incoming, outgoing }
     friendSearch: null, // { uid, pending } while searching, then { uid, player | null }
+    party: null, // party:update — { id, leader, members: [{ uid, username, characterId, level }], invited: [uid] }
+    partyInvites: [], // party:invited, newest last — { partyId, from, size, expiresAt (local) }
+    leaderboards: {}, // board → { entries, you }
+    profileView: null, // { uid, pending } while loading, then { uid, player | null }
   };
 }
 
@@ -106,6 +110,33 @@ export function matchReducer(state, action) {
     case S.FRIEND_PRESENCE:
       if (!state.friends) return state;
       return { ...state, friends: { ...state.friends, friends: updatePlayer(state.friends.friends, payload.uid, { status: payload.status }) } };
+    // -------------------------------------------------------- leaderboards
+    case S.LEADERBOARD:
+      return { ...state, leaderboards: { ...state.leaderboards, [payload.board]: { entries: payload.entries, you: payload.you } } };
+    case 'local:openProfile':
+      return { ...state, profileView: { uid: payload.uid, pending: true } };
+    case 'local:closeProfile':
+      return { ...state, profileView: null };
+    case S.PROFILE_VIEW:
+      if (state.profileView?.uid !== payload.uid) return state;
+      return { ...state, profileView: { uid: payload.uid, player: payload.player } };
+
+    // -------------------------------------------------------------- party
+    case S.PARTY_UPDATE:
+      return { ...state, party: payload.party, partyInvites: payload.party ? state.partyInvites.filter((i) => i.partyId !== payload.party.id) : state.partyInvites };
+    case S.PARTY_INVITED: {
+      const { expiresInMs, ...rest } = payload;
+      const invite = { ...rest, expiresAt: receivedAt + expiresInMs };
+      return { ...state, partyInvites: [...state.partyInvites.filter((i) => i.partyId !== payload.partyId), invite] };
+    }
+    case 'local:partyAnswered':
+      return { ...state, partyInvites: state.partyInvites.filter((i) => i.partyId !== payload.partyId) };
+    case S.QUEUE_CANCELLED: {
+      if (state.screen !== 'queue') return state;
+      const message = payload.by ? `${payload.by} cancelled the search.` : 'Your party changed, so the search stopped.';
+      return { ...state, screen: 'home', queue: null, toast: { kind: 'info', message, at: receivedAt } };
+    }
+
     case 'local:friendSearch':
       return { ...state, friendSearch: { uid: payload.uid, pending: true } };
     case 'local:clearFriendSearch':
@@ -137,6 +168,7 @@ export function matchReducer(state, action) {
           difficulty: payload.difficulty,
           ranked: payload.ranked,
           language: payload.language ?? null,
+          party: payload.party ?? [], // uids who queued together with you (you included), or []
           phase: 'LOBBY',
           phaseEndsAt: null,
         },

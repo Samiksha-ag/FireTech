@@ -7,6 +7,7 @@ const tierLabel = (key) => tierById(key)?.name ?? key;
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 import CountdownRing from '../../components/CountdownRing.jsx';
+import SoundToggle from '../../components/SoundToggle.jsx';
 import OptionCard from '../../components/OptionCard.jsx';
 import PlayerTile from '../../components/PlayerTile.jsx';
 import CodeBlock from '../../components/CodeBlock.jsx';
@@ -31,6 +32,7 @@ export default function ArenaScreen({ state, actions }) {
           {ARENAS.find((a) => a.id === match.arena)?.name.replace(' Arena', '')} · {tierLabel(match.difficulty)}
           {match.language && <span className="normal-case"> · {languageName(match.language)}</span>}
         </span>
+        <SoundToggle className="ml-auto" />
         <button
           type="button"
           onClick={() => setConfirmLeave(true)}
@@ -134,6 +136,7 @@ function Lobby({ match, players, me, startsAt }) {
         {players.map((p, i) => {
           const c = characterById(p.characterId);
           const isMe = p.uid === me.uid;
+          const partner = !isMe && match.party?.includes(p.uid);
           return (
             <motion.div
               key={p.uid}
@@ -144,6 +147,9 @@ function Lobby({ match, players, me, startsAt }) {
               style={{ borderColor: isMe ? c.primary : 'var(--color-line)', boxShadow: isMe ? `0 0 18px ${c.primary}55` : undefined }}
             >
               <CharacterAvatar characterId={p.characterId} size={160} className="block h-auto w-full" />
+              {partner && (
+                <span className="absolute left-1.5 top-1.5 bg-success px-1 font-display text-[10px] font-bold uppercase tracking-wider text-ink">Party</span>
+              )}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/85 to-transparent px-2 pb-1.5 pt-6 text-left">
                 <div className="truncate text-sm font-display font-bold uppercase">
                   {p.username}
@@ -244,7 +250,7 @@ function Round({ round, reveal, spectating, actions }) {
   return (
     <section aria-label={`Round ${round.roundIndex + 1}`}>
       <header className="flex items-center gap-3">
-        <CountdownRing deadlineAt={round.deadlineAt} windowMs={round.windowMs} frozen={Boolean(reveal)} />
+        <CountdownRing deadlineAt={round.deadlineAt} windowMs={round.windowMs} frozen={Boolean(reveal)} tick={!round.submitted} />
         <div className="min-w-0 flex-1">
           <div className="text-xs font-bold uppercase tracking-widest text-muted">
             Round {round.roundIndex + 1}

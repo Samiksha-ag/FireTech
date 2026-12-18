@@ -15,11 +15,13 @@ export const SOCKET_RATE_LIMIT = Object.freeze({ capacity: 20, refillPerSec: 8 }
  * @param {(handshake: object) => Promise<{uid: string, username: string} | null>} a.authenticate
  * @param {import('../services/matchService.js').MatchService} a.service
  * @param {import('../services/friendService.js').FriendService} a.friends
+ * @param {import('../services/partyService.js').PartyService} a.parties
+ * @param {import('../services/leaderboardService.js').LeaderboardService} a.boards
  * @param {ReturnType<import('./emitters.js').createEmitters>} a.out
  * @param {{ now(): number }} a.clock
  * @param {object} a.log
  */
-export function attachGateway({ io, authenticate, service, friends, out, clock, log, rateLimit = SOCKET_RATE_LIMIT }) {
+export function attachGateway({ io, authenticate, service, friends, parties, boards, out, clock, log, rateLimit = SOCKET_RATE_LIMIT }) {
   io.use(async (socket, next) => {
     try {
       const identity = await authenticate(socket.handshake);
@@ -39,6 +41,7 @@ export function attachGateway({ io, authenticate, service, friends, out, clock, 
     const liveMatchId = service.connected(socket.data.identity);
     if (liveMatchId) socket.join(matchRoom(liveMatchId)); // the client still sends match:rejoin for state
     friends.connected(uid).catch((err) => log.error('could not load friends', { uid, err }));
+    parties.connected(uid);
 
     const bucket = createTokenBucket(rateLimit, clock.now());
 
@@ -52,7 +55,7 @@ export function attachGateway({ io, authenticate, service, friends, out, clock, 
           out.socketError(socket, ERR.INTERNAL);
         };
         try {
-          const code = handler({ uid, data: parsed.data, service, friends });
+          const code = handler({ uid, data: parsed.data, service, friends, parties, boards });
           // Match handlers answer at once; friend handlers wait on storage.
           if (code instanceof Promise) code.then((c) => c && out.socketError(socket, c), failed);
           else if (code) out.socketError(socket, code);
@@ -67,7 +70,10 @@ export function attachGateway({ io, authenticate, service, friends, out, clock, 
       try {
         // Only the player's last tab closing counts as leaving.
         const remaining = await io.in(userRoom(uid)).fetchSockets();
-        if (remaining.length === 0) service.disconnected(uid);
+        if (remaining.length === 0) {
+          service.disconnected(uid);
+          parties.disconnected(uid);
+        }
       } catch (err) {
         log.error('disconnect handling failed', { uid, err });
       }

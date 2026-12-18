@@ -44,6 +44,8 @@ server/src/
   services/
     matchService.js          queues → plan → bots → Match; tick loops; ordered persistence writes
     friendService.js         friend requests, lists and live presence
+    partyService.js          parties: invites, leader, queue together
+    leaderboardService.js    level/rank boards (cached 30 s) and public profiles
     questionBank.js          validates and serves content/questions
     profileStore.js  persistence.js  devAuth.js    in-memory stand-ins with the real interfaces
   game/                      pure: never touches network, DB or Date.now()
@@ -66,7 +68,8 @@ client/src/
   realtime/                  socket.js (one connection), matchReducer.js (pure: server events → UI state),
                              useMatchState.js (wires the two; auto-ready, auto-rejoin)
   features/                  auth (dev sign-in), home (arena, learning path, search), arena (battle HUD), results (+ Battle Notes),
-                             friends (right-hand column / phone drawer, UID search, requests)
+                             friends (right-hand column / phone drawer, UID search, requests), party (bar + invite card),
+                             leaderboard (boards + profile modal)
   components/                CharacterAvatar (SVG neon portraits), RankBadge (SVG insignia), CountdownRing,
                              HPBar (with lag bar), OptionCard, PlayerTile
 client/tests/                reducer tests: clock offset, lock-in, rejoin rebuild, errors
@@ -88,7 +91,7 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 - **Extra event `player:answered`** for the "who has answered" presence in the UI section. It never says what they answered.
 - **Restart behaviour.** A rehydrated match replays the interrupted round with the same questions after a 10 s resume countdown. Answers given before the crash are discarded.
 - **A match ends when no humans are left alive**, rather than bots playing on alone.
-- **XP formula as written** (`25·max(0, 9−p)`). The PRD's "last place with 2 correct earns 70" example does not match it; the formula gives 95. Pick one.
+- **XP formula as written** (`25·max(0, 9−p)`), decided on 2026-12-18. The PRD's "last place with 2 correct earns 70" example does not match it (the formula gives 95); the formula wins.
 - **Team balancing (snake draft) is not built yet.** The PRD's version drafts individuals, which would split parties across teams. It needs a party-aware design in Phase 2.
 - **`queue:join` carries `ranked`** (the PRD payload has no way to choose Ranked vs Casual). Ranked and casual players queue separately.
 - **An arena opens per tier when the bank can fill that tier's ramp.** There's no phase flag: once content exists for every difficulty a tier needs, that tier can play the arena.
@@ -111,13 +114,16 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 - **Exit button (`match:leave` → `match:left`).** Leaving while still alive is a forfeit. You are knocked out at once and placed last among the players still in. You get no XP or coins for the match and lose `LEAVE_XP_PENALTY` (50) XP, never going below 0. In rated matches (ranked, no bots) you also lose `LEAVE_RATING_PENALTY` (20) rating on top of the last-place Elo. Leaving after you were knocked out is free: you only stop spectating. Either way the leaver gets no further events from that match, cannot rejoin it, and can queue again straight away. The penalty is written with the match summary when the match ends. Mongo uses an update pipeline so XP is clamped at 0 in the same atomic write.
 - **Fonts.** Inter for text and Rajdhani for headings and buttons, both self-hosted through `@fontsource` (OFL), so there are no third-party font requests. Code keeps the system monospace font with ligatures off, so `<<` never renders as `≪`.
 - **Friends.** Add a player by their 9-digit UID (search shows name, level, rank and character, never private fields) or straight from the standings on the result screen. Requests can be accepted, declined or cancelled; asking someone who already asked you accepts theirs. A friend shows as Online, In match or Offline, and changes are pushed live (`friend:presence`). Only the last tab closing counts as offline. Limits: 100 friends and 50 waiting requests each way (`shared/constants/social.js`). UID search is rate-limited (6, then one every 3 s) so UIDs can't be scraped. Storage is one `friendships` document per pair, keyed by both UIDs in sorted order, so a pair can never hold two links and two players asking each other at once end up friends, not duplicated. Events: `friend:search|request|respond|remove` in, `friends:update` (the whole list, small by design), `friend:presence` and `friend:search:result` out. The panel is a right-hand column on wide screens and a Friends button with a drawer on phones; it is hidden during a round.
+- **Parties.** Invite online friends (up to 4 players) and land in the same match, still every player for themselves (a battle royale lobby, not a team mode). The inviter leads, and only the leader can start a search (`PARTY_LEADER_ONLY` otherwise). The whole party queues as one indivisible ticket, and the party's newest player sets the learning tier, so nobody meets questions beyond their own path. Any change to a party that is searching (someone joins, leaves or cancels) stops the search for everyone (`queue:cancelled`). Invites lapse after 60 s and carry a duration, not a time, because the client's clock may differ. Parties live in memory only. A player whose last tab closes leaves, and a party of one with nobody invited disbands. The lobby marks party members. Events: `party:invite|respond|leave` in, `party:update`, `party:invited` and `queue:cancelled` out. `queue:join` no longer takes a `partyId`, because the server knows your party.
+- **Sounds** are synthesised with Web Audio (`client/src/lib/sound.js`): no audio files to download or license. Round start, the last five seconds while you haven't answered, lock-in, correct, wrong, a knockout, your own elimination, victory, match end, and a ping for friend and party notices. A speaker button on Home and in the match mutes them, remembered in this browser.
+- **Leaderboards and profiles.** Two boards (`leaderboard:get`): Level (total XP, everyone) and Rank (rating, players with at least one ranked match). Each shows the top 50 plus your own position when you are lower down. A computed board is reused for 30 s, so a crowd opening the screen costs one Atlas query per board; your position is always fresh (one count query). Ties go to whoever played fewer matches. `profile:get` returns a public profile: name, UID, character, level, rating, matches, wins and XP, never email or block lists. Open it from a leaderboard row or a friend's name. Indexes: `users.xp` and `users.rating`.
 - **`ENV_FILE`** picks another env file, and `ENV_FILE=none` reads none. Useful on a server, and for test runs that must not touch a developer's `server/.env`.
 - **`clientSentAt` is validated but not stored yet.** It's for the cheat-detection log, which doesn't exist yet.
 
 ## Next
 
-1. Client polish: sounds (CC0 pack, mute toggle), profile/leaderboard screens once REST exists, and tuning from real play.
+1. Client polish: tuning from real play (sound levels, timings).
 2. More content: Core CS is still 15 hand-written questions (5 per difficulty, so a whole match repeats them; it needs ~40 per difficulty for the learning path to matter there), and every arena needs MCQ concept questions beside the generated output questions. More generator templates are cheap to add (see `templates/`).
-3. Social next steps: invite a friend into your match (parties, Phase 2), block a player, and a recent-players list.
+3. Social next steps: block a player, a recent-players list, and team modes (squads) on top of parties.
 4. Accounts follow-ups: password reset (needs an email sender), profile/leaderboard REST endpoints, per-user saved Battle Notes.
 5. Not code: Oracle VM + overnight WebSocket check (PRD Day 1).

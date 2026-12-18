@@ -9,8 +9,10 @@ import answerSubmit from './answerSubmit.js';
 import matchRejoin from './matchRejoin.js';
 import matchLeave from './matchLeave.js';
 import { friendSearch, friendRequest, friendRespond, friendRemove } from './friends.js';
+import { partyInvite, partyRespond, partyLeave } from './party.js';
+import { leaderboardGet, profileGet } from './leaderboard.js';
 
-/** Party and room events are registered when their phases land; until then they are simply ignored. */
+/** Room events are registered when their phase lands; until then they are simply ignored. */
 export const HANDLERS = Object.freeze({
   [C.QUEUE_JOIN]: queueJoin,
   [C.QUEUE_LEAVE]: queueLeave,
@@ -22,4 +24,9 @@ export const HANDLERS = Object.freeze({
   [C.FRIEND_REQUEST]: friendRequest,
   [C.FRIEND_RESPOND]: friendRespond,
   [C.FRIEND_REMOVE]: friendRemove,
+  [C.PARTY_INVITE]: partyInvite,
+  [C.PARTY_RESPOND]: partyRespond,
+  [C.PARTY_LEAVE]: partyLeave,
+  [C.LEADERBOARD_GET]: leaderboardGet,
+  [C.PROFILE_GET]: profileGet,
 });

@@ -25,6 +25,9 @@ const userSchema = new Schema(
   { timestamps: true, versionKey: false },
 );
 
+userSchema.index({ xp: -1 }); // level leaderboard
+userSchema.index({ rating: -1 }); // rank leaderboard
+
 const refreshTokenSchema = new Schema(
   {
     _id: { type: String }, // SHA-256 of the token; the raw token is never stored

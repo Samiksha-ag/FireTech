@@ -4,6 +4,8 @@ import { ARENAS, MATCHMAKING, DEFAULT_CHARACTER_ID, languageName, tierForLevel }
 import ProfileCard from './ProfileCard.jsx';
 import CharacterPicker from './CharacterPicker.jsx';
 import LearningPath from './LearningPath.jsx';
+import PartyBar from '../party/PartyBar.jsx';
+import SoundToggle from '../../components/SoundToggle.jsx';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import { useNow } from '../../lib/useNow.js';
 import { loadLanguages, saveLanguages } from '../../lib/preferences.js';
@@ -23,7 +25,7 @@ const ARENA_INFO = {
 // Four languages don't fit one row on a small phone ("JavaScript" gets cut), so they wrap to 2 × 2 there.
 const LANGUAGE_COLUMNS = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-2 sm:grid-cols-4' };
 
-export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, onQueue, onLeaveQueue, onSignOut }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
   // The level picks the questions: the server queues you in your learning tier.
   const level = profile?.level.level ?? 0;
@@ -43,6 +45,9 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
   const [picked, setPicked] = useState(lastQueue?.characterId ?? null);
   const characterId = picked ?? profile?.characterId ?? DEFAULT_CHARACTER_ID;
   const searching = screen === 'queue';
+  // In a party only the leader starts the search; everyone else waits for them.
+  const leader = party ? party.members.find((m) => m.uid === party.leader) : null;
+  const follower = Boolean(party && party.leader !== me.uid);
 
   return (
     <main className="mx-auto max-w-xl px-4 pb-24 pt-5 xl:pb-10">
@@ -50,14 +55,26 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
         <h1 className="text-2xl font-display font-bold uppercase tracking-wider">
           Fire<span className="text-accent">Tech</span>
         </h1>
-        <button type="button" onClick={onSignOut} className="text-xs text-muted underline hover:text-fg">
-          Sign out
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={onOpenLeaderboard}
+            className="clip-corner-sm border border-warn/60 px-2.5 py-1 font-display text-xs font-bold uppercase tracking-wider text-warn hover:bg-warn/10"
+          >
+            🏆 Leaderboard
+          </button>
+          <SoundToggle />
+          <button type="button" onClick={onSignOut} className="text-xs text-muted underline hover:text-fg">
+            Sign out
+          </button>
+        </div>
       </header>
 
       <div className="mt-4">
         <ProfileCard me={me} profile={profile} characterId={characterId} />
       </div>
+
+      {party && <PartyBar party={party} me={me} onLeave={onLeaveParty} />}
 
       {searching ? (
         <SearchPanel queue={queue} arena={arena} tierName={tier.name} language={language} characterId={characterId} onCancel={onLeaveQueue} />
@@ -132,14 +149,20 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
             <span className="font-bold text-fg">Battle Notes</span> explain every question you faced. Ranked unlocks at level 5.
           </section>
 
-          <button
-            type="button"
-            disabled={!canStart}
-            onClick={() => onQueue({ arena, characterId, ...(language ? { language } : {}) })}
-            className="clip-corner mt-6 w-full bg-accent py-4 text-lg font-display font-bold uppercase tracking-wider text-ink active:scale-[0.99] disabled:opacity-40"
-          >
-            {arenas ? 'Find match' : 'Connecting…'}
-          </button>
+          {follower ? (
+            <p className="clip-corner mt-6 border border-line bg-panel py-4 text-center font-display text-sm font-bold uppercase tracking-wider text-muted">
+              Waiting for {leader?.username ?? 'the leader'} to start
+            </p>
+          ) : (
+            <button
+              type="button"
+              disabled={!canStart}
+              onClick={() => onQueue({ arena, characterId, ...(language ? { language } : {}) })}
+              className="clip-corner mt-6 w-full bg-accent py-4 text-lg font-display font-bold uppercase tracking-wider text-ink active:scale-[0.99] disabled:opacity-40"
+            >
+              {!arenas ? 'Connecting…' : party ? `Find match · party of ${party.members.length}` : 'Find match'}
+            </button>
+          )}
         </>
       )}
     </main>

@@ -4,8 +4,11 @@
 export const CLIENT_EVENTS = Object.freeze({
   QUEUE_JOIN: 'queue:join',
   QUEUE_LEAVE: 'queue:leave',
-  PARTY_INVITE: 'party:invite',
-  PARTY_RESPOND: 'party:respond',
+  PARTY_INVITE: 'party:invite', // invite an online friend to your party (you lead it)
+  PARTY_RESPOND: 'party:respond', // accept or decline a party invite
+  PARTY_LEAVE: 'party:leave',
+  LEADERBOARD_GET: 'leaderboard:get', // top players by level (XP) or by rank (rating)
+  PROFILE_GET: 'profile:get', // another player's public profile
   MATCH_READY: 'match:ready',
   ANSWER_SUBMIT: 'answer:submit',
   MATCH_REJOIN: 'match:rejoin',
@@ -36,6 +39,11 @@ export const SERVER_EVENTS = Object.freeze({
   FRIENDS_UPDATE: 'friends:update', // your whole friends list and requests: on connect and after every change
   FRIEND_PRESENCE: 'friend:presence', // one friend went online, into a match, or offline
   FRIEND_SEARCH_RESULT: 'friend:search:result', // the player behind a UID, or null
+  PARTY_UPDATE: 'party:update', // your party (leader, members, pending invites), or null when you have none
+  PARTY_INVITED: 'party:invited', // a friend invited you to their party
+  QUEUE_CANCELLED: 'queue:cancelled', // a party member cancelled the search (or the party changed)
+  LEADERBOARD: 'leaderboard', // { board, entries, you }
+  PROFILE_VIEW: 'profile:view', // { uid, player | null }
   ERROR: 'error',
 });
 
@@ -71,6 +79,13 @@ export const ERROR_CODES = Object.freeze({
   FRIEND_LIMIT: 'FRIEND_LIMIT',
   FRIEND_REQUEST_LIMIT: 'FRIEND_REQUEST_LIMIT',
   NO_SUCH_REQUEST: 'NO_SUCH_REQUEST',
+  NOT_FRIENDS: 'NOT_FRIENDS',
+  PLAYER_OFFLINE: 'PLAYER_OFFLINE',
+  PLAYER_BUSY: 'PLAYER_BUSY',
+  PARTY_FULL: 'PARTY_FULL',
+  PARTY_LEADER_ONLY: 'PARTY_LEADER_ONLY',
+  INVITE_EXPIRED: 'INVITE_EXPIRED',
+  NOT_IN_PARTY: 'NOT_IN_PARTY',
   INTERNAL: 'INTERNAL',
   // REST auth
   INVALID_INPUT: 'INVALID_INPUT',
@@ -107,6 +122,13 @@ export const ERROR_MESSAGES = Object.freeze({
   FRIEND_LIMIT: 'A friends list holds 100 players. Remove someone first.',
   FRIEND_REQUEST_LIMIT: 'Too many requests are waiting. Let some get answered first.',
   NO_SUCH_REQUEST: 'That request is no longer there.',
+  NOT_FRIENDS: 'You can only invite friends to your party.',
+  PLAYER_OFFLINE: 'That player is offline.',
+  PLAYER_BUSY: 'That player is in a match right now.',
+  PARTY_FULL: 'The party is full (4 players).',
+  PARTY_LEADER_ONLY: 'Only the party leader can do that.',
+  INVITE_EXPIRED: 'That invite has expired.',
+  NOT_IN_PARTY: 'You are not in a party.',
   INTERNAL: 'Something went wrong on our side.',
   INVALID_INPUT: 'Please check the highlighted fields.',
   EMAIL_TAKEN: 'An account with that email already exists.',
