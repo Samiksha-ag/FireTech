@@ -34,7 +34,7 @@ shared/                      contracts both sides must agree on
   events.js                  every socket event name and error code
   schemas/                   zod schema for every client payload (strict: unknown keys rejected)
   constants/                 HP curve, scoring, rank tiers, matchmaking, arenas
-content/questions/           question bank as JSON: *.sample.json (60 hand-written), *.generated.json (360 generated)
+content/questions/           question bank as JSON: *.sample.json (60 hand-written), *.generated.json (720 generated)
 server/src/
   index.js  app.js           boot; app.js wires everything without timers so tests drive the clock
   realtime/
@@ -64,7 +64,7 @@ server/scripts/
 client/src/
   realtime/                  socket.js (one connection), matchReducer.js (pure: server events → UI state),
                              useMatchState.js (wires the two; auto-ready, auto-rejoin)
-  features/                  auth (dev sign-in), home (arena/difficulty + search), arena (battle HUD), results (+ Battle Notes)
+  features/                  auth (dev sign-in), home (arena, learning path, search), arena (battle HUD), results (+ Battle Notes)
   components/                CharacterAvatar (SVG neon portraits), RankBadge (SVG insignia), CountdownRing,
                              HPBar (with lag bar), OptionCard, PlayerTile
 client/tests/                reducer tests: clock offset, lock-in, rejoin rebuild, errors
@@ -76,7 +76,11 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 
 ## Decisions made while building (not settled by the PRD)
 
-- **Queue difficulty shifts the ramp.** Every match still runs from easy to hard. Easy queue: easy/easy/medium. Medium: easy/medium/hard. Hard: medium/hard/hard. (`shared/constants/game.js`)
+- **Your level picks the questions (learning path).** There is no difficulty menu. Everyone starts at level 0, and the profile level decides two things (`shared/constants/learning.js`):
+  - **Tier → difficulty ramp** for rounds 1–3 / 4–7 / 8–12: Starter (LV 0) easy/easy/easy, Beginner (2) easy/easy/medium, Learner (4) easy/medium/medium, Builder (7) easy/medium/hard, Problem Solver (10) medium/medium/hard, Pro (15) medium/hard/hard, Master (20) hard/hard/hard.
+  - **Chapters → topics.** Each arena has a `CURRICULUM`: topics unlock by level, the way a developer actually learns (DSA: basics at 0, values and references at 1, stacks/queues/hashing at 3, sorting and recursion at 5, searching at 7, complexity and trees at 9, graphs and greedy at 12). The planner avoids locked topics per player (`PENALTY_LOCKED_TOPIC` = 3). That is weaker than "already used in this match" (4), so a thin pool falls back to a locked topic rather than repeating a question. Topics not listed in a curriculum are open from level 0.
+  - **The queue is split by tier**, so a level-0 player never meets a level-12 player's hard ramp. `queue:join` no longer takes `difficulty` (the strict schema rejects it), and `Match.difficulty` / `match:found.difficulty` now hold the tier id.
+- **Levelling slows down.** The total XP for level L is `100·L^1.7`: LV 1 = 100, LV 2 = 325, LV 5 = 1,543, LV 10 = 5,012, LV 20 ≈ 16,288. Each level costs more than the one before. (`levelForXp`, `xpForLevel` in `shared/constants/progression.js`)
 - **Answer grace of 300 ms** after the displayed deadline. Answers in that window count but earn no speed bonus.
 - **`round:start` and `round:result` go to each player separately**, because players get different questions. The PRD describes them as match-room broadcasts. Question ids are never sent.
 - **Extra event `player:answered`** for the "who has answered" presence in the UI section. It never says what they answered.
@@ -85,7 +89,7 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 - **XP formula as written** (`25·max(0, 9−p)`). The PRD's "last place with 2 correct earns 70" example does not match it; the formula gives 95. Pick one.
 - **Team balancing (snake draft) is not built yet.** The PRD's version drafts individuals, which would split parties across teams. It needs a party-aware design in Phase 2.
 - **`queue:join` carries `ranked`** (the PRD payload has no way to choose Ranked vs Casual). Ranked and casual players queue separately.
-- **An arena opens when the bank can fill its ramp.** There's no phase flag: once content exists for every difficulty a queue needs, the arena is playable.
+- **An arena opens per tier when the bank can fill that tier's ramp.** There's no phase flag: once content exists for every difficulty a tier needs, that tier can play the arena.
 - **Errors for match actions after the match is gone return `MATCH_OVER`**. Acting in someone else's match returns `NOT_A_PARTICIPANT`.
 - **Only the last tab closing counts as a disconnect.** Each socket joins `user:{uid}`, so every tab gets the player's events.
 - **Characters are cosmetic only.** There are 8 original characters (`CHARACTERS` in `shared/constants/catalogue.js`). Kernel, Cipher, Pixel and Vector are available from the start; Lambda, Glitch, Quanta and Nibble unlock at levels 5, 10, 15 and 20. No abilities or stats, per the PRD's "coins never buy an edge" rule. The character is chosen with `queue:join { characterId }`; the server checks the unlock level and remembers the choice.
@@ -93,7 +97,7 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 - **New event `profile:update`** (your own profile, sent to your user room on connect and after every match). It carries rank and level progress. It stands in for `GET /me` until REST exists.
 - **Public player data now includes `rating` and `characterId`**, so everyone's rank badge and character show in the lineup and arena.
 - **Development and AI arenas open early** (the PRD puts them in Phases 2–3), because players should learn current skills: Git, HTTP, JavaScript, React, Docker, LLMs, RAG and embeddings. Each has 15 sample questions, and every code answer was checked by running it.
-- **New event `arenas:status`** (on connect): `[{ id, difficulties }]` from `QuestionBank.openArenas()`. The home screen enables arenas and difficulties from this instead of a hard-coded phase.
+- **New event `arenas:status`** (on connect): `[{ id, tiers, languages }]` from `QuestionBank.openArenas()`. The home screen enables arenas from this instead of a hard-coded phase, and shows the player's learning path (tier, round ramp, open chapters, next chapter) for the chosen arena. The result screen announces a new tier or chapter on level-up.
 - **Battle Notes.** `round:result` now also carries `topic` (the question's first non-`sample` tag), sent only after answers lock. The client keeps every answered question (prompt, code, your pick, the answer, why) and shows it on the result screen, with "Revise" and "Strong" topic lists. It is client memory only; saving notes per user needs the database.
 - **Battle HUD.** It shows players alive (updated in step with the staged reveal), the zone meter (this round's miss damage against `DAMAGE_CAP`), score and streak. A screen-edge flash marks a hit or a miss, a streak burst appears at ×2 and above, and an "Eliminated" overlay offers Spectate. The lineup stays up through the first countdown, because the lobby itself ends as soon as everyone has loaded.
 - **Generated questions (PRD Day 2).** 33 templates produce 120 questions per arena (40 per difficulty) for DSA, Development and AI. Every answer key is checked twice: the template computes the output itself, and the snippet is then run for real (`node`, `python -I`). Any disagreement fails the run and writes nothing. The same seed always gives the same files, so a diff shows exactly what changed. Execution happens only offline, at generation time. Ranked matches still never run code. Core CS stays hand-written, as the PRD intends.
@@ -110,6 +114,6 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 ## Next
 
 1. Client polish: sounds (CC0 pack, mute toggle), profile/leaderboard screens once REST exists, and tuning from real play.
-2. More content: Core CS is still 15 hand-written questions, and every arena needs MCQ concept questions beside the generated output questions. More generator templates are cheap to add (see `templates/`).
+2. More content: Core CS is still 15 hand-written questions (5 per difficulty, so a whole match repeats them; it needs ~40 per difficulty for the learning path to matter there), and every arena needs MCQ concept questions beside the generated output questions. More generator templates are cheap to add (see `templates/`).
 3. Accounts follow-ups: password reset (needs an email sender), profile/leaderboard REST endpoints, per-user saved Battle Notes.
 4. Not code: Oracle VM + overnight WebSocket check (PRD Day 1).

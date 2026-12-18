@@ -79,11 +79,14 @@ describe('progression', () => {
     assert.equal(coinsForMatch({ xp: 95, placement: 8 }), 19);
   });
 
-  test('level 5 (the ranked gate) needs about 2,800 XP', () => {
-    assert.equal(xpForLevel(5), 2796);
-    assert.equal(levelForXp(2795), 4);
-    assert.equal(levelForXp(2796), 5);
-    assert.equal(levelForXp(0), 1);
-    for (const level of [2, 10, 20, 50]) assert.equal(levelForXp(xpForLevel(level)), level);
+  test('levels start at 0, and each one costs more XP than the last', () => {
+    assert.equal(levelForXp(0), 0);
+    assert.equal(xpForLevel(1), 100, 'level 1 after about one good match');
+    assert.equal(xpForLevel(5), 1543, 'the ranked gate');
+    assert.equal(levelForXp(1542), 4);
+    assert.equal(levelForXp(1543), 5);
+    for (const level of [0, 2, 10, 20, 50]) assert.equal(levelForXp(xpForLevel(level)), level);
+    const step = (l) => xpForLevel(l + 1) - xpForLevel(l);
+    for (let l = 0; l < 40; l++) assert.ok(step(l + 1) > step(l), `level ${l + 2} costs more than level ${l + 1}`);
   });
 });

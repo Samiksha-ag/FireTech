@@ -17,7 +17,6 @@ const { values: opt } = parseArgs({
     url: { type: 'string', default: 'http://localhost:3000' },
     count: { type: 'string', default: '1' },
     arena: { type: 'string', default: 'dsa' },
-    difficulty: { type: 'string', default: 'easy' },
     accuracy: { type: 'string', default: '0.7' },
     'min-latency': { type: 'string', default: '2000' },
     'max-latency': { type: 'string', default: '9000' },
@@ -42,7 +41,7 @@ function runPlayer(n) {
   const socket = io(opt.url, { auth: { devUid: randomUid(), username }, transports: ['websocket'] });
   let matchId = null;
   const queue = () =>
-    socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: opt.arena, difficulty: opt.difficulty, ranked: opt.ranked });
+    socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: opt.arena, ranked: opt.ranked });
 
   socket.on('connect', () => {
     say(username, 'connected, queueing');
@@ -92,7 +91,7 @@ function runPlayer(n) {
 }
 
 const sockets = Array.from({ length: count }, (_, i) => runPlayer(i + 1));
-console.log(`${count} simulated player(s) → ${opt.url}  arena=${opt.arena} difficulty=${opt.difficulty} accuracy=${accuracy}`);
+console.log(`${count} simulated player(s) → ${opt.url}  arena=${opt.arena} accuracy=${accuracy}`);
 
 process.on('SIGINT', () => {
   console.log(`\nmatches ${stats.matches}, wins ${stats.wins}, errors ${stats.errors}`);

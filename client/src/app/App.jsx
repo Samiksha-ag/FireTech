@@ -84,6 +84,7 @@ function Game({ identity, onSignOut, onAuthLost }) {
           characterId={state.players.find((p) => p.uid === state.me.uid)?.characterId ?? state.profile?.characterId}
           profile={state.profile}
           profileAtStart={state.profileAtStart}
+          arena={state.match?.arena}
           notes={state.notes}
           onHome={actions.goHome}
           onPlayAgain={() => {

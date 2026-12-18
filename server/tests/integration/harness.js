@@ -108,9 +108,9 @@ export async function startHarness({ matchmakingConfig, persistence = new Memory
   }
 
   /** Queues every player for a casual solo match and forms it via bot backfill. */
-  async function formMatch(players, { arena = 'dsa', difficulty = 'easy' } = {}) {
+  async function formMatch(players, { arena = 'dsa' } = {}) {
     for (const p of players) {
-      p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena, difficulty });
+      p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena });
       await p.inbox.waitFor(S.QUEUE_STATUS);
     }
     clock.advance(20_000);

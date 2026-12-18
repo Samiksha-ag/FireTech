@@ -146,7 +146,7 @@ describe('match persistence', () => {
     assert.equal(view.xp, 900, 'two paid matches of 450');
     assert.equal(view.wins, 2);
     assert.equal(view.rating, 1228);
-    assert.ok(view.level.level >= 1);
+    assert.ok(view.level.level >= 0);
   });
 
   test('a leave penalty takes XP off, but never below zero', async () => {

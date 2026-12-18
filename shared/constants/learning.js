@@ -1,0 +1,95 @@
+// The learning path. A player's profile level (not a menu choice) decides what
+// they are asked, the way a developer actually learns: basics first, harder
+// material only once the basics are behind them.
+//
+// Two knobs, both driven by level:
+//   1. Tier: the difficulty ramp of a match (rounds 1–3, 4–7, 8–12). Everyone
+//      starts at Starter (all easy) and the ramp shifts up as they level.
+//   2. Chapters: which topics an arena asks about. A topic opens at a level,
+//      so a level-0 player never meets recursion before they've met loops.
+// Players queue with others in the same tier, so a match stays fair.
+
+/** Ordered by minLevel. `ladder` is the difficulty of rounds 1–3, 4–7 and 8–12. */
+export const LEARNING_TIERS = Object.freeze([
+  { id: 'starter', name: 'Starter', minLevel: 0, ladder: ['easy', 'easy', 'easy'], blurb: 'Only the basics. Every question is easy.' },
+  { id: 'beginner', name: 'Beginner', minLevel: 2, ladder: ['easy', 'easy', 'medium'], blurb: 'The last rounds get a little harder.' },
+  { id: 'learner', name: 'Learner', minLevel: 4, ladder: ['easy', 'medium', 'medium'], blurb: 'Medium questions from round 4.' },
+  { id: 'builder', name: 'Builder', minLevel: 7, ladder: ['easy', 'medium', 'hard'], blurb: 'The full ramp: easy to hard.' },
+  { id: 'solver', name: 'Problem Solver', minLevel: 10, ladder: ['medium', 'medium', 'hard'], blurb: 'No more easy rounds.' },
+  { id: 'pro', name: 'Pro', minLevel: 15, ladder: ['medium', 'hard', 'hard'], blurb: 'Hard questions from round 4.' },
+  { id: 'master', name: 'Master', minLevel: 20, ladder: ['hard', 'hard', 'hard'], blurb: 'Every question is hard.' },
+]);
+
+export function tierForLevel(level) {
+  let tier = LEARNING_TIERS[0];
+  for (const t of LEARNING_TIERS) if (level >= t.minLevel) tier = t;
+  return tier;
+}
+
+export function tierById(id) {
+  return LEARNING_TIERS.find((t) => t.id === id) ?? null;
+}
+
+/** The next tier up, or null at the top. */
+export function nextTier(level) {
+  return LEARNING_TIERS.find((t) => t.minLevel > level) ?? null;
+}
+
+/**
+ * Chapters per arena: the level a topic opens at. Topics are the first tag of
+ * a question. A topic not listed here is open from level 0, so new content is
+ * never hidden by accident.
+ */
+export const CURRICULUM = Object.freeze({
+  dsa: [
+    { level: 0, title: 'Basics', topics: ['loops', 'strings', 'operators', 'arithmetic', 'arrays', 'slicing'] },
+    { level: 1, title: 'Values and references', topics: ['references', 'types'] },
+    { level: 3, title: 'Stacks, queues and hashing', topics: ['stack', 'queue', 'deque', 'hashing'] },
+    { level: 5, title: 'Sorting and recursion', topics: ['sorting', 'recursion', 'python-gotchas'] },
+    { level: 7, title: 'Searching', topics: ['searching'] },
+    { level: 9, title: 'Complexity and trees', topics: ['complexity', 'amortized', 'trees'] },
+    { level: 12, title: 'Graphs and greedy', topics: ['graphs', 'greedy'] },
+  ],
+  development: [
+    { level: 0, title: 'JavaScript basics', topics: ['types', 'strings', 'arrays', 'javascript'] },
+    { level: 1, title: 'Tools of the trade', topics: ['git', 'npm', 'http', 'rest-api'] },
+    { level: 2, title: 'Objects and coercion', topics: ['objects', 'coercion'] },
+    { level: 4, title: 'Scope, React and Docker', topics: ['scope', 'react', 'docker'] },
+    { level: 6, title: 'Closures and CORS', topics: ['closures', 'cors'] },
+    { level: 8, title: 'Async and the event loop', topics: ['async', 'event-loop'] },
+  ],
+  ai: [
+    { level: 0, title: 'What ML is', topics: ['ml-basics', 'llm-basics', 'classification'] },
+    { level: 1, title: 'Neurons and metrics', topics: ['activation-functions', 'metrics'] },
+    { level: 3, title: 'Embeddings and data prep', topics: ['embeddings', 'feature-scaling', 'rag'] },
+    { level: 6, title: 'Training and transformers', topics: ['loss-functions', 'transformers', 'fine-tuning'] },
+  ],
+  'core-cs': [
+    { level: 0, title: 'Networks and databases', topics: ['networks', 'dbms', 'oop'] },
+    { level: 3, title: 'Operating systems', topics: ['os'] },
+    { level: 6, title: 'Language internals', topics: ['java'] },
+  ],
+});
+
+/** The topic a question teaches: its first tag that isn't a bookkeeping tag. */
+export function topicOf(question) {
+  return question.tags?.find((t) => t !== 'sample' && t !== 'generated') ?? null;
+}
+
+export function topicUnlockLevel(arena, topic) {
+  for (const chapter of CURRICULUM[arena] ?? []) if (chapter.topics.includes(topic)) return chapter.level;
+  return 0;
+}
+
+export function topicUnlocked(arena, topic, level) {
+  return topicUnlockLevel(arena, topic) <= level;
+}
+
+/** Chapters split into open ones and the next one to open, for the home screen. */
+export function learningPath(arena, level) {
+  const chapters = CURRICULUM[arena] ?? [];
+  return {
+    open: chapters.filter((c) => c.level <= level),
+    next: chapters.find((c) => c.level > level) ?? null,
+  };
+}

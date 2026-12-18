@@ -1,3 +1,5 @@
+import { tierById } from './learning.js';
+
 // Match engine tuning. Every number the game feel depends on lives here.
 
 export const PHASES = Object.freeze({
@@ -51,10 +53,14 @@ const DIFFICULTY_LADDERS = Object.freeze({
   hard: ['medium', 'hard', 'hard'],
 });
 
-/** A match format is data, so custom rooms and tournaments can define their own. */
-export function matchFormatFor(queueDifficulty) {
-  const ladder = DIFFICULTY_LADDERS[queueDifficulty];
-  if (!ladder) throw new RangeError(`Unknown difficulty "${queueDifficulty}"`);
+/**
+ * A match format is data, so custom rooms and tournaments can define their own.
+ * `key` is a learning tier id (normal play: see learning.js) or a plain
+ * difficulty (custom rooms, tournaments, tests).
+ */
+export function matchFormatFor(key) {
+  const ladder = tierById(key)?.ladder ?? DIFFICULTY_LADDERS[key];
+  if (!ladder) throw new RangeError(`Unknown difficulty or tier "${key}"`);
   return {
     roundCap: ROUND_CAP,
     bands: ROUND_BANDS.map(([fromRound, toRound], i) => ({

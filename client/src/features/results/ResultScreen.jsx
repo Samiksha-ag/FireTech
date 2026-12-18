@@ -1,11 +1,11 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { CHARACTERS, characterById } from '@firetech/shared/constants';
+import { CHARACTERS, CURRICULUM, characterById, tierForLevel } from '@firetech/shared/constants';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 import { Bar } from '../home/ProfileCard.jsx';
 import BattleNotes from './BattleNotes.jsx';
 
-export default function ResultScreen({ me, end, characterId, profile, profileAtStart, notes = [], onPlayAgain, onHome }) {
+export default function ResultScreen({ me, end, characterId, profile, profileAtStart, arena, notes = [], onPlayAgain, onHome }) {
   const reduce = useReducedMotion();
 
   if (end.void) {
@@ -28,6 +28,9 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
   const levelNow = profile?.level.level ?? null;
   const levelledUp = levelBefore !== null && levelNow !== null && levelNow > levelBefore;
   const unlocked = levelledUp ? CHARACTERS.filter((x) => x.unlockLevel > levelBefore && x.unlockLevel <= levelNow) : [];
+  // What the new level opens on the learning path: a harder tier, new chapters in this arena.
+  const newTier = levelledUp && tierForLevel(levelNow).id !== tierForLevel(levelBefore).id ? tierForLevel(levelNow) : null;
+  const newChapters = levelledUp ? (CURRICULUM[arena] ?? []).filter((ch) => ch.level > levelBefore && ch.level <= levelNow) : [];
 
   return (
     <main className="mx-auto max-w-md px-4 pb-10 pt-6">
@@ -74,6 +77,16 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
           role="status"
         >
           <span className="font-display font-bold uppercase tracking-widest text-accent">Level up! LV {levelNow}</span>
+          {newTier && (
+            <div className="text-sm">
+              New tier: <b className="text-accent">{newTier.name}</b>. {newTier.blurb}
+            </div>
+          )}
+          {newChapters.map((ch) => (
+            <div key={ch.title} className="text-sm">
+              New chapter: <b>{ch.title}</b>
+            </div>
+          ))}
           {unlocked.map((u) => (
             <div key={u.id} className="text-sm">
               New character unlocked: <b style={{ color: u.primary }}>{u.name}</b>

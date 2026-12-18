@@ -103,3 +103,24 @@ test('a language with no questions at a difficulty falls back to the whole pool 
   const plan = buildRoundPlan({ pool, playerIds: ['a'], format: matchFormatFor('hard'), languages: { a: 'cpp' }, rng: mulberry32(3) });
   assert.equal(plan.rounds.length, 12);
 });
+
+test('topics a player has not reached yet are avoided while open ones remain', () => {
+  const pool = makePool(20).map((q, i) => ({ ...q, tags: [i % 2 ? 'recursion' : 'loops'] })); // 10 open per difficulty: enough for 7 rounds
+  const plan = buildRoundPlan({
+    pool,
+    playerIds: ['new', 'vet'],
+    format: matchFormatFor('easy'),
+    eligible: { new: (q) => q.tags[0] === 'loops' },
+    rng: mulberry32(4),
+  });
+  const topics = (uid) => plan.rounds.map((r) => plan.questions[r.assignments[uid].questionId].tags[0]);
+  assert.ok(topics('new').every((t) => t === 'loops'), 'a beginner only meets open topics');
+  assert.ok(new Set(topics('vet')).size === 2, 'no rule: both topics');
+});
+
+test('when open topics run out, a locked topic beats repeating a question', () => {
+  const pool = makePool(10).map((q, i) => ({ ...q, tags: [i < 2 ? 'loops' : 'recursion'] })); // 2 open questions per difficulty
+  const plan = buildRoundPlan({ pool, playerIds: ['new'], format: matchFormatFor('easy'), eligible: { new: (q) => q.tags[0] === 'loops' }, rng: mulberry32(5) });
+  const ids = plan.rounds.map((r) => r.assignments.new.questionId);
+  assert.equal(new Set(ids).size, ids.length, 'no repeats');
+});

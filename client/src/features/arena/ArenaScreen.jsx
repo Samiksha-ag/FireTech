@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ARENAS, DAMAGE_CAP, LEAVE_XP_PENALTY, LEAVE_RATING_PENALTY, characterById, languageName } from '@firetech/shared/constants';
+import { ARENAS, DAMAGE_CAP, LEAVE_XP_PENALTY, LEAVE_RATING_PENALTY, characterById, languageName, tierById } from '@firetech/shared/constants';
+
+/** A match's `difficulty` is its learning tier id (older matches: a plain difficulty). */
+const tierLabel = (key) => tierById(key)?.name ?? key;
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 import CountdownRing from '../../components/CountdownRing.jsx';
@@ -25,7 +28,7 @@ export default function ArenaScreen({ state, actions }) {
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col px-3 pb-6 pt-3 sm:px-4">
       <div className="mb-2 flex items-center justify-between gap-3">
         <span className="truncate text-[11px] font-bold uppercase tracking-widest text-muted">
-          {ARENAS.find((a) => a.id === match.arena)?.name.replace(' Arena', '')} · {match.difficulty}
+          {ARENAS.find((a) => a.id === match.arena)?.name.replace(' Arena', '')} · {tierLabel(match.difficulty)}
           {match.language && <span className="normal-case"> · {languageName(match.language)}</span>}
         </span>
         <button
@@ -125,7 +128,7 @@ function Lobby({ match, players, me, startsAt }) {
       <p className="text-xs font-bold uppercase tracking-widest text-accent">Match found</p>
       <h2 className="mt-1 text-2xl font-display font-bold uppercase tracking-wider">{arena}</h2>
       <p className="mt-0.5 text-sm capitalize text-muted">
-        {match.difficulty} · {players.length} players · {players.filter((p) => p.isBot).length} bots
+        {tierLabel(match.difficulty)} · {players.length} players · {players.filter((p) => p.isBot).length} bots
       </p>
       <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {players.map((p, i) => {

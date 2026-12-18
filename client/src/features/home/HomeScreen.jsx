@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ARENAS, DIFFICULTIES, MATCHMAKING, DEFAULT_CHARACTER_ID, languageName } from '@firetech/shared/constants';
+import { ARENAS, MATCHMAKING, DEFAULT_CHARACTER_ID, languageName, tierForLevel } from '@firetech/shared/constants';
 import ProfileCard from './ProfileCard.jsx';
 import CharacterPicker from './CharacterPicker.jsx';
+import LearningPath from './LearningPath.jsx';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import { useNow } from '../../lib/useNow.js';
 import { loadLanguages, saveLanguages } from '../../lib/preferences.js';
@@ -24,10 +25,12 @@ const LANGUAGE_COLUMNS = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-2 s
 
 export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, onQueue, onLeaveQueue, onSignOut }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
-  const [difficulty, setDifficulty] = useState(lastQueue?.difficulty ?? 'easy');
+  // The level picks the questions: the server queues you in your learning tier.
+  const level = profile?.level.level ?? 0;
+  const tier = tierForLevel(level);
   // The server says which arenas its question bank can run; until it does, nothing is playable.
-  const openDifficulties = (id) => arenas?.find((a) => a.id === id)?.difficulties ?? [];
-  const canStart = openDifficulties(arena).includes(difficulty);
+  const isOpen = (id) => Boolean(arenas?.find((a) => a.id === id)?.tiers.includes(tier.id));
+  const canStart = Boolean(profile) && isOpen(arena);
   // Languages the server has enough questions in for this arena. A picker appears only when there is a choice.
   const [languageByArena, setLanguageByArena] = useState(loadLanguages);
   const offered = arenas?.find((a) => a.id === arena)?.languages ?? [];
@@ -39,7 +42,6 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
   };
   const [picked, setPicked] = useState(lastQueue?.characterId ?? null);
   const characterId = picked ?? profile?.characterId ?? DEFAULT_CHARACTER_ID;
-  const level = profile?.level.level ?? 1;
   const searching = screen === 'queue';
 
   return (
@@ -58,7 +60,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
       </div>
 
       {searching ? (
-        <SearchPanel queue={queue} arena={arena} difficulty={difficulty} language={language} characterId={characterId} onCancel={onLeaveQueue} />
+        <SearchPanel queue={queue} arena={arena} tierName={tier.name} language={language} characterId={characterId} onCancel={onLeaveQueue} />
       ) : (
         <>
           <CharacterPicker level={level} selected={characterId} onSelect={setPicked} />
@@ -67,7 +69,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
             <h2 className="text-xs font-bold uppercase tracking-widest text-muted">Arena</h2>
             <div className="mt-2 grid grid-cols-2 gap-2">
               {ARENAS.map((a) => {
-                const open = openDifficulties(a.id).length > 0;
+                const open = isOpen(a.id);
                 const active = arena === a.id;
                 const info = ARENA_INFO[a.id] ?? { icon: '•', skills: '' };
                 return (
@@ -75,10 +77,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
                     key={a.id}
                     type="button"
                     disabled={!open}
-                    onClick={() => {
-                      setArena(a.id);
-                      if (!openDifficulties(a.id).includes(difficulty)) setDifficulty(openDifficulties(a.id)[0]);
-                    }}
+                    onClick={() => setArena(a.id)}
                     aria-pressed={active}
                     className={`clip-corner-sm relative border-2 px-3 py-2.5 text-left ${
                       active ? 'border-accent bg-accent/10' : 'border-line bg-panel'
@@ -126,26 +125,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
             </section>
           )}
 
-          <section className="mt-6">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-muted">Difficulty</h2>
-            <div className="mt-2 grid grid-cols-3 gap-2" role="radiogroup">
-              {DIFFICULTIES.map((d) => (
-                <button
-                  key={d}
-                  type="button"
-                  role="radio"
-                  aria-checked={difficulty === d}
-                  disabled={!openDifficulties(arena).includes(d)}
-                  onClick={() => setDifficulty(d)}
-                  className={`clip-corner-sm border-2 py-2.5 text-sm font-bold capitalize disabled:opacity-40 ${
-                    difficulty === d ? 'border-accent bg-accent/10' : 'border-line bg-panel'
-                  }`}
-                >
-                  {d}
-                </button>
-              ))}
-            </div>
-          </section>
+          <LearningPath arena={arena} level={level} />
 
           <section className="clip-corner mt-6 border border-line bg-panel p-4 text-sm text-muted">
             <span className="font-bold text-fg">Battle royale · Solo.</span> 8 players drop in with 100 HP. Every wrong or late
@@ -156,7 +136,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
           <button
             type="button"
             disabled={!canStart}
-            onClick={() => onQueue({ arena, difficulty, characterId, ...(language ? { language } : {}) })}
+            onClick={() => onQueue({ arena, characterId, ...(language ? { language } : {}) })}
             className="clip-corner mt-6 w-full bg-accent py-4 text-lg font-display font-bold uppercase tracking-wider text-ink active:scale-[0.99] disabled:opacity-40"
           >
             {arenas ? 'Find match' : 'Connecting…'}
@@ -167,7 +147,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
   );
 }
 
-function SearchPanel({ queue, arena, difficulty, language, characterId, onCancel }) {
+function SearchPanel({ queue, arena, tierName, language, characterId, onCancel }) {
   const now = useNow(250);
   const elapsed = queue ? queue.elapsedMs + (now - queue.receivedAt) : 0;
   const seconds = Math.floor(elapsed / 1000);
@@ -193,7 +173,7 @@ function SearchPanel({ queue, arena, difficulty, language, characterId, onCancel
       </div>
       <h2 className="mt-5 text-xl font-display font-bold uppercase tracking-wider">Searching</h2>
       <p className="mt-1 text-sm capitalize text-muted">
-        {ARENAS.find((a) => a.id === arena)?.name} · {difficulty}
+        {ARENAS.find((a) => a.id === arena)?.name} · {tierName}
         {language && <span className="normal-case"> · {languageName(language)}</span>}
       </p>
       <dl className="mt-5 grid grid-cols-3 gap-2 font-mono text-sm">

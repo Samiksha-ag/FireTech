@@ -28,7 +28,7 @@ describe('Exit button over real sockets', () => {
     assert.equal(h.app.service.matchIdFor(ana.uid), null);
 
     // Free to search again straight away, while the old match plays on.
-    ana.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy' });
+    ana.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa' });
     await ana.inbox.waitFor(S.QUEUE_STATUS);
 
     // The old match carries on for ben; ana's sockets have left its room.
@@ -65,7 +65,7 @@ describe('choosing a language', () => {
   test('a C++ player gets C++ code (and language-free concept questions) only', async () => {
     const p = await h.player('100000085', 'eli');
     await p.inbox.waitFor(S.ARENAS_STATUS);
-    p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'medium', language: 'cpp' });
+    p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', language: 'cpp' });
     await p.inbox.waitFor(S.QUEUE_STATUS);
     h.clock.advance(46_000);
     h.app.service.tickQueues();
@@ -96,9 +96,9 @@ describe('choosing a language', () => {
 
   test('a language the arena does not offer is refused', async () => {
     const p = await h.player('100000086', 'fay');
-    p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'development', difficulty: 'easy', language: 'java' });
+    p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'development', language: 'java' });
     assert.equal((await p.inbox.waitFor(S.ERROR)).code, 'LANGUAGE_UNAVAILABLE');
-    p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy', language: 'cobol' });
+    p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', language: 'cobol' });
     assert.equal((await p.inbox.waitFor(S.ERROR)).code, 'INVALID_PAYLOAD');
   });
 });

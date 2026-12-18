@@ -143,7 +143,7 @@ describe('profile store with a repository', () => {
     const store = new ProfileStore({ repo: users });
     await store.load({ uid: '123456789', username: 'ana_dev' });
     assert.equal(store.get('123456789').characterId, 'pixel');
-    assert.equal(store.get('123456789').level, 1);
+    assert.equal(store.get('123456789').level, 0);
 
     store.setCharacter('123456789', 'cipher');
     await new Promise((r) => setImmediate(r));

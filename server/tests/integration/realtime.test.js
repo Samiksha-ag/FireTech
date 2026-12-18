@@ -93,7 +93,7 @@ describe('characters, ranks and profiles', () => {
     assert.equal(profile.characterId, 'kernel');
     assert.equal(profile.rank.label, 'Silver I', 'everyone starts at 1200');
     assert.equal(profile.rank.to, 1250, 'next division boundary is Gold III');
-    assert.equal(profile.level.level, 1);
+    assert.equal(profile.level.level, 0, 'everyone starts at level 0');
     assert.equal(profile.blocked, undefined, 'internal fields stay on the server');
 
     const { arenas } = await p.inbox.waitFor(S.ARENAS_STATUS);
@@ -102,18 +102,18 @@ describe('characters, ranks and profiles', () => {
       ['dsa', 'core-cs', 'development', 'ai'],
       'an arena opens once the bank can run it',
     );
-    for (const a of arenas) assert.deepEqual(a.difficulties, ['easy', 'medium', 'hard']);
+    for (const a of arenas) assert.ok(a.tiers.includes('starter'), `${a.id} runs the Starter tier`);
   });
 
   test('a chosen character rides into the match roster; locked characters are refused', async () => {
     const a = await h.player('100000032', 'mira');
     const b = await h.player('100000033', 'noor');
 
-    a.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy', characterId: 'nibble' });
+    a.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', characterId: 'nibble' });
     assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'CHARACTER_LOCKED', 'Nibble unlocks at level 20');
 
-    a.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy', characterId: 'pixel' });
-    b.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy', characterId: 'cipher' });
+    a.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', characterId: 'pixel' });
+    b.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', characterId: 'cipher' });
     await Promise.all([a, b].map((p) => p.inbox.waitFor(S.QUEUE_STATUS)));
     h.clock.advance(20_000);
     h.app.service.tickQueues();
@@ -143,17 +143,18 @@ describe('the gateway rejects what it should', () => {
       assert.equal(typeof err.message, 'string');
     };
 
-    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa' }, 'INVALID_PAYLOAD');
-    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy', uid: '1' }, 'INVALID_PAYLOAD');
-    await expectError(C.QUEUE_JOIN, { mode: 'duo', arena: 'dsa', difficulty: 'easy' }, 'MODE_UNAVAILABLE');
-    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'cybersecurity', difficulty: 'easy' }, 'ARENA_UNAVAILABLE');
-    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy', ranked: true }, 'LEVEL_TOO_LOW');
+    await expectError(C.QUEUE_JOIN, { mode: 'solo' }, 'INVALID_PAYLOAD'); // no arena
+    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', uid: '1' }, 'INVALID_PAYLOAD');
+    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'hard' }, 'INVALID_PAYLOAD'); // the level decides, not the client
+    await expectError(C.QUEUE_JOIN, { mode: 'duo', arena: 'dsa' }, 'MODE_UNAVAILABLE');
+    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'cybersecurity' }, 'ARENA_UNAVAILABLE');
+    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', ranked: true }, 'LEVEL_TOO_LOW');
     await expectError(C.QUEUE_LEAVE, {}, 'NOT_QUEUED');
     await expectError(C.ANSWER_SUBMIT, { matchId: 'm', roundIndex: 0, optionId: 'a' }, 'MATCH_OVER');
 
-    p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy' });
+    p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa' });
     await p.inbox.waitFor(S.QUEUE_STATUS);
-    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy' }, 'ALREADY_QUEUED');
+    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa' }, 'ALREADY_QUEUED');
   });
 
   test('a flood of events is rate limited per socket', async () => {

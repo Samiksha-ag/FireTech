@@ -3,7 +3,7 @@
 // files feed it through the import script, and this becomes a cache.
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { ARENAS, DIFFICULTIES, LANGUAGES, QUESTION_FORMATS, matchFormatFor } from '@firetech/shared/constants';
+import { ARENAS, DIFFICULTIES, LANGUAGES, LEARNING_TIERS, QUESTION_FORMATS, matchFormatFor } from '@firetech/shared/constants';
 
 const ARENA_IDS = new Set(ARENAS.map((a) => a.id));
 const LANGUAGE_IDS = new Set(LANGUAGES.map((l) => l.id));
@@ -47,10 +47,10 @@ export class QuestionBank {
     return this.#byArena.get(arena) ?? [];
   }
 
-  /** True when every difficulty the queue's ramp needs has at least one question. */
-  supports(arena, queueDifficulty) {
+  /** True when every difficulty the ramp needs (a learning tier, or a plain difficulty) has at least one question. */
+  supports(arena, formatKey) {
     const pool = this.pool(arena);
-    return matchFormatFor(queueDifficulty).bands.every((b) => pool.some((q) => q.difficulty === b.difficulty));
+    return matchFormatFor(formatKey).bands.every((b) => pool.some((q) => q.difficulty === b.difficulty));
   }
 
   /**
@@ -65,10 +65,10 @@ export class QuestionBank {
     );
   }
 
-  /** Every arena with the queue difficulties it can run and its languages, in catalogue order. */
+  /** Every arena with the learning tiers it can run and its languages, in catalogue order. */
   openArenas() {
-    return ARENAS.map((a) => ({ id: a.id, difficulties: DIFFICULTIES.filter((d) => this.supports(a.id, d)), languages: this.languages(a.id) })).filter(
-      (a) => a.difficulties.length > 0,
+    return ARENAS.map((a) => ({ id: a.id, tiers: LEARNING_TIERS.filter((t) => this.supports(a.id, t.id)).map((t) => t.id), languages: this.languages(a.id) })).filter(
+      (a) => a.tiers.length > 0,
     );
   }
 }

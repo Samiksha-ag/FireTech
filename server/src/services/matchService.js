@@ -3,7 +3,7 @@
 // through the `out` port (realtime/emitters.js) and to storage only through
 // `persistence` and `profiles`.
 import { randomUUID } from 'node:crypto';
-import { MODES, RANKED_MIN_LEVEL, CHARACTERS, characterById, matchFormatFor } from '@firetech/shared/constants';
+import { MODES, RANKED_MIN_LEVEL, CHARACTERS, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked } from '@firetech/shared/constants';
 import { SERVER_EVENTS as S, INTERNAL_EVENTS as I, ERROR_CODES as ERR } from '@firetech/shared/events';
 import { Match } from '../game/Match.js';
 import { MatchRegistry } from '../game/MatchRegistry.js';
@@ -12,14 +12,15 @@ import { createBotPlayer } from '../game/bots/BotDirector.js';
 import { MatchmakingQueue } from '../matchmaking/MatchmakingQueue.js';
 import { createTicket } from '../matchmaking/Ticket.js';
 
-const queueKey = ({ mode, arena, difficulty, ranked }) => `${mode}:${arena}:${difficulty}:${ranked ? 'ranked' : 'casual'}`;
+// Players queue with others in the same learning tier, so everyone in a match faces the same ramp.
+const queueKey = ({ mode, arena, tier, ranked }) => `${mode}:${arena}:${tier}:${ranked ? 'ranked' : 'casual'}`;
 
 /** Waits between attempts of a failed database write: about a minute in total. */
 export const WRITE_RETRY_DELAYS_MS = Object.freeze([1_000, 5_000, 15_000, 40_000]);
 
 export class MatchService {
   #registry = new MatchRegistry();
-  /** key → { queue, mode, arena, difficulty, ranked } */
+  /** key → { queue, mode, arena, tier, ranked } */
   #queues = new Map();
   /** uid → { key, ticketId, language } */
   #queued = new Map();
@@ -103,13 +104,14 @@ export class MatchService {
     return this.matchIdFor(identity.uid);
   }
 
-  joinQueue(uid, { mode, arena, difficulty, ranked, partyId, characterId, language = null }) {
+  joinQueue(uid, { mode, arena, ranked, partyId, characterId, language = null }) {
     if (mode !== MODES.SOLO || partyId) return ERR.MODE_UNAVAILABLE;
-    if (!this.questionBank.supports(arena, difficulty)) return ERR.ARENA_UNAVAILABLE;
+    const profile = this.profiles.get(uid);
+    const tier = tierForLevel(profile.level).id; // the level decides the questions, not a menu
+    if (!this.questionBank.supports(arena, tier)) return ERR.ARENA_UNAVAILABLE;
     if (language && !this.questionBank.languages(arena).includes(language)) return ERR.LANGUAGE_UNAVAILABLE;
     if (this.matchIdFor(uid)) return ERR.ALREADY_IN_MATCH;
     if (this.#queued.has(uid)) return ERR.ALREADY_QUEUED;
-    const profile = this.profiles.get(uid);
     if (ranked && profile.level < RANKED_MIN_LEVEL) return ERR.LEVEL_TOO_LOW;
     if (characterId) {
       if (characterById(characterId).unlockLevel > profile.level) return ERR.CHARACTER_LOCKED;
@@ -117,13 +119,13 @@ export class MatchService {
     }
 
     const now = this.clock.now();
-    const key = queueKey({ mode, arena, difficulty, ranked });
+    const key = queueKey({ mode, arena, tier, ranked });
     if (!this.#queues.has(key)) {
       this.#queues.set(key, {
         queue: new MatchmakingQueue({ key, config: this.matchmakingConfig }),
         mode,
         arena,
-        difficulty,
+        tier,
         ranked,
       });
     }
@@ -237,19 +239,22 @@ export class MatchService {
     return this.#registry.get(current);
   }
 
-  #formMatch({ mode, arena, difficulty, ranked }, { tickets, bots }, now) {
+  #formMatch({ mode, arena, tier, ranked }, { tickets, bots }, now) {
     const humans = tickets.flatMap((t) => t.members).map(({ uid }) => this.profiles.get(uid));
     const botUids = Array.from({ length: bots }, (_, i) => `bot-${i + 1}`);
     const languages = {};
+    const eligible = {};
     for (const h of humans) {
       const language = this.#queued.get(h.uid)?.language;
       if (language) languages[h.uid] = language;
+      eligible[h.uid] = (q) => topicUnlocked(arena, topicOf(q), h.level);
     }
     const plan = buildRoundPlan({
       pool: this.questionBank.pool(arena),
       playerIds: [...humans.map((h) => h.uid), ...botUids],
-      format: matchFormatFor(difficulty),
+      format: matchFormatFor(tier),
       languages,
+      eligible,
       rng: this.rng,
     });
     const botRating = Math.round(humans.reduce((sum, h) => sum + h.rating, 0) / humans.length);
@@ -267,7 +272,8 @@ export class MatchService {
         characterId: CHARACTERS[Math.floor(this.rng() * CHARACTERS.length)].id,
       })),
     ];
-    const match = this.#registry.add(new Match({ id: randomUUID(), mode, arena, difficulty, ranked, players, plan }));
+    // `difficulty` on a match is the format key: here the learning tier id.
+    const match = this.#registry.add(new Match({ id: randomUUID(), mode, arena, difficulty: tier, ranked, players, plan }));
 
     const roster = players.map((p) => ({
       uid: p.uid,
@@ -283,7 +289,7 @@ export class MatchService {
         matchId: match.id,
         mode,
         arena,
-        difficulty,
+        difficulty: tier,
         ranked,
         language: languages[h.uid] ?? null,
         players: roster,

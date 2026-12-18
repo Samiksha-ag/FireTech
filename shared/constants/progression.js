@@ -33,9 +33,11 @@ export const XP_WIN_BONUS = 100;
 export const XP_BOT_MATCH_FACTOR = 0.4;
 export const XP_MATCH_WINDOW_FACTOR = 1.5;
 
-// Level L needs 250 * L^1.5 cumulative XP
-export const LEVEL_XP_SCALE = 250;
-export const LEVEL_XP_EXPONENT = 1.5;
+// Everyone starts at level 0. Level L needs 100 * L^1.7 XP in total, so each
+// level costs more than the one before: about one good match for level 1,
+// ~10 for level 5 (ranked), ~35 for level 10, ~110 for level 20.
+export const LEVEL_XP_SCALE = 100;
+export const LEVEL_XP_EXPONENT = 1.7;
 
 // Leaving a match while still alive: placed last among the players still in,
 // no XP or coins for the match, and these are taken off. Rating loss applies
@@ -84,16 +86,16 @@ export function xpForLevel(level) {
 }
 
 export function levelForXp(xp) {
-  let level = Math.max(1, Math.floor((Math.max(0, xp) / LEVEL_XP_SCALE) ** (1 / LEVEL_XP_EXPONENT)));
+  let level = Math.max(0, Math.floor((Math.max(0, xp) / LEVEL_XP_SCALE) ** (1 / LEVEL_XP_EXPONENT)));
   while (xpForLevel(level + 1) <= xp) level++;
-  while (level > 1 && xpForLevel(level) > xp) level--;
+  while (level > 0 && xpForLevel(level) > xp) level--;
   return level;
 }
 
-/** XP progress inside the current level (level 1 starts at 0 XP). */
+/** XP progress inside the current level. Level 0 starts at 0 XP. */
 export function levelProgress(xp) {
   const level = levelForXp(xp);
-  const from = level === 1 ? 0 : xpForLevel(level);
+  const from = xpForLevel(level);
   const to = xpForLevel(level + 1);
   return { level, from, to, into: xp - from, needed: to - from, fraction: Math.min(1, (xp - from) / (to - from)) };
 }

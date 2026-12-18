@@ -1,4 +1,4 @@
-// One queue per (mode, arena, difficulty). Optimises for a match starting soon
+// One queue per (mode, arena, learning tier). Optimises for a match starting soon
 // over a perfectly balanced one: the rating window widens while a ticket waits,
 // and bots backfill once the wait gets long.
 import { MATCHMAKING } from '@firetech/shared/constants';
