@@ -2,7 +2,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateQuestion } from '../../src/services/questionBank.js';
 import { buildQuestion, makeRand, pickDistractors, pyFloat, pyRound } from '../../scripts/generate-questions/lib.js';
-import { cleanupRunners, cppAvailable, normalizeOutput, pythonAvailable, runAll } from '../../scripts/generate-questions/execute.js';
+import { cleanupRunners, cppAvailable, javaAvailable, javaProgram, normalizeOutput, pythonAvailable, runAll } from '../../scripts/generate-questions/execute.js';
 import { coutDouble } from '../../scripts/generate-questions/templates/cppDsa.js';
 import { jsArr } from '../../scripts/generate-questions/templates/jsDsa.js';
 import { generate } from '../../scripts/generate-questions/index.js';
@@ -59,6 +59,7 @@ describe('question generator', () => {
     assert.equal(jsArr([1, 22]), '[ 1, 22 ]');
     assert.equal(jsArr([]), '[]');
     assert.throws(() => jsArr([1, 2, 3, 4, 5, 6, 7]), /several lines/);
+    assert.match(javaProgram('public static void main(String[] args) {}'), /^import java\.util\.\*;\n\npublic class Main \{\npublic static void main/);
   });
 
   test("each template's model agrees with a real interpreter", async (t) => {
@@ -66,11 +67,14 @@ describe('question generator', () => {
     if (!hasPython) t.diagnostic('python not found: Python templates skipped');
     const hasCpp = await cppAvailable();
     if (!hasCpp) t.diagnostic('g++ not found: C++ templates skipped');
+    const hasJava = await javaAvailable();
+    if (!hasJava) t.diagnostic('java not found: Java templates skipped');
     const r = makeRand(29);
     const sample = [];
     for (const tpl of TEMPLATES) {
       if (tpl.language === 'python' && !hasPython) continue;
       if (tpl.language === 'cpp' && !hasCpp) continue;
+      if (tpl.language === 'java' && !hasJava) continue;
       for (let i = 0; i < 2; i++) {
         const q = buildQuestion(tpl, r);
         if (q) sample.push(q);

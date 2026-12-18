@@ -53,11 +53,11 @@ describe('Exit button over real sockets', () => {
 });
 
 describe('choosing a language', () => {
-  test('the server lists each arena’s languages; DSA offers Python, JavaScript and C++', async () => {
+  test('the server lists each arena’s languages; DSA offers Python, JavaScript, C++ and Java', async () => {
     const p = await h.player('100000084', 'dia');
     const { arenas } = await p.inbox.waitFor(S.ARENAS_STATUS);
     const byId = Object.fromEntries(arenas.map((a) => [a.id, a.languages]));
-    assert.deepEqual(byId.dsa, ['python', 'javascript', 'cpp']);
+    assert.deepEqual(byId.dsa, ['python', 'javascript', 'cpp', 'java']);
     assert.deepEqual(byId.development, ['javascript']);
     assert.deepEqual(byId.ai, ['python']);
   });
@@ -96,7 +96,7 @@ describe('choosing a language', () => {
 
   test('a language the arena does not offer is refused', async () => {
     const p = await h.player('100000086', 'fay');
-    p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy', language: 'java' });
+    p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'development', difficulty: 'easy', language: 'java' });
     assert.equal((await p.inbox.waitFor(S.ERROR)).code, 'LANGUAGE_UNAVAILABLE');
     p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'easy', language: 'cobol' });
     assert.equal((await p.inbox.waitFor(S.ERROR)).code, 'INVALID_PAYLOAD');

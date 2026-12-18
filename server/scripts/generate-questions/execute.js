@@ -3,12 +3,13 @@
 // ranked matches never execute code (PRD); this runs once, offline, on code
 // the templates wrote themselves.
 import { execFile } from 'node:child_process';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 const PYTHON = process.env.PYTHON ?? 'python';
 const CXX = process.env.CXX ?? 'g++';
+const JAVA = process.env.JAVA ?? 'java';
 
 /** C++ questions are shown without these lines; every snippet is compiled with them. */
 export const CPP_PRELUDE = '#include <iostream>\n#include <string>\n#include <vector>\n#include <map>\n#include <stack>\n#include <queue>\nusing namespace std;\n\n';
@@ -29,6 +30,7 @@ export async function runSnippet(language, code) {
   if (language === 'javascript') return normalizeOutput(await run(process.execPath, ['-e', code]));
   if (language === 'python') return normalizeOutput(await run(PYTHON, ['-I', '-c', code]));
   if (language === 'cpp') return normalizeOutput(await runCpp(code));
+  if (language === 'java') return normalizeOutput(await runJava(code));
   throw new Error(`No runner for ${language}`);
 }
 
@@ -39,7 +41,7 @@ let workDir = null;
 let snippetNo = 0;
 
 async function runCpp(code) {
-  workDir ??= mkdtemp(path.join(tmpdir(), 'firetech-cpp-'));
+  workDir ??= mkdtemp(path.join(tmpdir(), 'firetech-run-'));
   const dir = path.join(await workDir, String(snippetNo++));
   await mkdir(dir);
   const src = path.join(dir, 'main.cpp');
@@ -49,16 +51,38 @@ async function runCpp(code) {
   return run(exe, []);
 }
 
+/** Java questions show `main` and static helpers; they run inside a Main class. */
+export const javaProgram = (code) => `import java.util.*;\n\npublic class Main {\n${code}\n}\n`;
+
+async function runJava(code) {
+  workDir ??= mkdtemp(path.join(tmpdir(), 'firetech-run-'));
+  const dir = path.join(await workDir, String(snippetNo++));
+  await mkdir(dir);
+  const src = path.join(dir, 'Main.java');
+  await writeFile(src, javaProgram(code));
+  return run(JAVA, [src]); // source-file mode: compiles in memory and runs (JDK 11+)
+}
+
 export async function cleanupRunners() {
-  if (!workDir) return;
-  const dir = await workDir;
-  workDir = null;
-  await rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }).catch(() => {});
+  if (workDir) {
+    const dir = await workDir;
+    workDir = null;
+    await rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }).catch(() => {});
+  }
+  // Folders an earlier run couldn't remove (a locked .exe) are swept once they are an hour old.
+  const cutoff = Date.now() - 60 * 60 * 1000;
+  for (const name of await readdir(tmpdir()).catch(() => [])) {
+    if (!/^firetech-(run|cpp)-/.test(name)) continue;
+    const dir = path.join(tmpdir(), name);
+    const old = await stat(dir).then((s) => s.mtimeMs < cutoff, () => false);
+    if (old) await rm(dir, { recursive: true, force: true }).catch(() => {});
+  }
 }
 
 const works = (cmd, args) => run(cmd, args).then(() => true, () => false);
 export const pythonAvailable = () => works(PYTHON, ['-I', '-c', 'print(1)']);
 export const cppAvailable = () => works(CXX, ['--version']);
+export const javaAvailable = () => works(JAVA, ['-version']);
 
 /** Runs everything with bounded parallelism; resolves to outputs in input order. */
 export async function runAll(snippets, concurrency = 6) {

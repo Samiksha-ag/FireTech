@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { DIFFICULTIES } from '@firetech/shared/constants';
 import { validateQuestion } from '../../src/services/questionBank.js';
 import { buildQuestion, keyOf, makeRand } from './lib.js';
-import { runAll, pythonAvailable, cppAvailable, cleanupRunners } from './execute.js';
+import { runAll, pythonAvailable, cppAvailable, javaAvailable, cleanupRunners } from './execute.js';
 import { TEMPLATES } from './templates/index.js';
 
 const CONTENT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../content/questions');
@@ -48,6 +48,7 @@ async function main() {
   const per = arg('per', 40);
   if (!(await pythonAvailable())) throw new Error('Python 3 is needed to verify the Python questions (set PYTHON=... if it is not on PATH).');
   if (!(await cppAvailable())) throw new Error('g++ is needed to verify the C++ questions (set CXX=... if it is not on PATH).');
+  if (!(await javaAvailable())) throw new Error('A JDK (11+) is needed to verify the Java questions (set JAVA=... if java is not on PATH).');
 
   // Hand-written questions keep their prompt+code; generated ones must never collide with them.
   const files = (await readdir(CONTENT_DIR)).filter((f) => f.endsWith('.json'));

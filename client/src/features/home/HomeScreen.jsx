@@ -19,6 +19,9 @@ const ARENA_INFO = {
   'mixed-tech': { icon: '✱', skills: 'A bit of everything' },
 };
 
+// Four languages don't fit one row on a small phone ("JavaScript" gets cut), so they wrap to 2 × 2 there.
+const LANGUAGE_COLUMNS = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-2 sm:grid-cols-4' };
+
 export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, onQueue, onLeaveQueue, onSignOut }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
   const [difficulty, setDifficulty] = useState(lastQueue?.difficulty ?? 'easy');
@@ -102,7 +105,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
           {offered.length > 1 && (
             <section className="mt-6">
               <h2 className="text-xs font-bold uppercase tracking-widest text-muted">Language</h2>
-              <div className="mt-2 grid gap-2" style={{ gridTemplateColumns: `repeat(${offered.length}, minmax(0, 1fr))` }} role="radiogroup" aria-label="Language">
+              <div className={`mt-2 grid gap-2 ${LANGUAGE_COLUMNS[offered.length] ?? 'grid-cols-2 sm:grid-cols-4'}`} role="radiogroup" aria-label="Language">
                 {offered.map((id) => (
                   <button
                     key={id}
