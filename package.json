@@ -18,6 +18,9 @@
     "build": "npm run build --workspace client"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
+  },
+  "allowScripts": {
+    "mongodb-memory-server": false
   }
 }
