@@ -10,7 +10,8 @@
     "bots": "node scripts/bot-client.js",
     "generate": "node scripts/generate-questions/index.js",
     "test": "node --test tests/unit tests/integration",
-    "test:db": "node --test tests/db"
+    "test:db": "node --test tests/db",
+    "concepts": "node scripts/build-concepts.js"
   },
   "dependencies": {
     "@firetech/shared": "*",

@@ -66,15 +66,30 @@ export const CURRICULUM = Object.freeze({
     { level: 16, title: 'Training and transformers', topics: ['loss-functions', 'transformers', 'fine-tuning'] },
   ],
   'core-cs': [
-    { level: 0, title: 'Networks and databases', topics: ['networks', 'dbms', 'oop'] },
-    { level: 8, title: 'Operating systems', topics: ['os'] },
-    { level: 16, title: 'Language internals', topics: ['java'] },
+    // A beginner-to-developer road: how a computer works first, then the three
+    // placement pillars (networks, DBMS, OS) once in breadth and again in depth.
+    { level: 0, title: 'How computers think', topics: ['number-systems', 'boolean-logic', 'computer-basics'] },
+    { level: 2, title: 'Programming basics', topics: ['programming-basics'] },
+    { level: 5, title: 'Objects and classes', topics: ['oop'] },
+    { level: 8, title: 'Networks 101', topics: ['networks'] },
+    { level: 12, title: 'Databases and SQL', topics: ['dbms', 'sql'] },
+    { level: 16, title: 'Operating systems', topics: ['os'] },
+    { level: 20, title: 'Language internals and memory', topics: ['java', 'memory'] },
+    { level: 25, title: 'Networks in depth', topics: ['networks-advanced', 'subnetting'] },
+    { level: 30, title: 'Databases in depth', topics: ['dbms-advanced'] },
+    { level: 35, title: 'Scheduling, paging and deadlocks', topics: ['os-advanced', 'scheduling'] },
+    { level: 40, title: 'Computer architecture', topics: ['architecture'] },
+    { level: 50, title: 'Security fundamentals', topics: ['security'] },
+    { level: 60, title: 'Distributed systems', topics: ['distributed'] },
+    { level: 70, title: 'Compilers and runtimes', topics: ['compilers'] },
+    { level: 80, title: 'Design principles', topics: ['design-principles'] },
   ],
 });
 
 /** The topic a question teaches: its first tag that isn't a bookkeeping tag. */
+const BOOKKEEPING_TAGS = new Set(['sample', 'generated', 'concept']);
 export function topicOf(question) {
-  return question.tags?.find((t) => t !== 'sample' && t !== 'generated') ?? null;
+  return question.tags?.find((t) => !BOOKKEEPING_TAGS.has(t)) ?? null;
 }
 
 export function topicUnlockLevel(arena, topic) {

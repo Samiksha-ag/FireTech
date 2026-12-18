@@ -79,19 +79,28 @@ export function buildQuestion(template, r) {
   if (distractors.length < 3) return null;
   const texts = r.shuffle([v.expected, ...distractors]);
   const options = texts.map((text, i) => ({ id: OPTION_IDS[i], text }));
-  const hash = createHash('sha1').update(v.code).digest('hex').slice(0, 8);
-  return {
+  // Code-free questions (a conversion, a calculation) hash their prompt instead.
+  const hash = createHash('sha1').update(v.code ?? v.prompt).digest('hex').slice(0, 8);
+  const q = {
     id: `gen-${template.id}-${hash}`,
     arena: template.arena,
     difficulty: template.difficulty,
-    format: 'output-prediction',
+    format: v.code ? 'output-prediction' : 'mcq',
     status: 'live',
     tags: [v.topic ?? template.topic, 'generated'],
     prompt: v.prompt ?? (template.multiline ? 'What does this print? (Lines are shown separated by spaces.)' : 'What does this print?'),
-    language: template.language,
-    codeBlock: v.code,
+    language: template.language ?? null,
+    codeBlock: v.code ?? null,
+    ...(v.codeLabel ? { codeLabel: v.codeLabel } : {}),
     options,
     correctOptionId: options[texts.indexOf(v.expected)].id,
     explanation: v.explanation,
   };
+  // What proves the answer, when it isn't simply running the shown code: a
+  // conversion checked by Python, SQL run by sqlite3. Never written to the bank.
+  if (v.verify) Object.defineProperty(q, 'verify', { value: v.verify, enumerable: false });
+  return q;
 }
+
+/** The program whose output must equal the answer. */
+export const proofOf = (q) => q.verify ?? { language: q.language, code: q.codeBlock };

@@ -1,0 +1,237 @@
+# Chapters: Programming basics (level 2), Objects and classes (level 5)
+
+@topic programming-basics
+@difficulty easy
+
+? What is a variable?
+= A named place that stores a value
+- A value that can never change
+- A kind of loop
+- A file on disk
+: A variable gives a name to a piece of memory so the program can read and change the value stored there.
+
+? Which loop is best when you know exactly how many times to repeat?
+= for loop
+- while loop with no condition
+- if statement
+- switch statement
+: A for loop is built around a counter with a start, an end and a step. A while loop suits "repeat until something happens".
+
+? What is the difference between = and == in most C-style languages?
+= = assigns a value; == compares two values
+- = compares; == assigns
+- They mean the same thing
+- == is used only for strings
+: x = 5 stores 5 in x. x == 5 asks whether x equals 5 and gives true or false.
+
+? What is a function?
+= A named block of code that can be called with inputs and may return a result
+- A variable that holds text
+- A comment in the code
+- An error message
+: Functions let you write a piece of logic once and reuse it, which keeps programs short and easy to test.
+
+? What is an infinite loop?
+= A loop whose stopping condition never becomes true
+- A loop that runs exactly once
+- A loop over a very large list
+- A loop with no body
+: For example while (i < 10) where i never changes. The program hangs unless something breaks out of the loop.
+
+? In most languages, what is the index of the first element of an array?
+= 0
+- 1
+- -1
+- It depends on the array's length
+: Arrays are zero-indexed in C, Java, Python and JavaScript: an array of n items has indexes 0 to n − 1.
+
+? What does the modulo operator % give?
+= The remainder after division
+- The quotient after division
+- The percentage of a number
+- The larger of two numbers
+: 17 % 5 = 2, because 17 = 3 × 5 + 2. It is often used to test for even numbers (n % 2 == 0).
+
+? What is a "syntax error"?
+= Code that breaks the language's grammar rules, so it can't be parsed
+- A program that gives the wrong answer
+- A crash caused by too little memory
+- A slow program
+: A missing bracket or a misspelt keyword is a syntax error. A program that runs but gives the wrong answer has a logic error.
+
+? Which data type is best for storing true or false?
+= Boolean
+- String
+- Float
+- Character
+: A Boolean holds exactly two values: true and false.
+
+? What does "pseudocode" mean?
+= A plain-language outline of an algorithm, not tied to one programming language
+- Code that has a virus
+- Code written in binary
+- A compiled program
+: Pseudocode describes the steps clearly enough to turn into any language, and is used to plan and explain algorithms.
+
+? What is a comment in code?
+= Text the compiler or interpreter ignores, written for human readers
+- A command that prints to the screen
+- A variable that stores text
+- A warning from the compiler
+: Comments explain why the code does something. They do not change how it runs.
+
+? What does it mean to "return" a value from a function?
+= The function ends and hands the value back to the caller
+- The function prints the value
+- The function starts again from the top
+- The value is saved to a file
+: result = square(4) receives whatever square sends back with return.
+
+@difficulty medium
+
+? What is recursion?
+= A function that solves a problem by calling itself on a smaller version of it
+- A loop that never ends
+- Running two functions at the same time
+- Calling a function from another file
+: A recursive function needs a base case that stops the calls; without one it overflows the call stack.
+
+? What is the difference between passing by value and passing by reference?
+= By value copies the data; by reference lets the function change the caller's variable
+- By value is faster in every case
+- By reference copies the data; by value shares it
+- There is no difference
+: With pass-by-value the function works on a copy. Java and Python pass references to objects by value, so they can change an object's contents but not rebind the caller's variable.
+
+? What does "short-circuit evaluation" mean for A && B?
+= If A is false, B is not evaluated at all
+- B is always evaluated first
+- Both sides run in parallel
+- The result is converted to a number
+: The answer is already known to be false, so the right side is skipped. That is why x != null && x.size() > 0 is safe.
+
+? What is the scope of a variable declared inside a function?
+= Only that function (it is local)
+- The whole program
+- Only the next line
+- Every file in the project
+: Local variables exist only while the function runs and can't be seen from outside it.
+
+? Which error is found only while the program runs, not when it is compiled?
+= Dividing by a variable that happens to be zero
+- A missing semicolon
+- A misspelt keyword
+- An unclosed bracket
+: Division by zero depends on values known at run time, so it is a runtime error. The others are syntax errors the compiler catches.
+
+@topic oop
+@difficulty easy
+
+? What is the relationship between a class and an object?
+= A class is a blueprint; an object is an instance made from it
+- They are the same thing
+- An object is a blueprint; a class is an instance
+- A class is a kind of variable inside an object
+: Car is a class; myCar = new Car() is an object with its own values for the fields the class defines.
+
+? What is a constructor?
+= A special method that runs when an object is created, to set it up
+- A method that deletes an object
+- A loop inside a class
+- A variable that holds the class name
+: Constructors give a new object its starting state, for example new Point(3, 4).
+
+? Which OOP idea lets a class reuse the fields and methods of another class?
+= Inheritance
+- Encapsulation
+- Abstraction
+- Compilation
+: class Dog extends Animal: Dog inherits what Animal has and can add or override behaviour.
+
+? What does a "private" field mean?
+= It can only be accessed from inside its own class
+- It can be accessed from anywhere
+- It is stored on the disk
+- It cannot be changed, even by the class
+: Private members hide the internal state, so other code must go through the class's public methods.
+
+? In OOP, what is a "method"?
+= A function that belongs to a class or object
+- A variable inside a loop
+- A type of comment
+- A way of compiling code
+: account.deposit(100) calls the deposit method on the account object.
+
+? Which OOP idea means showing only what an object does, and hiding how it does it?
+= Abstraction
+- Inheritance
+- Recursion
+- Overloading
+: You can call list.sort() without knowing which sorting algorithm runs inside. Interfaces and abstract classes express abstraction.
+
+@difficulty medium
+
+? What is method overriding?
+= A subclass providing its own version of a method it inherited
+- Two methods in one class with the same name but different parameters
+- Deleting a method from a class
+- Calling a method twice
+: Dog overrides Animal's speak(). Same name and parameters, different behaviour, chosen at run time.
+
+? What is method overloading?
+= Several methods in one class with the same name but different parameter lists
+- A subclass replacing a parent's method
+- A method that calls itself
+- A method with too many lines of code
+: add(int, int) and add(double, double) can sit side by side. The compiler picks one from the argument types (compile-time polymorphism).
+
+? What is the difference between an abstract class and an interface in Java?
+= An abstract class can hold state and constructors; a class can implement many interfaces but extend one class
+- An interface can hold fields that change; an abstract class can't
+- An abstract class can be instantiated directly
+- There is no difference since Java 8
+: Both describe what subclasses must do. Interfaces carry no instance state; Java allows single class inheritance but multiple interfaces.
+
+? What does "favour composition over inheritance" suggest?
+= Build objects by combining other objects rather than through deep class hierarchies
+- Never use classes
+- Always inherit from at least two classes
+- Put all code in one class
+: A Car has an Engine instead of extending it. Composition keeps classes loosely coupled and easy to change.
+
+? What is runtime polymorphism?
+= One call, such as shape.area(), running different code depending on the object's actual class
+- Changing a variable's type while the program runs
+- Running the same program on different computers
+- Overloading a method with different parameters
+: Shape s = new Circle(); s.area() runs Circle's area(). The method is chosen by the object's real class at run time (dynamic dispatch).
+
+? What is the "diamond problem"?
+= Ambiguity when a class inherits the same method from two parents that share an ancestor
+- A memory leak in large class hierarchies
+- A class with four constructors
+- An infinite loop between two objects
+: If B and C both override A's method and D extends both, which one does D get? Java avoids it by allowing only one parent class.
+
+@difficulty hard
+
+? What does the Liskov Substitution Principle require?
+= Anywhere a parent type is used, a subclass object must work without breaking correctness
+- Every class must have exactly one parent
+- Subclasses must override every method
+- Parent classes must be abstract
+: The classic violation: Square extends Rectangle but breaks code that sets width and height separately.
+
+? Why can a static method not be overridden in Java?
+= It belongs to the class, so it is chosen at compile time, not by the object at run time
+- Static methods cannot have parameters
+- Static methods are always private
+- Static methods run only once
+: A subclass static method with the same signature hides the parent's one; there is no dynamic dispatch.
+
+? What is the difference between a shallow copy and a deep copy of an object?
+= A shallow copy shares the nested objects; a deep copy duplicates them too
+- A deep copy is always faster
+- A shallow copy copies only private fields
+- There is no difference for objects
+: Change a list inside a shallow copy and the original sees the change too, because both point to the same list.

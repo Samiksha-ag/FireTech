@@ -1,0 +1,285 @@
+# Chapter: How computers think (level 0)
+# number-systems, boolean-logic, computer-basics
+
+@topic computer-basics
+@difficulty easy
+
+? How many bits are in one byte?
+= 8
+- 4
+- 16
+- 10
+: A byte is 8 bits. Half a byte (4 bits) is called a nibble.
+
+? Which component carries out the instructions of a program?
+= CPU
+- RAM
+- Hard disk
+- Power supply
+: The CPU (central processing unit) fetches, decodes and executes instructions. RAM only holds the program and its data while it runs.
+
+? What happens to the contents of RAM when the computer is switched off?
+= They are lost
+- They are saved to the CPU
+- They stay until overwritten
+- They are compressed automatically
+: RAM is volatile memory: it needs power to keep its data. Anything you want to keep must be saved to storage such as an SSD.
+
+? Which of these is non-volatile storage?
+= SSD
+- RAM
+- CPU registers
+- CPU cache
+: An SSD keeps its data without power. Registers, cache and RAM are all volatile.
+
+? Which of these is fastest to access?
+= CPU registers
+- RAM
+- SSD
+- Hard disk
+: The memory hierarchy runs registers → cache → RAM → SSD → hard disk, getting larger, cheaper and slower at each step.
+
+? What is an operating system's main job?
+= Manage hardware and share it between programs
+- Compile source code into machine code
+- Browse the internet
+- Design the computer's circuits
+: The OS manages the CPU, memory, files and devices, and gives programs a safe, shared way to use them.
+
+? What is the main job of a compiler?
+= Translate a whole program into machine code before it runs
+- Run a program one line at a time
+- Find bugs while you type
+- Connect a computer to the network
+: A compiler translates the whole program ahead of time. An interpreter instead executes it statement by statement.
+
+? What does "firmware" usually mean?
+= Low-level software stored in a device's non-volatile memory
+- A program that only runs on servers
+- A computer's metal casing
+- Any software bought in a shop
+: Firmware such as a BIOS/UEFI or a router's software is stored on the device itself and controls the hardware at a low level.
+
+? Which character encoding can represent text in every human script, including emoji?
+= Unicode (e.g. UTF-8)
+- ASCII
+- Binary
+- Morse code
+: ASCII has only 128 characters. Unicode assigns a code point to characters from every script; UTF-8 is the most common way to store them as bytes.
+
+? Roughly how many bytes is 1 KB, in the binary convention used for memory?
+= 1024
+- 1000
+- 100
+- 8
+: Memory sizes use powers of two: 1 KB = 2¹⁰ = 1024 bytes. Storage makers often use 1000 instead, which is why a "1 TB" disk shows less space.
+
+@difficulty medium
+
+? What does the program counter (PC) register hold?
+= The address of the next instruction to execute
+- The number of programs running
+- The result of the last addition
+- The amount of free memory
+: After each fetch the PC moves to the next instruction; a jump or branch writes a new address into it.
+
+? What is the fetch-decode-execute cycle?
+= The loop the CPU repeats for every instruction
+- The way an OS installs programs
+- The order in which a compiler reads files
+- How data is sent over a network
+: The CPU fetches an instruction from memory, decodes what it means, executes it, and repeats.
+
+? In UTF-8, how many bytes does an ASCII character such as 'A' take?
+= 1
+- 2
+- 4
+- 8
+: UTF-8 is backward compatible with ASCII: the first 128 characters use one byte each. Other characters use 2 to 4 bytes.
+
+@topic number-systems
+@difficulty easy
+
+? Which digits does the binary number system use?
+= 0 and 1
+- 0 to 9
+- 0 to 7
+- 1 and 2
+: Binary is base 2, so it has exactly two digits: 0 and 1.
+
+? How many different values can 4 bits represent?
+= 16
+- 4
+- 8
+- 15
+: Each bit doubles the count: 2⁴ = 16 values, from 0000 to 1111 (0 to 15).
+
+? Which base is hexadecimal?
+= 16
+- 8
+- 6
+- 12
+: Hexadecimal uses 16 digits: 0–9 and then A–F for 10 to 15.
+
+? Which base is the octal number system?
+= 8
+- 2
+- 10
+- 16
+: Octal uses digits 0 to 7. Each octal digit maps to exactly 3 bits.
+
+? How many bits does one hexadecimal digit represent?
+= 4
+- 2
+- 8
+- 16
+: 16 = 2⁴, so one hex digit is exactly 4 bits. That is why a byte is written as two hex digits, like 0xFF.
+
+? What is the largest value an unsigned 8-bit number can hold?
+= 255
+- 256
+- 127
+- 128
+: 8 bits give 2⁸ = 256 values, from 0 to 255.
+
+? What is the place value of the leftmost 1 in the binary number 1000?
+= 8
+- 4
+- 1000
+- 16
+: Binary places from the right are 1, 2, 4, 8, … so the fourth place is 8.
+
+? What does appending a 0 to the right of a binary number do?
+= Doubles it
+- Halves it
+- Adds 1
+- Changes nothing
+: Every digit moves one place left, and each place is worth twice as much: 101 (5) becomes 1010 (10).
+
+@difficulty medium
+
+? What is the range of an 8-bit signed integer in two's complement?
+= -128 to 127
+- -127 to 127
+- -255 to 255
+- 0 to 255
+: Two's complement gives one more negative value than positive: −2⁷ to 2⁷ − 1.
+
+? Why do computers store negative integers in two's complement rather than with a sign bit?
+= Addition and subtraction use the same circuit, and there is only one zero
+- It uses fewer bits for positive numbers
+- It makes multiplication impossible to overflow
+- It is easier for humans to read
+: With two's complement, the adder handles signed and unsigned numbers alike, and there is no separate −0 as in sign-and-magnitude.
+
+? Why does 0.1 + 0.2 not exactly equal 0.3 in most languages?
+= 0.1 and 0.2 cannot be stored exactly in binary floating point
+- The CPU rounds every addition to one decimal place
+- Floating-point addition is not commutative
+- It is a bug only in JavaScript
+: Like 1/3 in decimal, 0.1 is an endless fraction in binary. IEEE 754 stores the nearest value, so the sum comes out as 0.30000000000000004.
+
+? In IEEE 754 single precision, how many bits are used in total?
+= 32
+- 16
+- 64
+- 24
+: Single precision (float) is 32 bits: 1 sign, 8 exponent and 23 fraction bits. Double precision is 64 bits.
+
+? What happens when an unsigned 8-bit counter holding 255 is increased by 1?
+= It wraps around to 0
+- It becomes 256
+- It stays at 255
+- The computer crashes
+: 256 needs 9 bits. The ninth bit is lost, leaving 00000000. This is called overflow.
+
+@topic boolean-logic
+@difficulty easy
+
+? What does A AND B give when A is true and B is false?
+= false
+- true
+- A
+- undefined
+: AND is true only when both inputs are true.
+
+? What does A OR B give when A is false and B is true?
+= true
+- false
+- B is ignored
+- error
+: OR is true when at least one input is true.
+
+? What is NOT (NOT A)?
+= A
+- NOT A
+- always true
+- always false
+: Negating twice gets back where you started (double negation).
+
+? Which gate outputs true only when its two inputs are different?
+= XOR
+- AND
+- OR
+- NAND
+: XOR (exclusive or) is true for 1,0 and 0,1, and false when the inputs match.
+
+? How many rows does the truth table of a 2-input gate have?
+= 4
+- 2
+- 3
+- 8
+: Each input can be 0 or 1, so 2 × 2 = 4 combinations. With n inputs there are 2ⁿ rows.
+
+? Which gate gives the opposite of AND?
+= NAND
+- NOR
+- XOR
+- NOT
+: NAND = NOT (A AND B). It is false only when both inputs are true.
+
+@difficulty medium
+
+? By De Morgan's law, NOT (A AND B) equals:
+= (NOT A) OR (NOT B)
+- (NOT A) AND (NOT B)
+- A OR B
+- NOT A AND B
+: De Morgan: negating an AND gives an OR of the negations, and negating an OR gives an AND of the negations.
+
+? Why are NAND gates called "universal"?
+= Any logic circuit can be built from NAND gates alone
+- They work at any voltage
+- They are used in every CPU instruction
+- They can store one bit of memory by themselves
+: NOT, AND and OR can all be made from NANDs, so any Boolean function can. NOR is universal too.
+
+? Which simplification is correct?
+= A OR (A AND B) = A
+- A AND (A OR B) = B
+- A OR NOT A = false
+- A AND NOT A = true
+: This is the absorption law: if A is true the whole thing is true; if A is false, A AND B is false too.
+
+? What does a half adder compute for the two input bits?
+= A sum bit (XOR) and a carry bit (AND)
+- Only the sum, using OR
+- The larger of the two bits
+- A sum bit (AND) and a carry bit (XOR)
+: 1 + 1 = 10 in binary: sum 0 (XOR) and carry 1 (AND). A full adder also takes a carry in.
+
+@difficulty hard
+
+? A circuit's output depends on the current inputs and also on what it stored before. What kind of circuit is it?
+= Sequential
+- Combinational
+- Analog
+- Asynchronous only
+: Sequential circuits, such as flip-flops, registers and counters, have memory. Combinational circuits like adders depend only on the current inputs.
+
+? How many distinct Boolean functions of 2 inputs exist?
+= 16
+- 4
+- 8
+- 2
+: A 2-input truth table has 4 rows, each of which can output 0 or 1: 2⁴ = 16 possible functions.

@@ -1,0 +1,6946 @@
+[
+ {
+  "id": "c-cs-00b083b394",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "How many bits are in one byte?",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "16"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A byte is 8 bits. Half a byte (4 bits) is called a nibble."
+ },
+ {
+  "id": "c-cs-40fc3d53ed",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "Which component carries out the instructions of a program?",
+  "options": [
+   {
+    "id": "a",
+    "text": "RAM"
+   },
+   {
+    "id": "b",
+    "text": "Power supply"
+   },
+   {
+    "id": "c",
+    "text": "Hard disk"
+   },
+   {
+    "id": "d",
+    "text": "CPU"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The CPU (central processing unit) fetches, decodes and executes instructions. RAM only holds the program and its data while it runs."
+ },
+ {
+  "id": "c-cs-e61f0b97dc",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "What happens to the contents of RAM when the computer is switched off?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They are compressed automatically"
+   },
+   {
+    "id": "b",
+    "text": "They are saved to the CPU"
+   },
+   {
+    "id": "c",
+    "text": "They stay until overwritten"
+   },
+   {
+    "id": "d",
+    "text": "They are lost"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "RAM is volatile memory: it needs power to keep its data. Anything you want to keep must be saved to storage such as an SSD."
+ },
+ {
+  "id": "c-cs-8473aedc94",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "Which of these is non-volatile storage?",
+  "options": [
+   {
+    "id": "a",
+    "text": "CPU cache"
+   },
+   {
+    "id": "b",
+    "text": "SSD"
+   },
+   {
+    "id": "c",
+    "text": "CPU registers"
+   },
+   {
+    "id": "d",
+    "text": "RAM"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "An SSD keeps its data without power. Registers, cache and RAM are all volatile."
+ },
+ {
+  "id": "c-cs-fe299ec5eb",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "Which of these is fastest to access?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Hard disk"
+   },
+   {
+    "id": "b",
+    "text": "SSD"
+   },
+   {
+    "id": "c",
+    "text": "CPU registers"
+   },
+   {
+    "id": "d",
+    "text": "RAM"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The memory hierarchy runs registers → cache → RAM → SSD → hard disk, getting larger, cheaper and slower at each step."
+ },
+ {
+  "id": "c-cs-74e4008884",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "What is an operating system's main job?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Compile source code into machine code"
+   },
+   {
+    "id": "b",
+    "text": "Manage hardware and share it between programs"
+   },
+   {
+    "id": "c",
+    "text": "Browse the internet"
+   },
+   {
+    "id": "d",
+    "text": "Design the computer's circuits"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The OS manages the CPU, memory, files and devices, and gives programs a safe, shared way to use them."
+ },
+ {
+  "id": "c-cs-46d18f2cd7",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "What is the main job of a compiler?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Run a program one line at a time"
+   },
+   {
+    "id": "b",
+    "text": "Translate a whole program into machine code before it runs"
+   },
+   {
+    "id": "c",
+    "text": "Connect a computer to the network"
+   },
+   {
+    "id": "d",
+    "text": "Find bugs while you type"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A compiler translates the whole program ahead of time. An interpreter instead executes it statement by statement."
+ },
+ {
+  "id": "c-cs-921855b8ea",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "What does \"firmware\" usually mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A computer's metal casing"
+   },
+   {
+    "id": "b",
+    "text": "A program that only runs on servers"
+   },
+   {
+    "id": "c",
+    "text": "Low-level software stored in a device's non-volatile memory"
+   },
+   {
+    "id": "d",
+    "text": "Any software bought in a shop"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Firmware such as a BIOS/UEFI or a router's software is stored on the device itself and controls the hardware at a low level."
+ },
+ {
+  "id": "c-cs-8a3ecf325f",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "Which character encoding can represent text in every human script, including emoji?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Binary"
+   },
+   {
+    "id": "b",
+    "text": "Unicode (e.g. UTF-8)"
+   },
+   {
+    "id": "c",
+    "text": "ASCII"
+   },
+   {
+    "id": "d",
+    "text": "Morse code"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "ASCII has only 128 characters. Unicode assigns a code point to characters from every script; UTF-8 is the most common way to store them as bytes."
+ },
+ {
+  "id": "c-cs-f7f09a50ae",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "Roughly how many bytes is 1 KB, in the binary convention used for memory?",
+  "options": [
+   {
+    "id": "a",
+    "text": "100"
+   },
+   {
+    "id": "b",
+    "text": "1024"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "1000"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Memory sizes use powers of two: 1 KB = 2¹⁰ = 1024 bytes. Storage makers often use 1000 instead, which is why a \"1 TB\" disk shows less space."
+ },
+ {
+  "id": "c-cs-bf3cfd58cd",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "What does the program counter (PC) register hold?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The address of the next instruction to execute"
+   },
+   {
+    "id": "b",
+    "text": "The number of programs running"
+   },
+   {
+    "id": "c",
+    "text": "The result of the last addition"
+   },
+   {
+    "id": "d",
+    "text": "The amount of free memory"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "After each fetch the PC moves to the next instruction; a jump or branch writes a new address into it."
+ },
+ {
+  "id": "c-cs-33e2d0b266",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "What is the fetch-decode-execute cycle?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The loop the CPU repeats for every instruction"
+   },
+   {
+    "id": "b",
+    "text": "How data is sent over a network"
+   },
+   {
+    "id": "c",
+    "text": "The way an OS installs programs"
+   },
+   {
+    "id": "d",
+    "text": "The order in which a compiler reads files"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The CPU fetches an instruction from memory, decodes what it means, executes it, and repeats."
+ },
+ {
+  "id": "c-cs-c09b416f87",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "In UTF-8, how many bytes does an ASCII character such as 'A' take?",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "UTF-8 is backward compatible with ASCII: the first 128 characters use one byte each. Other characters use 2 to 4 bytes."
+ },
+ {
+  "id": "c-cs-ca3c772d1d",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "Which digits does the binary number system use?",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 to 7"
+   },
+   {
+    "id": "b",
+    "text": "1 and 2"
+   },
+   {
+    "id": "c",
+    "text": "0 and 1"
+   },
+   {
+    "id": "d",
+    "text": "0 to 9"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Binary is base 2, so it has exactly two digits: 0 and 1."
+ },
+ {
+  "id": "c-cs-9bfc598686",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "How many different values can 4 bits represent?",
+  "options": [
+   {
+    "id": "a",
+    "text": "15"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Each bit doubles the count: 2⁴ = 16 values, from 0000 to 1111 (0 to 15)."
+ },
+ {
+  "id": "c-cs-ba8a3efcb7",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "Which base is hexadecimal?",
+  "options": [
+   {
+    "id": "a",
+    "text": "16"
+   },
+   {
+    "id": "b",
+    "text": "12"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Hexadecimal uses 16 digits: 0–9 and then A–F for 10 to 15."
+ },
+ {
+  "id": "c-cs-70d4bffeb1",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "Which base is the octal number system?",
+  "options": [
+   {
+    "id": "a",
+    "text": "16"
+   },
+   {
+    "id": "b",
+    "text": "8"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Octal uses digits 0 to 7. Each octal digit maps to exactly 3 bits."
+ },
+ {
+  "id": "c-cs-3c5934a3ea",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "How many bits does one hexadecimal digit represent?",
+  "options": [
+   {
+    "id": "a",
+    "text": "16"
+   },
+   {
+    "id": "b",
+    "text": "8"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "16 = 2⁴, so one hex digit is exactly 4 bits. That is why a byte is written as two hex digits, like 0xFF."
+ },
+ {
+  "id": "c-cs-e16e322042",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "What is the largest value an unsigned 8-bit number can hold?",
+  "options": [
+   {
+    "id": "a",
+    "text": "127"
+   },
+   {
+    "id": "b",
+    "text": "256"
+   },
+   {
+    "id": "c",
+    "text": "128"
+   },
+   {
+    "id": "d",
+    "text": "255"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "8 bits give 2⁸ = 256 values, from 0 to 255."
+ },
+ {
+  "id": "c-cs-f823e03a4c",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "What is the place value of the leftmost 1 in the binary number 1000?",
+  "options": [
+   {
+    "id": "a",
+    "text": "16"
+   },
+   {
+    "id": "b",
+    "text": "1000"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Binary places from the right are 1, 2, 4, 8, … so the fourth place is 8."
+ },
+ {
+  "id": "c-cs-cbb77ca596",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "What does appending a 0 to the right of a binary number do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Changes nothing"
+   },
+   {
+    "id": "b",
+    "text": "Doubles it"
+   },
+   {
+    "id": "c",
+    "text": "Halves it"
+   },
+   {
+    "id": "d",
+    "text": "Adds 1"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Every digit moves one place left, and each place is worth twice as much: 101 (5) becomes 1010 (10)."
+ },
+ {
+  "id": "c-cs-39af33cc03",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "What is the range of an 8-bit signed integer in two's complement?",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 to 255"
+   },
+   {
+    "id": "b",
+    "text": "-255 to 255"
+   },
+   {
+    "id": "c",
+    "text": "-127 to 127"
+   },
+   {
+    "id": "d",
+    "text": "-128 to 127"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Two's complement gives one more negative value than positive: −2⁷ to 2⁷ − 1."
+ },
+ {
+  "id": "c-cs-ae51328a9a",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "Why do computers store negative integers in two's complement rather than with a sign bit?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is easier for humans to read"
+   },
+   {
+    "id": "b",
+    "text": "It uses fewer bits for positive numbers"
+   },
+   {
+    "id": "c",
+    "text": "It makes multiplication impossible to overflow"
+   },
+   {
+    "id": "d",
+    "text": "Addition and subtraction use the same circuit, and there is only one zero"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "With two's complement, the adder handles signed and unsigned numbers alike, and there is no separate −0 as in sign-and-magnitude."
+ },
+ {
+  "id": "c-cs-35e09f2b1c",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "Why does 0.1 + 0.2 not exactly equal 0.3 in most languages?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is a bug only in JavaScript"
+   },
+   {
+    "id": "b",
+    "text": "0.1 and 0.2 cannot be stored exactly in binary floating point"
+   },
+   {
+    "id": "c",
+    "text": "Floating-point addition is not commutative"
+   },
+   {
+    "id": "d",
+    "text": "The CPU rounds every addition to one decimal place"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Like 1/3 in decimal, 0.1 is an endless fraction in binary. IEEE 754 stores the nearest value, so the sum comes out as 0.30000000000000004."
+ },
+ {
+  "id": "c-cs-7e7747e427",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "In IEEE 754 single precision, how many bits are used in total?",
+  "options": [
+   {
+    "id": "a",
+    "text": "16"
+   },
+   {
+    "id": "b",
+    "text": "24"
+   },
+   {
+    "id": "c",
+    "text": "64"
+   },
+   {
+    "id": "d",
+    "text": "32"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Single precision (float) is 32 bits: 1 sign, 8 exponent and 23 fraction bits. Double precision is 64 bits."
+ },
+ {
+  "id": "c-cs-67a3a614a3",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "What happens when an unsigned 8-bit counter holding 255 is increased by 1?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The computer crashes"
+   },
+   {
+    "id": "b",
+    "text": "It becomes 256"
+   },
+   {
+    "id": "c",
+    "text": "It wraps around to 0"
+   },
+   {
+    "id": "d",
+    "text": "It stays at 255"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "256 needs 9 bits. The ninth bit is lost, leaving 00000000. This is called overflow."
+ },
+ {
+  "id": "c-cs-dcb187c16a",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "What does A AND B give when A is true and B is false?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A"
+   },
+   {
+    "id": "b",
+    "text": "undefined"
+   },
+   {
+    "id": "c",
+    "text": "false"
+   },
+   {
+    "id": "d",
+    "text": "true"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "AND is true only when both inputs are true."
+ },
+ {
+  "id": "c-cs-3746c11e55",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "What does A OR B give when A is false and B is true?",
+  "options": [
+   {
+    "id": "a",
+    "text": "false"
+   },
+   {
+    "id": "b",
+    "text": "error"
+   },
+   {
+    "id": "c",
+    "text": "true"
+   },
+   {
+    "id": "d",
+    "text": "B is ignored"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "OR is true when at least one input is true."
+ },
+ {
+  "id": "c-cs-eac409fda7",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "What is NOT (NOT A)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A"
+   },
+   {
+    "id": "b",
+    "text": "NOT A"
+   },
+   {
+    "id": "c",
+    "text": "always false"
+   },
+   {
+    "id": "d",
+    "text": "always true"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Negating twice gets back where you started (double negation)."
+ },
+ {
+  "id": "c-cs-39365cb44b",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "Which gate outputs true only when its two inputs are different?",
+  "options": [
+   {
+    "id": "a",
+    "text": "XOR"
+   },
+   {
+    "id": "b",
+    "text": "NAND"
+   },
+   {
+    "id": "c",
+    "text": "OR"
+   },
+   {
+    "id": "d",
+    "text": "AND"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "XOR (exclusive or) is true for 1,0 and 0,1, and false when the inputs match."
+ },
+ {
+  "id": "c-cs-51de39b0f8",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "How many rows does the truth table of a 2-input gate have?",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "8"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Each input can be 0 or 1, so 2 × 2 = 4 combinations. With n inputs there are 2ⁿ rows."
+ },
+ {
+  "id": "c-cs-1376553442",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "Which gate gives the opposite of AND?",
+  "options": [
+   {
+    "id": "a",
+    "text": "NOR"
+   },
+   {
+    "id": "b",
+    "text": "XOR"
+   },
+   {
+    "id": "c",
+    "text": "NAND"
+   },
+   {
+    "id": "d",
+    "text": "NOT"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "NAND = NOT (A AND B). It is false only when both inputs are true."
+ },
+ {
+  "id": "c-cs-24c3a187f0",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "By De Morgan's law, NOT (A AND B) equals:",
+  "options": [
+   {
+    "id": "a",
+    "text": "(NOT A) OR (NOT B)"
+   },
+   {
+    "id": "b",
+    "text": "NOT A AND B"
+   },
+   {
+    "id": "c",
+    "text": "(NOT A) AND (NOT B)"
+   },
+   {
+    "id": "d",
+    "text": "A OR B"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "De Morgan: negating an AND gives an OR of the negations, and negating an OR gives an AND of the negations."
+ },
+ {
+  "id": "c-cs-925159ede6",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "Why are NAND gates called \"universal\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They work at any voltage"
+   },
+   {
+    "id": "b",
+    "text": "They are used in every CPU instruction"
+   },
+   {
+    "id": "c",
+    "text": "Any logic circuit can be built from NAND gates alone"
+   },
+   {
+    "id": "d",
+    "text": "They can store one bit of memory by themselves"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "NOT, AND and OR can all be made from NANDs, so any Boolean function can. NOR is universal too."
+ },
+ {
+  "id": "c-cs-8f13971fef",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "Which simplification is correct?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A AND (A OR B) = B"
+   },
+   {
+    "id": "b",
+    "text": "A OR (A AND B) = A"
+   },
+   {
+    "id": "c",
+    "text": "A AND NOT A = true"
+   },
+   {
+    "id": "d",
+    "text": "A OR NOT A = false"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "This is the absorption law: if A is true the whole thing is true; if A is false, A AND B is false too."
+ },
+ {
+  "id": "c-cs-18a6868e47",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "What does a half adder compute for the two input bits?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only the sum, using OR"
+   },
+   {
+    "id": "b",
+    "text": "The larger of the two bits"
+   },
+   {
+    "id": "c",
+    "text": "A sum bit (AND) and a carry bit (XOR)"
+   },
+   {
+    "id": "d",
+    "text": "A sum bit (XOR) and a carry bit (AND)"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "1 + 1 = 10 in binary: sum 0 (XOR) and carry 1 (AND). A full adder also takes a carry in."
+ },
+ {
+  "id": "c-cs-b99a0ab4c8",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "A circuit's output depends on the current inputs and also on what it stored before. What kind of circuit is it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Combinational"
+   },
+   {
+    "id": "b",
+    "text": "Sequential"
+   },
+   {
+    "id": "c",
+    "text": "Analog"
+   },
+   {
+    "id": "d",
+    "text": "Asynchronous only"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Sequential circuits, such as flip-flops, registers and counters, have memory. Combinational circuits like adders depend only on the current inputs."
+ },
+ {
+  "id": "c-cs-8fdc2acd15",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "How many distinct Boolean functions of 2 inputs exist?",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A 2-input truth table has 4 rows, each of which can output 0 or 1: 2⁴ = 16 possible functions."
+ },
+ {
+  "id": "c-cs-a90c2f5730",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is a variable?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A named place that stores a value"
+   },
+   {
+    "id": "b",
+    "text": "A kind of loop"
+   },
+   {
+    "id": "c",
+    "text": "A value that can never change"
+   },
+   {
+    "id": "d",
+    "text": "A file on disk"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A variable gives a name to a piece of memory so the program can read and change the value stored there."
+ },
+ {
+  "id": "c-cs-9bf2300a63",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "Which loop is best when you know exactly how many times to repeat?",
+  "options": [
+   {
+    "id": "a",
+    "text": "for loop"
+   },
+   {
+    "id": "b",
+    "text": "if statement"
+   },
+   {
+    "id": "c",
+    "text": "while loop with no condition"
+   },
+   {
+    "id": "d",
+    "text": "switch statement"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A for loop is built around a counter with a start, an end and a step. A while loop suits \"repeat until something happens\"."
+ },
+ {
+  "id": "c-cs-5d8099d53f",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is the difference between = and == in most C-style languages?",
+  "options": [
+   {
+    "id": "a",
+    "text": "= compares; == assigns"
+   },
+   {
+    "id": "b",
+    "text": "== is used only for strings"
+   },
+   {
+    "id": "c",
+    "text": "They mean the same thing"
+   },
+   {
+    "id": "d",
+    "text": "= assigns a value; == compares two values"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "x = 5 stores 5 in x. x == 5 asks whether x equals 5 and gives true or false."
+ },
+ {
+  "id": "c-cs-63ce3c145c",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is a function?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A named block of code that can be called with inputs and may return a result"
+   },
+   {
+    "id": "b",
+    "text": "An error message"
+   },
+   {
+    "id": "c",
+    "text": "A comment in the code"
+   },
+   {
+    "id": "d",
+    "text": "A variable that holds text"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Functions let you write a piece of logic once and reuse it, which keeps programs short and easy to test."
+ },
+ {
+  "id": "c-cs-4481b59608",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is an infinite loop?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A loop whose stopping condition never becomes true"
+   },
+   {
+    "id": "b",
+    "text": "A loop that runs exactly once"
+   },
+   {
+    "id": "c",
+    "text": "A loop with no body"
+   },
+   {
+    "id": "d",
+    "text": "A loop over a very large list"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "For example while (i < 10) where i never changes. The program hangs unless something breaks out of the loop."
+ },
+ {
+  "id": "c-cs-4eeccab26f",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "In most languages, what is the index of the first element of an array?",
+  "options": [
+   {
+    "id": "a",
+    "text": "-1"
+   },
+   {
+    "id": "b",
+    "text": "0"
+   },
+   {
+    "id": "c",
+    "text": "It depends on the array's length"
+   },
+   {
+    "id": "d",
+    "text": "1"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Arrays are zero-indexed in C, Java, Python and JavaScript: an array of n items has indexes 0 to n − 1."
+ },
+ {
+  "id": "c-cs-c5e741a13b",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What does the modulo operator % give?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The remainder after division"
+   },
+   {
+    "id": "b",
+    "text": "The quotient after division"
+   },
+   {
+    "id": "c",
+    "text": "The larger of two numbers"
+   },
+   {
+    "id": "d",
+    "text": "The percentage of a number"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "17 % 5 = 2, because 17 = 3 × 5 + 2. It is often used to test for even numbers (n % 2 == 0)."
+ },
+ {
+  "id": "c-cs-784a25185e",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is a \"syntax error\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A slow program"
+   },
+   {
+    "id": "b",
+    "text": "A program that gives the wrong answer"
+   },
+   {
+    "id": "c",
+    "text": "A crash caused by too little memory"
+   },
+   {
+    "id": "d",
+    "text": "Code that breaks the language's grammar rules, so it can't be parsed"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A missing bracket or a misspelt keyword is a syntax error. A program that runs but gives the wrong answer has a logic error."
+ },
+ {
+  "id": "c-cs-15075f1529",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "Which data type is best for storing true or false?",
+  "options": [
+   {
+    "id": "a",
+    "text": "String"
+   },
+   {
+    "id": "b",
+    "text": "Character"
+   },
+   {
+    "id": "c",
+    "text": "Float"
+   },
+   {
+    "id": "d",
+    "text": "Boolean"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A Boolean holds exactly two values: true and false."
+ },
+ {
+  "id": "c-cs-8acefaefce",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What does \"pseudocode\" mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A compiled program"
+   },
+   {
+    "id": "b",
+    "text": "A plain-language outline of an algorithm, not tied to one programming language"
+   },
+   {
+    "id": "c",
+    "text": "Code that has a virus"
+   },
+   {
+    "id": "d",
+    "text": "Code written in binary"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Pseudocode describes the steps clearly enough to turn into any language, and is used to plan and explain algorithms."
+ },
+ {
+  "id": "c-cs-854ab811ce",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is a comment in code?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Text the compiler or interpreter ignores, written for human readers"
+   },
+   {
+    "id": "b",
+    "text": "A variable that stores text"
+   },
+   {
+    "id": "c",
+    "text": "A warning from the compiler"
+   },
+   {
+    "id": "d",
+    "text": "A command that prints to the screen"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Comments explain why the code does something. They do not change how it runs."
+ },
+ {
+  "id": "c-cs-89df9750c5",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What does it mean to \"return\" a value from a function?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The function starts again from the top"
+   },
+   {
+    "id": "b",
+    "text": "The function ends and hands the value back to the caller"
+   },
+   {
+    "id": "c",
+    "text": "The value is saved to a file"
+   },
+   {
+    "id": "d",
+    "text": "The function prints the value"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "result = square(4) receives whatever square sends back with return."
+ },
+ {
+  "id": "c-cs-7ec9370245",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is recursion?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A loop that never ends"
+   },
+   {
+    "id": "b",
+    "text": "Running two functions at the same time"
+   },
+   {
+    "id": "c",
+    "text": "Calling a function from another file"
+   },
+   {
+    "id": "d",
+    "text": "A function that solves a problem by calling itself on a smaller version of it"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A recursive function needs a base case that stops the calls; without one it overflows the call stack."
+ },
+ {
+  "id": "c-cs-5757aadcc3",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is the difference between passing by value and passing by reference?",
+  "options": [
+   {
+    "id": "a",
+    "text": "By value is faster in every case"
+   },
+   {
+    "id": "b",
+    "text": "By value copies the data; by reference lets the function change the caller's variable"
+   },
+   {
+    "id": "c",
+    "text": "By reference copies the data; by value shares it"
+   },
+   {
+    "id": "d",
+    "text": "There is no difference"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "With pass-by-value the function works on a copy. Java and Python pass references to objects by value, so they can change an object's contents but not rebind the caller's variable."
+ },
+ {
+  "id": "c-cs-2f7cd4492e",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What does \"short-circuit evaluation\" mean for A && B?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The result is converted to a number"
+   },
+   {
+    "id": "b",
+    "text": "Both sides run in parallel"
+   },
+   {
+    "id": "c",
+    "text": "B is always evaluated first"
+   },
+   {
+    "id": "d",
+    "text": "If A is false, B is not evaluated at all"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The answer is already known to be false, so the right side is skipped. That is why x != null && x.size() > 0 is safe."
+ },
+ {
+  "id": "c-cs-b0850f4ac7",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is the scope of a variable declared inside a function?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only that function (it is local)"
+   },
+   {
+    "id": "b",
+    "text": "Only the next line"
+   },
+   {
+    "id": "c",
+    "text": "The whole program"
+   },
+   {
+    "id": "d",
+    "text": "Every file in the project"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Local variables exist only while the function runs and can't be seen from outside it."
+ },
+ {
+  "id": "c-cs-7d518bca7b",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "Which error is found only while the program runs, not when it is compiled?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An unclosed bracket"
+   },
+   {
+    "id": "b",
+    "text": "Dividing by a variable that happens to be zero"
+   },
+   {
+    "id": "c",
+    "text": "A missing semicolon"
+   },
+   {
+    "id": "d",
+    "text": "A misspelt keyword"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Division by zero depends on values known at run time, so it is a runtime error. The others are syntax errors the compiler catches."
+ },
+ {
+  "id": "c-cs-7f2d93eaae",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What is the relationship between a class and an object?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A class is a blueprint; an object is an instance made from it"
+   },
+   {
+    "id": "b",
+    "text": "A class is a kind of variable inside an object"
+   },
+   {
+    "id": "c",
+    "text": "An object is a blueprint; a class is an instance"
+   },
+   {
+    "id": "d",
+    "text": "They are the same thing"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Car is a class; myCar = new Car() is an object with its own values for the fields the class defines."
+ },
+ {
+  "id": "c-cs-0035152c2b",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What is a constructor?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A method that deletes an object"
+   },
+   {
+    "id": "b",
+    "text": "A special method that runs when an object is created, to set it up"
+   },
+   {
+    "id": "c",
+    "text": "A variable that holds the class name"
+   },
+   {
+    "id": "d",
+    "text": "A loop inside a class"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Constructors give a new object its starting state, for example new Point(3, 4)."
+ },
+ {
+  "id": "c-cs-d2e3787b77",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "Which OOP idea lets a class reuse the fields and methods of another class?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Encapsulation"
+   },
+   {
+    "id": "b",
+    "text": "Compilation"
+   },
+   {
+    "id": "c",
+    "text": "Abstraction"
+   },
+   {
+    "id": "d",
+    "text": "Inheritance"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "class Dog extends Animal: Dog inherits what Animal has and can add or override behaviour."
+ },
+ {
+  "id": "c-cs-72c6e1b7b7",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What does a \"private\" field mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It cannot be changed, even by the class"
+   },
+   {
+    "id": "b",
+    "text": "It is stored on the disk"
+   },
+   {
+    "id": "c",
+    "text": "It can be accessed from anywhere"
+   },
+   {
+    "id": "d",
+    "text": "It can only be accessed from inside its own class"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Private members hide the internal state, so other code must go through the class's public methods."
+ },
+ {
+  "id": "c-cs-496ab1f8ff",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "In OOP, what is a \"method\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A way of compiling code"
+   },
+   {
+    "id": "b",
+    "text": "A type of comment"
+   },
+   {
+    "id": "c",
+    "text": "A function that belongs to a class or object"
+   },
+   {
+    "id": "d",
+    "text": "A variable inside a loop"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "account.deposit(100) calls the deposit method on the account object."
+ },
+ {
+  "id": "c-cs-59dbe7fbc4",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "Which OOP idea means showing only what an object does, and hiding how it does it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Abstraction"
+   },
+   {
+    "id": "b",
+    "text": "Inheritance"
+   },
+   {
+    "id": "c",
+    "text": "Overloading"
+   },
+   {
+    "id": "d",
+    "text": "Recursion"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "You can call list.sort() without knowing which sorting algorithm runs inside. Interfaces and abstract classes express abstraction."
+ },
+ {
+  "id": "c-cs-27edc5da51",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What is method overriding?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Deleting a method from a class"
+   },
+   {
+    "id": "b",
+    "text": "A subclass providing its own version of a method it inherited"
+   },
+   {
+    "id": "c",
+    "text": "Two methods in one class with the same name but different parameters"
+   },
+   {
+    "id": "d",
+    "text": "Calling a method twice"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Dog overrides Animal's speak(). Same name and parameters, different behaviour, chosen at run time."
+ },
+ {
+  "id": "c-cs-6c7e97f6a0",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What is method overloading?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A method with too many lines of code"
+   },
+   {
+    "id": "b",
+    "text": "Several methods in one class with the same name but different parameter lists"
+   },
+   {
+    "id": "c",
+    "text": "A subclass replacing a parent's method"
+   },
+   {
+    "id": "d",
+    "text": "A method that calls itself"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "add(int, int) and add(double, double) can sit side by side. The compiler picks one from the argument types (compile-time polymorphism)."
+ },
+ {
+  "id": "c-cs-16e4a416fd",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What is the difference between an abstract class and an interface in Java?",
+  "options": [
+   {
+    "id": "a",
+    "text": "There is no difference since Java 8"
+   },
+   {
+    "id": "b",
+    "text": "An abstract class can be instantiated directly"
+   },
+   {
+    "id": "c",
+    "text": "An abstract class can hold state and constructors; a class can implement many interfaces but extend one class"
+   },
+   {
+    "id": "d",
+    "text": "An interface can hold fields that change; an abstract class can't"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Both describe what subclasses must do. Interfaces carry no instance state; Java allows single class inheritance but multiple interfaces."
+ },
+ {
+  "id": "c-cs-f979033e76",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What does \"favour composition over inheritance\" suggest?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Never use classes"
+   },
+   {
+    "id": "b",
+    "text": "Put all code in one class"
+   },
+   {
+    "id": "c",
+    "text": "Build objects by combining other objects rather than through deep class hierarchies"
+   },
+   {
+    "id": "d",
+    "text": "Always inherit from at least two classes"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A Car has an Engine instead of extending it. Composition keeps classes loosely coupled and easy to change."
+ },
+ {
+  "id": "c-cs-12bdce6856",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What is runtime polymorphism?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Changing a variable's type while the program runs"
+   },
+   {
+    "id": "b",
+    "text": "One call, such as shape.area(), running different code depending on the object's actual class"
+   },
+   {
+    "id": "c",
+    "text": "Overloading a method with different parameters"
+   },
+   {
+    "id": "d",
+    "text": "Running the same program on different computers"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Shape s = new Circle(); s.area() runs Circle's area(). The method is chosen by the object's real class at run time (dynamic dispatch)."
+ },
+ {
+  "id": "c-cs-92ec9450b5",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What is the \"diamond problem\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An infinite loop between two objects"
+   },
+   {
+    "id": "b",
+    "text": "A memory leak in large class hierarchies"
+   },
+   {
+    "id": "c",
+    "text": "A class with four constructors"
+   },
+   {
+    "id": "d",
+    "text": "Ambiguity when a class inherits the same method from two parents that share an ancestor"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "If B and C both override A's method and D extends both, which one does D get? Java avoids it by allowing only one parent class."
+ },
+ {
+  "id": "c-cs-570e78c607",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What does the Liskov Substitution Principle require?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Every class must have exactly one parent"
+   },
+   {
+    "id": "b",
+    "text": "Anywhere a parent type is used, a subclass object must work without breaking correctness"
+   },
+   {
+    "id": "c",
+    "text": "Parent classes must be abstract"
+   },
+   {
+    "id": "d",
+    "text": "Subclasses must override every method"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The classic violation: Square extends Rectangle but breaks code that sets width and height separately."
+ },
+ {
+  "id": "c-cs-102feff882",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "Why can a static method not be overridden in Java?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It belongs to the class, so it is chosen at compile time, not by the object at run time"
+   },
+   {
+    "id": "b",
+    "text": "Static methods are always private"
+   },
+   {
+    "id": "c",
+    "text": "Static methods cannot have parameters"
+   },
+   {
+    "id": "d",
+    "text": "Static methods run only once"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A subclass static method with the same signature hides the parent's one; there is no dynamic dispatch."
+ },
+ {
+  "id": "c-cs-b17a7cd181",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What is the difference between a shallow copy and a deep copy of an object?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A shallow copy shares the nested objects; a deep copy duplicates them too"
+   },
+   {
+    "id": "b",
+    "text": "A deep copy is always faster"
+   },
+   {
+    "id": "c",
+    "text": "There is no difference for objects"
+   },
+   {
+    "id": "d",
+    "text": "A shallow copy copies only private fields"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Change a list inside a shallow copy and the original sees the change too, because both point to the same list."
+ },
+ {
+  "id": "c-cs-68a2dda645",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What does IP stand for in \"IP address\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Internet Protocol"
+   },
+   {
+    "id": "b",
+    "text": "Internet Provider"
+   },
+   {
+    "id": "c",
+    "text": "Internal Port"
+   },
+   {
+    "id": "d",
+    "text": "Interface Program"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The Internet Protocol gives each device an address and routes packets between networks."
+ },
+ {
+  "id": "c-cs-672e265fbf",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "How many bits long is an IPv4 address?",
+  "options": [
+   {
+    "id": "a",
+    "text": "64"
+   },
+   {
+    "id": "b",
+    "text": "128"
+   },
+   {
+    "id": "c",
+    "text": "16"
+   },
+   {
+    "id": "d",
+    "text": "32"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "IPv4 uses 32 bits, written as four 8-bit numbers such as 192.168.1.10. IPv6 uses 128 bits."
+ },
+ {
+  "id": "c-cs-f906dcdb27",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "How many bits long is an IPv6 address?",
+  "options": [
+   {
+    "id": "a",
+    "text": "128"
+   },
+   {
+    "id": "b",
+    "text": "64"
+   },
+   {
+    "id": "c",
+    "text": "32"
+   },
+   {
+    "id": "d",
+    "text": "256"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "IPv6 was created because 32-bit IPv4 allows only about 4.3 billion addresses."
+ },
+ {
+  "id": "c-cs-5a0493c659",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What is the default port for HTTP?",
+  "options": [
+   {
+    "id": "a",
+    "text": "80"
+   },
+   {
+    "id": "b",
+    "text": "22"
+   },
+   {
+    "id": "c",
+    "text": "21"
+   },
+   {
+    "id": "d",
+    "text": "443"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Plain HTTP listens on port 80. HTTPS, which adds TLS encryption, uses 443."
+ },
+ {
+  "id": "c-cs-79c8e7c104",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "Which protocol is used to log in to a remote server securely from a terminal?",
+  "options": [
+   {
+    "id": "a",
+    "text": "SMTP"
+   },
+   {
+    "id": "b",
+    "text": "SSH"
+   },
+   {
+    "id": "c",
+    "text": "FTP"
+   },
+   {
+    "id": "d",
+    "text": "Telnet"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "SSH (port 22) encrypts the whole session. Telnet sends everything, passwords included, in plain text."
+ },
+ {
+  "id": "c-cs-8c2da4239f",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "Which device connects different networks and forwards packets between them?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Router"
+   },
+   {
+    "id": "b",
+    "text": "Switch"
+   },
+   {
+    "id": "c",
+    "text": "Hub"
+   },
+   {
+    "id": "d",
+    "text": "Repeater"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Routers work with IP addresses at the network layer. Switches forward frames inside one local network."
+ },
+ {
+  "id": "c-cs-34963a34bc",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What does a MAC address identify?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A user account"
+   },
+   {
+    "id": "b",
+    "text": "A website"
+   },
+   {
+    "id": "c",
+    "text": "An application on a server"
+   },
+   {
+    "id": "d",
+    "text": "A network interface on the local network"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A MAC address is a 48-bit hardware address used inside one LAN. IP addresses are used to route across networks."
+ },
+ {
+  "id": "c-cs-10bd7a693a",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "Which protocol automatically gives a device an IP address when it joins a network?",
+  "options": [
+   {
+    "id": "a",
+    "text": "DHCP"
+   },
+   {
+    "id": "b",
+    "text": "HTTP"
+   },
+   {
+    "id": "c",
+    "text": "DNS"
+   },
+   {
+    "id": "d",
+    "text": "ARP"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "DHCP leases an IP address, subnet mask, gateway and DNS server to new devices."
+ },
+ {
+  "id": "c-cs-074cbadb15",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "Which of these is a private IPv4 address that cannot be reached directly from the internet?",
+  "options": [
+   {
+    "id": "a",
+    "text": "142.250.67.14"
+   },
+   {
+    "id": "b",
+    "text": "192.168.1.5"
+   },
+   {
+    "id": "c",
+    "text": "1.1.1.1"
+   },
+   {
+    "id": "d",
+    "text": "8.8.8.8"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are private ranges, used inside homes and offices behind NAT."
+ },
+ {
+  "id": "c-cs-3c85004aef",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What is 127.0.0.1?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The loopback address: the computer itself"
+   },
+   {
+    "id": "b",
+    "text": "Google's DNS server"
+   },
+   {
+    "id": "c",
+    "text": "A broadcast address"
+   },
+   {
+    "id": "d",
+    "text": "The router's address"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Traffic sent to 127.0.0.1 (localhost) never leaves the machine, which is handy for testing a local server."
+ },
+ {
+  "id": "c-cs-7e976b1e2e",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "Which transport protocol guarantees in-order, reliable delivery?",
+  "options": [
+   {
+    "id": "a",
+    "text": "UDP"
+   },
+   {
+    "id": "b",
+    "text": "ICMP"
+   },
+   {
+    "id": "c",
+    "text": "IP"
+   },
+   {
+    "id": "d",
+    "text": "TCP"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "TCP numbers and acknowledges every segment and resends lost ones. UDP sends datagrams with no such guarantees."
+ },
+ {
+  "id": "c-cs-556cecbca1",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "Why do video calls and online games often use UDP?",
+  "options": [
+   {
+    "id": "a",
+    "text": "UDP guarantees every packet arrives"
+   },
+   {
+    "id": "b",
+    "text": "TCP cannot carry audio"
+   },
+   {
+    "id": "c",
+    "text": "A late packet is useless, so speed matters more than resending lost data"
+   },
+   {
+    "id": "d",
+    "text": "UDP encrypts data automatically"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Resending a lost frame would arrive too late to be useful. UDP has no retransmission delays."
+ },
+ {
+  "id": "c-cs-27cb1dcb91",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What does the \"ping\" command use to test whether a host is reachable?",
+  "options": [
+   {
+    "id": "a",
+    "text": "HTTP GET requests"
+   },
+   {
+    "id": "b",
+    "text": "DNS lookups only"
+   },
+   {
+    "id": "c",
+    "text": "ICMP echo request and reply"
+   },
+   {
+    "id": "d",
+    "text": "TCP port 80"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "ping sends ICMP echo requests and measures how long the replies take to come back."
+ },
+ {
+  "id": "c-cs-da19a02ab9",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "How many layers does the OSI model have?",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "7"
+   },
+   {
+    "id": "d",
+    "text": "9"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Physical, Data link, Network, Transport, Session, Presentation, Application. The TCP/IP model groups them into 4 layers."
+ },
+ {
+  "id": "c-cs-7110ccd28a",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What are the three steps of the TCP handshake, in order?",
+  "options": [
+   {
+    "id": "a",
+    "text": "SYN, SYN-ACK, ACK"
+   },
+   {
+    "id": "b",
+    "text": "HELLO, ACK, START"
+   },
+   {
+    "id": "c",
+    "text": "ACK, SYN, FIN"
+   },
+   {
+    "id": "d",
+    "text": "SYN, ACK, FIN"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The client sends SYN, the server replies SYN-ACK, and the client confirms with ACK. Then data can flow."
+ },
+ {
+  "id": "c-cs-73ecf11512",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What does ARP do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Translates domain names into IP addresses"
+   },
+   {
+    "id": "b",
+    "text": "Assigns IP addresses to new devices"
+   },
+   {
+    "id": "c",
+    "text": "Finds the MAC address that belongs to an IP address on the local network"
+   },
+   {
+    "id": "d",
+    "text": "Encrypts packets between routers"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Before sending a frame on a LAN, a host asks \"who has 192.168.1.1?\" and the owner replies with its MAC address."
+ },
+ {
+  "id": "c-cs-a2f71ca83b",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What does NAT let a home network do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Encrypt all web traffic"
+   },
+   {
+    "id": "b",
+    "text": "Share one public IP address between many devices"
+   },
+   {
+    "id": "c",
+    "text": "Speed up DNS lookups"
+   },
+   {
+    "id": "d",
+    "text": "Block every incoming packet"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The router rewrites private source addresses to its public one and remembers which reply belongs to which device."
+ },
+ {
+  "id": "c-cs-de625a6188",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "At which OSI layer does a switch mainly work?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Network (layer 3)"
+   },
+   {
+    "id": "b",
+    "text": "Transport (layer 4)"
+   },
+   {
+    "id": "c",
+    "text": "Data link (layer 2)"
+   },
+   {
+    "id": "d",
+    "text": "Physical (layer 1)"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A switch learns which MAC address is on which port and forwards frames only where they need to go."
+ },
+ {
+  "id": "c-cs-e11149404e",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What is the difference between latency and bandwidth?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Bandwidth is the delay; latency is the speed"
+   },
+   {
+    "id": "b",
+    "text": "They are the same thing"
+   },
+   {
+    "id": "c",
+    "text": "Latency is measured in bits per second; bandwidth in milliseconds"
+   },
+   {
+    "id": "d",
+    "text": "Latency is how long data takes to arrive; bandwidth is how much can be sent per second"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A wide pipe (high bandwidth) can still be long (high latency). Satellite links often have both."
+ },
+ {
+  "id": "c-cs-eade6edaf4",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "Which HTTP status code means \"Not Found\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "200"
+   },
+   {
+    "id": "b",
+    "text": "301"
+   },
+   {
+    "id": "c",
+    "text": "404"
+   },
+   {
+    "id": "d",
+    "text": "500"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "2xx means success, 3xx redirection, 4xx a client error such as 404, and 5xx a server error."
+ },
+ {
+  "id": "c-cs-0793e388f3",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks-advanced",
+   "concept"
+  ],
+  "prompt": "Which TCP mechanism reacts to packet loss by reducing how fast the sender transmits?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Port numbers"
+   },
+   {
+    "id": "b",
+    "text": "Three-way handshake"
+   },
+   {
+    "id": "c",
+    "text": "Checksums"
+   },
+   {
+    "id": "d",
+    "text": "Congestion control"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Algorithms such as slow start, AIMD and CUBIC shrink the congestion window when loss suggests the network is overloaded."
+ },
+ {
+  "id": "c-cs-7597eb4ded",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks-advanced",
+   "concept"
+  ],
+  "prompt": "What does TLS add on top of TCP?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Faster delivery"
+   },
+   {
+    "id": "b",
+    "text": "Automatic IP addresses"
+   },
+   {
+    "id": "c",
+    "text": "Guaranteed delivery"
+   },
+   {
+    "id": "d",
+    "text": "Encryption, integrity and server authentication"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "HTTPS is HTTP over TLS. Certificates prove the server's identity; the session is encrypted and tamper-evident."
+ },
+ {
+  "id": "c-cs-5084fd02a7",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks-advanced",
+   "concept"
+  ],
+  "prompt": "Why does a TCP connection end with a four-step FIN/ACK exchange rather than three?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The fourth step is a DNS lookup"
+   },
+   {
+    "id": "b",
+    "text": "It is required by IPv6 only"
+   },
+   {
+    "id": "c",
+    "text": "Each direction is closed separately, so each side sends its own FIN and gets an ACK"
+   },
+   {
+    "id": "d",
+    "text": "The fourth step resends lost data"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "TCP is full duplex: one side can stop sending while still receiving, so the two directions are closed independently."
+ },
+ {
+  "id": "c-cs-a3dd689f80",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks-advanced",
+   "concept"
+  ],
+  "prompt": "Which protocol do routers on the internet use to exchange routes between large networks (autonomous systems)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "RIP"
+   },
+   {
+    "id": "b",
+    "text": "BGP"
+   },
+   {
+    "id": "c",
+    "text": "ARP"
+   },
+   {
+    "id": "d",
+    "text": "OSPF"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "BGP is the routing protocol between autonomous systems. OSPF and RIP are used inside one organisation's network."
+ },
+ {
+  "id": "c-cs-d7a370ee2e",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks-advanced",
+   "concept"
+  ],
+  "prompt": "What is a CDN mainly used for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Assigning domain names"
+   },
+   {
+    "id": "b",
+    "text": "Serving content from servers close to the user, to cut latency and load"
+   },
+   {
+    "id": "c",
+    "text": "Replacing DNS"
+   },
+   {
+    "id": "d",
+    "text": "Encrypting email"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A content delivery network caches images, scripts and video at edge locations around the world."
+ },
+ {
+  "id": "c-cs-36d58adb4a",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks-advanced",
+   "concept"
+  ],
+  "prompt": "What is head-of-line blocking in TCP?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A firewall blocking the first port"
+   },
+   {
+    "id": "b",
+    "text": "A router dropping the first packet of every connection"
+   },
+   {
+    "id": "c",
+    "text": "One lost segment holds back all later data on the connection until it is resent"
+   },
+   {
+    "id": "d",
+    "text": "The handshake taking too long"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "TCP delivers bytes in order, so later segments wait in the buffer. HTTP/3 runs over QUIC (on UDP) partly to avoid this."
+ },
+ {
+  "id": "c-cs-9d0bbdd62a",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks-advanced",
+   "concept"
+  ],
+  "prompt": "What does the TCP receive window advertise?",
+  "options": [
+   {
+    "id": "a",
+    "text": "How many packets were lost"
+   },
+   {
+    "id": "b",
+    "text": "How many more bytes the receiver can accept right now"
+   },
+   {
+    "id": "c",
+    "text": "The maximum segment size forever"
+   },
+   {
+    "id": "d",
+    "text": "The round-trip time"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "This is flow control: the sender may not have more unacknowledged data in flight than the receiver's window allows."
+ },
+ {
+  "id": "c-cs-7e5ea1b32d",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks-advanced",
+   "concept"
+  ],
+  "prompt": "A DNS resolver gets an answer with a TTL of 300. What does the TTL mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The domain expires in 300 days"
+   },
+   {
+    "id": "b",
+    "text": "The server is 300 hops away"
+   },
+   {
+    "id": "c",
+    "text": "The answer may be cached for 300 seconds"
+   },
+   {
+    "id": "d",
+    "text": "The query took 300 ms"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The TTL tells resolvers how long they may reuse a record before asking again. Low TTLs make changes spread faster."
+ },
+ {
+  "id": "c-cs-b09e652acd",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks-advanced",
+   "concept"
+  ],
+  "prompt": "What problem does the TIME_WAIT state in TCP solve?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Servers running out of IP addresses"
+   },
+   {
+    "id": "b",
+    "text": "Encryption keys expiring"
+   },
+   {
+    "id": "c",
+    "text": "Slow DNS lookups"
+   },
+   {
+    "id": "d",
+    "text": "Stray delayed packets from an old connection being mistaken for a new one"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The side that closes first waits about 2 × the maximum segment lifetime before the same address and port pair can be reused."
+ },
+ {
+  "id": "c-cs-97955630f1",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "subnetting",
+   "concept"
+  ],
+  "prompt": "What does /24 mean in 192.168.1.0/24?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The first 24 bits are the network part"
+   },
+   {
+    "id": "b",
+    "text": "The network has 24 subnets"
+   },
+   {
+    "id": "c",
+    "text": "There are 24 hosts in the network"
+   },
+   {
+    "id": "d",
+    "text": "The address is 24 bytes long"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "CIDR notation: 24 network bits leave 8 host bits, which matches the mask 255.255.255.0."
+ },
+ {
+  "id": "c-cs-45724d604f",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "subnetting",
+   "concept"
+  ],
+  "prompt": "Which subnet mask matches /16?",
+  "options": [
+   {
+    "id": "a",
+    "text": "255.255.255.0"
+   },
+   {
+    "id": "b",
+    "text": "255.0.0.0"
+   },
+   {
+    "id": "c",
+    "text": "255.255.255.240"
+   },
+   {
+    "id": "d",
+    "text": "255.255.0.0"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Sixteen 1-bits: the first two octets are 255 and the rest are 0."
+ },
+ {
+  "id": "c-cs-c6853a5c1a",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "subnetting",
+   "concept"
+  ],
+  "prompt": "A /24 network is split into 4 equal subnets. What is the prefix length of each?",
+  "options": [
+   {
+    "id": "a",
+    "text": "/26"
+   },
+   {
+    "id": "b",
+    "text": "/25"
+   },
+   {
+    "id": "c",
+    "text": "/28"
+   },
+   {
+    "id": "d",
+    "text": "/22"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Four subnets need 2 extra network bits (2² = 4), so /24 becomes /26 with 64 addresses each."
+ },
+ {
+  "id": "c-cs-6c8e70a294",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "subnetting",
+   "concept"
+  ],
+  "prompt": "Which two addresses in an IPv4 subnet normally cannot be given to hosts?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The network address and the broadcast address"
+   },
+   {
+    "id": "b",
+    "text": "The first two addresses"
+   },
+   {
+    "id": "c",
+    "text": "The gateway and the DNS server"
+   },
+   {
+    "id": "d",
+    "text": "The last two addresses"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "All host bits 0 is the network address and all host bits 1 is the broadcast address, hence \"2ⁿ − 2\" usable hosts."
+ },
+ {
+  "id": "c-cs-bbaa0a3227",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "subnetting",
+   "concept"
+  ],
+  "prompt": "Are 10.1.4.20/22 and 10.1.7.200/22 in the same subnet?",
+  "options": [
+   {
+    "id": "a",
+    "text": "No, /22 covers only one third octet"
+   },
+   {
+    "id": "b",
+    "text": "Yes, both are in 10.1.4.0/22"
+   },
+   {
+    "id": "c",
+    "text": "It cannot be known without the gateway"
+   },
+   {
+    "id": "d",
+    "text": "No, 10.1.7.200 is in 10.1.7.0/22"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "/22 groups the third octet in blocks of 4: 4, 5, 6 and 7 all belong to 10.1.4.0/22 (10.1.4.0 to 10.1.7.255)."
+ },
+ {
+  "id": "c-cs-096d71cc48",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What is a primary key?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A password for the database"
+   },
+   {
+    "id": "b",
+    "text": "The first column of every table"
+   },
+   {
+    "id": "c",
+    "text": "A column (or columns) that uniquely identifies each row"
+   },
+   {
+    "id": "d",
+    "text": "A column that can hold NULLs"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A primary key must be unique and not NULL, like a student's roll number."
+ },
+ {
+  "id": "c-cs-fb421605e9",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What is a foreign key?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A key used to encrypt the database"
+   },
+   {
+    "id": "b",
+    "text": "A column that is always unique"
+   },
+   {
+    "id": "c",
+    "text": "A column that refers to the primary key of another table"
+   },
+   {
+    "id": "d",
+    "text": "A primary key from another database server"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "orders.customer_id referencing customers.id links each order to a customer and keeps the link valid."
+ },
+ {
+  "id": "c-cs-c72396ea0a",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "In a relational database, what is a row also called?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Index"
+   },
+   {
+    "id": "b",
+    "text": "Schema"
+   },
+   {
+    "id": "c",
+    "text": "Tuple (or record)"
+   },
+   {
+    "id": "d",
+    "text": "Attribute"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Rows are tuples or records; columns are attributes or fields."
+ },
+ {
+  "id": "c-cs-920693c394",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What does DBMS stand for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Database Management System"
+   },
+   {
+    "id": "b",
+    "text": "Data Backup Management Software"
+   },
+   {
+    "id": "c",
+    "text": "Distributed Binary Memory Storage"
+   },
+   {
+    "id": "d",
+    "text": "Database Modelling Syntax"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A DBMS such as PostgreSQL, MySQL or MongoDB stores data and manages access, safety and queries."
+ },
+ {
+  "id": "c-cs-a9770d55b0",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "Which kind of database stores data as JSON-like documents rather than tables?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Document database (e.g. MongoDB)"
+   },
+   {
+    "id": "b",
+    "text": "Flat file"
+   },
+   {
+    "id": "c",
+    "text": "Spreadsheet"
+   },
+   {
+    "id": "d",
+    "text": "Relational database (e.g. MySQL)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Document databases keep related data together in one document; relational ones split it into tables joined by keys."
+ },
+ {
+  "id": "c-cs-c9884f8d35",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What does an index on a column mainly speed up?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Backing up the database"
+   },
+   {
+    "id": "b",
+    "text": "Finding rows by that column's value"
+   },
+   {
+    "id": "c",
+    "text": "Deleting the whole table"
+   },
+   {
+    "id": "d",
+    "text": "Inserting new rows"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "An index (usually a B-tree) lets the database jump to matching rows instead of scanning every row. Writes get a little slower."
+ },
+ {
+  "id": "c-cs-2d60bf2dc1",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What does ACID stand for in databases?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Atomicity, Concurrency, Indexing, Durability"
+   },
+   {
+    "id": "b",
+    "text": "Access, Control, Integrity, Data"
+   },
+   {
+    "id": "c",
+    "text": "Atomicity, Consistency, Isolation, Durability"
+   },
+   {
+    "id": "d",
+    "text": "Availability, Consistency, Isolation, Distribution"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "These four properties make a transaction safe even with crashes and many users at once."
+ },
+ {
+  "id": "c-cs-30d0963cb2",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What does atomicity guarantee for a bank transfer transaction?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The data survives a power cut"
+   },
+   {
+    "id": "b",
+    "text": "The transfer is visible to all users instantly"
+   },
+   {
+    "id": "c",
+    "text": "Either both the debit and the credit happen, or neither does"
+   },
+   {
+    "id": "d",
+    "text": "Only one transfer can run at a time"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "If the system fails between the two steps, the transaction is rolled back so money is never lost or created."
+ },
+ {
+  "id": "c-cs-4266d212f0",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What does durability guarantee?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Queries always run fast"
+   },
+   {
+    "id": "b",
+    "text": "Once a transaction commits, it survives crashes"
+   },
+   {
+    "id": "c",
+    "text": "Data is stored in two countries"
+   },
+   {
+    "id": "d",
+    "text": "Transactions never fail"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Committed changes are written to a log on disk before the commit is confirmed."
+ },
+ {
+  "id": "c-cs-6679e64886",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What does normalisation mainly aim to reduce?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The number of tables"
+   },
+   {
+    "id": "b",
+    "text": "The size of indexes"
+   },
+   {
+    "id": "c",
+    "text": "Duplicate data and the update anomalies it causes"
+   },
+   {
+    "id": "d",
+    "text": "Query speed"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Storing each fact once means you can't update it in one place and forget another."
+ },
+ {
+  "id": "c-cs-73de6232e2",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What is the condition for First Normal Form (1NF)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "There are no transitive dependencies"
+   },
+   {
+    "id": "b",
+    "text": "Every column holds atomic (single) values, with no repeating groups"
+   },
+   {
+    "id": "c",
+    "text": "Every table has exactly one key"
+   },
+   {
+    "id": "d",
+    "text": "All columns are numbers"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A phone column holding \"98xxx, 99xxx\" breaks 1NF; each value should be in its own row."
+ },
+ {
+  "id": "c-cs-f3fdbd8587",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "An E-R diagram shows students and courses, where a student takes many courses and a course has many students. How is this stored in tables?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It cannot be stored in a relational database"
+   },
+   {
+    "id": "b",
+    "text": "With a course list column in the students table"
+   },
+   {
+    "id": "c",
+    "text": "By merging the two tables into one"
+   },
+   {
+    "id": "d",
+    "text": "With a third \"enrolment\" table holding both keys"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A many-to-many relationship needs a junction table, with a foreign key to each side."
+ },
+ {
+  "id": "c-cs-fc550fb39d",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "Which SQL command reads data from a table?",
+  "options": [
+   {
+    "id": "a",
+    "text": "CREATE"
+   },
+   {
+    "id": "b",
+    "text": "INSERT"
+   },
+   {
+    "id": "c",
+    "text": "SELECT"
+   },
+   {
+    "id": "d",
+    "text": "UPDATE"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "SELECT queries rows; INSERT adds, UPDATE changes and DELETE removes them."
+ },
+ {
+  "id": "c-cs-275e053b3d",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "Which clause filters rows in a SELECT query?",
+  "options": [
+   {
+    "id": "a",
+    "text": "ORDER BY"
+   },
+   {
+    "id": "b",
+    "text": "GROUP BY"
+   },
+   {
+    "id": "c",
+    "text": "FROM"
+   },
+   {
+    "id": "d",
+    "text": "WHERE"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "SELECT * FROM users WHERE age >= 18 returns only adult users."
+ },
+ {
+  "id": "c-cs-479847b043",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "Which clause sorts the result of a query?",
+  "options": [
+   {
+    "id": "a",
+    "text": "SORT BY"
+   },
+   {
+    "id": "b",
+    "text": "GROUP BY"
+   },
+   {
+    "id": "c",
+    "text": "ORDER BY"
+   },
+   {
+    "id": "d",
+    "text": "ARRANGE"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "ORDER BY marks DESC sorts from highest to lowest; ASC (the default) sorts lowest first."
+ },
+ {
+  "id": "c-cs-054cfe2840",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "What does DISTINCT do in SELECT DISTINCT city FROM users?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Sorts the cities"
+   },
+   {
+    "id": "b",
+    "text": "Removes duplicate cities from the result"
+   },
+   {
+    "id": "c",
+    "text": "Counts the cities"
+   },
+   {
+    "id": "d",
+    "text": "Picks one random city"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each different city appears only once, however many users live there."
+ },
+ {
+  "id": "c-cs-4243e38cf1",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "Which SQL command removes all rows matching a condition?",
+  "options": [
+   {
+    "id": "a",
+    "text": "DROP ... WHERE ..."
+   },
+   {
+    "id": "b",
+    "text": "ERASE ... WHERE ..."
+   },
+   {
+    "id": "c",
+    "text": "REMOVE ... WHERE ..."
+   },
+   {
+    "id": "d",
+    "text": "DELETE FROM ... WHERE ..."
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "DELETE removes rows. DROP TABLE removes the whole table, including its structure."
+ },
+ {
+  "id": "c-cs-1bb54282ae",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "How do you test for a missing value in SQL?",
+  "options": [
+   {
+    "id": "a",
+    "text": "WHERE col IS NULL"
+   },
+   {
+    "id": "b",
+    "text": "WHERE col = NULL"
+   },
+   {
+    "id": "c",
+    "text": "WHERE col == NULL"
+   },
+   {
+    "id": "d",
+    "text": "WHERE col EQUALS NULL"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "NULL means \"unknown\", so col = NULL is never true. Use IS NULL and IS NOT NULL."
+ },
+ {
+  "id": "c-cs-d5a6ad47ad",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "Which SQL statement changes existing rows?",
+  "options": [
+   {
+    "id": "a",
+    "text": "ALTER"
+   },
+   {
+    "id": "b",
+    "text": "UPDATE"
+   },
+   {
+    "id": "c",
+    "text": "INSERT"
+   },
+   {
+    "id": "d",
+    "text": "MODIFY"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "UPDATE users SET city = 'Pune' WHERE id = 7. ALTER TABLE changes the table's structure, not its rows."
+ },
+ {
+  "id": "c-cs-d3b9209d34",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "Which category does CREATE TABLE belong to?",
+  "options": [
+   {
+    "id": "a",
+    "text": "DML (Data Manipulation Language)"
+   },
+   {
+    "id": "b",
+    "text": "DCL (Data Control Language)"
+   },
+   {
+    "id": "c",
+    "text": "TCL (Transaction Control Language)"
+   },
+   {
+    "id": "d",
+    "text": "DDL (Data Definition Language)"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "DDL defines structure (CREATE, ALTER, DROP). DML works with rows (SELECT, INSERT, UPDATE, DELETE)."
+ },
+ {
+  "id": "c-cs-871bf297b7",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "What does LIKE 'A%' match?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Any text starting with A"
+   },
+   {
+    "id": "b",
+    "text": "Text exactly equal to A%"
+   },
+   {
+    "id": "c",
+    "text": "Any text ending with A"
+   },
+   {
+    "id": "d",
+    "text": "Any text containing a percent sign"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "% matches any run of characters and _ matches exactly one."
+ },
+ {
+  "id": "c-cs-3ea209ec9e",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "What is the difference between DELETE and TRUNCATE?",
+  "options": [
+   {
+    "id": "a",
+    "text": "TRUNCATE removes all rows at once without row-by-row WHERE filtering; DELETE can remove selected rows"
+   },
+   {
+    "id": "b",
+    "text": "DELETE removes the table structure"
+   },
+   {
+    "id": "c",
+    "text": "TRUNCATE can take a WHERE clause"
+   },
+   {
+    "id": "d",
+    "text": "They are identical"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "TRUNCATE empties a table quickly; DELETE can target rows and fires per-row triggers."
+ },
+ {
+  "id": "c-cs-e07a6c6895",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "What does a LEFT JOIN return?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only rows that match in both tables"
+   },
+   {
+    "id": "b",
+    "text": "Every combination of rows"
+   },
+   {
+    "id": "c",
+    "text": "Every row from the left table, with matching right rows or NULLs"
+   },
+   {
+    "id": "d",
+    "text": "Every row from the right table only"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Customers with no orders still appear, with NULLs in the order columns."
+ },
+ {
+  "id": "c-cs-adc9122050",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "What is a CROSS JOIN of a 3-row table and a 4-row table?",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 rows"
+   },
+   {
+    "id": "b",
+    "text": "4 rows"
+   },
+   {
+    "id": "c",
+    "text": "7 rows"
+   },
+   {
+    "id": "d",
+    "text": "12 rows: every combination"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A cross join (Cartesian product) pairs every left row with every right row: 3 × 4."
+ },
+ {
+  "id": "c-cs-38d3c56351",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "In which order does SQL logically process these clauses?",
+  "options": [
+   {
+    "id": "a",
+    "text": "SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY"
+   },
+   {
+    "id": "b",
+    "text": "WHERE, FROM, SELECT, GROUP BY, ORDER BY, HAVING"
+   },
+   {
+    "id": "c",
+    "text": "FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY"
+   },
+   {
+    "id": "d",
+    "text": "FROM, SELECT, WHERE, ORDER BY, GROUP BY, HAVING"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "That is why a column alias from SELECT can be used in ORDER BY but not in WHERE."
+ },
+ {
+  "id": "c-cs-52ac337bc5",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms-advanced",
+   "concept"
+  ],
+  "prompt": "What is a deadlock between two transactions?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A query with no index"
+   },
+   {
+    "id": "b",
+    "text": "A transaction that runs too long"
+   },
+   {
+    "id": "c",
+    "text": "Each holds a lock the other needs, so both wait for ever"
+   },
+   {
+    "id": "d",
+    "text": "Two transactions reading the same row"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Databases detect the cycle and abort one transaction (the \"victim\") so the other can continue."
+ },
+ {
+  "id": "c-cs-0aeed002c1",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms-advanced",
+   "concept"
+  ],
+  "prompt": "What is a \"phantom read\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Reading a row that was deleted from disk"
+   },
+   {
+    "id": "b",
+    "text": "Re-running a range query in a transaction returns new rows another transaction inserted"
+   },
+   {
+    "id": "c",
+    "text": "Reading data that was never committed"
+   },
+   {
+    "id": "d",
+    "text": "A query that returns no rows"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Only SERIALIZABLE isolation prevents phantoms in the SQL standard."
+ },
+ {
+  "id": "c-cs-467ca19d65",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms-advanced",
+   "concept"
+  ],
+  "prompt": "Why is a B+ tree used for database indexes rather than a binary search tree?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It never needs rebalancing"
+   },
+   {
+    "id": "b",
+    "text": "Each node holds many keys, so lookups need very few disk reads"
+   },
+   {
+    "id": "c",
+    "text": "It keeps no order between keys"
+   },
+   {
+    "id": "d",
+    "text": "It uses less memory than any other structure"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A B+ tree is wide and shallow: millions of keys fit in 3–4 levels, and leaves are linked for fast range scans."
+ },
+ {
+  "id": "c-cs-77616792c0",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms-advanced",
+   "concept"
+  ],
+  "prompt": "What does a write-ahead log (WAL) guarantee?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Old data is deleted automatically"
+   },
+   {
+    "id": "b",
+    "text": "Writes are faster than reads"
+   },
+   {
+    "id": "c",
+    "text": "Every write is replicated to another server"
+   },
+   {
+    "id": "d",
+    "text": "Changes are logged to disk before the data pages, so a crash can be recovered"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "After a crash, the database replays committed log records and undoes uncommitted ones."
+ },
+ {
+  "id": "c-cs-01dd4cba08",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms-advanced",
+   "concept"
+  ],
+  "prompt": "What is Boyce–Codd Normal Form (BCNF)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "No repeating groups in any column"
+   },
+   {
+    "id": "b",
+    "text": "Every table has exactly two columns"
+   },
+   {
+    "id": "c",
+    "text": "No partial dependency on part of a key"
+   },
+   {
+    "id": "d",
+    "text": "For every non-trivial dependency X → Y, X is a superkey"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "BCNF is stricter than 3NF: 3NF allows X → Y when Y is part of a candidate key; BCNF does not."
+ },
+ {
+  "id": "c-cs-b4758a9322",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms-advanced",
+   "concept"
+  ],
+  "prompt": "What does two-phase locking (2PL) guarantee?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Reads never block writes"
+   },
+   {
+    "id": "b",
+    "text": "A conflict-serialisable schedule"
+   },
+   {
+    "id": "c",
+    "text": "Transactions never wait"
+   },
+   {
+    "id": "d",
+    "text": "No deadlocks can occur"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Growing phase: acquire locks; shrinking phase: release them, with no new locks after the first release. Deadlocks are still possible."
+ },
+ {
+  "id": "c-cs-5672207fe2",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms-advanced",
+   "concept"
+  ],
+  "prompt": "How does MVCC let readers avoid blocking writers?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Writers are paused until all reads finish"
+   },
+   {
+    "id": "b",
+    "text": "Readers and writers take turns every second"
+   },
+   {
+    "id": "c",
+    "text": "Every read locks the whole table"
+   },
+   {
+    "id": "d",
+    "text": "Readers see a consistent snapshot of older row versions while writers create new ones"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "PostgreSQL and MySQL InnoDB keep several versions of a row so each transaction sees data as of its start."
+ },
+ {
+  "id": "c-cs-bc9e1214a8",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms-advanced",
+   "concept"
+  ],
+  "prompt": "A composite index exists on (city, age). Which query can use it best?",
+  "options": [
+   {
+    "id": "a",
+    "text": "WHERE name = 'Asha'"
+   },
+   {
+    "id": "b",
+    "text": "WHERE age > 20"
+   },
+   {
+    "id": "c",
+    "text": "ORDER BY age only"
+   },
+   {
+    "id": "d",
+    "text": "WHERE city = 'Pune' AND age > 20"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "An index is sorted by its leftmost column first. Without a condition on city, the age part is not in order (the leftmost-prefix rule)."
+ },
+ {
+  "id": "c-cs-24187189fa",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms-advanced",
+   "concept"
+  ],
+  "prompt": "What is denormalisation, and why is it done?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Converting a SQL database into a NoSQL one"
+   },
+   {
+    "id": "b",
+    "text": "Removing all indexes to save space"
+   },
+   {
+    "id": "c",
+    "text": "Deliberately duplicating data to make frequent reads faster"
+   },
+   {
+    "id": "d",
+    "text": "Splitting a table into smaller tables"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Read-heavy systems sometimes store a precomputed value to avoid joins, accepting the cost of keeping copies in sync."
+ },
+ {
+  "id": "c-cs-81f0a56ac3",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is a process?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A program that is currently running, with its own memory"
+   },
+   {
+    "id": "b",
+    "text": "A file stored on disk"
+   },
+   {
+    "id": "c",
+    "text": "A line of source code"
+   },
+   {
+    "id": "d",
+    "text": "A piece of hardware"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A program is a file. When it runs, the OS creates a process with its own address space, registers and resources."
+ },
+ {
+  "id": "c-cs-632bfa6b26",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is a thread?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A unit of execution inside a process that shares its memory"
+   },
+   {
+    "id": "b",
+    "text": "A type of file"
+   },
+   {
+    "id": "c",
+    "text": "A separate program with its own memory"
+   },
+   {
+    "id": "d",
+    "text": "A network cable"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Threads in one process share code, data and open files, but each has its own stack and registers."
+ },
+ {
+  "id": "c-cs-8e00ee5fe5",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is the kernel?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The core of the OS that runs with full control of the hardware"
+   },
+   {
+    "id": "b",
+    "text": "A web browser"
+   },
+   {
+    "id": "c",
+    "text": "The command-line shell"
+   },
+   {
+    "id": "d",
+    "text": "The graphical desktop"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The kernel manages processes, memory, devices and system calls. Apps run in user mode and ask the kernel for services."
+ },
+ {
+  "id": "c-cs-f911d0f445",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is a system call?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A request from a program to the kernel for a service, such as reading a file"
+   },
+   {
+    "id": "b",
+    "text": "A phone call made by the computer"
+   },
+   {
+    "id": "c",
+    "text": "A function defined inside your own program"
+   },
+   {
+    "id": "d",
+    "text": "A hardware error"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "read(), write(), fork() and open() are system calls: the program switches into kernel mode to do something privileged."
+ },
+ {
+  "id": "c-cs-435de135bd",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is virtual memory?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Giving each process its own address space that the OS maps onto real RAM and disk"
+   },
+   {
+    "id": "b",
+    "text": "The cache inside the CPU"
+   },
+   {
+    "id": "c",
+    "text": "Memory that exists only in the cloud"
+   },
+   {
+    "id": "d",
+    "text": "A RAM stick that is not plugged in"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Each process thinks it has a large, private memory. The OS and the MMU translate its addresses to physical frames."
+ },
+ {
+  "id": "c-cs-ab702d415b",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What does a \"context switch\" mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Moving a file to another folder"
+   },
+   {
+    "id": "b",
+    "text": "Switching between two keyboards"
+   },
+   {
+    "id": "c",
+    "text": "Changing the screen resolution"
+   },
+   {
+    "id": "d",
+    "text": "Saving one process's state and loading another's so the CPU can run it"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Context switches let many processes share one CPU, but each switch costs time."
+ },
+ {
+  "id": "c-cs-3790148c1c",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is the job of a CPU scheduler?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Decide which files to delete"
+   },
+   {
+    "id": "b",
+    "text": "Compile programs"
+   },
+   {
+    "id": "c",
+    "text": "Decide the screen brightness"
+   },
+   {
+    "id": "d",
+    "text": "Decide which ready process runs next on the CPU"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Schedulers trade off throughput, response time and fairness."
+ },
+ {
+  "id": "c-cs-519ce9e065",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "Which of these is a process state?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Printed"
+   },
+   {
+    "id": "b",
+    "text": "Deleted"
+   },
+   {
+    "id": "c",
+    "text": "Compiled"
+   },
+   {
+    "id": "d",
+    "text": "Ready"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A process moves between new, ready, running, waiting (blocked) and terminated."
+ },
+ {
+  "id": "c-cs-bc94ef7b22",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is a file system?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A program that edits files"
+   },
+   {
+    "id": "b",
+    "text": "The way an OS organises and stores files on a disk"
+   },
+   {
+    "id": "c",
+    "text": "The list of open windows"
+   },
+   {
+    "id": "d",
+    "text": "A folder named \"system\""
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "NTFS, ext4 and APFS decide how files, folders and their metadata are laid out on storage."
+ },
+ {
+  "id": "c-cs-1e0c36847c",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is a \"deadlock\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A slow network connection"
+   },
+   {
+    "id": "b",
+    "text": "A locked screen"
+   },
+   {
+    "id": "c",
+    "text": "A set of processes each waiting for a resource another one holds, so none can proceed"
+   },
+   {
+    "id": "d",
+    "text": "A process that has finished"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Two people each holding one chopstick and waiting for the other's never get to eat."
+ },
+ {
+  "id": "c-cs-5a2667512f",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What does fork() return in the child process on Unix?",
+  "options": [
+   {
+    "id": "a",
+    "text": "-1"
+   },
+   {
+    "id": "b",
+    "text": "0"
+   },
+   {
+    "id": "c",
+    "text": "The child's process id"
+   },
+   {
+    "id": "d",
+    "text": "The parent's process id"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "fork() returns 0 to the child and the child's PID to the parent, so the same code can tell which copy it is."
+ },
+ {
+  "id": "c-cs-ce15dc32f7",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is a race condition?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A thread that runs faster than others"
+   },
+   {
+    "id": "b",
+    "text": "A bug where the result depends on the timing of threads accessing shared data"
+   },
+   {
+    "id": "c",
+    "text": "Two programs competing for screen space"
+   },
+   {
+    "id": "d",
+    "text": "A scheduler giving one process extra time"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Two threads doing count = count + 1 at the same time can lose an update. Locks or atomic operations prevent it."
+ },
+ {
+  "id": "c-cs-212a8216cb",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is a mutex used for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Sharing memory between computers"
+   },
+   {
+    "id": "b",
+    "text": "Making threads run faster"
+   },
+   {
+    "id": "c",
+    "text": "Killing a stuck process"
+   },
+   {
+    "id": "d",
+    "text": "Letting only one thread at a time into a critical section"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A thread locks the mutex before touching shared data and unlocks it after, so others wait their turn."
+ },
+ {
+  "id": "c-cs-2f00d656f9",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is a zombie process?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A process that has finished but whose parent has not yet collected its exit status"
+   },
+   {
+    "id": "b",
+    "text": "A process that can't be stopped"
+   },
+   {
+    "id": "c",
+    "text": "A process using 100% of the CPU"
+   },
+   {
+    "id": "d",
+    "text": "A virus"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Its entry stays in the process table until the parent calls wait()."
+ },
+ {
+  "id": "c-cs-0dcaaf1804",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is thrashing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The system spends most of its time swapping pages instead of running programs"
+   },
+   {
+    "id": "b",
+    "text": "A disk being formatted"
+   },
+   {
+    "id": "c",
+    "text": "Too many files in one folder"
+   },
+   {
+    "id": "d",
+    "text": "A CPU running at full speed"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "When the processes' working sets don't fit in RAM, page faults keep evicting pages that are needed again soon."
+ },
+ {
+  "id": "c-cs-446e411137",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "How is a semaphore different from a mutex?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A semaphore is a counter that can let several threads in; a mutex allows exactly one owner"
+   },
+   {
+    "id": "b",
+    "text": "They are identical"
+   },
+   {
+    "id": "c",
+    "text": "A semaphore can only be used by one thread"
+   },
+   {
+    "id": "d",
+    "text": "A mutex can count up to any number"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A semaphore initialised to 3 lets three threads use a pool of 3 connections at once."
+ },
+ {
+  "id": "c-cs-028dc0ca3a",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os-advanced",
+   "concept"
+  ],
+  "prompt": "What does the TLB speed up?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Reading files from the disk"
+   },
+   {
+    "id": "b",
+    "text": "Translating virtual addresses to physical ones"
+   },
+   {
+    "id": "c",
+    "text": "Compiling code"
+   },
+   {
+    "id": "d",
+    "text": "Sending packets"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The translation lookaside buffer caches recent page-table entries so most translations skip the page-table walk."
+ },
+ {
+  "id": "c-cs-e6e9e30722",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os-advanced",
+   "concept"
+  ],
+  "prompt": "What is internal fragmentation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Wasted space inside an allocated block that is bigger than needed"
+   },
+   {
+    "id": "b",
+    "text": "Free memory split into small gaps between blocks"
+   },
+   {
+    "id": "c",
+    "text": "A broken RAM chip"
+   },
+   {
+    "id": "d",
+    "text": "A file stored in pieces across the disk"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A 4 KB page holding 1 KB of data wastes 3 KB inside it. Gaps between blocks are external fragmentation."
+ },
+ {
+  "id": "c-cs-448e88bd58",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os-advanced",
+   "concept"
+  ],
+  "prompt": "What does the Banker's algorithm do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Detects deadlocks after they happen"
+   },
+   {
+    "id": "b",
+    "text": "Grants a resource request only if the system stays in a safe state"
+   },
+   {
+    "id": "c",
+    "text": "Allocates memory in pages"
+   },
+   {
+    "id": "d",
+    "text": "Schedules the shortest job first"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "It is deadlock avoidance: it simulates the request and checks that every process could still finish in some order."
+ },
+ {
+  "id": "c-cs-3a4c129d0c",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os-advanced",
+   "concept"
+  ],
+  "prompt": "How can deadlock be prevented by breaking the circular-wait condition?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Use a faster CPU"
+   },
+   {
+    "id": "b",
+    "text": "Make every process request resources in one fixed global order"
+   },
+   {
+    "id": "c",
+    "text": "Let processes take resources from each other"
+   },
+   {
+    "id": "d",
+    "text": "Give every process all resources at start-up"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "If locks are always taken in the same order (say A before B), a cycle of waiting can never form."
+ },
+ {
+  "id": "c-cs-0aa8805fe3",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os-advanced",
+   "concept"
+  ],
+  "prompt": "What is demand paging?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Loading a page into memory only when it is first accessed"
+   },
+   {
+    "id": "b",
+    "text": "Writing every page to disk at exit"
+   },
+   {
+    "id": "c",
+    "text": "Paging that only happens on servers"
+   },
+   {
+    "id": "d",
+    "text": "Loading the whole program before it starts"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A page fault brings the page in on first use, so programs start fast and unused code is never loaded."
+ },
+ {
+  "id": "c-cs-50668d62e4",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os-advanced",
+   "concept"
+  ],
+  "prompt": "Why does a multi-level page table save memory compared with a single flat one?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It makes pages larger"
+   },
+   {
+    "id": "b",
+    "text": "It stores fewer bits per entry"
+   },
+   {
+    "id": "c",
+    "text": "It removes the need for a TLB"
+   },
+   {
+    "id": "d",
+    "text": "Tables are only allocated for the parts of the address space actually in use"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A flat table for a 32-bit space with 4 KB pages needs 2²⁰ entries per process, even for tiny programs."
+ },
+ {
+  "id": "c-cs-d63391062b",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os-advanced",
+   "concept"
+  ],
+  "prompt": "What is priority inversion?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A high-priority task waits on a lock held by a low-priority task that a medium task keeps preempting"
+   },
+   {
+    "id": "b",
+    "text": "A scheduler that runs low-priority tasks first by design"
+   },
+   {
+    "id": "c",
+    "text": "Two tasks swapping priorities every second"
+   },
+   {
+    "id": "d",
+    "text": "A task with a negative priority"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The Mars Pathfinder rover hit this bug. Priority inheritance (lending the holder the waiting task's priority) fixes it."
+ },
+ {
+  "id": "c-cs-6955b8c1ca",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os-advanced",
+   "concept"
+  ],
+  "prompt": "What is copy-on-write in fork()?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The child gets a full copy of memory immediately"
+   },
+   {
+    "id": "b",
+    "text": "Parent and child share pages until one of them writes, and only then is the page copied"
+   },
+   {
+    "id": "c",
+    "text": "Writing is forbidden in the child process"
+   },
+   {
+    "id": "d",
+    "text": "Files are copied when they are opened"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "This makes fork() cheap, especially when the child calls exec() right away."
+ },
+ {
+  "id": "c-cs-fb3ef5bc93",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scheduling",
+   "concept"
+  ],
+  "prompt": "Which scheduling algorithm can starve long jobs?",
+  "options": [
+   {
+    "id": "a",
+    "text": "First Come First Served"
+   },
+   {
+    "id": "b",
+    "text": "Shortest Job First"
+   },
+   {
+    "id": "c",
+    "text": "Round Robin"
+   },
+   {
+    "id": "d",
+    "text": "FIFO"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "If short jobs keep arriving, a long job may never be picked. Ageing (raising priority as a job waits) prevents starvation."
+ },
+ {
+  "id": "c-cs-2d5668b8ec",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scheduling",
+   "concept"
+  ],
+  "prompt": "What happens if the Round Robin time quantum is made very large?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Every process starves"
+   },
+   {
+    "id": "b",
+    "text": "Context switches increase"
+   },
+   {
+    "id": "c",
+    "text": "It behaves like Shortest Job First"
+   },
+   {
+    "id": "d",
+    "text": "It behaves like First Come First Served"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "If no job ever uses up its quantum, each runs to completion in arrival order, just like FCFS."
+ },
+ {
+  "id": "c-cs-d11cf7b58d",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scheduling",
+   "concept"
+  ],
+  "prompt": "What is turnaround time?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Time spent waiting in the ready queue only"
+   },
+   {
+    "id": "b",
+    "text": "Time until the first response"
+   },
+   {
+    "id": "c",
+    "text": "CPU burst time"
+   },
+   {
+    "id": "d",
+    "text": "Completion time minus arrival time"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Turnaround = waiting time + burst time for a job with a single CPU burst."
+ },
+ {
+  "id": "c-cs-0c656d1cfb",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scheduling",
+   "concept"
+  ],
+  "prompt": "What is the convoy effect?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Many processes finishing at the same time"
+   },
+   {
+    "id": "b",
+    "text": "Short processes stuck waiting behind one long process under FCFS"
+   },
+   {
+    "id": "c",
+    "text": "Processes moving between cores together"
+   },
+   {
+    "id": "d",
+    "text": "A scheduler running jobs in reverse order"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "One CPU-heavy job holds the CPU while many short I/O jobs queue behind it, lowering device utilisation."
+ },
+ {
+  "id": "c-cs-f09c68d325",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scheduling",
+   "concept"
+  ],
+  "prompt": "Why is pure SJF hard to implement in a real OS?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It needs a special CPU"
+   },
+   {
+    "id": "b",
+    "text": "The length of the next CPU burst is not known in advance"
+   },
+   {
+    "id": "c",
+    "text": "It always causes deadlock"
+   },
+   {
+    "id": "d",
+    "text": "It only works with one process"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Real schedulers estimate the next burst, for example with an exponential average of past bursts."
+ },
+ {
+  "id": "c-cs-fe1984c813",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scheduling",
+   "concept"
+  ],
+  "prompt": "What does a multilevel feedback queue do with a process that uses up its whole time slice?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Kills it"
+   },
+   {
+    "id": "b",
+    "text": "Moves it down to a lower-priority queue"
+   },
+   {
+    "id": "c",
+    "text": "Moves it to the highest-priority queue"
+   },
+   {
+    "id": "d",
+    "text": "Gives it unlimited time"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "CPU-bound jobs sink and interactive jobs that block early stay high, giving good response time without knowing burst lengths."
+ },
+ {
+  "id": "c-cs-3060357d5f",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "memory",
+   "concept"
+  ],
+  "prompt": "Where are a function's local variables usually stored?",
+  "options": [
+   {
+    "id": "a",
+    "text": "On the disk"
+   },
+   {
+    "id": "b",
+    "text": "On the heap"
+   },
+   {
+    "id": "c",
+    "text": "In the CPU cache only"
+   },
+   {
+    "id": "d",
+    "text": "On the stack"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Each call pushes a stack frame holding its locals, which is popped when the function returns."
+ },
+ {
+  "id": "c-cs-3aa6c666c2",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "memory",
+   "concept"
+  ],
+  "prompt": "What is a memory leak?",
+  "options": [
+   {
+    "id": "a",
+    "text": "RAM that is physically damaged"
+   },
+   {
+    "id": "b",
+    "text": "Data being copied to another computer"
+   },
+   {
+    "id": "c",
+    "text": "Memory that is allocated but never freed, even though it is no longer needed"
+   },
+   {
+    "id": "d",
+    "text": "A variable going out of scope"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "In long-running programs a leak slowly uses up memory until the process slows down or crashes."
+ },
+ {
+  "id": "c-cs-bca0427837",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "memory",
+   "concept"
+  ],
+  "prompt": "What causes a stack overflow?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Too many nested calls, such as recursion with no base case"
+   },
+   {
+    "id": "b",
+    "text": "Opening too many files"
+   },
+   {
+    "id": "c",
+    "text": "Allocating too many objects on the heap"
+   },
+   {
+    "id": "d",
+    "text": "A slow network"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Every call adds a frame. The stack has a fixed size, so endless recursion runs out of it."
+ },
+ {
+  "id": "c-cs-57a432b36d",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "memory",
+   "concept"
+  ],
+  "prompt": "What is a dangling pointer?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A pointer set to NULL"
+   },
+   {
+    "id": "b",
+    "text": "A pointer to memory that has already been freed"
+   },
+   {
+    "id": "c",
+    "text": "A pointer to a global variable"
+   },
+   {
+    "id": "d",
+    "text": "A pointer stored in a register"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Using it is undefined behaviour in C/C++: the memory may now belong to something else."
+ },
+ {
+  "id": "c-cs-877326166c",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "memory",
+   "concept"
+  ],
+  "prompt": "What does a garbage collector do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Automatically frees objects that the program can no longer reach"
+   },
+   {
+    "id": "b",
+    "text": "Deletes temporary files from the disk"
+   },
+   {
+    "id": "c",
+    "text": "Removes unused variables from source code"
+   },
+   {
+    "id": "d",
+    "text": "Clears the browser cache"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Java, Python and JavaScript track which objects are still reachable from the roots and reclaim the rest."
+ },
+ {
+  "id": "c-cs-4140dc1c75",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "memory",
+   "concept"
+  ],
+  "prompt": "Why can pure reference counting not free two objects that point to each other?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Each keeps the other's count above zero even when nothing else can reach them"
+   },
+   {
+    "id": "b",
+    "text": "Counting references is too slow"
+   },
+   {
+    "id": "c",
+    "text": "Reference counts can't go above one"
+   },
+   {
+    "id": "d",
+    "text": "The objects are stored on the stack"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "CPython adds a cycle detector on top of reference counting for this reason."
+ },
+ {
+  "id": "c-cs-2905e0c629",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "memory",
+   "concept"
+  ],
+  "prompt": "What is the main idea behind a generational garbage collector?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Objects are collected in the order they were created"
+   },
+   {
+    "id": "b",
+    "text": "Each thread gets its own garbage collector"
+   },
+   {
+    "id": "c",
+    "text": "Most objects die young, so collect the young generation often and the old one rarely"
+   },
+   {
+    "id": "d",
+    "text": "Old objects are freed first"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Young-generation collections are small and fast; survivors are promoted to the old generation."
+ },
+ {
+  "id": "c-cs-2290c9a5c5",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "java",
+   "concept"
+  ],
+  "prompt": "What does the JVM run?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Java bytecode"
+   },
+   {
+    "id": "b",
+    "text": "Only C++ code"
+   },
+   {
+    "id": "c",
+    "text": "Java source code directly"
+   },
+   {
+    "id": "d",
+    "text": "HTML pages"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "javac compiles .java files into .class bytecode, which the JVM interprets and compiles just in time."
+ },
+ {
+  "id": "c-cs-dcef8878b0",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "java",
+   "concept"
+  ],
+  "prompt": "In Java, what is the difference between == and .equals() for Strings?",
+  "options": [
+   {
+    "id": "a",
+    "text": "== compares references; .equals() compares the characters"
+   },
+   {
+    "id": "b",
+    "text": "They are identical for Strings"
+   },
+   {
+    "id": "c",
+    "text": "== compares characters; .equals() compares references"
+   },
+   {
+    "id": "d",
+    "text": ".equals() only works on numbers"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Two different String objects with the same text are .equals() but may not be ==."
+ },
+ {
+  "id": "c-cs-ec119880af",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "java",
+   "concept"
+  ],
+  "prompt": "Why are Java Strings immutable?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Because they are stored on the stack"
+   },
+   {
+    "id": "b",
+    "text": "So they can be safely shared, cached in the string pool and used as hash keys"
+   },
+   {
+    "id": "c",
+    "text": "Because Java has no way to change memory"
+   },
+   {
+    "id": "d",
+    "text": "To make them faster to edit"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Any \"change\" creates a new String. Use StringBuilder for heavy editing in a loop."
+ },
+ {
+  "id": "c-cs-793f69b35b",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "java",
+   "concept"
+  ],
+  "prompt": "What does the \"final\" keyword do on a Java variable?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It can be assigned only once"
+   },
+   {
+    "id": "b",
+    "text": "It is made thread-safe automatically"
+   },
+   {
+    "id": "c",
+    "text": "It is deleted at the end of the method"
+   },
+   {
+    "id": "d",
+    "text": "It becomes a global variable"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A final reference can't be repointed, but the object it refers to can still be changed if it is mutable."
+ },
+ {
+  "id": "c-cs-e1943812d1",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "java",
+   "concept"
+  ],
+  "prompt": "Why must a Java class that overrides equals() also override hashCode()?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The compiler refuses otherwise"
+   },
+   {
+    "id": "b",
+    "text": "Equal objects must have equal hash codes, or HashMap and HashSet will misbehave"
+   },
+   {
+    "id": "c",
+    "text": "It makes objects immutable"
+   },
+   {
+    "id": "d",
+    "text": "hashCode() is called by equals()"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A HashMap looks in the bucket for hashCode() first; equal keys in different buckets are never found."
+ },
+ {
+  "id": "c-cs-d53ce8d051",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "java",
+   "concept"
+  ],
+  "prompt": "What does the volatile keyword guarantee in Java?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Reads and writes of the field go to main memory, so every thread sees the latest value"
+   },
+   {
+    "id": "b",
+    "text": "The field is updated atomically for count++"
+   },
+   {
+    "id": "c",
+    "text": "Only one thread can access the object"
+   },
+   {
+    "id": "d",
+    "text": "The field can't be changed"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "volatile gives visibility and ordering, not atomicity: count++ on a volatile int is still a race."
+ },
+ {
+  "id": "c-cs-dca39ad2b5",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "architecture",
+   "concept"
+  ],
+  "prompt": "What is pipelining in a CPU?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Storing instructions in the cache"
+   },
+   {
+    "id": "b",
+    "text": "Connecting two CPUs with a cable"
+   },
+   {
+    "id": "c",
+    "text": "Overlapping the stages of several instructions, like an assembly line"
+   },
+   {
+    "id": "d",
+    "text": "Running one instruction at a time from start to finish"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "While one instruction executes, the next is decoded and the one after is fetched, raising throughput."
+ },
+ {
+  "id": "c-cs-d507fd2f56",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "architecture",
+   "concept"
+  ],
+  "prompt": "What is the difference between RISC and CISC?",
+  "options": [
+   {
+    "id": "a",
+    "text": "RISC uses a small set of simple instructions; CISC has many complex ones"
+   },
+   {
+    "id": "b",
+    "text": "RISC chips have no registers"
+   },
+   {
+    "id": "c",
+    "text": "RISC instructions take many cycles each"
+   },
+   {
+    "id": "d",
+    "text": "CISC is used only in phones"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "ARM is RISC; x86 is CISC (though modern x86 chips translate instructions into RISC-like micro-ops)."
+ },
+ {
+  "id": "c-cs-0fdf29b5f8",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "architecture",
+   "concept"
+  ],
+  "prompt": "What is cache locality?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Storing each program in its own cache"
+   },
+   {
+    "id": "b",
+    "text": "Keeping the cache physically near the RAM"
+   },
+   {
+    "id": "c",
+    "text": "Programs tend to reuse recent data and data near it, which caches exploit"
+   },
+   {
+    "id": "d",
+    "text": "Caching only local variables"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Temporal locality: the same data soon again. Spatial locality: neighbouring addresses. Looping over an array row by row uses both."
+ },
+ {
+  "id": "c-cs-de7681a0ef",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "architecture",
+   "concept"
+  ],
+  "prompt": "Which is an example of a data hazard in a pipeline?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The CPU running out of power"
+   },
+   {
+    "id": "b",
+    "text": "A cache that is too large"
+   },
+   {
+    "id": "c",
+    "text": "Two instructions using different registers"
+   },
+   {
+    "id": "d",
+    "text": "An instruction needs a result the previous instruction has not finished computing"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Forwarding (bypassing) the result straight from the ALU, or stalling, resolves it."
+ },
+ {
+  "id": "c-cs-11282b0fa8",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "architecture",
+   "concept"
+  ],
+  "prompt": "What does branch prediction do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Guesses which way a branch will go so the pipeline can keep fetching"
+   },
+   {
+    "id": "b",
+    "text": "Runs both branches and keeps both results"
+   },
+   {
+    "id": "c",
+    "text": "Predicts how long the program will take"
+   },
+   {
+    "id": "d",
+    "text": "Removes all if statements from code"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A wrong guess flushes the pipeline. Sorted data makes branches predictable, which is why some loops run much faster on sorted input."
+ },
+ {
+  "id": "c-cs-838da4d3d2",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "architecture",
+   "concept"
+  ],
+  "prompt": "What is a write-back cache?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It never writes to memory"
+   },
+   {
+    "id": "b",
+    "text": "It only stores instructions"
+   },
+   {
+    "id": "c",
+    "text": "It updates main memory only when a modified (dirty) line is evicted"
+   },
+   {
+    "id": "d",
+    "text": "It writes to memory on every store"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Write-through updates memory every time; write-back saves bandwidth by batching changes."
+ },
+ {
+  "id": "c-cs-a58102c708",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "architecture",
+   "concept"
+  ],
+  "prompt": "Why can a direct-mapped cache suffer more conflict misses than a set-associative one?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It can't store data, only instructions"
+   },
+   {
+    "id": "b",
+    "text": "It uses random replacement"
+   },
+   {
+    "id": "c",
+    "text": "It has fewer bytes in total"
+   },
+   {
+    "id": "d",
+    "text": "Each memory block can go in exactly one cache line, so two hot blocks can keep evicting each other"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Set-associative caches let a block sit in any of several lines in its set, so ping-ponging is rarer."
+ },
+ {
+  "id": "c-cs-a82b77a321",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "architecture",
+   "concept"
+  ],
+  "prompt": "What is false sharing on a multi-core CPU?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Cores sharing one L1 cache"
+   },
+   {
+    "id": "b",
+    "text": "A thread reading a variable it never wrote"
+   },
+   {
+    "id": "c",
+    "text": "Threads writing to different variables on the same cache line keep invalidating each other's caches"
+   },
+   {
+    "id": "d",
+    "text": "Two threads sharing a lock by mistake"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Padding the variables onto separate cache lines (often 64 bytes) removes the slowdown."
+ },
+ {
+  "id": "c-cs-2e57ae2c3e",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security",
+   "concept"
+  ],
+  "prompt": "Why should passwords be stored hashed with a salt rather than in plain text?",
+  "options": [
+   {
+    "id": "a",
+    "text": "So administrators can read them easily"
+   },
+   {
+    "id": "b",
+    "text": "A leak doesn't reveal the passwords, and a salt stops precomputed rainbow-table attacks"
+   },
+   {
+    "id": "c",
+    "text": "It makes logging in faster"
+   },
+   {
+    "id": "d",
+    "text": "It saves disk space"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Use a slow, salted hash such as bcrypt, scrypt or Argon2 so guessing is expensive."
+ },
+ {
+  "id": "c-cs-e11bf394ed",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security",
+   "concept"
+  ],
+  "prompt": "What is SQL injection?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Encrypting a database"
+   },
+   {
+    "id": "b",
+    "text": "A slow SQL query"
+   },
+   {
+    "id": "c",
+    "text": "User input changing the meaning of a SQL query because it was pasted into the query text"
+   },
+   {
+    "id": "d",
+    "text": "A database running out of space"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Input like ' OR '1'='1 can bypass a login. Parameterised queries keep data separate from code."
+ },
+ {
+  "id": "c-cs-312d7e1ab8",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security",
+   "concept"
+  ],
+  "prompt": "What is the difference between authentication and authorisation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Authentication is only for admins"
+   },
+   {
+    "id": "b",
+    "text": "Authentication checks who you are; authorisation checks what you are allowed to do"
+   },
+   {
+    "id": "c",
+    "text": "Authorisation happens first, then authentication"
+   },
+   {
+    "id": "d",
+    "text": "They are the same thing"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Logging in is authentication. Being allowed to delete a post is authorisation."
+ },
+ {
+  "id": "c-cs-60d70d1559",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security",
+   "concept"
+  ],
+  "prompt": "What is phishing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Overloading a server with traffic"
+   },
+   {
+    "id": "b",
+    "text": "Guessing passwords by brute force"
+   },
+   {
+    "id": "c",
+    "text": "Tricking people into revealing secrets through fake messages or websites"
+   },
+   {
+    "id": "d",
+    "text": "A virus that spreads over USB"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A fake \"your account is locked\" email linking to a lookalike login page is a typical phishing attack."
+ },
+ {
+  "id": "c-cs-b144b37708",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security",
+   "concept"
+  ],
+  "prompt": "In public-key cryptography, which key encrypts a message so only the recipient can read it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The recipient's public key"
+   },
+   {
+    "id": "b",
+    "text": "The sender's private key"
+   },
+   {
+    "id": "c",
+    "text": "A shared password"
+   },
+   {
+    "id": "d",
+    "text": "The recipient's private key"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Anyone can encrypt with the public key, but only the matching private key can decrypt. Signatures use the sender's private key."
+ },
+ {
+  "id": "c-cs-e5a5093558",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security",
+   "concept"
+  ],
+  "prompt": "What does cross-site scripting (XSS) let an attacker do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Crash the database"
+   },
+   {
+    "id": "b",
+    "text": "Run their JavaScript in other users' browsers on the victim site"
+   },
+   {
+    "id": "c",
+    "text": "Change DNS records"
+   },
+   {
+    "id": "d",
+    "text": "Read the server's hard disk directly"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Untrusted input rendered as HTML can include scripts that steal sessions. Escape output and use a Content Security Policy."
+ },
+ {
+  "id": "c-cs-c9f4e22d17",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security",
+   "concept"
+  ],
+  "prompt": "What does a CSRF attack exploit?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Weak password hashing"
+   },
+   {
+    "id": "b",
+    "text": "Unencrypted Wi-Fi"
+   },
+   {
+    "id": "c",
+    "text": "A server's open ports"
+   },
+   {
+    "id": "d",
+    "text": "The browser automatically sending a user's cookies with a forged request from another site"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "SameSite cookies and anti-CSRF tokens stop another site from making authenticated requests on the user's behalf."
+ },
+ {
+  "id": "c-cs-58fb7c74c0",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security",
+   "concept"
+  ],
+  "prompt": "Why is a hash function like SHA-256 not \"encryption\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It only works on numbers"
+   },
+   {
+    "id": "b",
+    "text": "It produces longer output than the input"
+   },
+   {
+    "id": "c",
+    "text": "It is one-way: there is no key to turn the hash back into the input"
+   },
+   {
+    "id": "d",
+    "text": "It is too slow to be encryption"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Encryption is reversible with a key. Hashes are for integrity checks and password verification, not for hiding data you need back."
+ },
+ {
+  "id": "c-cs-7bd46439e2",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security",
+   "concept"
+  ],
+  "prompt": "What does \"defence in depth\" mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Encrypting data twice with the same key"
+   },
+   {
+    "id": "b",
+    "text": "Relying on one very strong firewall"
+   },
+   {
+    "id": "c",
+    "text": "Using several independent layers of security so one failure is not enough"
+   },
+   {
+    "id": "d",
+    "text": "Putting the server deep underground"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Input validation, least privilege, encryption, monitoring and backups each catch what another misses."
+ },
+ {
+  "id": "c-cs-2cbd312153",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "distributed",
+   "concept"
+  ],
+  "prompt": "What does the CAP theorem say a distributed store must choose between during a network partition?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Partition tolerance or durability"
+   },
+   {
+    "id": "b",
+    "text": "Consistency or availability"
+   },
+   {
+    "id": "c",
+    "text": "Security or performance"
+   },
+   {
+    "id": "d",
+    "text": "Speed or cost"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "When nodes can't talk, either refuse some requests (stay consistent) or answer with possibly stale data (stay available)."
+ },
+ {
+  "id": "c-cs-5e12e737c8",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "distributed",
+   "concept"
+  ],
+  "prompt": "What is eventual consistency?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Data is consistent only at midnight"
+   },
+   {
+    "id": "b",
+    "text": "Every read always sees the latest write"
+   },
+   {
+    "id": "c",
+    "text": "If writes stop, all replicas converge to the same value after some time"
+   },
+   {
+    "id": "d",
+    "text": "Replicas never agree"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "DNS and many NoSQL stores work this way, trading immediate consistency for availability and speed."
+ },
+ {
+  "id": "c-cs-290d4095ca",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "distributed",
+   "concept"
+  ],
+  "prompt": "Why are idempotent operations useful in distributed systems?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They run faster than other operations"
+   },
+   {
+    "id": "b",
+    "text": "They do not need a network"
+   },
+   {
+    "id": "c",
+    "text": "A request can be safely retried after a timeout without doing the work twice"
+   },
+   {
+    "id": "d",
+    "text": "They never fail"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "\"Set balance to 500\" is idempotent; \"add 100\" is not. Idempotency keys make payments safe to retry."
+ },
+ {
+  "id": "c-cs-3e26de17c7",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "distributed",
+   "concept"
+  ],
+  "prompt": "What does a consensus algorithm such as Raft provide?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Encryption between nodes"
+   },
+   {
+    "id": "b",
+    "text": "Faster network packets"
+   },
+   {
+    "id": "c",
+    "text": "A way for nodes to agree on one ordered log of decisions despite failures"
+   },
+   {
+    "id": "d",
+    "text": "Automatic load balancing"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Raft elects a leader that replicates entries to a majority before they are committed."
+ },
+ {
+  "id": "c-cs-8cda8c60f6",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "distributed",
+   "concept"
+  ],
+  "prompt": "Why do clusters usually have an odd number of nodes, like 3 or 5?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Even numbers cause hash collisions"
+   },
+   {
+    "id": "b",
+    "text": "Load balancers require it"
+   },
+   {
+    "id": "c",
+    "text": "Odd numbers are faster for computers"
+   },
+   {
+    "id": "d",
+    "text": "A majority (quorum) stays possible with the most failures for the fewest nodes"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "4 nodes tolerate only 1 failure, the same as 3. 5 nodes tolerate 2."
+ },
+ {
+  "id": "c-cs-f120dcd7fc",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "distributed",
+   "concept"
+  ],
+  "prompt": "What is sharding?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Compressing old data"
+   },
+   {
+    "id": "b",
+    "text": "Splitting data across several machines, each holding a subset of the rows"
+   },
+   {
+    "id": "c",
+    "text": "Encrypting each row separately"
+   },
+   {
+    "id": "d",
+    "text": "Copying all data to every machine"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Sharding by a key, such as user id, spreads load. Replication, by contrast, copies the same data to several machines."
+ },
+ {
+  "id": "c-cs-4b1c77ce22",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "distributed",
+   "concept"
+  ],
+  "prompt": "What is the purpose of consistent hashing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It sorts keys alphabetically"
+   },
+   {
+    "id": "b",
+    "text": "It guarantees no two keys have the same hash"
+   },
+   {
+    "id": "c",
+    "text": "It encrypts keys consistently"
+   },
+   {
+    "id": "d",
+    "text": "Adding or removing a node moves only a small share of the keys"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "With plain hash mod N, changing N reshuffles almost every key. Consistent hashing places nodes and keys on a ring."
+ },
+ {
+  "id": "c-cs-8d751b0ba8",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "compilers",
+   "concept"
+  ],
+  "prompt": "What does the lexer (tokeniser) of a compiler do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Optimises loops"
+   },
+   {
+    "id": "b",
+    "text": "Generates machine code"
+   },
+   {
+    "id": "c",
+    "text": "Turns source text into tokens such as keywords, names and numbers"
+   },
+   {
+    "id": "d",
+    "text": "Builds the parse tree from tokens"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The parser then checks those tokens against the grammar and builds a syntax tree."
+ },
+ {
+  "id": "c-cs-b01e2a3d62",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "compilers",
+   "concept"
+  ],
+  "prompt": "What is an abstract syntax tree (AST)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The compiled machine code"
+   },
+   {
+    "id": "b",
+    "text": "A list of all variables in a program"
+   },
+   {
+    "id": "c",
+    "text": "A tree representing the program's structure without the punctuation details"
+   },
+   {
+    "id": "d",
+    "text": "A tree of the files in a project"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "a + b * c becomes + with children a and (* with children b and c). Linters and formatters work on ASTs too."
+ },
+ {
+  "id": "c-cs-e6cf4ca86d",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "compilers",
+   "concept"
+  ],
+  "prompt": "What does a JIT compiler do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Compiles everything before the program starts"
+   },
+   {
+    "id": "b",
+    "text": "Interprets every line without compiling"
+   },
+   {
+    "id": "c",
+    "text": "Converts machine code back into source"
+   },
+   {
+    "id": "d",
+    "text": "Compiles frequently run code to machine code while the program runs"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The JVM and V8 start by interpreting, then compile \"hot\" functions using what they've observed at run time."
+ },
+ {
+  "id": "c-cs-32e6736385",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "compilers",
+   "concept"
+  ],
+  "prompt": "What is constant folding?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Making every variable constant"
+   },
+   {
+    "id": "b",
+    "text": "Computing expressions made of constants at compile time"
+   },
+   {
+    "id": "c",
+    "text": "Storing constants in a separate file"
+   },
+   {
+    "id": "d",
+    "text": "Removing all constants from code"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "x = 60 * 60 * 24 is compiled as x = 86400, so nothing is multiplied at run time."
+ },
+ {
+  "id": "c-cs-d39f545a11",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "compilers",
+   "concept"
+  ],
+  "prompt": "What is tail-call optimisation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Reusing the current stack frame when a function's last action is a call"
+   },
+   {
+    "id": "b",
+    "text": "Caching a function's return values"
+   },
+   {
+    "id": "c",
+    "text": "Removing the last line of every function"
+   },
+   {
+    "id": "d",
+    "text": "Inlining every function call"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A tail-recursive function then runs in constant stack space, like a loop."
+ },
+ {
+  "id": "c-cs-85dae4855c",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "compilers",
+   "concept"
+  ],
+  "prompt": "Which phase of a compiler catches \"variable used before it is declared\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Semantic analysis"
+   },
+   {
+    "id": "b",
+    "text": "Code generation"
+   },
+   {
+    "id": "c",
+    "text": "Linking"
+   },
+   {
+    "id": "d",
+    "text": "Lexical analysis"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The parser only checks grammar. Semantic analysis checks meaning: types, scopes and declarations."
+ },
+ {
+  "id": "c-cs-2f28cd7848",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "design-principles",
+   "concept"
+  ],
+  "prompt": "What does the Single Responsibility Principle say?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only one developer should edit a class"
+   },
+   {
+    "id": "b",
+    "text": "A class should have only one reason to change"
+   },
+   {
+    "id": "c",
+    "text": "A program should have one class"
+   },
+   {
+    "id": "d",
+    "text": "A class should have exactly one method"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A class that both formats invoices and emails them changes for two different reasons; split it."
+ },
+ {
+  "id": "c-cs-46a05197b2",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "design-principles",
+   "concept"
+  ],
+  "prompt": "What does the Open/Closed Principle mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Classes must be public"
+   },
+   {
+    "id": "b",
+    "text": "Code should be open for extension but closed for modification"
+   },
+   {
+    "id": "c",
+    "text": "Files must be closed after opening"
+   },
+   {
+    "id": "d",
+    "text": "Only open-source libraries may be used"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Add new behaviour with new classes (for example a new PaymentMethod) instead of editing working code."
+ },
+ {
+  "id": "c-cs-2abaeb5403",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "design-principles",
+   "concept"
+  ],
+  "prompt": "What does Dependency Inversion suggest?",
+  "options": [
+   {
+    "id": "a",
+    "text": "High-level code should depend on abstractions, not on concrete low-level classes"
+   },
+   {
+    "id": "b",
+    "text": "Never use libraries"
+   },
+   {
+    "id": "c",
+    "text": "Low-level classes should import high-level ones"
+   },
+   {
+    "id": "d",
+    "text": "Dependencies should be installed in reverse order"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A service that takes a Repository interface can use a real database or an in-memory fake in tests."
+ },
+ {
+  "id": "c-cs-b79db2f412",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "design-principles",
+   "concept"
+  ],
+  "prompt": "What does \"loose coupling\" mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Code is spread across many files at random"
+   },
+   {
+    "id": "b",
+    "text": "Modules depend on each other as little as possible, through small, clear interfaces"
+   },
+   {
+    "id": "c",
+    "text": "Every module calls every other module"
+   },
+   {
+    "id": "d",
+    "text": "Modules share all their variables"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Loosely coupled code can be changed, tested and replaced one piece at a time."
+ },
+ {
+  "id": "c-cs-b2dd7cc820",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "design-principles",
+   "concept"
+  ],
+  "prompt": "What does the DRY principle stand for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Design, Refactor, Yield"
+   },
+   {
+    "id": "b",
+    "text": "Do Run Yesterday's tests"
+   },
+   {
+    "id": "c",
+    "text": "Deploy Rarely, Yearly"
+   },
+   {
+    "id": "d",
+    "text": "Don't Repeat Yourself"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Each piece of knowledge should live in one place, so a change is made once instead of in every copy."
+ },
+ {
+  "id": "c-cs-a0d2174398",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "design-principles",
+   "concept"
+  ],
+  "prompt": "What is the main purpose of the Interface Segregation Principle?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Clients shouldn't be forced to depend on methods they don't use"
+   },
+   {
+    "id": "b",
+    "text": "Interfaces must be in separate files"
+   },
+   {
+    "id": "c",
+    "text": "Interfaces should have one method each, always"
+   },
+   {
+    "id": "d",
+    "text": "Every class must implement every interface"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Split a fat Printer interface into Print, Scan and Fax so a simple printer needn't fake the rest."
+ }
+]

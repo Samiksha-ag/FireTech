@@ -17,6 +17,7 @@ import {
   MODES,
   LEAVE_XP_PENALTY,
   LEAVE_RATING_PENALTY,
+  topicOf,
 } from '@firetech/shared/constants';
 import {
   SERVER_EVENTS as S,
@@ -408,6 +409,7 @@ export class Match {
       prompt: q.prompt,
       codeBlock: q.codeBlock ?? null,
       language: q.language ?? null,
+      codeLabel: q.codeLabel ?? null, // what the code is when it isn't a playable language, e.g. "SQL"
       options: assignment.optionOrder.map((id) => ({ id, text: text.get(id) })),
     };
   }
@@ -523,7 +525,7 @@ export class Match {
         const q = this.questionFor(p.uid);
         payload.correctOptionId = q.correctOptionId;
         payload.explanation = q.explanation ?? null;
-        payload.topic = q.tags?.find((t) => t !== 'sample' && t !== 'generated') ?? null; // for Battle Notes; sent only after answers lock
+        payload.topic = topicOf(q); // for Battle Notes; sent only after answers lock
         payload.you = outcome;
       }
       events.push(event(S.ROUND_RESULT, toPlayer(p.uid), payload));

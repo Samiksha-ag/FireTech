@@ -269,7 +269,7 @@ function Round({ round, reveal, spectating, actions }) {
         className="clip-corner mt-3 border border-line bg-panel p-4"
       >
         <p className="text-[15px] font-semibold leading-snug">{question.prompt}</p>
-        {question.codeBlock && <CodeBlock code={question.codeBlock} language={question.language} className="mt-3" />}
+        {question.codeBlock && <CodeBlock code={question.codeBlock} language={question.language} label={question.codeLabel} className="mt-3" />}
       </motion.div>
 
       <div className="mt-3 space-y-2">

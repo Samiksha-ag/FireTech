@@ -15,7 +15,8 @@
     "bots": "npm run bots --workspace server --",
     "questions": "npm run generate --workspace server --",
     "test": "npm test --workspaces --if-present",
-    "build": "npm run build --workspace client"
+    "build": "npm run build --workspace client",
+    "concepts": "npm run concepts --workspace server --"
   },
   "engines": {
     "node": ">=22.12"

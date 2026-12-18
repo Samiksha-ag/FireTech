@@ -54,7 +54,7 @@ export default function BattleNotes({ notes }) {
               </summary>
               <div className="border-t border-line px-3 pb-3 pt-2 text-sm">
                 <p className="font-semibold leading-snug">{n.question.prompt}</p>
-                {n.question.codeBlock && <CodeBlock code={n.question.codeBlock} language={n.question.language} compact className="mt-2" />}
+                {n.question.codeBlock && <CodeBlock code={n.question.codeBlock} language={n.question.language} label={n.question.codeLabel} compact className="mt-2" />}
                 <ul className="mt-2 space-y-1">
                   {[...n.question.options].sort((x, y) => (y.id === n.correctOptionId) - (x.id === n.correctOptionId)).map((o) => {
                     const isAnswer = o.id === n.correctOptionId;

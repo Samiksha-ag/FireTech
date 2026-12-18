@@ -10,9 +10,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DIFFICULTIES } from '@firetech/shared/constants';
 import { validateQuestion } from '../../src/services/questionBank.js';
-import { buildQuestion, keyOf, makeRand } from './lib.js';
+import { buildQuestion, keyOf, makeRand, proofOf } from './lib.js';
 import { runAll, pythonAvailable, cppAvailable, javaAvailable, cleanupRunners } from './execute.js';
-import { TEMPLATES } from './templates/index.js';
+import { TEMPLATES, QUOTAS } from './templates/index.js';
 
 const CONTENT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../content/questions');
 const MAX_MISSES = 80; // consecutive duplicate variants before a template counts as exhausted
@@ -22,13 +22,18 @@ function arg(name, fallback) {
   return i === -1 ? fallback : Number(process.argv[i + 1]);
 }
 
-/** Round-robins the templates for one arena and difficulty until `per` unique questions exist. */
+/**
+ * Round-robins the templates for one arena and difficulty until `per` unique
+ * questions exist. A template stops at its `max`, so no single skill floods the
+ * bank with number-swapped copies of itself.
+ */
 export function generate({ templates, per, rand, taken }) {
   const out = [];
-  const live = templates.map((t) => ({ t, misses: 0 }));
-  while (out.length < per && live.some((x) => x.misses < MAX_MISSES)) {
+  const live = templates.map((t) => ({ t, misses: 0, made: 0 }));
+  const open = (x) => x.misses < MAX_MISSES && x.made < (x.t.max ?? Infinity);
+  while (out.length < per && live.some(open)) {
     for (const x of live) {
-      if (out.length >= per || x.misses >= MAX_MISSES) continue;
+      if (out.length >= per || !open(x)) continue;
       const q = buildQuestion(x.t, rand);
       const key = q && keyOf(q.prompt, q.codeBlock);
       if (!q || taken.has(key)) {
@@ -36,6 +41,7 @@ export function generate({ templates, per, rand, taken }) {
         continue;
       }
       x.misses = 0;
+      x.made++;
       taken.add(key);
       out.push({ q, expected: q.options.find((o) => o.id === q.correctOptionId).text });
     }
@@ -61,24 +67,25 @@ async function main() {
   // One group per arena and language, so every language gets `per` questions per difficulty.
   const groups = new Map();
   for (const t of TEMPLATES) {
-    const key = `${t.arena}/${t.language}`;
+    const key = `${t.arena}/${t.language ?? 'any'}`;
     groups.set(key, [...(groups.get(key) ?? []), t]);
   }
 
   const all = [];
   for (const [group, templates] of groups) {
     for (const d of DIFFICULTIES) {
-      const made = generate({ templates: templates.filter((t) => t.difficulty === d), per, rand, taken });
-      if (made.length < per) console.warn(`${group}/${d}: templates ran out at ${made.length} of ${per}`);
+      const want = QUOTAS[group]?.[d] ?? per;
+      const made = generate({ templates: templates.filter((t) => t.difficulty === d), per: want, rand, taken });
+      if (made.length < want) console.warn(`${group}/${d}: templates ran out at ${made.length} of ${want}`);
       all.push(...made);
     }
   }
 
   process.stdout.write(`Running ${all.length} snippets to verify answers… `);
-  const outputs = await runAll(all.map(({ q }) => ({ language: q.language, code: q.codeBlock }))).finally(cleanupRunners);
+  const outputs = await runAll(all.map(({ q }) => proofOf(q))).finally(cleanupRunners);
   console.log('done');
 
-  const mismatches = all.filter((x, i) => x.expected !== outputs[i]).map((x) => ({ id: x.q.id, model: x.expected, actual: outputs[all.indexOf(x)], code: x.q.codeBlock }));
+  const mismatches = all.filter((x, i) => x.expected !== outputs[i]).map((x) => ({ id: x.q.id, model: x.expected, actual: outputs[all.indexOf(x)], code: proofOf(x.q).code }));
   if (mismatches.length) {
     for (const m of mismatches.slice(0, 10)) console.error(`\n✗ ${m.id}\n${m.code}\n  model:  ${JSON.stringify(m.model)}\n  actual: ${JSON.stringify(m.actual)}`);
     throw new Error(`${mismatches.length} answer(s) disagree with the interpreter. Nothing was written.`);
@@ -90,7 +97,7 @@ async function main() {
     const file = path.join(CONTENT_DIR, `${arena}.generated.json`);
     await writeFile(file, `${JSON.stringify(list, null, 1)}\n`);
     const per = {};
-    for (const q of list) per[`${q.language}/${q.difficulty}`] = (per[`${q.language}/${q.difficulty}`] ?? 0) + 1;
+    for (const q of list) per[`${q.language ?? 'any'}/${q.difficulty}`] = (per[`${q.language ?? 'any'}/${q.difficulty}`] ?? 0) + 1;
     console.log(`${path.basename(file)}: ${list.length} questions ${JSON.stringify(per)}`);
   }
 }

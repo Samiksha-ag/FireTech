@@ -1,0 +1,254 @@
+# Chapters: Databases and SQL (level 12), Databases in depth (level 30)
+
+@topic dbms
+@difficulty easy
+
+? What is a primary key?
+= A column (or columns) that uniquely identifies each row
+- The first column of every table
+- A password for the database
+- A column that can hold NULLs
+: A primary key must be unique and not NULL, like a student's roll number.
+
+? What is a foreign key?
+= A column that refers to the primary key of another table
+- A key used to encrypt the database
+- A primary key from another database server
+- A column that is always unique
+: orders.customer_id referencing customers.id links each order to a customer and keeps the link valid.
+
+? In a relational database, what is a row also called?
+= Tuple (or record)
+- Attribute
+- Schema
+- Index
+: Rows are tuples or records; columns are attributes or fields.
+
+? What does DBMS stand for?
+= Database Management System
+- Data Backup Management Software
+- Distributed Binary Memory Storage
+- Database Modelling Syntax
+: A DBMS such as PostgreSQL, MySQL or MongoDB stores data and manages access, safety and queries.
+
+? Which kind of database stores data as JSON-like documents rather than tables?
+= Document database (e.g. MongoDB)
+- Relational database (e.g. MySQL)
+- Spreadsheet
+- Flat file
+: Document databases keep related data together in one document; relational ones split it into tables joined by keys.
+
+? What does an index on a column mainly speed up?
+= Finding rows by that column's value
+- Inserting new rows
+- Deleting the whole table
+- Backing up the database
+: An index (usually a B-tree) lets the database jump to matching rows instead of scanning every row. Writes get a little slower.
+
+? What does ACID stand for in databases?
+= Atomicity, Consistency, Isolation, Durability
+- Access, Control, Integrity, Data
+- Atomicity, Concurrency, Indexing, Durability
+- Availability, Consistency, Isolation, Distribution
+: These four properties make a transaction safe even with crashes and many users at once.
+
+@difficulty medium
+
+? What does atomicity guarantee for a bank transfer transaction?
+= Either both the debit and the credit happen, or neither does
+- The transfer is visible to all users instantly
+- The data survives a power cut
+- Only one transfer can run at a time
+: If the system fails between the two steps, the transaction is rolled back so money is never lost or created.
+
+? What does durability guarantee?
+= Once a transaction commits, it survives crashes
+- Transactions never fail
+- Data is stored in two countries
+- Queries always run fast
+: Committed changes are written to a log on disk before the commit is confirmed.
+
+? What does normalisation mainly aim to reduce?
+= Duplicate data and the update anomalies it causes
+- The number of tables
+- Query speed
+- The size of indexes
+: Storing each fact once means you can't update it in one place and forget another.
+
+? What is the condition for First Normal Form (1NF)?
+= Every column holds atomic (single) values, with no repeating groups
+- There are no transitive dependencies
+- Every table has exactly one key
+- All columns are numbers
+: A phone column holding "98xxx, 99xxx" breaks 1NF; each value should be in its own row.
+
+? An E-R diagram shows students and courses, where a student takes many courses and a course has many students. How is this stored in tables?
+= With a third "enrolment" table holding both keys
+- With a course list column in the students table
+- By merging the two tables into one
+- It cannot be stored in a relational database
+: A many-to-many relationship needs a junction table, with a foreign key to each side.
+
+@topic sql
+@difficulty easy
+
+? Which SQL command reads data from a table?
+= SELECT
+- INSERT
+- UPDATE
+- CREATE
+: SELECT queries rows; INSERT adds, UPDATE changes and DELETE removes them.
+
+? Which clause filters rows in a SELECT query?
+= WHERE
+- ORDER BY
+- GROUP BY
+- FROM
+: SELECT * FROM users WHERE age >= 18 returns only adult users.
+
+? Which clause sorts the result of a query?
+= ORDER BY
+- SORT BY
+- GROUP BY
+- ARRANGE
+: ORDER BY marks DESC sorts from highest to lowest; ASC (the default) sorts lowest first.
+
+? What does DISTINCT do in SELECT DISTINCT city FROM users?
+= Removes duplicate cities from the result
+- Sorts the cities
+- Counts the cities
+- Picks one random city
+: Each different city appears only once, however many users live there.
+
+? Which SQL command removes all rows matching a condition?
+= DELETE FROM ... WHERE ...
+- DROP ... WHERE ...
+- REMOVE ... WHERE ...
+- ERASE ... WHERE ...
+: DELETE removes rows. DROP TABLE removes the whole table, including its structure.
+
+? How do you test for a missing value in SQL?
+= WHERE col IS NULL
+- WHERE col = NULL
+- WHERE col == NULL
+- WHERE col EQUALS NULL
+: NULL means "unknown", so col = NULL is never true. Use IS NULL and IS NOT NULL.
+
+? Which SQL statement changes existing rows?
+= UPDATE
+- ALTER
+- MODIFY
+- INSERT
+: UPDATE users SET city = 'Pune' WHERE id = 7. ALTER TABLE changes the table's structure, not its rows.
+
+? Which category does CREATE TABLE belong to?
+= DDL (Data Definition Language)
+- DML (Data Manipulation Language)
+- DCL (Data Control Language)
+- TCL (Transaction Control Language)
+: DDL defines structure (CREATE, ALTER, DROP). DML works with rows (SELECT, INSERT, UPDATE, DELETE).
+
+@difficulty medium
+
+? What does LIKE 'A%' match?
+= Any text starting with A
+- Text exactly equal to A%
+- Any text ending with A
+- Any text containing a percent sign
+: % matches any run of characters and _ matches exactly one.
+
+? What is the difference between DELETE and TRUNCATE?
+= TRUNCATE removes all rows at once without row-by-row WHERE filtering; DELETE can remove selected rows
+- DELETE removes the table structure
+- TRUNCATE can take a WHERE clause
+- They are identical
+: TRUNCATE empties a table quickly; DELETE can target rows and fires per-row triggers.
+
+? What does a LEFT JOIN return?
+= Every row from the left table, with matching right rows or NULLs
+- Only rows that match in both tables
+- Every row from the right table only
+- Every combination of rows
+: Customers with no orders still appear, with NULLs in the order columns.
+
+? What is a CROSS JOIN of a 3-row table and a 4-row table?
+= 12 rows: every combination
+- 7 rows
+- 4 rows
+- 3 rows
+: A cross join (Cartesian product) pairs every left row with every right row: 3 × 4.
+
+? In which order does SQL logically process these clauses?
+= FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY
+- SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY
+- FROM, SELECT, WHERE, ORDER BY, GROUP BY, HAVING
+- WHERE, FROM, SELECT, GROUP BY, ORDER BY, HAVING
+: That is why a column alias from SELECT can be used in ORDER BY but not in WHERE.
+
+@topic dbms-advanced
+@difficulty medium
+
+? What is a deadlock between two transactions?
+= Each holds a lock the other needs, so both wait for ever
+- Two transactions reading the same row
+- A transaction that runs too long
+- A query with no index
+: Databases detect the cycle and abort one transaction (the "victim") so the other can continue.
+
+? What is a "phantom read"?
+= Re-running a range query in a transaction returns new rows another transaction inserted
+- Reading data that was never committed
+- Reading a row that was deleted from disk
+- A query that returns no rows
+: Only SERIALIZABLE isolation prevents phantoms in the SQL standard.
+
+? Why is a B+ tree used for database indexes rather than a binary search tree?
+= Each node holds many keys, so lookups need very few disk reads
+- It uses less memory than any other structure
+- It keeps no order between keys
+- It never needs rebalancing
+: A B+ tree is wide and shallow: millions of keys fit in 3–4 levels, and leaves are linked for fast range scans.
+
+? What does a write-ahead log (WAL) guarantee?
+= Changes are logged to disk before the data pages, so a crash can be recovered
+- Writes are faster than reads
+- Every write is replicated to another server
+- Old data is deleted automatically
+: After a crash, the database replays committed log records and undoes uncommitted ones.
+
+@difficulty hard
+
+? What is Boyce–Codd Normal Form (BCNF)?
+= For every non-trivial dependency X → Y, X is a superkey
+- No repeating groups in any column
+- No partial dependency on part of a key
+- Every table has exactly two columns
+: BCNF is stricter than 3NF: 3NF allows X → Y when Y is part of a candidate key; BCNF does not.
+
+? What does two-phase locking (2PL) guarantee?
+= A conflict-serialisable schedule
+- No deadlocks can occur
+- Transactions never wait
+- Reads never block writes
+: Growing phase: acquire locks; shrinking phase: release them, with no new locks after the first release. Deadlocks are still possible.
+
+? How does MVCC let readers avoid blocking writers?
+= Readers see a consistent snapshot of older row versions while writers create new ones
+- Readers and writers take turns every second
+- Writers are paused until all reads finish
+- Every read locks the whole table
+: PostgreSQL and MySQL InnoDB keep several versions of a row so each transaction sees data as of its start.
+
+? A composite index exists on (city, age). Which query can use it best?
+= WHERE city = 'Pune' AND age > 20
+- WHERE age > 20
+- WHERE name = 'Asha'
+- ORDER BY age only
+: An index is sorted by its leftmost column first. Without a condition on city, the age part is not in order (the leftmost-prefix rule).
+
+? What is denormalisation, and why is it done?
+= Deliberately duplicating data to make frequent reads faster
+- Removing all indexes to save space
+- Splitting a table into smaller tables
+- Converting a SQL database into a NoSQL one
+: Read-heavy systems sometimes store a precomputed value to avoid joins, accepting the cost of keeping copies in sync.

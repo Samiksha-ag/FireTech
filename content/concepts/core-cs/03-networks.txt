@@ -1,0 +1,254 @@
+# Chapters: Networks 101 (level 8), Networks in depth (level 25)
+
+@topic networks
+@difficulty easy
+
+? What does IP stand for in "IP address"?
+= Internet Protocol
+- Internal Port
+- Internet Provider
+- Interface Program
+: The Internet Protocol gives each device an address and routes packets between networks.
+
+? How many bits long is an IPv4 address?
+= 32
+- 64
+- 128
+- 16
+: IPv4 uses 32 bits, written as four 8-bit numbers such as 192.168.1.10. IPv6 uses 128 bits.
+
+? How many bits long is an IPv6 address?
+= 128
+- 32
+- 64
+- 256
+: IPv6 was created because 32-bit IPv4 allows only about 4.3 billion addresses.
+
+? What is the default port for HTTP?
+= 80
+- 443
+- 21
+- 22
+: Plain HTTP listens on port 80. HTTPS, which adds TLS encryption, uses 443.
+
+? Which protocol is used to log in to a remote server securely from a terminal?
+= SSH
+- FTP
+- Telnet
+- SMTP
+: SSH (port 22) encrypts the whole session. Telnet sends everything, passwords included, in plain text.
+
+? Which device connects different networks and forwards packets between them?
+= Router
+- Switch
+- Hub
+- Repeater
+: Routers work with IP addresses at the network layer. Switches forward frames inside one local network.
+
+? What does a MAC address identify?
+= A network interface on the local network
+- A website
+- A user account
+- An application on a server
+: A MAC address is a 48-bit hardware address used inside one LAN. IP addresses are used to route across networks.
+
+? Which protocol automatically gives a device an IP address when it joins a network?
+= DHCP
+- DNS
+- ARP
+- HTTP
+: DHCP leases an IP address, subnet mask, gateway and DNS server to new devices.
+
+? Which of these is a private IPv4 address that cannot be reached directly from the internet?
+= 192.168.1.5
+- 8.8.8.8
+- 142.250.67.14
+- 1.1.1.1
+: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are private ranges, used inside homes and offices behind NAT.
+
+? What is 127.0.0.1?
+= The loopback address: the computer itself
+- The router's address
+- Google's DNS server
+- A broadcast address
+: Traffic sent to 127.0.0.1 (localhost) never leaves the machine, which is handy for testing a local server.
+
+? Which transport protocol guarantees in-order, reliable delivery?
+= TCP
+- UDP
+- IP
+- ICMP
+: TCP numbers and acknowledges every segment and resends lost ones. UDP sends datagrams with no such guarantees.
+
+? Why do video calls and online games often use UDP?
+= A late packet is useless, so speed matters more than resending lost data
+- UDP encrypts data automatically
+- UDP guarantees every packet arrives
+- TCP cannot carry audio
+: Resending a lost frame would arrive too late to be useful. UDP has no retransmission delays.
+
+? What does the "ping" command use to test whether a host is reachable?
+= ICMP echo request and reply
+- TCP port 80
+- DNS lookups only
+- HTTP GET requests
+: ping sends ICMP echo requests and measures how long the replies take to come back.
+
+? How many layers does the OSI model have?
+= 7
+- 4
+- 5
+- 9
+: Physical, Data link, Network, Transport, Session, Presentation, Application. The TCP/IP model groups them into 4 layers.
+
+@difficulty medium
+
+? What are the three steps of the TCP handshake, in order?
+= SYN, SYN-ACK, ACK
+- ACK, SYN, FIN
+- SYN, ACK, FIN
+- HELLO, ACK, START
+: The client sends SYN, the server replies SYN-ACK, and the client confirms with ACK. Then data can flow.
+
+? What does ARP do?
+= Finds the MAC address that belongs to an IP address on the local network
+- Translates domain names into IP addresses
+- Assigns IP addresses to new devices
+- Encrypts packets between routers
+: Before sending a frame on a LAN, a host asks "who has 192.168.1.1?" and the owner replies with its MAC address.
+
+? What does NAT let a home network do?
+= Share one public IP address between many devices
+- Encrypt all web traffic
+- Speed up DNS lookups
+- Block every incoming packet
+: The router rewrites private source addresses to its public one and remembers which reply belongs to which device.
+
+? At which OSI layer does a switch mainly work?
+= Data link (layer 2)
+- Physical (layer 1)
+- Network (layer 3)
+- Transport (layer 4)
+: A switch learns which MAC address is on which port and forwards frames only where they need to go.
+
+? What is the difference between latency and bandwidth?
+= Latency is how long data takes to arrive; bandwidth is how much can be sent per second
+- They are the same thing
+- Latency is measured in bits per second; bandwidth in milliseconds
+- Bandwidth is the delay; latency is the speed
+: A wide pipe (high bandwidth) can still be long (high latency). Satellite links often have both.
+
+? Which HTTP status code means "Not Found"?
+= 404
+- 200
+- 500
+- 301
+: 2xx means success, 3xx redirection, 4xx a client error such as 404, and 5xx a server error.
+
+@topic networks-advanced
+@difficulty medium
+
+? Which TCP mechanism reacts to packet loss by reducing how fast the sender transmits?
+= Congestion control
+- Three-way handshake
+- Checksums
+- Port numbers
+: Algorithms such as slow start, AIMD and CUBIC shrink the congestion window when loss suggests the network is overloaded.
+
+? What does TLS add on top of TCP?
+= Encryption, integrity and server authentication
+- Faster delivery
+- Guaranteed delivery
+- Automatic IP addresses
+: HTTPS is HTTP over TLS. Certificates prove the server's identity; the session is encrypted and tamper-evident.
+
+? Why does a TCP connection end with a four-step FIN/ACK exchange rather than three?
+= Each direction is closed separately, so each side sends its own FIN and gets an ACK
+- The fourth step resends lost data
+- The fourth step is a DNS lookup
+- It is required by IPv6 only
+: TCP is full duplex: one side can stop sending while still receiving, so the two directions are closed independently.
+
+? Which protocol do routers on the internet use to exchange routes between large networks (autonomous systems)?
+= BGP
+- OSPF
+- RIP
+- ARP
+: BGP is the routing protocol between autonomous systems. OSPF and RIP are used inside one organisation's network.
+
+? What is a CDN mainly used for?
+= Serving content from servers close to the user, to cut latency and load
+- Assigning domain names
+- Encrypting email
+- Replacing DNS
+: A content delivery network caches images, scripts and video at edge locations around the world.
+
+@difficulty hard
+
+? What is head-of-line blocking in TCP?
+= One lost segment holds back all later data on the connection until it is resent
+- A router dropping the first packet of every connection
+- The handshake taking too long
+- A firewall blocking the first port
+: TCP delivers bytes in order, so later segments wait in the buffer. HTTP/3 runs over QUIC (on UDP) partly to avoid this.
+
+? What does the TCP receive window advertise?
+= How many more bytes the receiver can accept right now
+- How many packets were lost
+- The round-trip time
+- The maximum segment size forever
+: This is flow control: the sender may not have more unacknowledged data in flight than the receiver's window allows.
+
+? A DNS resolver gets an answer with a TTL of 300. What does the TTL mean?
+= The answer may be cached for 300 seconds
+- The query took 300 ms
+- The server is 300 hops away
+- The domain expires in 300 days
+: The TTL tells resolvers how long they may reuse a record before asking again. Low TTLs make changes spread faster.
+
+? What problem does the TIME_WAIT state in TCP solve?
+= Stray delayed packets from an old connection being mistaken for a new one
+- Slow DNS lookups
+- Servers running out of IP addresses
+- Encryption keys expiring
+: The side that closes first waits about 2 × the maximum segment lifetime before the same address and port pair can be reused.
+
+@topic subnetting
+@difficulty medium
+
+? What does /24 mean in 192.168.1.0/24?
+= The first 24 bits are the network part
+- There are 24 hosts in the network
+- The network has 24 subnets
+- The address is 24 bytes long
+: CIDR notation: 24 network bits leave 8 host bits, which matches the mask 255.255.255.0.
+
+? Which subnet mask matches /16?
+= 255.255.0.0
+- 255.255.255.0
+- 255.0.0.0
+- 255.255.255.240
+: Sixteen 1-bits: the first two octets are 255 and the rest are 0.
+
+@difficulty hard
+
+? A /24 network is split into 4 equal subnets. What is the prefix length of each?
+= /26
+- /25
+- /28
+- /22
+: Four subnets need 2 extra network bits (2² = 4), so /24 becomes /26 with 64 addresses each.
+
+? Which two addresses in an IPv4 subnet normally cannot be given to hosts?
+= The network address and the broadcast address
+- The first two addresses
+- The gateway and the DNS server
+- The last two addresses
+: All host bits 0 is the network address and all host bits 1 is the broadcast address, hence "2ⁿ − 2" usable hosts.
+
+? Are 10.1.4.20/22 and 10.1.7.200/22 in the same subnet?
+= Yes, both are in 10.1.4.0/22
+- No, 10.1.7.200 is in 10.1.7.0/22
+- No, /22 covers only one third octet
+- It cannot be known without the gateway
+: /22 groups the third octet in blocks of 4: 4, 5, 6 and 7 all belong to 10.1.4.0/22 (10.1.4.0 to 10.1.7.255).

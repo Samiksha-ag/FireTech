@@ -1,0 +1,380 @@
+# Chapters: Language internals and memory (20), Computer architecture (40),
+# Security (50), Distributed systems (60), Compilers and runtimes (70),
+# Design principles (80). Later chapters are mostly hard: players there get
+# medium and hard rounds.
+
+@topic memory
+@difficulty easy
+
+? Where are a function's local variables usually stored?
+= On the stack
+- On the heap
+- In the CPU cache only
+- On the disk
+: Each call pushes a stack frame holding its locals, which is popped when the function returns.
+
+? What is a memory leak?
+= Memory that is allocated but never freed, even though it is no longer needed
+- Data being copied to another computer
+- RAM that is physically damaged
+- A variable going out of scope
+: In long-running programs a leak slowly uses up memory until the process slows down or crashes.
+
+@difficulty medium
+
+? What causes a stack overflow?
+= Too many nested calls, such as recursion with no base case
+- Allocating too many objects on the heap
+- Opening too many files
+- A slow network
+: Every call adds a frame. The stack has a fixed size, so endless recursion runs out of it.
+
+? What is a dangling pointer?
+= A pointer to memory that has already been freed
+- A pointer set to NULL
+- A pointer to a global variable
+- A pointer stored in a register
+: Using it is undefined behaviour in C/C++: the memory may now belong to something else.
+
+? What does a garbage collector do?
+= Automatically frees objects that the program can no longer reach
+- Deletes temporary files from the disk
+- Removes unused variables from source code
+- Clears the browser cache
+: Java, Python and JavaScript track which objects are still reachable from the roots and reclaim the rest.
+
+@difficulty hard
+
+? Why can pure reference counting not free two objects that point to each other?
+= Each keeps the other's count above zero even when nothing else can reach them
+- Reference counts can't go above one
+- The objects are stored on the stack
+- Counting references is too slow
+: CPython adds a cycle detector on top of reference counting for this reason.
+
+? What is the main idea behind a generational garbage collector?
+= Most objects die young, so collect the young generation often and the old one rarely
+- Objects are collected in the order they were created
+- Each thread gets its own garbage collector
+- Old objects are freed first
+: Young-generation collections are small and fast; survivors are promoted to the old generation.
+
+@topic java
+@difficulty easy
+
+? What does the JVM run?
+= Java bytecode
+- Java source code directly
+- Only C++ code
+- HTML pages
+: javac compiles .java files into .class bytecode, which the JVM interprets and compiles just in time.
+
+@difficulty medium
+
+? In Java, what is the difference between == and .equals() for Strings?
+= == compares references; .equals() compares the characters
+- == compares characters; .equals() compares references
+- They are identical for Strings
+- .equals() only works on numbers
+: Two different String objects with the same text are .equals() but may not be ==.
+
+? Why are Java Strings immutable?
+= So they can be safely shared, cached in the string pool and used as hash keys
+- Because Java has no way to change memory
+- To make them faster to edit
+- Because they are stored on the stack
+: Any "change" creates a new String. Use StringBuilder for heavy editing in a loop.
+
+? What does the "final" keyword do on a Java variable?
+= It can be assigned only once
+- It is deleted at the end of the method
+- It becomes a global variable
+- It is made thread-safe automatically
+: A final reference can't be repointed, but the object it refers to can still be changed if it is mutable.
+
+@difficulty hard
+
+? Why must a Java class that overrides equals() also override hashCode()?
+= Equal objects must have equal hash codes, or HashMap and HashSet will misbehave
+- The compiler refuses otherwise
+- hashCode() is called by equals()
+- It makes objects immutable
+: A HashMap looks in the bucket for hashCode() first; equal keys in different buckets are never found.
+
+? What does the volatile keyword guarantee in Java?
+= Reads and writes of the field go to main memory, so every thread sees the latest value
+- The field is updated atomically for count++
+- The field can't be changed
+- Only one thread can access the object
+: volatile gives visibility and ordering, not atomicity: count++ on a volatile int is still a race.
+
+@topic architecture
+@difficulty medium
+
+? What is pipelining in a CPU?
+= Overlapping the stages of several instructions, like an assembly line
+- Running one instruction at a time from start to finish
+- Connecting two CPUs with a cable
+- Storing instructions in the cache
+: While one instruction executes, the next is decoded and the one after is fetched, raising throughput.
+
+? What is the difference between RISC and CISC?
+= RISC uses a small set of simple instructions; CISC has many complex ones
+- RISC chips have no registers
+- CISC is used only in phones
+- RISC instructions take many cycles each
+: ARM is RISC; x86 is CISC (though modern x86 chips translate instructions into RISC-like micro-ops).
+
+? What is cache locality?
+= Programs tend to reuse recent data and data near it, which caches exploit
+- Keeping the cache physically near the RAM
+- Storing each program in its own cache
+- Caching only local variables
+: Temporal locality: the same data soon again. Spatial locality: neighbouring addresses. Looping over an array row by row uses both.
+
+? Which is an example of a data hazard in a pipeline?
+= An instruction needs a result the previous instruction has not finished computing
+- Two instructions using different registers
+- The CPU running out of power
+- A cache that is too large
+: Forwarding (bypassing) the result straight from the ALU, or stalling, resolves it.
+
+@difficulty hard
+
+? What does branch prediction do?
+= Guesses which way a branch will go so the pipeline can keep fetching
+- Removes all if statements from code
+- Runs both branches and keeps both results
+- Predicts how long the program will take
+: A wrong guess flushes the pipeline. Sorted data makes branches predictable, which is why some loops run much faster on sorted input.
+
+? What is a write-back cache?
+= It updates main memory only when a modified (dirty) line is evicted
+- It writes to memory on every store
+- It never writes to memory
+- It only stores instructions
+: Write-through updates memory every time; write-back saves bandwidth by batching changes.
+
+? Why can a direct-mapped cache suffer more conflict misses than a set-associative one?
+= Each memory block can go in exactly one cache line, so two hot blocks can keep evicting each other
+- It has fewer bytes in total
+- It can't store data, only instructions
+- It uses random replacement
+: Set-associative caches let a block sit in any of several lines in its set, so ping-ponging is rarer.
+
+? What is false sharing on a multi-core CPU?
+= Threads writing to different variables on the same cache line keep invalidating each other's caches
+- Two threads sharing a lock by mistake
+- A thread reading a variable it never wrote
+- Cores sharing one L1 cache
+: Padding the variables onto separate cache lines (often 64 bytes) removes the slowdown.
+
+@topic security
+@difficulty medium
+
+? Why should passwords be stored hashed with a salt rather than in plain text?
+= A leak doesn't reveal the passwords, and a salt stops precomputed rainbow-table attacks
+- It makes logging in faster
+- It saves disk space
+- So administrators can read them easily
+: Use a slow, salted hash such as bcrypt, scrypt or Argon2 so guessing is expensive.
+
+? What is SQL injection?
+= User input changing the meaning of a SQL query because it was pasted into the query text
+- A database running out of space
+- A slow SQL query
+- Encrypting a database
+: Input like ' OR '1'='1 can bypass a login. Parameterised queries keep data separate from code.
+
+? What is the difference between authentication and authorisation?
+= Authentication checks who you are; authorisation checks what you are allowed to do
+- They are the same thing
+- Authorisation happens first, then authentication
+- Authentication is only for admins
+: Logging in is authentication. Being allowed to delete a post is authorisation.
+
+? What is phishing?
+= Tricking people into revealing secrets through fake messages or websites
+- A virus that spreads over USB
+- Overloading a server with traffic
+- Guessing passwords by brute force
+: A fake "your account is locked" email linking to a lookalike login page is a typical phishing attack.
+
+@difficulty hard
+
+? In public-key cryptography, which key encrypts a message so only the recipient can read it?
+= The recipient's public key
+- The recipient's private key
+- The sender's private key
+- A shared password
+: Anyone can encrypt with the public key, but only the matching private key can decrypt. Signatures use the sender's private key.
+
+? What does cross-site scripting (XSS) let an attacker do?
+= Run their JavaScript in other users' browsers on the victim site
+- Read the server's hard disk directly
+- Crash the database
+- Change DNS records
+: Untrusted input rendered as HTML can include scripts that steal sessions. Escape output and use a Content Security Policy.
+
+? What does a CSRF attack exploit?
+= The browser automatically sending a user's cookies with a forged request from another site
+- Weak password hashing
+- Unencrypted Wi-Fi
+- A server's open ports
+: SameSite cookies and anti-CSRF tokens stop another site from making authenticated requests on the user's behalf.
+
+? Why is a hash function like SHA-256 not "encryption"?
+= It is one-way: there is no key to turn the hash back into the input
+- It is too slow to be encryption
+- It only works on numbers
+- It produces longer output than the input
+: Encryption is reversible with a key. Hashes are for integrity checks and password verification, not for hiding data you need back.
+
+? What does "defence in depth" mean?
+= Using several independent layers of security so one failure is not enough
+- Encrypting data twice with the same key
+- Putting the server deep underground
+- Relying on one very strong firewall
+: Input validation, least privilege, encryption, monitoring and backups each catch what another misses.
+
+@topic distributed
+@difficulty hard
+
+? What does the CAP theorem say a distributed store must choose between during a network partition?
+= Consistency or availability
+- Speed or cost
+- Security or performance
+- Partition tolerance or durability
+: When nodes can't talk, either refuse some requests (stay consistent) or answer with possibly stale data (stay available).
+
+? What is eventual consistency?
+= If writes stop, all replicas converge to the same value after some time
+- Every read always sees the latest write
+- Data is consistent only at midnight
+- Replicas never agree
+: DNS and many NoSQL stores work this way, trading immediate consistency for availability and speed.
+
+? Why are idempotent operations useful in distributed systems?
+= A request can be safely retried after a timeout without doing the work twice
+- They run faster than other operations
+- They never fail
+- They do not need a network
+: "Set balance to 500" is idempotent; "add 100" is not. Idempotency keys make payments safe to retry.
+
+? What does a consensus algorithm such as Raft provide?
+= A way for nodes to agree on one ordered log of decisions despite failures
+- Faster network packets
+- Encryption between nodes
+- Automatic load balancing
+: Raft elects a leader that replicates entries to a majority before they are committed.
+
+? Why do clusters usually have an odd number of nodes, like 3 or 5?
+= A majority (quorum) stays possible with the most failures for the fewest nodes
+- Odd numbers are faster for computers
+- Even numbers cause hash collisions
+- Load balancers require it
+: 4 nodes tolerate only 1 failure, the same as 3. 5 nodes tolerate 2.
+
+? What is sharding?
+= Splitting data across several machines, each holding a subset of the rows
+- Copying all data to every machine
+- Encrypting each row separately
+- Compressing old data
+: Sharding by a key, such as user id, spreads load. Replication, by contrast, copies the same data to several machines.
+
+? What is the purpose of consistent hashing?
+= Adding or removing a node moves only a small share of the keys
+- It guarantees no two keys have the same hash
+- It encrypts keys consistently
+- It sorts keys alphabetically
+: With plain hash mod N, changing N reshuffles almost every key. Consistent hashing places nodes and keys on a ring.
+
+@topic compilers
+@difficulty hard
+
+? What does the lexer (tokeniser) of a compiler do?
+= Turns source text into tokens such as keywords, names and numbers
+- Builds the parse tree from tokens
+- Generates machine code
+- Optimises loops
+: The parser then checks those tokens against the grammar and builds a syntax tree.
+
+? What is an abstract syntax tree (AST)?
+= A tree representing the program's structure without the punctuation details
+- A list of all variables in a program
+- The compiled machine code
+- A tree of the files in a project
+: a + b * c becomes + with children a and (* with children b and c). Linters and formatters work on ASTs too.
+
+? What does a JIT compiler do?
+= Compiles frequently run code to machine code while the program runs
+- Compiles everything before the program starts
+- Interprets every line without compiling
+- Converts machine code back into source
+: The JVM and V8 start by interpreting, then compile "hot" functions using what they've observed at run time.
+
+? What is constant folding?
+= Computing expressions made of constants at compile time
+- Storing constants in a separate file
+- Making every variable constant
+- Removing all constants from code
+: x = 60 * 60 * 24 is compiled as x = 86400, so nothing is multiplied at run time.
+
+? What is tail-call optimisation?
+= Reusing the current stack frame when a function's last action is a call
+- Removing the last line of every function
+- Inlining every function call
+- Caching a function's return values
+: A tail-recursive function then runs in constant stack space, like a loop.
+
+? Which phase of a compiler catches "variable used before it is declared"?
+= Semantic analysis
+- Lexical analysis
+- Code generation
+- Linking
+: The parser only checks grammar. Semantic analysis checks meaning: types, scopes and declarations.
+
+@topic design-principles
+@difficulty hard
+
+? What does the Single Responsibility Principle say?
+= A class should have only one reason to change
+- A class should have exactly one method
+- Only one developer should edit a class
+- A program should have one class
+: A class that both formats invoices and emails them changes for two different reasons; split it.
+
+? What does the Open/Closed Principle mean?
+= Code should be open for extension but closed for modification
+- Files must be closed after opening
+- Classes must be public
+- Only open-source libraries may be used
+: Add new behaviour with new classes (for example a new PaymentMethod) instead of editing working code.
+
+? What does Dependency Inversion suggest?
+= High-level code should depend on abstractions, not on concrete low-level classes
+- Low-level classes should import high-level ones
+- Dependencies should be installed in reverse order
+- Never use libraries
+: A service that takes a Repository interface can use a real database or an in-memory fake in tests.
+
+? What does "loose coupling" mean?
+= Modules depend on each other as little as possible, through small, clear interfaces
+- Modules share all their variables
+- Code is spread across many files at random
+- Every module calls every other module
+: Loosely coupled code can be changed, tested and replaced one piece at a time.
+
+? What does the DRY principle stand for?
+= Don't Repeat Yourself
+- Do Run Yesterday's tests
+- Design, Refactor, Yield
+- Deploy Rarely, Yearly
+: Each piece of knowledge should live in one place, so a change is made once instead of in every copy.
+
+? What is the main purpose of the Interface Segregation Principle?
+= Clients shouldn't be forced to depend on methods they don't use
+- Every class must implement every interface
+- Interfaces should have one method each, always
+- Interfaces must be in separate files
+: Split a fat Printer interface into Print, Scan and Fax so a simple printer needn't fake the rest.

@@ -1,7 +1,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateQuestion } from '../../src/services/questionBank.js';
-import { buildQuestion, makeRand, pickDistractors, pyFloat, pyRound } from '../../scripts/generate-questions/lib.js';
+import { buildQuestion, makeRand, pickDistractors, proofOf, pyFloat, pyRound } from '../../scripts/generate-questions/lib.js';
 import { cleanupRunners, cppAvailable, javaAvailable, javaProgram, normalizeOutput, pythonAvailable, runAll } from '../../scripts/generate-questions/execute.js';
 import { coutDouble } from '../../scripts/generate-questions/templates/cppDsa.js';
 import { jsArr } from '../../scripts/generate-questions/templates/jsDsa.js';
@@ -42,6 +42,25 @@ describe('question generator', () => {
     assert.equal(new Set(made.map((m) => m.q.codeBlock)).size, made.length, 'no duplicates');
   });
 
+  test('a code-free question carries its proof separately and never writes it to the bank', () => {
+    const tpl = TEMPLATES.find((t) => t.id === 'cs-bin-to-dec');
+    const q = buildQuestion(tpl, makeRand(5));
+    assert.equal(q.format, 'mcq');
+    assert.equal(q.language, null);
+    assert.equal(q.codeBlock, null);
+    assert.equal(proofOf(q).language, 'python');
+    assert.ok(!('verify' in JSON.parse(JSON.stringify(q))), 'verify stays out of the JSON');
+    const sql = buildQuestion(TEMPLATES.find((t) => t.id === 'cs-sql-aggregate'), makeRand(5));
+    assert.equal(sql.codeLabel, 'SQL');
+    assert.equal(sql.format, 'output-prediction');
+  });
+
+  test('a template stops at its max', () => {
+    const tpl = TEMPLATES.find((t) => t.id === 'cs-bin-to-dec');
+    const made = generate({ templates: [tpl], per: 500, rand: makeRand(1), taken: new Set() });
+    assert.equal(made.length, tpl.max);
+  });
+
   test('Python formatting helpers match Python', () => {
     assert.equal(pyFloat(3), '3.0');
     assert.equal(pyFloat(0.6), '0.6');
@@ -71,21 +90,19 @@ describe('question generator', () => {
     if (!hasJava) t.diagnostic('java not found: Java templates skipped');
     const r = makeRand(29);
     const sample = [];
+    const runnable = { python: hasPython, cpp: hasCpp, java: hasJava, javascript: true };
     for (const tpl of TEMPLATES) {
-      if (tpl.language === 'python' && !hasPython) continue;
-      if (tpl.language === 'cpp' && !hasCpp) continue;
-      if (tpl.language === 'java' && !hasJava) continue;
       // Java compiles every run (~2 s), so one sample each here; `npm run questions` checks them all.
       const samples = tpl.language === 'java' ? 1 : 2;
       for (let i = 0; i < samples; i++) {
         const q = buildQuestion(tpl, r);
-        if (q) sample.push(q);
+        if (q && runnable[proofOf(q).language]) sample.push(q);
       }
     }
-    const outputs = await runAll(sample.map((q) => ({ language: q.language, code: q.codeBlock })), 8).finally(cleanupRunners);
+    const outputs = await runAll(sample.map(proofOf), 8).finally(cleanupRunners);
     sample.forEach((q, i) => {
       const expected = q.options.find((o) => o.id === q.correctOptionId).text;
-      assert.equal(outputs[i], expected, `${q.id}\n${q.codeBlock}`);
+      assert.equal(outputs[i], expected, `${q.id}\n${proofOf(q).code}`);
     });
   });
 });
