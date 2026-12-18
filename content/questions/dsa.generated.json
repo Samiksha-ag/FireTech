@@ -31316,5 +31316,7587 @@
   ],
   "correctOptionId": "a",
   "explanation": "0/1 knapsack DP: for each item, dp[c] = max(dp[c], dp[c − w] + v), going down from capacity 10. The best is 31. Greedy by value per weight gives 31 here too, but it can fail on other inputs."
+ },
+ {
+  "id": "gen-py2-list-methods-cbc0e279",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [4, 11, 29, 30]\na.remove(29)\na.remove(11)\na.remove(4)\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[4, 30]"
+   },
+   {
+    "id": "b",
+    "text": "[]"
+   },
+   {
+    "id": "c",
+    "text": "[30]"
+   },
+   {
+    "id": "d",
+    "text": "[4, 11, 29, 30]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "append and extend add at the end, insert(i, v) puts v at index i (before the old a[i]), pop() removes the last item, pop(0) the first, and remove(x) the first x. Step by step that leaves [30]."
+ },
+ {
+  "id": "gen-py2-negative-index-3add1b3c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [14, 37, 5, 39, 45, 36, 42, 3]\nprint(a[-2:])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[42, 3]"
+   },
+   {
+    "id": "b",
+    "text": "[14, 37, 5, 39, 45, 36]"
+   },
+   {
+    "id": "c",
+    "text": "[5, 39, 45, 36, 42, 3]"
+   },
+   {
+    "id": "d",
+    "text": "[36, 42, 3]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "a[-2:] starts 2 from the end and runs to the end: the last 2 item(s), [42, 3]."
+ },
+ {
+  "id": "gen-py2-string-methods-4135a666",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"mississippi\"\nprint(s.count(\"m\"))",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "0"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "count returns how many times \"m\" appears in \"mississippi\": 1."
+ },
+ {
+  "id": "gen-py2-dict-ops-8023b93c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "d = {'b': 4, 'a': 3, 'd': 6}\nd['f'] = 7\nd['b'] = 8\nprint(len(d), d.get('e', 0))",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 None"
+   },
+   {
+    "id": "b",
+    "text": "4 0"
+   },
+   {
+    "id": "c",
+    "text": "5 0"
+   },
+   {
+    "id": "d",
+    "text": "3 0"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Assigning to an existing key overwrites its value instead of adding a new key, and pop removes one. That leaves 4 key(s). get('e', 0) returns the default 0, because the key is missing (d[key] would raise KeyError)."
+ },
+ {
+  "id": "gen-py2-set-ops-4f3e11f9",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [2, 2, 9, 8, 4, 7]\nb = [3, 3, 9, 2, 4]\nprint(sorted(set(a) & set(b)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[3]"
+   },
+   {
+    "id": "b",
+    "text": "[7, 8]"
+   },
+   {
+    "id": "c",
+    "text": "[2, 4, 9]"
+   },
+   {
+    "id": "d",
+    "text": "[2, 3, 4, 7, 8, 9]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "& is the intersection: values in both. set(a) = {2, 4, 7, 8, 9} and set(b) = {2, 3, 4, 9}, so the result sorted is [2, 4, 9]."
+ },
+ {
+  "id": "gen-py2-while-loop-c74000d1",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 2257\ntotal = 0\nwhile n:\n    total += n % 10\n    n //= 10\nprint(total)",
+  "options": [
+   {
+    "id": "a",
+    "text": "18"
+   },
+   {
+    "id": "b",
+    "text": "9"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "n % 10 takes the last digit and n //= 10 drops it; the loop stops when n is 0 (falsy). The digits 2 + 2 + 5 + 7 add up to 16."
+ },
+ {
+  "id": "gen-py2-int-ops-7db49a1b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "print(int(\"36\") + 3)",
+  "options": [
+   {
+    "id": "a",
+    "text": "39"
+   },
+   {
+    "id": "b",
+    "text": "363"
+   },
+   {
+    "id": "c",
+    "text": "40"
+   },
+   {
+    "id": "d",
+    "text": "TypeError"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "int(\"36\") converts the text to the number 36, so the sum is 39."
+ },
+ {
+  "id": "gen-py2-enumerate-c363c01a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [1, 8, 6, 1, 7, 8]\nprint(sum(i * v for i, v in enumerate(a)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "122"
+   },
+   {
+    "id": "b",
+    "text": "31"
+   },
+   {
+    "id": "c",
+    "text": "91"
+   },
+   {
+    "id": "d",
+    "text": "92"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "enumerate yields (index, value) pairs starting at index 0: 0×1 + 1×8 + 2×6 + 3×1 + 4×7 + 5×8 = 91."
+ },
+ {
+  "id": "gen-py2-list-comp-72751011",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [7, 11, 2, 12, 4]\nprint([x * x for x in a if x % 2 == 1])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[49, 121]"
+   },
+   {
+    "id": "b",
+    "text": "[49, 121, 4, 144, 16]"
+   },
+   {
+    "id": "c",
+    "text": "[7, 11]"
+   },
+   {
+    "id": "d",
+    "text": "[4, 144, 16]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The if clause keeps only odd x, then x * x squares each one, in the original order: [49, 121]."
+ },
+ {
+  "id": "gen-py2-tuple-swap-951dac62",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a, b = 3, 3\nfor _ in range(5):\n    a, b = b, a + b\nprint(a, b)",
+  "options": [
+   {
+    "id": "a",
+    "text": "15 24"
+   },
+   {
+    "id": "b",
+    "text": "39 63"
+   },
+   {
+    "id": "c",
+    "text": "24 39"
+   },
+   {
+    "id": "d",
+    "text": "48 96"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "a, b = b, a + b evaluates the whole right side first, using the old a and b, then assigns both. After 5 steps a, b = 24, 39. Writing it as two separate lines (a = b, then b = a + b) would use the new a and give 48 96."
+ },
+ {
+  "id": "gen-py2-sorted-key-c85e0726",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "words = ['list', 'loop', 'node', 'hash']\nprint(sorted(words, key=lambda s: s[-1]))",
+  "options": [
+   {
+    "id": "a",
+    "text": "['list', 'loop', 'hash', 'node']"
+   },
+   {
+    "id": "b",
+    "text": "['list', 'loop', 'node', 'hash']"
+   },
+   {
+    "id": "c",
+    "text": "['hash', 'list', 'loop', 'node']"
+   },
+   {
+    "id": "d",
+    "text": "['node', 'hash', 'loop', 'list']"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The key is each word's last letter; ties keep their original order because the sort is stable: ['node', 'hash', 'loop', 'list']. sorted() returns a new list and leaves words unchanged."
+ },
+ {
+  "id": "gen-py2-min-max-7fa7adf2",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [-2, 6, -8, -15, 2]\nprint(max(a, key=abs))",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "15"
+   },
+   {
+    "id": "c",
+    "text": "-15"
+   },
+   {
+    "id": "d",
+    "text": "-2"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "key=abs compares by absolute value, but max returns the original item: -15 has the largest size (15)."
+ },
+ {
+  "id": "gen-py2-list-methods-d746b349",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [8, 14, 13, 19]\na.append(27)\na.insert(4, 25)\na.pop(0)\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[14, 13, 19, 25, 27]"
+   },
+   {
+    "id": "b",
+    "text": "[27, 25, 19, 13, 14]"
+   },
+   {
+    "id": "c",
+    "text": "[8, 14, 13, 19, 25, 27]"
+   },
+   {
+    "id": "d",
+    "text": "[8, 14, 13, 19, 27]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "append and extend add at the end, insert(i, v) puts v at index i (before the old a[i]), pop() removes the last item, pop(0) the first, and remove(x) the first x. Step by step that leaves [14, 13, 19, 25, 27]."
+ },
+ {
+  "id": "gen-py2-negative-index-fac56e7c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [5, 26, 29, 48, 1, 45, 12]\nprint(a[-2:])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[45, 12]"
+   },
+   {
+    "id": "b",
+    "text": "[1, 45, 12]"
+   },
+   {
+    "id": "c",
+    "text": "[5, 26, 29, 48, 1]"
+   },
+   {
+    "id": "d",
+    "text": "[29, 48, 1, 45, 12]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "a[-2:] starts 2 from the end and runs to the end: the last 2 item(s), [45, 12]."
+ },
+ {
+  "id": "gen-py2-string-methods-dd200457",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"balloon\"\nprint(\"\".join(sorted(s)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "oonllba"
+   },
+   {
+    "id": "b",
+    "text": "balloon"
+   },
+   {
+    "id": "c",
+    "text": "noollab"
+   },
+   {
+    "id": "d",
+    "text": "abllnoo"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "sorted() on a string returns a list of its characters in order; \"\".join puts them back together: abllnoo. Anagrams give the same sorted string."
+ },
+ {
+  "id": "gen-py2-dict-ops-78529e47",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "d = {'e': 9, 'f': 2, 'b': 5}\nd['d'] = 6\nd['f'] = 7\nprint(len(d), d.get('e', 0))",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 9"
+   },
+   {
+    "id": "b",
+    "text": "5 9"
+   },
+   {
+    "id": "c",
+    "text": "4 0"
+   },
+   {
+    "id": "d",
+    "text": "3 9"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Assigning to an existing key overwrites its value instead of adding a new key, and pop removes one. That leaves 4 key(s). get('e', 0) finds 9."
+ },
+ {
+  "id": "gen-py2-set-ops-7e442669",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [2, 1, 4, 9, 1, 3]\nprint(len(set(a)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A set keeps one copy of each value: {1, 2, 3, 4, 9} has 5 element(s). Turning a list into a set is the quickest way to drop duplicates."
+ },
+ {
+  "id": "gen-py2-while-loop-d04d0e2b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 120\nwhile n % 2 == 0:\n    n //= 2\nprint(n)",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "60"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "15"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "120 = 15 × 2^3. The loop divides by 2 while n is even, 3 times, leaving the odd part 15."
+ },
+ {
+  "id": "gen-py2-int-ops-18386644",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "print(divmod(17, 4))",
+  "options": [
+   {
+    "id": "a",
+    "text": "(4, 1)"
+   },
+   {
+    "id": "b",
+    "text": "[4, 1]"
+   },
+   {
+    "id": "c",
+    "text": "4 1"
+   },
+   {
+    "id": "d",
+    "text": "(1, 4)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "divmod(a, b) returns the tuple (a // b, a % b): 17 = 4 × 4 + 1, so (4, 1)."
+ },
+ {
+  "id": "gen-py2-enumerate-ccdf7698",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [3, 7, 3, 7, 1]\nprint(sum(i * v for i, v in enumerate(a)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "59"
+   },
+   {
+    "id": "b",
+    "text": "41"
+   },
+   {
+    "id": "c",
+    "text": "21"
+   },
+   {
+    "id": "d",
+    "text": "38"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "enumerate yields (index, value) pairs starting at index 0: 0×3 + 1×7 + 2×3 + 3×7 + 4×1 = 38."
+ },
+ {
+  "id": "gen-py2-list-comp-61dd1817",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [6, 2, 5, 8, 9]\nprint([x for x in a if x > 6])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[6, 2, 5]"
+   },
+   {
+    "id": "b",
+    "text": "[6, 8, 9]"
+   },
+   {
+    "id": "c",
+    "text": "[2, 5]"
+   },
+   {
+    "id": "d",
+    "text": "[8, 9]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A comprehension with an if keeps the items that pass, in their original order: values greater than 6 give [8, 9]."
+ },
+ {
+  "id": "gen-py2-tuple-swap-720ee670",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a, b = 1, 1\nfor _ in range(5):\n    a, b = b, a + b\nprint(a, b)",
+  "options": [
+   {
+    "id": "a",
+    "text": "8 13"
+   },
+   {
+    "id": "b",
+    "text": "16 32"
+   },
+   {
+    "id": "c",
+    "text": "5 8"
+   },
+   {
+    "id": "d",
+    "text": "13 21"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "a, b = b, a + b evaluates the whole right side first, using the old a and b, then assigns both. After 5 steps a, b = 8, 13. Writing it as two separate lines (a = b, then b = a + b) would use the new a and give 16 32."
+ },
+ {
+  "id": "gen-py2-sorted-key-7c0bcffc",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "words = ['heap', 'queue', 'stack', 'hash']\nprint(sorted(words, reverse=True))",
+  "options": [
+   {
+    "id": "a",
+    "text": "['heap', 'queue', 'stack', 'hash']"
+   },
+   {
+    "id": "b",
+    "text": "['stack', 'queue', 'heap', 'hash']"
+   },
+   {
+    "id": "c",
+    "text": "['hash', 'heap', 'queue', 'stack']"
+   },
+   {
+    "id": "d",
+    "text": "['queue', 'stack', 'heap', 'hash']"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "reverse=True sorts alphabetically from z to a: ['stack', 'queue', 'heap', 'hash']. sorted() returns a new list and leaves words unchanged."
+ },
+ {
+  "id": "gen-py2-min-max-6fbd51b6",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "words = ['array', 'heap', 'edge', 'stack']\nprint(max(words))",
+  "options": [
+   {
+    "id": "a",
+    "text": "array"
+   },
+   {
+    "id": "b",
+    "text": "stack"
+   },
+   {
+    "id": "c",
+    "text": "heap"
+   },
+   {
+    "id": "d",
+    "text": "edge"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Strings compare letter by letter, alphabetically, so max gives the word that comes last in the dictionary: \"stack\". Length does not matter."
+ },
+ {
+  "id": "gen-py2-list-methods-9a64f13e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [6, 30, 3, 20]\na.append(1)\na.insert(0, 29)\na.pop(0)\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[6, 29, 30, 3, 20]"
+   },
+   {
+    "id": "b",
+    "text": "[6, 30, 3, 20, 1]"
+   },
+   {
+    "id": "c",
+    "text": "[29, 6, 30, 3, 20, 1]"
+   },
+   {
+    "id": "d",
+    "text": "[1, 20, 3, 30, 6]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "append and extend add at the end, insert(i, v) puts v at index i (before the old a[i]), pop() removes the last item, pop(0) the first, and remove(x) the first x. Step by step that leaves [6, 30, 3, 20, 1]."
+ },
+ {
+  "id": "gen-py2-negative-index-0ed4a631",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [17, 30, 45, 28, 19, 34, 6, 36]\nprint(a[-2])",
+  "options": [
+   {
+    "id": "a",
+    "text": "45"
+   },
+   {
+    "id": "b",
+    "text": "36"
+   },
+   {
+    "id": "c",
+    "text": "34"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Negative indices count from the end: a[-1] is the last item, so a[-2] is a[len(a) − 2] = a[6] = 6."
+ },
+ {
+  "id": "gen-py2-string-methods-f1149afe",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"committee\"\nt = s.replace(\"t\", \"*\")\nprint(t)",
+  "options": [
+   {
+    "id": "a",
+    "text": "committee"
+   },
+   {
+    "id": "b",
+    "text": "commi*tee"
+   },
+   {
+    "id": "c",
+    "text": "ee**immoc"
+   },
+   {
+    "id": "d",
+    "text": "commi**ee"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "str.replace swaps every \"t\", not just the first, and returns a new string (s itself is unchanged): commi**ee."
+ },
+ {
+  "id": "gen-py2-dict-ops-a5042f6a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "d = {'c': 4, 'b': 7, 'e': 2}\nd['c'] = 9\nd.pop('b')\nprint(len(d), d.get('d', 0))",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 0"
+   },
+   {
+    "id": "b",
+    "text": "2 None"
+   },
+   {
+    "id": "c",
+    "text": "2 0"
+   },
+   {
+    "id": "d",
+    "text": "1 0"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Assigning to an existing key overwrites its value instead of adding a new key, and pop removes one. That leaves 2 key(s). get('d', 0) returns the default 0, because the key is missing (d[key] would raise KeyError)."
+ },
+ {
+  "id": "gen-py2-set-ops-1d028be4",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [5, 1, 6, 6, 4, 3]\nb = [8, 3, 8, 7, 7]\nprint(sorted(set(a) - set(b)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[7, 8]"
+   },
+   {
+    "id": "b",
+    "text": "[1, 3, 4, 5, 6, 7, 8]"
+   },
+   {
+    "id": "c",
+    "text": "[1, 4, 5, 6]"
+   },
+   {
+    "id": "d",
+    "text": "[3]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "- is the difference: values in a but not in b. set(a) = {1, 3, 4, 5, 6} and set(b) = {3, 7, 8}, so the result sorted is [1, 4, 5, 6]."
+ },
+ {
+  "id": "gen-py2-while-loop-54bbf663",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 225\ncount = 0\nwhile n > 0:\n    n //= 2\n    count += 1\nprint(count)",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "112"
+   },
+   {
+    "id": "c",
+    "text": "7"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Halving 225 until it reaches 0 takes 8 steps; that is the number of bits in 225 (11100001). Halving loops are O(log n)."
+ },
+ {
+  "id": "gen-py2-int-ops-5cd0c5cc",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "print(divmod(73, 7))",
+  "options": [
+   {
+    "id": "a",
+    "text": "(3, 10)"
+   },
+   {
+    "id": "b",
+    "text": "[10, 3]"
+   },
+   {
+    "id": "c",
+    "text": "10 3"
+   },
+   {
+    "id": "d",
+    "text": "(10, 3)"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "divmod(a, b) returns the tuple (a // b, a % b): 73 = 7 × 10 + 3, so (10, 3)."
+ },
+ {
+  "id": "gen-py2-enumerate-aed79174",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [9, 3, 6, 2, 7]\nprint([i for i, v in enumerate(a, 1) if v > 3])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[2, 4, 6]"
+   },
+   {
+    "id": "b",
+    "text": "[1, 3, 5]"
+   },
+   {
+    "id": "c",
+    "text": "[0, 2, 4]"
+   },
+   {
+    "id": "d",
+    "text": "[9, 6, 7]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "enumerate(a, 1) numbers the items from 1 instead of 0, so the positions whose value is greater than 3 are [1, 3, 5]."
+ },
+ {
+  "id": "gen-py2-list-comp-53492dcf",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [10, 12, 11, 3, 5]\nprint([x * x for x in a if x % 2 == 1])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[121, 9, 25]"
+   },
+   {
+    "id": "b",
+    "text": "[100, 144, 121, 9, 25]"
+   },
+   {
+    "id": "c",
+    "text": "[100, 144]"
+   },
+   {
+    "id": "d",
+    "text": "[11, 3, 5]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The if clause keeps only odd x, then x * x squares each one, in the original order: [121, 9, 25]."
+ },
+ {
+  "id": "gen-py2-tuple-swap-293d6fb4",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a, b = 2, 1\nfor _ in range(5):\n    a, b = b, a + b\nprint(a, b)",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 11"
+   },
+   {
+    "id": "b",
+    "text": "16 32"
+   },
+   {
+    "id": "c",
+    "text": "18 29"
+   },
+   {
+    "id": "d",
+    "text": "11 18"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "a, b = b, a + b evaluates the whole right side first, using the old a and b, then assigns both. After 5 steps a, b = 11, 18. Writing it as two separate lines (a = b, then b = a + b) would use the new a and give 16 32."
+ },
+ {
+  "id": "gen-py2-min-max-205deedc",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "words = ['set', 'edge', 'stack', 'node']\nprint(max(words))",
+  "options": [
+   {
+    "id": "a",
+    "text": "set"
+   },
+   {
+    "id": "b",
+    "text": "node"
+   },
+   {
+    "id": "c",
+    "text": "stack"
+   },
+   {
+    "id": "d",
+    "text": "edge"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Strings compare letter by letter, alphabetically, so max gives the word that comes last in the dictionary: \"stack\". Length does not matter."
+ },
+ {
+  "id": "gen-py2-list-methods-b67be3ae",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [19, 8, 23, 22]\na.remove(19)\na.remove(22)\na.insert(0, 25)\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[8, 25, 23]"
+   },
+   {
+    "id": "b",
+    "text": "[25, 8, 23]"
+   },
+   {
+    "id": "c",
+    "text": "[23, 8, 25]"
+   },
+   {
+    "id": "d",
+    "text": "[8, 23]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "append and extend add at the end, insert(i, v) puts v at index i (before the old a[i]), pop() removes the last item, pop(0) the first, and remove(x) the first x. Step by step that leaves [25, 8, 23]."
+ },
+ {
+  "id": "gen-py2-negative-index-cc34e2d6",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [11, 8, 2, 48, 9, 7]\nprint(a[-3])",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "49"
+   },
+   {
+    "id": "d",
+    "text": "48"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Negative indices count from the end: a[-1] is the last item, so a[-3] is a[len(a) − 3] = a[3] = 48."
+ },
+ {
+  "id": "gen-py2-string-methods-2024aa9b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"engineering\"\nprint(\"\".join(sorted(s)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "gnireenigne"
+   },
+   {
+    "id": "b",
+    "text": "rnnniiggeee"
+   },
+   {
+    "id": "c",
+    "text": "engineering"
+   },
+   {
+    "id": "d",
+    "text": "eeeggiinnnr"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "sorted() on a string returns a list of its characters in order; \"\".join puts them back together: eeeggiinnnr. Anagrams give the same sorted string."
+ },
+ {
+  "id": "gen-py2-dict-ops-9778b495",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "d = {'d': 5, 'e': 5, 'a': 5}\nd['d'] = 7\nd['e'] = 3\nprint(len(d), d.get('c', 0))",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 0"
+   },
+   {
+    "id": "b",
+    "text": "3 None"
+   },
+   {
+    "id": "c",
+    "text": "4 0"
+   },
+   {
+    "id": "d",
+    "text": "2 0"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Assigning to an existing key overwrites its value instead of adding a new key, and pop removes one. That leaves 3 key(s). get('c', 0) returns the default 0, because the key is missing (d[key] would raise KeyError)."
+ },
+ {
+  "id": "gen-py2-set-ops-bc90d37a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [3, 4, 6, 3, 3, 2]\nb = [5, 1, 7, 9, 8]\nprint(sorted(set(a) & set(b)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[1, 5, 7, 8, 9]"
+   },
+   {
+    "id": "b",
+    "text": "[]"
+   },
+   {
+    "id": "c",
+    "text": "[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+   },
+   {
+    "id": "d",
+    "text": "[2, 3, 4, 6]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "& is the intersection: values in both. set(a) = {2, 3, 4, 6} and set(b) = {1, 5, 7, 8, 9}, so the result sorted is []."
+ },
+ {
+  "id": "gen-py2-while-loop-dac0f605",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 4355\ntotal = 0\nwhile n:\n    total += n % 10\n    n //= 10\nprint(total)",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "21"
+   },
+   {
+    "id": "c",
+    "text": "12"
+   },
+   {
+    "id": "d",
+    "text": "17"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "n % 10 takes the last digit and n //= 10 drops it; the loop stops when n is 0 (falsy). The digits 4 + 3 + 5 + 5 add up to 17."
+ },
+ {
+  "id": "gen-py2-int-ops-5e254896",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "print(divmod(41, 4))",
+  "options": [
+   {
+    "id": "a",
+    "text": "10 1"
+   },
+   {
+    "id": "b",
+    "text": "[10, 1]"
+   },
+   {
+    "id": "c",
+    "text": "(1, 10)"
+   },
+   {
+    "id": "d",
+    "text": "(10, 1)"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "divmod(a, b) returns the tuple (a // b, a % b): 41 = 4 × 10 + 1, so (10, 1)."
+ },
+ {
+  "id": "gen-py2-enumerate-001c2359",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [4, 1, 8, 9, 2, 5]\nprint(sum(i * v for i, v in enumerate(a)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "106"
+   },
+   {
+    "id": "b",
+    "text": "77"
+   },
+   {
+    "id": "c",
+    "text": "81"
+   },
+   {
+    "id": "d",
+    "text": "29"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "enumerate yields (index, value) pairs starting at index 0: 0×4 + 1×1 + 2×8 + 3×9 + 4×2 + 5×5 = 77."
+ },
+ {
+  "id": "gen-py2-list-comp-25ed4350",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [4, 1, 10, 3, 12, 2]\nprint([a[i] for i in range(1, len(a), 2)])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[10, 12]"
+   },
+   {
+    "id": "b",
+    "text": "[4, 10, 12]"
+   },
+   {
+    "id": "c",
+    "text": "[1, 3, 2]"
+   },
+   {
+    "id": "d",
+    "text": "[1, 3, 5]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "range(1, len(a), 2) gives the odd indices 1, 3, 5, so it collects [1, 3, 2]. a[1::2] does the same."
+ },
+ {
+  "id": "gen-py2-tuple-swap-d5aea636",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a, b = 1, 1\nfor _ in range(4):\n    a, b = b, a + b\nprint(a, b)",
+  "options": [
+   {
+    "id": "a",
+    "text": "5 8"
+   },
+   {
+    "id": "b",
+    "text": "8 16"
+   },
+   {
+    "id": "c",
+    "text": "8 13"
+   },
+   {
+    "id": "d",
+    "text": "3 5"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "a, b = b, a + b evaluates the whole right side first, using the old a and b, then assigns both. After 4 steps a, b = 5, 8. Writing it as two separate lines (a = b, then b = a + b) would use the new a and give 8 16."
+ },
+ {
+  "id": "gen-py2-sorted-key-5ecae35e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "words = ['stack', 'tree', 'edge', 'array']\nprint(sorted(words, key=len))",
+  "options": [
+   {
+    "id": "a",
+    "text": "['stack', 'tree', 'edge', 'array']"
+   },
+   {
+    "id": "b",
+    "text": "['array', 'edge', 'stack', 'tree']"
+   },
+   {
+    "id": "c",
+    "text": "['tree', 'edge', 'stack', 'array']"
+   },
+   {
+    "id": "d",
+    "text": "['array', 'stack', 'edge', 'tree']"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "key=len sorts by length. Python sorts are stable, so words of equal length keep their original order: ['tree', 'edge', 'stack', 'array']. sorted() returns a new list and leaves words unchanged."
+ },
+ {
+  "id": "gen-py2-min-max-d53b49eb",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [8, -9, -15, 10, -6]\nprint(max(a, key=abs))",
+  "options": [
+   {
+    "id": "a",
+    "text": "10"
+   },
+   {
+    "id": "b",
+    "text": "15"
+   },
+   {
+    "id": "c",
+    "text": "-15"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "key=abs compares by absolute value, but max returns the original item: -15 has the largest size (15)."
+ },
+ {
+  "id": "gen-py2-list-methods-cc506a4c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [20, 3, 11, 26]\na.append(19)\na.pop()\na.remove(11)\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[3, 26, 19]"
+   },
+   {
+    "id": "b",
+    "text": "[26, 3, 20]"
+   },
+   {
+    "id": "c",
+    "text": "[20, 3, 11, 26]"
+   },
+   {
+    "id": "d",
+    "text": "[20, 3, 26]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "append and extend add at the end, insert(i, v) puts v at index i (before the old a[i]), pop() removes the last item, pop(0) the first, and remove(x) the first x. Step by step that leaves [20, 3, 26]."
+ },
+ {
+  "id": "gen-py2-string-methods-f992a593",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"e,,d,a,b,c\"\nprint(len(s.split(\",\")))",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "7"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "split(\",\") cuts at every comma and keeps empty pieces between neighbouring commas or at the ends. 5 comma(s) give 6 pieces. (split() with no argument would drop empty pieces.)"
+ },
+ {
+  "id": "gen-py2-dict-ops-b16ceecc",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "d = {'e': 9, 'f': 7, 'a': 7}\nd.pop('a')\nd['e'] = 4\nprint(len(d), d.get('e', 0))",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 4"
+   },
+   {
+    "id": "b",
+    "text": "2 4"
+   },
+   {
+    "id": "c",
+    "text": "3 4"
+   },
+   {
+    "id": "d",
+    "text": "2 0"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Assigning to an existing key overwrites its value instead of adding a new key, and pop removes one. That leaves 2 key(s). get('e', 0) finds 4."
+ },
+ {
+  "id": "gen-py2-set-ops-13d427f5",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [8, 5, 4, 6, 7, 5]\nb = [3, 3, 4, 8, 6]\nprint(sorted(set(a) & set(b)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[3, 4, 5, 6, 7, 8]"
+   },
+   {
+    "id": "b",
+    "text": "[3]"
+   },
+   {
+    "id": "c",
+    "text": "[4, 6, 8]"
+   },
+   {
+    "id": "d",
+    "text": "[5, 7]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "& is the intersection: values in both. set(a) = {4, 5, 6, 7, 8} and set(b) = {3, 4, 6, 8}, so the result sorted is [4, 6, 8]."
+ },
+ {
+  "id": "gen-py2-while-loop-e1f6625c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 88\nwhile n % 2 == 0:\n    n //= 2\nprint(n)",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "11"
+   },
+   {
+    "id": "c",
+    "text": "44"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "88 = 11 × 2^3. The loop divides by 2 while n is even, 3 times, leaving the odd part 11."
+ },
+ {
+  "id": "gen-py2-int-ops-136b918a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "print(divmod(66, 6))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[11, 0]"
+   },
+   {
+    "id": "b",
+    "text": "11 0"
+   },
+   {
+    "id": "c",
+    "text": "(0, 11)"
+   },
+   {
+    "id": "d",
+    "text": "(11, 0)"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "divmod(a, b) returns the tuple (a // b, a % b): 66 = 6 × 11 + 0, so (11, 0)."
+ },
+ {
+  "id": "gen-py2-enumerate-97353359",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [1, 6, 1, 4, 2]\nprint(sum(i * v for i, v in enumerate(a)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "29"
+   },
+   {
+    "id": "b",
+    "text": "14"
+   },
+   {
+    "id": "c",
+    "text": "42"
+   },
+   {
+    "id": "d",
+    "text": "28"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "enumerate yields (index, value) pairs starting at index 0: 0×1 + 1×6 + 2×1 + 3×4 + 4×2 = 28."
+ },
+ {
+  "id": "gen-py2-list-comp-83e7febc",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [6, 12, 10, 9, 2, 5]\nprint([x for x in a if x > 5])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[6, 12, 10, 9, 5]"
+   },
+   {
+    "id": "b",
+    "text": "[6, 9, 10, 12]"
+   },
+   {
+    "id": "c",
+    "text": "[2]"
+   },
+   {
+    "id": "d",
+    "text": "[6, 12, 10, 9]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A comprehension with an if keeps the items that pass, in their original order: values greater than 5 give [6, 12, 10, 9]."
+ },
+ {
+  "id": "gen-py2-tuple-swap-2699f24f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a, b = 3, 2\nfor _ in range(5):\n    a, b = b, a + b\nprint(a, b)",
+  "options": [
+   {
+    "id": "a",
+    "text": "31 50"
+   },
+   {
+    "id": "b",
+    "text": "32 64"
+   },
+   {
+    "id": "c",
+    "text": "12 19"
+   },
+   {
+    "id": "d",
+    "text": "19 31"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "a, b = b, a + b evaluates the whole right side first, using the old a and b, then assigns both. After 5 steps a, b = 19, 31. Writing it as two separate lines (a = b, then b = a + b) would use the new a and give 32 64."
+ },
+ {
+  "id": "gen-py2-sorted-key-2f6a8d06",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "words = ['graph', 'edge', 'stack', 'queue']\nprint(sorted(words, reverse=True))",
+  "options": [
+   {
+    "id": "a",
+    "text": "['graph', 'edge', 'stack', 'queue']"
+   },
+   {
+    "id": "b",
+    "text": "['stack', 'queue', 'graph', 'edge']"
+   },
+   {
+    "id": "c",
+    "text": "['edge', 'graph', 'queue', 'stack']"
+   },
+   {
+    "id": "d",
+    "text": "['graph', 'stack', 'queue', 'edge']"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "reverse=True sorts alphabetically from z to a: ['stack', 'queue', 'graph', 'edge']. sorted() returns a new list and leaves words unchanged."
+ },
+ {
+  "id": "gen-py2-min-max-70b40613",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "words = ['sort', 'trie', 'edge', 'set']\nprint(min(words, key=len))",
+  "options": [
+   {
+    "id": "a",
+    "text": "sort"
+   },
+   {
+    "id": "b",
+    "text": "edge"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "set"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "min with key=len finds the shortest word; on a tie it returns the first one it saw: \"set\"."
+ },
+ {
+  "id": "gen-py2-list-methods-dfe613a7",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [20, 10, 30, 29]\na.pop(0)\na.insert(2, 26)\na.extend([2, 24])\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[20, 10, 30, 26, 2, 24]"
+   },
+   {
+    "id": "b",
+    "text": "[10, 30, 26, 29, 2, 24]"
+   },
+   {
+    "id": "c",
+    "text": "[24, 2, 29, 26, 30, 10]"
+   },
+   {
+    "id": "d",
+    "text": "[10, 30, 26, 29]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "append and extend add at the end, insert(i, v) puts v at index i (before the old a[i]), pop() removes the last item, pop(0) the first, and remove(x) the first x. Step by step that leaves [10, 30, 26, 29, 2, 24]."
+ },
+ {
+  "id": "gen-py2-negative-index-0ca3bad3",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [4, 40, 48, 39, 8, 3]\nprint(a[-2])",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "48"
+   },
+   {
+    "id": "c",
+    "text": "39"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Negative indices count from the end: a[-1] is the last item, so a[-2] is a[len(a) − 2] = a[4] = 8."
+ },
+ {
+  "id": "gen-py2-string-methods-10ddf1cc",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"referee\"\nprint(s.count(\"f\"))",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "7"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "count returns how many times \"f\" appears in \"referee\": 1."
+ },
+ {
+  "id": "gen-py2-dict-ops-6e035b89",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "d = {'a': 7, 'b': 5, 'f': 3}\nd.pop('a')\nd.pop('b')\nprint(len(d), d.get('a', 0))",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 None"
+   },
+   {
+    "id": "b",
+    "text": "0 0"
+   },
+   {
+    "id": "c",
+    "text": "1 0"
+   },
+   {
+    "id": "d",
+    "text": "2 0"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Assigning to an existing key overwrites its value instead of adding a new key, and pop removes one. That leaves 1 key(s). get('a', 0) returns the default 0, because the key is missing (d[key] would raise KeyError)."
+ },
+ {
+  "id": "gen-py2-set-ops-1a7f27cf",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [9, 5, 4, 7, 6, 1]\nb = [4, 3, 9, 9, 1]\nprint(sorted(set(a) & set(b)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[5, 6, 7]"
+   },
+   {
+    "id": "b",
+    "text": "[1, 4, 9]"
+   },
+   {
+    "id": "c",
+    "text": "[3]"
+   },
+   {
+    "id": "d",
+    "text": "[1, 3, 4, 5, 6, 7, 9]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "& is the intersection: values in both. set(a) = {1, 4, 5, 6, 7, 9} and set(b) = {1, 3, 4, 9}, so the result sorted is [1, 4, 9]."
+ },
+ {
+  "id": "gen-py2-while-loop-99848848",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 208\nwhile n % 2 == 0:\n    n //= 2\nprint(n)",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "13"
+   },
+   {
+    "id": "d",
+    "text": "104"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "208 = 13 × 2^4. The loop divides by 2 while n is even, 4 times, leaving the odd part 13."
+ },
+ {
+  "id": "gen-py2-int-ops-a0724d55",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "print(divmod(49, 8))",
+  "options": [
+   {
+    "id": "a",
+    "text": "(6, 1)"
+   },
+   {
+    "id": "b",
+    "text": "6 1"
+   },
+   {
+    "id": "c",
+    "text": "(1, 6)"
+   },
+   {
+    "id": "d",
+    "text": "[6, 1]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "divmod(a, b) returns the tuple (a // b, a % b): 49 = 8 × 6 + 1, so (6, 1)."
+ },
+ {
+  "id": "gen-py2-enumerate-85b6c8e3",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [8, 6, 1, 7, 4]\nprint([i for i, v in enumerate(a, 1) if v > 6])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[0, 3]"
+   },
+   {
+    "id": "b",
+    "text": "[2, 5]"
+   },
+   {
+    "id": "c",
+    "text": "[8, 7]"
+   },
+   {
+    "id": "d",
+    "text": "[1, 4]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "enumerate(a, 1) numbers the items from 1 instead of 0, so the positions whose value is greater than 6 are [1, 4]."
+ },
+ {
+  "id": "gen-py2-list-comp-4e72c8ad",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [10, 7, 3, 4, 2, 12]\nprint([x for x in a if x > 12])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[10, 7, 3, 4, 2]"
+   },
+   {
+    "id": "b",
+    "text": "[]"
+   },
+   {
+    "id": "c",
+    "text": "[12]"
+   },
+   {
+    "id": "d",
+    "text": "[10, 7, 3, 4, 2, 12]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A comprehension with an if keeps the items that pass, in their original order: values greater than 12 give []."
+ },
+ {
+  "id": "gen-py2-tuple-swap-8ecdb616",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a, b = 1, 4\nfor _ in range(3):\n    a, b = b, a + b\nprint(a, b)",
+  "options": [
+   {
+    "id": "a",
+    "text": "9 14"
+   },
+   {
+    "id": "b",
+    "text": "5 9"
+   },
+   {
+    "id": "c",
+    "text": "14 23"
+   },
+   {
+    "id": "d",
+    "text": "16 32"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "a, b = b, a + b evaluates the whole right side first, using the old a and b, then assigns both. After 3 steps a, b = 9, 14. Writing it as two separate lines (a = b, then b = a + b) would use the new a and give 16 32."
+ },
+ {
+  "id": "gen-py2-sorted-key-123097c5",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "words = ['tree', 'trie', 'list', 'node']\nprint(sorted(words, key=lambda s: s[-1]))",
+  "options": [
+   {
+    "id": "a",
+    "text": "['list', 'node', 'tree', 'trie']"
+   },
+   {
+    "id": "b",
+    "text": "['tree', 'trie', 'node', 'list']"
+   },
+   {
+    "id": "c",
+    "text": "['tree', 'trie', 'list', 'node']"
+   },
+   {
+    "id": "d",
+    "text": "['list', 'node', 'trie', 'tree']"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The key is each word's last letter; ties keep their original order because the sort is stable: ['tree', 'trie', 'node', 'list']. sorted() returns a new list and leaves words unchanged."
+ },
+ {
+  "id": "gen-py2-min-max-ea56d8d7",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "words = ['hash', 'edge', 'node', 'tree']\nprint(min(words, key=len))",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "hash"
+   },
+   {
+    "id": "c",
+    "text": "edge"
+   },
+   {
+    "id": "d",
+    "text": "tree"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "min with key=len finds the shortest word; on a tie it returns the first one it saw: \"hash\"."
+ },
+ {
+  "id": "gen-py2-list-methods-c8236801",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [23, 4, 15, 16]\na.extend([21, 6])\na.append(26)\na.remove(4)\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[23, 4, 15, 16]"
+   },
+   {
+    "id": "b",
+    "text": "[26, 6, 21, 16, 15, 23]"
+   },
+   {
+    "id": "c",
+    "text": "[23, 4, 15, 16, 21, 6, 26]"
+   },
+   {
+    "id": "d",
+    "text": "[23, 15, 16, 21, 6, 26]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "append and extend add at the end, insert(i, v) puts v at index i (before the old a[i]), pop() removes the last item, pop(0) the first, and remove(x) the first x. Step by step that leaves [23, 15, 16, 21, 6, 26]."
+ },
+ {
+  "id": "gen-py2-negative-index-281e691c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [8, 33, 9, 5, 20, 48, 47]\nprint(a[-2:])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[20, 48, 47]"
+   },
+   {
+    "id": "b",
+    "text": "[9, 5, 20, 48, 47]"
+   },
+   {
+    "id": "c",
+    "text": "[8, 33, 9, 5, 20]"
+   },
+   {
+    "id": "d",
+    "text": "[48, 47]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "a[-2:] starts 2 from the end and runs to the end: the last 2 item(s), [48, 47]."
+ },
+ {
+  "id": "gen-py2-string-methods-c0237b56",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"banana\"\nt = s.replace(\"a\", \"*\")\nprint(t)",
+  "options": [
+   {
+    "id": "a",
+    "text": "banana"
+   },
+   {
+    "id": "b",
+    "text": "*n*n*b"
+   },
+   {
+    "id": "c",
+    "text": "b*n*n*"
+   },
+   {
+    "id": "d",
+    "text": "b*nana"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "str.replace swaps every \"a\", not just the first, and returns a new string (s itself is unchanged): b*n*n*."
+ },
+ {
+  "id": "gen-py2-dict-ops-fe855bf1",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "d = {'e': 4, 'd': 5, 'c': 1}\nd.pop('e')\nd['d'] = 4\nprint(len(d), d.get('c', 0))",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 0"
+   },
+   {
+    "id": "b",
+    "text": "3 1"
+   },
+   {
+    "id": "c",
+    "text": "1 1"
+   },
+   {
+    "id": "d",
+    "text": "2 1"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Assigning to an existing key overwrites its value instead of adding a new key, and pop removes one. That leaves 2 key(s). get('c', 0) finds 1."
+ },
+ {
+  "id": "gen-py2-set-ops-8700987a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [7, 4, 1, 8, 6, 3]\nprint(len(set(a)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "0"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A set keeps one copy of each value: {1, 3, 4, 6, 7, 8} has 6 element(s). Turning a list into a set is the quickest way to drop duplicates."
+ },
+ {
+  "id": "gen-py2-while-loop-a3d7777a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 66\ncount = 0\nwhile n > 0:\n    n //= 2\n    count += 1\nprint(count)",
+  "options": [
+   {
+    "id": "a",
+    "text": "7"
+   },
+   {
+    "id": "b",
+    "text": "8"
+   },
+   {
+    "id": "c",
+    "text": "33"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Halving 66 until it reaches 0 takes 7 steps; that is the number of bits in 66 (1000010). Halving loops are O(log n)."
+ },
+ {
+  "id": "gen-py2-int-ops-8932467c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "print(3 ** 2)",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "9"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "** is exponentiation: 3 ** 2 = 3 × 3 = 9. (^ is bitwise XOR in Python, not a power.)"
+ },
+ {
+  "id": "gen-py2-enumerate-3eed2745",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [3, 5, 8, 8, 7, 4]\nprint(sum(i * v for i, v in enumerate(a)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "93"
+   },
+   {
+    "id": "b",
+    "text": "35"
+   },
+   {
+    "id": "c",
+    "text": "128"
+   },
+   {
+    "id": "d",
+    "text": "96"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "enumerate yields (index, value) pairs starting at index 0: 0×3 + 1×5 + 2×8 + 3×8 + 4×7 + 5×4 = 93."
+ },
+ {
+  "id": "gen-py2-list-comp-40550904",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [2, 7, 3, 6, 1]\nprint([a[i] for i in range(1, len(a), 2)])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[1, 3]"
+   },
+   {
+    "id": "b",
+    "text": "[7, 6]"
+   },
+   {
+    "id": "c",
+    "text": "[3, 1]"
+   },
+   {
+    "id": "d",
+    "text": "[2, 3, 1]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "range(1, len(a), 2) gives the odd indices 1, 3, so it collects [7, 6]. a[1::2] does the same."
+ },
+ {
+  "id": "gen-py2-tuple-swap-1eb5f67a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a, b = 2, 4\nfor _ in range(4):\n    a, b = b, a + b\nprint(a, b)",
+  "options": [
+   {
+    "id": "a",
+    "text": "32 64"
+   },
+   {
+    "id": "b",
+    "text": "26 42"
+   },
+   {
+    "id": "c",
+    "text": "10 16"
+   },
+   {
+    "id": "d",
+    "text": "16 26"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "a, b = b, a + b evaluates the whole right side first, using the old a and b, then assigns both. After 4 steps a, b = 16, 26. Writing it as two separate lines (a = b, then b = a + b) would use the new a and give 32 64."
+ },
+ {
+  "id": "gen-py2-sorted-key-36606b92",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "words = ['list', 'queue', 'heap', 'loop']\nprint(sorted(words, key=lambda s: s[-1]))",
+  "options": [
+   {
+    "id": "a",
+    "text": "['heap', 'list', 'loop', 'queue']"
+   },
+   {
+    "id": "b",
+    "text": "['queue', 'heap', 'loop', 'list']"
+   },
+   {
+    "id": "c",
+    "text": "['list', 'queue', 'heap', 'loop']"
+   },
+   {
+    "id": "d",
+    "text": "['list', 'loop', 'heap', 'queue']"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The key is each word's last letter; ties keep their original order because the sort is stable: ['queue', 'heap', 'loop', 'list']. sorted() returns a new list and leaves words unchanged."
+ },
+ {
+  "id": "gen-py2-min-max-c01e8371",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "words = ['set', 'array', 'edge', 'list']\nprint(min(words, key=len))",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "edge"
+   },
+   {
+    "id": "c",
+    "text": "set"
+   },
+   {
+    "id": "d",
+    "text": "array"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "min with key=len finds the shortest word; on a tie it returns the first one it saw: \"set\"."
+ },
+ {
+  "id": "gen-py2-list-methods-7c05460b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [3, 10, 13, 29]\na.insert(3, 17)\na.insert(1, 12)\na.pop(0)\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[3, 10, 12, 13, 29]"
+   },
+   {
+    "id": "b",
+    "text": "[29, 17, 13, 10, 12]"
+   },
+   {
+    "id": "c",
+    "text": "[3, 12, 10, 13, 17, 29]"
+   },
+   {
+    "id": "d",
+    "text": "[12, 10, 13, 17, 29]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "append and extend add at the end, insert(i, v) puts v at index i (before the old a[i]), pop() removes the last item, pop(0) the first, and remove(x) the first x. Step by step that leaves [12, 10, 13, 17, 29]."
+ },
+ {
+  "id": "gen-py2-negative-index-f58c35f4",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [42, 38, 9, 34, 8, 36]\nprint(a[-2])",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "9"
+   },
+   {
+    "id": "c",
+    "text": "34"
+   },
+   {
+    "id": "d",
+    "text": "36"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Negative indices count from the end: a[-1] is the last item, so a[-2] is a[len(a) − 2] = a[4] = 8."
+ },
+ {
+  "id": "gen-py2-string-methods-c4bd3546",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"e,a,c,\"\nprint(len(s.split(\",\")))",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "split(\",\") cuts at every comma and keeps empty pieces between neighbouring commas or at the ends. 3 comma(s) give 4 pieces. (split() with no argument would drop empty pieces.)"
+ },
+ {
+  "id": "gen-py2-dict-ops-98e40ae9",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "d = {'a': 3, 'b': 8, 'f': 8}\nd['c'] = 6\nd.pop('b')\nprint(len(d), d.get('e', 0))",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 0"
+   },
+   {
+    "id": "b",
+    "text": "4 0"
+   },
+   {
+    "id": "c",
+    "text": "3 0"
+   },
+   {
+    "id": "d",
+    "text": "3 None"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Assigning to an existing key overwrites its value instead of adding a new key, and pop removes one. That leaves 3 key(s). get('e', 0) returns the default 0, because the key is missing (d[key] would raise KeyError)."
+ },
+ {
+  "id": "gen-py2-set-ops-250f2234",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [6, 3, 5, 9, 9, 1]\nprint(len(set(a)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A set keeps one copy of each value: {1, 3, 5, 6, 9} has 5 element(s). Turning a list into a set is the quickest way to drop duplicates."
+ },
+ {
+  "id": "gen-py2-while-loop-943f299b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 6\nwhile n % 2 == 0:\n    n //= 2\nprint(n)",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "6 = 3 × 2^1. The loop divides by 2 while n is even, 1 times, leaving the odd part 3."
+ },
+ {
+  "id": "gen-py2-int-ops-0cca920f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "print(\"74\" + str(7))",
+  "options": [
+   {
+    "id": "a",
+    "text": "TypeError"
+   },
+   {
+    "id": "b",
+    "text": "81"
+   },
+   {
+    "id": "c",
+    "text": "74 7"
+   },
+   {
+    "id": "d",
+    "text": "747"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "str(7) makes \"7\", and + on two strings joins them: \"747\". (Without str() it would be a TypeError.)"
+ },
+ {
+  "id": "gen-py2-enumerate-e1a4cba0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [5, 9, 9, 8, 5]\nprint(sum(i * v for i, v in enumerate(a)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "71"
+   },
+   {
+    "id": "b",
+    "text": "76"
+   },
+   {
+    "id": "c",
+    "text": "36"
+   },
+   {
+    "id": "d",
+    "text": "107"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "enumerate yields (index, value) pairs starting at index 0: 0×5 + 1×9 + 2×9 + 3×8 + 4×5 = 71."
+ },
+ {
+  "id": "gen-py2-list-comp-835286b7",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [1, 12, 5, 4, 6, 8]\nprint([x * x for x in a if x % 2 == 1])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[1, 25]"
+   },
+   {
+    "id": "b",
+    "text": "[144, 16, 36, 64]"
+   },
+   {
+    "id": "c",
+    "text": "[1, 144, 25, 16, 36, 64]"
+   },
+   {
+    "id": "d",
+    "text": "[1, 5]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The if clause keeps only odd x, then x * x squares each one, in the original order: [1, 25]."
+ },
+ {
+  "id": "gen-py2-tuple-swap-23292bef",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a, b = 1, 3\nfor _ in range(2):\n    a, b = b, a + b\nprint(a, b)",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 11"
+   },
+   {
+    "id": "b",
+    "text": "6 12"
+   },
+   {
+    "id": "c",
+    "text": "3 4"
+   },
+   {
+    "id": "d",
+    "text": "4 7"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "a, b = b, a + b evaluates the whole right side first, using the old a and b, then assigns both. After 2 steps a, b = 4, 7. Writing it as two separate lines (a = b, then b = a + b) would use the new a and give 6 12."
+ },
+ {
+  "id": "gen-py2-sorted-key-f61feea9",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "words = ['list', 'stack', 'heap', 'node']\nprint(sorted(words, key=len))",
+  "options": [
+   {
+    "id": "a",
+    "text": "['list', 'heap', 'node', 'stack']"
+   },
+   {
+    "id": "b",
+    "text": "['heap', 'list', 'node', 'stack']"
+   },
+   {
+    "id": "c",
+    "text": "['list', 'stack', 'heap', 'node']"
+   },
+   {
+    "id": "d",
+    "text": "['stack', 'node', 'heap', 'list']"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "key=len sorts by length. Python sorts are stable, so words of equal length keep their original order: ['list', 'heap', 'node', 'stack']. sorted() returns a new list and leaves words unchanged."
+ },
+ {
+  "id": "gen-py2-min-max-828a83be",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "words = ['queue', 'loop', 'node', 'list']\nprint(min(words, key=len))",
+  "options": [
+   {
+    "id": "a",
+    "text": "queue"
+   },
+   {
+    "id": "b",
+    "text": "list"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "loop"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "min with key=len finds the shortest word; on a tie it returns the first one it saw: \"loop\"."
+ },
+ {
+  "id": "gen-py2-list-methods-9a3211a1",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [17, 9, 25, 16]\na.extend([29, 20])\na.insert(4, 14)\na.insert(4, 30)\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[17, 9, 25, 16, 29, 30, 14, 20]"
+   },
+   {
+    "id": "b",
+    "text": "[17, 9, 25, 16, 14, 29, 20]"
+   },
+   {
+    "id": "c",
+    "text": "[20, 29, 14, 30, 16, 25, 9, 17]"
+   },
+   {
+    "id": "d",
+    "text": "[17, 9, 25, 16, 30, 14, 29, 20]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "append and extend add at the end, insert(i, v) puts v at index i (before the old a[i]), pop() removes the last item, pop(0) the first, and remove(x) the first x. Step by step that leaves [17, 9, 25, 16, 30, 14, 29, 20]."
+ },
+ {
+  "id": "gen-py2-negative-index-30b5f56e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [22, 19, 44, 8, 47, 34, 18]\nprint(a[:-3])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[47, 34, 18]"
+   },
+   {
+    "id": "b",
+    "text": "[22, 19, 44]"
+   },
+   {
+    "id": "c",
+    "text": "[22, 19, 44, 8]"
+   },
+   {
+    "id": "d",
+    "text": "[8, 47, 34, 18]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "a[:-3] stops just before the item 3 from the end, so it drops the last 3: [22, 19, 44, 8]."
+ },
+ {
+  "id": "gen-py2-string-methods-e6f216a8",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"banana\"\nt = s.replace(\"n\", \"x\")\nprint(t)",
+  "options": [
+   {
+    "id": "a",
+    "text": "banana"
+   },
+   {
+    "id": "b",
+    "text": "axaxab"
+   },
+   {
+    "id": "c",
+    "text": "baxana"
+   },
+   {
+    "id": "d",
+    "text": "baxaxa"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "str.replace swaps every \"n\", not just the first, and returns a new string (s itself is unchanged): baxaxa."
+ },
+ {
+  "id": "gen-py2-dict-ops-fa1057c9",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "d = {'d': 2, 'c': 3, 'f': 2}\nd['b'] = 8\nd.pop('b')\nprint(len(d), d.get('b', 0))",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 0"
+   },
+   {
+    "id": "b",
+    "text": "4 0"
+   },
+   {
+    "id": "c",
+    "text": "3 None"
+   },
+   {
+    "id": "d",
+    "text": "2 0"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Assigning to an existing key overwrites its value instead of adding a new key, and pop removes one. That leaves 3 key(s). get('b', 0) returns the default 0, because the key is missing (d[key] would raise KeyError)."
+ },
+ {
+  "id": "gen-py2-set-ops-8879e142",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [7, 2, 3, 1, 2, 3]\nprint(len(set(a)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A set keeps one copy of each value: {1, 2, 3, 7} has 4 element(s). Turning a list into a set is the quickest way to drop duplicates."
+ },
+ {
+  "id": "gen-py2-while-loop-17bfe682",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 21634\ntotal = 0\nwhile n:\n    total += n % 10\n    n //= 10\nprint(total)",
+  "options": [
+   {
+    "id": "a",
+    "text": "12"
+   },
+   {
+    "id": "b",
+    "text": "18"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "n % 10 takes the last digit and n //= 10 drops it; the loop stops when n is 0 (falsy). The digits 2 + 1 + 6 + 3 + 4 add up to 16."
+ },
+ {
+  "id": "gen-py2-int-ops-782422e3",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "print(divmod(36, 5))",
+  "options": [
+   {
+    "id": "a",
+    "text": "(7, 1)"
+   },
+   {
+    "id": "b",
+    "text": "[7, 1]"
+   },
+   {
+    "id": "c",
+    "text": "(1, 7)"
+   },
+   {
+    "id": "d",
+    "text": "7 1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "divmod(a, b) returns the tuple (a // b, a % b): 36 = 5 × 7 + 1, so (7, 1)."
+ },
+ {
+  "id": "gen-py2-enumerate-9b20e0fe",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [6, 9, 1, 8, 3]\nprint(sum(i * v for i, v in enumerate(a)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "27"
+   },
+   {
+    "id": "b",
+    "text": "53"
+   },
+   {
+    "id": "c",
+    "text": "47"
+   },
+   {
+    "id": "d",
+    "text": "74"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "enumerate yields (index, value) pairs starting at index 0: 0×6 + 1×9 + 2×1 + 3×8 + 4×3 = 47."
+ },
+ {
+  "id": "gen-py2-list-comp-da4af694",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [1, 4, 7, 5, 6, 11]\nprint([x * x for x in a if x % 2 == 1])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[16, 36]"
+   },
+   {
+    "id": "b",
+    "text": "[1, 16, 49, 25, 36, 121]"
+   },
+   {
+    "id": "c",
+    "text": "[1, 49, 25, 121]"
+   },
+   {
+    "id": "d",
+    "text": "[1, 7, 5, 11]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The if clause keeps only odd x, then x * x squares each one, in the original order: [1, 49, 25, 121]."
+ },
+ {
+  "id": "gen-py2-tuple-swap-01c9f01d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a, b = 3, 4\nfor _ in range(4):\n    a, b = b, a + b\nprint(a, b)",
+  "options": [
+   {
+    "id": "a",
+    "text": "32 64"
+   },
+   {
+    "id": "b",
+    "text": "29 47"
+   },
+   {
+    "id": "c",
+    "text": "11 18"
+   },
+   {
+    "id": "d",
+    "text": "18 29"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "a, b = b, a + b evaluates the whole right side first, using the old a and b, then assigns both. After 4 steps a, b = 18, 29. Writing it as two separate lines (a = b, then b = a + b) would use the new a and give 32 64."
+ },
+ {
+  "id": "gen-py2-sorted-key-6660299d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "words = ['loop', 'queue', 'trie', 'edge']\nprint(sorted(words, key=lambda s: s[-1]))",
+  "options": [
+   {
+    "id": "a",
+    "text": "['edge', 'loop', 'queue', 'trie']"
+   },
+   {
+    "id": "b",
+    "text": "['loop', 'edge', 'trie', 'queue']"
+   },
+   {
+    "id": "c",
+    "text": "['queue', 'trie', 'edge', 'loop']"
+   },
+   {
+    "id": "d",
+    "text": "['loop', 'queue', 'trie', 'edge']"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The key is each word's last letter; ties keep their original order because the sort is stable: ['queue', 'trie', 'edge', 'loop']. sorted() returns a new list and leaves words unchanged."
+ },
+ {
+  "id": "gen-py2-min-max-fba71d51",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "words = ['loop', 'array', 'trie', 'graph']\nprint(max(words))",
+  "options": [
+   {
+    "id": "a",
+    "text": "graph"
+   },
+   {
+    "id": "b",
+    "text": "array"
+   },
+   {
+    "id": "c",
+    "text": "trie"
+   },
+   {
+    "id": "d",
+    "text": "loop"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Strings compare letter by letter, alphabetically, so max gives the word that comes last in the dictionary: \"trie\". Length does not matter."
+ },
+ {
+  "id": "gen-py2-list-methods-32207ca4",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [5, 3, 11, 13]\na.extend([22, 24])\na.remove(13)\na.extend([2, 27])\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[27, 2, 24, 22, 11, 3, 5]"
+   },
+   {
+    "id": "b",
+    "text": "[5, 3, 11, 22, 24]"
+   },
+   {
+    "id": "c",
+    "text": "[5, 3, 11, 22, 24, 2, 27]"
+   },
+   {
+    "id": "d",
+    "text": "[5, 3, 11, 13]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "append and extend add at the end, insert(i, v) puts v at index i (before the old a[i]), pop() removes the last item, pop(0) the first, and remove(x) the first x. Step by step that leaves [5, 3, 11, 22, 24, 2, 27]."
+ },
+ {
+  "id": "gen-py2-string-methods-b838288b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \",d,b,e,c\"\nprint(len(s.split(\",\")))",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "split(\",\") cuts at every comma and keeps empty pieces between neighbouring commas or at the ends. 4 comma(s) give 5 pieces. (split() with no argument would drop empty pieces.)"
+ },
+ {
+  "id": "gen-py2-dict-ops-bf645814",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "d = {'e': 6, 'a': 4, 'c': 7}\nd['f'] = 3\nd.pop('f')\nprint(len(d), d.get('c', 0))",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 7"
+   },
+   {
+    "id": "b",
+    "text": "2 7"
+   },
+   {
+    "id": "c",
+    "text": "3 7"
+   },
+   {
+    "id": "d",
+    "text": "3 0"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Assigning to an existing key overwrites its value instead of adding a new key, and pop removes one. That leaves 3 key(s). get('c', 0) finds 7."
+ },
+ {
+  "id": "gen-py2-set-ops-e6833dce",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [5, 9, 5, 9, 7, 4]\nb = [3, 6, 3, 2, 5]\nprint(sorted(set(a) | set(b)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[2, 3, 6]"
+   },
+   {
+    "id": "b",
+    "text": "[2, 3, 4, 5, 6, 7, 9]"
+   },
+   {
+    "id": "c",
+    "text": "[5]"
+   },
+   {
+    "id": "d",
+    "text": "[4, 7, 9]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "| is the union: values in either. set(a) = {4, 5, 7, 9} and set(b) = {2, 3, 5, 6}, so the result sorted is [2, 3, 4, 5, 6, 7, 9]."
+ },
+ {
+  "id": "gen-py2-while-loop-d9616812",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 80\nwhile n % 2 == 0:\n    n //= 2\nprint(n)",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "40"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "80 = 5 × 2^4. The loop divides by 2 while n is even, 4 times, leaving the odd part 5."
+ },
+ {
+  "id": "gen-py2-int-ops-2b81ff02",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "print(4 ** 2)",
+  "options": [
+   {
+    "id": "a",
+    "text": "64"
+   },
+   {
+    "id": "b",
+    "text": "8"
+   },
+   {
+    "id": "c",
+    "text": "16"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "** is exponentiation: 4 ** 2 = 4 × 4 = 16. (^ is bitwise XOR in Python, not a power.)"
+ },
+ {
+  "id": "gen-py2-enumerate-4bb665ea",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [1, 8, 6, 3, 9, 3]\nprint(sum(i * v for i, v in enumerate(a)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "80"
+   },
+   {
+    "id": "b",
+    "text": "81"
+   },
+   {
+    "id": "c",
+    "text": "30"
+   },
+   {
+    "id": "d",
+    "text": "110"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "enumerate yields (index, value) pairs starting at index 0: 0×1 + 1×8 + 2×6 + 3×3 + 4×9 + 5×3 = 80."
+ },
+ {
+  "id": "gen-py2-list-comp-011cf784",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [11, 2, 10, 1, 4]\nprint([a[i] for i in range(1, len(a), 2)])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[2, 1]"
+   },
+   {
+    "id": "b",
+    "text": "[10, 4]"
+   },
+   {
+    "id": "c",
+    "text": "[11, 10, 4]"
+   },
+   {
+    "id": "d",
+    "text": "[1, 3]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "range(1, len(a), 2) gives the odd indices 1, 3, so it collects [2, 1]. a[1::2] does the same."
+ },
+ {
+  "id": "gen-py2-min-max-53134439",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "words = ['trie', 'array', 'tree', 'sort']\nprint(min(words, key=len))",
+  "options": [
+   {
+    "id": "a",
+    "text": "sort"
+   },
+   {
+    "id": "b",
+    "text": "array"
+   },
+   {
+    "id": "c",
+    "text": "trie"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "min with key=len finds the shortest word; on a tie it returns the first one it saw: \"trie\"."
+ },
+ {
+  "id": "gen-py2-list-methods-9e70d132",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [9, 27, 14, 17]\na.extend([3, 13])\na.pop()\na.remove(17)\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[9, 27, 14, 3]"
+   },
+   {
+    "id": "b",
+    "text": "[9, 27, 14, 17, 3]"
+   },
+   {
+    "id": "c",
+    "text": "[27, 14, 3, 13]"
+   },
+   {
+    "id": "d",
+    "text": "[3, 14, 27, 9]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "append and extend add at the end, insert(i, v) puts v at index i (before the old a[i]), pop() removes the last item, pop(0) the first, and remove(x) the first x. Step by step that leaves [9, 27, 14, 3]."
+ },
+ {
+  "id": "gen-py2-negative-index-bd507dba",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [23, 38, 19, 35, 8, 7, 29]\nprint(a[:-3])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[23, 38, 19]"
+   },
+   {
+    "id": "b",
+    "text": "[23, 38, 19, 35]"
+   },
+   {
+    "id": "c",
+    "text": "[35, 8, 7, 29]"
+   },
+   {
+    "id": "d",
+    "text": "[8, 7, 29]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "a[:-3] stops just before the item 3 from the end, so it drops the last 3: [23, 38, 19, 35]."
+ },
+ {
+  "id": "gen-py2-string-methods-29ea5da8",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "s = \"e,c,b,d,\"\nprint(len(s.split(\",\")))",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "split(\",\") cuts at every comma and keeps empty pieces between neighbouring commas or at the ends. 4 comma(s) give 5 pieces. (split() with no argument would drop empty pieces.)"
+ },
+ {
+  "id": "gen-py2-dict-ops-a05d770c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "d = {'e': 7, 'd': 8, 'f': 2}\nd['f'] = 4\nd.pop('d')\nprint(len(d), d.get('d', 0))",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 0"
+   },
+   {
+    "id": "b",
+    "text": "3 0"
+   },
+   {
+    "id": "c",
+    "text": "2 0"
+   },
+   {
+    "id": "d",
+    "text": "2 None"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Assigning to an existing key overwrites its value instead of adding a new key, and pop removes one. That leaves 2 key(s). get('d', 0) returns the default 0, because the key is missing (d[key] would raise KeyError)."
+ },
+ {
+  "id": "gen-py2-set-ops-9a917289",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [8, 2, 2, 9, 2, 1]\nb = [3, 1, 3, 6, 9]\nprint(sorted(set(a) & set(b)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[1, 9]"
+   },
+   {
+    "id": "b",
+    "text": "[1, 2, 3, 6, 8, 9]"
+   },
+   {
+    "id": "c",
+    "text": "[2, 8]"
+   },
+   {
+    "id": "d",
+    "text": "[3, 6]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "& is the intersection: values in both. set(a) = {1, 2, 8, 9} and set(b) = {1, 3, 6, 9}, so the result sorted is [1, 9]."
+ },
+ {
+  "id": "gen-py2-counter-665f184a",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import Counter\nc = Counter(\"assessment\")\nprint(c[\"n\"], c[\"j\"])",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 0"
+   },
+   {
+    "id": "b",
+    "text": "2 0"
+   },
+   {
+    "id": "c",
+    "text": "1 None"
+   },
+   {
+    "id": "d",
+    "text": "KeyError"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "\"n\" appears 1 time(s). A Counter returns 0 for a missing key instead of raising KeyError, which makes counting code simpler."
+ },
+ {
+  "id": "gen-py2-mutable-default-8762a53f",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nadd(1, [])\nadd(7)\nprint(add(6))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[1, 7, 6]"
+   },
+   {
+    "id": "b",
+    "text": "[7]"
+   },
+   {
+    "id": "c",
+    "text": "[7, 6]"
+   },
+   {
+    "id": "d",
+    "text": "[6]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A default value is created once, when def runs, so every call that omits items shares one list. Calls that pass their own [] don't touch it. The shared list ends as [7, 6]. Use items=None and create the list inside instead."
+ },
+ {
+  "id": "gen-py2-grid-alias-3c58c08e",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "grid = [[0] * 2] * 3\ngrid[2][0] = 4\nprint(sum(map(sum, grid)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "24"
+   },
+   {
+    "id": "b",
+    "text": "12"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "All 3 rows are the same inner list, so the one write appears in every row: 3 × 4 = 12. Build grids with a comprehension instead."
+ },
+ {
+  "id": "gen-py2-heapq-8eb5193f",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "import heapq\nh = []\nfor x in [28, 16, 2, 29, 5, 42]:\n    heapq.heappush(h, x)\nprint(heapq.heappop(h), heapq.heappop(h), h[0])",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 5 16"
+   },
+   {
+    "id": "b",
+    "text": "2 5 5"
+   },
+   {
+    "id": "c",
+    "text": "42 29 28"
+   },
+   {
+    "id": "d",
+    "text": "28 16 2"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "heapq keeps a min-heap: heappop always returns the smallest remaining value, and h[0] is always the current smallest. So 2, then 5, and 16 is left on top."
+ },
+ {
+  "id": "gen-py2-bisect-4e7a5dba",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from bisect import bisect_left, bisect_right\na = [1, 6, 9, 10, 10, 13, 16, 17, 18]\nprint(bisect_left(a, 17), bisect_right(a, 17))",
+  "options": [
+   {
+    "id": "a",
+    "text": "8 9"
+   },
+   {
+    "id": "b",
+    "text": "7 7"
+   },
+   {
+    "id": "c",
+    "text": "8 7"
+   },
+   {
+    "id": "d",
+    "text": "7 8"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "bisect_left gives the first index where 17 could go (before any equal values): 7. bisect_right gives the index after the last equal value: 8. Their difference, 1, is how many times 17 appears. Both are binary searches, O(log n)."
+ },
+ {
+  "id": "gen-py2-deque-rotate-c7980041",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\nd = deque([11, 5, 17, 26, 9])\nd.rotate(1)\nd.popleft()\nprint(list(d))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[11, 5, 17, 26]"
+   },
+   {
+    "id": "b",
+    "text": "[5, 17, 26, 9]"
+   },
+   {
+    "id": "c",
+    "text": "[9, 11, 5, 17]"
+   },
+   {
+    "id": "d",
+    "text": "[17, 26, 9, 11]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "rotate(n) with n > 0 moves items from the right end to the left; n < 0 goes the other way. rotate(1) turns [11, 5, 17, 26, 9] into [9, 11, 5, 17, 26], and then popleft() removes from the left: [11, 5, 17, 26]. Both ends are O(1) in a deque."
+ },
+ {
+  "id": "gen-py2-two-pointer-code-10619470",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [7, 27, 18, 3, 15, 5, 26]\ni, j = 0, len(a) - 1\nwhile i < j:\n    a[i], a[j] = a[j], a[i]\n    i += 1\n    j -= 1\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[26, 27, 18, 3, 15, 5, 7]"
+   },
+   {
+    "id": "b",
+    "text": "[7, 27, 18, 3, 15, 5, 26]"
+   },
+   {
+    "id": "c",
+    "text": "[26, 5, 15, 3, 18, 27, 7]"
+   },
+   {
+    "id": "d",
+    "text": "[3, 5, 7, 15, 18, 26, 27]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "i walks in from the left and j from the right, swapping as they go until they meet: that reverses the list in place, [26, 5, 15, 3, 18, 27, 7]."
+ },
+ {
+  "id": "gen-py2-counter-0f6b02f2",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import Counter\nc = Counter(\"balloon\")\nprint(len(c), sum(c.values()))",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 7"
+   },
+   {
+    "id": "b",
+    "text": "5 5"
+   },
+   {
+    "id": "c",
+    "text": "5 7"
+   },
+   {
+    "id": "d",
+    "text": "7 5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "len(c) counts distinct characters (5); the counts add up to the length of the string (7)."
+ },
+ {
+  "id": "gen-py2-mutable-default-a5f4c9fd",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nadd(3)\nadd(4, [])\nprint(add(6))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[6]"
+   },
+   {
+    "id": "b",
+    "text": "[3, 4, 6]"
+   },
+   {
+    "id": "c",
+    "text": "[3, 6]"
+   },
+   {
+    "id": "d",
+    "text": "[3]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A default value is created once, when def runs, so every call that omits items shares one list. Calls that pass their own [] don't touch it. The shared list ends as [3, 6]. Use items=None and create the list inside instead."
+ },
+ {
+  "id": "gen-py2-grid-alias-63cda6a3",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "grid = [[0] * 2] * 4\ngrid[2][0] = 1\nprint(sum(map(sum, grid)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "All 4 rows are the same inner list, so the one write appears in every row: 4 × 1 = 4. Build grids with a comprehension instead."
+ },
+ {
+  "id": "gen-py2-heapq-14547ada",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "import heapq\nprint(heapq.nsmallest(2, [32, 34, 38, 36, 16, 47]))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[16, 32, 34]"
+   },
+   {
+    "id": "b",
+    "text": "[32, 34]"
+   },
+   {
+    "id": "c",
+    "text": "[16, 32]"
+   },
+   {
+    "id": "d",
+    "text": "[47, 38]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "nsmallest(2, …) returns the 2 smallest values in ascending order: [16, 32]. For small k it uses a heap, O(n log k)."
+ },
+ {
+  "id": "gen-py2-bisect-44d8a763",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from bisect import bisect_left, bisect_right\na = [3, 5, 9, 12, 13, 17, 20]\nprint(bisect_left(a, 13), bisect_right(a, 13))",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 4"
+   },
+   {
+    "id": "b",
+    "text": "4 5"
+   },
+   {
+    "id": "c",
+    "text": "5 6"
+   },
+   {
+    "id": "d",
+    "text": "5 4"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "bisect_left gives the first index where 13 could go (before any equal values): 4. bisect_right gives the index after the last equal value: 5. Their difference, 1, is how many times 13 appears. Both are binary searches, O(log n)."
+ },
+ {
+  "id": "gen-py2-deque-rotate-c84137ef",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\nd = deque([14, 10, 25, 17, 12])\nd.rotate(2)\nd.popleft()\nprint(list(d))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[25, 10, 14, 12]"
+   },
+   {
+    "id": "b",
+    "text": "[12, 14, 10, 25]"
+   },
+   {
+    "id": "c",
+    "text": "[17, 12, 14, 10]"
+   },
+   {
+    "id": "d",
+    "text": "[10, 25, 17, 12]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "rotate(n) with n > 0 moves items from the right end to the left; n < 0 goes the other way. rotate(2) turns [14, 10, 25, 17, 12] into [17, 12, 14, 10, 25], and then popleft() removes from the left: [12, 14, 10, 25]. Both ends are O(1) in a deque."
+ },
+ {
+  "id": "gen-py2-sort-stable-566d0a15",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "scores = [('farah', 60), ('eva', 90), ('gita', 80), ('dev', 80), ('chen', 70)]\nbest = sorted(scores, key=lambda p: p[1], reverse=True)\nprint([name for name, s in best])",
+  "options": [
+   {
+    "id": "a",
+    "text": "['eva', 'dev', 'gita', 'chen', 'farah']"
+   },
+   {
+    "id": "b",
+    "text": "['chen', 'dev', 'eva', 'farah', 'gita']"
+   },
+   {
+    "id": "c",
+    "text": "['farah', 'chen', 'gita', 'dev', 'eva']"
+   },
+   {
+    "id": "d",
+    "text": "['eva', 'gita', 'dev', 'chen', 'farah']"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "reverse=True sorts by score from high to low but keeps the sort stable: names with equal scores stay in their original order. Reversing an ascending sort would flip those ties, which is the trap answer."
+ },
+ {
+  "id": "gen-py2-two-pointer-code-f3cbb01f",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [16, 26, 23, 30, 12, 29]\ni, j = 0, len(a) - 1\nwhile i < j:\n    a[i], a[j] = a[j], a[i]\n    i += 2\n    j -= 1\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[29, 26, 12, 30, 23, 16]"
+   },
+   {
+    "id": "b",
+    "text": "[29, 12, 30, 23, 26, 16]"
+   },
+   {
+    "id": "c",
+    "text": "[16, 26, 23, 30, 12, 29]"
+   },
+   {
+    "id": "d",
+    "text": "[29, 26, 23, 30, 12, 16]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "i moves 2 steps while j moves 1, so the pointers meet early and the swaps don't line up with a full reversal: [29, 26, 12, 30, 23, 16]."
+ },
+ {
+  "id": "gen-py2-counter-82cc00bd",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import Counter\nc = Counter(\"referee\")\nprint(len(c), sum(c.values()))",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 3"
+   },
+   {
+    "id": "b",
+    "text": "3 3"
+   },
+   {
+    "id": "c",
+    "text": "3 7"
+   },
+   {
+    "id": "d",
+    "text": "7 7"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "len(c) counts distinct characters (3); the counts add up to the length of the string (7)."
+ },
+ {
+  "id": "gen-py2-grid-alias-1cac726e",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "grid = [[0] * 2 for _ in range(4)]\ngrid[1][1] = 8\nprint(sum(map(sum, grid)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "32"
+   },
+   {
+    "id": "b",
+    "text": "64"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Each row is its own list, so only one cell changed and the total is 8."
+ },
+ {
+  "id": "gen-py2-heapq-977d36af",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "import heapq\nh = []\nfor x in [50, 5, 8, 32, 37]:\n    heapq.heappush(h, -x)\nprint(-heapq.heappop(h), -heapq.heappop(h))",
+  "options": [
+   {
+    "id": "a",
+    "text": "50 37"
+   },
+   {
+    "id": "b",
+    "text": "50 5"
+   },
+   {
+    "id": "c",
+    "text": "5 8"
+   },
+   {
+    "id": "d",
+    "text": "-50 -37"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "heapq only has a min-heap, so pushing −x makes the largest x come out first. Negating again gives 50 and then 37."
+ },
+ {
+  "id": "gen-py2-bisect-0edc9f6e",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from bisect import bisect_left, bisect_right\na = [3, 5, 5, 7, 11, 14, 15, 19]\nprint(bisect_left(a, 14), bisect_right(a, 14))",
+  "options": [
+   {
+    "id": "a",
+    "text": "5 6"
+   },
+   {
+    "id": "b",
+    "text": "6 7"
+   },
+   {
+    "id": "c",
+    "text": "5 5"
+   },
+   {
+    "id": "d",
+    "text": "6 5"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "bisect_left gives the first index where 14 could go (before any equal values): 5. bisect_right gives the index after the last equal value: 6. Their difference, 1, is how many times 14 appears. Both are binary searches, O(log n)."
+ },
+ {
+  "id": "gen-py2-deque-rotate-1a902d71",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\nd = deque([11, 29, 16, 26, 27])\nd.rotate(2)\nd.appendleft(52)\nprint(list(d))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[52, 11, 29, 16, 26, 27]"
+   },
+   {
+    "id": "b",
+    "text": "[52, 16, 26, 27, 11, 29]"
+   },
+   {
+    "id": "c",
+    "text": "[16, 29, 11, 27, 26, 52]"
+   },
+   {
+    "id": "d",
+    "text": "[52, 26, 27, 11, 29, 16]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "rotate(n) with n > 0 moves items from the right end to the left; n < 0 goes the other way. rotate(2) turns [11, 29, 16, 26, 27] into [26, 27, 11, 29, 16], and then appendleft(52) adds at the front: [52, 26, 27, 11, 29, 16]. Both ends are O(1) in a deque."
+ },
+ {
+  "id": "gen-py2-sort-stable-38448ae9",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "scores = [('hari', 70), ('ben', 90), ('asha', 90), ('dev', 70), ('eva', 60)]\nbest = sorted(scores, key=lambda p: p[1], reverse=True)\nprint([name for name, s in best])",
+  "options": [
+   {
+    "id": "a",
+    "text": "['asha', 'ben', 'dev', 'hari', 'eva']"
+   },
+   {
+    "id": "b",
+    "text": "['eva', 'hari', 'dev', 'ben', 'asha']"
+   },
+   {
+    "id": "c",
+    "text": "['ben', 'asha', 'hari', 'dev', 'eva']"
+   },
+   {
+    "id": "d",
+    "text": "['asha', 'ben', 'dev', 'eva', 'hari']"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "reverse=True sorts by score from high to low but keeps the sort stable: names with equal scores stay in their original order. Reversing an ascending sort would flip those ties, which is the trap answer."
+ },
+ {
+  "id": "gen-py2-two-pointer-code-66e8ce52",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [17, 10, 19, 16, 6, 26]\ni, j = 0, len(a) - 1\nwhile i < j:\n    a[i], a[j] = a[j], a[i]\n    i += 1\n    j -= 1\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[26, 6, 16, 19, 10, 17]"
+   },
+   {
+    "id": "b",
+    "text": "[26, 10, 19, 16, 6, 17]"
+   },
+   {
+    "id": "c",
+    "text": "[17, 10, 19, 16, 6, 26]"
+   },
+   {
+    "id": "d",
+    "text": "[6, 10, 16, 17, 19, 26]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "i walks in from the left and j from the right, swapping as they go until they meet: that reverses the list in place, [26, 6, 16, 19, 10, 17]."
+ },
+ {
+  "id": "gen-py2-mutable-default-c9b50d97",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nadd(9)\nadd(1)\nprint(add(8))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[9, 1]"
+   },
+   {
+    "id": "b",
+    "text": "[9, 1, 8]"
+   },
+   {
+    "id": "c",
+    "text": "[8, 1, 9]"
+   },
+   {
+    "id": "d",
+    "text": "[8]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A default value is created once, when def runs, so every call that omits items shares one list. Calls that pass their own [] don't touch it. The shared list ends as [9, 1, 8]. Use items=None and create the list inside instead."
+ },
+ {
+  "id": "gen-py2-grid-alias-44c467cb",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "grid = [[0] * 3] * 3\ngrid[0][1] = 4\nprint(sum(map(sum, grid)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "12"
+   },
+   {
+    "id": "b",
+    "text": "0"
+   },
+   {
+    "id": "c",
+    "text": "36"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "All 3 rows are the same inner list, so the one write appears in every row: 3 × 4 = 12. Build grids with a comprehension instead."
+ },
+ {
+  "id": "gen-py2-heapq-73c1fa0a",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "import heapq\nprint(heapq.nsmallest(2, [34, 3, 48, 30, 13, 47, 35]))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[3, 13, 30]"
+   },
+   {
+    "id": "b",
+    "text": "[48, 47]"
+   },
+   {
+    "id": "c",
+    "text": "[34, 3]"
+   },
+   {
+    "id": "d",
+    "text": "[3, 13]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "nsmallest(2, …) returns the 2 smallest values in ascending order: [3, 13]. For small k it uses a heap, O(n log k)."
+ },
+ {
+  "id": "gen-py2-bisect-d65c57b2",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from bisect import bisect_left, bisect_right\na = [6, 9, 11, 14, 15, 18, 19]\nprint(bisect_left(a, 14), bisect_right(a, 14))",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 3"
+   },
+   {
+    "id": "b",
+    "text": "3 4"
+   },
+   {
+    "id": "c",
+    "text": "4 3"
+   },
+   {
+    "id": "d",
+    "text": "4 5"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "bisect_left gives the first index where 14 could go (before any equal values): 3. bisect_right gives the index after the last equal value: 4. Their difference, 1, is how many times 14 appears. Both are binary searches, O(log n)."
+ },
+ {
+  "id": "gen-py2-deque-rotate-b6e8fa42",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\nd = deque([30, 5, 3, 4, 16])\nd.rotate(2)\nd.pop()\nprint(list(d))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[3, 4, 16, 30]"
+   },
+   {
+    "id": "b",
+    "text": "[4, 16, 30, 5]"
+   },
+   {
+    "id": "c",
+    "text": "[30, 5, 3, 4]"
+   },
+   {
+    "id": "d",
+    "text": "[5, 30, 16, 4]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "rotate(n) with n > 0 moves items from the right end to the left; n < 0 goes the other way. rotate(2) turns [30, 5, 3, 4, 16] into [4, 16, 30, 5, 3], and then pop() removes from the right: [4, 16, 30, 5]. Both ends are O(1) in a deque."
+ },
+ {
+  "id": "gen-py2-sort-stable-54e4b650",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "scores = [('ben', 70), ('hari', 70), ('eva', 70), ('chen', 80), ('gita', 80)]\nbest = sorted(scores, key=lambda p: p[1], reverse=True)\nprint([name for name, s in best])",
+  "options": [
+   {
+    "id": "a",
+    "text": "['chen', 'gita', 'ben', 'hari', 'eva']"
+   },
+   {
+    "id": "b",
+    "text": "['gita', 'chen', 'eva', 'hari', 'ben']"
+   },
+   {
+    "id": "c",
+    "text": "['ben', 'hari', 'eva', 'chen', 'gita']"
+   },
+   {
+    "id": "d",
+    "text": "['ben', 'chen', 'eva', 'gita', 'hari']"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "reverse=True sorts by score from high to low but keeps the sort stable: names with equal scores stay in their original order. Reversing an ascending sort would flip those ties, which is the trap answer."
+ },
+ {
+  "id": "gen-py2-two-pointer-code-4da01c99",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [18, 20, 15, 12, 19, 30, 16]\ni, j = 0, len(a) - 1\nwhile i < j:\n    a[i], a[j] = a[j], a[i]\n    i += 1\n    j -= 1\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[16, 30, 19, 12, 15, 20, 18]"
+   },
+   {
+    "id": "b",
+    "text": "[12, 15, 16, 18, 19, 20, 30]"
+   },
+   {
+    "id": "c",
+    "text": "[16, 20, 15, 12, 19, 30, 18]"
+   },
+   {
+    "id": "d",
+    "text": "[18, 20, 15, 12, 19, 30, 16]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "i walks in from the left and j from the right, swapping as they go until they meet: that reverses the list in place, [16, 30, 19, 12, 15, 20, 18]."
+ },
+ {
+  "id": "gen-py2-counter-6cea6860",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import Counter\nc = Counter(\"banana\")\nprint(c.most_common(1)[0])",
+  "options": [
+   {
+    "id": "a",
+    "text": "('a', 3)"
+   },
+   {
+    "id": "b",
+    "text": "[('a', 3)]"
+   },
+   {
+    "id": "c",
+    "text": "('n', 2)"
+   },
+   {
+    "id": "d",
+    "text": "('a', 4)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Counter counts each character; most_common(1) returns a list with the single most frequent (item, count) pair, and [0] takes that tuple: ('a', 3)."
+ },
+ {
+  "id": "gen-py2-mutable-default-66a2a7d9",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nadd(3)\nadd(4, [])\nadd(2)\nprint(add(8))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[3, 2]"
+   },
+   {
+    "id": "b",
+    "text": "[3, 4, 2, 8]"
+   },
+   {
+    "id": "c",
+    "text": "[3, 2, 8]"
+   },
+   {
+    "id": "d",
+    "text": "[8]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A default value is created once, when def runs, so every call that omits items shares one list. Calls that pass their own [] don't touch it. The shared list ends as [3, 2, 8]. Use items=None and create the list inside instead."
+ },
+ {
+  "id": "gen-py2-grid-alias-95c0c1c3",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "grid = [[0] * 3] * 4\ngrid[0][0] = 1\nprint(grid[1])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[1, 1, 1]"
+   },
+   {
+    "id": "b",
+    "text": "[1, 0, 0]"
+   },
+   {
+    "id": "c",
+    "text": "[0, 1, 0]"
+   },
+   {
+    "id": "d",
+    "text": "[0, 0, 0]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "[[0] * 3] * 4 repeats a reference to one inner list 4 times, so every row is the same list. Changing grid[0][0] shows up in grid[1] too: [1, 0, 0]."
+ },
+ {
+  "id": "gen-py2-heapq-4e5a2ff0",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "import heapq\nprint(heapq.nsmallest(3, [20, 42, 1, 44, 16, 14, 19]))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[44, 42, 20]"
+   },
+   {
+    "id": "b",
+    "text": "[20, 42, 1]"
+   },
+   {
+    "id": "c",
+    "text": "[1, 14, 16]"
+   },
+   {
+    "id": "d",
+    "text": "[1, 14, 16, 19]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "nsmallest(3, …) returns the 3 smallest values in ascending order: [1, 14, 16]. For small k it uses a heap, O(n log k)."
+ },
+ {
+  "id": "gen-py2-bisect-d404bcfe",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from bisect import bisect_left, bisect_right\na = [2, 3, 3, 3, 9, 12, 13, 18, 20]\nprint(bisect_left(a, 6), bisect_right(a, 6))",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 3"
+   },
+   {
+    "id": "b",
+    "text": "4 4"
+   },
+   {
+    "id": "c",
+    "text": "5 5"
+   },
+   {
+    "id": "d",
+    "text": "3 4"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "bisect_left gives the first index where 6 could go (before any equal values): 4. bisect_right gives the index after the last equal value: 4. They are equal because 6 is not in the list. Both are binary searches, O(log n)."
+ },
+ {
+  "id": "gen-py2-deque-rotate-58e795f5",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\nd = deque([10, 3, 7, 30, 11])\nd.rotate(-2)\nprint(list(d))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[10, 3, 7, 30, 11]"
+   },
+   {
+    "id": "b",
+    "text": "[30, 11, 10, 3, 7]"
+   },
+   {
+    "id": "c",
+    "text": "[3, 10, 11, 30, 7]"
+   },
+   {
+    "id": "d",
+    "text": "[7, 30, 11, 10, 3]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "rotate(n) with n > 0 moves items from the right end to the left; n < 0 goes the other way. rotate(-2) turns [10, 3, 7, 30, 11] into [7, 30, 11, 10, 3]: [7, 30, 11, 10, 3]. Both ends are O(1) in a deque."
+ },
+ {
+  "id": "gen-py2-sort-stable-dedba0ac",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "scores = [('dev', 70), ('ben', 60), ('eva', 90), ('farah', 90), ('asha', 80)]\nbest = sorted(scores, key=lambda p: p[1], reverse=True)\nprint([name for name, s in best])",
+  "options": [
+   {
+    "id": "a",
+    "text": "['asha', 'ben', 'dev', 'eva', 'farah']"
+   },
+   {
+    "id": "b",
+    "text": "['farah', 'eva', 'asha', 'dev', 'ben']"
+   },
+   {
+    "id": "c",
+    "text": "['ben', 'dev', 'asha', 'eva', 'farah']"
+   },
+   {
+    "id": "d",
+    "text": "['eva', 'farah', 'asha', 'dev', 'ben']"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "reverse=True sorts by score from high to low but keeps the sort stable: names with equal scores stay in their original order. Reversing an ascending sort would flip those ties, which is the trap answer."
+ },
+ {
+  "id": "gen-py2-two-pointer-code-b1e15812",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [23, 9, 15, 7, 12, 18, 1]\ni, j = 0, len(a) - 1\nwhile i < j:\n    a[i], a[j] = a[j], a[i]\n    i += 1\n    j -= 1\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[1, 18, 12, 7, 15, 9, 23]"
+   },
+   {
+    "id": "b",
+    "text": "[23, 9, 15, 7, 12, 18, 1]"
+   },
+   {
+    "id": "c",
+    "text": "[1, 9, 15, 7, 12, 18, 23]"
+   },
+   {
+    "id": "d",
+    "text": "[1, 7, 9, 12, 15, 18, 23]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "i walks in from the left and j from the right, swapping as they go until they meet: that reverses the list in place, [1, 18, 12, 7, 15, 9, 23]."
+ },
+ {
+  "id": "gen-py2-counter-130c6c6d",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import Counter\nc = Counter(\"assessment\")\nprint(len(c), sum(c.values()))",
+  "options": [
+   {
+    "id": "a",
+    "text": "10 6"
+   },
+   {
+    "id": "b",
+    "text": "6 6"
+   },
+   {
+    "id": "c",
+    "text": "10 10"
+   },
+   {
+    "id": "d",
+    "text": "6 10"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "len(c) counts distinct characters (6); the counts add up to the length of the string (10)."
+ },
+ {
+  "id": "gen-py2-mutable-default-861cd18f",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nadd(3, [])\nadd(2)\nadd(7)\nprint(add(8))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[2, 7]"
+   },
+   {
+    "id": "b",
+    "text": "[2, 7, 8]"
+   },
+   {
+    "id": "c",
+    "text": "[3, 2, 7, 8]"
+   },
+   {
+    "id": "d",
+    "text": "[8]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A default value is created once, when def runs, so every call that omits items shares one list. Calls that pass their own [] don't touch it. The shared list ends as [2, 7, 8]. Use items=None and create the list inside instead."
+ },
+ {
+  "id": "gen-py2-grid-alias-e0eda1ce",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "grid = [[0] * 4] * 3\ngrid[1][2] = 2\nprint(grid[1])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[0, 0, 2, 0]"
+   },
+   {
+    "id": "b",
+    "text": "[0, 0, 0, 0]"
+   },
+   {
+    "id": "c",
+    "text": "[0, 2, 0, 0]"
+   },
+   {
+    "id": "d",
+    "text": "[2, 2, 2, 2]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "[[0] * 4] * 3 repeats a reference to one inner list 3 times, so every row is the same list. Changing grid[1][2] shows up in grid[1] too: [0, 0, 2, 0]."
+ },
+ {
+  "id": "gen-py2-heapq-57a6b36d",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "import heapq\nh = []\nfor x in [43, 3, 25, 4, 20, 48, 2]:\n    heapq.heappush(h, -x)\nprint(-heapq.heappop(h), -heapq.heappop(h))",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 3"
+   },
+   {
+    "id": "b",
+    "text": "-48 -43"
+   },
+   {
+    "id": "c",
+    "text": "43 3"
+   },
+   {
+    "id": "d",
+    "text": "48 43"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "heapq only has a min-heap, so pushing −x makes the largest x come out first. Negating again gives 48 and then 43."
+ },
+ {
+  "id": "gen-py2-bisect-78cc1657",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from bisect import bisect_left, bisect_right\na = [8, 9, 9, 10, 11, 14, 14, 19, 20]\nprint(bisect_left(a, 12), bisect_right(a, 12))",
+  "options": [
+   {
+    "id": "a",
+    "text": "5 4"
+   },
+   {
+    "id": "b",
+    "text": "4 5"
+   },
+   {
+    "id": "c",
+    "text": "6 6"
+   },
+   {
+    "id": "d",
+    "text": "5 5"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "bisect_left gives the first index where 12 could go (before any equal values): 5. bisect_right gives the index after the last equal value: 5. They are equal because 12 is not in the list. Both are binary searches, O(log n)."
+ },
+ {
+  "id": "gen-py2-deque-rotate-fd2aa274",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\nd = deque([22, 10, 19, 1, 26])\nd.rotate(1)\nd.popleft()\nprint(list(d))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[10, 19, 1, 26]"
+   },
+   {
+    "id": "b",
+    "text": "[19, 1, 26, 22]"
+   },
+   {
+    "id": "c",
+    "text": "[22, 10, 19, 1]"
+   },
+   {
+    "id": "d",
+    "text": "[26, 22, 10, 19]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "rotate(n) with n > 0 moves items from the right end to the left; n < 0 goes the other way. rotate(1) turns [22, 10, 19, 1, 26] into [26, 22, 10, 19, 1], and then popleft() removes from the left: [22, 10, 19, 1]. Both ends are O(1) in a deque."
+ },
+ {
+  "id": "gen-py2-sort-stable-8414109d",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "scores = [('eva', 60), ('gita', 80), ('hari', 90), ('chen', 90), ('asha', 90)]\nbest = sorted(scores, key=lambda p: p[1], reverse=True)\nprint([name for name, s in best])",
+  "options": [
+   {
+    "id": "a",
+    "text": "['asha', 'chen', 'hari', 'gita', 'eva']"
+   },
+   {
+    "id": "b",
+    "text": "['hari', 'chen', 'asha', 'gita', 'eva']"
+   },
+   {
+    "id": "c",
+    "text": "['eva', 'gita', 'hari', 'chen', 'asha']"
+   },
+   {
+    "id": "d",
+    "text": "['asha', 'chen', 'eva', 'gita', 'hari']"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "reverse=True sorts by score from high to low but keeps the sort stable: names with equal scores stay in their original order. Reversing an ascending sort would flip those ties, which is the trap answer."
+ },
+ {
+  "id": "gen-py2-two-pointer-code-3036ebbb",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [27, 18, 24, 29, 4, 7, 26]\ni, j = 0, len(a) - 1\nwhile i < j:\n    a[i], a[j] = a[j], a[i]\n    i += 2\n    j -= 1\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[26, 18, 24, 29, 4, 7, 27]"
+   },
+   {
+    "id": "b",
+    "text": "[26, 7, 4, 29, 24, 18, 27]"
+   },
+   {
+    "id": "c",
+    "text": "[27, 18, 24, 29, 4, 7, 26]"
+   },
+   {
+    "id": "d",
+    "text": "[26, 18, 7, 29, 4, 24, 27]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "i moves 2 steps while j moves 1, so the pointers meet early and the swaps don't line up with a full reversal: [26, 18, 7, 29, 4, 24, 27]."
+ },
+ {
+  "id": "gen-py2-counter-0817e311",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import Counter\nc = Counter(\"assessment\")\nprint(c.most_common(1)[0])",
+  "options": [
+   {
+    "id": "a",
+    "text": "('e', 2)"
+   },
+   {
+    "id": "b",
+    "text": "[('s', 4)]"
+   },
+   {
+    "id": "c",
+    "text": "('s', 4)"
+   },
+   {
+    "id": "d",
+    "text": "('s', 5)"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Counter counts each character; most_common(1) returns a list with the single most frequent (item, count) pair, and [0] takes that tuple: ('s', 4)."
+ },
+ {
+  "id": "gen-py2-mutable-default-15241caf",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nadd(2, [])\nadd(3)\nprint(add(4))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[4]"
+   },
+   {
+    "id": "b",
+    "text": "[3, 4]"
+   },
+   {
+    "id": "c",
+    "text": "[2, 3, 4]"
+   },
+   {
+    "id": "d",
+    "text": "[3]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A default value is created once, when def runs, so every call that omits items shares one list. Calls that pass their own [] don't touch it. The shared list ends as [3, 4]. Use items=None and create the list inside instead."
+ },
+ {
+  "id": "gen-py2-grid-alias-e85ab90a",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "grid = [[0] * 3] * 2\ngrid[1][1] = 5\nprint(grid[1])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[0, 5, 0]"
+   },
+   {
+    "id": "b",
+    "text": "[5, 5, 5]"
+   },
+   {
+    "id": "c",
+    "text": "[0, 0, 0]"
+   },
+   {
+    "id": "d",
+    "text": "[0, 0]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "[[0] * 3] * 2 repeats a reference to one inner list 2 times, so every row is the same list. Changing grid[1][1] shows up in grid[1] too: [0, 5, 0]."
+ },
+ {
+  "id": "gen-py2-heapq-c4cca3f5",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "import heapq\nprint(heapq.nsmallest(3, [14, 4, 24, 36, 34, 8, 20]))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[14, 4, 24]"
+   },
+   {
+    "id": "b",
+    "text": "[4, 8, 14, 20]"
+   },
+   {
+    "id": "c",
+    "text": "[36, 34, 24]"
+   },
+   {
+    "id": "d",
+    "text": "[4, 8, 14]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "nsmallest(3, …) returns the 3 smallest values in ascending order: [4, 8, 14]. For small k it uses a heap, O(n log k)."
+ },
+ {
+  "id": "gen-py2-bisect-74904dec",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from bisect import bisect_left, bisect_right\na = [5, 6, 6, 13, 16, 18, 20]\nprint(bisect_left(a, 13), bisect_right(a, 13))",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 3"
+   },
+   {
+    "id": "b",
+    "text": "4 5"
+   },
+   {
+    "id": "c",
+    "text": "4 3"
+   },
+   {
+    "id": "d",
+    "text": "3 4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "bisect_left gives the first index where 13 could go (before any equal values): 3. bisect_right gives the index after the last equal value: 4. Their difference, 1, is how many times 13 appears. Both are binary searches, O(log n)."
+ },
+ {
+  "id": "gen-py2-deque-rotate-034462e1",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\nd = deque([12, 19, 26, 27, 23])\nd.rotate(2)\nd.popleft()\nprint(list(d))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[26, 19, 12, 23]"
+   },
+   {
+    "id": "b",
+    "text": "[23, 12, 19, 26]"
+   },
+   {
+    "id": "c",
+    "text": "[19, 26, 27, 23]"
+   },
+   {
+    "id": "d",
+    "text": "[27, 23, 12, 19]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "rotate(n) with n > 0 moves items from the right end to the left; n < 0 goes the other way. rotate(2) turns [12, 19, 26, 27, 23] into [27, 23, 12, 19, 26], and then popleft() removes from the left: [23, 12, 19, 26]. Both ends are O(1) in a deque."
+ },
+ {
+  "id": "gen-py2-sort-stable-923c075a",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "scores = [('eva', 70), ('asha', 90), ('dev', 80), ('ben', 80), ('hari', 60)]\nbest = sorted(scores, key=lambda p: p[1], reverse=True)\nprint([name for name, s in best])",
+  "options": [
+   {
+    "id": "a",
+    "text": "['asha', 'dev', 'ben', 'eva', 'hari']"
+   },
+   {
+    "id": "b",
+    "text": "['eva', 'asha', 'dev', 'ben', 'hari']"
+   },
+   {
+    "id": "c",
+    "text": "['asha', 'ben', 'dev', 'eva', 'hari']"
+   },
+   {
+    "id": "d",
+    "text": "['hari', 'eva', 'dev', 'ben', 'asha']"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "reverse=True sorts by score from high to low but keeps the sort stable: names with equal scores stay in their original order. Reversing an ascending sort would flip those ties, which is the trap answer."
+ },
+ {
+  "id": "gen-py2-two-pointer-code-8b65b178",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [28, 2, 3, 26, 11, 14]\ni, j = 0, len(a) - 1\nwhile i < j:\n    a[i], a[j] = a[j], a[i]\n    i += 2\n    j -= 1\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[14, 11, 26, 3, 2, 28]"
+   },
+   {
+    "id": "b",
+    "text": "[14, 2, 3, 26, 11, 28]"
+   },
+   {
+    "id": "c",
+    "text": "[14, 2, 11, 26, 3, 28]"
+   },
+   {
+    "id": "d",
+    "text": "[28, 2, 3, 26, 11, 14]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "i moves 2 steps while j moves 1, so the pointers meet early and the swaps don't line up with a full reversal: [14, 2, 11, 26, 3, 28]."
+ },
+ {
+  "id": "gen-py2-counter-215e18a3",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import Counter\nc = Counter(\"referee\")\nprint(c[\"e\"], c[\"x\"])",
+  "options": [
+   {
+    "id": "a",
+    "text": "KeyError"
+   },
+   {
+    "id": "b",
+    "text": "5 0"
+   },
+   {
+    "id": "c",
+    "text": "4 0"
+   },
+   {
+    "id": "d",
+    "text": "4 None"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "\"e\" appears 4 time(s). A Counter returns 0 for a missing key instead of raising KeyError, which makes counting code simpler."
+ },
+ {
+  "id": "gen-py2-mutable-default-04354109",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nadd(8)\nadd(7)\nadd(5)\nprint(add(2))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[8, 7, 5]"
+   },
+   {
+    "id": "b",
+    "text": "[2]"
+   },
+   {
+    "id": "c",
+    "text": "[8, 7, 5, 2]"
+   },
+   {
+    "id": "d",
+    "text": "[2, 5, 7, 8]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A default value is created once, when def runs, so every call that omits items shares one list. Calls that pass their own [] don't touch it. The shared list ends as [8, 7, 5, 2]. Use items=None and create the list inside instead."
+ },
+ {
+  "id": "gen-py2-grid-alias-c2486199",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "grid = [[0] * 4] * 4\ngrid[0][2] = 1\nprint(sum(map(sum, grid)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "16"
+   },
+   {
+    "id": "c",
+    "text": "0"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "All 4 rows are the same inner list, so the one write appears in every row: 4 × 1 = 4. Build grids with a comprehension instead."
+ },
+ {
+  "id": "gen-py2-heapq-eeaec100",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "import heapq\nh = []\nfor x in [27, 40, 26, 20, 45]:\n    heapq.heappush(h, -x)\nprint(-heapq.heappop(h), -heapq.heappop(h))",
+  "options": [
+   {
+    "id": "a",
+    "text": "45 40"
+   },
+   {
+    "id": "b",
+    "text": "27 40"
+   },
+   {
+    "id": "c",
+    "text": "20 26"
+   },
+   {
+    "id": "d",
+    "text": "-45 -40"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "heapq only has a min-heap, so pushing −x makes the largest x come out first. Negating again gives 45 and then 40."
+ },
+ {
+  "id": "gen-py2-bisect-65af77e4",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from bisect import bisect_left, bisect_right\na = [1, 2, 3, 10, 15, 15, 19, 20]\nprint(bisect_left(a, 15), bisect_right(a, 15))",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 4"
+   },
+   {
+    "id": "b",
+    "text": "5 7"
+   },
+   {
+    "id": "c",
+    "text": "4 5"
+   },
+   {
+    "id": "d",
+    "text": "4 6"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "bisect_left gives the first index where 15 could go (before any equal values): 4. bisect_right gives the index after the last equal value: 6. Their difference, 2, is how many times 15 appears. Both are binary searches, O(log n)."
+ },
+ {
+  "id": "gen-py2-deque-rotate-e3bbe8f2",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\nd = deque([5, 30, 1, 29, 15])\nd.rotate(2)\nprint(list(d))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[1, 30, 5, 15, 29]"
+   },
+   {
+    "id": "b",
+    "text": "[29, 15, 5, 30, 1]"
+   },
+   {
+    "id": "c",
+    "text": "[1, 29, 15, 5, 30]"
+   },
+   {
+    "id": "d",
+    "text": "[5, 30, 1, 29, 15]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "rotate(n) with n > 0 moves items from the right end to the left; n < 0 goes the other way. rotate(2) turns [5, 30, 1, 29, 15] into [29, 15, 5, 30, 1]: [29, 15, 5, 30, 1]. Both ends are O(1) in a deque."
+ },
+ {
+  "id": "gen-py2-sort-stable-9cf8bf40",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "scores = [('asha', 90), ('farah', 60), ('gita', 60), ('hari', 80), ('dev', 80)]\nbest = sorted(scores, key=lambda p: p[1], reverse=True)\nprint([name for name, s in best])",
+  "options": [
+   {
+    "id": "a",
+    "text": "['asha', 'dev', 'farah', 'gita', 'hari']"
+   },
+   {
+    "id": "b",
+    "text": "['asha', 'dev', 'hari', 'gita', 'farah']"
+   },
+   {
+    "id": "c",
+    "text": "['farah', 'gita', 'hari', 'dev', 'asha']"
+   },
+   {
+    "id": "d",
+    "text": "['asha', 'hari', 'dev', 'farah', 'gita']"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "reverse=True sorts by score from high to low but keeps the sort stable: names with equal scores stay in their original order. Reversing an ascending sort would flip those ties, which is the trap answer."
+ },
+ {
+  "id": "gen-py2-two-pointer-code-b2195589",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [15, 14, 10, 8, 19, 1, 22]\ni, j = 0, len(a) - 1\nwhile i < j:\n    a[i], a[j] = a[j], a[i]\n    i += 1\n    j -= 1\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[22, 14, 10, 8, 19, 1, 15]"
+   },
+   {
+    "id": "b",
+    "text": "[1, 8, 10, 14, 15, 19, 22]"
+   },
+   {
+    "id": "c",
+    "text": "[22, 1, 19, 8, 10, 14, 15]"
+   },
+   {
+    "id": "d",
+    "text": "[15, 14, 10, 8, 19, 1, 22]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "i walks in from the left and j from the right, swapping as they go until they meet: that reverses the list in place, [22, 1, 19, 8, 10, 14, 15]."
+ },
+ {
+  "id": "gen-py2-mutable-default-aedfb2a2",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nadd(4)\nadd(3)\nprint(add(8))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[4, 3, 8]"
+   },
+   {
+    "id": "b",
+    "text": "[8, 3, 4]"
+   },
+   {
+    "id": "c",
+    "text": "[4, 3]"
+   },
+   {
+    "id": "d",
+    "text": "[8]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A default value is created once, when def runs, so every call that omits items shares one list. Calls that pass their own [] don't touch it. The shared list ends as [4, 3, 8]. Use items=None and create the list inside instead."
+ },
+ {
+  "id": "gen-py2-grid-alias-8e40d538",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "grid = [[0] * 3] * 2\ngrid[1][1] = 1\nprint(sum(map(sum, grid)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "All 2 rows are the same inner list, so the one write appears in every row: 2 × 1 = 2. Build grids with a comprehension instead."
+ },
+ {
+  "id": "gen-py2-heapq-85acf455",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "import heapq\nh = []\nfor x in [11, 47, 40, 37, 19, 1]:\n    heapq.heappush(h, -x)\nprint(-heapq.heappop(h), -heapq.heappop(h))",
+  "options": [
+   {
+    "id": "a",
+    "text": "11 47"
+   },
+   {
+    "id": "b",
+    "text": "47 40"
+   },
+   {
+    "id": "c",
+    "text": "1 11"
+   },
+   {
+    "id": "d",
+    "text": "-47 -40"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "heapq only has a min-heap, so pushing −x makes the largest x come out first. Negating again gives 47 and then 40."
+ },
+ {
+  "id": "gen-py2-bisect-a956e872",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from bisect import bisect_left, bisect_right\na = [2, 2, 4, 4, 4, 13, 13, 20]\nprint(bisect_left(a, 2), bisect_right(a, 2))",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 0"
+   },
+   {
+    "id": "b",
+    "text": "1 3"
+   },
+   {
+    "id": "c",
+    "text": "0 2"
+   },
+   {
+    "id": "d",
+    "text": "0 1"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "bisect_left gives the first index where 2 could go (before any equal values): 0. bisect_right gives the index after the last equal value: 2. Their difference, 2, is how many times 2 appears. Both are binary searches, O(log n)."
+ },
+ {
+  "id": "gen-py2-deque-rotate-db255a09",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\nd = deque([20, 25, 16, 4, 26])\nd.rotate(2)\nd.appendleft(49)\nprint(list(d))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[49, 20, 25, 16, 4, 26]"
+   },
+   {
+    "id": "b",
+    "text": "[49, 4, 26, 20, 25, 16]"
+   },
+   {
+    "id": "c",
+    "text": "[16, 25, 20, 26, 4, 49]"
+   },
+   {
+    "id": "d",
+    "text": "[49, 16, 4, 26, 20, 25]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "rotate(n) with n > 0 moves items from the right end to the left; n < 0 goes the other way. rotate(2) turns [20, 25, 16, 4, 26] into [4, 26, 20, 25, 16], and then appendleft(49) adds at the front: [49, 4, 26, 20, 25, 16]. Both ends are O(1) in a deque."
+ },
+ {
+  "id": "gen-py2-sort-stable-1b93b1df",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "scores = [('ben', 90), ('chen', 70), ('gita', 80), ('asha', 60), ('eva', 90)]\nbest = sorted(scores, key=lambda p: p[1], reverse=True)\nprint([name for name, s in best])",
+  "options": [
+   {
+    "id": "a",
+    "text": "['asha', 'ben', 'chen', 'eva', 'gita']"
+   },
+   {
+    "id": "b",
+    "text": "['ben', 'eva', 'gita', 'chen', 'asha']"
+   },
+   {
+    "id": "c",
+    "text": "['asha', 'chen', 'gita', 'ben', 'eva']"
+   },
+   {
+    "id": "d",
+    "text": "['eva', 'ben', 'gita', 'chen', 'asha']"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "reverse=True sorts by score from high to low but keeps the sort stable: names with equal scores stay in their original order. Reversing an ascending sort would flip those ties, which is the trap answer."
+ },
+ {
+  "id": "gen-py2-two-pointer-code-6a257528",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [12, 20, 10, 1, 4, 13, 23]\ni, j = 0, len(a) - 1\nwhile i < j:\n    a[i], a[j] = a[j], a[i]\n    i += 2\n    j -= 1\nprint(a)",
+  "options": [
+   {
+    "id": "a",
+    "text": "[23, 20, 13, 1, 4, 10, 12]"
+   },
+   {
+    "id": "b",
+    "text": "[23, 20, 10, 1, 4, 13, 12]"
+   },
+   {
+    "id": "c",
+    "text": "[23, 13, 4, 1, 10, 20, 12]"
+   },
+   {
+    "id": "d",
+    "text": "[12, 20, 10, 1, 4, 13, 23]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "i moves 2 steps while j moves 1, so the pointers meet early and the swaps don't line up with a full reversal: [23, 20, 13, 1, 4, 10, 12]."
+ },
+ {
+  "id": "gen-py2-memo-calls-82eceb45",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from functools import lru_cache\n\ncalls = 0\n\n@lru_cache(maxsize=None)\ndef paths(r, c):\n    global calls\n    calls += 1\n    if r == 0 or c == 0:\n        return 1\n    return paths(r - 1, c) + paths(r, c - 1)\n\nprint(paths(4, 4), calls)",
+  "options": [
+   {
+    "id": "a",
+    "text": "16 24"
+   },
+   {
+    "id": "b",
+    "text": "70 25"
+   },
+   {
+    "id": "c",
+    "text": "70 24"
+   },
+   {
+    "id": "d",
+    "text": "70 16"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "paths(r, c) counts grid routes moving only up or left: C(8, 4) = 70. With the cache each (r, c) state runs once; 24 different states are reached (every one in the 5 × 5 grid except (0, 0), which no call needs)."
+ },
+ {
+  "id": "gen-py2-dp-list-41d35838",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 10\ndp = [0] * (n + 1)\ndp[0] = 1\nfor i in range(1, n + 1):\n    for s in (2, 3):\n        if i >= s:\n            dp[i] += dp[i - s]\nprint(dp[n])",
+  "options": [
+   {
+    "id": "a",
+    "text": "12"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "dp[i] counts the ordered ways to climb i stairs with steps of 2 or 3: dp[i] is the sum of dp[i − s]. The table is [1, 0, 1, 1, 1, 2, 2, 3, 4, 5, 7], so dp[10] = 7."
+ },
+ {
+  "id": "gen-py2-bfs-dist-eb229aaa",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\ng = {'A': ['B', 'C', 'E'], 'B': ['A'], 'C': ['A', 'D', 'F'], 'D': ['C', 'F'], 'E': ['A', 'F'], 'F': ['C', 'D', 'E']}\ndist = {'A': 0}\nq = deque(['A'])\nwhile q:\n    u = q.popleft()\n    for v in g[u]:\n        if v not in dist:\n            dist[v] = dist[u] + 1\n            q.append(v)\nprint(dist)",
+  "options": [
+   {
+    "id": "a",
+    "text": "{'A': 0, 'B': 2, 'C': 2, 'E': 2, 'D': 3, 'F': 3}"
+   },
+   {
+    "id": "b",
+    "text": "{'A': 0, 'B': 1, 'C': 1, 'E': 1, 'D': 2, 'F': 2}"
+   },
+   {
+    "id": "c",
+    "text": "{'A': 0, 'B': 1, 'C': 1, 'D': 2, 'E': 1, 'F': 2}"
+   },
+   {
+    "id": "d",
+    "text": "{'A': 0, 'B': 1, 'C': 1, 'D': 2, 'F': 3, 'E': 4}"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "BFS gives every node its distance in edges from A. Dicts keep insertion order, so the keys print in the order BFS discovered them, not alphabetically: {'A': 0, 'B': 1, 'C': 1, 'E': 1, 'D': 2, 'F': 2}."
+ },
+ {
+  "id": "gen-py2-iterators-c1e3b4c6",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [1, 4, 7, 2]\nm = map(str, a)\nprint(len(list(m)), len(list(m)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 0"
+   },
+   {
+    "id": "b",
+    "text": "0 4"
+   },
+   {
+    "id": "c",
+    "text": "4 None"
+   },
+   {
+    "id": "d",
+    "text": "4 4"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "map returns a lazy iterator. The first list() drains it (4 items), so the second list() is empty."
+ },
+ {
+  "id": "gen-py2-late-binding-bfee0c15",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "fs = [lambda: i * 2 for i in range(4)]\nprint([f() for f in fs])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[2, 4, 6, 8]"
+   },
+   {
+    "id": "b",
+    "text": "[6, 6, 6, 6]"
+   },
+   {
+    "id": "c",
+    "text": "[0, 2, 4, 6]"
+   },
+   {
+    "id": "d",
+    "text": "[8, 8, 8, 8]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A lambda looks up i when it is called, not when it is made. By then the loop has finished with i = 3, so every function returns 6. Write lambda i=i: … to capture the current value."
+ },
+ {
+  "id": "gen-py2-memo-calls-7bc6d685",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from functools import lru_cache\n\ncalls = 0\n\n@lru_cache(maxsize=None)\ndef paths(r, c):\n    global calls\n    calls += 1\n    if r == 0 or c == 0:\n        return 1\n    return paths(r - 1, c) + paths(r, c - 1)\n\nprint(paths(2, 4), calls)",
+  "options": [
+   {
+    "id": "a",
+    "text": "15 8"
+   },
+   {
+    "id": "b",
+    "text": "8 14"
+   },
+   {
+    "id": "c",
+    "text": "15 14"
+   },
+   {
+    "id": "d",
+    "text": "15 15"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "paths(r, c) counts grid routes moving only up or left: C(6, 2) = 15. With the cache each (r, c) state runs once; 14 different states are reached (every one in the 3 × 5 grid except (0, 0), which no call needs)."
+ },
+ {
+  "id": "gen-py2-dp-list-625787ed",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 5\ndp = [0] * (n + 1)\ndp[0] = 1\nfor i in range(1, n + 1):\n    for s in (1, 2, 3):\n        if i >= s:\n            dp[i] += dp[i - s]\nprint(dp[n])",
+  "options": [
+   {
+    "id": "a",
+    "text": "13"
+   },
+   {
+    "id": "b",
+    "text": "20"
+   },
+   {
+    "id": "c",
+    "text": "12"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "dp[i] counts the ordered ways to climb i stairs with steps of 1 or 2 or 3: dp[i] is the sum of dp[i − s]. The table is [1, 1, 2, 4, 7, 13], so dp[5] = 13."
+ },
+ {
+  "id": "gen-py2-bfs-dist-bb088827",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\ng = {'A': ['B', 'C', 'E', 'F'], 'B': ['A', 'D', 'F'], 'C': ['A', 'E'], 'D': ['B'], 'E': ['A', 'C'], 'F': ['A', 'B']}\ndist = {'A': 0}\nq = deque(['A'])\nwhile q:\n    u = q.popleft()\n    for v in g[u]:\n        if v not in dist:\n            dist[v] = dist[u] + 1\n            q.append(v)\nprint(dist)",
+  "options": [
+   {
+    "id": "a",
+    "text": "{'A': 0, 'B': 1, 'D': 2, 'F': 2, 'C': 1, 'E': 2}"
+   },
+   {
+    "id": "b",
+    "text": "{'A': 0, 'B': 2, 'C': 2, 'E': 2, 'F': 2, 'D': 3}"
+   },
+   {
+    "id": "c",
+    "text": "{'A': 0, 'B': 1, 'C': 1, 'D': 2, 'E': 1, 'F': 1}"
+   },
+   {
+    "id": "d",
+    "text": "{'A': 0, 'B': 1, 'C': 1, 'E': 1, 'F': 1, 'D': 2}"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "BFS gives every node its distance in edges from A. Dicts keep insertion order, so the keys print in the order BFS discovered them, not alphabetically: {'A': 0, 'B': 1, 'C': 1, 'E': 1, 'F': 1, 'D': 2}."
+ },
+ {
+  "id": "gen-py2-iterators-7b2c90c9",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [9, 3, 7, 4, 8, 5, 2]\ng = (x * x for x in a)\nprint(sum(g), sum(g))",
+  "options": [
+   {
+    "id": "a",
+    "text": "248 248"
+   },
+   {
+    "id": "b",
+    "text": "38 0"
+   },
+   {
+    "id": "c",
+    "text": "248 496"
+   },
+   {
+    "id": "d",
+    "text": "248 0"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A generator can be consumed only once. The first sum uses up every value (248); the second finds it empty and returns 0. Use a list if you need to read it twice."
+ },
+ {
+  "id": "gen-py2-late-binding-96681ea3",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "fs = [lambda i=i: i * 9 for i in range(4)]\nprint([f() for f in fs])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[27, 27, 27, 27]"
+   },
+   {
+    "id": "b",
+    "text": "[9, 18, 27, 36]"
+   },
+   {
+    "id": "c",
+    "text": "[0, 9, 18, 27]"
+   },
+   {
+    "id": "d",
+    "text": "[36, 36, 36, 36]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "i=i makes each lambda store the value of i at the moment it is created, so they return [0, 9, 18, 27]."
+ },
+ {
+  "id": "gen-py2-memo-calls-7ec04d5b",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from functools import lru_cache\n\ncalls = 0\n\n@lru_cache(maxsize=None)\ndef paths(r, c):\n    global calls\n    calls += 1\n    if r == 0 or c == 0:\n        return 1\n    return paths(r - 1, c) + paths(r, c - 1)\n\nprint(paths(2, 2), calls)",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 8"
+   },
+   {
+    "id": "b",
+    "text": "6 9"
+   },
+   {
+    "id": "c",
+    "text": "6 8"
+   },
+   {
+    "id": "d",
+    "text": "6 4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "paths(r, c) counts grid routes moving only up or left: C(4, 2) = 6. With the cache each (r, c) state runs once; 8 different states are reached (every one in the 3 × 3 grid except (0, 0), which no call needs)."
+ },
+ {
+  "id": "gen-py2-dp-list-6be2af1c",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 9\ndp = [0] * (n + 1)\ndp[0] = 1\nfor i in range(1, n + 1):\n    for s in (2, 3):\n        if i >= s:\n            dp[i] += dp[i - s]\nprint(dp[n])",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "18"
+   },
+   {
+    "id": "c",
+    "text": "9"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "dp[i] counts the ordered ways to climb i stairs with steps of 2 or 3: dp[i] is the sum of dp[i − s]. The table is [1, 0, 1, 1, 1, 2, 2, 3, 4, 5], so dp[9] = 5."
+ },
+ {
+  "id": "gen-py2-bfs-dist-1a83f841",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\ng = {'A': ['B', 'D'], 'B': ['A', 'C'], 'C': ['B', 'D', 'F'], 'D': ['A', 'C', 'F'], 'E': ['F'], 'F': ['C', 'D', 'E']}\ndist = {'A': 0}\nq = deque(['A'])\nwhile q:\n    u = q.popleft()\n    for v in g[u]:\n        if v not in dist:\n            dist[v] = dist[u] + 1\n            q.append(v)\nprint(dist)",
+  "options": [
+   {
+    "id": "a",
+    "text": "{'A': 0, 'B': 1, 'C': 2, 'D': 3, 'F': 4, 'E': 5}"
+   },
+   {
+    "id": "b",
+    "text": "{'A': 0, 'B': 1, 'C': 2, 'D': 1, 'E': 3, 'F': 2}"
+   },
+   {
+    "id": "c",
+    "text": "{'A': 0, 'B': 2, 'D': 2, 'C': 3, 'F': 3, 'E': 4}"
+   },
+   {
+    "id": "d",
+    "text": "{'A': 0, 'B': 1, 'D': 1, 'C': 2, 'F': 2, 'E': 3}"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "BFS gives every node its distance in edges from A. Dicts keep insertion order, so the keys print in the order BFS discovered them, not alphabetically: {'A': 0, 'B': 1, 'D': 1, 'C': 2, 'F': 2, 'E': 3}."
+ },
+ {
+  "id": "gen-py2-iterators-e53b4ae9",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [5, 8, 1, 3]\nit = iter(a)\nprint(list(zip(it, it)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[(5, 8), (8, 1), (1, 3)]"
+   },
+   {
+    "id": "b",
+    "text": "[(5, 5), (8, 8), (1, 1), (3, 3)]"
+   },
+   {
+    "id": "c",
+    "text": "[(5, 8), (1, 3)]"
+   },
+   {
+    "id": "d",
+    "text": "[(5, 8)]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Both arguments are the same iterator, so zip takes one value for the first slot and the next value for the second: consecutive pairs."
+ },
+ {
+  "id": "gen-py2-late-binding-2cca601e",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "fs = [lambda: i * 3 for i in range(5)]\nprint([f() for f in fs])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[3, 6, 9, 12, 15]"
+   },
+   {
+    "id": "b",
+    "text": "[15, 15, 15, 15, 15]"
+   },
+   {
+    "id": "c",
+    "text": "[0, 3, 6, 9, 12]"
+   },
+   {
+    "id": "d",
+    "text": "[12, 12, 12, 12, 12]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A lambda looks up i when it is called, not when it is made. By then the loop has finished with i = 4, so every function returns 12. Write lambda i=i: … to capture the current value."
+ },
+ {
+  "id": "gen-py2-memo-calls-cda33fbe",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from functools import lru_cache\n\ncalls = 0\n\n@lru_cache(maxsize=None)\ndef f(n):\n    global calls\n    calls += 1\n    if n < 2:\n        return n\n    return f(n - 1) + f(n - 2)\n\nprint(f(25), calls)",
+  "options": [
+   {
+    "id": "a",
+    "text": "75025 25"
+   },
+   {
+    "id": "b",
+    "text": "75025 50"
+   },
+   {
+    "id": "c",
+    "text": "46368 26"
+   },
+   {
+    "id": "d",
+    "text": "75025 26"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "lru_cache stores each result, so the body runs once per distinct n from 25 down to 0: 26 calls. f(25) = 75025. Without the cache it would be exponential."
+ },
+ {
+  "id": "gen-py2-dp-list-99c4c426",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 6\ndp = [0] * (n + 1)\ndp[0] = 1\nfor i in range(1, n + 1):\n    for s in (1, 2):\n        if i >= s:\n            dp[i] += dp[i - s]\nprint(dp[n])",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "21"
+   },
+   {
+    "id": "c",
+    "text": "13"
+   },
+   {
+    "id": "d",
+    "text": "12"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "dp[i] counts the ordered ways to climb i stairs with steps of 1 or 2: dp[i] is the sum of dp[i − s]. The table is [1, 1, 2, 3, 5, 8, 13], so dp[6] = 13."
+ },
+ {
+  "id": "gen-py2-bfs-dist-0b50e383",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\ng = {'A': ['D', 'E'], 'B': ['C', 'D', 'E'], 'C': ['B'], 'D': ['A', 'B', 'E'], 'E': ['A', 'B', 'D']}\ndist = {'A': 0}\nq = deque(['A'])\nwhile q:\n    u = q.popleft()\n    for v in g[u]:\n        if v not in dist:\n            dist[v] = dist[u] + 1\n            q.append(v)\nprint(dist)",
+  "options": [
+   {
+    "id": "a",
+    "text": "{'A': 0, 'D': 2, 'E': 2, 'B': 3, 'C': 4}"
+   },
+   {
+    "id": "b",
+    "text": "{'A': 0, 'D': 1, 'E': 1, 'B': 2, 'C': 3}"
+   },
+   {
+    "id": "c",
+    "text": "{'A': 0, 'D': 1, 'B': 2, 'C': 3, 'E': 3}"
+   },
+   {
+    "id": "d",
+    "text": "{'A': 0, 'B': 2, 'C': 3, 'D': 1, 'E': 1}"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "BFS gives every node its distance in edges from A. Dicts keep insertion order, so the keys print in the order BFS discovered them, not alphabetically: {'A': 0, 'D': 1, 'E': 1, 'B': 2, 'C': 3}."
+ },
+ {
+  "id": "gen-py2-iterators-4063ebb0",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [5, 1, 6, 3]\nm = map(str, a)\nprint(len(list(m)), len(list(m)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 0"
+   },
+   {
+    "id": "b",
+    "text": "4 None"
+   },
+   {
+    "id": "c",
+    "text": "0 4"
+   },
+   {
+    "id": "d",
+    "text": "4 4"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "map returns a lazy iterator. The first list() drains it (4 items), so the second list() is empty."
+ },
+ {
+  "id": "gen-py2-late-binding-6df01354",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "fs = [lambda i=i: i * 3 for i in range(4)]\nprint([f() for f in fs])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[0, 3, 6, 9]"
+   },
+   {
+    "id": "b",
+    "text": "[9, 9, 9, 9]"
+   },
+   {
+    "id": "c",
+    "text": "[12, 12, 12, 12]"
+   },
+   {
+    "id": "d",
+    "text": "[3, 6, 9, 12]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "i=i makes each lambda store the value of i at the moment it is created, so they return [0, 3, 6, 9]."
+ },
+ {
+  "id": "gen-py2-memo-calls-35ed4ce9",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from functools import lru_cache\n\ncalls = 0\n\n@lru_cache(maxsize=None)\ndef f(n):\n    global calls\n    calls += 1\n    if n < 2:\n        return n\n    return f(n - 1) + f(n - 2)\n\nprint(f(10), calls)",
+  "options": [
+   {
+    "id": "a",
+    "text": "55 10"
+   },
+   {
+    "id": "b",
+    "text": "55 11"
+   },
+   {
+    "id": "c",
+    "text": "34 11"
+   },
+   {
+    "id": "d",
+    "text": "55 177"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "lru_cache stores each result, so the body runs once per distinct n from 10 down to 0: 11 calls. f(10) = 55. Without the cache it would be exponential."
+ },
+ {
+  "id": "gen-py2-dp-list-80ccb3c8",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 10\ndp = [0] * (n + 1)\ndp[0] = 1\nfor i in range(1, n + 1):\n    for s in (1, 4):\n        if i >= s:\n            dp[i] += dp[i - s]\nprint(dp[n])",
+  "options": [
+   {
+    "id": "a",
+    "text": "13"
+   },
+   {
+    "id": "b",
+    "text": "14"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "24"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "dp[i] counts the ordered ways to climb i stairs with steps of 1 or 4: dp[i] is the sum of dp[i − s]. The table is [1, 1, 1, 1, 2, 3, 4, 5, 7, 10, 14], so dp[10] = 14."
+ },
+ {
+  "id": "gen-py2-bfs-dist-856387fd",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\ng = {'A': ['C', 'F'], 'B': ['D', 'E'], 'C': ['A', 'D', 'E', 'F'], 'D': ['B', 'C'], 'E': ['B', 'C'], 'F': ['A', 'C']}\ndist = {'A': 0}\nq = deque(['A'])\nwhile q:\n    u = q.popleft()\n    for v in g[u]:\n        if v not in dist:\n            dist[v] = dist[u] + 1\n            q.append(v)\nprint(dist)",
+  "options": [
+   {
+    "id": "a",
+    "text": "{'A': 0, 'B': 3, 'C': 1, 'D': 2, 'E': 2, 'F': 1}"
+   },
+   {
+    "id": "b",
+    "text": "{'A': 0, 'C': 2, 'F': 2, 'D': 3, 'E': 3, 'B': 4}"
+   },
+   {
+    "id": "c",
+    "text": "{'A': 0, 'C': 1, 'F': 1, 'D': 2, 'E': 2, 'B': 3}"
+   },
+   {
+    "id": "d",
+    "text": "{'A': 0, 'C': 1, 'D': 2, 'B': 3, 'E': 4, 'F': 2}"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "BFS gives every node its distance in edges from A. Dicts keep insertion order, so the keys print in the order BFS discovered them, not alphabetically: {'A': 0, 'C': 1, 'F': 1, 'D': 2, 'E': 2, 'B': 3}."
+ },
+ {
+  "id": "gen-py2-iterators-c48e5a5a",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [1, 3, 5, 9, 8, 2]\nit = iter(a)\nprint(list(zip(it, it)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[(1, 3), (5, 9), (8, 2)]"
+   },
+   {
+    "id": "b",
+    "text": "[(1, 3), (3, 5), (5, 9), (9, 8), (8, 2)]"
+   },
+   {
+    "id": "c",
+    "text": "[(1, 3), (5, 9)]"
+   },
+   {
+    "id": "d",
+    "text": "[(1, 1), (3, 3), (5, 5), (9, 9), (8, 8), (2, 2)]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Both arguments are the same iterator, so zip takes one value for the first slot and the next value for the second: consecutive pairs."
+ },
+ {
+  "id": "gen-py2-late-binding-65a4ca46",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "fs = [lambda: i * 9 for i in range(4)]\nprint([f() for f in fs])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[36, 36, 36, 36]"
+   },
+   {
+    "id": "b",
+    "text": "[27, 27, 27, 27]"
+   },
+   {
+    "id": "c",
+    "text": "[0, 9, 18, 27]"
+   },
+   {
+    "id": "d",
+    "text": "[9, 18, 27, 36]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A lambda looks up i when it is called, not when it is made. By then the loop has finished with i = 3, so every function returns 27. Write lambda i=i: … to capture the current value."
+ },
+ {
+  "id": "gen-py2-memo-calls-ad5ba88b",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from functools import lru_cache\n\ncalls = 0\n\n@lru_cache(maxsize=None)\ndef paths(r, c):\n    global calls\n    calls += 1\n    if r == 0 or c == 0:\n        return 1\n    return paths(r - 1, c) + paths(r, c - 1)\n\nprint(paths(4, 2), calls)",
+  "options": [
+   {
+    "id": "a",
+    "text": "15 14"
+   },
+   {
+    "id": "b",
+    "text": "15 8"
+   },
+   {
+    "id": "c",
+    "text": "15 15"
+   },
+   {
+    "id": "d",
+    "text": "8 14"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "paths(r, c) counts grid routes moving only up or left: C(6, 4) = 15. With the cache each (r, c) state runs once; 14 different states are reached (every one in the 5 × 3 grid except (0, 0), which no call needs)."
+ },
+ {
+  "id": "gen-py2-dp-list-37b6c89f",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 7\ndp = [0] * (n + 1)\ndp[0] = 1\nfor i in range(1, n + 1):\n    for s in (1, 4):\n        if i >= s:\n            dp[i] += dp[i - s]\nprint(dp[n])",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "14"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "dp[i] counts the ordered ways to climb i stairs with steps of 1 or 4: dp[i] is the sum of dp[i − s]. The table is [1, 1, 1, 1, 2, 3, 4, 5], so dp[7] = 5."
+ },
+ {
+  "id": "gen-py2-bfs-dist-2599a57e",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\ng = {'A': ['D', 'E', 'F'], 'B': ['E', 'F'], 'C': ['F'], 'D': ['A', 'E'], 'E': ['A', 'B', 'D'], 'F': ['A', 'B', 'C']}\ndist = {'A': 0}\nq = deque(['A'])\nwhile q:\n    u = q.popleft()\n    for v in g[u]:\n        if v not in dist:\n            dist[v] = dist[u] + 1\n            q.append(v)\nprint(dist)",
+  "options": [
+   {
+    "id": "a",
+    "text": "{'A': 0, 'B': 2, 'C': 2, 'D': 1, 'E': 1, 'F': 1}"
+   },
+   {
+    "id": "b",
+    "text": "{'A': 0, 'D': 1, 'E': 1, 'F': 1, 'B': 2, 'C': 2}"
+   },
+   {
+    "id": "c",
+    "text": "{'A': 0, 'D': 2, 'E': 2, 'F': 2, 'B': 3, 'C': 3}"
+   },
+   {
+    "id": "d",
+    "text": "{'A': 0, 'D': 1, 'E': 2, 'B': 3, 'F': 4, 'C': 5}"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "BFS gives every node its distance in edges from A. Dicts keep insertion order, so the keys print in the order BFS discovered them, not alphabetically: {'A': 0, 'D': 1, 'E': 1, 'F': 1, 'B': 2, 'C': 2}."
+ },
+ {
+  "id": "gen-py2-iterators-2b95f654",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [5, 9, 7, 6]\ng = (x * x for x in a)\nprint(sum(g), sum(g))",
+  "options": [
+   {
+    "id": "a",
+    "text": "191 382"
+   },
+   {
+    "id": "b",
+    "text": "191 191"
+   },
+   {
+    "id": "c",
+    "text": "27 0"
+   },
+   {
+    "id": "d",
+    "text": "191 0"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A generator can be consumed only once. The first sum uses up every value (191); the second finds it empty and returns 0. Use a list if you need to read it twice."
+ },
+ {
+  "id": "gen-py2-late-binding-e7fa7a67",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "fs = [lambda: i * 2 for i in range(3)]\nprint([f() for f in fs])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[6, 6, 6]"
+   },
+   {
+    "id": "b",
+    "text": "[4, 4, 4]"
+   },
+   {
+    "id": "c",
+    "text": "[2, 4, 6]"
+   },
+   {
+    "id": "d",
+    "text": "[0, 2, 4]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A lambda looks up i when it is called, not when it is made. By then the loop has finished with i = 2, so every function returns 4. Write lambda i=i: … to capture the current value."
+ },
+ {
+  "id": "gen-py2-memo-calls-827edca2",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from functools import lru_cache\n\ncalls = 0\n\n@lru_cache(maxsize=None)\ndef f(n):\n    global calls\n    calls += 1\n    if n < 2:\n        return n\n    return f(n - 1) + f(n - 2)\n\nprint(f(23), calls)",
+  "options": [
+   {
+    "id": "a",
+    "text": "28657 24"
+   },
+   {
+    "id": "b",
+    "text": "28657 23"
+   },
+   {
+    "id": "c",
+    "text": "28657 46"
+   },
+   {
+    "id": "d",
+    "text": "17711 24"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "lru_cache stores each result, so the body runs once per distinct n from 23 down to 0: 24 calls. f(23) = 28657. Without the cache it would be exponential."
+ },
+ {
+  "id": "gen-py2-dp-list-1b67cdda",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "n = 9\ndp = [0] * (n + 1)\ndp[0] = 1\nfor i in range(1, n + 1):\n    for s in (1, 3):\n        if i >= s:\n            dp[i] += dp[i - s]\nprint(dp[n])",
+  "options": [
+   {
+    "id": "a",
+    "text": "18"
+   },
+   {
+    "id": "b",
+    "text": "32"
+   },
+   {
+    "id": "c",
+    "text": "19"
+   },
+   {
+    "id": "d",
+    "text": "13"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "dp[i] counts the ordered ways to climb i stairs with steps of 1 or 3: dp[i] is the sum of dp[i − s]. The table is [1, 1, 1, 2, 3, 4, 6, 9, 13, 19], so dp[9] = 19."
+ },
+ {
+  "id": "gen-py2-bfs-dist-a1a60fb4",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "from collections import deque\ng = {'A': ['C', 'E'], 'B': ['D', 'E'], 'C': ['A', 'E'], 'D': ['B', 'E'], 'E': ['A', 'B', 'C', 'D']}\ndist = {'A': 0}\nq = deque(['A'])\nwhile q:\n    u = q.popleft()\n    for v in g[u]:\n        if v not in dist:\n            dist[v] = dist[u] + 1\n            q.append(v)\nprint(dist)",
+  "options": [
+   {
+    "id": "a",
+    "text": "{'A': 0, 'C': 2, 'E': 2, 'B': 3, 'D': 3}"
+   },
+   {
+    "id": "b",
+    "text": "{'A': 0, 'B': 2, 'C': 1, 'D': 2, 'E': 1}"
+   },
+   {
+    "id": "c",
+    "text": "{'A': 0, 'C': 1, 'E': 1, 'B': 2, 'D': 2}"
+   },
+   {
+    "id": "d",
+    "text": "{'A': 0, 'C': 1, 'E': 2, 'B': 3, 'D': 4}"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "BFS gives every node its distance in edges from A. Dicts keep insertion order, so the keys print in the order BFS discovered them, not alphabetically: {'A': 0, 'C': 1, 'E': 1, 'B': 2, 'D': 2}."
+ },
+ {
+  "id": "gen-py2-iterators-df0ecff4",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "a = [6, 4, 1, 8]\nit = iter(a)\nprint(list(zip(it, it)))",
+  "options": [
+   {
+    "id": "a",
+    "text": "[(6, 6), (4, 4), (1, 1), (8, 8)]"
+   },
+   {
+    "id": "b",
+    "text": "[(6, 4)]"
+   },
+   {
+    "id": "c",
+    "text": "[(6, 4), (4, 1), (1, 8)]"
+   },
+   {
+    "id": "d",
+    "text": "[(6, 4), (1, 8)]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Both arguments are the same iterator, so zip takes one value for the first slot and the next value for the second: consecutive pairs."
+ },
+ {
+  "id": "gen-py2-late-binding-713d9280",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "python-gotchas",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "python",
+  "codeBlock": "fs = [lambda: i * 5 for i in range(5)]\nprint([f() for f in fs])",
+  "options": [
+   {
+    "id": "a",
+    "text": "[25, 25, 25, 25, 25]"
+   },
+   {
+    "id": "b",
+    "text": "[20, 20, 20, 20, 20]"
+   },
+   {
+    "id": "c",
+    "text": "[5, 10, 15, 20, 25]"
+   },
+   {
+    "id": "d",
+    "text": "[0, 5, 10, 15, 20]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A lambda looks up i when it is called, not when it is made. By then the loop has finished with i = 4, so every function returns 20. Write lambda i=i: … to capture the current value."
  }
 ]
