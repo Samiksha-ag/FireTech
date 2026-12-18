@@ -1,28 +1,39 @@
-// In-memory stand-in for the `profiles` collection, with the same shape the
-// repository will have. Replaced by repos/profiles.js when Atlas is wired in.
-import { START_RATING, DEFAULT_CHARACTER_ID, rankProgress, levelProgress } from '@firetech/shared/constants';
+// Profiles of connected players, cached in memory so the match service can read
+// them synchronously. load() fills the cache from the user repository at the
+// socket handshake. Writes go two ways:
+//   - character choice: written through to the repository right away;
+//   - match results: applied here for the live view, and persisted by
+//     MatchPersistence.saveMatchSummary in the same transaction as the match.
+// One process owns all live state (PRD), so the cache can't go stale.
+import { DEFAULT_CHARACTER_ID, rankProgress, levelProgress } from '@firetech/shared/constants';
 import { levelForXp } from '../game/rating.js';
+import { NEW_PROFILE } from '../repos/memory.js';
 
-export class MemoryProfileStore {
+export class ProfileStore {
   #profiles = new Map();
+  #repo;
+  #log;
 
-  ensure({ uid, username }) {
-    if (!this.#profiles.has(uid)) {
-      this.#profiles.set(uid, {
-        uid,
-        username,
-        level: 1,
-        xp: 0,
-        coins: 0,
-        rating: START_RATING,
-        rankedMatches: 0,
-        matchesPlayed: 0,
-        wins: 0,
-        characterId: DEFAULT_CHARACTER_ID,
-        blocked: [],
-      });
-    }
-    return this.get(uid);
+  /** @param {{ repo?: import('../repos/memory.js').MemoryUserRepo | null, log?: object }} a */
+  constructor({ repo = null, log = null } = {}) {
+    this.#repo = repo;
+    this.#log = log;
+  }
+
+  /**
+   * Loads a player's stored profile into the cache. Registered players come from
+   * the repository; dev players (and anyone the repo doesn't know) start fresh.
+   */
+  async load(identity) {
+    if (this.#profiles.has(identity.uid)) return;
+    const stored = this.#repo && !identity.dev ? await this.#repo.findProfile(identity.uid) : null;
+    if (this.#profiles.has(identity.uid)) return; // another tab loaded it meanwhile
+    this.#profiles.set(identity.uid, fromStored(identity, stored));
+  }
+
+  ensure(identity) {
+    if (!this.#profiles.has(identity.uid)) this.#profiles.set(identity.uid, fromStored(identity, null));
+    return this.get(identity.uid);
   }
 
   get(uid) {
@@ -32,7 +43,11 @@ export class MemoryProfileStore {
 
   setCharacter(uid, characterId) {
     const p = this.#profiles.get(uid);
-    if (p) p.characterId = characterId;
+    if (!p || p.characterId === characterId) return;
+    p.characterId = characterId;
+    if (this.#repo && !p.dev) {
+      this.#repo.setCharacter(uid, characterId).catch((err) => this.#log?.error('could not save character', { uid, err }));
+    }
   }
 
   /** What the player sees about themselves. Never includes block lists or internal fields. */
@@ -71,4 +86,16 @@ export class MemoryProfileStore {
       }
     }
   }
+}
+
+function fromStored(identity, stored) {
+  const base = { ...structuredClone(NEW_PROFILE), ...(stored ?? {}) };
+  return {
+    ...base,
+    uid: identity.uid,
+    username: stored?.username ?? identity.username,
+    characterId: base.characterId ?? DEFAULT_CHARACTER_ID,
+    level: levelForXp(base.xp),
+    dev: Boolean(identity.dev),
+  };
 }

@@ -4,20 +4,26 @@ Real-time competitive battles on technical challenges. Design: *FireTech — Fea
 
 ## Status
 
-Phase 1: the pure core, the realtime layer and the first React client. A full match is playable in the browser against other tabs, scripted players and labelled bots. No database yet. Profiles and snapshots live in memory behind the interfaces the Atlas repositories will implement.
+Phase 1: the pure core, the realtime layer, the React client, accounts (email + password, permanent 9-digit gaming UID) and MongoDB Atlas storage. A full match is playable in the browser against other tabs, scripted players and labelled bots. Without `MONGODB_URI` everything runs in memory, behind the same interfaces.
 
 ```
 npm install          # links the workspaces
-npm test             # server (unit + integration over real sockets) and client reducer, ~3 s
-npm run dev          # server on :3000 with dev auth
+npm test             # server (unit + integration over real sockets) and client reducer, ~5 s
+npm run test:db --workspace server   # Mongo repositories against a real mongod (first run downloads ~100 MB)
+npm run dev          # server on :3000 with dev auth (in-memory)
+npm run dev:db       # server on :3000 with accounts + MongoDB from server/.env
 npm run client       # React client on http://localhost:5173 (second terminal)
 npm run bots -- --count 2    # scripted players to fill a lobby; add --loop for load
 npm run questions            # regenerate content/questions/*.generated.json (needs Python 3; ~10 s)
 ```
 
-**Play in two tabs:** start both, open http://localhost:5173 in two tabs, pick a different name in each, and both click Find match. With two players, bots fill the empty seats after 20 s. Each tab is its own dev player (sessionStorage). Reloading a tab mid-match rejoins it.
+**Play in two tabs:** start both, open http://localhost:5173 in two tabs and use "Dev: quick player" in each (a different name per tab), then both click Find match. With two players, bots fill the empty seats after 20 s. Each tab is its own dev player (sessionStorage). Reloading a tab mid-match rejoins it. Accounts work in dev too, but an account is one player in every tab of that browser; use a private window for a second account.
 
-Without `--dev-auth` the server rejects every socket. That is deliberate until JWT auth exists.
+**Accounts and the database.** Copy `server/.env.example` to `server/.env` and set:
+- `JWT_SECRET`: 32+ random characters. Without it, a random secret is used and sign-ins end on restart.
+- `MONGODB_URI`: the Atlas connection string. Without it, accounts live in memory.
+
+Then start with `npm run dev:db`. `--dev-auth` (what `npm run dev` uses) always runs in memory and ignores `MONGODB_URI`, so a claimed dev identity can never touch a real account. Production (`NODE_ENV=production`) refuses to start without both variables, or with `--dev-auth`.
 
 **Node:** the client uses Vite 6 because the machine runs Node 20.11, which reached end-of-life in April 2026 and is too old for Vite 8 (needs ≥ 20.19). After upgrading to Node 22/24 LTS, Vite and its React plugin can be bumped to 8 and 6.
 
@@ -91,11 +97,15 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 - **Battle Notes.** `round:result` now also carries `topic` (the question's first non-`sample` tag), sent only after answers lock. The client keeps every answered question (prompt, code, your pick, the answer, why) and shows it on the result screen, with "Revise" and "Strong" topic lists. It is client memory only; saving notes per user needs the database.
 - **Battle HUD.** It shows players alive (updated in step with the staged reveal), the zone meter (this round's miss damage against `DAMAGE_CAP`), score and streak. A screen-edge flash marks a hit or a miss, a streak burst appears at ×2 and above, and an "Eliminated" overlay offers Spectate. The lineup stays up through the first countdown, because the lobby itself ends as soon as everyone has loaded.
 - **Generated questions (PRD Day 2).** 33 templates produce 120 questions per arena (40 per difficulty) for DSA, Development and AI. Every answer key is checked twice: the template computes the output itself, and the snippet is then run for real (`node`, `python -I`). Any disagreement fails the run and writes nothing. The same seed always gives the same files, so a diff shows exactly what changed. Execution happens only offline, at generation time. Ranked matches still never run code. Core CS stays hand-written, as the PRD intends.
+- **Auth design.** Sign-up is email + password (PRD), with scrypt hashing from Node's crypto (no native add-on to build on the Arm VM). The access token is a 15-minute HS256 JWT, kept only in client memory and sent in the socket handshake. The refresh token is 30 days, an httpOnly cookie scoped to `/api/v1/auth`, stored only as a SHA-256 hash, and rotated on every use. Replaying a used refresh token revokes that whole sign-in, except within 30 s, because two tabs reloading at once legitimately race. Auth routes refuse other origins and are rate-limited per IP (10, then 1 every 6 s). An unknown email and a wrong password take the same time and give the same error.
+- **Cookies need one site.** The refresh cookie is `SameSite=Lax`, so the client and API must be same-site in production, for example `play.example.com` and `api.example.com`. A `*.pages.dev` client calling an API on another domain would need `COOKIE_SAMESITE=none` and is blocked by browsers that refuse third-party cookies.
+- **Profiles are cached in memory, written through.** The match service reads profiles synchronously, so the socket handshake loads the player's stored profile into the cache first. A character choice is written straight away. Match rewards are written with the match document in one transaction (`matches` insert + `users` `$inc`). The insert is keyed by matchId, so a retried save never pays twice.
+- **Mongoose 8, not 9.** Mongoose 9 and MongoDB driver 7 need Node ≥ 20.19. Mongoose 8.24 works on 20.11 and on 22/24.
 - **`clientSentAt` is validated but not stored yet.** It's for the cheat-detection log, which doesn't exist yet.
 
 ## Next
 
 1. Client polish: sounds (CC0 pack, mute toggle), profile/leaderboard screens once REST exists, and tuning from real play.
 2. More content: Core CS is still 15 hand-written questions, and every arena needs MCQ concept questions beside the generated output questions. More generator templates are cheap to add (see `templates/`).
-3. Auth + Atlas: JWT handshake replacing `devAuth`, repos behind `profileStore` and `persistence` (snapshots make restarts resumable).
+3. Accounts follow-ups: password reset (needs an email sender), profile/leaderboard REST endpoints, per-user saved Battle Notes.
 4. Not code: Oracle VM + overnight WebSocket check (PRD Day 1).

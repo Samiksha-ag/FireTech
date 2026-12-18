@@ -1,14 +1,68 @@
+// All configuration comes from the environment (and server/.env in development).
+// Production refuses to start with unsafe settings rather than running insecurely.
+import { existsSync, readFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const serverRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const repoRoot = path.resolve(serverRoot, '..');
 
-export function loadConfig({ env = process.env, argv = process.argv } = {}) {
+/** Minimal .env reader (KEY=value lines, # comments). Real environment variables win. */
+export function readDotEnv(file) {
+  if (!existsSync(file)) return {};
+  const out = {};
+  for (const raw of readFileSync(file, 'utf8').split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const i = line.indexOf('=');
+    if (i < 1) continue;
+    let value = line.slice(i + 1).trim();
+    if (/^(['"]).*\1$/.test(value)) value = value.slice(1, -1);
+    out[line.slice(0, i).trim()] = value;
+  }
+  return out;
+}
+
+export function loadConfig({ env = process.env, argv = process.argv, dotEnvFile = path.join(serverRoot, '.env') } = {}) {
+  const e = { ...readDotEnv(dotEnvFile), ...env };
+  const production = e.NODE_ENV === 'production';
+  const devAuth = argv.includes('--dev-auth');
+  const problems = [];
+  const warnings = [];
+
+  if (production && devAuth) problems.push('--dev-auth is not allowed in production');
+  let jwtSecret = e.JWT_SECRET;
+  if (!jwtSecret || jwtSecret.length < 32) {
+    if (production) problems.push('JWT_SECRET must be set to at least 32 random characters');
+    else {
+      jwtSecret = randomBytes(32).toString('hex');
+      warnings.push('JWT_SECRET not set: using a random one, so sign-ins end when the server restarts');
+    }
+  }
+  let mongoUri = e.MONGODB_URI || null;
+  if (production && !mongoUri) problems.push('MONGODB_URI must be set in production');
+  if (devAuth && mongoUri) {
+    warnings.push('--dev-auth uses in-memory storage; MONGODB_URI is ignored so dev players can never touch real accounts');
+    mongoUri = null;
+  }
+  if (!mongoUri && !production) warnings.push('no database: accounts and progress live in memory and vanish on restart');
+  if (problems.length) throw new Error(`Invalid configuration:\n- ${problems.join('\n- ')}`);
+
+  const sameSite = (e.COOKIE_SAMESITE ?? 'lax').toLowerCase();
   return Object.freeze({
-    port: Number(env.PORT ?? 3000),
-    /** Opt-in by flag, never by default, so a forgotten NODE_ENV cannot open it in production. */
-    devAuth: argv.includes('--dev-auth'),
-    corsOrigins: (env.CORS_ORIGINS ?? 'http://localhost:5173').split(',').map((s) => s.trim()),
-    contentDir: env.CONTENT_DIR ?? path.join(repoRoot, 'content', 'questions'),
+    production,
+    port: Number(e.PORT ?? 3000),
+    devAuth,
+    jwtSecret,
+    mongoUri,
+    cookie: Object.freeze({
+      secure: e.COOKIE_SECURE ? e.COOKIE_SECURE === 'true' : production,
+      sameSite: ['lax', 'strict', 'none'].includes(sameSite) ? sameSite : 'lax',
+    }),
+    trustProxy: e.TRUST_PROXY ? (e.TRUST_PROXY === 'true' ? true : Number(e.TRUST_PROXY) || e.TRUST_PROXY) : false,
+    corsOrigins: (e.CORS_ORIGINS ?? 'http://localhost:5173').split(',').map((s) => s.trim()).filter(Boolean),
+    contentDir: e.CONTENT_DIR ?? path.join(repoRoot, 'content', 'questions'),
+    warnings: Object.freeze(warnings),
   });
 }

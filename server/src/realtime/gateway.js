@@ -23,7 +23,8 @@ export function attachGateway({ io, authenticate, service, out, clock, log, rate
     try {
       const identity = await authenticate(socket.handshake);
       if (!identity) return next(new Error('UNAUTHENTICATED'));
-      socket.data.identity = Object.freeze({ uid: identity.uid, username: identity.username });
+      socket.data.identity = Object.freeze({ uid: identity.uid, username: identity.username, dev: Boolean(identity.dev) });
+      await service.loadPlayer(socket.data.identity); // the stored profile, before any event can need it
       next();
     } catch (err) {
       log.warn('handshake failed', { err });

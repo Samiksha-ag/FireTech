@@ -36,7 +36,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
           Fire<span className="text-accent">Tech</span>
         </h1>
         <button type="button" onClick={onSignOut} className="text-xs text-muted underline hover:text-fg">
-          Switch player
+          Sign out
         </button>
       </header>
 

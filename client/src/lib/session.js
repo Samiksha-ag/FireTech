@@ -1,0 +1,74 @@
+// Account sessions. The refresh token is an httpOnly cookie the browser sends
+// to /api/v1/auth by itself; page scripts never see it. The access token
+// lives only in this module's memory and is refreshed shortly before it expires.
+import { SERVER_URL } from './config.js';
+
+const AUTH = `${SERVER_URL}/api/v1/auth`;
+const EARLY_REFRESH_MS = 60_000;
+
+let access = null; // { token, expiresAt }
+let inflight = null; // one refresh at a time, shared by every caller
+
+export class ApiError extends Error {
+  constructor(status, code, message, fields = []) {
+    super(message);
+    this.status = status;
+    this.code = code;
+    this.fields = fields;
+  }
+}
+
+async function post(path, body) {
+  let res;
+  try {
+    res = await fetch(`${AUTH}${path}`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: body ? { 'content-type': 'application/json' } : {},
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new ApiError(0, 'NETWORK', 'Cannot reach the server.');
+  }
+  if (res.status === 204) return null;
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new ApiError(res.status, data.error?.code ?? 'INTERNAL', data.error?.message ?? 'Something went wrong.', data.error?.fields);
+  return data;
+}
+
+function remember(data) {
+  access = { token: data.accessToken, expiresAt: Date.now() + data.accessExpiresIn };
+  return { kind: 'account', uid: data.user.uid, username: data.user.username };
+}
+
+export const signUp = async (fields) => remember(await post('/register', fields));
+export const signIn = async (fields) => remember(await post('/login', fields));
+
+/** Restores a session from the cookie on page load. Resolves to null when there is none. */
+export async function resume() {
+  try {
+    return remember(await refreshOnce());
+  } catch (err) {
+    if (err.status === 401) return null;
+    throw err;
+  }
+}
+
+function refreshOnce() {
+  inflight ??= post('/refresh').finally(() => {
+    inflight = null;
+  });
+  return inflight;
+}
+
+/** A valid access token for the socket handshake, refreshing it if it's about to expire. */
+export async function accessToken() {
+  if (access && access.expiresAt - Date.now() > EARLY_REFRESH_MS) return access.token;
+  remember(await refreshOnce());
+  return access.token;
+}
+
+export async function signOut() {
+  access = null;
+  await post('/logout').catch(() => {});
+}

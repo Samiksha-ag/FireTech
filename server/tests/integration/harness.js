@@ -9,7 +9,7 @@ import { FakeClock } from '../../src/lib/clock.js';
 import { silentLogger } from '../../src/lib/logger.js';
 import { mulberry32 } from '../../src/game/random.js';
 import { loadQuestionBank } from '../../src/services/questionBank.js';
-import { MemoryProfileStore } from '../../src/services/profileStore.js';
+import { ProfileStore } from '../../src/services/profileStore.js';
 import { MemoryPersistence } from '../../src/services/persistence.js';
 import { devAuthenticate } from '../../src/services/devAuth.js';
 import { loadAnswerOracle } from '../../scripts/answerOracle.js';
@@ -60,19 +60,19 @@ export class Inbox {
   }
 }
 
-export async function startHarness({ matchmakingConfig } = {}) {
+export async function startHarness({ matchmakingConfig, persistence = new MemoryPersistence(), log = silentLogger, writeRetryDelaysMs } = {}) {
   const clock = new FakeClock(1_000_000);
-  const profiles = new MemoryProfileStore();
-  const persistence = new MemoryPersistence();
+  const profiles = new ProfileStore();
   const app = createApp({
     clock,
     rng: mulberry32(42),
-    log: silentLogger,
+    log,
     questionBank: await loadQuestionBank(CONTENT_DIR),
     profiles,
     persistence,
     authenticate: devAuthenticate,
     matchmakingConfig,
+    writeRetryDelaysMs,
   });
   const port = await app.listen(0);
   const url = `http://localhost:${port}`;

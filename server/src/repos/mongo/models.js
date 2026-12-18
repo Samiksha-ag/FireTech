@@ -1,0 +1,78 @@
+// The only place that defines Mongoose models. Atlas Free (M0) has 512 MB and
+// ~100 ops/sec, so documents stay small and the indexes are only the ones queries use.
+import mongoose from 'mongoose';
+import { DEFAULT_CHARACTER_ID, START_RATING } from '@firetech/shared/constants';
+
+const { Schema } = mongoose;
+
+const userSchema = new Schema(
+  {
+    uid: { type: String, required: true, unique: true, match: /^\d{9}$/ },
+    email: { type: String, required: true, unique: true, maxlength: 254 },
+    username: { type: String, required: true, maxlength: 20 },
+    usernameKey: { type: String, required: true, unique: true }, // lower-cased: names are unique ignoring case
+    passwordHash: { type: String, required: true },
+    // Profile. Level is derived from xp on read, never stored.
+    xp: { type: Number, default: 0, min: 0 },
+    coins: { type: Number, default: 0, min: 0 },
+    rating: { type: Number, default: START_RATING },
+    rankedMatches: { type: Number, default: 0 },
+    matchesPlayed: { type: Number, default: 0 },
+    wins: { type: Number, default: 0 },
+    characterId: { type: String, default: DEFAULT_CHARACTER_ID },
+    blocked: { type: [String], default: [] },
+  },
+  { timestamps: true, versionKey: false },
+);
+
+const refreshTokenSchema = new Schema(
+  {
+    _id: { type: String }, // SHA-256 of the token; the raw token is never stored
+    uid: { type: String, required: true },
+    username: { type: String, required: true },
+    family: { type: String, required: true, index: true },
+    expiresAt: { type: Date, required: true, expires: 0 }, // TTL: Atlas deletes expired tokens itself
+    usedAt: { type: Date, default: null },
+  },
+  { versionKey: false },
+);
+
+// Snapshot JSON is kept as a string: it's opaque to the database, and a string
+// round-trips exactly (no BSON surprises with undefined or special keys).
+const snapshotSchema = new Schema(
+  {
+    _id: { type: String }, // matchId
+    data: { type: String, required: true },
+    updatedAt: { type: Date, required: true },
+  },
+  { versionKey: false },
+);
+
+// One document per finished match (the PRD's single write per match).
+const matchSchema = new Schema(
+  {
+    _id: { type: String }, // matchId: makes the write idempotent
+    mode: String,
+    arena: String,
+    difficulty: String,
+    ranked: Boolean,
+    rated: Boolean,
+    void: Boolean,
+    startedAt: Number,
+    endedAt: Number,
+    players: { type: [Schema.Types.Mixed], default: [] },
+    rounds: { type: [Schema.Types.Mixed], default: [] },
+  },
+  { versionKey: false, minimize: false },
+);
+matchSchema.index({ 'players.uid': 1, endedAt: -1 }); // match history per player
+
+/** Models bound to one connection, so tests can run several databases side by side. */
+export function bindModels(conn) {
+  return {
+    User: conn.model('User', userSchema, 'users'),
+    RefreshToken: conn.model('RefreshToken', refreshTokenSchema, 'refreshTokens'),
+    MatchSnapshot: conn.model('MatchSnapshot', snapshotSchema, 'matchSnapshots'),
+    Match: conn.model('Match', matchSchema, 'matches'),
+  };
+}

@@ -2,6 +2,7 @@
 // real thing and drive its clock by hand.
 import http from 'node:http';
 import { Server } from 'socket.io';
+import { createHttpApp } from './http/createHttpApp.js';
 import { ENGINE_TICK_MS, MATCHMAKING } from '@firetech/shared/constants';
 import { createEmitters } from './realtime/emitters.js';
 import { attachGateway } from './realtime/gateway.js';
@@ -18,18 +19,23 @@ export function createApp({
   profiles,
   persistence,
   authenticate,
+  auth = null, // AuthService: enables /api/v1/auth
+  cookie = { secure: false, sameSite: 'lax' },
+  trustProxy = false,
   corsOrigins = [],
   matchmakingConfig,
+  writeRetryDelaysMs, // tests shorten the waits between failed database writes
 }) {
-  const httpServer = http.createServer((req, res) => {
-    if (req.method === 'GET' && req.url === '/api/v1/health') {
-      res.writeHead(200, { 'content-type': 'application/json' });
-      res.end(JSON.stringify({ ok: true, liveMatches: service.liveMatches }));
-      return;
-    }
-    res.writeHead(404, { 'content-type': 'application/json' });
-    res.end(JSON.stringify({ error: { code: 'NOT_FOUND', message: 'Not found.' } }));
+  const httpApp = createHttpApp({
+    auth,
+    corsOrigins,
+    cookie,
+    clock,
+    log,
+    trustProxy,
+    health: () => ({ liveMatches: service.liveMatches }),
   });
+  const httpServer = http.createServer(httpApp);
 
   const io = new Server(httpServer, {
     serveClient: false,
@@ -37,7 +43,7 @@ export function createApp({
     cors: { origin: corsOrigins },
   });
   const out = createEmitters(io);
-  const service = new MatchService({ clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig });
+  const service = new MatchService({ clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig, writeRetryDelaysMs });
   attachGateway({ io, authenticate, service, out, clock, log });
 
   /** Starts the engine tick and the matchmaking tick. Returns a stop function. */

@@ -57,6 +57,14 @@ export const ERROR_CODES = Object.freeze({
   MODE_UNAVAILABLE: 'MODE_UNAVAILABLE',
   CHARACTER_LOCKED: 'CHARACTER_LOCKED',
   INTERNAL: 'INTERNAL',
+  // REST auth
+  INVALID_INPUT: 'INVALID_INPUT',
+  EMAIL_TAKEN: 'EMAIL_TAKEN',
+  USERNAME_TAKEN: 'USERNAME_TAKEN',
+  INVALID_CREDENTIALS: 'INVALID_CREDENTIALS',
+  SESSION_EXPIRED: 'SESSION_EXPIRED',
+  FORBIDDEN_ORIGIN: 'FORBIDDEN_ORIGIN',
+  NOT_FOUND: 'NOT_FOUND',
 });
 
 export const ERROR_MESSAGES = Object.freeze({
@@ -79,4 +87,11 @@ export const ERROR_MESSAGES = Object.freeze({
   MODE_UNAVAILABLE: 'That mode is not open yet.',
   CHARACTER_LOCKED: 'That character unlocks at a higher level.',
   INTERNAL: 'Something went wrong on our side.',
+  INVALID_INPUT: 'Please check the highlighted fields.',
+  EMAIL_TAKEN: 'An account with that email already exists.',
+  USERNAME_TAKEN: 'That username is taken.',
+  INVALID_CREDENTIALS: 'Wrong email or password.',
+  SESSION_EXPIRED: 'Your session has ended. Please sign in again.',
+  FORBIDDEN_ORIGIN: 'Requests from this site are not allowed.',
+  NOT_FOUND: 'Not found.',
 });

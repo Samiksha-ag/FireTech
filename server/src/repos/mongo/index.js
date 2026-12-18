@@ -1,0 +1,150 @@
+// MongoDB (Atlas) repositories: the same interfaces as repos/memory.js and
+// services/persistence.js, backed by Mongoose.
+import mongoose from 'mongoose';
+import { bindModels } from './models.js';
+import { DuplicateKeyError, PROFILE_FIELDS } from '../memory.js';
+
+const PROFILE_PROJECTION = ['uid', 'username', ...PROFILE_FIELDS].join(' ');
+
+/** Opens a dedicated connection and makes sure the indexes exist. */
+export async function connectMongo(uri, { log } = {}) {
+  const conn = mongoose.createConnection(uri, {
+    serverSelectionTimeoutMS: 10_000,
+    maxPoolSize: 10, // M0 allows 500 connections; one process needs few
+    autoIndex: false,
+  });
+  await conn.asPromise();
+  const models = bindModels(conn);
+  await Promise.all(Object.values(models).map((m) => m.syncIndexes()));
+  conn.on('disconnected', () => log?.warn('mongodb disconnected'));
+  conn.on('reconnected', () => log?.info('mongodb reconnected'));
+  conn.on('error', (err) => log?.error('mongodb error', { err }));
+  return {
+    conn,
+    models,
+    users: new MongoUserRepo(models),
+    refreshTokens: new MongoRefreshTokenRepo(models),
+    persistence: new MongoPersistence(conn, models),
+    close: () => conn.close(),
+  };
+}
+
+function duplicateField(err) {
+  if (err?.code !== 11000) return null;
+  const key = Object.keys(err.keyPattern ?? err.keyValue ?? {})[0];
+  return { usernameKey: 'username', email: 'email', uid: 'uid', _id: '_id' }[key] ?? key;
+}
+
+export class MongoUserRepo {
+  constructor({ User }) {
+    this.User = User;
+  }
+
+  async create({ uid, email, username, passwordHash }) {
+    try {
+      await this.User.create({ uid, email, username, usernameKey: username.toLowerCase(), passwordHash });
+      return { uid, email, username };
+    } catch (err) {
+      const field = duplicateField(err);
+      if (field) throw new DuplicateKeyError(field);
+      throw err;
+    }
+  }
+
+  async findByEmail(email) {
+    return this.User.findOne({ email }, '-_id uid username passwordHash').lean();
+  }
+
+  async findProfile(uid) {
+    const doc = await this.User.findOne({ uid }, PROFILE_PROJECTION).lean();
+    if (!doc) return null;
+    delete doc._id;
+    return doc;
+  }
+
+  async setCharacter(uid, characterId) {
+    await this.User.updateOne({ uid }, { $set: { characterId } });
+  }
+}
+
+export class MongoRefreshTokenRepo {
+  constructor({ RefreshToken }) {
+    this.RefreshToken = RefreshToken;
+  }
+
+  async insert({ hash, uid, username, family, expiresAt }) {
+    await this.RefreshToken.create({ _id: hash, uid, username, family, expiresAt });
+  }
+
+  /** Atomic: of two concurrent uses, exactly one sees 'fresh'. */
+  async markUsed(hash, now) {
+    const fresh = await this.RefreshToken.findOneAndUpdate({ _id: hash, usedAt: null }, { $set: { usedAt: now } }, { new: false }).lean();
+    if (fresh) return { status: 'fresh', token: fresh };
+    const used = await this.RefreshToken.findById(hash).lean();
+    return used ? { status: 'reused', token: used } : { status: 'missing' };
+  }
+
+  async revokeFamily(family) {
+    await this.RefreshToken.deleteMany({ family });
+  }
+}
+
+/**
+ * MatchPersistence on Atlas. The match document and every human player's
+ * profile update are written in one transaction, so a crash can never record a
+ * match without its rewards, or pay rewards twice.
+ */
+export class MongoPersistence {
+  constructor(conn, { MatchSnapshot, Match, User }) {
+    this.conn = conn;
+    this.MatchSnapshot = MatchSnapshot;
+    this.Match = Match;
+    this.User = User;
+  }
+
+  async saveSnapshot(matchId, snapshot) {
+    await this.MatchSnapshot.updateOne(
+      { _id: matchId },
+      { $set: { data: JSON.stringify(snapshot), updatedAt: new Date() } },
+      { upsert: true },
+    );
+  }
+
+  async deleteSnapshot(matchId) {
+    await this.MatchSnapshot.deleteOne({ _id: matchId });
+  }
+
+  async loadLiveSnapshots() {
+    const docs = await this.MatchSnapshot.find({}, 'data').lean();
+    return docs.map((d) => JSON.parse(d.data));
+  }
+
+  /** Idempotent: saving the same match twice changes nothing the second time. */
+  async saveMatchSummary(summary) {
+    const { matchId, ...rest } = summary;
+    const session = await this.conn.startSession();
+    try {
+      await session.withTransaction(async () => {
+        await this.Match.create([{ _id: matchId, ...rest }], { session });
+        if (summary.void) return;
+        const ops = summary.players
+          .filter((p) => !p.isBot)
+          .map((p) => ({
+            updateOne: {
+              filter: { uid: p.uid },
+              update: {
+                $inc: { xp: p.xp, coins: p.coins, matchesPlayed: 1, wins: p.placement === 1 ? 1 : 0, rankedMatches: summary.rated ? 1 : 0 },
+                ...(summary.rated ? { $set: { rating: p.ratingAfter } } : {}),
+              },
+            },
+          }));
+        if (ops.length) await this.User.bulkWrite(ops, { session });
+      });
+    } catch (err) {
+      if (duplicateField(err) === '_id') return; // already saved: a retry after a timeout, or a replay
+      throw err;
+    } finally {
+      await session.endSession();
+    }
+  }
+}

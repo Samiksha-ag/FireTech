@@ -1,14 +1,13 @@
 // Dev identity, per tab (sessionStorage), so two tabs can be two players.
-// Replaced by real sign-in when auth lands.
+// Only for local testing against a server started with --dev-auth.
 
 const IDENTITY_KEY = 'firetech.dev.identity';
 const MATCH_KEY = 'firetech.matchId';
 
-export const USERNAME_PATTERN = /^[A-Za-z0-9_]{3,20}$/;
-
 export function loadIdentity() {
   try {
-    return JSON.parse(sessionStorage.getItem(IDENTITY_KEY));
+    const id = JSON.parse(sessionStorage.getItem(IDENTITY_KEY));
+    return id ? { ...id, kind: 'dev' } : null;
   } catch {
     return null;
   }
@@ -17,7 +16,7 @@ export function loadIdentity() {
 export function createIdentity(username) {
   const identity = { uid: String(100_000_000 + Math.floor(Math.random() * 900_000_000)), username };
   sessionStorage.setItem(IDENTITY_KEY, JSON.stringify(identity));
-  return identity;
+  return { ...identity, kind: 'dev' };
 }
 
 export function clearIdentity() {

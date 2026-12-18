@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { USERNAME_PATTERN, createIdentity } from '../../lib/identity.js';
+import { USERNAME_RULE } from '@firetech/shared/constants';
+import { createIdentity } from '../../lib/identity.js';
 
 /** Development sign-in: pick a name, get a random 9-digit UID for this tab. */
-export default function DevLogin({ onSignIn }) {
+export default function DevLogin({ onSignIn, onBack }) {
   const [name, setName] = useState('');
-  const valid = USERNAME_PATTERN.test(name);
+  const valid = USERNAME_RULE.test(name);
 
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-5">
@@ -45,8 +46,14 @@ export default function DevLogin({ onSignIn }) {
         </button>
       </form>
       <p className="mt-4 text-xs text-muted">
-        Dev sign-in: each browser tab is its own player. Real accounts arrive with auth.
+        Dev quick player: each browser tab is its own player, nothing is saved, and it only works when the server runs
+        with --dev-auth.
       </p>
+      {onBack && (
+        <button type="button" onClick={onBack} className="mt-3 self-start text-xs text-muted underline hover:text-fg">
+          ← Back to sign in
+        </button>
+      )}
     </main>
   );
 }

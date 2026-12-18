@@ -1,0 +1,151 @@
+// Runs the Mongo repositories against a real mongod (a replica set, because
+// match summaries use transactions, as on Atlas). `npm run test:db`.
+// The first run downloads a MongoDB binary into the user cache (~100 MB).
+import { test, describe, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { MongoMemoryReplSet } from 'mongodb-memory-server';
+import { connectMongo } from '../../src/repos/mongo/index.js';
+import { DuplicateKeyError } from '../../src/repos/memory.js';
+import { ProfileStore } from '../../src/services/profileStore.js';
+import { AuthService } from '../../src/auth/authService.js';
+import { createAccessTokens } from '../../src/auth/tokens.js';
+import { FakeClock } from '../../src/lib/clock.js';
+
+let replSet;
+let db;
+
+before(async () => {
+  replSet = await MongoMemoryReplSet.create({ replSet: { count: 1, storageEngine: 'wiredTiger' } });
+  db = await connectMongo(replSet.getUri('firetech_test'));
+});
+after(async () => {
+  await db?.close();
+  await replSet?.stop();
+});
+
+const user = (n) => ({ uid: String(100000000 + n), email: `p${n}@example.com`, username: `player_${n}`, passwordHash: 'scrypt$x' });
+
+describe('users', () => {
+  test('create, find, profile defaults, character', async () => {
+    await db.users.create(user(1));
+    assert.deepEqual(await db.users.findByEmail('p1@example.com'), { uid: '100000001', username: 'player_1', passwordHash: 'scrypt$x' });
+    const p = await db.users.findProfile('100000001');
+    assert.equal(p.xp, 0);
+    assert.equal(p.rating, 1200);
+    assert.equal(p.characterId, 'kernel');
+    assert.equal(p.passwordHash, undefined, 'profile reads never carry the password hash');
+    assert.equal(p.email, undefined);
+    await db.users.setCharacter('100000001', 'glitch');
+    assert.equal((await db.users.findProfile('100000001')).characterId, 'glitch');
+    assert.equal(await db.users.findProfile('999999999'), null);
+  });
+
+  test('duplicates are reported by field: email, username (any case), uid', async () => {
+    await db.users.create(user(2));
+    const field = async (u) => {
+      try {
+        await db.users.create(u);
+        return null;
+      } catch (err) {
+        assert.ok(err instanceof DuplicateKeyError, String(err));
+        return err.field;
+      }
+    };
+    assert.equal(await field({ ...user(3), email: 'p2@example.com' }), 'email');
+    assert.equal(await field({ ...user(3), username: 'PLAYER_2' }), 'username');
+    assert.equal(await field({ ...user(3), uid: '100000002' }), 'uid');
+  });
+});
+
+describe('refresh tokens', () => {
+  test('of two simultaneous uses exactly one is fresh; families revoke together', async () => {
+    const expiresAt = new Date(Date.now() + 60_000);
+    await db.refreshTokens.insert({ hash: 'h1', uid: '100000001', username: 'player_1', family: 'f1', expiresAt });
+    await db.refreshTokens.insert({ hash: 'h2', uid: '100000001', username: 'player_1', family: 'f1', expiresAt });
+    const results = await Promise.all([db.refreshTokens.markUsed('h1', new Date()), db.refreshTokens.markUsed('h1', new Date())]);
+    assert.deepEqual(results.map((r) => r.status).sort(), ['fresh', 'reused']);
+    assert.equal(results.find((r) => r.status === 'reused').token.family, 'f1');
+    await db.refreshTokens.revokeFamily('f1');
+    assert.equal((await db.refreshTokens.markUsed('h2', new Date())).status, 'missing');
+  });
+
+  test('the auth service works end to end on Mongo', async () => {
+    const clock = new FakeClock(Date.now());
+    const auth = new AuthService({ users: db.users, refreshTokens: db.refreshTokens, accessTokens: createAccessTokens({ secret: 'k'.repeat(40) }), clock });
+    const s = await auth.register({ email: 'Zed@Example.com', username: 'zed', password: 'long enough' });
+    const again = await auth.login({ email: 'zed@example.com', password: 'long enough' });
+    assert.equal(again.user.uid, s.user.uid);
+    const next = await auth.refresh(again.refreshToken);
+    assert.equal(next.user.username, 'zed');
+  });
+});
+
+describe('match persistence', () => {
+  const summary = (matchId, extra = {}) => ({
+    matchId,
+    mode: 'solo',
+    arena: 'dsa',
+    difficulty: 'easy',
+    ranked: true,
+    rated: true,
+    void: false,
+    startedAt: 1,
+    endedAt: 2,
+    players: [
+      { uid: '100000010', isBot: false, placement: 1, xp: 450, coins: 60, ratingBefore: 1200, ratingAfter: 1228 },
+      { uid: '100000011', isBot: false, placement: 2, xp: 300, coins: 40, ratingBefore: 1200, ratingAfter: 1190 },
+      { uid: 'bot-1', isBot: true, placement: 3, xp: 0, coins: 0 },
+    ],
+    rounds: [{ roundIndex: 0, answers: [] }],
+    ...extra,
+  });
+
+  test('snapshots round-trip exactly and are deleted with the match', async () => {
+    const snap = { v: 1, id: 'm-snap', phase: 'ROUND_ACTIVE', players: [{ uid: 'a', hp: 70 }], nested: { 'odd.key': 1, $odd: 2 }, phaseEndsAt: null };
+    await db.persistence.saveSnapshot('m-snap', snap);
+    await db.persistence.saveSnapshot('m-snap', { ...snap, phase: 'ROUND_RESOLVE' });
+    const live = await db.persistence.loadLiveSnapshots();
+    assert.deepEqual(live, [{ ...snap, phase: 'ROUND_RESOLVE' }], 'upserted, not duplicated');
+    await db.persistence.deleteSnapshot('m-snap');
+    assert.deepEqual(await db.persistence.loadLiveSnapshots(), []);
+  });
+
+  test('a finished match pays every human once, in one transaction, even if saved twice', async () => {
+    await db.users.create(user(10));
+    await db.users.create(user(11));
+    await db.persistence.saveMatchSummary(summary('m-1'));
+    await db.persistence.saveMatchSummary(summary('m-1')); // a retry must not pay twice
+
+    const winner = await db.users.findProfile('100000010');
+    assert.deepEqual(
+      { xp: winner.xp, coins: winner.coins, wins: winner.wins, played: winner.matchesPlayed, rating: winner.rating, ranked: winner.rankedMatches },
+      { xp: 450, coins: 60, wins: 1, played: 1, rating: 1228, ranked: 1 },
+    );
+    const second = await db.users.findProfile('100000011');
+    assert.equal(second.wins, 0);
+    assert.equal(second.rating, 1190);
+    assert.equal(await db.models.Match.countDocuments({ _id: 'm-1' }), 1);
+  });
+
+  test('a casual match leaves rating alone; a void match pays nothing', async () => {
+    await db.persistence.saveMatchSummary(summary('m-2', { ranked: false, rated: false }));
+    let p = await db.users.findProfile('100000010');
+    assert.equal(p.rating, 1228, 'unchanged by casual play');
+    assert.equal(p.matchesPlayed, 2);
+
+    await db.persistence.saveMatchSummary(summary('m-3', { void: true, rated: false }));
+    p = await db.users.findProfile('100000010');
+    assert.equal(p.matchesPlayed, 2, 'void matches are recorded but pay nothing');
+    assert.equal(await db.models.Match.countDocuments({ _id: 'm-3' }), 1);
+  });
+
+  test('after a "restart", a fresh profile store sees the stored progress', async () => {
+    const store = new ProfileStore({ repo: db.users });
+    await store.load({ uid: '100000010', username: 'player_10' });
+    const view = store.view('100000010');
+    assert.equal(view.xp, 900, 'two paid matches of 450');
+    assert.equal(view.wins, 2);
+    assert.equal(view.rating, 1228);
+    assert.ok(view.level.level >= 1);
+  });
+});

@@ -1,29 +1,64 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import DevLogin from '../features/auth/DevLogin.jsx';
+import AuthScreen from '../features/auth/AuthScreen.jsx';
 import HomeScreen from '../features/home/HomeScreen.jsx';
 import ArenaScreen from '../features/arena/ArenaScreen.jsx';
 import ResultScreen from '../features/results/ResultScreen.jsx';
 import { useMatchState } from '../realtime/useMatchState.js';
 import { loadIdentity, clearIdentity } from '../lib/identity.js';
+import { resume, signOut } from '../lib/session.js';
+
+const SESSION_ENDED = { message: 'Your session has ended. Please sign in again.' };
 
 export default function App() {
-  const [identity, setIdentity] = useState(loadIdentity);
-  if (!identity) return <DevLogin onSignIn={setIdentity} />;
-  return (
-    <Game
-      key={identity.uid}
-      identity={identity}
-      onSignOut={() => {
-        clearIdentity();
+  // undefined while checking the session cookie; null when signed out.
+  const [identity, setIdentity] = useState(() => loadIdentity() ?? undefined);
+  const [notice, setNotice] = useState(null);
+
+  useEffect(() => {
+    if (identity !== undefined) return;
+    resume()
+      .then((id) => setIdentity(id))
+      .catch((err) => {
+        setNotice({ message: err.message });
         setIdentity(null);
-      }}
-    />
+      });
+  }, [identity]);
+
+  const leave = useCallback(async (why) => {
+    clearIdentity();
+    await signOut();
+    setNotice(why ?? null);
+    setIdentity(null);
+  }, []);
+
+  if (identity === undefined) return <Splash />;
+  if (!identity) {
+    return (
+      <AuthScreen
+        notice={notice}
+        onSignedIn={(id) => {
+          setNotice(null);
+          setIdentity(id);
+        }}
+      />
+    );
+  }
+  return <Game key={identity.uid} identity={identity} onSignOut={() => leave()} onAuthLost={() => leave(SESSION_ENDED)} />;
+}
+
+function Splash() {
+  return (
+    <main className="grid min-h-screen place-items-center" aria-busy="true">
+      <p className="text-2xl font-black uppercase tracking-wider">
+        Fire<span className="text-accent">Tech</span>
+      </p>
+    </main>
   );
 }
 
-function Game({ identity, onSignOut }) {
-  const { state, actions } = useMatchState(identity);
+function Game({ identity, onSignOut, onAuthLost }) {
+  const { state, actions } = useMatchState(identity, { onAuthLost });
   const { screen } = state;
 
   return (

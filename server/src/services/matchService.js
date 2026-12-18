@@ -14,6 +14,9 @@ import { createTicket } from '../matchmaking/Ticket.js';
 
 const queueKey = ({ mode, arena, difficulty, ranked }) => `${mode}:${arena}:${difficulty}:${ranked ? 'ranked' : 'casual'}`;
 
+/** Waits between attempts of a failed database write: about a minute in total. */
+export const WRITE_RETRY_DELAYS_MS = Object.freeze([1_000, 5_000, 15_000, 40_000]);
+
 export class MatchService {
   #registry = new MatchRegistry();
   /** key → { queue, mode, arena, difficulty, ranked } */
@@ -28,14 +31,27 @@ export class MatchService {
    * @param {{ now(): number }} a.clock
    * @param {() => number} a.rng
    * @param {import('./questionBank.js').QuestionBank} a.questionBank
-   * @param {import('./profileStore.js').MemoryProfileStore} a.profiles
+   * @param {import('./profileStore.js').ProfileStore} a.profiles
    * @param {object} a.persistence see persistence.js
    * @param {ReturnType<import('../realtime/emitters.js').createEmitters>} a.out
    * @param {object} a.log
    * @param {object} [a.matchmakingConfig] overrides for MATCHMAKING constants
+   * @param {number[]} [a.writeRetryDelaysMs] waits between attempts when a database write fails
+   * @param {(ms: number) => Promise<void>} [a.sleep]
    */
-  constructor({ clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig = {} }) {
-    Object.assign(this, { clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig });
+  constructor({
+    clock,
+    rng,
+    questionBank,
+    profiles,
+    persistence,
+    out,
+    log,
+    matchmakingConfig = {},
+    writeRetryDelaysMs = WRITE_RETRY_DELAYS_MS,
+    sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+  }) {
+    Object.assign(this, { clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig, writeRetryDelaysMs, sleep });
   }
 
   // ------------------------------------------------------------ lifecycle
@@ -74,6 +90,11 @@ export class MatchService {
 
   // ------------------------------------------------------------- commands
   // Each returns an error code for the caller to send back, or null.
+
+  /** Async half of connecting: fills the profile cache from the database. */
+  async loadPlayer(identity) {
+    await this.profiles.load?.(identity);
+  }
 
   connected(identity) {
     this.profiles.ensure(identity);
@@ -267,10 +288,26 @@ export class MatchService {
   }
 
   /** Writes for one match run in order; a failed write is logged, never thrown into the game loop. */
+  /**
+   * Every write is idempotent (snapshot upserts, a summary keyed by matchId,
+   * deletes), so a write that fails during a database blip is simply tried again.
+   */
+  async #withRetry(matchId, fn) {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await fn();
+      } catch (err) {
+        if (attempt >= this.writeRetryDelaysMs.length) throw err;
+        this.log.warn('persistence write failed, retrying', { matchId, attempt: attempt + 1, err });
+        await this.sleep(this.writeRetryDelaysMs[attempt]);
+      }
+    }
+  }
+
   #write(matchId, fn, { last = false } = {}) {
     const prev = this.#writes.get(matchId) ?? Promise.resolve();
     const next = prev
-      .then(fn)
+      .then(() => this.#withRetry(matchId, fn))
       .catch((err) => this.log.error('persistence write failed', { matchId, err }));
     this.#writes.set(matchId, next);
     if (last) next.then(() => this.#writes.get(matchId) === next && this.#writes.delete(matchId));

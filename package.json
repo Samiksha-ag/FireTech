@@ -10,11 +10,12 @@
   ],
   "scripts": {
     "dev": "npm run dev --workspace server",
+    "dev:db": "npm run dev:db --workspace server",
     "client": "npm run dev --workspace client",
     "bots": "npm run bots --workspace server --",
+    "questions": "npm run generate --workspace server --",
     "test": "npm test --workspaces --if-present",
-    "build": "npm run build --workspace client",
-    "questions": "npm run generate --workspace server --"
+    "build": "npm run build --workspace client"
   },
   "engines": {
     "node": ">=20"

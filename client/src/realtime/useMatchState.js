@@ -6,11 +6,13 @@ import { createSocket } from './socket.js';
 import { matchReducer, initialState } from './matchReducer.js';
 import { storedMatch } from '../lib/identity.js';
 
-export function useMatchState(identity) {
+export function useMatchState(identity, { onAuthLost } = {}) {
   const [state, dispatch] = useReducer(matchReducer, identity, initialState);
   const socketRef = useRef(null);
   const stateRef = useRef(state);
   stateRef.current = state;
+  const authLostRef = useRef(onAuthLost);
+  authLostRef.current = onAuthLost;
 
   useEffect(() => {
     const socket = createSocket(identity);
@@ -23,7 +25,11 @@ export function useMatchState(identity) {
       if (matchId) socket.emit(C.MATCH_REJOIN, { matchId });
     });
     socket.on('disconnect', () => dispatch({ type: 'conn:lost' }));
-    socket.on('connect_error', (err) => dispatch({ type: 'conn:failed', payload: { message: `Cannot reach the server (${err.message}).` } }));
+    socket.on('connect_error', (err) => {
+      // A refused handshake means the session is gone (or dev auth is off): back to sign-in.
+      if (err.message === 'UNAUTHENTICATED') return authLostRef.current?.();
+      dispatch({ type: 'conn:failed', payload: { message: `Cannot reach the server (${err.message}).` } });
+    });
 
     for (const type of Object.values(S)) {
       socket.on(type, (payload) => {

@@ -2,7 +2,7 @@
 // Strict objects: unknown keys are rejected, never silently passed through.
 import { z } from 'zod';
 import { CLIENT_EVENTS as C } from '../events.js';
-import { MODES, DIFFICULTIES, ARENAS, ROUND_CAP, CHARACTERS } from '../constants/index.js';
+import { MODES, DIFFICULTIES, ARENAS, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX } from '../constants/index.js';
 
 const id = z.string().min(1).max(64);
 
@@ -36,4 +36,22 @@ export function parseClientEvent(eventName, payload) {
   if (!schema) return { ok: false };
   const result = schema.safeParse(payload ?? {});
   return result.success ? { ok: true, data: result.data } : { ok: false };
+}
+
+// ------------------------------------------------------------------- auth
+// REST bodies for /api/v1/auth. The client uses the same rules to validate forms.
+
+const email = z.string().trim().toLowerCase().max(254).pipe(z.email());
+const password = z.string().min(PASSWORD_MIN).max(PASSWORD_MAX);
+
+export const AUTH_SCHEMAS = Object.freeze({
+  register: z.object({ email, username: z.string().trim().regex(USERNAME_RULE), password }).strict(),
+  login: z.object({ email, password: z.string().min(1).max(PASSWORD_MAX) }).strict(),
+});
+
+/** @returns {{ ok: true, data: object } | { ok: false, fields: string[] }} */
+export function parseAuthBody(kind, body) {
+  const result = AUTH_SCHEMAS[kind].safeParse(body ?? {});
+  if (result.success) return { ok: true, data: result.data };
+  return { ok: false, fields: [...new Set(result.error.issues.map((i) => String(i.path[0] ?? 'body')))] };
 }
