@@ -75,7 +75,9 @@ describe('question generator', () => {
       if (tpl.language === 'python' && !hasPython) continue;
       if (tpl.language === 'cpp' && !hasCpp) continue;
       if (tpl.language === 'java' && !hasJava) continue;
-      for (let i = 0; i < 2; i++) {
+      // Java compiles every run (~2 s), so one sample each here; `npm run questions` checks them all.
+      const samples = tpl.language === 'java' ? 1 : 2;
+      for (let i = 0; i < samples; i++) {
         const q = buildQuestion(tpl, r);
         if (q) sample.push(q);
       }

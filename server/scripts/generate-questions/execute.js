@@ -14,10 +14,15 @@ const JAVA = process.env.JAVA ?? 'java';
 /** C++ questions are shown without these lines; every snippet is compiled with them. */
 export const CPP_PRELUDE = '#include <iostream>\n#include <string>\n#include <vector>\n#include <map>\n#include <stack>\n#include <queue>\nusing namespace std;\n\n';
 
+// Generous: `java` compiles in memory on every run (~2 s alone), and a busy laptop
+// running eight of them beside g++ compiles can take several times that.
+const RUN_TIMEOUT_MS = 60_000;
+
 function run(cmd, args) {
   return new Promise((resolve, reject) => {
-    execFile(cmd, args, { timeout: 10_000, windowsHide: true }, (err, stdout, stderr) => {
-      if (err) reject(new Error(`${cmd} failed: ${stderr || err.message}`));
+    execFile(cmd, args, { timeout: RUN_TIMEOUT_MS, windowsHide: true }, (err, stdout, stderr) => {
+      if (err?.killed) reject(new Error(`${cmd} timed out after ${RUN_TIMEOUT_MS / 1000} s: ${args.at(-1)}`));
+      else if (err) reject(new Error(`${cmd} failed: ${stderr || err.message}`));
       else resolve(stdout);
     });
   });

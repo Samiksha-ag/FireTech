@@ -4,3 +4,4 @@ export * from './matchmaking.js';
 export * from './catalogue.js';
 export * from './account.js';
 export * from './learning.js';
+export * from './social.js';

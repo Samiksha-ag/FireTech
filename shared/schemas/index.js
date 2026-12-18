@@ -5,6 +5,7 @@ import { CLIENT_EVENTS as C } from '../events.js';
 import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX } from '../constants/index.js';
 
 const id = z.string().min(1).max(64);
+const gameUid = z.string().regex(/^\d{9}$/); // players only: bots have no UID
 
 export const CLIENT_SCHEMAS = Object.freeze({
   [C.QUEUE_JOIN]: z
@@ -30,6 +31,10 @@ export const CLIENT_SCHEMAS = Object.freeze({
     .strict(),
   [C.MATCH_REJOIN]: z.object({ matchId: id }).strict(),
   [C.MATCH_LEAVE]: z.object({ matchId: id }).strict(),
+  [C.FRIEND_SEARCH]: z.object({ uid: gameUid }).strict(),
+  [C.FRIEND_REQUEST]: z.object({ uid: gameUid }).strict(),
+  [C.FRIEND_RESPOND]: z.object({ uid: gameUid, accept: z.boolean() }).strict(),
+  [C.FRIEND_REMOVE]: z.object({ uid: gameUid }).strict(),
 });
 
 /** @returns {{ ok: true, data: object } | { ok: false }} */

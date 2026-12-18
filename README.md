@@ -8,7 +8,7 @@ Phase 1: the pure core, the realtime layer, the React client, accounts (email + 
 
 ```
 npm install          # links the workspaces
-npm test             # server (unit + integration over real sockets) and client reducer, ~5 s
+npm test             # server (unit + integration over real sockets) and client reducer, ~25 s with a JDK installed (Java snippets compile)
 npm run test:db --workspace server   # Mongo repositories against a real mongod (first run downloads ~100 MB)
 npm run dev          # server on :3000 with dev auth (in-memory)
 npm run dev:db       # server on :3000 with accounts + MongoDB from server/.env
@@ -43,6 +43,7 @@ server/src/
     emitters.js              the ONLY place that emits; refuses internal events
   services/
     matchService.js          queues → plan → bots → Match; tick loops; ordered persistence writes
+    friendService.js         friend requests, lists and live presence
     questionBank.js          validates and serves content/questions
     profileStore.js  persistence.js  devAuth.js    in-memory stand-ins with the real interfaces
   game/                      pure: never touches network, DB or Date.now()
@@ -64,7 +65,8 @@ server/scripts/
 client/src/
   realtime/                  socket.js (one connection), matchReducer.js (pure: server events → UI state),
                              useMatchState.js (wires the two; auto-ready, auto-rejoin)
-  features/                  auth (dev sign-in), home (arena, learning path, search), arena (battle HUD), results (+ Battle Notes)
+  features/                  auth (dev sign-in), home (arena, learning path, search), arena (battle HUD), results (+ Battle Notes),
+                             friends (right-hand column / phone drawer, UID search, requests)
   components/                CharacterAvatar (SVG neon portraits), RankBadge (SVG insignia), CountdownRing,
                              HPBar (with lag bar), OptionCard, PlayerTile
 client/tests/                reducer tests: clock offset, lock-in, rejoin rebuild, errors
@@ -82,7 +84,7 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
   - **The queue is split by tier**, so a level-0 player never meets a level-12 player's hard ramp. `queue:join` no longer takes `difficulty` (the strict schema rejects it), and `Match.difficulty` / `match:found.difficulty` now hold the tier id.
 - **Levelling slows down.** The total XP for level L is `100·L^1.7`: LV 1 = 100, LV 2 = 325, LV 5 = 1,543, LV 10 = 5,012, LV 20 ≈ 16,288. Each level costs more than the one before. (`levelForXp`, `xpForLevel` in `shared/constants/progression.js`)
 - **Answer grace of 300 ms** after the displayed deadline. Answers in that window count but earn no speed bonus.
-- **`round:start` and `round:result` go to each player separately**, because players get different questions. The PRD describes them as match-room broadcasts. Question ids are never sent.
+- **Everyone in a match gets the same question each round**, like one shared battle (`RoundPlanner.js`). A question must be open at every human's level, and repeats and recently seen questions are avoided across the whole lobby. Only the option order is shuffled per player, so "it's B" can't be shouted across a room. `round:start` and `round:result` therefore still go to each player separately (the PRD describes them as match-room broadcasts). Question ids are never sent.
 - **Extra event `player:answered`** for the "who has answered" presence in the UI section. It never says what they answered.
 - **Restart behaviour.** A rehydrated match replays the interrupted round with the same questions after a 10 s resume countdown. Answers given before the crash are discarded.
 - **A match ends when no humans are left alive**, rather than bots playing on alone.
@@ -105,9 +107,10 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 - **Cookies need one site.** The refresh cookie is `SameSite=Lax`, so the client and API must be same-site in production, for example `play.example.com` and `api.example.com`. A `*.pages.dev` client calling an API on another domain would need `COOKIE_SAMESITE=none` and is blocked by browsers that refuse third-party cookies.
 - **Profiles are cached in memory, written through.** The match service reads profiles synchronously, so the socket handshake loads the player's stored profile into the cache first. A character choice is written straight away. Match rewards are written with the match document in one transaction (`matches` insert + `users` `$inc`). The insert is keyed by matchId, so a retried save never pays twice.
 - **Mongoose 8, not 9 (for now).** It was picked while the machine ran Node 20.11. Node is now 26, so Mongoose 9 is possible, but it is a major upgrade with its own breaking changes. Do it as its own change, with `npm run test:db`.
-- **Choose a language (DSA).** `queue:join` takes an optional `language`. DSA offers Python, JavaScript, C++ and Java: 120 generated questions each, verified by `python`, `node`, `g++` and `java` (JDK 11+ source-file mode). C++ snippets are shown without the `#include` lines and `using namespace std;`, and Java snippets without the `public class Main` wrapper; the runner adds both. Java has its own traps on purpose (== vs equals, the Integer cache, `1 + 2 + "3"`, int overflow, char arithmetic), because they are standard placement-test material. An arena shows the picker only when it has at least 10 questions per difficulty in two or more languages (`QuestionBank.languages`, sent in `arenas:status`). Language does not split the queue: questions are chosen per player, so a C++ player and a Python player can share a match, and concept questions with no language go to everyone.
+- **Choose a language (DSA).** `queue:join` takes an optional `language`. DSA offers Python, JavaScript, C++ and Java: 120 generated questions each, verified by `python`, `node`, `g++` and `java` (JDK 11+ source-file mode). C++ snippets are shown without the `#include` lines and `using namespace std;`, and Java snippets without the `public class Main` wrapper; the runner adds both. Java has its own traps on purpose (== vs equals, the Integer cache, `1 + 2 + "3"`, int overflow, char arithmetic), because they are standard placement-test material. An arena shows the picker only when it has at least 10 questions per difficulty in two or more languages (`QuestionBank.languages`, sent in `arenas:status`). Because a match shares its questions, **language splits the queue** (with tier): a C++ player is matched with C++ players, and gets C++ code plus language-free concept questions. With few players online, bots fill the seats as usual.
 - **Exit button (`match:leave` → `match:left`).** Leaving while still alive is a forfeit. You are knocked out at once and placed last among the players still in. You get no XP or coins for the match and lose `LEAVE_XP_PENALTY` (50) XP, never going below 0. In rated matches (ranked, no bots) you also lose `LEAVE_RATING_PENALTY` (20) rating on top of the last-place Elo. Leaving after you were knocked out is free: you only stop spectating. Either way the leaver gets no further events from that match, cannot rejoin it, and can queue again straight away. The penalty is written with the match summary when the match ends. Mongo uses an update pipeline so XP is clamped at 0 in the same atomic write.
 - **Fonts.** Inter for text and Rajdhani for headings and buttons, both self-hosted through `@fontsource` (OFL), so there are no third-party font requests. Code keeps the system monospace font with ligatures off, so `<<` never renders as `≪`.
+- **Friends.** Add a player by their 9-digit UID (search shows name, level, rank and character, never private fields) or straight from the standings on the result screen. Requests can be accepted, declined or cancelled; asking someone who already asked you accepts theirs. A friend shows as Online, In match or Offline, and changes are pushed live (`friend:presence`). Only the last tab closing counts as offline. Limits: 100 friends and 50 waiting requests each way (`shared/constants/social.js`). UID search is rate-limited (6, then one every 3 s) so UIDs can't be scraped. Storage is one `friendships` document per pair, keyed by both UIDs in sorted order, so a pair can never hold two links and two players asking each other at once end up friends, not duplicated. Events: `friend:search|request|respond|remove` in, `friends:update` (the whole list, small by design), `friend:presence` and `friend:search:result` out. The panel is a right-hand column on wide screens and a Friends button with a drawer on phones; it is hidden during a round.
 - **`ENV_FILE`** picks another env file, and `ENV_FILE=none` reads none. Useful on a server, and for test runs that must not touch a developer's `server/.env`.
 - **`clientSentAt` is validated but not stored yet.** It's for the cheat-detection log, which doesn't exist yet.
 
@@ -115,5 +118,6 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 
 1. Client polish: sounds (CC0 pack, mute toggle), profile/leaderboard screens once REST exists, and tuning from real play.
 2. More content: Core CS is still 15 hand-written questions (5 per difficulty, so a whole match repeats them; it needs ~40 per difficulty for the learning path to matter there), and every arena needs MCQ concept questions beside the generated output questions. More generator templates are cheap to add (see `templates/`).
-3. Accounts follow-ups: password reset (needs an email sender), profile/leaderboard REST endpoints, per-user saved Battle Notes.
-4. Not code: Oracle VM + overnight WebSocket check (PRD Day 1).
+3. Social next steps: invite a friend into your match (parties, Phase 2), block a player, and a recent-players list.
+4. Accounts follow-ups: password reset (needs an email sender), profile/leaderboard REST endpoints, per-user saved Battle Notes.
+5. Not code: Oracle VM + overnight WebSocket check (PRD Day 1).

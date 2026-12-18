@@ -5,7 +5,14 @@
 //   create({ uid, email, username, passwordHash }): Promise<User>   // throws DuplicateKeyError
 //   findByEmail(email): Promise<User | null>
 //   findProfile(uid): Promise<StoredProfile | null>
+//   findProfiles(uids): Promise<StoredProfile[]>        // unknown uids are skipped
 //   setCharacter(uid, characterId): Promise<void>
+// }
+// interface FriendRepo {                                 // one link per pair of players
+//   list(uid): Promise<{ uid, status: 'friends' | 'incoming' | 'outgoing', since: Date }[]>
+//   request(from, to, now): Promise<'sent' | 'accepted' | 'exists'>  // 'accepted': `to` had already asked `from`
+//   accept(uid, from, now): Promise<boolean>             // false: no pending request from → uid
+//   remove(uid, other): Promise<boolean>                 // unfriend, decline or cancel
 // }
 // interface RefreshTokenRepo {
 //   insert({ hash, uid, username, family, expiresAt }): Promise<void>
@@ -60,9 +67,58 @@ export class MemoryUserRepo {
     return u ? pick(u) : null;
   }
 
+  async findProfiles(uids) {
+    return uids.map((uid) => this.#byUid.get(uid)).filter(Boolean).map(pick);
+  }
+
   async setCharacter(uid, characterId) {
     const u = this.#byUid.get(uid);
     if (u) u.characterId = characterId;
+  }
+}
+
+/** Both orders of a pair map to one key, so a pair can never have two links. */
+export const pairKey = (a, b) => (a < b ? `${a}:${b}` : `${b}:${a}`);
+
+/** A stored link as the player `uid` sees it. */
+export function friendView(uid, link) {
+  const other = link.users[0] === uid ? link.users[1] : link.users[0];
+  if (link.status === 'accepted') return { uid: other, status: 'friends', since: link.acceptedAt };
+  return { uid: other, status: link.from === uid ? 'outgoing' : 'incoming', since: link.createdAt };
+}
+
+export class MemoryFriendRepo {
+  #links = new Map(); // pairKey → { users: [a, b], from, status: 'pending' | 'accepted', createdAt, acceptedAt }
+
+  async list(uid) {
+    const out = [];
+    for (const link of this.#links.values()) if (link.users.includes(uid)) out.push(friendView(uid, link));
+    return out;
+  }
+
+  async request(from, to, now) {
+    const key = pairKey(from, to);
+    const link = this.#links.get(key);
+    if (!link) {
+      this.#links.set(key, { users: [from, to].sort(), from, status: 'pending', createdAt: new Date(now), acceptedAt: null });
+      return 'sent';
+    }
+    if (link.status === 'pending' && link.from === to) {
+      Object.assign(link, { status: 'accepted', acceptedAt: new Date(now) });
+      return 'accepted';
+    }
+    return 'exists';
+  }
+
+  async accept(uid, from, now) {
+    const link = this.#links.get(pairKey(uid, from));
+    if (!link || link.status !== 'pending' || link.from !== from) return false;
+    Object.assign(link, { status: 'accepted', acceptedAt: new Date(now) });
+    return true;
+  }
+
+  async remove(uid, other) {
+    return this.#links.delete(pairKey(uid, other));
   }
 }
 

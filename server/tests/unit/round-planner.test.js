@@ -21,6 +21,14 @@ test('no player sees the same question twice in a match, and difficulty follows 
   }
 });
 
+test('everyone in the match gets the same question each round', () => {
+  const plan = buildRoundPlan({ pool: makePool(), playerIds: players, format: matchFormatFor('medium'), rng: mulberry32(11) });
+  for (const round of plan.rounds) {
+    const ids = new Set(Object.values(round.assignments).map((a) => a.questionId));
+    assert.equal(ids.size, 1, `round ${round.roundNumber} has ${ids.size} different questions`);
+  }
+});
+
 test('option order is a per-player permutation of the real options', () => {
   const plan = buildRoundPlan({ pool: makePool(), playerIds: players, format: matchFormatFor('easy'), rng: mulberry32(2) });
   for (const round of plan.rounds) {
@@ -78,44 +86,40 @@ test('bots replay recorded performances when they exist, and fall back to questi
   }
 });
 
-test('each player gets code in their own language, plus language-free questions', () => {
+test('a match language gives code in that language, plus language-free questions', () => {
   const pool = makePool(10).flatMap((q) => [
     { ...q, id: `${q.id}-py`, language: 'python' },
     { ...q, id: `${q.id}-cpp`, language: 'cpp' },
     { ...q, id: `${q.id}-mcq` }, // no language: a concept question, fine for everyone
   ]);
-  const plan = buildRoundPlan({
-    pool,
-    playerIds: ['py', 'cpp', 'any'],
-    format: matchFormatFor('medium'),
-    languages: { py: 'python', cpp: 'cpp' },
-    rng: mulberry32(9),
-  });
-  const langsOf = (uid) => new Set(plan.rounds.map((r) => plan.questions[r.assignments[uid].questionId].language ?? null));
-  assert.ok([...langsOf('py')].every((l) => l === 'python' || l === null));
-  assert.ok([...langsOf('cpp')].every((l) => l === 'cpp' || l === null));
-  assert.ok(langsOf('cpp').has('cpp'));
-  assert.ok(langsOf('any').size >= 2, 'no language chosen: the whole pool');
+  const langs = (language, seed) => {
+    const plan = buildRoundPlan({ pool, playerIds: ['a', 'b'], format: matchFormatFor('medium'), language, rng: mulberry32(seed) });
+    return new Set(plan.rounds.map((r) => plan.questions[r.assignments.a.questionId].language ?? null));
+  };
+  const cpp = langs('cpp', 9);
+  assert.ok([...cpp].every((l) => l === 'cpp' || l === null), `got ${[...cpp]}`);
+  assert.ok(cpp.has('cpp'));
+  assert.ok(langs(null, 9).size >= 2, 'no language: the whole pool');
 });
 
 test('a language with no questions at a difficulty falls back to the whole pool instead of failing', () => {
   const pool = makePool(6).map((q) => ({ ...q, language: q.difficulty === 'hard' ? 'python' : 'cpp' }));
-  const plan = buildRoundPlan({ pool, playerIds: ['a'], format: matchFormatFor('hard'), languages: { a: 'cpp' }, rng: mulberry32(3) });
+  const plan = buildRoundPlan({ pool, playerIds: ['a'], format: matchFormatFor('hard'), language: 'cpp', rng: mulberry32(3) });
   assert.equal(plan.rounds.length, 12);
 });
 
-test('topics a player has not reached yet are avoided while open ones remain', () => {
+test('a topic must be open for every human in the match while open ones remain', () => {
   const pool = makePool(20).map((q, i) => ({ ...q, tags: [i % 2 ? 'recursion' : 'loops'] })); // 10 open per difficulty: enough for 7 rounds
-  const plan = buildRoundPlan({
-    pool,
-    playerIds: ['new', 'vet'],
-    format: matchFormatFor('easy'),
-    eligible: { new: (q) => q.tags[0] === 'loops' },
-    rng: mulberry32(4),
-  });
-  const topics = (uid) => plan.rounds.map((r) => plan.questions[r.assignments[uid].questionId].tags[0]);
-  assert.ok(topics('new').every((t) => t === 'loops'), 'a beginner only meets open topics');
-  assert.ok(new Set(topics('vet')).size === 2, 'no rule: both topics');
+  const topics = (eligible) => {
+    const plan = buildRoundPlan({ pool, playerIds: ['new', 'vet'], format: matchFormatFor('easy'), eligible, rng: mulberry32(4) });
+    return plan.rounds.map((r) => plan.questions[r.assignments.vet.questionId].tags[0]);
+  };
+  const always = () => true;
+  assert.ok(
+    topics({ new: (q) => q.tags[0] === 'loops', vet: always }).every((t) => t === 'loops'),
+    'the newer player decides: only topics open for both',
+  );
+  assert.equal(new Set(topics({ new: always, vet: always })).size, 2, 'both open: both topics');
 });
 
 test('when open topics run out, a locked topic beats repeating a question', () => {

@@ -50,6 +50,26 @@ export class ProfileStore {
     }
   }
 
+  /**
+   * Public cards for other players (friends lists, UID search): name, look, level
+   * and rating only. Cached players answer from memory; the rest come from the
+   * repository in one query. Unknown uids are left out.
+   * @returns {Promise<Map<string, { uid, username, characterId, level, rating }>>}
+   */
+  async cards(uids) {
+    const out = new Map();
+    const missing = [];
+    for (const uid of new Set(uids)) {
+      const p = this.#profiles.get(uid);
+      if (p) out.set(uid, publicCard(p));
+      else missing.push(uid);
+    }
+    if (missing.length && this.#repo) {
+      for (const stored of await this.#repo.findProfiles(missing)) out.set(stored.uid, publicCard(stored));
+    }
+    return out;
+  }
+
   /** What the player sees about themselves. Never includes block lists or internal fields. */
   view(uid) {
     const p = this.#profiles.get(uid);
@@ -86,6 +106,16 @@ export class ProfileStore {
       }
     }
   }
+}
+
+function publicCard(p) {
+  return {
+    uid: p.uid,
+    username: p.username,
+    characterId: p.characterId ?? DEFAULT_CHARACTER_ID,
+    level: levelForXp(p.xp ?? 0),
+    rating: p.rating,
+  };
 }
 
 function fromStored(identity, stored) {

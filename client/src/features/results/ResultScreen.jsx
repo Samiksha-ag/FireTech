@@ -4,8 +4,10 @@ import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 import { Bar } from '../home/ProfileCard.jsx';
 import BattleNotes from './BattleNotes.jsx';
+import { RelationButton } from '../friends/FriendsPanel.jsx';
+import { relationIn } from '../../realtime/matchReducer.js';
 
-export default function ResultScreen({ me, end, characterId, profile, profileAtStart, arena, notes = [], onPlayAgain, onHome }) {
+export default function ResultScreen({ me, end, characterId, profile, profileAtStart, arena, notes = [], friends = null, friendActions = null, onPlayAgain, onHome }) {
   const reduce = useReducedMotion();
 
   if (end.void) {
@@ -33,7 +35,7 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
   const newChapters = levelledUp ? (CURRICULUM[arena] ?? []).filter((ch) => ch.level > levelBefore && ch.level <= levelNow) : [];
 
   return (
-    <main className="mx-auto max-w-md px-4 pb-10 pt-6">
+    <main className="mx-auto max-w-md px-4 pb-24 pt-6 xl:pb-10">
       <section
         className="clip-corner relative overflow-hidden border-2 text-center"
         style={{
@@ -143,6 +145,10 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
               {p.isBot && <span className="ml-2 border border-line px-1 text-[10px] uppercase text-muted">bot</span>}
             </span>
             <span className="font-mono tabular-nums text-muted">{p.score} pts</span>
+            {/* Met someone good? Add them straight from the standings. Bots have no profile to add. */}
+            {friends && friendActions && !p.isBot && p.uid !== me.uid && (
+              <RelationButton player={{ uid: p.uid, username: p.username, relation: relationIn(friends, p.uid, me.uid) }} actions={friendActions} compact />
+            )}
           </motion.li>
         ))}
       </ol>

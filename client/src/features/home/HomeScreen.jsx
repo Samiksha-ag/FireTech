@@ -45,7 +45,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
   const searching = screen === 'queue';
 
   return (
-    <main className="mx-auto max-w-xl px-4 pb-10 pt-5">
+    <main className="mx-auto max-w-xl px-4 pb-24 pt-5 xl:pb-10">
       <header className="flex items-center justify-between">
         <h1 className="text-2xl font-display font-bold uppercase tracking-wider">
           Fire<span className="text-accent">Tech</span>
@@ -119,8 +119,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
                 ))}
               </div>
               <p className="mt-1.5 text-[11px] text-muted">
-                Code questions come in {languageName(language)}. Concept questions are the same for everyone, and players with different
-                languages can share a match.
+                Everyone in a match gets the same questions, so you are matched with players who also chose {languageName(language)}.
               </p>
             </section>
           )}

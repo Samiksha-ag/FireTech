@@ -67,6 +67,21 @@ const matchSchema = new Schema(
 );
 matchSchema.index({ 'players.uid': 1, endedAt: -1 }); // match history per player
 
+// One document per pair of players, keyed by both uids in sorted order, so a
+// pair can never hold two links and "request" is a single atomic insert.
+const friendshipSchema = new Schema(
+  {
+    _id: { type: String }, // "<lower uid>:<higher uid>"
+    users: { type: [String], required: true }, // both uids, sorted
+    from: { type: String, required: true }, // who sent the request
+    status: { type: String, enum: ['pending', 'accepted'], required: true },
+    createdAt: { type: Date, required: true },
+    acceptedAt: { type: Date, default: null },
+  },
+  { versionKey: false },
+);
+friendshipSchema.index({ users: 1 }); // a player's whole list in one query
+
 /** Models bound to one connection, so tests can run several databases side by side. */
 export function bindModels(conn) {
   return {
@@ -74,5 +89,6 @@ export function bindModels(conn) {
     RefreshToken: conn.model('RefreshToken', refreshTokenSchema, 'refreshTokens'),
     MatchSnapshot: conn.model('MatchSnapshot', snapshotSchema, 'matchSnapshots'),
     Match: conn.model('Match', matchSchema, 'matches'),
+    Friendship: conn.model('Friendship', friendshipSchema, 'friendships'),
   };
 }

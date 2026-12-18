@@ -80,6 +80,22 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       clearToast() {
         dispatch({ type: 'local:clearToast' });
       },
+      searchFriend(uid) {
+        dispatch({ type: 'local:friendSearch', payload: { uid } });
+        emit(C.FRIEND_SEARCH, { uid });
+      },
+      clearFriendSearch() {
+        dispatch({ type: 'local:clearFriendSearch' });
+      },
+      requestFriend(uid) {
+        emit(C.FRIEND_REQUEST, { uid });
+      },
+      respondFriend(uid, accept) {
+        emit(C.FRIEND_RESPOND, { uid, accept });
+      },
+      removeFriend(uid) {
+        emit(C.FRIEND_REMOVE, { uid });
+      },
     };
   }, []);
 

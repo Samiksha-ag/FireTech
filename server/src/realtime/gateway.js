@@ -14,11 +14,12 @@ export const SOCKET_RATE_LIMIT = Object.freeze({ capacity: 20, refillPerSec: 8 }
  * @param {import('socket.io').Server} a.io
  * @param {(handshake: object) => Promise<{uid: string, username: string} | null>} a.authenticate
  * @param {import('../services/matchService.js').MatchService} a.service
+ * @param {import('../services/friendService.js').FriendService} a.friends
  * @param {ReturnType<import('./emitters.js').createEmitters>} a.out
  * @param {{ now(): number }} a.clock
  * @param {object} a.log
  */
-export function attachGateway({ io, authenticate, service, out, clock, log, rateLimit = SOCKET_RATE_LIMIT }) {
+export function attachGateway({ io, authenticate, service, friends, out, clock, log, rateLimit = SOCKET_RATE_LIMIT }) {
   io.use(async (socket, next) => {
     try {
       const identity = await authenticate(socket.handshake);
@@ -37,6 +38,7 @@ export function attachGateway({ io, authenticate, service, out, clock, log, rate
     socket.join(userRoom(uid));
     const liveMatchId = service.connected(socket.data.identity);
     if (liveMatchId) socket.join(matchRoom(liveMatchId)); // the client still sends match:rejoin for state
+    friends.connected(uid).catch((err) => log.error('could not load friends', { uid, err }));
 
     const bucket = createTokenBucket(rateLimit, clock.now());
 
@@ -45,17 +47,23 @@ export function attachGateway({ io, authenticate, service, out, clock, log, rate
         if (!bucket.take(clock.now())) return out.socketError(socket, ERR.RATE_LIMITED);
         const parsed = parseClientEvent(eventName, payload);
         if (!parsed.ok) return out.socketError(socket, ERR.INVALID_PAYLOAD);
-        try {
-          const code = handler({ uid, data: parsed.data, service });
-          if (code) out.socketError(socket, code);
-        } catch (err) {
+        const failed = (err) => {
           log.error('handler failed', { event: eventName, uid, err });
           out.socketError(socket, ERR.INTERNAL);
+        };
+        try {
+          const code = handler({ uid, data: parsed.data, service, friends });
+          // Match handlers answer at once; friend handlers wait on storage.
+          if (code instanceof Promise) code.then((c) => c && out.socketError(socket, c), failed);
+          else if (code) out.socketError(socket, code);
+        } catch (err) {
+          failed(err);
         }
       });
     }
 
     socket.on('disconnect', async () => {
+      friends.disconnected(uid);
       try {
         // Only the player's last tab closing counts as leaving.
         const remaining = await io.in(userRoom(uid)).fetchSockets();

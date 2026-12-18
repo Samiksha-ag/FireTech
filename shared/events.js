@@ -11,6 +11,10 @@ export const CLIENT_EVENTS = Object.freeze({
   MATCH_REJOIN: 'match:rejoin',
   MATCH_LEAVE: 'match:leave', // exit mid-match: a player still alive takes the leave penalty
   ROOM_ACTION: 'room:action',
+  FRIEND_SEARCH: 'friend:search', // look a player up by their 9-digit UID
+  FRIEND_REQUEST: 'friend:request', // send a request (accepts theirs if they already sent one)
+  FRIEND_RESPOND: 'friend:respond', // accept or decline a request you received
+  FRIEND_REMOVE: 'friend:remove', // unfriend, or cancel a request you sent
 });
 
 /** Events the server sends to clients. */
@@ -28,7 +32,10 @@ export const SERVER_EVENTS = Object.freeze({
   MATCH_END: 'match:end',
   MATCH_LEFT: 'match:left', // to the leaver only: you are out of the match, with your placement and penalty
   PROFILE_UPDATE: 'profile:update', // your own profile: on connect and after every match
-  ARENAS_STATUS: 'arenas:status', // which arenas and difficulties the question bank can run, on connect
+  ARENAS_STATUS: 'arenas:status', // which arenas, tiers and languages the question bank can run, on connect
+  FRIENDS_UPDATE: 'friends:update', // your whole friends list and requests: on connect and after every change
+  FRIEND_PRESENCE: 'friend:presence', // one friend went online, into a match, or offline
+  FRIEND_SEARCH_RESULT: 'friend:search:result', // the player behind a UID, or null
   ERROR: 'error',
 });
 
@@ -59,6 +66,11 @@ export const ERROR_CODES = Object.freeze({
   LANGUAGE_UNAVAILABLE: 'LANGUAGE_UNAVAILABLE',
   MODE_UNAVAILABLE: 'MODE_UNAVAILABLE',
   CHARACTER_LOCKED: 'CHARACTER_LOCKED',
+  PLAYER_NOT_FOUND: 'PLAYER_NOT_FOUND',
+  FRIEND_SELF: 'FRIEND_SELF',
+  FRIEND_LIMIT: 'FRIEND_LIMIT',
+  FRIEND_REQUEST_LIMIT: 'FRIEND_REQUEST_LIMIT',
+  NO_SUCH_REQUEST: 'NO_SUCH_REQUEST',
   INTERNAL: 'INTERNAL',
   // REST auth
   INVALID_INPUT: 'INVALID_INPUT',
@@ -90,6 +102,11 @@ export const ERROR_MESSAGES = Object.freeze({
   LANGUAGE_UNAVAILABLE: 'That language is not available in this arena yet.',
   MODE_UNAVAILABLE: 'That mode is not open yet.',
   CHARACTER_LOCKED: 'That character unlocks at a higher level.',
+  PLAYER_NOT_FOUND: 'No player has that UID.',
+  FRIEND_SELF: 'That is your own UID.',
+  FRIEND_LIMIT: 'A friends list holds 100 players. Remove someone first.',
+  FRIEND_REQUEST_LIMIT: 'Too many requests are waiting. Let some get answered first.',
+  NO_SUCH_REQUEST: 'That request is no longer there.',
   INTERNAL: 'Something went wrong on our side.',
   INVALID_INPUT: 'Please check the highlighted fields.',
   EMAIL_TAKEN: 'An account with that email already exists.',

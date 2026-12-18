@@ -3,13 +3,17 @@
 import { bandForRound } from '@firetech/shared/constants';
 import { shuffle } from './random.js';
 
-// Lower is better. Repeating within the match is worst, then a recently seen
-// question, then sharing a question with another player in the same round.
+// Everyone in a match answers the same question each round (one shared plan,
+// like a real battle). Only the option order is shuffled per player, so
+// "it's B" can't be shouted across a room.
+//
+// Lower is better. Repeating within the match is worst, then a topic someone's
+// level hasn't opened yet, then a question the players saw recently.
 const PENALTY_USED_IN_MATCH = 4;
-// A topic the player's level hasn't opened yet: avoided, but better than repeating a question.
+// A topic not open for every human yet: avoided, but better than repeating a question.
 const PENALTY_LOCKED_TOPIC = 3;
+// Scaled by the share of players who saw it recently: 2 when everyone did.
 const PENALTY_SEEN_RECENTLY = 2;
-const PENALTY_SHARED_THIS_ROUND = 1;
 
 function validateQuestion(q) {
   if (!q?.id) throw new TypeError('Question is missing an id');
@@ -27,14 +31,15 @@ function validateQuestion(q) {
  * @param {string[]} a.playerIds    every participant, bots included
  * @param {object}   a.format       from matchFormatFor()
  * @param {Object<string, Iterable<string>>} [a.recentlySeen] question ids each player saw in the last 30 days
- * @param {Object<string, string>} [a.languages] uid → chosen language. That player gets code
- *   questions in that language plus language-free ones; no entry means the whole pool.
+ * @param {string|null} [a.language] the match's language: code questions in it plus language-free
+ *   ones. null means the whole pool. Falls back to the whole pool if a difficulty has none.
  * @param {Object<string, (q: object) => boolean>} [a.eligible] uid → whether a question suits the
- *   player's learning path (its topic is open at their level). Others are used only to avoid a repeat.
+ *   player's learning path (its topic is open at their level). A question must suit everyone;
+ *   others are used only to avoid a repeat.
  * @param {() => number} a.rng
  * @returns {{ rounds: object[], questions: Object<string, object> }}
  */
-export function buildRoundPlan({ pool, playerIds, format, recentlySeen = {}, languages = {}, eligible = {}, rng }) {
+export function buildRoundPlan({ pool, playerIds, format, recentlySeen = {}, language = null, eligible = {}, rng }) {
   if (!playerIds?.length) throw new TypeError('buildRoundPlan needs at least one player');
   pool.forEach(validateQuestion);
 
@@ -44,8 +49,9 @@ export function buildRoundPlan({ pool, playerIds, format, recentlySeen = {}, lan
     byDifficulty.get(q.difficulty).push(q);
   }
 
-  const usedByPlayer = new Map(playerIds.map((uid) => [uid, new Set()]));
-  const seenByPlayer = new Map(playerIds.map((uid) => [uid, new Set(recentlySeen[uid] ?? [])]));
+  const used = new Set();
+  const seenSets = playerIds.map((uid) => new Set(recentlySeen[uid] ?? []));
+  const rules = Object.values(eligible);
   const questions = {};
   const rounds = [];
 
@@ -55,45 +61,34 @@ export function buildRoundPlan({ pool, playerIds, format, recentlySeen = {}, lan
     if (!candidates?.length) {
       throw new Error(`Question pool has no "${band.difficulty}" questions`);
     }
+    const inLanguage = language ? candidates.filter((q) => q.language == null || q.language === language) : candidates;
 
-    const sharedThisRound = new Set();
+    let best = null;
+    let bestPenalty = Infinity;
+    let ties = 0;
+    for (const q of inLanguage.length ? inLanguage : candidates) {
+      const seenBy = seenSets.reduce((n, seen) => n + (seen.has(q.id) ? 1 : 0), 0);
+      const penalty =
+        (used.has(q.id) ? PENALTY_USED_IN_MATCH : 0) +
+        (rules.every((suits) => suits(q)) ? 0 : PENALTY_LOCKED_TOPIC) +
+        (PENALTY_SEEN_RECENTLY * seenBy) / playerIds.length;
+      if (penalty < bestPenalty) {
+        best = q;
+        bestPenalty = penalty;
+        ties = 1;
+      } else if (penalty === bestPenalty) {
+        ties += 1;
+        if (rng() < 1 / ties) best = q; // uniform choice among equally good candidates
+      }
+    }
+    used.add(best.id);
+    questions[best.id] = best;
+
+    const optionIds = best.options.map((o) => o.id);
     const assignments = {};
     for (const uid of playerIds) {
-      const used = usedByPlayer.get(uid);
-      const seen = seenByPlayer.get(uid);
-      const lang = languages[uid];
-      const own = lang ? candidates.filter((q) => q.language == null || q.language === lang) : candidates;
-      const suits = eligible[uid] ?? (() => true);
-      let best = null;
-      let bestPenalty = Infinity;
-      let ties = 0;
-      for (const q of own.length ? own : candidates) {
-        const penalty =
-          (used.has(q.id) ? PENALTY_USED_IN_MATCH : 0) +
-          (suits(q) ? 0 : PENALTY_LOCKED_TOPIC) +
-          (seen.has(q.id) ? PENALTY_SEEN_RECENTLY : 0) +
-          (sharedThisRound.has(q.id) ? PENALTY_SHARED_THIS_ROUND : 0);
-        if (penalty < bestPenalty) {
-          best = q;
-          bestPenalty = penalty;
-          ties = 1;
-        } else if (penalty === bestPenalty) {
-          ties += 1;
-          if (rng() < 1 / ties) best = q; // uniform choice among equally good candidates
-        }
-      }
-      used.add(best.id);
-      sharedThisRound.add(best.id);
-      questions[best.id] = best;
-      assignments[uid] = {
-        questionId: best.id,
-        optionOrder: shuffle(
-          best.options.map((o) => o.id),
-          rng,
-        ),
-      };
+      assignments[uid] = { questionId: best.id, optionOrder: shuffle(optionIds, rng) };
     }
-
     rounds.push({ roundNumber, difficulty: band.difficulty, windowMs: band.windowMs, assignments });
   }
 

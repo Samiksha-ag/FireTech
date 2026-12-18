@@ -1,0 +1,364 @@
+import { useEffect, useId, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { rankFor, PRESENCE } from '@firetech/shared/constants';
+import CharacterAvatar from '../../components/CharacterAvatar.jsx';
+import RankBadge from '../../components/RankBadge.jsx';
+
+const STATUS = {
+  [PRESENCE.ONLINE]: { label: 'Online', dot: 'bg-success', text: 'text-success', order: 0 },
+  [PRESENCE.IN_MATCH]: { label: 'In match', dot: 'bg-warn', text: 'text-warn', order: 1 },
+  [PRESENCE.OFFLINE]: { label: 'Offline', dot: 'bg-muted/50', text: 'text-muted', order: 2 },
+};
+
+const UID_RULE = /^\d{9}$/;
+
+/** Online first, then in a match, then offline; by name inside each group. */
+export function sortFriends(list) {
+  return [...list].sort(
+    (a, b) => (STATUS[a.status]?.order ?? 3) - (STATUS[b.status]?.order ?? 3) || a.username.localeCompare(b.username),
+  );
+}
+
+/**
+ * The friends section: a fixed column on the right of wide screens, and a
+ * button that opens the same panel as a drawer on phones and narrow windows.
+ */
+export default function FriendsDock({ me, friends, search, actions }) {
+  const [open, setOpen] = useState(false);
+  const online = friends?.friends.filter((f) => f.status !== PRESENCE.OFFLINE).length ?? 0;
+  const requests = friends?.incoming.length ?? 0;
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  return (
+    <>
+      <aside className="fixed inset-y-0 right-0 hidden w-80 border-l border-line bg-panel xl:flex xl:flex-col" aria-label="Friends">
+        <FriendsPanel me={me} friends={friends} search={search} actions={actions} />
+      </aside>
+
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="clip-corner-sm fixed bottom-4 right-4 z-30 flex items-center gap-2 border-2 border-accent bg-panel-2 px-3 py-2 font-display text-sm font-bold uppercase tracking-wider shadow-lg xl:hidden"
+        aria-label={`Friends: ${online} online${requests ? `, ${requests} new requests` : ''}`}
+      >
+        <span aria-hidden className="text-accent">
+          ⚇
+        </span>
+        Friends
+        <span className="font-mono text-xs text-success">{online}</span>
+        {requests > 0 && <span className="grid size-5 place-items-center bg-danger font-mono text-[11px] text-white">{requests}</span>}
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div className="fixed inset-0 z-40 xl:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <button type="button" aria-label="Close friends" className="absolute inset-0 bg-ink/70" onClick={() => setOpen(false)} />
+            <motion.aside
+              role="dialog"
+              aria-modal="true"
+              aria-label="Friends"
+              className="absolute inset-y-0 right-0 flex w-[min(92vw,360px)] flex-col border-l border-line bg-panel"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'tween', duration: 0.2 }}
+            >
+              <FriendsPanel me={me} friends={friends} search={search} actions={actions} onClose={() => setOpen(false)} />
+            </motion.aside>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
+export function FriendsPanel({ me, friends, search, actions, onClose }) {
+  const [tab, setTab] = useState('friends');
+  const underlineId = useId(); // the column and the drawer are both mounted: each needs its own underline
+  const list = sortFriends(friends?.friends ?? []);
+  const online = list.filter((f) => f.status !== PRESENCE.OFFLINE).length;
+  const incoming = friends?.incoming ?? [];
+  const outgoing = friends?.outgoing ?? [];
+  const tabs = [
+    { id: 'friends', label: 'Friends', count: list.length },
+    { id: 'requests', label: 'Requests', count: incoming.length, alert: incoming.length > 0 },
+    { id: 'add', label: 'Add' },
+  ];
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <header className="flex items-center justify-between border-b border-line px-4 py-3">
+        <h2 className="font-display text-lg font-bold uppercase tracking-wider">
+          Friends <span className="font-mono text-xs font-normal text-muted">{online} online</span>
+        </h2>
+        {onClose && (
+          <button type="button" onClick={onClose} className="px-2 text-xl leading-none text-muted hover:text-fg" aria-label="Close friends">
+            ×
+          </button>
+        )}
+      </header>
+
+      <div className="grid grid-cols-3 border-b border-line" role="tablist" aria-label="Friends sections">
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.id}
+            onClick={() => setTab(t.id)}
+            className={`relative py-2.5 font-display text-xs font-bold uppercase tracking-widest ${tab === t.id ? 'text-accent' : 'text-muted hover:text-fg'}`}
+          >
+            {t.label}
+            {t.count > 0 && <span className={`ml-1 font-mono ${t.alert ? 'text-danger' : ''}`}>{t.count}</span>}
+            {tab === t.id && <motion.span layoutId={underlineId} className="absolute inset-x-3 bottom-0 h-0.5 bg-accent" />}
+          </button>
+        ))}
+      </div>
+
+      <div className="min-h-0 flex-1 overflow-y-auto p-3" role="tabpanel">
+        {!friends ? (
+          <p className="p-3 text-sm text-muted">Loading…</p>
+        ) : tab === 'friends' ? (
+          <FriendList list={list} onRemove={actions.removeFriend} onAdd={() => setTab('add')} />
+        ) : tab === 'requests' ? (
+          <Requests incoming={incoming} outgoing={outgoing} actions={actions} />
+        ) : (
+          <AddFriend me={me} search={search} actions={actions} />
+        )}
+      </div>
+    </div>
+  );
+}
+
+function PlayerLine({ player, children, sub }) {
+  return (
+    <li className="clip-corner-sm flex items-center gap-2.5 border border-line bg-panel-2 p-2">
+      <div className="overflow-hidden border border-line">
+        <CharacterAvatar characterId={player.characterId} size={40} />
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-1.5">
+          <span className="truncate font-bold">{player.username}</span>
+          <span className="clip-corner-sm shrink-0 bg-accent/15 px-1 font-mono text-[10px] font-bold text-accent">LV {player.level}</span>
+        </div>
+        <div className="flex items-center gap-1.5 text-[11px]">
+          <RankBadge rating={player.rating} size={14} />
+          <span className="text-muted">{rankFor(player.rating).label}</span>
+          {sub}
+        </div>
+      </div>
+      {children}
+    </li>
+  );
+}
+
+function FriendList({ list, onRemove, onAdd }) {
+  const [confirming, setConfirming] = useState(null);
+  if (!list.length) {
+    return (
+      <div className="p-3 text-sm text-muted">
+        <p>No friends yet. Add players you met in a match, or search a friend’s UID.</p>
+        <button type="button" onClick={onAdd} className="clip-corner-sm mt-3 border border-accent px-3 py-1.5 font-display text-xs font-bold uppercase tracking-wider text-accent">
+          Add a friend
+        </button>
+      </div>
+    );
+  }
+  return (
+    <ul className="space-y-2">
+      {list.map((f) => {
+        const s = STATUS[f.status] ?? STATUS[PRESENCE.OFFLINE];
+        return (
+          <PlayerLine
+            key={f.uid}
+            player={f}
+            sub={
+              <span className={`ml-auto flex items-center gap-1 ${s.text}`}>
+                <span aria-hidden className={`size-1.5 rounded-full ${s.dot}`} />
+                {s.label}
+              </span>
+            }
+          >
+            {confirming === f.uid ? (
+              <span className="flex flex-col gap-1">
+                <button type="button" onClick={() => onRemove(f.uid)} className="bg-danger px-2 py-0.5 text-[11px] font-bold text-white">
+                  Remove
+                </button>
+                <button type="button" onClick={() => setConfirming(null)} className="px-2 py-0.5 text-[11px] text-muted">
+                  Keep
+                </button>
+              </span>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirming(f.uid)}
+                className="px-1.5 text-lg leading-none text-muted hover:text-danger"
+                aria-label={`Remove ${f.username}`}
+              >
+                ×
+              </button>
+            )}
+          </PlayerLine>
+        );
+      })}
+    </ul>
+  );
+}
+
+function Requests({ incoming, outgoing, actions }) {
+  if (!incoming.length && !outgoing.length) return <p className="p-3 text-sm text-muted">No requests right now.</p>;
+  return (
+    <div className="space-y-4">
+      {incoming.length > 0 && (
+        <section>
+          <h3 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-muted">Received</h3>
+          <ul className="space-y-2">
+            {incoming.map((p) => (
+              <PlayerLine key={p.uid} player={p}>
+                <span className="flex flex-col gap-1">
+                  <button
+                    type="button"
+                    onClick={() => actions.respondFriend(p.uid, true)}
+                    className="clip-corner-sm bg-accent px-2.5 py-1 font-display text-[11px] font-bold uppercase text-ink"
+                  >
+                    Accept
+                  </button>
+                  <button type="button" onClick={() => actions.respondFriend(p.uid, false)} className="px-2 py-0.5 text-[11px] text-muted hover:text-fg">
+                    Decline
+                  </button>
+                </span>
+              </PlayerLine>
+            ))}
+          </ul>
+        </section>
+      )}
+      {outgoing.length > 0 && (
+        <section>
+          <h3 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-muted">Sent</h3>
+          <ul className="space-y-2">
+            {outgoing.map((p) => (
+              <PlayerLine key={p.uid} player={p} sub={<span className="ml-auto text-muted">Waiting</span>}>
+                <button type="button" onClick={() => actions.removeFriend(p.uid)} className="px-2 py-0.5 text-[11px] text-muted hover:text-danger">
+                  Cancel
+                </button>
+              </PlayerLine>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}
+
+function AddFriend({ me, search, actions }) {
+  const [uid, setUid] = useState(search?.uid ?? '');
+  const [copied, setCopied] = useState(false);
+  const valid = UID_RULE.test(uid);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(me.uid);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setCopied(false); // clipboard blocked: the UID is on screen to copy by hand
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="clip-corner-sm flex items-center justify-between border border-line bg-panel-2 px-3 py-2">
+        <div>
+          <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Your UID</div>
+          <div className="font-mono text-base tracking-wider">{me.uid}</div>
+        </div>
+        <button type="button" onClick={copy} className="clip-corner-sm border border-line px-2.5 py-1 text-xs font-bold uppercase">
+          {copied ? 'Copied' : 'Copy'}
+        </button>
+      </div>
+
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (valid) actions.searchFriend(uid);
+        }}
+      >
+        <label htmlFor="friend-uid" className="text-[10px] font-bold uppercase tracking-widest text-muted">
+          Search by UID
+        </label>
+        <div className="mt-1 flex gap-2">
+          <input
+            id="friend-uid"
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={9}
+            placeholder="9-digit UID"
+            value={uid}
+            onChange={(e) => {
+              setUid(e.target.value.replace(/\D/g, '').slice(0, 9));
+              if (search) actions.clearFriendSearch();
+            }}
+            className="min-w-0 flex-1 border border-line bg-ink px-3 py-2 font-mono tracking-wider outline-none focus:border-accent"
+          />
+          <button
+            type="submit"
+            disabled={!valid || search?.pending}
+            className="clip-corner-sm bg-accent px-4 font-display text-sm font-bold uppercase tracking-wider text-ink disabled:opacity-40"
+          >
+            {search?.pending ? '…' : 'Search'}
+          </button>
+        </div>
+      </form>
+
+      {search && !search.pending && (
+        <div aria-live="polite">
+          {search.player ? (
+            <ul>
+              <PlayerLine player={search.player}>
+                <RelationButton player={search.player} actions={actions} />
+              </PlayerLine>
+            </ul>
+          ) : (
+            <p className="text-sm text-muted">No player has UID {search.uid}.</p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** The one action that makes sense for this player right now. Also used on the result screen. */
+export function RelationButton({ player, actions, compact = false }) {
+  const pad = compact ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-[11px]';
+  switch (player.relation) {
+    case 'self':
+      return <span className={`${pad} text-muted`}>You</span>;
+    case 'friends':
+      return <span className={`${pad} text-success`}>✓ Friends</span>;
+    case 'outgoing':
+      return <span className={`${pad} text-muted`}>Request sent</span>;
+    case 'incoming':
+      return (
+        <button type="button" onClick={() => actions.respondFriend(player.uid, true)} className={`clip-corner-sm bg-accent font-display font-bold uppercase text-ink ${pad}`}>
+          Accept
+        </button>
+      );
+    default:
+      return (
+        <button
+          type="button"
+          onClick={() => actions.requestFriend(player.uid)}
+          className={`clip-corner-sm border border-accent font-display font-bold uppercase text-accent hover:bg-accent/10 ${pad}`}
+          aria-label={`Add ${player.username} as a friend`}
+        >
+          + Add
+        </button>
+      );
+  }
+}

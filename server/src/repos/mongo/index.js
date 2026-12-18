@@ -2,7 +2,7 @@
 // services/persistence.js, backed by Mongoose.
 import mongoose from 'mongoose';
 import { bindModels } from './models.js';
-import { DuplicateKeyError, PROFILE_FIELDS } from '../memory.js';
+import { DuplicateKeyError, PROFILE_FIELDS, pairKey, friendView } from '../memory.js';
 
 const PROFILE_PROJECTION = ['uid', 'username', ...PROFILE_FIELDS].join(' ');
 
@@ -24,6 +24,7 @@ export async function connectMongo(uri, { log } = {}) {
     models,
     users: new MongoUserRepo(models),
     refreshTokens: new MongoRefreshTokenRepo(models),
+    friends: new MongoFriendRepo(models),
     persistence: new MongoPersistence(conn, models),
     close: () => conn.close(),
   };
@@ -62,8 +63,51 @@ export class MongoUserRepo {
     return doc;
   }
 
+  async findProfiles(uids) {
+    if (!uids.length) return [];
+    const docs = await this.User.find({ uid: { $in: uids } }, PROFILE_PROJECTION).lean();
+    return docs.map(({ _id, ...doc }) => doc);
+  }
+
   async setCharacter(uid, characterId) {
     await this.User.updateOne({ uid }, { $set: { characterId } });
+  }
+}
+
+export class MongoFriendRepo {
+  constructor({ Friendship }) {
+    this.Friendship = Friendship;
+  }
+
+  async list(uid) {
+    const links = await this.Friendship.find({ users: uid }).lean();
+    return links.map((link) => friendView(uid, link));
+  }
+
+  /** One insert decides it: the unique _id means two racing requests can't both create a link. */
+  async request(from, to, now) {
+    const _id = pairKey(from, to);
+    try {
+      await this.Friendship.create({ _id, users: [from, to].sort(), from, status: 'pending', createdAt: new Date(now) });
+      return 'sent';
+    } catch (err) {
+      if (err?.code !== 11000) throw err;
+    }
+    // A link exists. If it is their pending request to us, asking back accepts it.
+    return (await this.accept(from, to, now)) ? 'accepted' : 'exists';
+  }
+
+  async accept(uid, from, now) {
+    const res = await this.Friendship.updateOne(
+      { _id: pairKey(uid, from), status: 'pending', from },
+      { $set: { status: 'accepted', acceptedAt: new Date(now) } },
+    );
+    return res.modifiedCount === 1;
+  }
+
+  async remove(uid, other) {
+    const res = await this.Friendship.deleteOne({ _id: pairKey(uid, other) });
+    return res.deletedCount === 1;
   }
 }
 

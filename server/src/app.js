@@ -7,6 +7,8 @@ import { ENGINE_TICK_MS, MATCHMAKING } from '@firetech/shared/constants';
 import { createEmitters } from './realtime/emitters.js';
 import { attachGateway } from './realtime/gateway.js';
 import { MatchService } from './services/matchService.js';
+import { FriendService } from './services/friendService.js';
+import { MemoryFriendRepo } from './repos/memory.js';
 
 /** Oversized payloads are dropped at the transport, before any handler runs. */
 const MAX_PAYLOAD_BYTES = 4096;
@@ -18,6 +20,7 @@ export function createApp({
   questionBank,
   profiles,
   persistence,
+  friendRepo = new MemoryFriendRepo(),
   authenticate,
   auth = null, // AuthService: enables /api/v1/auth
   cookie = { secure: false, sameSite: 'lax' },
@@ -43,8 +46,21 @@ export function createApp({
     cors: { origin: corsOrigins },
   });
   const out = createEmitters(io);
-  const service = new MatchService({ clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig, writeRetryDelaysMs });
-  attachGateway({ io, authenticate, service, out, clock, log });
+  // Each needs the other: friends ask who is in a match; matches announce when presence changes.
+  const friends = new FriendService({ repo: friendRepo, profiles, out, clock, log, inMatch: (uid) => Boolean(service.matchIdFor(uid)) });
+  const service = new MatchService({
+    clock,
+    rng,
+    questionBank,
+    profiles,
+    persistence,
+    out,
+    log,
+    matchmakingConfig,
+    writeRetryDelaysMs,
+    onPresence: (uid) => friends.presenceChanged(uid),
+  });
+  attachGateway({ io, authenticate, service, friends, out, clock, log });
 
   /** Starts the engine tick and the matchmaking tick. Returns a stop function. */
   function startLoops() {
@@ -71,5 +87,5 @@ export function createApp({
     await service.flush();
   }
 
-  return { httpServer, io, service, startLoops, listen, close };
+  return { httpServer, io, service, friends, startLoops, listen, close };
 }

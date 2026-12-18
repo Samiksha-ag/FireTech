@@ -170,3 +170,38 @@ describe('match persistence', () => {
     assert.equal(rookie.rating, 1200, 'casual: rating untouched');
   });
 });
+
+describe('friends', () => {
+  const A = '100000701';
+  const B = '100000702';
+  const C2 = '100000703';
+
+  test('request, accept, list from both sides, remove', async () => {
+    assert.equal(await db.friends.request(A, B, 1_000), 'sent');
+    assert.equal(await db.friends.request(A, B, 2_000), 'exists', 'asking twice changes nothing');
+    assert.deepEqual((await db.friends.list(A)).map((l) => [l.uid, l.status]), [[B, 'outgoing']]);
+    assert.deepEqual((await db.friends.list(B)).map((l) => [l.uid, l.status]), [[A, 'incoming']]);
+    assert.equal(await db.friends.accept(A, B, 3_000), false, 'only the receiver can accept');
+    assert.equal(await db.friends.accept(B, A, 3_000), true);
+    assert.deepEqual((await db.friends.list(A)).map((l) => [l.uid, l.status]), [[B, 'friends']]);
+    assert.equal((await db.friends.list(B))[0].since.valueOf(), 3_000);
+    assert.equal(await db.friends.remove(B, A), true);
+    assert.deepEqual(await db.friends.list(A), []);
+    assert.equal(await db.friends.remove(B, A), false);
+  });
+
+  test('asking back accepts, and two racing requests leave one link', async () => {
+    const results = await Promise.all([db.friends.request(A, C2, 1_000), db.friends.request(C2, A, 1_000)]);
+    assert.deepEqual(results.sort(), ['accepted', 'sent']);
+    assert.deepEqual((await db.friends.list(C2)).map((l) => [l.uid, l.status]), [[A, 'friends']]);
+    assert.equal(await db.models.Friendship.countDocuments({ users: A }), 1);
+  });
+
+  test('profile cards come from the database in one query, skipping unknown uids', async () => {
+    await db.users.create(user(41));
+    await db.users.create(user(42));
+    const cards = await new ProfileStore({ repo: db.users }).cards(['100000041', '100000042', '999999990']);
+    assert.deepEqual([...cards.keys()].sort(), ['100000041', '100000042']);
+    assert.deepEqual(cards.get('100000041'), { uid: '100000041', username: 'player_41', characterId: 'kernel', level: 0, rating: 1200 });
+  });
+});

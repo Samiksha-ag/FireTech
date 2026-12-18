@@ -12,17 +12,19 @@ import { createBotPlayer } from '../game/bots/BotDirector.js';
 import { MatchmakingQueue } from '../matchmaking/MatchmakingQueue.js';
 import { createTicket } from '../matchmaking/Ticket.js';
 
-// Players queue with others in the same learning tier, so everyone in a match faces the same ramp.
-const queueKey = ({ mode, arena, tier, ranked }) => `${mode}:${arena}:${tier}:${ranked ? 'ranked' : 'casual'}`;
+// Players queue with others in the same learning tier and language: everyone in a
+// match answers the same question each round, so they must share both.
+const queueKey = ({ mode, arena, tier, language, ranked }) =>
+  `${mode}:${arena}:${tier}:${language ?? 'any'}:${ranked ? 'ranked' : 'casual'}`;
 
 /** Waits between attempts of a failed database write: about a minute in total. */
 export const WRITE_RETRY_DELAYS_MS = Object.freeze([1_000, 5_000, 15_000, 40_000]);
 
 export class MatchService {
   #registry = new MatchRegistry();
-  /** key → { queue, mode, arena, tier, ranked } */
+  /** key → { queue, mode, arena, tier, language, ranked } */
   #queues = new Map();
-  /** uid → { key, ticketId, language } */
+  /** uid → { key, ticketId } */
   #queued = new Map();
   /** matchId → promise chain, so a match's writes land in order */
   #writes = new Map();
@@ -39,6 +41,7 @@ export class MatchService {
    * @param {object} [a.matchmakingConfig] overrides for MATCHMAKING constants
    * @param {number[]} [a.writeRetryDelaysMs] waits between attempts when a database write fails
    * @param {(ms: number) => Promise<void>} [a.sleep]
+   * @param {(uid: string) => void} [a.onPresence] a player entered or left a match (friends see it)
    */
   constructor({
     clock,
@@ -51,8 +54,9 @@ export class MatchService {
     matchmakingConfig = {},
     writeRetryDelaysMs = WRITE_RETRY_DELAYS_MS,
     sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+    onPresence = () => {},
   }) {
-    Object.assign(this, { clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig, writeRetryDelaysMs, sleep });
+    Object.assign(this, { clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig, writeRetryDelaysMs, sleep, onPresence });
   }
 
   // ------------------------------------------------------------ lifecycle
@@ -119,13 +123,14 @@ export class MatchService {
     }
 
     const now = this.clock.now();
-    const key = queueKey({ mode, arena, tier, ranked });
+    const key = queueKey({ mode, arena, tier, language, ranked });
     if (!this.#queues.has(key)) {
       this.#queues.set(key, {
         queue: new MatchmakingQueue({ key, config: this.matchmakingConfig }),
         mode,
         arena,
         tier,
+        language,
         ranked,
       });
     }
@@ -136,9 +141,7 @@ export class MatchService {
       joinedAt: now,
     });
     queue.enqueue(ticket);
-    // Language doesn't split the queue: questions are chosen per player, so a
-    // C++ player and a Python player can share a match.
-    this.#queued.set(uid, { key, ticketId: ticket.id, language });
+    this.#queued.set(uid, { key, ticketId: ticket.id });
     this.out.toUser(uid, S.QUEUE_STATUS, queue.status(ticket.id, now));
     return null;
   }
@@ -184,6 +187,7 @@ export class MatchService {
       this.log.info('player left match', { matchId: match.id, uid });
     }
     this.#dispatch(match.id, events);
+    this.onPresence(uid);
     return null;
   }
 
@@ -239,21 +243,17 @@ export class MatchService {
     return this.#registry.get(current);
   }
 
-  #formMatch({ mode, arena, tier, ranked }, { tickets, bots }, now) {
+  #formMatch({ mode, arena, tier, language, ranked }, { tickets, bots }, now) {
     const humans = tickets.flatMap((t) => t.members).map(({ uid }) => this.profiles.get(uid));
     const botUids = Array.from({ length: bots }, (_, i) => `bot-${i + 1}`);
-    const languages = {};
+    // One question per round for everyone, so it must be open at every human's level.
     const eligible = {};
-    for (const h of humans) {
-      const language = this.#queued.get(h.uid)?.language;
-      if (language) languages[h.uid] = language;
-      eligible[h.uid] = (q) => topicUnlocked(arena, topicOf(q), h.level);
-    }
+    for (const h of humans) eligible[h.uid] = (q) => topicUnlocked(arena, topicOf(q), h.level);
     const plan = buildRoundPlan({
       pool: this.questionBank.pool(arena),
       playerIds: [...humans.map((h) => h.uid), ...botUids],
       format: matchFormatFor(tier),
-      languages,
+      language,
       eligible,
       rng: this.rng,
     });
@@ -291,12 +291,13 @@ export class MatchService {
         arena,
         difficulty: tier,
         ranked,
-        language: languages[h.uid] ?? null,
+        language,
         players: roster,
         botFlags: roster.map((p) => p.isBot),
       });
     }
     this.log.info('match formed', { matchId: match.id, humans: humans.length, bots });
+    for (const h of humans) this.onPresence(h.uid);
     this.#dispatch(match.id, match.open(now));
   }
 
@@ -312,6 +313,8 @@ export class MatchService {
         this.#write(matchId, () => this.persistence.saveMatchSummary(summary));
         this.#write(matchId, () => this.persistence.deleteSnapshot(matchId), { last: true });
         this.out.closeMatch(matchId);
+        this.#registry.remove(matchId); // now, not on the next tick, so friends see "online" straight away
+        for (const p of summary.players) if (!p.isBot) this.onPresence(p.uid);
         this.log.info('match ended', { matchId, void: summary.void, rated: summary.rated });
       }
     }

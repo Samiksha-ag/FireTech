@@ -221,11 +221,11 @@ describe('answer secrecy', () => {
     assert.deepEqual(Object.keys(ack.payload).sort(), ['received', 'roundIndex']);
   });
 
-  test('players in the same round get different questions when the pool allows it', () => {
+  test('every player in a round gets the same question', () => {
     const m = makeMatch();
     for (const round of m.plan.rounds) {
       const ids = Object.values(round.assignments).map((a) => a.questionId);
-      assert.equal(new Set(ids).size, ids.length);
+      assert.equal(new Set(ids).size, 1);
     }
   });
 });

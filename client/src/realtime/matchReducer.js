@@ -33,7 +33,24 @@ export function initialState(me) {
     profileAtStart: null, // the profile when the match began, to show what changed
     arenas: null, // arenas:status — [{ id, difficulties }] the server can run; null until it arrives
     notes: [], // Battle Notes: every question you answered this match, with the answer and why
+    friends: null, // friends:update — { friends: [{ uid, username, characterId, level, rating, status }], incoming, outgoing }
+    friendSearch: null, // { uid, pending } while searching, then { uid, player | null }
   };
+}
+
+/** The toast for a friends:update notice: someone sent you a request, or accepted yours. */
+export function friendNotice(notice) {
+  if (!notice?.username) return null;
+  if (notice.kind === 'request') return `${notice.username} sent you a friend request.`;
+  if (notice.kind === 'accepted') return `${notice.username} is now your friend.`;
+  return null;
+}
+
+/** Where `uid` stands with you, from your lists. */
+export function relationIn(lists, uid, myUid) {
+  if (uid === myUid) return 'self';
+  for (const status of ['friends', 'incoming', 'outgoing']) if (lists?.[status]?.some((f) => f.uid === uid)) return status;
+  return 'none';
 }
 
 const toLocal = (serverTime, serverNow, receivedAt) => serverTime - (serverNow - receivedAt);
@@ -77,6 +94,25 @@ export function matchReducer(state, action) {
       return { ...state, profile: payload };
     case S.ARENAS_STATUS:
       return { ...state, arenas: payload.arenas };
+
+    // ------------------------------------------------------------ friends
+    case S.FRIENDS_UPDATE: {
+      const { notice, ...lists } = payload;
+      const message = friendNotice(notice);
+      // A search card goes stale when the relation changes (you sent, they accepted...).
+      const search = state.friendSearch?.player ? { ...state.friendSearch, player: { ...state.friendSearch.player, relation: relationIn(lists, state.friendSearch.uid, state.me.uid) } } : state.friendSearch;
+      return { ...state, friends: lists, friendSearch: search, ...(message ? { toast: { kind: 'info', message, at: receivedAt } } : {}) };
+    }
+    case S.FRIEND_PRESENCE:
+      if (!state.friends) return state;
+      return { ...state, friends: { ...state.friends, friends: updatePlayer(state.friends.friends, payload.uid, { status: payload.status }) } };
+    case 'local:friendSearch':
+      return { ...state, friendSearch: { uid: payload.uid, pending: true } };
+    case 'local:clearFriendSearch':
+      return { ...state, friendSearch: null };
+    case S.FRIEND_SEARCH_RESULT:
+      if (state.friendSearch?.uid !== payload.uid) return state; // an older search answering late
+      return { ...state, friendSearch: { uid: payload.uid, player: payload.player } };
 
     // --------------------------------------------------------------- queue
     case 'local:queue':
@@ -246,11 +282,13 @@ export function matchReducer(state, action) {
     // ------------------------------------------------------------- errors
     case S.ERROR: {
       const toast = { code: payload.code, message: payload.message, at: receivedAt };
-      if (LEAVE_MATCH_ERRORS.has(payload.code) && state.screen === 'match') {
-        return { ...state, toast, screen: 'home', match: null, round: null, reveal: null };
+      // A search still waiting was refused (e.g. rate-limited): stop the spinner.
+      const base = state.friendSearch?.pending ? { ...state, friendSearch: null } : state;
+      if (LEAVE_MATCH_ERRORS.has(payload.code) && base.screen === 'match') {
+        return { ...base, toast, screen: 'home', match: null, round: null, reveal: null };
       }
-      if (state.screen === 'queue' && !state.queue) return { ...state, toast, screen: 'home' }; // queue:join was refused
-      return { ...state, toast };
+      if (base.screen === 'queue' && !base.queue) return { ...base, toast, screen: 'home' }; // queue:join was refused
+      return { ...base, toast };
     }
     case 'local:clearToast':
       return { ...state, toast: null };

@@ -4,6 +4,7 @@ import AuthScreen from '../features/auth/AuthScreen.jsx';
 import HomeScreen from '../features/home/HomeScreen.jsx';
 import ArenaScreen from '../features/arena/ArenaScreen.jsx';
 import ResultScreen from '../features/results/ResultScreen.jsx';
+import FriendsDock from '../features/friends/FriendsPanel.jsx';
 import { useMatchState } from '../realtime/useMatchState.js';
 import { loadIdentity, clearIdentity } from '../lib/identity.js';
 import { resume, signOut } from '../lib/session.js';
@@ -86,6 +87,8 @@ function Game({ identity, onSignOut, onAuthLost }) {
           profileAtStart={state.profileAtStart}
           arena={state.match?.arena}
           notes={state.notes}
+          friends={state.friends}
+          friendActions={actions}
           onHome={actions.goHome}
           onPlayAgain={() => {
             actions.goHome();
@@ -93,6 +96,8 @@ function Game({ identity, onSignOut, onAuthLost }) {
           }}
         />
       )}
+      {/* Friends live beside the lobby and the results, never over a round in play. */}
+      {screen !== 'match' && <FriendsDock me={state.me} friends={state.friends} search={state.friendSearch} actions={actions} />}
       <Toast toast={state.toast} onClear={actions.clearToast} />
     </>
   );
@@ -109,11 +114,13 @@ function Toast({ toast, onClear }) {
     <AnimatePresence>
       {toast && (
         <motion.div
-          role="alert"
+          role={toast.kind === 'info' ? 'status' : 'alert'}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
-          className="clip-corner-sm fixed inset-x-3 bottom-4 mx-auto max-w-md border border-danger/60 bg-panel-2 px-4 py-3 text-sm"
+          className={`clip-corner-sm fixed inset-x-3 bottom-16 z-50 mx-auto max-w-md border bg-panel-2 px-4 py-3 text-sm xl:bottom-4 ${
+            toast.kind === 'info' ? 'border-accent/60' : 'border-danger/60'
+          }`}
         >
           {toast.message}
         </motion.div>

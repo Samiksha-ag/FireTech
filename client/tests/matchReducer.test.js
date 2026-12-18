@@ -1,6 +1,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { matchReducer, initialState, leftMessage } from '../src/realtime/matchReducer.js';
+import { SERVER_EVENTS as S } from '@firetech/shared/events';
 
 const me = { uid: '100000001', username: 'ana' };
 const run = (state, ...actions) => actions.reduce(matchReducer, state);
@@ -186,5 +187,42 @@ describe('leaving a match', () => {
   test('the chosen language rides along from match:found', () => {
     const s = run(initialState(me), ev('match:found', { ...found.payload, language: 'cpp' }));
     assert.equal(s.match.language, 'cpp');
+  });
+});
+
+describe('friends', () => {
+  const me = { uid: '100000001', username: 'me' };
+  const lists = (over = {}) => ({ friends: [], incoming: [], outgoing: [], ...over });
+  const card = (uid, extra = {}) => ({ uid, username: `p${uid.slice(-2)}`, characterId: 'kernel', level: 1, rating: 1200, ...extra });
+
+  test('a friends:update replaces the lists, and its notice becomes an info toast', () => {
+    let s = initialState(me);
+    s = matchReducer(s, { type: S.FRIENDS_UPDATE, payload: { ...lists({ incoming: [card('100000002')] }), notice: { kind: 'request', username: 'p02' } }, receivedAt: 1 });
+    assert.equal(s.friends.incoming.length, 1);
+    assert.equal(s.friends.notice, undefined, 'the notice is not stored in the lists');
+    assert.deepEqual([s.toast.kind, s.toast.message], ['info', 'p02 sent you a friend request.']);
+  });
+
+  test('presence changes one friend', () => {
+    let s = matchReducer(initialState(me), { type: S.FRIENDS_UPDATE, payload: lists({ friends: [card('100000002', { status: 'online' }), card('100000003', { status: 'online' })] }) });
+    s = matchReducer(s, { type: S.FRIEND_PRESENCE, payload: { uid: '100000003', status: 'in-match' } });
+    assert.deepEqual(s.friends.friends.map((f) => f.status), ['online', 'in-match']);
+  });
+
+  test('a late answer to an older search is ignored, and the card follows relation changes', () => {
+    let s = matchReducer(initialState(me), { type: 'local:friendSearch', payload: { uid: '100000005' } });
+    s = matchReducer(s, { type: S.FRIEND_SEARCH_RESULT, payload: { uid: '100000004', player: card('100000004', { relation: 'none' }) } });
+    assert.equal(s.friendSearch.pending, true);
+    s = matchReducer(s, { type: S.FRIEND_SEARCH_RESULT, payload: { uid: '100000005', player: card('100000005', { relation: 'none' }) } });
+    assert.equal(s.friendSearch.player.relation, 'none');
+    s = matchReducer(s, { type: S.FRIENDS_UPDATE, payload: lists({ outgoing: [card('100000005')] }) });
+    assert.equal(s.friendSearch.player.relation, 'outgoing');
+  });
+
+  test('a refused search stops waiting', () => {
+    let s = matchReducer(initialState(me), { type: 'local:friendSearch', payload: { uid: '100000005' } });
+    s = matchReducer(s, { type: S.ERROR, payload: { code: 'RATE_LIMITED', message: 'Slow down' } });
+    assert.equal(s.friendSearch, null);
+    assert.equal(s.toast.code, 'RATE_LIMITED');
   });
 });

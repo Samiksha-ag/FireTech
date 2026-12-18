@@ -9,7 +9,7 @@ import { MemoryPersistence } from './services/persistence.js';
 import { devAuthenticate } from './services/devAuth.js';
 import { AuthService } from './auth/authService.js';
 import { createAccessTokens } from './auth/tokens.js';
-import { MemoryRefreshTokenRepo, MemoryUserRepo } from './repos/memory.js';
+import { MemoryFriendRepo, MemoryRefreshTokenRepo, MemoryUserRepo } from './repos/memory.js';
 
 let config;
 try {
@@ -60,6 +60,7 @@ const app = createApp({
   questionBank: await loadQuestionBank(config.contentDir),
   profiles: new ProfileStore({ repo: users, log }),
   persistence: db?.persistence ?? new MemoryPersistence(),
+  friendRepo: db?.friends ?? new MemoryFriendRepo(),
   authenticate,
   auth,
   cookie: config.cookie,
