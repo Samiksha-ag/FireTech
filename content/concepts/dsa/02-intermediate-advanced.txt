@@ -1,0 +1,700 @@
+# DSA, middle chapters as medium and later chapters as hard. Language-free.
+
+@difficulty medium
+
+@topic deque
+
+? Which problem does a monotonic deque solve in O(n)?
+= The maximum of every sliding window of size k
+- Sorting an array
+- The shortest path in a graph
+- Hashing strings
+: Keep indices whose values are decreasing; the front is always the current window's maximum.
+
+? Why is a deque better than a plain array-backed list for a queue?
+= Removing from the front is O(1) instead of O(n)
+- It sorts the items
+- It always uses less memory
+- It is thread-safe in every language
+: Python's collections.deque and Java's ArrayDeque exist for this reason.
+
+@topic prefix-sums
+
+? Which problem do prefix sums plus a hash map solve in O(n)?
+= Counting the subarrays that sum to k
+- Sorting the array
+- Finding the median
+- Reversing the array
+: A subarray sums to k when two prefix sums differ by k, so count the earlier prefixes equal to P − k.
+
+? What does a difference array let you do quickly?
+= Add a value to a whole range in O(1), then rebuild the array with one prefix-sum pass
+- Sort in O(n)
+- Find duplicates
+- Search in O(log n)
+: Add v at l and subtract v at r + 1; the prefix sum spreads it over l..r.
+
+@topic sliding-window
+
+? In "longest substring without repeating characters", what happens when the window meets a repeated character?
+= The left edge moves just past the earlier copy of that character
+- The window restarts at the next index
+- The window doubles in size
+- The answer resets to 0
+: A hash map of last-seen positions makes that jump O(1).
+
+? Why is a variable-size sliding window still O(n)?
+= Each element enters the window once and leaves it at most once
+- It sorts the input first
+- The window size is fixed
+- It skips half the elements
+: The two edges only move forward, so together they make at most 2n steps.
+
+@topic sorting
+
+? Why is merge sort a good fit for linked lists?
+= It needs only sequential access, never random indexing
+- It is in place on arrays
+- Its worst case is O(n)
+- It uses a pivot
+: Merging just relinks nodes, so a linked list needs no extra array.
+
+? How much extra space does a standard merge sort on an array use?
+= O(n)
+- O(1)
+- O(log n)
+- O(n²)
+: Merging needs a temporary buffer as large as the input.
+
+? Why does picking quick sort's pivot at random help?
+= It makes the O(n²) worst case extremely unlikely, whatever the input
+- It makes the sort stable
+- It removes the need for memory
+- It sorts in O(n)
+: No fixed input, such as sorted data, can then trigger the bad case reliably.
+
+? How can counting sort beat the O(n log n) limit?
+= It doesn't compare elements; it counts values from a small known range
+- It runs on a faster CPU
+- It skips some elements
+- It is recursive
+: It runs in O(n + k) for values in 0..k, so it only suits small ranges.
+
+? Which algorithm do Python's sorted() and Java's object sort use?
+= Timsort, a hybrid of merge sort and insertion sort that is fast on partly sorted data
+- Bubble sort
+- Plain quick sort
+- Heap sort
+: It finds runs that are already sorted and merges them, and it is stable.
+
+? Is heap sort stable?
+= No
+- Yes
+- Only for integers
+- Only when sorting in descending order
+: Swaps across the heap can reorder equal elements.
+
+@topic recursion
+
+? What is the time complexity of naive recursive Fibonacci?
+= Exponential, roughly O(1.6ⁿ)
+- O(n)
+- O(n²)
+- O(log n)
+: Each call makes two more and recomputes the same values again and again.
+
+? What is tail recursion?
+= A recursive call that is the very last thing the function does
+- Recursion with two calls
+- Recursion over the tail of a list only
+- A base case at the end of the function
+: Some languages reuse the stack frame for it; Python and Java do not.
+
+? A function on n calls itself on n − 1 until it reaches 0. How deep does the recursion go?
+= n levels, using O(n) stack space
+- log n levels
+- 1 level
+- n² levels
+: Deep recursion like this can overflow the stack for large n.
+
+@topic searching
+
+? What is "binary search on the answer"?
+= Binary searching over possible answers, using a yes/no check that flips only once
+- Binary search on unsorted data
+- Looking up answers in a database
+- Linear search with two pointers
+: Example: the smallest ship capacity that ships all packages within D days.
+
+? How can you find a value in a rotated sorted array in O(log n)?
+= Binary search, checking at each step which half is still sorted
+- Sort it first
+- Linear search
+- Put it in a hash table
+: One half around mid is always sorted, and you can tell whether the target lies in it.
+
+? What does an "upper bound" binary search return?
+= The first index whose value is greater than the target
+- The last element
+- The index of the largest value
+- Always the array's length
+: Upper bound minus lower bound counts how often the target appears.
+
+@topic complexity
+
+? What complexity class describes trying every subset of n items?
+= O(2ⁿ)
+- O(n²)
+- O(n!)
+- O(n log n)
+: Each item is either in or out.
+
+? What complexity describes trying every ordering of n items?
+= O(n!)
+- O(2ⁿ)
+- O(n²)
+- O(n³)
+: n choices for the first, n − 1 for the second, and so on.
+
+? One loop is O(n) and the next, run afterwards, is O(n²). What is the total?
+= O(n²)
+- O(n³)
+- O(n)
+- O(2n)
+: Sequential parts add, and the biggest term dominates.
+
+? Why can an O(n log n) algorithm beat an O(n) one on small inputs?
+= Big-O hides constant factors, which can dominate when n is small
+- It can't
+- Big-O is measured in seconds
+- Small inputs are always sorted
+: That is why fast library sorts switch to insertion sort for small pieces.
+
+@topic amortized
+
+? What does "amortized O(1)" mean?
+= Averaged over any sequence of operations each costs O(1), even though an occasional one costs more
+- Every single operation is O(1)
+- The worst case is O(1)
+- It is O(1) only on random input
+: Unlike an average-case bound, it holds for every sequence of operations.
+
+? A dynamic array grows by a fixed 10 slots each time it fills up, instead of doubling. What do n appends cost in total?
+= O(n²)
+- O(n)
+- O(n log n)
+- O(1)
+: It copies the array every 10 appends, so the copies add up to about n²/20.
+
+@topic trees
+
+? What is the worst-case search time in an unbalanced binary search tree?
+= O(n), when it degenerates into a chain
+- O(log n)
+- O(1)
+- O(n log n)
+: Inserting sorted keys builds exactly that chain.
+
+? What do AVL and red-black trees guarantee?
+= The height stays O(log n), so search, insert and delete are O(log n)
+- The tree is always complete
+- Keys are stored only in the leaves
+- Search is O(1)
+: They rebalance with rotations after inserts and deletes.
+
+? Which traversal visits a node first, then its left subtree, then its right subtree?
+= Preorder
+- Inorder
+- Postorder
+- Level order
+: Preorder is handy for copying or serialising a tree.
+
+? Which traversal processes children before their parent, as needed to free a tree's memory?
+= Postorder
+- Preorder
+- Inorder
+- Level order
+: A parent is handled only after both of its subtrees.
+
+? What is the maximum number of nodes in a binary tree of height h, counting edges?
+= 2^(h + 1) − 1
+- 2^h
+- h²
+- 2h + 1
+: Levels 0 to h hold 1 + 2 + 4 + … + 2^h nodes.
+
+? What is the lowest common ancestor of two nodes in a tree?
+= The deepest node that has both of them as descendants
+- Always the root
+- Their parent
+- The shallowest leaf
+: In a BST, it is the first node whose key lies between the two keys.
+
+@topic graphs
+
+? How do an adjacency list and an adjacency matrix compare?
+= A list stores only the edges that exist, O(V + E) space; a matrix stores every pair, O(V²)
+- They are the same thing
+- A matrix only works for trees
+- A list cannot store weights
+: Lists suit sparse graphs; matrices give O(1) "is there an edge?" checks.
+
+? Which search finds shortest paths in an unweighted graph?
+= Breadth-first search
+- Depth-first search
+- Binary search
+- Only Dijkstra's algorithm
+: BFS reaches nodes in order of their number of edges from the start.
+
+? What is the time complexity of BFS or DFS on adjacency lists?
+= O(V + E)
+- O(V²)
+- O(E log V)
+- O(V × E)
+: Every node is visited once and every edge is looked at once (twice if undirected).
+
+? What does DFS use instead of BFS's queue?
+= A stack, often the call stack through recursion
+- A heap
+- A hash table
+- Nothing
+: Last in, first out is what makes it go deep first.
+
+? How can DFS detect a cycle in a directed graph?
+= By finding an edge to a node that is still on the current recursion path
+- By counting the edges
+- By seeing a node twice in BFS
+- Directed graphs cannot have cycles
+: Nodes are marked "in progress" while on the path and "done" after.
+
+? What is a connected component of an undirected graph?
+= A largest set of nodes in which every node can reach every other
+- A single edge
+- A graph with no edges
+- A cycle
+: Run BFS or DFS from each unvisited node to count them.
+
+@topic greedy
+
+? What does a greedy algorithm do?
+= Makes the best-looking choice at each step and never revisits it
+- Tries every possibility
+- Splits the problem in half
+- Stores the answer to every subproblem
+: It is fast, but only correct when the problem has the greedy-choice property.
+
+? To fit the most non-overlapping meetings into one room, which meeting should greedy pick next?
+= The one that ends earliest
+- The shortest one
+- The one that starts earliest
+- A random one
+: Ending early leaves the most room for the rest, and this can be proved optimal.
+
+? With coins {1, 3, 4}, why does greedy fail for an amount of 6?
+= Greedy takes 4 + 1 + 1, three coins, but 3 + 3 needs only two
+- Greedy cannot use the 1 coin
+- 6 cannot be made from these coins
+- It doesn't fail
+: Use dynamic programming when the coin system isn't standard.
+
+? How does Huffman coding build an optimal prefix code?
+= By repeatedly merging the two least frequent symbols into one node
+- By sorting symbols alphabetically
+- By giving every symbol the same length
+- By filling a dynamic-programming table
+: Frequent symbols end up near the root with short codes.
+
+@topic heaps
+
+? Where is the smallest element of a binary min-heap?
+= At the root, index 0 of the array
+- At the last index
+- In a leaf
+- Anywhere
+: Every parent is at most its children, so the minimum rises to the top.
+
+? How long does bottom-up heapify take on n elements?
+= O(n)
+- O(n log n)
+- O(log n)
+- O(n²)
+: Most nodes are near the bottom and sift down only a little.
+
+? In an array-based heap, which indices are the children of index i (counting from 0)?
+= 2i + 1 and 2i + 2
+- i + 1 and i + 2
+- 2i and 2i + 1
+- i / 2 and i / 2 + 1
+: The parent of i is (i − 1) div 2.
+
+? How do you keep the k largest values of a long stream efficiently?
+= Keep a min-heap of size k, popping the smallest whenever it grows past k
+- Sort everything after each new value
+- Use a stack
+- Keep a max-heap of every value
+: O(n log k) time and O(k) memory.
+
+? What is heap sort's time complexity?
+= O(n log n)
+- O(n²)
+- O(n)
+- O(log n)
+: Build a heap in O(n), then extract n times at O(log n) each.
+
+@topic backtracking
+
+? What is backtracking?
+= Building a solution one choice at a time and undoing a choice when it leads to a dead end
+- Jumping back to the start of a loop
+- Sorting in reverse
+- A kind of greedy algorithm
+: N-queens, Sudoku and generating permutations all use it.
+
+? How many solutions does the 4-queens puzzle have?
+= 2
+- 1
+- 4
+- 0
+: There are two ways to place 4 queens on a 4 × 4 board without attacks, and they mirror each other.
+
+? What is pruning in backtracking?
+= Abandoning a partial solution as soon as it cannot lead to a valid answer
+- Deleting the input
+- Caching results
+- Running branches in parallel
+: Good pruning cuts the search tree from exponential to manageable.
+
+@topic dynamic-programming
+
+? Which two properties make a problem a good fit for dynamic programming?
+= Overlapping subproblems and optimal substructure
+- Sorted input and small size
+- Recursion and loops
+- A greedy choice and randomness
+: The same smaller problems recur, and the best answer is built from their best answers.
+
+? How do top-down and bottom-up dynamic programming differ?
+= Top-down recurses and memoises; bottom-up fills a table starting from the smallest cases
+- They solve different problems
+- Bottom-up must use recursion
+- Top-down never stores results
+: Both compute each subproblem once.
+
+? How many ways are there to climb 5 stairs taking 1 or 2 steps at a time?
+= 8
+- 5
+- 10
+- 13
+: ways(n) = ways(n − 1) + ways(n − 2): 1, 2, 3, 5, 8.
+
+? What is the time complexity of Fibonacci with memoisation?
+= O(n)
+- O(2ⁿ)
+- O(n²)
+- O(log n)
+: Each value from 0 to n is computed once.
+
+? In the O(n²) longest increasing subsequence solution, what does dp[i] store?
+= The length of the longest increasing subsequence ending at index i
+- The i-th smallest value
+- The number of subsequences
+- The sum up to i
+: dp[i] = 1 + the largest dp[j] with j < i and a[j] < a[i].
+
+@topic hashing
+
+? What is open addressing in a hash table?
+= Storing a colliding key in another empty slot of the same array, for example by linear probing
+- Keeping a list in each bucket
+- Using an unlimited table
+- Always hashing into two tables
+: Every key lives in the array itself, which is cache-friendly.
+
+? Why does deletion with linear probing need a "tombstone" marker?
+= So that later searches don't stop early at a gap that used to hold a key
+- To save memory
+- To sort the keys
+- Only to speed up inserts
+: An empty slot means "stop searching", so a deleted slot must look different.
+
+@topic stack
+
+? What does a monotonic stack find in O(n)?
+= The next greater element for every position
+- The median
+- The shortest path
+- Every permutation
+: Each index is pushed and popped at most once.
+
+? How can you build a queue from two stacks?
+= Push onto an "in" stack; pop from an "out" stack, refilling it from "in" only when it is empty
+- It's impossible
+- Use one stack twice as large
+- Reverse the stack after each push
+: Each element moves at most twice, so every operation is amortised O(1).
+
+@topic bit-manipulation
+
+? How many subsets does a set of n elements have, and how can bits list them?
+= 2ⁿ, one for each n-bit mask from 0 to 2ⁿ − 1
+- n², one for each pair
+- n!, one for each ordering
+- 2n, one per element twice
+: Bit i of the mask says whether element i is included.
+
+? How do you check in O(1) whether a positive integer n is a power of two?
+= n & (n − 1) == 0
+- n % 2 == 0
+- n >> 1 == 0
+- n ^ 1 == 0
+: A power of two has one 1 bit, and n & (n − 1) clears the lowest 1 bit.
+
+@difficulty hard
+
+@topic shortest-paths
+
+? Why can't Dijkstra's algorithm handle negative edge weights?
+= A node it has already finalised could later get a cheaper path through a negative edge
+- It cannot handle weights at all
+- It would loop forever on any graph
+- Negative weights are not numbers
+: Dijkstra assumes a path never gets cheaper by adding edges.
+
+? Which algorithm finds shortest paths with negative weights and detects negative cycles?
+= Bellman-Ford
+- Dijkstra
+- Prim
+- Kruskal
+: It relaxes every edge V − 1 times; if a further pass still improves something, there is a negative cycle.
+
+? What does Floyd–Warshall compute, and how fast?
+= Shortest paths between all pairs of nodes, in O(V³)
+- Paths from one source, in O(E log V)
+- A minimum spanning tree, in O(E log E)
+- A topological order, in O(V + E)
+: Three nested loops over an intermediate node, a source and a destination.
+
+? Edges weigh only 0 or 1. How can you find shortest paths in O(V + E)?
+= 0-1 BFS with a deque: push 0-weight edges to the front and 1-weight edges to the back
+- Plain DFS
+- Bellman-Ford
+- Sort the edges first
+: The deque stays ordered by distance, like a tiny priority queue.
+
+@topic topological-sort
+
+? When does a directed graph have a topological order?
+= Exactly when it has no cycles (it is a DAG)
+- Always
+- Only when it is a tree
+- Only when it is connected
+: In a cycle, every node would have to come before itself.
+
+? Kahn's algorithm finishes but some nodes were never output. What does that mean?
+= The graph has a cycle
+- The graph is disconnected
+- The algorithm ran out of memory
+- Those nodes have no edges
+: Nodes on a cycle never reach in-degree 0.
+
+@topic union-find
+
+? Which two optimisations make union-find nearly O(1) per operation?
+= Union by rank (or size) and path compression
+- Sorting and hashing
+- Memoisation and pruning
+- Two pointers and sliding windows
+: Rank keeps trees shallow; compression flattens them as you search.
+
+? With both optimisations, what is the amortised cost of a union-find operation?
+= O(α(n)), the inverse Ackermann function, which is below 5 for any practical n
+- O(log n)
+- O(n)
+- Exactly O(1)
+: In practice it is constant time.
+
+@topic mst
+
+? How does Prim's algorithm differ from Kruskal's?
+= It grows one tree from a start node, always adding the cheapest edge that leaves the tree
+- It sorts all the edges first
+- It only works on directed graphs
+- It finds shortest paths
+: Kruskal sorts all edges and joins forests; Prim grows a single tree with a priority queue.
+
+? What is the cut property of minimum spanning trees?
+= For any split of the nodes into two groups, the lightest edge crossing it belongs to some MST
+- Every MST includes the heaviest edge
+- Cutting an MST gives two MSTs of equal weight
+- MSTs have no cuts
+: Both Prim and Kruskal are correct because of it.
+
+? If all edge weights are distinct, is the minimum spanning tree unique?
+= Yes
+- No, there are always several
+- Only for trees
+- Only with negative weights
+: Ties are the only way two different spanning trees can both be minimal.
+
+@topic dynamic-programming
+
+? What are the time and space of the standard 0/1 knapsack DP with n items and capacity W?
+= O(n × W) time, and O(W) space with a one-dimensional table
+- O(2ⁿ) time
+- O(n log n) time
+- O(n + W) time
+: One pass over the capacities for each item.
+
+? Why is the knapsack DP called "pseudo-polynomial"?
+= Its time depends on the value W, which can be exponential in the number of bits needed to write W
+- It isn't exact
+- It uses randomness
+- It only works for small n
+: Doubling the digits of W multiplies the work; knapsack is NP-hard in general.
+
+? What is the fastest standard way to find the length of the longest increasing subsequence?
+= O(n log n): keep the smallest possible tail for each length and binary search into it
+- O(n)
+- Only O(n²)
+- O(2ⁿ)
+: Each new value replaces the first tail that is at least as large.
+
+? In a one-dimensional 0/1 knapsack table, why does the capacity loop run downwards?
+= So each item is counted at most once while its row is being filled
+- It is faster
+- To handle negative weights
+- It doesn't matter
+: Going upwards would let an item reuse itself, which solves the unbounded knapsack instead.
+
+@topic tries
+
+? How long does looking up a word of length m in a trie take?
+= O(m), however many words are stored
+- O(log n)
+- O(n)
+- O(n × m)
+: You follow one edge per character.
+
+? Which task is a trie especially good at?
+= Finding all the words that start with a given prefix
+- Sorting numbers
+- Finding shortest paths
+- Computing range sums
+: Walk down the prefix, then list everything below that node.
+
+@topic string-algorithms
+
+? What is the time complexity of KMP matching for a text of length n and a pattern of length m?
+= O(n + m)
+- O(n × m)
+- O(n log m)
+- O(m²)
+: The prefix table means the text pointer never moves backwards.
+
+? How does Rabin–Karp find a pattern quickly?
+= It compares rolling hashes of each window and checks the characters only when the hashes match
+- It sorts the text
+- It builds a trie of the text
+- It uses binary search
+: A rolling hash updates in O(1) as the window slides.
+
+? What does the Z-array of a string store at index i?
+= The length of the longest substring starting at i that matches a prefix of the string
+- The number of z characters
+- The position of the next vowel
+- The hash of the prefix
+: Computing Z for pattern + separator + text finds every match in linear time.
+
+@topic range-queries
+
+? What does a segment tree support in O(log n)?
+= Range queries, such as sum or minimum, together with updates
+- Sorting
+- Shortest paths
+- String matching
+: Each node stores the answer for a segment, and a query combines O(log n) nodes.
+
+? What is the advantage of a Fenwick tree over a segment tree?
+= Shorter code and less memory for prefix sums with point updates
+- It supports more kinds of queries
+- It works without an array
+- Each query is O(1)
+: It needs just one array of n + 1 numbers.
+
+? After O(n log n) preprocessing, what does a sparse table answer in O(1)?
+= Range minimum queries on an array that never changes
+- Any update
+- Shortest paths
+- Prefix sums with updates
+: Two overlapping power-of-two blocks cover any range, and overlap doesn't matter for min.
+
+? What is lazy propagation in a segment tree?
+= Postponing range updates to children until those children are actually needed
+- Building the tree slowly
+- Deleting unused nodes
+- Caching queries on disk
+: It makes range updates O(log n) instead of O(n).
+
+@topic heaps
+
+? How can you merge k sorted lists with N elements in total efficiently?
+= Keep the smallest head of each list in a min-heap: O(N log k)
+- Concatenate them and sort: O(N)
+- Merge them pairwise in order: O(N)
+- Use a stack
+: The heap never holds more than k items.
+
+? How can you keep track of the running median of a stream?
+= With two heaps: a max-heap for the lower half and a min-heap for the upper half
+- With one sorted array and binary search only
+- With a queue
+- With a hash map
+: Keep the heaps balanced; the median sits at their tops. Each new value costs O(log n).
+
+@topic backtracking
+
+? What is the time complexity of generating all permutations of n distinct items?
+= O(n × n!)
+- O(2ⁿ)
+- O(n²)
+- O(n log n)
+: There are n! permutations, and writing each one out takes O(n).
+
+? Which technique do simple Sudoku solvers use?
+= Backtracking with constraint checks
+- Greedy choices only
+- Binary search
+- Dijkstra's algorithm
+: Fill a cell, check the row, column and box, and undo on a contradiction.
+
+@topic graphs
+
+? What do Tarjan's and Kosaraju's algorithms find?
+= The strongly connected components of a directed graph
+- A minimum spanning tree
+- Shortest paths
+- Maximum flow
+: Both run in O(V + E) using DFS.
+
+? How do you check whether a graph is bipartite?
+= Try to 2-colour it with BFS or DFS; this fails exactly when there is an odd cycle
+- Count its edges
+- Check whether it is a tree
+- Run Dijkstra's algorithm
+: Neighbours must always get opposite colours.
+
+@topic complexity
+
+? What does it mean for a problem to be NP-complete?
+= It is in NP and every problem in NP reduces to it; no polynomial-time algorithm is known
+- It cannot be solved at all
+- It can be solved in O(n)
+- It is only hard on computers with little memory
+: A polynomial algorithm for any one of them would solve them all (P = NP).
+
+? Which of these problems is NP-complete?
+= Deciding whether a travelling salesperson tour of at most length L exists
+- Sorting
+- Shortest paths with non-negative weights
+- Binary search
+: The others have well-known polynomial algorithms.

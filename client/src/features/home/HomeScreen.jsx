@@ -12,7 +12,7 @@ import { loadLanguages, saveLanguages } from '../../lib/preferences.js';
 
 // What each arena teaches, so players pick by the skill they want to sharpen.
 const ARENA_INFO = {
-  dsa: { icon: '⟨/⟩', skills: 'Complexity · arrays · trees · recursion' },
+  dsa: { icon: '⟨/⟩', skills: 'Arrays · stacks · sorting · graphs · DP' },
   'core-cs': { icon: '⚙', skills: 'OS · DBMS · networks · OOP' },
   development: { icon: '⌘', skills: 'HTML/CSS · JavaScript · Git · React · Node · Docker', fresh: true },
   debugging: { icon: '🐞', skills: 'Find the bug, fix the line' },

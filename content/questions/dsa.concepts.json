@@ -1,0 +1,6658 @@
+[
+ {
+  "id": "c-dsa-b8e738bf9a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "concept"
+  ],
+  "prompt": "In most programming languages, at what index is the first element of an array?",
+  "options": [
+   {
+    "id": "a",
+    "text": "0"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "It depends on the array's size"
+   },
+   {
+    "id": "d",
+    "text": "-1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Indexing starts at 0 because the index is the offset from the array's start."
+ },
+ {
+  "id": "c-dsa-fe8458c96a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "concept"
+  ],
+  "prompt": "An array has n elements, indexed from 0. What is the index of its last element?",
+  "options": [
+   {
+    "id": "a",
+    "text": "n − 1"
+   },
+   {
+    "id": "b",
+    "text": "n"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "n + 1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "With indices 0, 1, …, n − 1 there are exactly n positions."
+ },
+ {
+  "id": "c-dsa-00c6a1eb94",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "concept"
+  ],
+  "prompt": "Why is reading a[i] from an array O(1)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The CPU keeps every array in its cache"
+   },
+   {
+    "id": "b",
+    "text": "Its address is computed directly as start + i × element size"
+   },
+   {
+    "id": "c",
+    "text": "The array is searched from the start"
+   },
+   {
+    "id": "d",
+    "text": "Arrays are always sorted"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Contiguous memory means no searching: one multiply and one add find the element."
+ },
+ {
+  "id": "c-dsa-df77b62f6e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "concept"
+  ],
+  "prompt": "What does inserting a value at the front of an array of n elements cost?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n), because every element shifts one place right"
+   },
+   {
+    "id": "b",
+    "text": "O(log n)"
+   },
+   {
+    "id": "c",
+    "text": "O(n²)"
+   },
+   {
+    "id": "d",
+    "text": "O(1)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Arrays are contiguous, so making room at index 0 moves all n elements."
+ },
+ {
+  "id": "c-dsa-123b85f345",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "concept"
+  ],
+  "prompt": "What is a dynamic array, such as a Python list, Java ArrayList or C++ vector?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A hash table"
+   },
+   {
+    "id": "b",
+    "text": "An array that grows by allocating a bigger block and copying when it is full"
+   },
+   {
+    "id": "c",
+    "text": "A linked list"
+   },
+   {
+    "id": "d",
+    "text": "An array whose values can never change"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Growth is rare and the capacity usually doubles, so appends stay cheap on average."
+ },
+ {
+  "id": "c-dsa-13d5f65db1",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "concept"
+  ],
+  "prompt": "What does \"in place\" mean for an array algorithm?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It only works on sorted arrays"
+   },
+   {
+    "id": "b",
+    "text": "It returns a new array"
+   },
+   {
+    "id": "c",
+    "text": "It uses only O(1) extra memory and changes the input directly"
+   },
+   {
+    "id": "d",
+    "text": "It runs in O(1) time"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Reversing an array by swapping ends is in place; building a reversed copy is not."
+ },
+ {
+  "id": "c-dsa-9c52a6c664",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "concept"
+  ],
+  "prompt": "A matrix stored row by row has 3 columns. Which element comes right after a[0][2] in memory?",
+  "options": [
+   {
+    "id": "a",
+    "text": "a[0][0]"
+   },
+   {
+    "id": "b",
+    "text": "a[1][2]"
+   },
+   {
+    "id": "c",
+    "text": "a[2][0]"
+   },
+   {
+    "id": "d",
+    "text": "a[1][0]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Row-major order stores all of row 0, then all of row 1, and so on."
+ },
+ {
+  "id": "c-dsa-c335637a3d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "concept"
+  ],
+  "prompt": "What is an \"out of bounds\" access?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Storing a number that is too large"
+   },
+   {
+    "id": "b",
+    "text": "Storing a negative value in an array"
+   },
+   {
+    "id": "c",
+    "text": "Sorting an array twice"
+   },
+   {
+    "id": "d",
+    "text": "Using an index outside 0 … n − 1"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Some languages throw an error; C and C++ silently read or corrupt other memory."
+ },
+ {
+  "id": "c-dsa-e2ab9ee8be",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "concept"
+  ],
+  "prompt": "Which operation is amortised O(1) on a dynamic array?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Removing from the front"
+   },
+   {
+    "id": "b",
+    "text": "Inserting at the front"
+   },
+   {
+    "id": "c",
+    "text": "Finding a value"
+   },
+   {
+    "id": "d",
+    "text": "Appending at the end"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Only the end can grow without shifting other elements."
+ },
+ {
+  "id": "c-dsa-0c38a18a47",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "concept"
+  ],
+  "prompt": "How do you reverse an array in place?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Rotate it by one place"
+   },
+   {
+    "id": "b",
+    "text": "Create a new array and copy backwards"
+   },
+   {
+    "id": "c",
+    "text": "Sort it in descending order"
+   },
+   {
+    "id": "d",
+    "text": "Swap a[i] with a[n − 1 − i], moving i from the start to the middle"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "n / 2 swaps and no extra array: O(n) time, O(1) space."
+ },
+ {
+  "id": "c-dsa-5996ce395c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "concept"
+  ],
+  "prompt": "What does rotating an array left by one place do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Reverses the array"
+   },
+   {
+    "id": "b",
+    "text": "Moves every element one place left and puts the first element at the end"
+   },
+   {
+    "id": "c",
+    "text": "Sorts the array"
+   },
+   {
+    "id": "d",
+    "text": "Deletes the last element"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "[1, 2, 3, 4] rotated left once is [2, 3, 4, 1]."
+ },
+ {
+  "id": "c-dsa-430bd9c787",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "concept"
+  ],
+  "prompt": "What is the space needed to store an r × c matrix?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(1)"
+   },
+   {
+    "id": "b",
+    "text": "O(r × c)"
+   },
+   {
+    "id": "c",
+    "text": "O(r + c)"
+   },
+   {
+    "id": "d",
+    "text": "O(r)"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Every cell holds one value, so memory grows with rows times columns."
+ },
+ {
+  "id": "c-dsa-0e502d233b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "strings",
+   "concept"
+  ],
+  "prompt": "Why is building a long string by repeated concatenation in a loop often slow?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Loops are slow in every language"
+   },
+   {
+    "id": "b",
+    "text": "Strings cannot be concatenated in loops"
+   },
+   {
+    "id": "c",
+    "text": "Strings are stored on disk"
+   },
+   {
+    "id": "d",
+    "text": "Strings are usually immutable, so each step copies the whole string, O(n²) in total"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Collect the pieces in a list and join once, or use a string builder."
+ },
+ {
+  "id": "c-dsa-186ebe5f35",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "strings",
+   "concept"
+  ],
+  "prompt": "What is a palindrome?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A string with no vowels"
+   },
+   {
+    "id": "b",
+    "text": "Any string that has been reversed"
+   },
+   {
+    "id": "c",
+    "text": "A string whose characters are all different"
+   },
+   {
+    "id": "d",
+    "text": "A string that reads the same forwards and backwards"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "\"level\" and \"racecar\" are palindromes."
+ },
+ {
+  "id": "c-dsa-4e8ea066b1",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "strings",
+   "concept"
+  ],
+  "prompt": "When are two strings anagrams?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They contain the same characters with the same counts, in any order"
+   },
+   {
+    "id": "b",
+    "text": "They start with the same letter"
+   },
+   {
+    "id": "c",
+    "text": "They have the same length"
+   },
+   {
+    "id": "d",
+    "text": "One is the other reversed"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "\"listen\" and \"silent\" are anagrams."
+ },
+ {
+  "id": "c-dsa-f27a754519",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "strings",
+   "concept"
+  ],
+  "prompt": "What is the usual O(n) way to check whether two strings are anagrams?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Count each character with a hash map (or an array of 26 counts) and compare"
+   },
+   {
+    "id": "b",
+    "text": "Reverse one and compare"
+   },
+   {
+    "id": "c",
+    "text": "Compare them position by position"
+   },
+   {
+    "id": "d",
+    "text": "Try every permutation of one string"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Sorting both also works but costs O(n log n)."
+ },
+ {
+  "id": "c-dsa-2e197a11e2",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "strings",
+   "concept"
+  ],
+  "prompt": "What is a substring?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A contiguous part of a string"
+   },
+   {
+    "id": "b",
+    "text": "The string reversed"
+   },
+   {
+    "id": "c",
+    "text": "The string in another case"
+   },
+   {
+    "id": "d",
+    "text": "Any characters taken in order, gaps allowed"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "\"gram\" is a substring of \"program\"; \"pgm\" is not."
+ },
+ {
+  "id": "c-dsa-38c57703cb",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "strings",
+   "concept"
+  ],
+  "prompt": "What is a subsequence of a string?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only a contiguous block of characters"
+   },
+   {
+    "id": "b",
+    "text": "The characters in reverse order"
+   },
+   {
+    "id": "c",
+    "text": "Characters taken in their original order, possibly with gaps"
+   },
+   {
+    "id": "d",
+    "text": "The characters sorted"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "\"pgm\" is a subsequence of \"program\" but not a substring."
+ },
+ {
+  "id": "c-dsa-6abda46f40",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "strings",
+   "concept"
+  ],
+  "prompt": "How many non-empty substrings does a string of length n have?",
+  "options": [
+   {
+    "id": "a",
+    "text": "2ⁿ"
+   },
+   {
+    "id": "b",
+    "text": "n²"
+   },
+   {
+    "id": "c",
+    "text": "n"
+   },
+   {
+    "id": "d",
+    "text": "n(n + 1) / 2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "\"abc\" has a, b, c, ab, bc, abc: 6 = 3 × 4 / 2."
+ },
+ {
+  "id": "c-dsa-ed4da0d69e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "strings",
+   "concept"
+  ],
+  "prompt": "How many subsequences (including the empty one) does a string of n distinct characters have?",
+  "options": [
+   {
+    "id": "a",
+    "text": "n!"
+   },
+   {
+    "id": "b",
+    "text": "n²"
+   },
+   {
+    "id": "c",
+    "text": "2ⁿ"
+   },
+   {
+    "id": "d",
+    "text": "n(n + 1) / 2"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Each character is either kept or skipped."
+ },
+ {
+  "id": "c-dsa-375dc64894",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "strings",
+   "concept"
+  ],
+  "prompt": "What does ASCII map characters to?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Font sizes"
+   },
+   {
+    "id": "b",
+    "text": "Image pixels"
+   },
+   {
+    "id": "c",
+    "text": "Colours"
+   },
+   {
+    "id": "d",
+    "text": "Numbers, such as 'A' = 65 and 'a' = 97"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "That is why 'a' − 'A' is 32, and why letters can index an array of counts."
+ },
+ {
+  "id": "c-dsa-ed0e11224f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "loops",
+   "concept"
+  ],
+  "prompt": "How many times does a loop \"for i from 1 to 10, inclusive\" run?",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "11"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Inclusive at both ends: 10 − 1 + 1 = 10."
+ },
+ {
+  "id": "c-dsa-ac33a145e8",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "loops",
+   "concept"
+  ],
+  "prompt": "What is an off-by-one error?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A loop or index that goes one step too far or stops one step too early"
+   },
+   {
+    "id": "b",
+    "text": "A syntax error"
+   },
+   {
+    "id": "c",
+    "text": "Dividing by zero"
+   },
+   {
+    "id": "d",
+    "text": "Using the wrong variable name"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Classic causes: < versus ≤, or starting at 1 instead of 0."
+ },
+ {
+  "id": "c-dsa-7011870cd9",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "loops",
+   "concept"
+  ],
+  "prompt": "What does break do inside a loop?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Restarts the loop"
+   },
+   {
+    "id": "b",
+    "text": "Leaves the loop immediately"
+   },
+   {
+    "id": "c",
+    "text": "Skips to the next iteration"
+   },
+   {
+    "id": "d",
+    "text": "Pauses the program"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Searching stops with break as soon as the item is found."
+ },
+ {
+  "id": "c-dsa-f10df05c66",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "loops",
+   "concept"
+  ],
+  "prompt": "What does continue do inside a loop?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Skips the rest of this iteration and moves on to the next"
+   },
+   {
+    "id": "b",
+    "text": "Ends the program"
+   },
+   {
+    "id": "c",
+    "text": "Leaves the loop"
+   },
+   {
+    "id": "d",
+    "text": "Repeats the same iteration"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Useful for skipping values you don't care about."
+ },
+ {
+  "id": "c-dsa-4481b59608",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "loops",
+   "concept"
+  ],
+  "prompt": "What is an infinite loop?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A loop whose condition never becomes false"
+   },
+   {
+    "id": "b",
+    "text": "A loop that runs n² times"
+   },
+   {
+    "id": "c",
+    "text": "Any recursive function"
+   },
+   {
+    "id": "d",
+    "text": "A loop over an empty list"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Forgetting to update the loop variable is the usual cause."
+ },
+ {
+  "id": "c-dsa-58b467194c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "loops",
+   "concept"
+  ],
+  "prompt": "Two nested loops each run 10 times. How many times does the inner body run?",
+  "options": [
+   {
+    "id": "a",
+    "text": "20"
+   },
+   {
+    "id": "b",
+    "text": "1000"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "100"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Nested loops multiply: 10 × 10."
+ },
+ {
+  "id": "c-dsa-b1e456625c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "operators",
+   "concept"
+  ],
+  "prompt": "What is 17 mod 5?",
+  "options": [
+   {
+    "id": "a",
+    "text": "3.4"
+   },
+   {
+    "id": "b",
+    "text": "12"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "17 = 3 × 5 + 2, and mod gives the remainder."
+ },
+ {
+  "id": "c-dsa-6fb73bd9e9",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "operators",
+   "concept"
+  ],
+  "prompt": "What does integer division 17 div 5 give?",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "3.4"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The fractional part is dropped."
+ },
+ {
+  "id": "c-dsa-ec3bd50b1c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "operators",
+   "concept"
+  ],
+  "prompt": "What does \"short-circuit\" evaluation mean for A or B?",
+  "options": [
+   {
+    "id": "a",
+    "text": "If A is true, B is not evaluated"
+   },
+   {
+    "id": "b",
+    "text": "Both are always evaluated"
+   },
+   {
+    "id": "c",
+    "text": "Only B is evaluated"
+   },
+   {
+    "id": "d",
+    "text": "B is evaluated first"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "This lets you write \"i < n and a[i] == x\" safely."
+ },
+ {
+  "id": "c-dsa-aa6e5853f3",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "operators",
+   "concept"
+  ],
+  "prompt": "Using mod, how can you tell whether n is even?",
+  "options": [
+   {
+    "id": "a",
+    "text": "n mod 10 equals 2"
+   },
+   {
+    "id": "b",
+    "text": "n div 2 equals 0"
+   },
+   {
+    "id": "c",
+    "text": "n mod 2 equals 1"
+   },
+   {
+    "id": "d",
+    "text": "n mod 2 equals 0"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Even numbers leave no remainder when divided by 2."
+ },
+ {
+  "id": "c-dsa-c2e8a6ad57",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "concept"
+  ],
+  "prompt": "What can happen when a 32-bit signed integer goes above about 2.1 billion?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It always throws an error"
+   },
+   {
+    "id": "b",
+    "text": "It overflows, and in many languages wraps around to a negative number"
+   },
+   {
+    "id": "c",
+    "text": "Nothing, integers have no limit anywhere"
+   },
+   {
+    "id": "d",
+    "text": "It turns into a float in every language"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Java and C++ wrap (C++ calls signed overflow undefined); Python's integers grow as needed."
+ },
+ {
+  "id": "c-dsa-bd0e416415",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "concept"
+  ],
+  "prompt": "What is 1 + 2 + … + n?",
+  "options": [
+   {
+    "id": "a",
+    "text": "2n"
+   },
+   {
+    "id": "b",
+    "text": "n(n + 1) / 2"
+   },
+   {
+    "id": "c",
+    "text": "n²"
+   },
+   {
+    "id": "d",
+    "text": "n(n − 1)"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Pair the first and last terms: n / 2 pairs, each adding to n + 1."
+ },
+ {
+  "id": "c-dsa-4a3924aa5f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "concept"
+  ],
+  "prompt": "Why is mid = lo + (hi − lo) / 2 safer than (lo + hi) / 2 in Java or C++?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It avoids negative indices"
+   },
+   {
+    "id": "b",
+    "text": "lo + hi can overflow a fixed-size integer when both are large"
+   },
+   {
+    "id": "c",
+    "text": "It always rounds up"
+   },
+   {
+    "id": "d",
+    "text": "It is faster"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A famous bug in binary search implementations for years."
+ },
+ {
+  "id": "c-dsa-c8cd37c5bd",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "references",
+   "concept"
+  ],
+  "prompt": "What does it mean when two variables refer to the same object?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They have the same name"
+   },
+   {
+    "id": "b",
+    "text": "Both point to one object, so a change made through one is seen through the other"
+   },
+   {
+    "id": "c",
+    "text": "One is a backup of the other"
+   },
+   {
+    "id": "d",
+    "text": "Each holds its own copy"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Assigning a list or object to another variable usually copies the reference, not the data."
+ },
+ {
+  "id": "c-dsa-528a72c9ee",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "references",
+   "concept"
+  ],
+  "prompt": "What is a shallow copy of a list of lists?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A copy of the first element only"
+   },
+   {
+    "id": "b",
+    "text": "A list with no elements"
+   },
+   {
+    "id": "c",
+    "text": "A completely independent copy"
+   },
+   {
+    "id": "d",
+    "text": "A new outer list whose inner lists are still shared with the original"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Changing an inner list through the copy changes the original too."
+ },
+ {
+  "id": "c-dsa-a8f89ada45",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "references",
+   "concept"
+  ],
+  "prompt": "What is a deep copy?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A second reference to the original"
+   },
+   {
+    "id": "b",
+    "text": "A copy in which every nested object is copied as well"
+   },
+   {
+    "id": "c",
+    "text": "A copy of the top level only"
+   },
+   {
+    "id": "d",
+    "text": "A copy saved to disk"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Nothing is shared, so changes never leak between the copies."
+ },
+ {
+  "id": "c-dsa-8b78f242d2",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "types",
+   "concept"
+  ],
+  "prompt": "Which type fits a value that records whether a door is open?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Array of integers"
+   },
+   {
+    "id": "b",
+    "text": "Boolean"
+   },
+   {
+    "id": "c",
+    "text": "List of strings"
+   },
+   {
+    "id": "d",
+    "text": "Float"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Two possible states, true or false."
+ },
+ {
+  "id": "c-dsa-f394d33a88",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "types",
+   "concept"
+  ],
+  "prompt": "Why can't a binary float represent 0.1 exactly?",
+  "options": [
+   {
+    "id": "a",
+    "text": "0.1 is too small to store"
+   },
+   {
+    "id": "b",
+    "text": "Floats can only hold integers"
+   },
+   {
+    "id": "c",
+    "text": "It is a hardware bug"
+   },
+   {
+    "id": "d",
+    "text": "Floats store binary fractions, and 0.1 has no finite binary form"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "That is why 0.1 + 0.2 is not exactly 0.3. Compare floats with a tolerance."
+ },
+ {
+  "id": "c-dsa-d128a536be",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "linked-lists",
+   "concept"
+  ],
+  "prompt": "What does each node of a singly linked list hold?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Pointers to every other node"
+   },
+   {
+    "id": "b",
+    "text": "A value and a pointer to the next node"
+   },
+   {
+    "id": "c",
+    "text": "Only a value"
+   },
+   {
+    "id": "d",
+    "text": "A value and an index"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The list itself is just a pointer to the head node."
+ },
+ {
+  "id": "c-dsa-38bdb599a5",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "linked-lists",
+   "concept"
+  ],
+  "prompt": "How long does it take to reach the k-th node of a linked list?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(k), following k pointers from the head"
+   },
+   {
+    "id": "b",
+    "text": "O(1)"
+   },
+   {
+    "id": "c",
+    "text": "O(k²)"
+   },
+   {
+    "id": "d",
+    "text": "O(log k)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "There is no address arithmetic as with arrays."
+ },
+ {
+  "id": "c-dsa-b611afe8fd",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "linked-lists",
+   "concept"
+  ],
+  "prompt": "What is the main advantage of a linked list over an array?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Less memory per element"
+   },
+   {
+    "id": "b",
+    "text": "O(1) insertion or deletion at a node you already have, with no shifting"
+   },
+   {
+    "id": "c",
+    "text": "Built-in sorting"
+   },
+   {
+    "id": "d",
+    "text": "Faster random access"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Splicing changes a couple of pointers; arrays must move elements."
+ },
+ {
+  "id": "c-dsa-041f223089",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "linked-lists",
+   "concept"
+  ],
+  "prompt": "What extra pointer does each node of a doubly linked list have?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A pointer to the previous node"
+   },
+   {
+    "id": "b",
+    "text": "An index"
+   },
+   {
+    "id": "c",
+    "text": "A pointer to the middle"
+   },
+   {
+    "id": "d",
+    "text": "A pointer to the head"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "That allows walking backwards and deleting a node in O(1) given only that node."
+ },
+ {
+  "id": "c-dsa-466b8f110a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "linked-lists",
+   "concept"
+  ],
+  "prompt": "How can you detect a cycle in a linked list using O(1) extra memory?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Store every node in a set"
+   },
+   {
+    "id": "b",
+    "text": "Floyd's tortoise and hare: a slow and a fast pointer meet only if there is a cycle"
+   },
+   {
+    "id": "c",
+    "text": "Reverse the list"
+   },
+   {
+    "id": "d",
+    "text": "Count nodes until you reach n"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The set works too, but needs O(n) memory."
+ },
+ {
+  "id": "c-dsa-b9207ea5f5",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "linked-lists",
+   "concept"
+  ],
+  "prompt": "How do you find the middle of a linked list in a single pass?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Jump straight to index n / 2"
+   },
+   {
+    "id": "b",
+    "text": "Sort the list first"
+   },
+   {
+    "id": "c",
+    "text": "Move one pointer 1 step and another 2 steps; when the fast one reaches the end, the slow one is in the middle"
+   },
+   {
+    "id": "d",
+    "text": "Use binary search"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The same slow/fast idea also detects cycles."
+ },
+ {
+  "id": "c-dsa-9ae98ca4ad",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "linked-lists",
+   "concept"
+  ],
+  "prompt": "What is the time complexity of reversing a singly linked list in place?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(1)"
+   },
+   {
+    "id": "b",
+    "text": "O(n)"
+   },
+   {
+    "id": "c",
+    "text": "O(n²)"
+   },
+   {
+    "id": "d",
+    "text": "O(n log n)"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Walk once, flipping each next pointer, keeping track of the previous node."
+ },
+ {
+  "id": "c-dsa-57730c929f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "linked-lists",
+   "concept"
+  ],
+  "prompt": "What does the last node of a singly linked list point to?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The head"
+   },
+   {
+    "id": "b",
+    "text": "Nothing (null)"
+   },
+   {
+    "id": "c",
+    "text": "Itself"
+   },
+   {
+    "id": "d",
+    "text": "The middle node"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "That null is how a traversal knows it has reached the end."
+ },
+ {
+  "id": "c-dsa-e02cea517d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "linked-lists",
+   "concept"
+  ],
+  "prompt": "What is a circular linked list?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A list sorted in a circle"
+   },
+   {
+    "id": "b",
+    "text": "A list whose last node points back to the first"
+   },
+   {
+    "id": "c",
+    "text": "Another name for a doubly linked list"
+   },
+   {
+    "id": "d",
+    "text": "A list stored in a ring buffer"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Handy for round-robin scheduling, where you cycle through items forever."
+ },
+ {
+  "id": "c-dsa-0bb2e29150",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "linked-lists",
+   "concept"
+  ],
+  "prompt": "Why does a linked list use more memory per element than an array?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Each node stores a pointer as well as its value"
+   },
+   {
+    "id": "b",
+    "text": "It needs a hash table"
+   },
+   {
+    "id": "c",
+    "text": "It is always doubly linked"
+   },
+   {
+    "id": "d",
+    "text": "Each value is stored twice"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "On a 64-bit machine every pointer adds 8 bytes."
+ },
+ {
+  "id": "c-dsa-0528a71ab8",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "stack",
+   "concept"
+  ],
+  "prompt": "Which problem is a classic use of a stack?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Checking that brackets are balanced"
+   },
+   {
+    "id": "b",
+    "text": "Serving print jobs fairly"
+   },
+   {
+    "id": "c",
+    "text": "Finding the shortest path"
+   },
+   {
+    "id": "d",
+    "text": "Picking a random number"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Push each opening bracket; each closing one must match the top."
+ },
+ {
+  "id": "c-dsa-39ee2aaeaa",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "stack",
+   "concept"
+  ],
+  "prompt": "What is the call stack?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The stack of active function calls, each with its own local variables"
+   },
+   {
+    "id": "b",
+    "text": "A list of every function in the program"
+   },
+   {
+    "id": "c",
+    "text": "The heap"
+   },
+   {
+    "id": "d",
+    "text": "A queue of pending tasks"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Calling pushes a frame; returning pops it."
+ },
+ {
+  "id": "c-dsa-4a69377992",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "stack",
+   "concept"
+  ],
+  "prompt": "What causes a stack overflow error?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Using too many variables"
+   },
+   {
+    "id": "b",
+    "text": "Too many nested calls, often recursion with no reachable base case"
+   },
+   {
+    "id": "c",
+    "text": "Pushing onto an empty stack"
+   },
+   {
+    "id": "d",
+    "text": "Popping from a full stack"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The call stack has a fixed size, so endless recursion fills it."
+ },
+ {
+  "id": "c-dsa-1b903c86e4",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "stack",
+   "concept"
+  ],
+  "prompt": "What does peek (or top) do on a stack?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Counts the values"
+   },
+   {
+    "id": "b",
+    "text": "Removes the bottom value"
+   },
+   {
+    "id": "c",
+    "text": "Removes the top value"
+   },
+   {
+    "id": "d",
+    "text": "Returns the top value without removing it"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Pop removes; peek only looks."
+ },
+ {
+  "id": "c-dsa-b4417101b3",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "stack",
+   "concept"
+  ],
+  "prompt": "What is the time complexity of push and pop on a stack?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n²)"
+   },
+   {
+    "id": "b",
+    "text": "O(1)"
+   },
+   {
+    "id": "c",
+    "text": "O(log n)"
+   },
+   {
+    "id": "d",
+    "text": "O(n)"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Both work only on the top."
+ },
+ {
+  "id": "c-dsa-f140e69b31",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "stack",
+   "concept"
+  ],
+  "prompt": "How does an editor's undo usually store your actions?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In a hash set"
+   },
+   {
+    "id": "b",
+    "text": "In a sorted array"
+   },
+   {
+    "id": "c",
+    "text": "In a queue"
+   },
+   {
+    "id": "d",
+    "text": "On a stack, so the most recent action is undone first"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Redo is often a second stack."
+ },
+ {
+  "id": "c-dsa-7d6cadc0ba",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "stack",
+   "concept"
+  ],
+  "prompt": "What happens when you pop from an empty stack?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An error (stack underflow) or a special \"empty\" result, depending on the language"
+   },
+   {
+    "id": "b",
+    "text": "It removes the bottom element"
+   },
+   {
+    "id": "c",
+    "text": "It refills the stack"
+   },
+   {
+    "id": "d",
+    "text": "It always returns 0"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Check isEmpty first."
+ },
+ {
+  "id": "c-dsa-8ef14e8a91",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queue",
+   "concept"
+  ],
+  "prompt": "In what order does a queue remove elements?",
+  "options": [
+   {
+    "id": "a",
+    "text": "At random"
+   },
+   {
+    "id": "b",
+    "text": "Smallest first"
+   },
+   {
+    "id": "c",
+    "text": "First in, first out"
+   },
+   {
+    "id": "d",
+    "text": "Last in, first out"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Like a line at a ticket counter."
+ },
+ {
+  "id": "c-dsa-b7f2bd369d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queue",
+   "concept"
+  ],
+  "prompt": "Which graph algorithm uses a queue to explore level by level?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Breadth-first search"
+   },
+   {
+    "id": "b",
+    "text": "Depth-first search"
+   },
+   {
+    "id": "c",
+    "text": "Merge sort"
+   },
+   {
+    "id": "d",
+    "text": "Binary search"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The queue holds the frontier in order of distance from the start."
+ },
+ {
+  "id": "c-dsa-61eacc0e8a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queue",
+   "concept"
+  ],
+  "prompt": "What is a circular buffer (ring buffer) queue?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A linked list arranged in a circle"
+   },
+   {
+    "id": "b",
+    "text": "A sorted queue"
+   },
+   {
+    "id": "c",
+    "text": "A stack with two ends"
+   },
+   {
+    "id": "d",
+    "text": "A fixed-size array whose front and back indices wrap around to the start"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "No shifting: enqueue and dequeue are O(1) using index arithmetic mod the size."
+ },
+ {
+  "id": "c-dsa-297287623d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queue",
+   "concept"
+  ],
+  "prompt": "Why is removing from the front of a plain array-backed list slow for a queue?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Every remaining element shifts left, which is O(n)"
+   },
+   {
+    "id": "b",
+    "text": "Arrays cannot remove elements"
+   },
+   {
+    "id": "c",
+    "text": "It isn't slow"
+   },
+   {
+    "id": "d",
+    "text": "It sorts the array"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Use a deque or a ring buffer instead."
+ },
+ {
+  "id": "c-dsa-fd8c4c88e2",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queue",
+   "concept"
+  ],
+  "prompt": "Which real-world system behaves like a queue?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A dictionary"
+   },
+   {
+    "id": "b",
+    "text": "An undo history"
+   },
+   {
+    "id": "c",
+    "text": "A pile of plates"
+   },
+   {
+    "id": "d",
+    "text": "A printer handling jobs in the order they arrive"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Plates and undo are stacks; a printer serves the oldest job first."
+ },
+ {
+  "id": "c-dsa-5bffc265bf",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queue",
+   "concept"
+  ],
+  "prompt": "What is a priority queue?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A queue sorted by arrival time"
+   },
+   {
+    "id": "b",
+    "text": "A queue for paying users only"
+   },
+   {
+    "id": "c",
+    "text": "A stack with priorities"
+   },
+   {
+    "id": "d",
+    "text": "A queue where the element with the highest priority leaves first"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It is usually implemented with a heap."
+ },
+ {
+  "id": "c-dsa-bf2043bc7e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "deque",
+   "concept"
+  ],
+  "prompt": "What is a deque?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A queue of queues"
+   },
+   {
+    "id": "b",
+    "text": "A queue that clears itself"
+   },
+   {
+    "id": "c",
+    "text": "A double-ended queue: you can add and remove at both ends in O(1)"
+   },
+   {
+    "id": "d",
+    "text": "A sorted queue"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It can act as a stack, a queue, or both."
+ },
+ {
+  "id": "c-dsa-16ecb153cd",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "deque",
+   "concept"
+  ],
+  "prompt": "Why can a deque act as both a stack and a queue?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It sorts itself"
+   },
+   {
+    "id": "b",
+    "text": "It assigns priorities"
+   },
+   {
+    "id": "c",
+    "text": "It supports push and pop at both the front and the back"
+   },
+   {
+    "id": "d",
+    "text": "It is a hash table"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Use one end only for a stack, opposite ends for a queue."
+ },
+ {
+  "id": "c-dsa-7909bb453e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "concept"
+  ],
+  "prompt": "What does a hash function do in a hash table?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Counts the keys"
+   },
+   {
+    "id": "b",
+    "text": "Sorts the keys"
+   },
+   {
+    "id": "c",
+    "text": "Maps a key to a number that picks a bucket"
+   },
+   {
+    "id": "d",
+    "text": "Encrypts the keys"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A good hash spreads keys evenly over the buckets."
+ },
+ {
+  "id": "c-dsa-53007c804b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "concept"
+  ],
+  "prompt": "What is a collision in a hash table?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A missing key"
+   },
+   {
+    "id": "b",
+    "text": "The same key stored twice"
+   },
+   {
+    "id": "c",
+    "text": "Two different keys landing in the same bucket"
+   },
+   {
+    "id": "d",
+    "text": "A table that is full"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Collisions are unavoidable, so tables need a way to handle them."
+ },
+ {
+  "id": "c-dsa-866e4e3dc0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "concept"
+  ],
+  "prompt": "What is chaining in a hash table?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Rehashing every key on each insert"
+   },
+   {
+    "id": "b",
+    "text": "Sorting the buckets"
+   },
+   {
+    "id": "c",
+    "text": "Each bucket keeps a list of all the keys that land there"
+   },
+   {
+    "id": "d",
+    "text": "Linking two hash tables together"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Lookups scan only the short list in one bucket."
+ },
+ {
+  "id": "c-dsa-dc2ceeb427",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "concept"
+  ],
+  "prompt": "What is a hash table's load factor?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The number of stored keys divided by the number of buckets"
+   },
+   {
+    "id": "b",
+    "text": "The time per lookup"
+   },
+   {
+    "id": "c",
+    "text": "The size of each key"
+   },
+   {
+    "id": "d",
+    "text": "The number of collisions"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Tables usually resize when it passes a limit such as 0.75."
+ },
+ {
+  "id": "c-dsa-6a15408dda",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "concept"
+  ],
+  "prompt": "What usually happens when a hash table's load factor gets too high?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It grows to more buckets and rehashes every key"
+   },
+   {
+    "id": "b",
+    "text": "It stops accepting keys"
+   },
+   {
+    "id": "c",
+    "text": "It sorts itself"
+   },
+   {
+    "id": "d",
+    "text": "It deletes the oldest keys"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The occasional O(n) resize keeps lookups O(1) on average."
+ },
+ {
+  "id": "c-dsa-6fe33ef2d6",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "concept"
+  ],
+  "prompt": "What is the worst-case lookup time in a hash table?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(1) always"
+   },
+   {
+    "id": "b",
+    "text": "O(log n)"
+   },
+   {
+    "id": "c",
+    "text": "O(n²)"
+   },
+   {
+    "id": "d",
+    "text": "O(n), if many keys collide into one bucket"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Good hash functions make this very rare; some tables turn long chains into balanced trees."
+ },
+ {
+  "id": "c-dsa-6cd7badb08",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "concept"
+  ],
+  "prompt": "Which structure gives the fastest average check for \"have I seen this value before?\"",
+  "options": [
+   {
+    "id": "a",
+    "text": "A hash set"
+   },
+   {
+    "id": "b",
+    "text": "A linked list"
+   },
+   {
+    "id": "c",
+    "text": "A stack"
+   },
+   {
+    "id": "d",
+    "text": "A sorted array"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "O(1) on average per check, versus O(log n) or O(n)."
+ },
+ {
+  "id": "c-dsa-c4332eaa4b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "concept"
+  ],
+  "prompt": "What is the classic O(n) way to solve \"two sum\" on an unsorted array?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Use a stack"
+   },
+   {
+    "id": "b",
+    "text": "Sort, then binary search every pair"
+   },
+   {
+    "id": "c",
+    "text": "Try all pairs"
+   },
+   {
+    "id": "d",
+    "text": "Store each value in a hash map and look up target − value as you go"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "One pass, one O(1) lookup per element."
+ },
+ {
+  "id": "c-dsa-cd69773105",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "concept"
+  ],
+  "prompt": "Why should hash map keys usually be immutable?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Hash maps copy their keys"
+   },
+   {
+    "id": "b",
+    "text": "It is only a style rule"
+   },
+   {
+    "id": "c",
+    "text": "If a key changed, its hash would change and it could no longer be found"
+   },
+   {
+    "id": "d",
+    "text": "Immutable keys are quicker to type"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The key sits in the bucket its old hash chose."
+ },
+ {
+  "id": "c-dsa-f7d6a11a95",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "concept"
+  ],
+  "prompt": "What is the two-pointer technique?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Sorting the data twice"
+   },
+   {
+    "id": "b",
+    "text": "Using two separate arrays"
+   },
+   {
+    "id": "c",
+    "text": "Something only C pointers can do"
+   },
+   {
+    "id": "d",
+    "text": "Moving two indices through the data, often from both ends, to avoid a nested loop"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It often turns an O(n²) pair search into O(n)."
+ },
+ {
+  "id": "c-dsa-2f76664c0e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "concept"
+  ],
+  "prompt": "To check whether a string is a palindrome with two pointers, where do they start?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Both in the middle"
+   },
+   {
+    "id": "b",
+    "text": "At random positions"
+   },
+   {
+    "id": "c",
+    "text": "One at each end, moving towards the middle"
+   },
+   {
+    "id": "d",
+    "text": "Both at the start"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Compare, then step both inward; any mismatch means it isn't a palindrome."
+ },
+ {
+  "id": "c-dsa-1f30d4764c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "concept"
+  ],
+  "prompt": "Why does the two-pointer \"pair with sum T\" scan need a sorted array?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Pointers only work on sorted data"
+   },
+   {
+    "id": "b",
+    "text": "Sorted arrays are smaller"
+   },
+   {
+    "id": "c",
+    "text": "It doesn't need sorting"
+   },
+   {
+    "id": "d",
+    "text": "The order tells you which pointer to move: too small, move the left one up; too big, move the right one down"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "On unsorted data, use a hash map instead."
+ },
+ {
+  "id": "c-dsa-c9af8e709a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "concept"
+  ],
+  "prompt": "What is the time complexity of the two-pointer pair-sum scan on a sorted array?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n²)"
+   },
+   {
+    "id": "b",
+    "text": "O(n)"
+   },
+   {
+    "id": "c",
+    "text": "O(n log n)"
+   },
+   {
+    "id": "d",
+    "text": "O(log n)"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each step moves one pointer, and they meet after at most n steps."
+ },
+ {
+  "id": "c-dsa-39bc46b50c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "concept"
+  ],
+  "prompt": "How do you remove duplicates from a sorted array in place?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Push everything onto a stack"
+   },
+   {
+    "id": "b",
+    "text": "A slow pointer marks where to write; a fast pointer scans and copies each new value there"
+   },
+   {
+    "id": "c",
+    "text": "Sort it again"
+   },
+   {
+    "id": "d",
+    "text": "Delete each duplicate by shifting the rest left"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "O(n) time and O(1) space, versus O(n²) for repeated shifting."
+ },
+ {
+  "id": "c-dsa-2ad006eb02",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "prefix-sums",
+   "concept"
+  ],
+  "prompt": "What does a prefix-sum array store at index i?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The element at index i"
+   },
+   {
+    "id": "b",
+    "text": "The largest element up to i"
+   },
+   {
+    "id": "c",
+    "text": "The sum of the whole array"
+   },
+   {
+    "id": "d",
+    "text": "The sum of the elements from the start up to index i"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "P[i] = a[0] + … + a[i]."
+ },
+ {
+  "id": "c-dsa-df569f5379",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "prefix-sums",
+   "concept"
+  ],
+  "prompt": "Once prefix sums are built, how long does a range-sum query take?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n)"
+   },
+   {
+    "id": "b",
+    "text": "O(log n)"
+   },
+   {
+    "id": "c",
+    "text": "O(1)"
+   },
+   {
+    "id": "d",
+    "text": "O(n²)"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "sum(l..r) = P[r] − P[l − 1]."
+ },
+ {
+  "id": "c-dsa-84b996e10b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "prefix-sums",
+   "concept"
+  ],
+  "prompt": "How long does building a prefix-sum array of n elements take?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n)"
+   },
+   {
+    "id": "b",
+    "text": "O(n²)"
+   },
+   {
+    "id": "c",
+    "text": "O(1)"
+   },
+   {
+    "id": "d",
+    "text": "O(log n)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Each entry is the previous one plus the current element."
+ },
+ {
+  "id": "c-dsa-c5a930f67e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sliding-window",
+   "concept"
+  ],
+  "prompt": "What is the sliding-window technique?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Using two arrays"
+   },
+   {
+    "id": "b",
+    "text": "Splitting the array in half"
+   },
+   {
+    "id": "c",
+    "text": "Sorting the data in windows"
+   },
+   {
+    "id": "d",
+    "text": "Keeping a moving range over the data and updating its result as it slides, instead of recomputing it"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It fits problems about contiguous subarrays or substrings."
+ },
+ {
+  "id": "c-dsa-e058a4217c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sliding-window",
+   "concept"
+  ],
+  "prompt": "Why is a sliding window O(n) for \"largest sum of k consecutive elements\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Each step adds the element entering and subtracts the one leaving, an O(1) update"
+   },
+   {
+    "id": "b",
+    "text": "It uses recursion"
+   },
+   {
+    "id": "c",
+    "text": "It skips elements"
+   },
+   {
+    "id": "d",
+    "text": "It sorts the array first"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Recomputing every window from scratch would be O(n × k)."
+ },
+ {
+  "id": "c-dsa-94c7077f3d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sliding-window",
+   "concept"
+  ],
+  "prompt": "Which problem suits a variable-size sliding window?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Sorting an array"
+   },
+   {
+    "id": "b",
+    "text": "Longest substring without repeating characters"
+   },
+   {
+    "id": "c",
+    "text": "Balanced brackets"
+   },
+   {
+    "id": "d",
+    "text": "Shortest path in a graph"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The window grows on the right and shrinks on the left whenever a repeat appears."
+ },
+ {
+  "id": "c-dsa-248cca12e3",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "concept"
+  ],
+  "prompt": "Which sort repeatedly swaps neighbouring elements that are out of order?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Merge sort"
+   },
+   {
+    "id": "b",
+    "text": "Bubble sort"
+   },
+   {
+    "id": "c",
+    "text": "Quick sort"
+   },
+   {
+    "id": "d",
+    "text": "Heap sort"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each pass bubbles the largest remaining value to the end."
+ },
+ {
+  "id": "c-dsa-22d7162dd1",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "concept"
+  ],
+  "prompt": "Which sort grows a sorted part by inserting each new element into its place?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Selection sort"
+   },
+   {
+    "id": "b",
+    "text": "Counting sort"
+   },
+   {
+    "id": "c",
+    "text": "Merge sort"
+   },
+   {
+    "id": "d",
+    "text": "Insertion sort"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Like sorting playing cards in your hand."
+ },
+ {
+  "id": "c-dsa-f2c20701b4",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "concept"
+  ],
+  "prompt": "What is insertion sort's best-case time, on already sorted input?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n²)"
+   },
+   {
+    "id": "b",
+    "text": "O(log n)"
+   },
+   {
+    "id": "c",
+    "text": "O(n)"
+   },
+   {
+    "id": "d",
+    "text": "O(n log n)"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Each element is compared once and never moves."
+ },
+ {
+  "id": "c-dsa-5604420643",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "concept"
+  ],
+  "prompt": "What makes a sort \"stable\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Equal elements keep their original relative order"
+   },
+   {
+    "id": "b",
+    "text": "It uses no extra memory"
+   },
+   {
+    "id": "c",
+    "text": "It never crashes"
+   },
+   {
+    "id": "d",
+    "text": "It always runs in O(n log n)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Stability matters when sorting by one field after another."
+ },
+ {
+  "id": "c-dsa-05f9cae3a9",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "concept"
+  ],
+  "prompt": "What is the best worst-case time any comparison-based sort can achieve?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(1)"
+   },
+   {
+    "id": "b",
+    "text": "O(n)"
+   },
+   {
+    "id": "c",
+    "text": "O(n log n)"
+   },
+   {
+    "id": "d",
+    "text": "O(log n)"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "n! possible orders need at least log₂(n!) ≈ n log n yes/no comparisons."
+ },
+ {
+  "id": "c-dsa-9afcc0be03",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "concept"
+  ],
+  "prompt": "Which sort picks a pivot and partitions the other elements around it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Quick sort"
+   },
+   {
+    "id": "b",
+    "text": "Insertion sort"
+   },
+   {
+    "id": "c",
+    "text": "Bubble sort"
+   },
+   {
+    "id": "d",
+    "text": "Merge sort"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Smaller values go left of the pivot, bigger ones right, then each side is sorted."
+ },
+ {
+  "id": "c-dsa-70281c641e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "concept"
+  ],
+  "prompt": "Which sort splits the array in half, sorts each half, and merges the results?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Quick sort"
+   },
+   {
+    "id": "b",
+    "text": "Radix sort"
+   },
+   {
+    "id": "c",
+    "text": "Selection sort"
+   },
+   {
+    "id": "d",
+    "text": "Merge sort"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Merging two sorted halves takes O(n)."
+ },
+ {
+  "id": "c-dsa-03f0cc392e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "concept"
+  ],
+  "prompt": "What is quick sort's worst-case time?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n log n)"
+   },
+   {
+    "id": "b",
+    "text": "O(log n)"
+   },
+   {
+    "id": "c",
+    "text": "O(n)"
+   },
+   {
+    "id": "d",
+    "text": "O(n²), for example a first-element pivot on already sorted data"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Bad pivots split off one element at a time; random pivots make this very unlikely."
+ },
+ {
+  "id": "c-dsa-fd9f72fa8a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "concept"
+  ],
+  "prompt": "What is the base case of a recursive function?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Its return type"
+   },
+   {
+    "id": "b",
+    "text": "Its first call"
+   },
+   {
+    "id": "c",
+    "text": "The case where it returns without calling itself"
+   },
+   {
+    "id": "d",
+    "text": "Its largest input"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Without a reachable base case, recursion never stops."
+ },
+ {
+  "id": "c-dsa-05db2d0f09",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "concept"
+  ],
+  "prompt": "What happens if a recursive function never reaches a base case?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It keeps calling itself until the call stack overflows"
+   },
+   {
+    "id": "b",
+    "text": "It runs once"
+   },
+   {
+    "id": "c",
+    "text": "It turns into a loop automatically"
+   },
+   {
+    "id": "d",
+    "text": "It returns 0"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Every pending call holds a stack frame."
+ },
+ {
+  "id": "c-dsa-955dc7f99d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "concept"
+  ],
+  "prompt": "What is 4! (4 factorial)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "24"
+   },
+   {
+    "id": "b",
+    "text": "12"
+   },
+   {
+    "id": "c",
+    "text": "16"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "4 × 3 × 2 × 1. Recursively, n! = n × (n − 1)! with 0! = 1."
+ },
+ {
+  "id": "c-dsa-39c62e5bab",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "concept"
+  ],
+  "prompt": "Which task is naturally recursive?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Printing one line"
+   },
+   {
+    "id": "b",
+    "text": "Visiting every node of a tree"
+   },
+   {
+    "id": "c",
+    "text": "Swapping two variables"
+   },
+   {
+    "id": "d",
+    "text": "Adding two numbers"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A tree is a node plus smaller trees, so the code mirrors the data."
+ },
+ {
+  "id": "c-dsa-28358e1da9",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "concept"
+  ],
+  "prompt": "What is memoisation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Freeing unused memory"
+   },
+   {
+    "id": "b",
+    "text": "Caching the results of function calls so repeated calls return instantly"
+   },
+   {
+    "id": "c",
+    "text": "Running functions in parallel"
+   },
+   {
+    "id": "d",
+    "text": "Writing comments in code"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "It turns naive recursive Fibonacci from exponential into O(n)."
+ },
+ {
+  "id": "c-dsa-0a928b07d3",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "concept"
+  ],
+  "prompt": "Can every recursive algorithm be written without recursion?",
+  "options": [
+   {
+    "id": "a",
+    "text": "No, never"
+   },
+   {
+    "id": "b",
+    "text": "Yes, with a loop and an explicit stack"
+   },
+   {
+    "id": "c",
+    "text": "Only in Python"
+   },
+   {
+    "id": "d",
+    "text": "Only if it has no base case"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Recursion just uses the call stack for you."
+ },
+ {
+  "id": "c-dsa-a1f143478c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "bit-manipulation",
+   "concept"
+  ],
+  "prompt": "What is 5 in binary?",
+  "options": [
+   {
+    "id": "a",
+    "text": "110"
+   },
+   {
+    "id": "b",
+    "text": "111"
+   },
+   {
+    "id": "c",
+    "text": "100"
+   },
+   {
+    "id": "d",
+    "text": "101"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "4 + 0 + 1."
+ },
+ {
+  "id": "c-dsa-6a69312aa8",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "bit-manipulation",
+   "concept"
+  ],
+  "prompt": "What is 6 XOR 3?",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "7"
+   },
+   {
+    "id": "d",
+    "text": "9"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "110 XOR 011 = 101: a bit is 1 where exactly one input has a 1."
+ },
+ {
+  "id": "c-dsa-1a9a361201",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "bit-manipulation",
+   "concept"
+  ],
+  "prompt": "How can you test whether n is odd with a bit operation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Check whether n OR 1 equals 1"
+   },
+   {
+    "id": "b",
+    "text": "Check whether n AND 1 equals 1"
+   },
+   {
+    "id": "c",
+    "text": "Check whether n shifted left equals 0"
+   },
+   {
+    "id": "d",
+    "text": "Check whether n XOR n equals 0"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The lowest bit is 1 exactly for odd numbers."
+ },
+ {
+  "id": "c-dsa-b88e370f7e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "bit-manipulation",
+   "concept"
+  ],
+  "prompt": "What does a power of two look like in binary?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Always ending in 1"
+   },
+   {
+    "id": "b",
+    "text": "All ones"
+   },
+   {
+    "id": "c",
+    "text": "A single 1 followed by zeros"
+   },
+   {
+    "id": "d",
+    "text": "Alternating ones and zeros"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "8 is 1000 and 32 is 100000."
+ },
+ {
+  "id": "c-dsa-c4e3257a83",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-theory",
+   "concept"
+  ],
+  "prompt": "What is a prime number?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Any odd number"
+   },
+   {
+    "id": "b",
+    "text": "A number greater than 1 whose only divisors are 1 and itself"
+   },
+   {
+    "id": "c",
+    "text": "Any number divisible by 2"
+   },
+   {
+    "id": "d",
+    "text": "Any two-digit number"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "2 is the only even prime."
+ },
+ {
+  "id": "c-dsa-645ddf13a0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-theory",
+   "concept"
+  ],
+  "prompt": "To test whether n is prime by trial division, how far must you try divisors?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Up to √n"
+   },
+   {
+    "id": "b",
+    "text": "Up to n / 2"
+   },
+   {
+    "id": "c",
+    "text": "Up to log n"
+   },
+   {
+    "id": "d",
+    "text": "Up to n − 1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "If n = a × b, then one of a and b is at most √n."
+ },
+ {
+  "id": "c-dsa-6d6dd42428",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-theory",
+   "concept"
+  ],
+  "prompt": "What does the Sieve of Eratosthenes find?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The perfect squares up to n"
+   },
+   {
+    "id": "b",
+    "text": "The gcd of two numbers"
+   },
+   {
+    "id": "c",
+    "text": "All primes up to n"
+   },
+   {
+    "id": "d",
+    "text": "The factors of one number"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Cross out the multiples of each prime; it runs in O(n log log n)."
+ },
+ {
+  "id": "c-dsa-b61de6f557",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "searching",
+   "concept"
+  ],
+  "prompt": "What must be true of an array for binary search to work?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Its length must be even"
+   },
+   {
+    "id": "b",
+    "text": "It must have no negative values"
+   },
+   {
+    "id": "c",
+    "text": "It must be sorted"
+   },
+   {
+    "id": "d",
+    "text": "It must be small"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Comparing with the middle only tells you which half to drop if the data is ordered."
+ },
+ {
+  "id": "c-dsa-7abce0a872",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "searching",
+   "concept"
+  ],
+  "prompt": "About how many steps does binary search need for 1,000,000 sorted items?",
+  "options": [
+   {
+    "id": "a",
+    "text": "About 1,000,000"
+   },
+   {
+    "id": "b",
+    "text": "About 1,000"
+   },
+   {
+    "id": "c",
+    "text": "About 500,000"
+   },
+   {
+    "id": "d",
+    "text": "About 20"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "2²⁰ ≈ 1,000,000, and each step halves the range."
+ },
+ {
+  "id": "c-dsa-4b3671d7ac",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "searching",
+   "concept"
+  ],
+  "prompt": "When is linear search a better choice than binary search?",
+  "options": [
+   {
+    "id": "a",
+    "text": "When the data is huge and sorted"
+   },
+   {
+    "id": "b",
+    "text": "Always"
+   },
+   {
+    "id": "c",
+    "text": "Never"
+   },
+   {
+    "id": "d",
+    "text": "When the data is unsorted and you only search it once"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Sorting first costs O(n log n), more than one O(n) scan."
+ },
+ {
+  "id": "c-dsa-be71b5a926",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "searching",
+   "concept"
+  ],
+  "prompt": "At most how many comparisons does binary search need on 16 sorted elements?",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "16"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "⌊log₂ 16⌋ + 1 = 5."
+ },
+ {
+  "id": "c-dsa-b58024e2b0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "searching",
+   "concept"
+  ],
+  "prompt": "What does a \"lower bound\" binary search return?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The last index of the array"
+   },
+   {
+    "id": "b",
+    "text": "The smallest value in the array"
+   },
+   {
+    "id": "c",
+    "text": "The middle index"
+   },
+   {
+    "id": "d",
+    "text": "The first index whose value is at least the target"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It also tells you where to insert the target to keep the array sorted."
+ },
+ {
+  "id": "c-dsa-e1eb0bfa8c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "concept"
+  ],
+  "prompt": "What does Big-O notation describe?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The CPU's speed"
+   },
+   {
+    "id": "b",
+    "text": "The exact running time in seconds"
+   },
+   {
+    "id": "c",
+    "text": "The number of lines of code"
+   },
+   {
+    "id": "d",
+    "text": "How running time or memory grows as the input grows"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It ignores constant factors and keeps the dominant term."
+ },
+ {
+  "id": "c-dsa-b6dc3c8292",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "concept"
+  ],
+  "prompt": "Which of these grows fastest?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n log n)"
+   },
+   {
+    "id": "b",
+    "text": "O(n)"
+   },
+   {
+    "id": "c",
+    "text": "O(2ⁿ)"
+   },
+   {
+    "id": "d",
+    "text": "O(n²)"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Exponential growth overtakes every polynomial."
+ },
+ {
+  "id": "c-dsa-5d007bf96d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "concept"
+  ],
+  "prompt": "An O(n) algorithm takes 1 second for a million items. Roughly how long for two million?",
+  "options": [
+   {
+    "id": "a",
+    "text": "About 1 second"
+   },
+   {
+    "id": "b",
+    "text": "About 2 seconds"
+   },
+   {
+    "id": "c",
+    "text": "About 4 seconds"
+   },
+   {
+    "id": "d",
+    "text": "About a million seconds"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Linear time doubles when the input doubles. O(n²) would take about 4 seconds."
+ },
+ {
+  "id": "c-dsa-910b239d7b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "concept"
+  ],
+  "prompt": "What is an algorithm's space complexity?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The size of its source file"
+   },
+   {
+    "id": "b",
+    "text": "How much disk it uses"
+   },
+   {
+    "id": "c",
+    "text": "How many variable names it uses"
+   },
+   {
+    "id": "d",
+    "text": "How much extra memory it needs as the input grows"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Merge sort needs O(n) extra space; heap sort needs O(1)."
+ },
+ {
+  "id": "c-dsa-296e1fdeca",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "trees",
+   "concept"
+  ],
+  "prompt": "What is a leaf in a tree?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A node with no children"
+   },
+   {
+    "id": "b",
+    "text": "The longest edge"
+   },
+   {
+    "id": "c",
+    "text": "A node with two children"
+   },
+   {
+    "id": "d",
+    "text": "The root"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Every non-empty finite tree has at least one leaf."
+ },
+ {
+  "id": "c-dsa-b0eefd20a1",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "trees",
+   "concept"
+  ],
+  "prompt": "How many edges does a tree with n nodes have?",
+  "options": [
+   {
+    "id": "a",
+    "text": "n + 1"
+   },
+   {
+    "id": "b",
+    "text": "n"
+   },
+   {
+    "id": "c",
+    "text": "n − 1"
+   },
+   {
+    "id": "d",
+    "text": "2n"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Every node except the root has exactly one edge to its parent."
+ },
+ {
+  "id": "c-dsa-bffd54dec8",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "trees",
+   "concept"
+  ],
+  "prompt": "In a binary search tree, where are the keys smaller than the root?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In the right subtree"
+   },
+   {
+    "id": "b",
+    "text": "Anywhere"
+   },
+   {
+    "id": "c",
+    "text": "In the left subtree"
+   },
+   {
+    "id": "d",
+    "text": "Only at the leaves"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Left is smaller and right is bigger, at every node."
+ },
+ {
+  "id": "c-dsa-8e800df2b6",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "deque",
+   "concept"
+  ],
+  "prompt": "Which problem does a monotonic deque solve in O(n)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The shortest path in a graph"
+   },
+   {
+    "id": "b",
+    "text": "Sorting an array"
+   },
+   {
+    "id": "c",
+    "text": "The maximum of every sliding window of size k"
+   },
+   {
+    "id": "d",
+    "text": "Hashing strings"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Keep indices whose values are decreasing; the front is always the current window's maximum."
+ },
+ {
+  "id": "c-dsa-fe2bbe7ad6",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "deque",
+   "concept"
+  ],
+  "prompt": "Why is a deque better than a plain array-backed list for a queue?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is thread-safe in every language"
+   },
+   {
+    "id": "b",
+    "text": "It always uses less memory"
+   },
+   {
+    "id": "c",
+    "text": "It sorts the items"
+   },
+   {
+    "id": "d",
+    "text": "Removing from the front is O(1) instead of O(n)"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Python's collections.deque and Java's ArrayDeque exist for this reason."
+ },
+ {
+  "id": "c-dsa-464d3741ed",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "prefix-sums",
+   "concept"
+  ],
+  "prompt": "Which problem do prefix sums plus a hash map solve in O(n)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Finding the median"
+   },
+   {
+    "id": "b",
+    "text": "Reversing the array"
+   },
+   {
+    "id": "c",
+    "text": "Sorting the array"
+   },
+   {
+    "id": "d",
+    "text": "Counting the subarrays that sum to k"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A subarray sums to k when two prefix sums differ by k, so count the earlier prefixes equal to P − k."
+ },
+ {
+  "id": "c-dsa-4155335698",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "prefix-sums",
+   "concept"
+  ],
+  "prompt": "What does a difference array let you do quickly?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Add a value to a whole range in O(1), then rebuild the array with one prefix-sum pass"
+   },
+   {
+    "id": "b",
+    "text": "Search in O(log n)"
+   },
+   {
+    "id": "c",
+    "text": "Find duplicates"
+   },
+   {
+    "id": "d",
+    "text": "Sort in O(n)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Add v at l and subtract v at r + 1; the prefix sum spreads it over l..r."
+ },
+ {
+  "id": "c-dsa-420ea18dd8",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sliding-window",
+   "concept"
+  ],
+  "prompt": "In \"longest substring without repeating characters\", what happens when the window meets a repeated character?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The answer resets to 0"
+   },
+   {
+    "id": "b",
+    "text": "The left edge moves just past the earlier copy of that character"
+   },
+   {
+    "id": "c",
+    "text": "The window doubles in size"
+   },
+   {
+    "id": "d",
+    "text": "The window restarts at the next index"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A hash map of last-seen positions makes that jump O(1)."
+ },
+ {
+  "id": "c-dsa-1b2b13a6b9",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sliding-window",
+   "concept"
+  ],
+  "prompt": "Why is a variable-size sliding window still O(n)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It sorts the input first"
+   },
+   {
+    "id": "b",
+    "text": "It skips half the elements"
+   },
+   {
+    "id": "c",
+    "text": "Each element enters the window once and leaves it at most once"
+   },
+   {
+    "id": "d",
+    "text": "The window size is fixed"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The two edges only move forward, so together they make at most 2n steps."
+ },
+ {
+  "id": "c-dsa-d22e94c868",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "concept"
+  ],
+  "prompt": "Why is merge sort a good fit for linked lists?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It needs only sequential access, never random indexing"
+   },
+   {
+    "id": "b",
+    "text": "It is in place on arrays"
+   },
+   {
+    "id": "c",
+    "text": "It uses a pivot"
+   },
+   {
+    "id": "d",
+    "text": "Its worst case is O(n)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Merging just relinks nodes, so a linked list needs no extra array."
+ },
+ {
+  "id": "c-dsa-8c7eafe359",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "concept"
+  ],
+  "prompt": "How much extra space does a standard merge sort on an array use?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n)"
+   },
+   {
+    "id": "b",
+    "text": "O(log n)"
+   },
+   {
+    "id": "c",
+    "text": "O(n²)"
+   },
+   {
+    "id": "d",
+    "text": "O(1)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Merging needs a temporary buffer as large as the input."
+ },
+ {
+  "id": "c-dsa-f2e9c323b4",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "concept"
+  ],
+  "prompt": "Why does picking quick sort's pivot at random help?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It sorts in O(n)"
+   },
+   {
+    "id": "b",
+    "text": "It makes the O(n²) worst case extremely unlikely, whatever the input"
+   },
+   {
+    "id": "c",
+    "text": "It removes the need for memory"
+   },
+   {
+    "id": "d",
+    "text": "It makes the sort stable"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "No fixed input, such as sorted data, can then trigger the bad case reliably."
+ },
+ {
+  "id": "c-dsa-bd56b1a4c9",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "concept"
+  ],
+  "prompt": "How can counting sort beat the O(n log n) limit?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It runs on a faster CPU"
+   },
+   {
+    "id": "b",
+    "text": "It is recursive"
+   },
+   {
+    "id": "c",
+    "text": "It doesn't compare elements; it counts values from a small known range"
+   },
+   {
+    "id": "d",
+    "text": "It skips some elements"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It runs in O(n + k) for values in 0..k, so it only suits small ranges."
+ },
+ {
+  "id": "c-dsa-390efcaa5a",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "concept"
+  ],
+  "prompt": "Which algorithm do Python's sorted() and Java's object sort use?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Heap sort"
+   },
+   {
+    "id": "b",
+    "text": "Timsort, a hybrid of merge sort and insertion sort that is fast on partly sorted data"
+   },
+   {
+    "id": "c",
+    "text": "Plain quick sort"
+   },
+   {
+    "id": "d",
+    "text": "Bubble sort"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "It finds runs that are already sorted and merges them, and it is stable."
+ },
+ {
+  "id": "c-dsa-2fb8cdcb44",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "concept"
+  ],
+  "prompt": "Is heap sort stable?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes"
+   },
+   {
+    "id": "b",
+    "text": "Only when sorting in descending order"
+   },
+   {
+    "id": "c",
+    "text": "No"
+   },
+   {
+    "id": "d",
+    "text": "Only for integers"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Swaps across the heap can reorder equal elements."
+ },
+ {
+  "id": "c-dsa-b16b9b942f",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "concept"
+  ],
+  "prompt": "What is the time complexity of naive recursive Fibonacci?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n²)"
+   },
+   {
+    "id": "b",
+    "text": "O(n)"
+   },
+   {
+    "id": "c",
+    "text": "O(log n)"
+   },
+   {
+    "id": "d",
+    "text": "Exponential, roughly O(1.6ⁿ)"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Each call makes two more and recomputes the same values again and again."
+ },
+ {
+  "id": "c-dsa-0fc4d50b6c",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "concept"
+  ],
+  "prompt": "What is tail recursion?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A recursive call that is the very last thing the function does"
+   },
+   {
+    "id": "b",
+    "text": "A base case at the end of the function"
+   },
+   {
+    "id": "c",
+    "text": "Recursion with two calls"
+   },
+   {
+    "id": "d",
+    "text": "Recursion over the tail of a list only"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Some languages reuse the stack frame for it; Python and Java do not."
+ },
+ {
+  "id": "c-dsa-21463ad4dd",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "recursion",
+   "concept"
+  ],
+  "prompt": "A function on n calls itself on n − 1 until it reaches 0. How deep does the recursion go?",
+  "options": [
+   {
+    "id": "a",
+    "text": "log n levels"
+   },
+   {
+    "id": "b",
+    "text": "n levels, using O(n) stack space"
+   },
+   {
+    "id": "c",
+    "text": "n² levels"
+   },
+   {
+    "id": "d",
+    "text": "1 level"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Deep recursion like this can overflow the stack for large n."
+ },
+ {
+  "id": "c-dsa-ab1e724e89",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "searching",
+   "concept"
+  ],
+  "prompt": "What is \"binary search on the answer\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Linear search with two pointers"
+   },
+   {
+    "id": "b",
+    "text": "Looking up answers in a database"
+   },
+   {
+    "id": "c",
+    "text": "Binary search on unsorted data"
+   },
+   {
+    "id": "d",
+    "text": "Binary searching over possible answers, using a yes/no check that flips only once"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Example: the smallest ship capacity that ships all packages within D days."
+ },
+ {
+  "id": "c-dsa-9fc1fddda8",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "searching",
+   "concept"
+  ],
+  "prompt": "How can you find a value in a rotated sorted array in O(log n)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Linear search"
+   },
+   {
+    "id": "b",
+    "text": "Put it in a hash table"
+   },
+   {
+    "id": "c",
+    "text": "Binary search, checking at each step which half is still sorted"
+   },
+   {
+    "id": "d",
+    "text": "Sort it first"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "One half around mid is always sorted, and you can tell whether the target lies in it."
+ },
+ {
+  "id": "c-dsa-a2989c6277",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "searching",
+   "concept"
+  ],
+  "prompt": "What does an \"upper bound\" binary search return?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The index of the largest value"
+   },
+   {
+    "id": "b",
+    "text": "The first index whose value is greater than the target"
+   },
+   {
+    "id": "c",
+    "text": "The last element"
+   },
+   {
+    "id": "d",
+    "text": "Always the array's length"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Upper bound minus lower bound counts how often the target appears."
+ },
+ {
+  "id": "c-dsa-24e3f8f732",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "concept"
+  ],
+  "prompt": "What complexity class describes trying every subset of n items?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(2ⁿ)"
+   },
+   {
+    "id": "b",
+    "text": "O(n log n)"
+   },
+   {
+    "id": "c",
+    "text": "O(n!)"
+   },
+   {
+    "id": "d",
+    "text": "O(n²)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Each item is either in or out."
+ },
+ {
+  "id": "c-dsa-8b8606b43c",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "concept"
+  ],
+  "prompt": "What complexity describes trying every ordering of n items?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n!)"
+   },
+   {
+    "id": "b",
+    "text": "O(n²)"
+   },
+   {
+    "id": "c",
+    "text": "O(2ⁿ)"
+   },
+   {
+    "id": "d",
+    "text": "O(n³)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "n choices for the first, n − 1 for the second, and so on."
+ },
+ {
+  "id": "c-dsa-2cdd5b0b5c",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "concept"
+  ],
+  "prompt": "One loop is O(n) and the next, run afterwards, is O(n²). What is the total?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(2n)"
+   },
+   {
+    "id": "b",
+    "text": "O(n)"
+   },
+   {
+    "id": "c",
+    "text": "O(n²)"
+   },
+   {
+    "id": "d",
+    "text": "O(n³)"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Sequential parts add, and the biggest term dominates."
+ },
+ {
+  "id": "c-dsa-b57e640f7d",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "concept"
+  ],
+  "prompt": "Why can an O(n log n) algorithm beat an O(n) one on small inputs?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It can't"
+   },
+   {
+    "id": "b",
+    "text": "Small inputs are always sorted"
+   },
+   {
+    "id": "c",
+    "text": "Big-O hides constant factors, which can dominate when n is small"
+   },
+   {
+    "id": "d",
+    "text": "Big-O is measured in seconds"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "That is why fast library sorts switch to insertion sort for small pieces."
+ },
+ {
+  "id": "c-dsa-b79221f182",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "amortized",
+   "concept"
+  ],
+  "prompt": "What does \"amortized O(1)\" mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is O(1) only on random input"
+   },
+   {
+    "id": "b",
+    "text": "The worst case is O(1)"
+   },
+   {
+    "id": "c",
+    "text": "Averaged over any sequence of operations each costs O(1), even though an occasional one costs more"
+   },
+   {
+    "id": "d",
+    "text": "Every single operation is O(1)"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Unlike an average-case bound, it holds for every sequence of operations."
+ },
+ {
+  "id": "c-dsa-cd3084aabd",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "amortized",
+   "concept"
+  ],
+  "prompt": "A dynamic array grows by a fixed 10 slots each time it fills up, instead of doubling. What do n appends cost in total?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n)"
+   },
+   {
+    "id": "b",
+    "text": "O(n²)"
+   },
+   {
+    "id": "c",
+    "text": "O(1)"
+   },
+   {
+    "id": "d",
+    "text": "O(n log n)"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "It copies the array every 10 appends, so the copies add up to about n²/20."
+ },
+ {
+  "id": "c-dsa-04e4c85ee8",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "trees",
+   "concept"
+  ],
+  "prompt": "What is the worst-case search time in an unbalanced binary search tree?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(log n)"
+   },
+   {
+    "id": "b",
+    "text": "O(1)"
+   },
+   {
+    "id": "c",
+    "text": "O(n), when it degenerates into a chain"
+   },
+   {
+    "id": "d",
+    "text": "O(n log n)"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Inserting sorted keys builds exactly that chain."
+ },
+ {
+  "id": "c-dsa-d9b0d2a172",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "trees",
+   "concept"
+  ],
+  "prompt": "What do AVL and red-black trees guarantee?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Keys are stored only in the leaves"
+   },
+   {
+    "id": "b",
+    "text": "Search is O(1)"
+   },
+   {
+    "id": "c",
+    "text": "The height stays O(log n), so search, insert and delete are O(log n)"
+   },
+   {
+    "id": "d",
+    "text": "The tree is always complete"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "They rebalance with rotations after inserts and deletes."
+ },
+ {
+  "id": "c-dsa-dff1076c89",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "trees",
+   "concept"
+  ],
+  "prompt": "Which traversal visits a node first, then its left subtree, then its right subtree?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Level order"
+   },
+   {
+    "id": "b",
+    "text": "Postorder"
+   },
+   {
+    "id": "c",
+    "text": "Inorder"
+   },
+   {
+    "id": "d",
+    "text": "Preorder"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Preorder is handy for copying or serialising a tree."
+ },
+ {
+  "id": "c-dsa-f91a49755b",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "trees",
+   "concept"
+  ],
+  "prompt": "Which traversal processes children before their parent, as needed to free a tree's memory?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Level order"
+   },
+   {
+    "id": "b",
+    "text": "Preorder"
+   },
+   {
+    "id": "c",
+    "text": "Inorder"
+   },
+   {
+    "id": "d",
+    "text": "Postorder"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A parent is handled only after both of its subtrees."
+ },
+ {
+  "id": "c-dsa-c1ee20a84a",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "trees",
+   "concept"
+  ],
+  "prompt": "What is the maximum number of nodes in a binary tree of height h, counting edges?",
+  "options": [
+   {
+    "id": "a",
+    "text": "2^h"
+   },
+   {
+    "id": "b",
+    "text": "2^(h + 1) − 1"
+   },
+   {
+    "id": "c",
+    "text": "2h + 1"
+   },
+   {
+    "id": "d",
+    "text": "h²"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Levels 0 to h hold 1 + 2 + 4 + … + 2^h nodes."
+ },
+ {
+  "id": "c-dsa-c23addf8c5",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "trees",
+   "concept"
+  ],
+  "prompt": "What is the lowest common ancestor of two nodes in a tree?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The shallowest leaf"
+   },
+   {
+    "id": "b",
+    "text": "The deepest node that has both of them as descendants"
+   },
+   {
+    "id": "c",
+    "text": "Always the root"
+   },
+   {
+    "id": "d",
+    "text": "Their parent"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "In a BST, it is the first node whose key lies between the two keys."
+ },
+ {
+  "id": "c-dsa-1cf90964ff",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "concept"
+  ],
+  "prompt": "How do an adjacency list and an adjacency matrix compare?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They are the same thing"
+   },
+   {
+    "id": "b",
+    "text": "A matrix only works for trees"
+   },
+   {
+    "id": "c",
+    "text": "A list cannot store weights"
+   },
+   {
+    "id": "d",
+    "text": "A list stores only the edges that exist, O(V + E) space; a matrix stores every pair, O(V²)"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Lists suit sparse graphs; matrices give O(1) \"is there an edge?\" checks."
+ },
+ {
+  "id": "c-dsa-a2bf733788",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "concept"
+  ],
+  "prompt": "Which search finds shortest paths in an unweighted graph?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Breadth-first search"
+   },
+   {
+    "id": "b",
+    "text": "Binary search"
+   },
+   {
+    "id": "c",
+    "text": "Depth-first search"
+   },
+   {
+    "id": "d",
+    "text": "Only Dijkstra's algorithm"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "BFS reaches nodes in order of their number of edges from the start."
+ },
+ {
+  "id": "c-dsa-a1409ff52e",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "concept"
+  ],
+  "prompt": "What is the time complexity of BFS or DFS on adjacency lists?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(E log V)"
+   },
+   {
+    "id": "b",
+    "text": "O(V + E)"
+   },
+   {
+    "id": "c",
+    "text": "O(V × E)"
+   },
+   {
+    "id": "d",
+    "text": "O(V²)"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Every node is visited once and every edge is looked at once (twice if undirected)."
+ },
+ {
+  "id": "c-dsa-c0a29d9211",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "concept"
+  ],
+  "prompt": "What does DFS use instead of BFS's queue?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nothing"
+   },
+   {
+    "id": "b",
+    "text": "A stack, often the call stack through recursion"
+   },
+   {
+    "id": "c",
+    "text": "A hash table"
+   },
+   {
+    "id": "d",
+    "text": "A heap"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Last in, first out is what makes it go deep first."
+ },
+ {
+  "id": "c-dsa-a600591494",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "concept"
+  ],
+  "prompt": "How can DFS detect a cycle in a directed graph?",
+  "options": [
+   {
+    "id": "a",
+    "text": "By counting the edges"
+   },
+   {
+    "id": "b",
+    "text": "By seeing a node twice in BFS"
+   },
+   {
+    "id": "c",
+    "text": "By finding an edge to a node that is still on the current recursion path"
+   },
+   {
+    "id": "d",
+    "text": "Directed graphs cannot have cycles"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Nodes are marked \"in progress\" while on the path and \"done\" after."
+ },
+ {
+  "id": "c-dsa-83db1384aa",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "concept"
+  ],
+  "prompt": "What is a connected component of an undirected graph?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A largest set of nodes in which every node can reach every other"
+   },
+   {
+    "id": "b",
+    "text": "A graph with no edges"
+   },
+   {
+    "id": "c",
+    "text": "A single edge"
+   },
+   {
+    "id": "d",
+    "text": "A cycle"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Run BFS or DFS from each unvisited node to count them."
+ },
+ {
+  "id": "c-dsa-200cca8817",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "greedy",
+   "concept"
+  ],
+  "prompt": "What does a greedy algorithm do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Splits the problem in half"
+   },
+   {
+    "id": "b",
+    "text": "Makes the best-looking choice at each step and never revisits it"
+   },
+   {
+    "id": "c",
+    "text": "Tries every possibility"
+   },
+   {
+    "id": "d",
+    "text": "Stores the answer to every subproblem"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "It is fast, but only correct when the problem has the greedy-choice property."
+ },
+ {
+  "id": "c-dsa-c59885b2ec",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "greedy",
+   "concept"
+  ],
+  "prompt": "To fit the most non-overlapping meetings into one room, which meeting should greedy pick next?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The one that ends earliest"
+   },
+   {
+    "id": "b",
+    "text": "A random one"
+   },
+   {
+    "id": "c",
+    "text": "The one that starts earliest"
+   },
+   {
+    "id": "d",
+    "text": "The shortest one"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Ending early leaves the most room for the rest, and this can be proved optimal."
+ },
+ {
+  "id": "c-dsa-04498ddee8",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "greedy",
+   "concept"
+  ],
+  "prompt": "With coins {1, 3, 4}, why does greedy fail for an amount of 6?",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 cannot be made from these coins"
+   },
+   {
+    "id": "b",
+    "text": "It doesn't fail"
+   },
+   {
+    "id": "c",
+    "text": "Greedy takes 4 + 1 + 1, three coins, but 3 + 3 needs only two"
+   },
+   {
+    "id": "d",
+    "text": "Greedy cannot use the 1 coin"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Use dynamic programming when the coin system isn't standard."
+ },
+ {
+  "id": "c-dsa-81cbc17bf0",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "greedy",
+   "concept"
+  ],
+  "prompt": "How does Huffman coding build an optimal prefix code?",
+  "options": [
+   {
+    "id": "a",
+    "text": "By filling a dynamic-programming table"
+   },
+   {
+    "id": "b",
+    "text": "By repeatedly merging the two least frequent symbols into one node"
+   },
+   {
+    "id": "c",
+    "text": "By sorting symbols alphabetically"
+   },
+   {
+    "id": "d",
+    "text": "By giving every symbol the same length"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Frequent symbols end up near the root with short codes."
+ },
+ {
+  "id": "c-dsa-fe9f69892c",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "concept"
+  ],
+  "prompt": "Where is the smallest element of a binary min-heap?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In a leaf"
+   },
+   {
+    "id": "b",
+    "text": "At the last index"
+   },
+   {
+    "id": "c",
+    "text": "At the root, index 0 of the array"
+   },
+   {
+    "id": "d",
+    "text": "Anywhere"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Every parent is at most its children, so the minimum rises to the top."
+ },
+ {
+  "id": "c-dsa-1f053ce797",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "concept"
+  ],
+  "prompt": "How long does bottom-up heapify take on n elements?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n)"
+   },
+   {
+    "id": "b",
+    "text": "O(n²)"
+   },
+   {
+    "id": "c",
+    "text": "O(n log n)"
+   },
+   {
+    "id": "d",
+    "text": "O(log n)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Most nodes are near the bottom and sift down only a little."
+ },
+ {
+  "id": "c-dsa-b7d5b610db",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "concept"
+  ],
+  "prompt": "In an array-based heap, which indices are the children of index i (counting from 0)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "i / 2 and i / 2 + 1"
+   },
+   {
+    "id": "b",
+    "text": "2i + 1 and 2i + 2"
+   },
+   {
+    "id": "c",
+    "text": "2i and 2i + 1"
+   },
+   {
+    "id": "d",
+    "text": "i + 1 and i + 2"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The parent of i is (i − 1) div 2."
+ },
+ {
+  "id": "c-dsa-85c72456f2",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "concept"
+  ],
+  "prompt": "How do you keep the k largest values of a long stream efficiently?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Use a stack"
+   },
+   {
+    "id": "b",
+    "text": "Keep a max-heap of every value"
+   },
+   {
+    "id": "c",
+    "text": "Sort everything after each new value"
+   },
+   {
+    "id": "d",
+    "text": "Keep a min-heap of size k, popping the smallest whenever it grows past k"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "O(n log k) time and O(k) memory."
+ },
+ {
+  "id": "c-dsa-ac093fb963",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "concept"
+  ],
+  "prompt": "What is heap sort's time complexity?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n²)"
+   },
+   {
+    "id": "b",
+    "text": "O(n log n)"
+   },
+   {
+    "id": "c",
+    "text": "O(n)"
+   },
+   {
+    "id": "d",
+    "text": "O(log n)"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Build a heap in O(n), then extract n times at O(log n) each."
+ },
+ {
+  "id": "c-dsa-7fff2df1f0",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "concept"
+  ],
+  "prompt": "What is backtracking?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Building a solution one choice at a time and undoing a choice when it leads to a dead end"
+   },
+   {
+    "id": "b",
+    "text": "A kind of greedy algorithm"
+   },
+   {
+    "id": "c",
+    "text": "Sorting in reverse"
+   },
+   {
+    "id": "d",
+    "text": "Jumping back to the start of a loop"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "N-queens, Sudoku and generating permutations all use it."
+ },
+ {
+  "id": "c-dsa-06427944ab",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "concept"
+  ],
+  "prompt": "How many solutions does the 4-queens puzzle have?",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "0"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "There are two ways to place 4 queens on a 4 × 4 board without attacks, and they mirror each other."
+ },
+ {
+  "id": "c-dsa-2f71e2e0ac",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "concept"
+  ],
+  "prompt": "What is pruning in backtracking?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Abandoning a partial solution as soon as it cannot lead to a valid answer"
+   },
+   {
+    "id": "b",
+    "text": "Caching results"
+   },
+   {
+    "id": "c",
+    "text": "Running branches in parallel"
+   },
+   {
+    "id": "d",
+    "text": "Deleting the input"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Good pruning cuts the search tree from exponential to manageable."
+ },
+ {
+  "id": "c-dsa-331b4d9334",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "concept"
+  ],
+  "prompt": "Which two properties make a problem a good fit for dynamic programming?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A greedy choice and randomness"
+   },
+   {
+    "id": "b",
+    "text": "Sorted input and small size"
+   },
+   {
+    "id": "c",
+    "text": "Overlapping subproblems and optimal substructure"
+   },
+   {
+    "id": "d",
+    "text": "Recursion and loops"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The same smaller problems recur, and the best answer is built from their best answers."
+ },
+ {
+  "id": "c-dsa-f5b3f3bf29",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "concept"
+  ],
+  "prompt": "How do top-down and bottom-up dynamic programming differ?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They solve different problems"
+   },
+   {
+    "id": "b",
+    "text": "Bottom-up must use recursion"
+   },
+   {
+    "id": "c",
+    "text": "Top-down recurses and memoises; bottom-up fills a table starting from the smallest cases"
+   },
+   {
+    "id": "d",
+    "text": "Top-down never stores results"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Both compute each subproblem once."
+ },
+ {
+  "id": "c-dsa-2c568fb7d8",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "concept"
+  ],
+  "prompt": "How many ways are there to climb 5 stairs taking 1 or 2 steps at a time?",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "13"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "ways(n) = ways(n − 1) + ways(n − 2): 1, 2, 3, 5, 8."
+ },
+ {
+  "id": "c-dsa-f9f8885adb",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "concept"
+  ],
+  "prompt": "What is the time complexity of Fibonacci with memoisation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(log n)"
+   },
+   {
+    "id": "b",
+    "text": "O(n²)"
+   },
+   {
+    "id": "c",
+    "text": "O(n)"
+   },
+   {
+    "id": "d",
+    "text": "O(2ⁿ)"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Each value from 0 to n is computed once."
+ },
+ {
+  "id": "c-dsa-7db9da7af3",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "concept"
+  ],
+  "prompt": "In the O(n²) longest increasing subsequence solution, what does dp[i] store?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The number of subsequences"
+   },
+   {
+    "id": "b",
+    "text": "The sum up to i"
+   },
+   {
+    "id": "c",
+    "text": "The i-th smallest value"
+   },
+   {
+    "id": "d",
+    "text": "The length of the longest increasing subsequence ending at index i"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "dp[i] = 1 + the largest dp[j] with j < i and a[j] < a[i]."
+ },
+ {
+  "id": "c-dsa-f0c07c04a7",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "concept"
+  ],
+  "prompt": "What is open addressing in a hash table?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Using an unlimited table"
+   },
+   {
+    "id": "b",
+    "text": "Storing a colliding key in another empty slot of the same array, for example by linear probing"
+   },
+   {
+    "id": "c",
+    "text": "Keeping a list in each bucket"
+   },
+   {
+    "id": "d",
+    "text": "Always hashing into two tables"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Every key lives in the array itself, which is cache-friendly."
+ },
+ {
+  "id": "c-dsa-80abb84bec",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "concept"
+  ],
+  "prompt": "Why does deletion with linear probing need a \"tombstone\" marker?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only to speed up inserts"
+   },
+   {
+    "id": "b",
+    "text": "To sort the keys"
+   },
+   {
+    "id": "c",
+    "text": "So that later searches don't stop early at a gap that used to hold a key"
+   },
+   {
+    "id": "d",
+    "text": "To save memory"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "An empty slot means \"stop searching\", so a deleted slot must look different."
+ },
+ {
+  "id": "c-dsa-1b35c42fed",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "stack",
+   "concept"
+  ],
+  "prompt": "What does a monotonic stack find in O(n)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The shortest path"
+   },
+   {
+    "id": "b",
+    "text": "The next greater element for every position"
+   },
+   {
+    "id": "c",
+    "text": "Every permutation"
+   },
+   {
+    "id": "d",
+    "text": "The median"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each index is pushed and popped at most once."
+ },
+ {
+  "id": "c-dsa-2f016b81ea",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "stack",
+   "concept"
+  ],
+  "prompt": "How can you build a queue from two stacks?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Reverse the stack after each push"
+   },
+   {
+    "id": "b",
+    "text": "Use one stack twice as large"
+   },
+   {
+    "id": "c",
+    "text": "Push onto an \"in\" stack; pop from an \"out\" stack, refilling it from \"in\" only when it is empty"
+   },
+   {
+    "id": "d",
+    "text": "It's impossible"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Each element moves at most twice, so every operation is amortised O(1)."
+ },
+ {
+  "id": "c-dsa-3c50cafade",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "bit-manipulation",
+   "concept"
+  ],
+  "prompt": "How many subsets does a set of n elements have, and how can bits list them?",
+  "options": [
+   {
+    "id": "a",
+    "text": "2ⁿ, one for each n-bit mask from 0 to 2ⁿ − 1"
+   },
+   {
+    "id": "b",
+    "text": "n!, one for each ordering"
+   },
+   {
+    "id": "c",
+    "text": "2n, one per element twice"
+   },
+   {
+    "id": "d",
+    "text": "n², one for each pair"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Bit i of the mask says whether element i is included."
+ },
+ {
+  "id": "c-dsa-b7e6f4b509",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "bit-manipulation",
+   "concept"
+  ],
+  "prompt": "How do you check in O(1) whether a positive integer n is a power of two?",
+  "options": [
+   {
+    "id": "a",
+    "text": "n >> 1 == 0"
+   },
+   {
+    "id": "b",
+    "text": "n & (n − 1) == 0"
+   },
+   {
+    "id": "c",
+    "text": "n % 2 == 0"
+   },
+   {
+    "id": "d",
+    "text": "n ^ 1 == 0"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A power of two has one 1 bit, and n & (n − 1) clears the lowest 1 bit."
+ },
+ {
+  "id": "c-dsa-5cfd4b252f",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "shortest-paths",
+   "concept"
+  ],
+  "prompt": "Why can't Dijkstra's algorithm handle negative edge weights?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Negative weights are not numbers"
+   },
+   {
+    "id": "b",
+    "text": "It cannot handle weights at all"
+   },
+   {
+    "id": "c",
+    "text": "It would loop forever on any graph"
+   },
+   {
+    "id": "d",
+    "text": "A node it has already finalised could later get a cheaper path through a negative edge"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Dijkstra assumes a path never gets cheaper by adding edges."
+ },
+ {
+  "id": "c-dsa-460ee28865",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "shortest-paths",
+   "concept"
+  ],
+  "prompt": "Which algorithm finds shortest paths with negative weights and detects negative cycles?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Dijkstra"
+   },
+   {
+    "id": "b",
+    "text": "Prim"
+   },
+   {
+    "id": "c",
+    "text": "Kruskal"
+   },
+   {
+    "id": "d",
+    "text": "Bellman-Ford"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It relaxes every edge V − 1 times; if a further pass still improves something, there is a negative cycle."
+ },
+ {
+  "id": "c-dsa-15e04408f5",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "shortest-paths",
+   "concept"
+  ],
+  "prompt": "What does Floyd–Warshall compute, and how fast?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A minimum spanning tree, in O(E log E)"
+   },
+   {
+    "id": "b",
+    "text": "Shortest paths between all pairs of nodes, in O(V³)"
+   },
+   {
+    "id": "c",
+    "text": "Paths from one source, in O(E log V)"
+   },
+   {
+    "id": "d",
+    "text": "A topological order, in O(V + E)"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Three nested loops over an intermediate node, a source and a destination."
+ },
+ {
+  "id": "c-dsa-f6f618190f",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "shortest-paths",
+   "concept"
+  ],
+  "prompt": "Edges weigh only 0 or 1. How can you find shortest paths in O(V + E)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Sort the edges first"
+   },
+   {
+    "id": "b",
+    "text": "0-1 BFS with a deque: push 0-weight edges to the front and 1-weight edges to the back"
+   },
+   {
+    "id": "c",
+    "text": "Bellman-Ford"
+   },
+   {
+    "id": "d",
+    "text": "Plain DFS"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The deque stays ordered by distance, like a tiny priority queue."
+ },
+ {
+  "id": "c-dsa-5cb6ebf8a8",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "topological-sort",
+   "concept"
+  ],
+  "prompt": "When does a directed graph have a topological order?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Always"
+   },
+   {
+    "id": "b",
+    "text": "Exactly when it has no cycles (it is a DAG)"
+   },
+   {
+    "id": "c",
+    "text": "Only when it is connected"
+   },
+   {
+    "id": "d",
+    "text": "Only when it is a tree"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "In a cycle, every node would have to come before itself."
+ },
+ {
+  "id": "c-dsa-d2ea007705",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "topological-sort",
+   "concept"
+  ],
+  "prompt": "Kahn's algorithm finishes but some nodes were never output. What does that mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The algorithm ran out of memory"
+   },
+   {
+    "id": "b",
+    "text": "Those nodes have no edges"
+   },
+   {
+    "id": "c",
+    "text": "The graph is disconnected"
+   },
+   {
+    "id": "d",
+    "text": "The graph has a cycle"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Nodes on a cycle never reach in-degree 0."
+ },
+ {
+  "id": "c-dsa-e78593f684",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "union-find",
+   "concept"
+  ],
+  "prompt": "Which two optimisations make union-find nearly O(1) per operation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Sorting and hashing"
+   },
+   {
+    "id": "b",
+    "text": "Union by rank (or size) and path compression"
+   },
+   {
+    "id": "c",
+    "text": "Two pointers and sliding windows"
+   },
+   {
+    "id": "d",
+    "text": "Memoisation and pruning"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Rank keeps trees shallow; compression flattens them as you search."
+ },
+ {
+  "id": "c-dsa-ebf4114602",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "union-find",
+   "concept"
+  ],
+  "prompt": "With both optimisations, what is the amortised cost of a union-find operation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n)"
+   },
+   {
+    "id": "b",
+    "text": "Exactly O(1)"
+   },
+   {
+    "id": "c",
+    "text": "O(log n)"
+   },
+   {
+    "id": "d",
+    "text": "O(α(n)), the inverse Ackermann function, which is below 5 for any practical n"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "In practice it is constant time."
+ },
+ {
+  "id": "c-dsa-48d8a811e4",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "mst",
+   "concept"
+  ],
+  "prompt": "How does Prim's algorithm differ from Kruskal's?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It only works on directed graphs"
+   },
+   {
+    "id": "b",
+    "text": "It finds shortest paths"
+   },
+   {
+    "id": "c",
+    "text": "It sorts all the edges first"
+   },
+   {
+    "id": "d",
+    "text": "It grows one tree from a start node, always adding the cheapest edge that leaves the tree"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Kruskal sorts all edges and joins forests; Prim grows a single tree with a priority queue."
+ },
+ {
+  "id": "c-dsa-b4b41cab19",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "mst",
+   "concept"
+  ],
+  "prompt": "What is the cut property of minimum spanning trees?",
+  "options": [
+   {
+    "id": "a",
+    "text": "For any split of the nodes into two groups, the lightest edge crossing it belongs to some MST"
+   },
+   {
+    "id": "b",
+    "text": "Cutting an MST gives two MSTs of equal weight"
+   },
+   {
+    "id": "c",
+    "text": "MSTs have no cuts"
+   },
+   {
+    "id": "d",
+    "text": "Every MST includes the heaviest edge"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Both Prim and Kruskal are correct because of it."
+ },
+ {
+  "id": "c-dsa-381d9d9f0b",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "mst",
+   "concept"
+  ],
+  "prompt": "If all edge weights are distinct, is the minimum spanning tree unique?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only for trees"
+   },
+   {
+    "id": "b",
+    "text": "Only with negative weights"
+   },
+   {
+    "id": "c",
+    "text": "No, there are always several"
+   },
+   {
+    "id": "d",
+    "text": "Yes"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Ties are the only way two different spanning trees can both be minimal."
+ },
+ {
+  "id": "c-dsa-0becd77e65",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "concept"
+  ],
+  "prompt": "What are the time and space of the standard 0/1 knapsack DP with n items and capacity W?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n log n) time"
+   },
+   {
+    "id": "b",
+    "text": "O(n + W) time"
+   },
+   {
+    "id": "c",
+    "text": "O(n × W) time, and O(W) space with a one-dimensional table"
+   },
+   {
+    "id": "d",
+    "text": "O(2ⁿ) time"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "One pass over the capacities for each item."
+ },
+ {
+  "id": "c-dsa-7e53e330c6",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "concept"
+  ],
+  "prompt": "Why is the knapsack DP called \"pseudo-polynomial\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It only works for small n"
+   },
+   {
+    "id": "b",
+    "text": "Its time depends on the value W, which can be exponential in the number of bits needed to write W"
+   },
+   {
+    "id": "c",
+    "text": "It isn't exact"
+   },
+   {
+    "id": "d",
+    "text": "It uses randomness"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Doubling the digits of W multiplies the work; knapsack is NP-hard in general."
+ },
+ {
+  "id": "c-dsa-a463e6abfc",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "concept"
+  ],
+  "prompt": "What is the fastest standard way to find the length of the longest increasing subsequence?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n log n): keep the smallest possible tail for each length and binary search into it"
+   },
+   {
+    "id": "b",
+    "text": "O(2ⁿ)"
+   },
+   {
+    "id": "c",
+    "text": "O(n)"
+   },
+   {
+    "id": "d",
+    "text": "Only O(n²)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Each new value replaces the first tail that is at least as large."
+ },
+ {
+  "id": "c-dsa-5bd19f2724",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "concept"
+  ],
+  "prompt": "In a one-dimensional 0/1 knapsack table, why does the capacity loop run downwards?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is faster"
+   },
+   {
+    "id": "b",
+    "text": "To handle negative weights"
+   },
+   {
+    "id": "c",
+    "text": "So each item is counted at most once while its row is being filled"
+   },
+   {
+    "id": "d",
+    "text": "It doesn't matter"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Going upwards would let an item reuse itself, which solves the unbounded knapsack instead."
+ },
+ {
+  "id": "c-dsa-183774fcfc",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "tries",
+   "concept"
+  ],
+  "prompt": "How long does looking up a word of length m in a trie take?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(log n)"
+   },
+   {
+    "id": "b",
+    "text": "O(n × m)"
+   },
+   {
+    "id": "c",
+    "text": "O(m), however many words are stored"
+   },
+   {
+    "id": "d",
+    "text": "O(n)"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "You follow one edge per character."
+ },
+ {
+  "id": "c-dsa-ccfda49569",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "tries",
+   "concept"
+  ],
+  "prompt": "Which task is a trie especially good at?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Finding all the words that start with a given prefix"
+   },
+   {
+    "id": "b",
+    "text": "Computing range sums"
+   },
+   {
+    "id": "c",
+    "text": "Finding shortest paths"
+   },
+   {
+    "id": "d",
+    "text": "Sorting numbers"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Walk down the prefix, then list everything below that node."
+ },
+ {
+  "id": "c-dsa-06472b9a1e",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "string-algorithms",
+   "concept"
+  ],
+  "prompt": "What is the time complexity of KMP matching for a text of length n and a pattern of length m?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n × m)"
+   },
+   {
+    "id": "b",
+    "text": "O(n + m)"
+   },
+   {
+    "id": "c",
+    "text": "O(m²)"
+   },
+   {
+    "id": "d",
+    "text": "O(n log m)"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The prefix table means the text pointer never moves backwards."
+ },
+ {
+  "id": "c-dsa-a08b3296fd",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "string-algorithms",
+   "concept"
+  ],
+  "prompt": "How does Rabin–Karp find a pattern quickly?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It compares rolling hashes of each window and checks the characters only when the hashes match"
+   },
+   {
+    "id": "b",
+    "text": "It uses binary search"
+   },
+   {
+    "id": "c",
+    "text": "It builds a trie of the text"
+   },
+   {
+    "id": "d",
+    "text": "It sorts the text"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A rolling hash updates in O(1) as the window slides."
+ },
+ {
+  "id": "c-dsa-2dc6996fcc",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "string-algorithms",
+   "concept"
+  ],
+  "prompt": "What does the Z-array of a string store at index i?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The position of the next vowel"
+   },
+   {
+    "id": "b",
+    "text": "The number of z characters"
+   },
+   {
+    "id": "c",
+    "text": "The hash of the prefix"
+   },
+   {
+    "id": "d",
+    "text": "The length of the longest substring starting at i that matches a prefix of the string"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Computing Z for pattern + separator + text finds every match in linear time."
+ },
+ {
+  "id": "c-dsa-de5409499d",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "range-queries",
+   "concept"
+  ],
+  "prompt": "What does a segment tree support in O(log n)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Shortest paths"
+   },
+   {
+    "id": "b",
+    "text": "Sorting"
+   },
+   {
+    "id": "c",
+    "text": "String matching"
+   },
+   {
+    "id": "d",
+    "text": "Range queries, such as sum or minimum, together with updates"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Each node stores the answer for a segment, and a query combines O(log n) nodes."
+ },
+ {
+  "id": "c-dsa-e44e83733c",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "range-queries",
+   "concept"
+  ],
+  "prompt": "What is the advantage of a Fenwick tree over a segment tree?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It works without an array"
+   },
+   {
+    "id": "b",
+    "text": "Each query is O(1)"
+   },
+   {
+    "id": "c",
+    "text": "Shorter code and less memory for prefix sums with point updates"
+   },
+   {
+    "id": "d",
+    "text": "It supports more kinds of queries"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It needs just one array of n + 1 numbers."
+ },
+ {
+  "id": "c-dsa-1ba1afbf87",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "range-queries",
+   "concept"
+  ],
+  "prompt": "After O(n log n) preprocessing, what does a sparse table answer in O(1)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Any update"
+   },
+   {
+    "id": "b",
+    "text": "Prefix sums with updates"
+   },
+   {
+    "id": "c",
+    "text": "Shortest paths"
+   },
+   {
+    "id": "d",
+    "text": "Range minimum queries on an array that never changes"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Two overlapping power-of-two blocks cover any range, and overlap doesn't matter for min."
+ },
+ {
+  "id": "c-dsa-6b3bc6970b",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "range-queries",
+   "concept"
+  ],
+  "prompt": "What is lazy propagation in a segment tree?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Caching queries on disk"
+   },
+   {
+    "id": "b",
+    "text": "Deleting unused nodes"
+   },
+   {
+    "id": "c",
+    "text": "Postponing range updates to children until those children are actually needed"
+   },
+   {
+    "id": "d",
+    "text": "Building the tree slowly"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It makes range updates O(log n) instead of O(n)."
+ },
+ {
+  "id": "c-dsa-7684b3b035",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "concept"
+  ],
+  "prompt": "How can you merge k sorted lists with N elements in total efficiently?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Merge them pairwise in order: O(N)"
+   },
+   {
+    "id": "b",
+    "text": "Concatenate them and sort: O(N)"
+   },
+   {
+    "id": "c",
+    "text": "Keep the smallest head of each list in a min-heap: O(N log k)"
+   },
+   {
+    "id": "d",
+    "text": "Use a stack"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The heap never holds more than k items."
+ },
+ {
+  "id": "c-dsa-d783a1619b",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "concept"
+  ],
+  "prompt": "How can you keep track of the running median of a stream?",
+  "options": [
+   {
+    "id": "a",
+    "text": "With one sorted array and binary search only"
+   },
+   {
+    "id": "b",
+    "text": "With two heaps: a max-heap for the lower half and a min-heap for the upper half"
+   },
+   {
+    "id": "c",
+    "text": "With a hash map"
+   },
+   {
+    "id": "d",
+    "text": "With a queue"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Keep the heaps balanced; the median sits at their tops. Each new value costs O(log n)."
+ },
+ {
+  "id": "c-dsa-2f94e18f51",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "concept"
+  ],
+  "prompt": "What is the time complexity of generating all permutations of n distinct items?",
+  "options": [
+   {
+    "id": "a",
+    "text": "O(n²)"
+   },
+   {
+    "id": "b",
+    "text": "O(n log n)"
+   },
+   {
+    "id": "c",
+    "text": "O(2ⁿ)"
+   },
+   {
+    "id": "d",
+    "text": "O(n × n!)"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "There are n! permutations, and writing each one out takes O(n)."
+ },
+ {
+  "id": "c-dsa-4e49b27cde",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "concept"
+  ],
+  "prompt": "Which technique do simple Sudoku solvers use?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Binary search"
+   },
+   {
+    "id": "b",
+    "text": "Dijkstra's algorithm"
+   },
+   {
+    "id": "c",
+    "text": "Backtracking with constraint checks"
+   },
+   {
+    "id": "d",
+    "text": "Greedy choices only"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Fill a cell, check the row, column and box, and undo on a contradiction."
+ },
+ {
+  "id": "c-dsa-84ee178091",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "concept"
+  ],
+  "prompt": "What do Tarjan's and Kosaraju's algorithms find?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Maximum flow"
+   },
+   {
+    "id": "b",
+    "text": "The strongly connected components of a directed graph"
+   },
+   {
+    "id": "c",
+    "text": "A minimum spanning tree"
+   },
+   {
+    "id": "d",
+    "text": "Shortest paths"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Both run in O(V + E) using DFS."
+ },
+ {
+  "id": "c-dsa-e63fff308d",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "concept"
+  ],
+  "prompt": "How do you check whether a graph is bipartite?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Check whether it is a tree"
+   },
+   {
+    "id": "b",
+    "text": "Count its edges"
+   },
+   {
+    "id": "c",
+    "text": "Try to 2-colour it with BFS or DFS; this fails exactly when there is an odd cycle"
+   },
+   {
+    "id": "d",
+    "text": "Run Dijkstra's algorithm"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Neighbours must always get opposite colours."
+ },
+ {
+  "id": "c-dsa-98735e4596",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "concept"
+  ],
+  "prompt": "What does it mean for a problem to be NP-complete?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It cannot be solved at all"
+   },
+   {
+    "id": "b",
+    "text": "It can be solved in O(n)"
+   },
+   {
+    "id": "c",
+    "text": "It is only hard on computers with little memory"
+   },
+   {
+    "id": "d",
+    "text": "It is in NP and every problem in NP reduces to it; no polynomial-time algorithm is known"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A polynomial algorithm for any one of them would solve them all (P = NP)."
+ },
+ {
+  "id": "c-dsa-f7833d8840",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "complexity",
+   "concept"
+  ],
+  "prompt": "Which of these problems is NP-complete?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Shortest paths with non-negative weights"
+   },
+   {
+    "id": "b",
+    "text": "Deciding whether a travelling salesperson tour of at most length L exists"
+   },
+   {
+    "id": "c",
+    "text": "Binary search"
+   },
+   {
+    "id": "d",
+    "text": "Sorting"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The others have well-known polynomial algorithms."
+ }
+]

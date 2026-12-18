@@ -1,0 +1,866 @@
+# DSA, early chapters (levels 0–25). Language-free, so every language path gets them. All easy.
+
+@difficulty easy
+
+@topic arrays
+
+? In most programming languages, at what index is the first element of an array?
+= 0
+- 1
+- -1
+- It depends on the array's size
+: Indexing starts at 0 because the index is the offset from the array's start.
+
+? An array has n elements, indexed from 0. What is the index of its last element?
+= n − 1
+- n
+- n + 1
+- 1
+: With indices 0, 1, …, n − 1 there are exactly n positions.
+
+? Why is reading a[i] from an array O(1)?
+= Its address is computed directly as start + i × element size
+- The array is searched from the start
+- Arrays are always sorted
+- The CPU keeps every array in its cache
+: Contiguous memory means no searching: one multiply and one add find the element.
+
+? What does inserting a value at the front of an array of n elements cost?
+= O(n), because every element shifts one place right
+- O(1)
+- O(log n)
+- O(n²)
+: Arrays are contiguous, so making room at index 0 moves all n elements.
+
+? What is a dynamic array, such as a Python list, Java ArrayList or C++ vector?
+= An array that grows by allocating a bigger block and copying when it is full
+- A linked list
+- An array whose values can never change
+- A hash table
+: Growth is rare and the capacity usually doubles, so appends stay cheap on average.
+
+? What does "in place" mean for an array algorithm?
+= It uses only O(1) extra memory and changes the input directly
+- It runs in O(1) time
+- It returns a new array
+- It only works on sorted arrays
+: Reversing an array by swapping ends is in place; building a reversed copy is not.
+
+? A matrix stored row by row has 3 columns. Which element comes right after a[0][2] in memory?
+= a[1][0]
+- a[0][0]
+- a[1][2]
+- a[2][0]
+: Row-major order stores all of row 0, then all of row 1, and so on.
+
+? What is an "out of bounds" access?
+= Using an index outside 0 … n − 1
+- Storing a negative value in an array
+- Storing a number that is too large
+- Sorting an array twice
+: Some languages throw an error; C and C++ silently read or corrupt other memory.
+
+? Which operation is amortised O(1) on a dynamic array?
+= Appending at the end
+- Inserting at the front
+- Removing from the front
+- Finding a value
+: Only the end can grow without shifting other elements.
+
+? How do you reverse an array in place?
+= Swap a[i] with a[n − 1 − i], moving i from the start to the middle
+- Create a new array and copy backwards
+- Sort it in descending order
+- Rotate it by one place
+: n / 2 swaps and no extra array: O(n) time, O(1) space.
+
+? What does rotating an array left by one place do?
+= Moves every element one place left and puts the first element at the end
+- Reverses the array
+- Sorts the array
+- Deletes the last element
+: [1, 2, 3, 4] rotated left once is [2, 3, 4, 1].
+
+? What is the space needed to store an r × c matrix?
+= O(r × c)
+- O(r + c)
+- O(r)
+- O(1)
+: Every cell holds one value, so memory grows with rows times columns.
+
+@topic strings
+
+? Why is building a long string by repeated concatenation in a loop often slow?
+= Strings are usually immutable, so each step copies the whole string, O(n²) in total
+- Strings cannot be concatenated in loops
+- Loops are slow in every language
+- Strings are stored on disk
+: Collect the pieces in a list and join once, or use a string builder.
+
+? What is a palindrome?
+= A string that reads the same forwards and backwards
+- A string with no vowels
+- A string whose characters are all different
+- Any string that has been reversed
+: "level" and "racecar" are palindromes.
+
+? When are two strings anagrams?
+= They contain the same characters with the same counts, in any order
+- They have the same length
+- They start with the same letter
+- One is the other reversed
+: "listen" and "silent" are anagrams.
+
+? What is the usual O(n) way to check whether two strings are anagrams?
+= Count each character with a hash map (or an array of 26 counts) and compare
+- Try every permutation of one string
+- Compare them position by position
+- Reverse one and compare
+: Sorting both also works but costs O(n log n).
+
+? What is a substring?
+= A contiguous part of a string
+- Any characters taken in order, gaps allowed
+- The string reversed
+- The string in another case
+: "gram" is a substring of "program"; "pgm" is not.
+
+? What is a subsequence of a string?
+= Characters taken in their original order, possibly with gaps
+- Only a contiguous block of characters
+- The characters sorted
+- The characters in reverse order
+: "pgm" is a subsequence of "program" but not a substring.
+
+? How many non-empty substrings does a string of length n have?
+= n(n + 1) / 2
+- n
+- 2ⁿ
+- n²
+: "abc" has a, b, c, ab, bc, abc: 6 = 3 × 4 / 2.
+
+? How many subsequences (including the empty one) does a string of n distinct characters have?
+= 2ⁿ
+- n²
+- n(n + 1) / 2
+- n!
+: Each character is either kept or skipped.
+
+? What does ASCII map characters to?
+= Numbers, such as 'A' = 65 and 'a' = 97
+- Colours
+- Image pixels
+- Font sizes
+: That is why 'a' − 'A' is 32, and why letters can index an array of counts.
+
+@topic loops
+
+? How many times does a loop "for i from 1 to 10, inclusive" run?
+= 10
+- 9
+- 11
+- 1
+: Inclusive at both ends: 10 − 1 + 1 = 10.
+
+? What is an off-by-one error?
+= A loop or index that goes one step too far or stops one step too early
+- Using the wrong variable name
+- A syntax error
+- Dividing by zero
+: Classic causes: < versus ≤, or starting at 1 instead of 0.
+
+? What does break do inside a loop?
+= Leaves the loop immediately
+- Skips to the next iteration
+- Restarts the loop
+- Pauses the program
+: Searching stops with break as soon as the item is found.
+
+? What does continue do inside a loop?
+= Skips the rest of this iteration and moves on to the next
+- Leaves the loop
+- Ends the program
+- Repeats the same iteration
+: Useful for skipping values you don't care about.
+
+? What is an infinite loop?
+= A loop whose condition never becomes false
+- A loop that runs n² times
+- A loop over an empty list
+- Any recursive function
+: Forgetting to update the loop variable is the usual cause.
+
+? Two nested loops each run 10 times. How many times does the inner body run?
+= 100
+- 20
+- 10
+- 1000
+: Nested loops multiply: 10 × 10.
+
+@topic operators
+
+? What is 17 mod 5?
+= 2
+- 3
+- 3.4
+- 12
+: 17 = 3 × 5 + 2, and mod gives the remainder.
+
+? What does integer division 17 div 5 give?
+= 3
+- 3.4
+- 2
+- 4
+: The fractional part is dropped.
+
+? What does "short-circuit" evaluation mean for A or B?
+= If A is true, B is not evaluated
+- Both are always evaluated
+- B is evaluated first
+- Only B is evaluated
+: This lets you write "i < n and a[i] == x" safely.
+
+? Using mod, how can you tell whether n is even?
+= n mod 2 equals 0
+- n mod 2 equals 1
+- n div 2 equals 0
+- n mod 10 equals 2
+: Even numbers leave no remainder when divided by 2.
+
+@topic arithmetic
+
+? What can happen when a 32-bit signed integer goes above about 2.1 billion?
+= It overflows, and in many languages wraps around to a negative number
+- It turns into a float in every language
+- It always throws an error
+- Nothing, integers have no limit anywhere
+: Java and C++ wrap (C++ calls signed overflow undefined); Python's integers grow as needed.
+
+? What is 1 + 2 + … + n?
+= n(n + 1) / 2
+- n²
+- 2n
+- n(n − 1)
+: Pair the first and last terms: n / 2 pairs, each adding to n + 1.
+
+? Why is mid = lo + (hi − lo) / 2 safer than (lo + hi) / 2 in Java or C++?
+= lo + hi can overflow a fixed-size integer when both are large
+- It is faster
+- It always rounds up
+- It avoids negative indices
+: A famous bug in binary search implementations for years.
+
+@topic references
+
+? What does it mean when two variables refer to the same object?
+= Both point to one object, so a change made through one is seen through the other
+- Each holds its own copy
+- They have the same name
+- One is a backup of the other
+: Assigning a list or object to another variable usually copies the reference, not the data.
+
+? What is a shallow copy of a list of lists?
+= A new outer list whose inner lists are still shared with the original
+- A completely independent copy
+- A list with no elements
+- A copy of the first element only
+: Changing an inner list through the copy changes the original too.
+
+? What is a deep copy?
+= A copy in which every nested object is copied as well
+- A copy saved to disk
+- A second reference to the original
+- A copy of the top level only
+: Nothing is shared, so changes never leak between the copies.
+
+@topic types
+
+? Which type fits a value that records whether a door is open?
+= Boolean
+- Array of integers
+- List of strings
+- Float
+: Two possible states, true or false.
+
+? Why can't a binary float represent 0.1 exactly?
+= Floats store binary fractions, and 0.1 has no finite binary form
+- Floats can only hold integers
+- It is a hardware bug
+- 0.1 is too small to store
+: That is why 0.1 + 0.2 is not exactly 0.3. Compare floats with a tolerance.
+
+@topic linked-lists
+
+? What does each node of a singly linked list hold?
+= A value and a pointer to the next node
+- Only a value
+- A value and an index
+- Pointers to every other node
+: The list itself is just a pointer to the head node.
+
+? How long does it take to reach the k-th node of a linked list?
+= O(k), following k pointers from the head
+- O(1)
+- O(log k)
+- O(k²)
+: There is no address arithmetic as with arrays.
+
+? What is the main advantage of a linked list over an array?
+= O(1) insertion or deletion at a node you already have, with no shifting
+- Faster random access
+- Less memory per element
+- Built-in sorting
+: Splicing changes a couple of pointers; arrays must move elements.
+
+? What extra pointer does each node of a doubly linked list have?
+= A pointer to the previous node
+- A pointer to the head
+- A pointer to the middle
+- An index
+: That allows walking backwards and deleting a node in O(1) given only that node.
+
+? How can you detect a cycle in a linked list using O(1) extra memory?
+= Floyd's tortoise and hare: a slow and a fast pointer meet only if there is a cycle
+- Store every node in a set
+- Count nodes until you reach n
+- Reverse the list
+: The set works too, but needs O(n) memory.
+
+? How do you find the middle of a linked list in a single pass?
+= Move one pointer 1 step and another 2 steps; when the fast one reaches the end, the slow one is in the middle
+- Jump straight to index n / 2
+- Use binary search
+- Sort the list first
+: The same slow/fast idea also detects cycles.
+
+? What is the time complexity of reversing a singly linked list in place?
+= O(n)
+- O(1)
+- O(n log n)
+- O(n²)
+: Walk once, flipping each next pointer, keeping track of the previous node.
+
+? What does the last node of a singly linked list point to?
+= Nothing (null)
+- The head
+- Itself
+- The middle node
+: That null is how a traversal knows it has reached the end.
+
+? What is a circular linked list?
+= A list whose last node points back to the first
+- A list stored in a ring buffer
+- A list sorted in a circle
+- Another name for a doubly linked list
+: Handy for round-robin scheduling, where you cycle through items forever.
+
+? Why does a linked list use more memory per element than an array?
+= Each node stores a pointer as well as its value
+- Each value is stored twice
+- It needs a hash table
+- It is always doubly linked
+: On a 64-bit machine every pointer adds 8 bytes.
+
+@topic stack
+
+? Which problem is a classic use of a stack?
+= Checking that brackets are balanced
+- Finding the shortest path
+- Serving print jobs fairly
+- Picking a random number
+: Push each opening bracket; each closing one must match the top.
+
+? What is the call stack?
+= The stack of active function calls, each with its own local variables
+- A list of every function in the program
+- A queue of pending tasks
+- The heap
+: Calling pushes a frame; returning pops it.
+
+? What causes a stack overflow error?
+= Too many nested calls, often recursion with no reachable base case
+- Pushing onto an empty stack
+- Popping from a full stack
+- Using too many variables
+: The call stack has a fixed size, so endless recursion fills it.
+
+? What does peek (or top) do on a stack?
+= Returns the top value without removing it
+- Removes the top value
+- Removes the bottom value
+- Counts the values
+: Pop removes; peek only looks.
+
+? What is the time complexity of push and pop on a stack?
+= O(1)
+- O(n)
+- O(log n)
+- O(n²)
+: Both work only on the top.
+
+? How does an editor's undo usually store your actions?
+= On a stack, so the most recent action is undone first
+- In a queue
+- In a sorted array
+- In a hash set
+: Redo is often a second stack.
+
+? What happens when you pop from an empty stack?
+= An error (stack underflow) or a special "empty" result, depending on the language
+- It always returns 0
+- It removes the bottom element
+- It refills the stack
+: Check isEmpty first.
+
+@topic queue
+
+? In what order does a queue remove elements?
+= First in, first out
+- Last in, first out
+- Smallest first
+- At random
+: Like a line at a ticket counter.
+
+? Which graph algorithm uses a queue to explore level by level?
+= Breadth-first search
+- Depth-first search
+- Binary search
+- Merge sort
+: The queue holds the frontier in order of distance from the start.
+
+? What is a circular buffer (ring buffer) queue?
+= A fixed-size array whose front and back indices wrap around to the start
+- A linked list arranged in a circle
+- A sorted queue
+- A stack with two ends
+: No shifting: enqueue and dequeue are O(1) using index arithmetic mod the size.
+
+? Why is removing from the front of a plain array-backed list slow for a queue?
+= Every remaining element shifts left, which is O(n)
+- It isn't slow
+- Arrays cannot remove elements
+- It sorts the array
+: Use a deque or a ring buffer instead.
+
+? Which real-world system behaves like a queue?
+= A printer handling jobs in the order they arrive
+- An undo history
+- A pile of plates
+- A dictionary
+: Plates and undo are stacks; a printer serves the oldest job first.
+
+? What is a priority queue?
+= A queue where the element with the highest priority leaves first
+- A queue for paying users only
+- A queue sorted by arrival time
+- A stack with priorities
+: It is usually implemented with a heap.
+
+@topic deque
+
+? What is a deque?
+= A double-ended queue: you can add and remove at both ends in O(1)
+- A queue that clears itself
+- A sorted queue
+- A queue of queues
+: It can act as a stack, a queue, or both.
+
+? Why can a deque act as both a stack and a queue?
+= It supports push and pop at both the front and the back
+- It sorts itself
+- It assigns priorities
+- It is a hash table
+: Use one end only for a stack, opposite ends for a queue.
+
+@topic hashing
+
+? What does a hash function do in a hash table?
+= Maps a key to a number that picks a bucket
+- Sorts the keys
+- Encrypts the keys
+- Counts the keys
+: A good hash spreads keys evenly over the buckets.
+
+? What is a collision in a hash table?
+= Two different keys landing in the same bucket
+- The same key stored twice
+- A table that is full
+- A missing key
+: Collisions are unavoidable, so tables need a way to handle them.
+
+? What is chaining in a hash table?
+= Each bucket keeps a list of all the keys that land there
+- Linking two hash tables together
+- Rehashing every key on each insert
+- Sorting the buckets
+: Lookups scan only the short list in one bucket.
+
+? What is a hash table's load factor?
+= The number of stored keys divided by the number of buckets
+- The number of collisions
+- The size of each key
+- The time per lookup
+: Tables usually resize when it passes a limit such as 0.75.
+
+? What usually happens when a hash table's load factor gets too high?
+= It grows to more buckets and rehashes every key
+- It stops accepting keys
+- It deletes the oldest keys
+- It sorts itself
+: The occasional O(n) resize keeps lookups O(1) on average.
+
+? What is the worst-case lookup time in a hash table?
+= O(n), if many keys collide into one bucket
+- O(1) always
+- O(log n)
+- O(n²)
+: Good hash functions make this very rare; some tables turn long chains into balanced trees.
+
+? Which structure gives the fastest average check for "have I seen this value before?"
+= A hash set
+- A sorted array
+- A linked list
+- A stack
+: O(1) on average per check, versus O(log n) or O(n).
+
+? What is the classic O(n) way to solve "two sum" on an unsorted array?
+= Store each value in a hash map and look up target − value as you go
+- Sort, then binary search every pair
+- Try all pairs
+- Use a stack
+: One pass, one O(1) lookup per element.
+
+? Why should hash map keys usually be immutable?
+= If a key changed, its hash would change and it could no longer be found
+- Immutable keys are quicker to type
+- Hash maps copy their keys
+- It is only a style rule
+: The key sits in the bucket its old hash chose.
+
+@topic two-pointers
+
+? What is the two-pointer technique?
+= Moving two indices through the data, often from both ends, to avoid a nested loop
+- Using two separate arrays
+- Something only C pointers can do
+- Sorting the data twice
+: It often turns an O(n²) pair search into O(n).
+
+? To check whether a string is a palindrome with two pointers, where do they start?
+= One at each end, moving towards the middle
+- Both at the start
+- Both in the middle
+- At random positions
+: Compare, then step both inward; any mismatch means it isn't a palindrome.
+
+? Why does the two-pointer "pair with sum T" scan need a sorted array?
+= The order tells you which pointer to move: too small, move the left one up; too big, move the right one down
+- Sorted arrays are smaller
+- Pointers only work on sorted data
+- It doesn't need sorting
+: On unsorted data, use a hash map instead.
+
+? What is the time complexity of the two-pointer pair-sum scan on a sorted array?
+= O(n)
+- O(n²)
+- O(log n)
+- O(n log n)
+: Each step moves one pointer, and they meet after at most n steps.
+
+? How do you remove duplicates from a sorted array in place?
+= A slow pointer marks where to write; a fast pointer scans and copies each new value there
+- Delete each duplicate by shifting the rest left
+- Push everything onto a stack
+- Sort it again
+: O(n) time and O(1) space, versus O(n²) for repeated shifting.
+
+@topic prefix-sums
+
+? What does a prefix-sum array store at index i?
+= The sum of the elements from the start up to index i
+- The element at index i
+- The sum of the whole array
+- The largest element up to i
+: P[i] = a[0] + … + a[i].
+
+? Once prefix sums are built, how long does a range-sum query take?
+= O(1)
+- O(n)
+- O(log n)
+- O(n²)
+: sum(l..r) = P[r] − P[l − 1].
+
+? How long does building a prefix-sum array of n elements take?
+= O(n)
+- O(1)
+- O(n²)
+- O(log n)
+: Each entry is the previous one plus the current element.
+
+@topic sliding-window
+
+? What is the sliding-window technique?
+= Keeping a moving range over the data and updating its result as it slides, instead of recomputing it
+- Sorting the data in windows
+- Splitting the array in half
+- Using two arrays
+: It fits problems about contiguous subarrays or substrings.
+
+? Why is a sliding window O(n) for "largest sum of k consecutive elements"?
+= Each step adds the element entering and subtracts the one leaving, an O(1) update
+- It sorts the array first
+- It uses recursion
+- It skips elements
+: Recomputing every window from scratch would be O(n × k).
+
+? Which problem suits a variable-size sliding window?
+= Longest substring without repeating characters
+- Sorting an array
+- Shortest path in a graph
+- Balanced brackets
+: The window grows on the right and shrinks on the left whenever a repeat appears.
+
+@topic sorting
+
+? Which sort repeatedly swaps neighbouring elements that are out of order?
+= Bubble sort
+- Merge sort
+- Quick sort
+- Heap sort
+: Each pass bubbles the largest remaining value to the end.
+
+? Which sort grows a sorted part by inserting each new element into its place?
+= Insertion sort
+- Selection sort
+- Merge sort
+- Counting sort
+: Like sorting playing cards in your hand.
+
+? What is insertion sort's best-case time, on already sorted input?
+= O(n)
+- O(n²)
+- O(log n)
+- O(n log n)
+: Each element is compared once and never moves.
+
+? What makes a sort "stable"?
+= Equal elements keep their original relative order
+- It never crashes
+- It uses no extra memory
+- It always runs in O(n log n)
+: Stability matters when sorting by one field after another.
+
+? What is the best worst-case time any comparison-based sort can achieve?
+= O(n log n)
+- O(n)
+- O(log n)
+- O(1)
+: n! possible orders need at least log₂(n!) ≈ n log n yes/no comparisons.
+
+? Which sort picks a pivot and partitions the other elements around it?
+= Quick sort
+- Merge sort
+- Bubble sort
+- Insertion sort
+: Smaller values go left of the pivot, bigger ones right, then each side is sorted.
+
+? Which sort splits the array in half, sorts each half, and merges the results?
+= Merge sort
+- Quick sort
+- Selection sort
+- Radix sort
+: Merging two sorted halves takes O(n).
+
+? What is quick sort's worst-case time?
+= O(n²), for example a first-element pivot on already sorted data
+- O(n log n)
+- O(n)
+- O(log n)
+: Bad pivots split off one element at a time; random pivots make this very unlikely.
+
+@topic recursion
+
+? What is the base case of a recursive function?
+= The case where it returns without calling itself
+- Its first call
+- Its largest input
+- Its return type
+: Without a reachable base case, recursion never stops.
+
+? What happens if a recursive function never reaches a base case?
+= It keeps calling itself until the call stack overflows
+- It returns 0
+- It runs once
+- It turns into a loop automatically
+: Every pending call holds a stack frame.
+
+? What is 4! (4 factorial)?
+= 24
+- 10
+- 12
+- 16
+: 4 × 3 × 2 × 1. Recursively, n! = n × (n − 1)! with 0! = 1.
+
+? Which task is naturally recursive?
+= Visiting every node of a tree
+- Adding two numbers
+- Swapping two variables
+- Printing one line
+: A tree is a node plus smaller trees, so the code mirrors the data.
+
+? What is memoisation?
+= Caching the results of function calls so repeated calls return instantly
+- Writing comments in code
+- Freeing unused memory
+- Running functions in parallel
+: It turns naive recursive Fibonacci from exponential into O(n).
+
+? Can every recursive algorithm be written without recursion?
+= Yes, with a loop and an explicit stack
+- No, never
+- Only in Python
+- Only if it has no base case
+: Recursion just uses the call stack for you.
+
+@topic bit-manipulation
+
+? What is 5 in binary?
+= 101
+- 110
+- 111
+- 100
+: 4 + 0 + 1.
+
+? What is 6 XOR 3?
+= 5
+- 7
+- 2
+- 9
+: 110 XOR 011 = 101: a bit is 1 where exactly one input has a 1.
+
+? How can you test whether n is odd with a bit operation?
+= Check whether n AND 1 equals 1
+- Check whether n OR 1 equals 1
+- Check whether n XOR n equals 0
+- Check whether n shifted left equals 0
+: The lowest bit is 1 exactly for odd numbers.
+
+? What does a power of two look like in binary?
+= A single 1 followed by zeros
+- All ones
+- Alternating ones and zeros
+- Always ending in 1
+: 8 is 1000 and 32 is 100000.
+
+@topic number-theory
+
+? What is a prime number?
+= A number greater than 1 whose only divisors are 1 and itself
+- Any odd number
+- Any number divisible by 2
+- Any two-digit number
+: 2 is the only even prime.
+
+? To test whether n is prime by trial division, how far must you try divisors?
+= Up to √n
+- Up to n − 1
+- Up to n / 2
+- Up to log n
+: If n = a × b, then one of a and b is at most √n.
+
+? What does the Sieve of Eratosthenes find?
+= All primes up to n
+- The gcd of two numbers
+- The factors of one number
+- The perfect squares up to n
+: Cross out the multiples of each prime; it runs in O(n log log n).
+
+@topic searching
+
+? What must be true of an array for binary search to work?
+= It must be sorted
+- Its length must be even
+- It must have no negative values
+- It must be small
+: Comparing with the middle only tells you which half to drop if the data is ordered.
+
+? About how many steps does binary search need for 1,000,000 sorted items?
+= About 20
+- About 1,000
+- About 500,000
+- About 1,000,000
+: 2²⁰ ≈ 1,000,000, and each step halves the range.
+
+? When is linear search a better choice than binary search?
+= When the data is unsorted and you only search it once
+- Always
+- When the data is huge and sorted
+- Never
+: Sorting first costs O(n log n), more than one O(n) scan.
+
+? At most how many comparisons does binary search need on 16 sorted elements?
+= 5
+- 4
+- 8
+- 16
+: ⌊log₂ 16⌋ + 1 = 5.
+
+? What does a "lower bound" binary search return?
+= The first index whose value is at least the target
+- The last index of the array
+- The smallest value in the array
+- The middle index
+: It also tells you where to insert the target to keep the array sorted.
+
+@topic complexity
+
+? What does Big-O notation describe?
+= How running time or memory grows as the input grows
+- The exact running time in seconds
+- The number of lines of code
+- The CPU's speed
+: It ignores constant factors and keeps the dominant term.
+
+? Which of these grows fastest?
+= O(2ⁿ)
+- O(n²)
+- O(n log n)
+- O(n)
+: Exponential growth overtakes every polynomial.
+
+? An O(n) algorithm takes 1 second for a million items. Roughly how long for two million?
+= About 2 seconds
+- About 4 seconds
+- About 1 second
+- About a million seconds
+: Linear time doubles when the input doubles. O(n²) would take about 4 seconds.
+
+? What is an algorithm's space complexity?
+= How much extra memory it needs as the input grows
+- The size of its source file
+- How many variable names it uses
+- How much disk it uses
+: Merge sort needs O(n) extra space; heap sort needs O(1).
+
+@topic trees
+
+? What is a leaf in a tree?
+= A node with no children
+- The root
+- A node with two children
+- The longest edge
+: Every non-empty finite tree has at least one leaf.
+
+? How many edges does a tree with n nodes have?
+= n − 1
+- n
+- n + 1
+- 2n
+: Every node except the root has exactly one edge to its parent.
+
+? In a binary search tree, where are the keys smaller than the root?
+= In the left subtree
+- In the right subtree
+- Only at the leaves
+- Anywhere
+: Left is smaller and right is bigger, at every node.
