@@ -1,0 +1,385 @@
+# Batch 2 for the early chapters: How computers think (0), Programming
+# basics (2), Objects and classes (5).
+
+@topic computer-basics
+@difficulty easy
+
+? What does "boot" mean for a computer?
+= Starting up and loading the operating system
+- Shutting down safely
+- Installing a new program
+- Deleting temporary files
+: When powered on, the firmware runs, finds a bootloader, and the bootloader loads the OS kernel into memory.
+
+? Which of these is an input device?
+= Keyboard
+- Monitor
+- Printer
+- Speaker
+: Input devices send data into the computer (keyboard, mouse, microphone). Output devices present it (monitor, printer, speaker).
+
+? What is a GPU especially good at?
+= Doing many simple calculations in parallel, such as for graphics and machine learning
+- Storing files permanently
+- Connecting to Wi-Fi
+- Running the operating system's boot code
+: A GPU has thousands of small cores, ideal for pixels and matrix maths. A CPU has fewer, more powerful cores for general work.
+
+? What does "64-bit" usually describe about a processor?
+= The width of its registers and memory addresses
+- The number of cores
+- Its clock speed in GHz
+- The size of its cache in MB
+: 64-bit registers handle 64-bit numbers and addresses, so the CPU can address far more than the 4 GB limit of 32 bits.
+
+? What does a clock speed of 3 GHz mean?
+= The CPU clock ticks 3 billion times per second
+- The CPU has 3 cores
+- The CPU can store 3 GB
+- The CPU runs 3 programs at once
+: Each tick lets the CPU advance its work. Instructions may take one or several ticks (cycles).
+
+? What is an "algorithm"?
+= A finite, step-by-step procedure for solving a problem
+- A programming language
+- A kind of computer chip
+- A type of error
+: A recipe is an algorithm for a dish. In computing, algorithms are written in code or pseudocode.
+
+? What is the difference between hardware and software?
+= Hardware is the physical parts; software is the programs that run on them
+- Hardware is free; software is paid
+- Software is the physical parts; hardware is the programs
+- There is no difference
+: CPU, RAM and disks are hardware. The OS, apps and games are software.
+
+? What does a cache do in general?
+= Keeps copies of recently used data in faster storage for quicker reuse
+- Deletes old files
+- Encrypts data
+- Compresses images
+: CPU caches, browser caches and CDN caches all trade a little space for faster repeated access.
+
+? What does "open source" software mean?
+= Its source code is public and can be studied, changed and shared under its licence
+- It is always free of bugs
+- It has no licence at all
+- It can only run on Linux
+: Linux, Python, Node.js and VS Code's core are open source. The licence (MIT, GPL, Apache…) sets the rules for reuse.
+
+? Which unit measures how much data is sent per second over a network?
+= Bits per second (e.g. Mbps)
+- Hertz
+- Bytes on disk
+- Pixels
+: Network speed is quoted in bits per second; file sizes in bytes. 100 Mbps moves about 12.5 MB per second.
+
+@topic number-systems
+@difficulty easy
+
+? Which binary number is the decimal value 1?
+= 1
+- 10
+- 11
+- 0
+: In any base, 1 is written as 1. Binary 10 is two, and 11 is three.
+
+? What is the hexadecimal digit for decimal 15?
+= F
+- E
+- 15
+- G
+: Hex uses A=10, B=11, C=12, D=13, E=14, F=15.
+
+? What do the prefixes 0b and 0x mean in many programming languages?
+= 0b marks a binary literal; 0x marks a hexadecimal literal
+- 0b marks bytes; 0x marks an unknown value
+- Both mark octal literals
+- 0b marks a boolean; 0x marks an error
+: 0b1010 and 0xA both mean ten. Many languages use 0o for octal.
+
+? Is the binary number 10110 even or odd?
+= Even, because its last bit is 0
+- Odd, because it has three 1s
+- Odd, because it has five digits
+- It cannot be decided without converting
+: Only the last bit (the 1s place) decides odd or even. 10110 = 22.
+
+? Why do programmers write colours like #FF8800 in hex?
+= Each pair of hex digits is exactly one byte (0–255) for red, green and blue
+- Hex colours are brighter
+- Browsers can't read decimal
+- Hex uses less memory than decimal
+: FF = 255 red, 88 = 136 green, 00 = 0 blue: an orange. Two hex digits map neatly to 8 bits.
+
+? How many different values can one byte hold?
+= 256
+- 255
+- 8
+- 128
+: 2⁸ = 256 values, from 0 to 255.
+
+@topic boolean-logic
+@difficulty easy
+
+? What is true OR true?
+= true
+- false
+- 2
+- undefined
+: OR is true when at least one input is true, including when both are.
+
+? What does a NOT gate do?
+= Outputs the opposite of its single input
+- Outputs true only if both inputs are true
+- Outputs the input unchanged
+- Outputs true if the inputs differ
+: NOT turns 1 into 0 and 0 into 1. It is the only common gate with one input.
+
+? What does A AND true always equal?
+= A
+- true
+- false
+- NOT A
+: true is the identity for AND: the result depends only on A.
+
+? What does A OR true always equal?
+= true
+- A
+- false
+- NOT A
+: Once one input of an OR is true, the result is true whatever A is.
+
+? A NOR gate outputs true when:
+= Both inputs are false
+- Both inputs are true
+- Exactly one input is true
+- At least one input is true
+: NOR = NOT (A OR B), so it is true only when neither input is true.
+
+@topic programming-basics
+@difficulty easy
+
+? What is a string?
+= A sequence of characters, such as "hello"
+- A whole number
+- A list of booleans
+- A loop that repeats text
+: Strings hold text. Most languages write them in quotes.
+
+? What is an array?
+= An ordered collection of elements reached by index
+- A single number
+- A function that sorts
+- A file on disk
+: scores[0] is the first element. Arrays let one variable hold many values in order.
+
+? Which statement chooses between two paths based on a condition?
+= if / else
+- for
+- return
+- import
+: if (age >= 18) { … } else { … } runs one block or the other.
+
+? What does "debugging" mean?
+= Finding and fixing errors in a program
+- Writing documentation
+- Making a program run faster
+- Deleting old code
+: Print statements, debuggers with breakpoints and tests all help track bugs down.
+
+? What is an "integer" data type?
+= A whole number with no fractional part
+- A number with decimals
+- A piece of text
+- A true/false value
+: 7, −3 and 0 are integers. 3.14 is a floating-point number.
+
+? What does "break" do inside a loop?
+= Exits the loop immediately
+- Skips to the next iteration
+- Restarts the loop from the beginning
+- Pauses the program
+: break leaves the loop at once; continue skips the rest of the current iteration and goes on with the next.
+
+? What does "continue" do inside a loop?
+= Skips the rest of this iteration and moves on to the next
+- Exits the loop
+- Ends the program
+- Repeats the same iteration
+: for each number: if it is negative, continue; otherwise add it. Negative numbers are skipped.
+
+? What is a "parameter" of a function?
+= A named input the function receives when called
+- The value the function returns
+- A comment above the function
+- A global variable
+: In def area(w, h), w and h are parameters. area(3, 4) passes the arguments 3 and 4.
+
+? What is a "constant"?
+= A named value that is not meant to change while the program runs
+- A variable that changes every second
+- A loop counter
+- A function with no name
+: MAX_PLAYERS = 12. Constants make code readable and keep magic numbers in one place.
+
+? What is "concatenation" of strings?
+= Joining strings end to end
+- Splitting a string into words
+- Counting the characters in a string
+- Reversing a string
+: "fire" + "tech" gives "firetech".
+
+? What is a "nested loop"?
+= A loop inside another loop
+- A loop that never runs
+- A loop over a string
+- Two loops one after the other
+: An outer loop over rows and an inner loop over columns visits every cell of a grid.
+
+? What is an "IDE"?
+= An application for writing, running and debugging code, like VS Code
+- A programming language
+- A database
+- A type of computer
+: An integrated development environment combines an editor, a debugger, a terminal and tooling.
+
+? What does "version control" (like Git) let you do?
+= Track changes to files over time and work with others on the same code
+- Make a program run faster
+- Translate code into another language
+- Protect a computer from viruses
+: Every commit is a snapshot you can compare, revert to, or merge with others' work.
+
+? What is a "bug"?
+= A mistake in a program that makes it behave wrongly
+- A feature request
+- A fast algorithm
+- A computer virus
+: The term is old: in 1947 a real moth was found in the Harvard Mark II computer and taped into the log.
+
+@difficulty medium
+
+? What is "integer overflow"?
+= A result too large for the integer type, which wraps around or errors
+- Dividing an integer by zero
+- Converting an integer to text
+- A loop that runs too many times
+: A 32-bit signed int holds up to 2,147,483,647. Adding 1 wraps to −2,147,483,648 in Java and C.
+
+? What does "dynamically typed" mean, as in Python or JavaScript?
+= Types belong to values and are checked while the program runs
+- Every variable must declare its type
+- Types can never change
+- The language has no types
+: x = 5 then x = "five" is fine in Python. In Java, a statically typed language, the compiler checks types before running.
+
+? Why is integer division 7 / 2 equal to 3 in Java and C?
+= Dividing two ints gives an int, and the fraction is discarded
+- The CPU cannot represent 3.5
+- It rounds to the nearest even number
+- 7 / 2 is a syntax error
+: Write 7.0 / 2 to get 3.5. Python 3's / always gives a float; // is its integer division.
+
+? What is an "edge case"?
+= An input at the extreme of what a program must handle, such as an empty list
+- A bug in the user interface
+- A very common input
+- Code at the end of a file
+: Empty input, one element, the largest value and negative numbers often break code that works for typical input.
+
+@topic oop
+@difficulty easy
+
+? What does the keyword "this" (or "self" in Python) refer to inside a method?
+= The object the method was called on
+- The class's parent
+- The first parameter of the program
+- A global variable
+: In player.heal(10), inside heal, this/self is player.
+
+? What does "new" do in Java (new Car())?
+= Creates a new object and runs its constructor
+- Declares a new class
+- Deletes the old object
+- Imports a library
+: It allocates memory for the object on the heap and calls the constructor to set it up.
+
+? What is an "instance variable"?
+= A field each object has its own copy of
+- A variable shared by all objects of a class
+- A local variable in a method
+- A constant
+: Each Car object has its own colour. A static (class) variable is shared by all of them.
+
+? What is a "getter" method?
+= A method that returns the value of a private field
+- A method that creates objects
+- A method that deletes a field
+- A method that runs only once
+: getBalance() lets other code read the balance without touching the field directly.
+
+? What is a "subclass"?
+= A class that extends another class and inherits from it
+- A class with no methods
+- A class inside a function
+- A smaller copy of an object
+: Car extends Vehicle: Car is the subclass and Vehicle the superclass.
+
+? Which word describes "a Car is a Vehicle"?
+= Inheritance (an is-a relationship)
+- Composition (a has-a relationship)
+- Overloading
+- Encapsulation
+: is-a suggests inheritance. "A Car has an Engine" is a has-a relationship, modelled with composition.
+
+? What is a "static" method?
+= A method that belongs to the class, not to any one object
+- A method that never returns
+- A method that can't be called
+- A method that runs automatically at start
+: Math.max(3, 7) is called on the class itself; no Math object is created.
+
+? Why are fields often made private with public methods to change them?
+= So the class can check changes and keep its data valid
+- Private fields use less memory
+- Public fields cannot be read
+- It makes the program run faster
+: setAge() can reject −5. A public age field could be set to anything.
+
+? What is an "object" in OOP?
+= A bundle of data (fields) and behaviour (methods) created from a class
+- A single line of code
+- A kind of loop
+- A file on disk
+: A Player object might hold name and health, with methods like attack() and heal().
+
+? What does it mean for a class to "implement an interface"?
+= It provides code for every method the interface declares
+- It copies another class's fields
+- It becomes abstract
+- It hides all its methods
+: class Circle implements Shape must define area() and whatever else Shape requires.
+
+@difficulty medium
+
+? What is an "immutable" object?
+= An object whose state can't change after it is created
+- An object that can't be deleted
+- An object with no methods
+- An object that can only be created once
+: Java Strings and Python tuples are immutable. They are simple to share safely between threads.
+
+? What is the "super" keyword used for in Java?
+= Calling the parent class's constructor or methods
+- Making a method faster
+- Creating a static field
+- Declaring an interface
+: super(name) calls the parent constructor; super.speak() calls the parent's version of an overridden method.
+
+? Why can't you create an object directly from an abstract class?
+= It may have methods without a body, which a concrete subclass must supply
+- Abstract classes have no constructors at all
+- Abstract classes are private
+- They are deleted after compilation
+: new Shape() makes no sense if area() has no implementation; new Circle() does.

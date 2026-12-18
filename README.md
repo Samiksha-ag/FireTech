@@ -35,8 +35,8 @@ shared/                      contracts both sides must agree on
   events.js                  every socket event name and error code
   schemas/                   zod schema for every client payload (strict: unknown keys rejected)
   constants/                 HP curve, scoring, rank tiers, matchmaking, arenas
-content/questions/           question bank as JSON: *.sample.json (60 hand-written), *.generated.json (1,210 generated),
-                             *.concepts.json (compiled from content/concepts; 217 so far, all Core CS)
+content/questions/           question bank as JSON: *.sample.json (60 hand-written), *.generated.json (1,365 generated),
+                             *.concepts.json (compiled from content/concepts; 344 so far, all Core CS)
 content/concepts/<arena>/    hand-written concept questions in a plain-text format (see build-concepts.js)
 server/src/
   index.js  app.js           boot; app.js wires everything without timers so tests drive the clock
@@ -67,6 +67,7 @@ server/scripts/
   answerOracle.js            dev-only: finds answers in content files; never imported by src/
   generate-questions/        question generator: templates (DSA in 4 languages, JS Development, Python AI, Core CS),
                              each answer modelled AND executed; any disagreement fails the run
+                             (a snippet that times out is retried once, for a busy machine)
   build-concepts.js          compiles concept .txt files, rejects malformed blocks and duplicates
 client/src/
   realtime/                  socket.js (one connection), matchReducer.js (pure: server events → UI state),
@@ -115,12 +116,12 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 - **Profiles are cached in memory, written through.** The match service reads profiles synchronously, so the socket handshake loads the player's stored profile into the cache first. A character choice is written straight away. Match rewards are written with the match document in one transaction (`matches` insert + `users` `$inc`). The insert is keyed by matchId, so a retried save never pays twice.
 - **Mongoose 8, not 9 (for now).** It was picked while the machine ran Node 20.11. Node is now 26, so Mongoose 9 is possible, but it is a major upgrade with its own breaking changes. Do it as its own change, with `npm run test:db`.
 - **Content target: 1,000 questions per arena** (500 easy, 300 medium, 200 hard, all unique), delivered in batches. Two sources:
-  - **Generated** (`npm run questions`): templates that compute their own answer. Core CS templates have no language: number systems, bitwise logic, truth tables, pseudocode loops, SQL (the table is shown as `--` comments above the query), FCFS/SJF/round-robin, FIFO/LRU/optimal paging, subnetting, AMAT, Amdahl. Their answers are proved separately (`verify`: a Python program, or the query run in `sqlite3`), never written to the bank. Each template has a `max`, so no single skill floods an arena with number-swapped copies, and `QUOTAS` sets per-difficulty counts per group (`core-cs/any`: 240 / 150 / 100). New template sets go at the end of `TEMPLATES`, so earlier files stay byte-identical.
+  - **Generated** (`npm run questions`): templates that compute their own answer. Core CS templates have no language: number systems, bitwise logic, truth tables, pseudocode loops, SQL (the table is shown as `--` comments above the query), FCFS/SJF/round-robin, FIFO/LRU/optimal paging, subnetting, AMAT, Amdahl. Their answers are proved separately (`verify`: a Python program, or the query run in `sqlite3`), never written to the bank. Each template has a `max`, so no single skill floods an arena with number-swapped copies, and `QUOTAS` sets per-difficulty counts per group (`core-cs/any`: 330 / 190 / 125). New template sets go at the end of `TEMPLATES`, so earlier files stay byte-identical.
   - **Concepts** (`npm run concepts`): hand-written MCQs with an explanation, one block per question (`? prompt`, `= answer`, three `- wrong`, `: why`, optional `| code` with a `~ label`). Ids come from a hash of the text, so reordering a file changes nothing. The build fails on any malformed block, a topic outside the arena's curriculum, or a question that repeats another (ignoring case, spacing and end punctuation).
   - A `content-bank` test checks the shipped bank: valid, unique ids, no repeats per arena, every topic on the curriculum, every chapter has questions, and `*.concepts.json` matches its sources.
   - Later chapters hold mostly medium and hard questions, because players past level 40 get few easy rounds.
   - Non-language code (SQL, pseudocode) carries a `codeLabel`, shown as the code box caption.
-- **Core CS curriculum** (batch 1: 722 questions, 329 easy / 232 medium / 161 hard): How computers think (0), Programming basics (2), Objects and classes (5), Networks 101 (8), Databases and SQL (12), Operating systems (16), Language internals and memory (20), Networks in depth (25), Databases in depth (30), Scheduling, paging and deadlocks (35), Computer architecture (40), Security (50), Distributed systems (60), Compilers and runtimes (70), Design principles (80).
+- **Core CS curriculum** (complete: 1,004 questions, 500 easy / 304 medium / 200 hard): How computers think (0), Programming basics (2), Objects and classes (5), Networks 101 (8), Databases and SQL (12), Operating systems (16), Language internals and memory (20), Networks in depth (25), Databases in depth (30), Scheduling, paging and deadlocks (35), Computer architecture (40), Security (50), Distributed systems (60), Compilers and runtimes (70), Design principles (80).
 - **Choose a language (DSA).** `queue:join` takes an optional `language`. DSA offers Python, JavaScript, C++ and Java: 120 generated questions each, verified by `python`, `node`, `g++` and `java` (JDK 11+ source-file mode). C++ snippets are shown without the `#include` lines and `using namespace std;`, and Java snippets without the `public class Main` wrapper; the runner adds both. Java has its own traps on purpose (== vs equals, the Integer cache, `1 + 2 + "3"`, int overflow, char arithmetic), because they are standard placement-test material. An arena shows the picker only when it has at least 10 questions per difficulty in two or more languages (`QuestionBank.languages`, sent in `arenas:status`). Because a match shares its questions, **language splits the queue** (with tier): a C++ player is matched with C++ players, and gets C++ code plus language-free concept questions. With few players online, bots fill the seats as usual.
 - **Exit button (`match:leave` → `match:left`).** Leaving while still alive is a forfeit. You are knocked out at once and placed last among the players still in. You get no XP or coins for the match and lose `LEAVE_XP_PENALTY` (50) XP, never going below 0. In rated matches (ranked, no bots) you also lose `LEAVE_RATING_PENALTY` (20) rating on top of the last-place Elo. Leaving after you were knocked out is free: you only stop spectating. Either way the leaver gets no further events from that match, cannot rejoin it, and can queue again straight away. The penalty is written with the match summary when the match ends. Mongo uses an update pipeline so XP is clamped at 0 in the same atomic write.
 - **Fonts.** Inter for text and Rajdhani for headings and buttons, both self-hosted through `@fontsource` (OFL), so there are no third-party font requests. Code keeps the system monospace font with ligatures off, so `<<` never renders as `≪`.
@@ -134,7 +135,7 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 ## Next
 
 1. Client polish: tuning from real play (sound levels, timings).
-2. More content toward 1,000 per arena (500 / 300 / 200): Core CS needs ~170 easy, ~70 medium and ~40 hard more; then Development, AI and each DSA language path, with chapters for levels 40–100 in DSA, Development and AI.
+2. More content toward 1,000 per arena (500 / 300 / 200): Core CS is done; next Development, AI and each DSA language path, with chapters for levels 40–100 in DSA, Development and AI.
 3. Social next steps: block a player, a recent-players list, and team modes (squads) on top of parties.
 4. Accounts follow-ups: password reset (needs an email sender), profile/leaderboard REST endpoints, per-user saved Battle Notes.
 5. Not code: Oracle VM + overnight WebSocket check (PRD Day 1).

@@ -6942,5 +6942,4069 @@
   ],
   "correctOptionId": "a",
   "explanation": "Split a fat Printer interface into Print, Scan and Fax so a simple printer needn't fake the rest."
+ },
+ {
+  "id": "c-cs-f8ec216fdd",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "What does \"boot\" mean for a computer?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Installing a new program"
+   },
+   {
+    "id": "b",
+    "text": "Shutting down safely"
+   },
+   {
+    "id": "c",
+    "text": "Deleting temporary files"
+   },
+   {
+    "id": "d",
+    "text": "Starting up and loading the operating system"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "When powered on, the firmware runs, finds a bootloader, and the bootloader loads the OS kernel into memory."
+ },
+ {
+  "id": "c-cs-441a7f3aee",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "Which of these is an input device?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Printer"
+   },
+   {
+    "id": "b",
+    "text": "Monitor"
+   },
+   {
+    "id": "c",
+    "text": "Speaker"
+   },
+   {
+    "id": "d",
+    "text": "Keyboard"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Input devices send data into the computer (keyboard, mouse, microphone). Output devices present it (monitor, printer, speaker)."
+ },
+ {
+  "id": "c-cs-12e9c76def",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "What is a GPU especially good at?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Connecting to Wi-Fi"
+   },
+   {
+    "id": "b",
+    "text": "Doing many simple calculations in parallel, such as for graphics and machine learning"
+   },
+   {
+    "id": "c",
+    "text": "Storing files permanently"
+   },
+   {
+    "id": "d",
+    "text": "Running the operating system's boot code"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A GPU has thousands of small cores, ideal for pixels and matrix maths. A CPU has fewer, more powerful cores for general work."
+ },
+ {
+  "id": "c-cs-825ab42f75",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "What does \"64-bit\" usually describe about a processor?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The number of cores"
+   },
+   {
+    "id": "b",
+    "text": "The width of its registers and memory addresses"
+   },
+   {
+    "id": "c",
+    "text": "The size of its cache in MB"
+   },
+   {
+    "id": "d",
+    "text": "Its clock speed in GHz"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "64-bit registers handle 64-bit numbers and addresses, so the CPU can address far more than the 4 GB limit of 32 bits."
+ },
+ {
+  "id": "c-cs-693b69dfd1",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "What does a clock speed of 3 GHz mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The CPU runs 3 programs at once"
+   },
+   {
+    "id": "b",
+    "text": "The CPU clock ticks 3 billion times per second"
+   },
+   {
+    "id": "c",
+    "text": "The CPU can store 3 GB"
+   },
+   {
+    "id": "d",
+    "text": "The CPU has 3 cores"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each tick lets the CPU advance its work. Instructions may take one or several ticks (cycles)."
+ },
+ {
+  "id": "c-cs-bc7bb4fd47",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "What is an \"algorithm\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A kind of computer chip"
+   },
+   {
+    "id": "b",
+    "text": "A programming language"
+   },
+   {
+    "id": "c",
+    "text": "A finite, step-by-step procedure for solving a problem"
+   },
+   {
+    "id": "d",
+    "text": "A type of error"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A recipe is an algorithm for a dish. In computing, algorithms are written in code or pseudocode."
+ },
+ {
+  "id": "c-cs-afd5400784",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "What is the difference between hardware and software?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Software is the physical parts; hardware is the programs"
+   },
+   {
+    "id": "b",
+    "text": "There is no difference"
+   },
+   {
+    "id": "c",
+    "text": "Hardware is free; software is paid"
+   },
+   {
+    "id": "d",
+    "text": "Hardware is the physical parts; software is the programs that run on them"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "CPU, RAM and disks are hardware. The OS, apps and games are software."
+ },
+ {
+  "id": "c-cs-30a3fe28d9",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "What does a cache do in general?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Encrypts data"
+   },
+   {
+    "id": "b",
+    "text": "Keeps copies of recently used data in faster storage for quicker reuse"
+   },
+   {
+    "id": "c",
+    "text": "Compresses images"
+   },
+   {
+    "id": "d",
+    "text": "Deletes old files"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "CPU caches, browser caches and CDN caches all trade a little space for faster repeated access."
+ },
+ {
+  "id": "c-cs-70016eacd7",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "What does \"open source\" software mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is always free of bugs"
+   },
+   {
+    "id": "b",
+    "text": "It has no licence at all"
+   },
+   {
+    "id": "c",
+    "text": "It can only run on Linux"
+   },
+   {
+    "id": "d",
+    "text": "Its source code is public and can be studied, changed and shared under its licence"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Linux, Python, Node.js and VS Code's core are open source. The licence (MIT, GPL, Apache…) sets the rules for reuse."
+ },
+ {
+  "id": "c-cs-83518467a9",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "computer-basics",
+   "concept"
+  ],
+  "prompt": "Which unit measures how much data is sent per second over a network?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Bytes on disk"
+   },
+   {
+    "id": "b",
+    "text": "Hertz"
+   },
+   {
+    "id": "c",
+    "text": "Pixels"
+   },
+   {
+    "id": "d",
+    "text": "Bits per second (e.g. Mbps)"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Network speed is quoted in bits per second; file sizes in bytes. 100 Mbps moves about 12.5 MB per second."
+ },
+ {
+  "id": "c-cs-5246f16b9c",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "Which binary number is the decimal value 1?",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "0"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "11"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "In any base, 1 is written as 1. Binary 10 is two, and 11 is three."
+ },
+ {
+  "id": "c-cs-d36fd39722",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "What is the hexadecimal digit for decimal 15?",
+  "options": [
+   {
+    "id": "a",
+    "text": "15"
+   },
+   {
+    "id": "b",
+    "text": "F"
+   },
+   {
+    "id": "c",
+    "text": "G"
+   },
+   {
+    "id": "d",
+    "text": "E"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Hex uses A=10, B=11, C=12, D=13, E=14, F=15."
+ },
+ {
+  "id": "c-cs-8521ef904b",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "What do the prefixes 0b and 0x mean in many programming languages?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Both mark octal literals"
+   },
+   {
+    "id": "b",
+    "text": "0b marks a boolean; 0x marks an error"
+   },
+   {
+    "id": "c",
+    "text": "0b marks bytes; 0x marks an unknown value"
+   },
+   {
+    "id": "d",
+    "text": "0b marks a binary literal; 0x marks a hexadecimal literal"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "0b1010 and 0xA both mean ten. Many languages use 0o for octal."
+ },
+ {
+  "id": "c-cs-12f7b2d6b0",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "Is the binary number 10110 even or odd?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Odd, because it has three 1s"
+   },
+   {
+    "id": "b",
+    "text": "Even, because its last bit is 0"
+   },
+   {
+    "id": "c",
+    "text": "It cannot be decided without converting"
+   },
+   {
+    "id": "d",
+    "text": "Odd, because it has five digits"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Only the last bit (the 1s place) decides odd or even. 10110 = 22."
+ },
+ {
+  "id": "c-cs-b35df6fefc",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "Why do programmers write colours like #FF8800 in hex?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Hex uses less memory than decimal"
+   },
+   {
+    "id": "b",
+    "text": "Each pair of hex digits is exactly one byte (0–255) for red, green and blue"
+   },
+   {
+    "id": "c",
+    "text": "Hex colours are brighter"
+   },
+   {
+    "id": "d",
+    "text": "Browsers can't read decimal"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "FF = 255 red, 88 = 136 green, 00 = 0 blue: an orange. Two hex digits map neatly to 8 bits."
+ },
+ {
+  "id": "c-cs-f44898b5dc",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "number-systems",
+   "concept"
+  ],
+  "prompt": "How many different values can one byte hold?",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "128"
+   },
+   {
+    "id": "c",
+    "text": "256"
+   },
+   {
+    "id": "d",
+    "text": "255"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "2⁸ = 256 values, from 0 to 255."
+ },
+ {
+  "id": "c-cs-71a8e732be",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "What is true OR true?",
+  "options": [
+   {
+    "id": "a",
+    "text": "true"
+   },
+   {
+    "id": "b",
+    "text": "undefined"
+   },
+   {
+    "id": "c",
+    "text": "false"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "OR is true when at least one input is true, including when both are."
+ },
+ {
+  "id": "c-cs-4bb9850c80",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "What does a NOT gate do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Outputs the opposite of its single input"
+   },
+   {
+    "id": "b",
+    "text": "Outputs true only if both inputs are true"
+   },
+   {
+    "id": "c",
+    "text": "Outputs true if the inputs differ"
+   },
+   {
+    "id": "d",
+    "text": "Outputs the input unchanged"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "NOT turns 1 into 0 and 0 into 1. It is the only common gate with one input."
+ },
+ {
+  "id": "c-cs-45392e7670",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "What does A AND true always equal?",
+  "options": [
+   {
+    "id": "a",
+    "text": "NOT A"
+   },
+   {
+    "id": "b",
+    "text": "false"
+   },
+   {
+    "id": "c",
+    "text": "true"
+   },
+   {
+    "id": "d",
+    "text": "A"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "true is the identity for AND: the result depends only on A."
+ },
+ {
+  "id": "c-cs-af348967a9",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "What does A OR true always equal?",
+  "options": [
+   {
+    "id": "a",
+    "text": "true"
+   },
+   {
+    "id": "b",
+    "text": "NOT A"
+   },
+   {
+    "id": "c",
+    "text": "A"
+   },
+   {
+    "id": "d",
+    "text": "false"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Once one input of an OR is true, the result is true whatever A is."
+ },
+ {
+  "id": "c-cs-315721b4e4",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "boolean-logic",
+   "concept"
+  ],
+  "prompt": "A NOR gate outputs true when:",
+  "options": [
+   {
+    "id": "a",
+    "text": "Both inputs are false"
+   },
+   {
+    "id": "b",
+    "text": "Both inputs are true"
+   },
+   {
+    "id": "c",
+    "text": "At least one input is true"
+   },
+   {
+    "id": "d",
+    "text": "Exactly one input is true"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "NOR = NOT (A OR B), so it is true only when neither input is true."
+ },
+ {
+  "id": "c-cs-b8101905d7",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is a string?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A sequence of characters, such as \"hello\""
+   },
+   {
+    "id": "b",
+    "text": "A loop that repeats text"
+   },
+   {
+    "id": "c",
+    "text": "A whole number"
+   },
+   {
+    "id": "d",
+    "text": "A list of booleans"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Strings hold text. Most languages write them in quotes."
+ },
+ {
+  "id": "c-cs-8a45c026d2",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is an array?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A function that sorts"
+   },
+   {
+    "id": "b",
+    "text": "An ordered collection of elements reached by index"
+   },
+   {
+    "id": "c",
+    "text": "A single number"
+   },
+   {
+    "id": "d",
+    "text": "A file on disk"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "scores[0] is the first element. Arrays let one variable hold many values in order."
+ },
+ {
+  "id": "c-cs-ea1e1374e8",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "Which statement chooses between two paths based on a condition?",
+  "options": [
+   {
+    "id": "a",
+    "text": "return"
+   },
+   {
+    "id": "b",
+    "text": "if / else"
+   },
+   {
+    "id": "c",
+    "text": "for"
+   },
+   {
+    "id": "d",
+    "text": "import"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "if (age >= 18) { … } else { … } runs one block or the other."
+ },
+ {
+  "id": "c-cs-24299d2945",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What does \"debugging\" mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Deleting old code"
+   },
+   {
+    "id": "b",
+    "text": "Making a program run faster"
+   },
+   {
+    "id": "c",
+    "text": "Writing documentation"
+   },
+   {
+    "id": "d",
+    "text": "Finding and fixing errors in a program"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Print statements, debuggers with breakpoints and tests all help track bugs down."
+ },
+ {
+  "id": "c-cs-77b50300b7",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is an \"integer\" data type?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A piece of text"
+   },
+   {
+    "id": "b",
+    "text": "A whole number with no fractional part"
+   },
+   {
+    "id": "c",
+    "text": "A true/false value"
+   },
+   {
+    "id": "d",
+    "text": "A number with decimals"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "7, −3 and 0 are integers. 3.14 is a floating-point number."
+ },
+ {
+  "id": "c-cs-068c66306d",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What does \"break\" do inside a loop?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Pauses the program"
+   },
+   {
+    "id": "b",
+    "text": "Restarts the loop from the beginning"
+   },
+   {
+    "id": "c",
+    "text": "Exits the loop immediately"
+   },
+   {
+    "id": "d",
+    "text": "Skips to the next iteration"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "break leaves the loop at once; continue skips the rest of the current iteration and goes on with the next."
+ },
+ {
+  "id": "c-cs-ef28d50d59",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What does \"continue\" do inside a loop?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Repeats the same iteration"
+   },
+   {
+    "id": "b",
+    "text": "Exits the loop"
+   },
+   {
+    "id": "c",
+    "text": "Ends the program"
+   },
+   {
+    "id": "d",
+    "text": "Skips the rest of this iteration and moves on to the next"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "for each number: if it is negative, continue; otherwise add it. Negative numbers are skipped."
+ },
+ {
+  "id": "c-cs-c913b02b75",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is a \"parameter\" of a function?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A comment above the function"
+   },
+   {
+    "id": "b",
+    "text": "A global variable"
+   },
+   {
+    "id": "c",
+    "text": "A named input the function receives when called"
+   },
+   {
+    "id": "d",
+    "text": "The value the function returns"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "In def area(w, h), w and h are parameters. area(3, 4) passes the arguments 3 and 4."
+ },
+ {
+  "id": "c-cs-9ae231ad3c",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is a \"constant\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A variable that changes every second"
+   },
+   {
+    "id": "b",
+    "text": "A loop counter"
+   },
+   {
+    "id": "c",
+    "text": "A function with no name"
+   },
+   {
+    "id": "d",
+    "text": "A named value that is not meant to change while the program runs"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "MAX_PLAYERS = 12. Constants make code readable and keep magic numbers in one place."
+ },
+ {
+  "id": "c-cs-4dedd62f23",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is \"concatenation\" of strings?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Counting the characters in a string"
+   },
+   {
+    "id": "b",
+    "text": "Splitting a string into words"
+   },
+   {
+    "id": "c",
+    "text": "Joining strings end to end"
+   },
+   {
+    "id": "d",
+    "text": "Reversing a string"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "\"fire\" + \"tech\" gives \"firetech\"."
+ },
+ {
+  "id": "c-cs-d0452e6a91",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is a \"nested loop\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A loop inside another loop"
+   },
+   {
+    "id": "b",
+    "text": "A loop that never runs"
+   },
+   {
+    "id": "c",
+    "text": "A loop over a string"
+   },
+   {
+    "id": "d",
+    "text": "Two loops one after the other"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "An outer loop over rows and an inner loop over columns visits every cell of a grid."
+ },
+ {
+  "id": "c-cs-2dd170d34a",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is an \"IDE\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A type of computer"
+   },
+   {
+    "id": "b",
+    "text": "A database"
+   },
+   {
+    "id": "c",
+    "text": "An application for writing, running and debugging code, like VS Code"
+   },
+   {
+    "id": "d",
+    "text": "A programming language"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "An integrated development environment combines an editor, a debugger, a terminal and tooling."
+ },
+ {
+  "id": "c-cs-2e49fb7662",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What does \"version control\" (like Git) let you do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Make a program run faster"
+   },
+   {
+    "id": "b",
+    "text": "Translate code into another language"
+   },
+   {
+    "id": "c",
+    "text": "Track changes to files over time and work with others on the same code"
+   },
+   {
+    "id": "d",
+    "text": "Protect a computer from viruses"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Every commit is a snapshot you can compare, revert to, or merge with others' work."
+ },
+ {
+  "id": "c-cs-96fe26d1c2",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is a \"bug\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A mistake in a program that makes it behave wrongly"
+   },
+   {
+    "id": "b",
+    "text": "A computer virus"
+   },
+   {
+    "id": "c",
+    "text": "A fast algorithm"
+   },
+   {
+    "id": "d",
+    "text": "A feature request"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The term is old: in 1947 a real moth was found in the Harvard Mark II computer and taped into the log."
+ },
+ {
+  "id": "c-cs-e4e4c8d4a9",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is \"integer overflow\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Dividing an integer by zero"
+   },
+   {
+    "id": "b",
+    "text": "Converting an integer to text"
+   },
+   {
+    "id": "c",
+    "text": "A loop that runs too many times"
+   },
+   {
+    "id": "d",
+    "text": "A result too large for the integer type, which wraps around or errors"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A 32-bit signed int holds up to 2,147,483,647. Adding 1 wraps to −2,147,483,648 in Java and C."
+ },
+ {
+  "id": "c-cs-1e5bfbe53c",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What does \"dynamically typed\" mean, as in Python or JavaScript?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Every variable must declare its type"
+   },
+   {
+    "id": "b",
+    "text": "Types can never change"
+   },
+   {
+    "id": "c",
+    "text": "The language has no types"
+   },
+   {
+    "id": "d",
+    "text": "Types belong to values and are checked while the program runs"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "x = 5 then x = \"five\" is fine in Python. In Java, a statically typed language, the compiler checks types before running."
+ },
+ {
+  "id": "c-cs-d30da82867",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "Why is integer division 7 / 2 equal to 3 in Java and C?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It rounds to the nearest even number"
+   },
+   {
+    "id": "b",
+    "text": "7 / 2 is a syntax error"
+   },
+   {
+    "id": "c",
+    "text": "Dividing two ints gives an int, and the fraction is discarded"
+   },
+   {
+    "id": "d",
+    "text": "The CPU cannot represent 3.5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Write 7.0 / 2 to get 3.5. Python 3's / always gives a float; // is its integer division."
+ },
+ {
+  "id": "c-cs-4594ae7a31",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "programming-basics",
+   "concept"
+  ],
+  "prompt": "What is an \"edge case\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A very common input"
+   },
+   {
+    "id": "b",
+    "text": "A bug in the user interface"
+   },
+   {
+    "id": "c",
+    "text": "An input at the extreme of what a program must handle, such as an empty list"
+   },
+   {
+    "id": "d",
+    "text": "Code at the end of a file"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Empty input, one element, the largest value and negative numbers often break code that works for typical input."
+ },
+ {
+  "id": "c-cs-7b9756dfcf",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What does the keyword \"this\" (or \"self\" in Python) refer to inside a method?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The first parameter of the program"
+   },
+   {
+    "id": "b",
+    "text": "A global variable"
+   },
+   {
+    "id": "c",
+    "text": "The class's parent"
+   },
+   {
+    "id": "d",
+    "text": "The object the method was called on"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "In player.heal(10), inside heal, this/self is player."
+ },
+ {
+  "id": "c-cs-c697fa74ef",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What does \"new\" do in Java (new Car())?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Declares a new class"
+   },
+   {
+    "id": "b",
+    "text": "Imports a library"
+   },
+   {
+    "id": "c",
+    "text": "Deletes the old object"
+   },
+   {
+    "id": "d",
+    "text": "Creates a new object and runs its constructor"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It allocates memory for the object on the heap and calls the constructor to set it up."
+ },
+ {
+  "id": "c-cs-a7cb32c218",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What is an \"instance variable\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A local variable in a method"
+   },
+   {
+    "id": "b",
+    "text": "A field each object has its own copy of"
+   },
+   {
+    "id": "c",
+    "text": "A variable shared by all objects of a class"
+   },
+   {
+    "id": "d",
+    "text": "A constant"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each Car object has its own colour. A static (class) variable is shared by all of them."
+ },
+ {
+  "id": "c-cs-d9f06ec652",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What is a \"getter\" method?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A method that runs only once"
+   },
+   {
+    "id": "b",
+    "text": "A method that returns the value of a private field"
+   },
+   {
+    "id": "c",
+    "text": "A method that creates objects"
+   },
+   {
+    "id": "d",
+    "text": "A method that deletes a field"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "getBalance() lets other code read the balance without touching the field directly."
+ },
+ {
+  "id": "c-cs-306e6dd25d",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What is a \"subclass\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A class with no methods"
+   },
+   {
+    "id": "b",
+    "text": "A class that extends another class and inherits from it"
+   },
+   {
+    "id": "c",
+    "text": "A smaller copy of an object"
+   },
+   {
+    "id": "d",
+    "text": "A class inside a function"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Car extends Vehicle: Car is the subclass and Vehicle the superclass."
+ },
+ {
+  "id": "c-cs-1b73790c95",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "Which word describes \"a Car is a Vehicle\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Overloading"
+   },
+   {
+    "id": "b",
+    "text": "Inheritance (an is-a relationship)"
+   },
+   {
+    "id": "c",
+    "text": "Encapsulation"
+   },
+   {
+    "id": "d",
+    "text": "Composition (a has-a relationship)"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "is-a suggests inheritance. \"A Car has an Engine\" is a has-a relationship, modelled with composition."
+ },
+ {
+  "id": "c-cs-6231f4ace5",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What is a \"static\" method?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A method that belongs to the class, not to any one object"
+   },
+   {
+    "id": "b",
+    "text": "A method that can't be called"
+   },
+   {
+    "id": "c",
+    "text": "A method that never returns"
+   },
+   {
+    "id": "d",
+    "text": "A method that runs automatically at start"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Math.max(3, 7) is called on the class itself; no Math object is created."
+ },
+ {
+  "id": "c-cs-0761db8422",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "Why are fields often made private with public methods to change them?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Private fields use less memory"
+   },
+   {
+    "id": "b",
+    "text": "So the class can check changes and keep its data valid"
+   },
+   {
+    "id": "c",
+    "text": "It makes the program run faster"
+   },
+   {
+    "id": "d",
+    "text": "Public fields cannot be read"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "setAge() can reject −5. A public age field could be set to anything."
+ },
+ {
+  "id": "c-cs-5c2d8eeed4",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What is an \"object\" in OOP?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A file on disk"
+   },
+   {
+    "id": "b",
+    "text": "A kind of loop"
+   },
+   {
+    "id": "c",
+    "text": "A bundle of data (fields) and behaviour (methods) created from a class"
+   },
+   {
+    "id": "d",
+    "text": "A single line of code"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A Player object might hold name and health, with methods like attack() and heal()."
+ },
+ {
+  "id": "c-cs-a4f3b659a6",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What does it mean for a class to \"implement an interface\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It hides all its methods"
+   },
+   {
+    "id": "b",
+    "text": "It provides code for every method the interface declares"
+   },
+   {
+    "id": "c",
+    "text": "It becomes abstract"
+   },
+   {
+    "id": "d",
+    "text": "It copies another class's fields"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "class Circle implements Shape must define area() and whatever else Shape requires."
+ },
+ {
+  "id": "c-cs-f6e90589ae",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What is an \"immutable\" object?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An object that can't be deleted"
+   },
+   {
+    "id": "b",
+    "text": "An object that can only be created once"
+   },
+   {
+    "id": "c",
+    "text": "An object with no methods"
+   },
+   {
+    "id": "d",
+    "text": "An object whose state can't change after it is created"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Java Strings and Python tuples are immutable. They are simple to share safely between threads."
+ },
+ {
+  "id": "c-cs-54fcb8c224",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "What is the \"super\" keyword used for in Java?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Creating a static field"
+   },
+   {
+    "id": "b",
+    "text": "Making a method faster"
+   },
+   {
+    "id": "c",
+    "text": "Calling the parent class's constructor or methods"
+   },
+   {
+    "id": "d",
+    "text": "Declaring an interface"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "super(name) calls the parent constructor; super.speak() calls the parent's version of an overridden method."
+ },
+ {
+  "id": "c-cs-2d5ed8999b",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "oop",
+   "concept"
+  ],
+  "prompt": "Why can't you create an object directly from an abstract class?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Abstract classes have no constructors at all"
+   },
+   {
+    "id": "b",
+    "text": "It may have methods without a body, which a concrete subclass must supply"
+   },
+   {
+    "id": "c",
+    "text": "They are deleted after compilation"
+   },
+   {
+    "id": "d",
+    "text": "Abstract classes are private"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "new Shape() makes no sense if area() has no implementation; new Circle() does."
+ },
+ {
+  "id": "c-cs-2b99402443",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What does DNS stand for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Direct Node Switching"
+   },
+   {
+    "id": "b",
+    "text": "Digital Name Server"
+   },
+   {
+    "id": "c",
+    "text": "Domain Name System"
+   },
+   {
+    "id": "d",
+    "text": "Data Network Service"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The Domain Name System is the internet's phone book for turning names into addresses."
+ },
+ {
+  "id": "c-cs-6ad8d0d3b6",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What does a URL like https://example.com/docs identify?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An email account"
+   },
+   {
+    "id": "b",
+    "text": "A resource on the web: the protocol, the host and the path"
+   },
+   {
+    "id": "c",
+    "text": "A file on your own computer"
+   },
+   {
+    "id": "d",
+    "text": "Only the server's IP address"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "https is the scheme, example.com the host, and /docs the path to the resource."
+ },
+ {
+  "id": "c-cs-872c156a3d",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What is a LAN?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The whole internet"
+   },
+   {
+    "id": "b",
+    "text": "A satellite link"
+   },
+   {
+    "id": "c",
+    "text": "A network covering a small area, such as a home or office"
+   },
+   {
+    "id": "d",
+    "text": "A single computer"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A local area network connects nearby devices. A WAN spans cities or countries."
+ },
+ {
+  "id": "c-cs-7e5ebfb706",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What does a firewall do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Allows or blocks network traffic according to rules"
+   },
+   {
+    "id": "b",
+    "text": "Stores web pages"
+   },
+   {
+    "id": "c",
+    "text": "Assigns domain names"
+   },
+   {
+    "id": "d",
+    "text": "Speeds up the internet"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Firewalls decide which connections may pass, for example allowing port 443 in and blocking everything else."
+ },
+ {
+  "id": "c-cs-2b190e8736",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What is Wi-Fi?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A kind of router password"
+   },
+   {
+    "id": "b",
+    "text": "A website"
+   },
+   {
+    "id": "c",
+    "text": "Wireless local networking using radio waves"
+   },
+   {
+    "id": "d",
+    "text": "A wired network cable"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Wi-Fi (IEEE 802.11) connects devices to a local network without cables."
+ },
+ {
+  "id": "c-cs-5ec725dde8",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What is bandwidth usually measured in?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Bits per second"
+   },
+   {
+    "id": "b",
+    "text": "Hertz per byte"
+   },
+   {
+    "id": "c",
+    "text": "Seconds"
+   },
+   {
+    "id": "d",
+    "text": "Packets per minute"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A 100 Mbps connection can carry up to 100 million bits per second."
+ },
+ {
+  "id": "c-cs-465872c38d",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What is a \"packet\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A type of router"
+   },
+   {
+    "id": "b",
+    "text": "A small unit of data sent across a network, with addresses in its header"
+   },
+   {
+    "id": "c",
+    "text": "An entire file sent in one go"
+   },
+   {
+    "id": "d",
+    "text": "A network cable"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Data is split into packets, which may travel different routes and are put back together at the destination."
+ },
+ {
+  "id": "c-cs-0e23cdd830",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "Which protocol sends email between mail servers?",
+  "options": [
+   {
+    "id": "a",
+    "text": "SMTP"
+   },
+   {
+    "id": "b",
+    "text": "FTP"
+   },
+   {
+    "id": "c",
+    "text": "HTTP"
+   },
+   {
+    "id": "d",
+    "text": "SSH"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "SMTP (Simple Mail Transfer Protocol) moves mail between servers. IMAP and POP3 let a client read it."
+ },
+ {
+  "id": "c-cs-cea2fe1a63",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What is the job of the \"default gateway\" on a device?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is the router that gets traffic bound for other networks"
+   },
+   {
+    "id": "b",
+    "text": "It stores the device's files"
+   },
+   {
+    "id": "c",
+    "text": "It blocks all incoming traffic"
+   },
+   {
+    "id": "d",
+    "text": "It assigns IP addresses"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Anything not on the local subnet is sent to the gateway, usually the home router."
+ },
+ {
+  "id": "c-cs-c99d507c9a",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "Which port does SSH use by default?",
+  "options": [
+   {
+    "id": "a",
+    "text": "21"
+   },
+   {
+    "id": "b",
+    "text": "80"
+   },
+   {
+    "id": "c",
+    "text": "22"
+   },
+   {
+    "id": "d",
+    "text": "25"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "SSH listens on port 22. FTP uses 21 and SMTP 25."
+ },
+ {
+  "id": "c-cs-e081b5a667",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What does a web browser send to a server to fetch a page?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An SQL query"
+   },
+   {
+    "id": "b",
+    "text": "An HTTP request, such as GET /index.html"
+   },
+   {
+    "id": "c",
+    "text": "A ping"
+   },
+   {
+    "id": "d",
+    "text": "A DHCP lease"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The server answers with an HTTP response: a status code, headers and the page body."
+ },
+ {
+  "id": "c-cs-f3de8ff019",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "Which HTTP method is normally used to submit a form that creates something?",
+  "options": [
+   {
+    "id": "a",
+    "text": "GET"
+   },
+   {
+    "id": "b",
+    "text": "POST"
+   },
+   {
+    "id": "c",
+    "text": "HEAD"
+   },
+   {
+    "id": "d",
+    "text": "TRACE"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "GET fetches data and should not change anything. POST sends data for the server to process or store."
+ },
+ {
+  "id": "c-cs-22aa0e50b1",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "Which OSI layer do TCP and UDP belong to?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Data link (layer 2)"
+   },
+   {
+    "id": "b",
+    "text": "Network (layer 3)"
+   },
+   {
+    "id": "c",
+    "text": "Application (layer 7)"
+   },
+   {
+    "id": "d",
+    "text": "Transport (layer 4)"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The transport layer moves data between processes, identified by port numbers."
+ },
+ {
+  "id": "c-cs-80a7d0c2b6",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "Which HTTP status code means the server had an internal error?",
+  "options": [
+   {
+    "id": "a",
+    "text": "500"
+   },
+   {
+    "id": "b",
+    "text": "301"
+   },
+   {
+    "id": "c",
+    "text": "201"
+   },
+   {
+    "id": "d",
+    "text": "404"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "5xx codes mean the server failed. 404 is a client error (not found); 301 a permanent redirect; 201 \"created\"."
+ },
+ {
+  "id": "c-cs-c5417ca5e5",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What does a proxy server do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Encrypts the hard disk"
+   },
+   {
+    "id": "b",
+    "text": "Assigns IP addresses to devices"
+   },
+   {
+    "id": "c",
+    "text": "Translates domain names"
+   },
+   {
+    "id": "d",
+    "text": "Forwards requests on behalf of clients, often adding caching or filtering"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A reverse proxy such as nginx sits in front of servers; a forward proxy sits in front of clients."
+ },
+ {
+  "id": "c-cs-7d229f5e23",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks",
+   "concept"
+  ],
+  "prompt": "What is the purpose of a port number?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Measuring network speed"
+   },
+   {
+    "id": "b",
+    "text": "Numbering the cables in a building"
+   },
+   {
+    "id": "c",
+    "text": "Identifying the computer on the internet"
+   },
+   {
+    "id": "d",
+    "text": "Identifying which application on a host should get the data"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The IP address finds the machine; the port (80, 443, 3000…) finds the program on it."
+ },
+ {
+  "id": "c-cs-cbf48d1d03",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks-advanced",
+   "concept"
+  ],
+  "prompt": "Why does HTTP/2 multiplexing make pages load faster than HTTP/1.1?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It uses UDP instead of TCP"
+   },
+   {
+    "id": "b",
+    "text": "Many requests and responses share one connection at the same time"
+   },
+   {
+    "id": "c",
+    "text": "It compresses images better"
+   },
+   {
+    "id": "d",
+    "text": "It removes the need for TLS"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "HTTP/1.1 needs several connections or waits for each response in turn. HTTP/2 interleaves streams on one connection."
+ },
+ {
+  "id": "c-cs-43894f55ee",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "networks-advanced",
+   "concept"
+  ],
+  "prompt": "What is the role of a certificate authority (CA) in HTTPS?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It assigns IP addresses to websites"
+   },
+   {
+    "id": "b",
+    "text": "It stores every website's private key"
+   },
+   {
+    "id": "c",
+    "text": "It encrypts all traffic between browsers and servers"
+   },
+   {
+    "id": "d",
+    "text": "It signs certificates that prove a public key belongs to a domain"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Browsers trust a set of root CAs. A valid chain shows the server really is example.com, not an impostor."
+ },
+ {
+  "id": "c-cs-16fba94a94",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What is a \"table\" in a relational database?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A query result that can't be changed"
+   },
+   {
+    "id": "b",
+    "text": "A single value"
+   },
+   {
+    "id": "c",
+    "text": "A set of rows with the same columns"
+   },
+   {
+    "id": "d",
+    "text": "A backup file"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A users table might have columns id, name and email, with one row per user."
+ },
+ {
+  "id": "c-cs-0b17782eda",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What is a \"schema\" in a database?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A backup copy"
+   },
+   {
+    "id": "b",
+    "text": "A slow query"
+   },
+   {
+    "id": "c",
+    "text": "The structure: tables, columns, types and relationships"
+   },
+   {
+    "id": "d",
+    "text": "The data inside the tables"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The schema says what can be stored. The data are the rows actually stored."
+ },
+ {
+  "id": "c-cs-b973e8e25a",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What is a \"transaction\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A database backup"
+   },
+   {
+    "id": "b",
+    "text": "A group of operations that succeed or fail together"
+   },
+   {
+    "id": "c",
+    "text": "A single SELECT query"
+   },
+   {
+    "id": "d",
+    "text": "A table with money in it"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "BEGIN … COMMIT wraps the steps. If anything fails, ROLLBACK undoes them all."
+ },
+ {
+  "id": "c-cs-21bb9f53ce",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What does it mean for a column to be NOT NULL?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It must be unique"
+   },
+   {
+    "id": "b",
+    "text": "Every row must have a value in it"
+   },
+   {
+    "id": "c",
+    "text": "It must be a number"
+   },
+   {
+    "id": "d",
+    "text": "It can never be updated"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Inserting a row without that column's value fails. NOT NULL is separate from UNIQUE."
+ },
+ {
+  "id": "c-cs-70cb7ca41f",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What does a UNIQUE constraint on email guarantee?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The email column can't be empty"
+   },
+   {
+    "id": "b",
+    "text": "Emails are encrypted"
+   },
+   {
+    "id": "c",
+    "text": "No two rows can have the same email"
+   },
+   {
+    "id": "d",
+    "text": "Every email must be valid"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Unlike a primary key, a UNIQUE column may still allow NULLs (depending on the database)."
+ },
+ {
+  "id": "c-cs-487df73a0b",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "Which kind of database is best known for SQL and tables with fixed columns?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Relational (e.g. PostgreSQL, MySQL)"
+   },
+   {
+    "id": "b",
+    "text": "Key-value (e.g. Redis)"
+   },
+   {
+    "id": "c",
+    "text": "Document (e.g. MongoDB)"
+   },
+   {
+    "id": "d",
+    "text": "Graph (e.g. Neo4j)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Relational databases organise data into tables linked by keys and are queried with SQL."
+ },
+ {
+  "id": "c-cs-5577e32c1b",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What is a \"one-to-many\" relationship?",
+  "options": [
+   {
+    "id": "a",
+    "text": "One row in a table relates to many rows in another, like a customer with many orders"
+   },
+   {
+    "id": "b",
+    "text": "A table with one column"
+   },
+   {
+    "id": "c",
+    "text": "Every row relates to every other row"
+   },
+   {
+    "id": "d",
+    "text": "Two tables with the same name"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "It is stored with a foreign key on the \"many\" side: orders.customer_id."
+ },
+ {
+  "id": "c-cs-51e8ae2545",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What does \"CRUD\" stand for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Create, Read, Update, Delete"
+   },
+   {
+    "id": "b",
+    "text": "Compile, Render, Upload, Deploy"
+   },
+   {
+    "id": "c",
+    "text": "Cache, Retry, Upsert, Drop"
+   },
+   {
+    "id": "d",
+    "text": "Copy, Run, Undo, Debug"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Most apps are built around these four operations on their data."
+ },
+ {
+  "id": "c-cs-76650f9585",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What is a candidate key?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The column that is indexed first"
+   },
+   {
+    "id": "b",
+    "text": "A foreign key to another table"
+   },
+   {
+    "id": "c",
+    "text": "A minimal set of columns that could serve as the primary key"
+   },
+   {
+    "id": "d",
+    "text": "Any column that has numbers"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A table may have several candidate keys (roll number, email). One is chosen as the primary key."
+ },
+ {
+  "id": "c-cs-e7873559be",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "What does \"referential integrity\" mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "All tables have the same number of rows"
+   },
+   {
+    "id": "b",
+    "text": "Data is encrypted at rest"
+   },
+   {
+    "id": "c",
+    "text": "Every column has an index"
+   },
+   {
+    "id": "d",
+    "text": "Every foreign key value points to a row that actually exists"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "You can't add an order for customer 99 if there is no customer 99, and deleting a referenced customer is blocked or cascaded."
+ },
+ {
+  "id": "c-cs-1f679dc3b1",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms",
+   "concept"
+  ],
+  "prompt": "Why might a query with an index on a column still scan the whole table?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The query uses SELECT *"
+   },
+   {
+    "id": "b",
+    "text": "The condition wraps the column in a function, such as WHERE LOWER(email) = '...'"
+   },
+   {
+    "id": "c",
+    "text": "The table has a primary key"
+   },
+   {
+    "id": "d",
+    "text": "Indexes only work on numbers"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The index stores email, not LOWER(email). An expression index, or storing a normalised value, fixes it."
+ },
+ {
+  "id": "c-cs-63dbc3f539",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms-advanced",
+   "concept"
+  ],
+  "prompt": "What is a \"dirty read\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Reading data another transaction has changed but not yet committed"
+   },
+   {
+    "id": "b",
+    "text": "Reading the same row twice"
+   },
+   {
+    "id": "c",
+    "text": "Reading data from a corrupted disk"
+   },
+   {
+    "id": "d",
+    "text": "Reading a deleted row"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "If the other transaction rolls back, you read a value that never officially existed. READ COMMITTED prevents it."
+ },
+ {
+  "id": "c-cs-00e56f78e6",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "dbms-advanced",
+   "concept"
+  ],
+  "prompt": "What does the \"N+1 query problem\" refer to?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A transaction that runs N+1 times"
+   },
+   {
+    "id": "b",
+    "text": "A table with one too many columns"
+   },
+   {
+    "id": "c",
+    "text": "Loading a list with one query and then running one more query per item"
+   },
+   {
+    "id": "d",
+    "text": "An index with N+1 levels"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "100 posts plus their authors becomes 101 queries. A join or a batched IN query fetches them in 1 or 2."
+ },
+ {
+  "id": "c-cs-e694ea0766",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "Which SQL command adds a new row to a table?",
+  "options": [
+   {
+    "id": "a",
+    "text": "UPDATE"
+   },
+   {
+    "id": "b",
+    "text": "ADD ROW"
+   },
+   {
+    "id": "c",
+    "text": "CREATE ROW"
+   },
+   {
+    "id": "d",
+    "text": "INSERT INTO"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "INSERT INTO users (name, city) VALUES ('Asha', 'Pune');"
+ },
+ {
+  "id": "c-cs-0fdaed4ab2",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "What does SELECT * mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Select the first row only"
+   },
+   {
+    "id": "b",
+    "text": "Select every table"
+   },
+   {
+    "id": "c",
+    "text": "Multiply all columns"
+   },
+   {
+    "id": "d",
+    "text": "Select every column"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "SELECT * FROM users returns all columns. Listing only the needed columns is usually better in real code."
+ },
+ {
+  "id": "c-cs-3e92784d91",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "What does COUNT(*) return?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The number of columns"
+   },
+   {
+    "id": "b",
+    "text": "The sum of a column"
+   },
+   {
+    "id": "c",
+    "text": "The largest value"
+   },
+   {
+    "id": "d",
+    "text": "The number of rows"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "SELECT COUNT(*) FROM users tells you how many users there are."
+ },
+ {
+  "id": "c-cs-b69bd30ff7",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "Which keyword renames a column in the result, as in SELECT name ___ player?",
+  "options": [
+   {
+    "id": "a",
+    "text": "IS"
+   },
+   {
+    "id": "b",
+    "text": "RENAME"
+   },
+   {
+    "id": "c",
+    "text": "AS"
+   },
+   {
+    "id": "d",
+    "text": "TO"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "SELECT name AS player FROM users shows the column with the heading \"player\"."
+ },
+ {
+  "id": "c-cs-54fe440fad",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "Which SQL statement removes a whole table and its structure?",
+  "options": [
+   {
+    "id": "a",
+    "text": "DROP TABLE"
+   },
+   {
+    "id": "b",
+    "text": "REMOVE TABLE"
+   },
+   {
+    "id": "c",
+    "text": "TRUNCATE ROWS"
+   },
+   {
+    "id": "d",
+    "text": "DELETE TABLE"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "DROP TABLE users removes the table entirely. DELETE removes rows but keeps the table."
+ },
+ {
+  "id": "c-cs-dabdd34db0",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "What does LIMIT 5 do at the end of a query?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Runs the query 5 times"
+   },
+   {
+    "id": "b",
+    "text": "Skips the first 5 rows"
+   },
+   {
+    "id": "c",
+    "text": "Returns at most 5 rows"
+   },
+   {
+    "id": "d",
+    "text": "Returns rows with id under 5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Combined with ORDER BY it gives \"top 5\" lists. OFFSET skips rows."
+ },
+ {
+  "id": "c-cs-bf84e33ca7",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "Which operator checks if a value is in a list, as in WHERE city ___ ('Pune', 'Agra')?",
+  "options": [
+   {
+    "id": "a",
+    "text": "HAS"
+   },
+   {
+    "id": "b",
+    "text": "BETWEEN"
+   },
+   {
+    "id": "c",
+    "text": "IN"
+   },
+   {
+    "id": "d",
+    "text": "LIKE"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "IN is a short way of writing city = 'Pune' OR city = 'Agra'."
+ },
+ {
+  "id": "c-cs-c1bc580f7b",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "Which SQL function returns the average of a column?",
+  "options": [
+   {
+    "id": "a",
+    "text": "MEAN()"
+   },
+   {
+    "id": "b",
+    "text": "AVG()"
+   },
+   {
+    "id": "c",
+    "text": "MEDIAN()"
+   },
+   {
+    "id": "d",
+    "text": "AVERAGE()"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "AVG(marks) adds the non-NULL values and divides by how many there are."
+ },
+ {
+  "id": "c-cs-098671f1ee",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "What does GROUP BY do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Sorts the rows"
+   },
+   {
+    "id": "b",
+    "text": "Puts rows with the same value together so aggregates are computed per group"
+   },
+   {
+    "id": "c",
+    "text": "Joins two tables"
+   },
+   {
+    "id": "d",
+    "text": "Removes duplicate rows"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "SELECT dept, COUNT(*) FROM employees GROUP BY dept gives one row per department with its count."
+ },
+ {
+  "id": "c-cs-f6cf90dc11",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "Why does COUNT(column) sometimes give a smaller number than COUNT(*)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "COUNT(*) counts columns as well as rows"
+   },
+   {
+    "id": "b",
+    "text": "COUNT(column) only counts unique values"
+   },
+   {
+    "id": "c",
+    "text": "COUNT(column) skips NULL values"
+   },
+   {
+    "id": "d",
+    "text": "COUNT(*) includes deleted rows"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "COUNT(*) counts rows. COUNT(phone) counts rows where phone is not NULL."
+ },
+ {
+  "id": "c-cs-6762d6ab01",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "What is a subquery?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A query that only reads one row"
+   },
+   {
+    "id": "b",
+    "text": "A query with no WHERE clause"
+   },
+   {
+    "id": "c",
+    "text": "A query nested inside another query"
+   },
+   {
+    "id": "d",
+    "text": "A query that runs on a backup"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "SELECT name FROM users WHERE id IN (SELECT user_id FROM orders) finds users who have ordered."
+ },
+ {
+  "id": "c-cs-6ee4a9face",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sql",
+   "concept"
+  ],
+  "prompt": "What is a view in SQL?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A graphical chart of the data"
+   },
+   {
+    "id": "b",
+    "text": "An index on several columns"
+   },
+   {
+    "id": "c",
+    "text": "A saved query that can be used like a table"
+   },
+   {
+    "id": "d",
+    "text": "A copy of a table on disk"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "CREATE VIEW top_players AS SELECT … lets you query top_players without repeating the logic."
+ },
+ {
+  "id": "c-cs-b3835c30f8",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is multitasking in an operating system?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Running several programs seemingly at the same time by sharing the CPU"
+   },
+   {
+    "id": "b",
+    "text": "Installing several operating systems"
+   },
+   {
+    "id": "c",
+    "text": "Using two monitors"
+   },
+   {
+    "id": "d",
+    "text": "Running one program on many computers"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The scheduler switches between processes many times per second, so they all seem to run at once."
+ },
+ {
+  "id": "c-cs-d19b6856d2",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is a device driver?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A person who repairs computers"
+   },
+   {
+    "id": "b",
+    "text": "Software that lets the OS talk to a specific piece of hardware"
+   },
+   {
+    "id": "c",
+    "text": "A program that drives a car"
+   },
+   {
+    "id": "d",
+    "text": "A type of CPU"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Printers, graphics cards and Wi-Fi chips each need a driver that knows their commands."
+ },
+ {
+  "id": "c-cs-95c2f526ac",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is the \"shell\" in an operating system?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A program that takes typed commands and runs them"
+   },
+   {
+    "id": "b",
+    "text": "The kernel's memory"
+   },
+   {
+    "id": "c",
+    "text": "A kind of virus"
+   },
+   {
+    "id": "d",
+    "text": "The computer's case"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "bash, zsh and PowerShell are shells. They start programs, pipe output and run scripts."
+ },
+ {
+  "id": "c-cs-a536163d10",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is a \"file path\" like /home/asha/notes.txt?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The program that opens the file"
+   },
+   {
+    "id": "b",
+    "text": "The file's size"
+   },
+   {
+    "id": "c",
+    "text": "The location of a file in the folder tree"
+   },
+   {
+    "id": "d",
+    "text": "The file's contents"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Folders are separated by / on Linux and macOS, and by \\ on Windows."
+ },
+ {
+  "id": "c-cs-416993d4d1",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What happens when a program needs more memory than the free RAM?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The OS moves less-used pages to disk (swap), which slows things down"
+   },
+   {
+    "id": "b",
+    "text": "The computer adds more RAM automatically"
+   },
+   {
+    "id": "c",
+    "text": "The CPU stores the extra data in its registers"
+   },
+   {
+    "id": "d",
+    "text": "The program's data is deleted"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Swapping lets programs keep running, but disk is far slower than RAM."
+ },
+ {
+  "id": "c-cs-d3c60eee59",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is the \"root\" or \"administrator\" account?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The first file on the disk"
+   },
+   {
+    "id": "b",
+    "text": "The account that boots the computer only"
+   },
+   {
+    "id": "c",
+    "text": "An account with full control over the system"
+   },
+   {
+    "id": "d",
+    "text": "A guest account with no rights"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Running everyday work as root is risky: any mistake or malware gets full power."
+ },
+ {
+  "id": "c-cs-11243d7745",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What does \"kill\" do in a Unix terminal?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Deletes a file"
+   },
+   {
+    "id": "b",
+    "text": "Removes a user account"
+   },
+   {
+    "id": "c",
+    "text": "Shuts down the computer"
+   },
+   {
+    "id": "d",
+    "text": "Sends a signal to a process, usually to stop it"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "kill 1234 sends SIGTERM to process 1234, asking it to exit. kill -9 forces it."
+ },
+ {
+  "id": "c-cs-3292c3a8fc",
+  "arena": "core-cs",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is an \"interrupt\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A key on the keyboard"
+   },
+   {
+    "id": "b",
+    "text": "A network timeout"
+   },
+   {
+    "id": "c",
+    "text": "A signal that makes the CPU pause its current work to handle an event"
+   },
+   {
+    "id": "d",
+    "text": "A program crash"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A key press, a finished disk read or a timer tick raises an interrupt, and the OS runs a handler."
+ },
+ {
+  "id": "c-cs-bcb1a60022",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is the difference between a process and a thread when one of them crashes?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A crashing thread can bring down its whole process, but separate processes are isolated"
+   },
+   {
+    "id": "b",
+    "text": "There is no difference"
+   },
+   {
+    "id": "c",
+    "text": "A crashing process takes down every other process"
+   },
+   {
+    "id": "d",
+    "text": "Threads are always isolated from each other"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Threads share an address space, so a bad write can corrupt the others. Processes have separate memory."
+ },
+ {
+  "id": "c-cs-cae30f9a73",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is \"busy waiting\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Repeatedly checking a condition in a loop instead of sleeping until it changes"
+   },
+   {
+    "id": "b",
+    "text": "Waiting in the ready queue"
+   },
+   {
+    "id": "c",
+    "text": "Waiting for the disk"
+   },
+   {
+    "id": "d",
+    "text": "A process in the blocked state"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A spinlock busy-waits. It wastes CPU unless the wait is very short."
+ },
+ {
+  "id": "c-cs-5d9a820d68",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What does the OS do on a page fault for a valid page?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Restarts the computer"
+   },
+   {
+    "id": "b",
+    "text": "Ends the program immediately"
+   },
+   {
+    "id": "c",
+    "text": "Deletes the page"
+   },
+   {
+    "id": "d",
+    "text": "Loads the page from disk into a free frame and resumes the program"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "An invalid address, by contrast, ends with a segmentation fault."
+ },
+ {
+  "id": "c-cs-9c37cc4b16",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os",
+   "concept"
+  ],
+  "prompt": "What is inter-process communication (IPC)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "One process reading its own memory"
+   },
+   {
+    "id": "b",
+    "text": "Ways for separate processes to exchange data, such as pipes, sockets and shared memory"
+   },
+   {
+    "id": "c",
+    "text": "A process restarting itself"
+   },
+   {
+    "id": "d",
+    "text": "Communication between CPU cores"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "ls | grep txt uses a pipe: the output of one process becomes the input of the other."
+ },
+ {
+  "id": "c-cs-f3071753b7",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os-advanced",
+   "concept"
+  ],
+  "prompt": "What does a \"safe state\" mean in deadlock avoidance?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only one process is running"
+   },
+   {
+    "id": "b",
+    "text": "There is some order in which every process can get what it needs and finish"
+   },
+   {
+    "id": "c",
+    "text": "Every resource is free"
+   },
+   {
+    "id": "d",
+    "text": "No process holds any resources"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "An unsafe state is not yet a deadlock, but it might lead to one. The Banker's algorithm keeps the system safe."
+ },
+ {
+  "id": "c-cs-20e49ade8d",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "os-advanced",
+   "concept"
+  ],
+  "prompt": "What is a \"segmentation fault\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A network packet split in two"
+   },
+   {
+    "id": "b",
+    "text": "A process using too much CPU"
+   },
+   {
+    "id": "c",
+    "text": "A disk with bad sectors"
+   },
+   {
+    "id": "d",
+    "text": "A program accessing memory it is not allowed to use"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Dereferencing a NULL or freed pointer usually triggers it, and the OS stops the program."
+ },
+ {
+  "id": "c-cs-a714ba7284",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scheduling",
+   "concept"
+  ],
+  "prompt": "Why does preemptive Shortest Remaining Time First give lower average waiting time than non-preemptive SJF when jobs arrive at different times?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A new short job can take the CPU from a long job instead of waiting behind it"
+   },
+   {
+    "id": "b",
+    "text": "It ignores arrival times"
+   },
+   {
+    "id": "c",
+    "text": "It never switches between processes"
+   },
+   {
+    "id": "d",
+    "text": "It runs the longest job first"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "SRTF re-decides whenever a job arrives, at the cost of more context switches."
+ },
+ {
+  "id": "c-cs-aa0adee428",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "memory",
+   "concept"
+  ],
+  "prompt": "What is the heap used for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Storing a function's local variables"
+   },
+   {
+    "id": "b",
+    "text": "Memory allocated at run time whose lifetime is not tied to one function call"
+   },
+   {
+    "id": "c",
+    "text": "Holding CPU instructions only"
+   },
+   {
+    "id": "d",
+    "text": "Storing files"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "new in Java and malloc in C take memory from the heap. It lives until freed or garbage collected."
+ },
+ {
+  "id": "c-cs-9f59cf8564",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "memory",
+   "concept"
+  ],
+  "prompt": "What is a buffer overflow?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An integer that is too large"
+   },
+   {
+    "id": "b",
+    "text": "Writing past the end of a buffer into neighbouring memory"
+   },
+   {
+    "id": "c",
+    "text": "A disk running out of space"
+   },
+   {
+    "id": "d",
+    "text": "A queue with too many items"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "In C, copying a long string into a small array can overwrite other data, a classic security hole."
+ },
+ {
+  "id": "c-cs-94ed7c7f28",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "java",
+   "concept"
+  ],
+  "prompt": "What is the difference between ArrayList and LinkedList in Java?",
+  "options": [
+   {
+    "id": "a",
+    "text": "ArrayList gives fast access by index; LinkedList gives fast inserts at the ends via its nodes"
+   },
+   {
+    "id": "b",
+    "text": "They are the same class"
+   },
+   {
+    "id": "c",
+    "text": "LinkedList is always faster"
+   },
+   {
+    "id": "d",
+    "text": "ArrayList can't grow"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "get(i) is O(1) on ArrayList and O(n) on LinkedList. In practice ArrayList is the usual choice."
+ },
+ {
+  "id": "c-cs-50dfb7f02f",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "java",
+   "concept"
+  ],
+  "prompt": "What happens when a Java exception is not caught anywhere?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The program pauses until the user clicks OK"
+   },
+   {
+    "id": "b",
+    "text": "The method returns null"
+   },
+   {
+    "id": "c",
+    "text": "The thread ends and the stack trace is printed"
+   },
+   {
+    "id": "d",
+    "text": "Java ignores it"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "An uncaught exception in main ends the program with an error and the call chain that led to it."
+ },
+ {
+  "id": "c-cs-2272a62d1e",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "java",
+   "concept"
+  ],
+  "prompt": "What is the difference between checked and unchecked exceptions in Java?",
+  "options": [
+   {
+    "id": "a",
+    "text": "There is no difference"
+   },
+   {
+    "id": "b",
+    "text": "Checked exceptions only happen at compile time"
+   },
+   {
+    "id": "c",
+    "text": "Checked ones must be caught or declared with throws; unchecked ones (RuntimeException) need not be"
+   },
+   {
+    "id": "d",
+    "text": "Unchecked exceptions can't be caught"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "IOException is checked. NullPointerException is unchecked."
+ },
+ {
+  "id": "c-cs-d7da2fc767",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "architecture",
+   "concept"
+  ],
+  "prompt": "What does a multi-core CPU allow?",
+  "options": [
+   {
+    "id": "a",
+    "text": "One thread to run faster than its clock"
+   },
+   {
+    "id": "b",
+    "text": "More RAM to be installed"
+   },
+   {
+    "id": "c",
+    "text": "Several threads to run truly at the same time"
+   },
+   {
+    "id": "d",
+    "text": "Programs to run without an OS"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A 4-core CPU can execute 4 threads in parallel. Programs must be written to use that parallelism."
+ },
+ {
+  "id": "c-cs-38166d45fa",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "architecture",
+   "concept"
+  ],
+  "prompt": "Why is the L1 cache smaller than the L3 cache?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Small memory can be made faster and placed closer to the core"
+   },
+   {
+    "id": "b",
+    "text": "L3 holds only instructions"
+   },
+   {
+    "id": "c",
+    "text": "Larger caches are always faster"
+   },
+   {
+    "id": "d",
+    "text": "L1 is older technology"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Each level trades size for speed: L1 ≈ tens of KB in about 1 ns, L3 several MB, shared and slower."
+ },
+ {
+  "id": "c-cs-c2415b8387",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "architecture",
+   "concept"
+  ],
+  "prompt": "What is SIMD?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An instruction set used only in phones"
+   },
+   {
+    "id": "b",
+    "text": "Several CPUs sharing one memory"
+   },
+   {
+    "id": "c",
+    "text": "A cache replacement policy"
+   },
+   {
+    "id": "d",
+    "text": "One instruction applying the same operation to several data items at once"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Single Instruction, Multiple Data: adding 8 pairs of numbers in one vector instruction. Used heavily in graphics and ML."
+ },
+ {
+  "id": "c-cs-c3291a2921",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "architecture",
+   "concept"
+  ],
+  "prompt": "What does \"memory-bound\" mean for a program?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It has a memory leak"
+   },
+   {
+    "id": "b",
+    "text": "It uses all the RAM"
+   },
+   {
+    "id": "c",
+    "text": "Its speed is limited by moving data to and from memory, not by computation"
+   },
+   {
+    "id": "d",
+    "text": "It can only run in memory, not on disk"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Improving cache locality, not a faster CPU, speeds up a memory-bound program."
+ },
+ {
+  "id": "c-cs-e30b71f5fb",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security",
+   "concept"
+  ],
+  "prompt": "What does two-factor authentication (2FA) add?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Encryption of the hard disk"
+   },
+   {
+    "id": "b",
+    "text": "A faster login"
+   },
+   {
+    "id": "c",
+    "text": "A second proof of identity, such as a code from your phone, besides the password"
+   },
+   {
+    "id": "d",
+    "text": "A second password typed twice"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A stolen password alone is no longer enough to get into the account."
+ },
+ {
+  "id": "c-cs-8dbc4b7103",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security",
+   "concept"
+  ],
+  "prompt": "What is the principle of least privilege?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Give administrators every permission"
+   },
+   {
+    "id": "b",
+    "text": "Give each user and program only the permissions it needs"
+   },
+   {
+    "id": "c",
+    "text": "Encrypt only the least important data"
+   },
+   {
+    "id": "d",
+    "text": "Never use passwords"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A web app's database user that can only read and write its own tables limits the damage of a breach."
+ },
+ {
+  "id": "c-cs-5b46da2552",
+  "arena": "core-cs",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security",
+   "concept"
+  ],
+  "prompt": "What is malware?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Software that runs slowly"
+   },
+   {
+    "id": "b",
+    "text": "Any software with bugs"
+   },
+   {
+    "id": "c",
+    "text": "Old software that is no longer updated"
+   },
+   {
+    "id": "d",
+    "text": "Software designed to harm, spy on or take control of a system"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Viruses, worms, trojans, ransomware and spyware are all malware."
+ },
+ {
+  "id": "c-cs-758f52b6e0",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security",
+   "concept"
+  ],
+  "prompt": "What does a \"man-in-the-middle\" attack do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Guesses passwords one by one"
+   },
+   {
+    "id": "b",
+    "text": "Floods a server with requests"
+   },
+   {
+    "id": "c",
+    "text": "Deletes files on a server"
+   },
+   {
+    "id": "d",
+    "text": "Secretly relays and possibly alters traffic between two parties who think they talk directly"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "TLS with certificate checks defeats it: the attacker can't prove they own the real server's key."
+ },
+ {
+  "id": "c-cs-a588cd3bf3",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security",
+   "concept"
+  ],
+  "prompt": "Why should a server never trust input validated only in the browser?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Browsers can't run validation code"
+   },
+   {
+    "id": "b",
+    "text": "Browsers change the input on purpose"
+   },
+   {
+    "id": "c",
+    "text": "Attackers can skip the browser and send any request directly"
+   },
+   {
+    "id": "d",
+    "text": "Validation slows down the server"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Client-side checks are for user experience. The server must validate everything again."
+ },
+ {
+  "id": "c-cs-49dba01ea1",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "distributed",
+   "concept"
+  ],
+  "prompt": "What does a load balancer do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Encrypts traffic between servers"
+   },
+   {
+    "id": "b",
+    "text": "Spreads incoming requests across several servers"
+   },
+   {
+    "id": "c",
+    "text": "Balances the weight of server racks"
+   },
+   {
+    "id": "d",
+    "text": "Stores a copy of the database"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Round robin, least connections and health checks keep any one server from being overloaded."
+ },
+ {
+  "id": "c-cs-3e81277f7f",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "distributed",
+   "concept"
+  ],
+  "prompt": "What is the difference between horizontal and vertical scaling?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Vertical adds more machines; horizontal makes one bigger"
+   },
+   {
+    "id": "b",
+    "text": "Horizontal adds RAM; vertical adds disks"
+   },
+   {
+    "id": "c",
+    "text": "They are the same"
+   },
+   {
+    "id": "d",
+    "text": "Horizontal adds more machines; vertical makes one machine bigger"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Vertical scaling hits a ceiling. Horizontal scaling needs the app to share state carefully, for example via a shared database or Redis."
+ },
+ {
+  "id": "c-cs-b9d1ed1e26",
+  "arena": "core-cs",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "compilers",
+   "concept"
+  ],
+  "prompt": "What is \"dead code elimination\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Stopping a program that hangs"
+   },
+   {
+    "id": "b",
+    "text": "Deleting old files from a project"
+   },
+   {
+    "id": "c",
+    "text": "Removing code whose result is never used or that can never run"
+   },
+   {
+    "id": "d",
+    "text": "Removing comments"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "if (false) { … } and a computed value that is never read can both be dropped by the compiler."
  }
 ]

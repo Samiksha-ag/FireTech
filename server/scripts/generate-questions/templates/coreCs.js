@@ -948,6 +948,334 @@ export const coreCs = [
   }),
 ];
 
-// One quota per difficulty for this group (the 500 / 300 / 200 split of an
-// arena's 1,000 comes from these plus the hand-written concepts).
-export const CORE_CS_QUOTA = Object.freeze({ easy: 240, medium: 150, hard: 100 });
+// ------------------------------------------------------- disk scheduling models
+const diskTotal = (start, order) => order.reduce((acc, c) => ({ pos: c, total: acc.total + Math.abs(c - acc.pos) }), { pos: start, total: 0 }).total;
+
+/** SSTF service order, or null when two requests are equally near (the tie rule would matter). */
+function sstfOrder(start, requests) {
+  const left = [...requests];
+  const order = [];
+  let pos = start;
+  while (left.length) {
+    const d = left.map((c) => Math.abs(c - pos));
+    const best = Math.min(...d);
+    if (d.filter((x) => x === best).length > 1) return null;
+    pos = left.splice(d.indexOf(best), 1)[0];
+    order.push(pos);
+  }
+  return order;
+}
+
+const lookOrder = (start, requests) => [
+  ...requests.filter((c) => c >= start).sort((a, b) => a - b),
+  ...requests.filter((c) => c < start).sort((a, b) => b - a),
+];
+
+const PY_DISK = `def total(start, order):
+    t, pos = 0, start
+    for c in order:
+        t += abs(c - pos); pos = c
+    return t
+def sstf(start, reqs):
+    left, order, pos = list(reqs), [], start
+    while left:
+        nxt = min(left, key=lambda c: abs(c - pos))
+        left.remove(nxt); order.append(nxt); pos = nxt
+    return order
+def look(start, reqs):
+    return sorted(c for c in reqs if c >= start) + sorted((c for c in reqs if c < start), reverse=True)
+`;
+
+coreCs.push(
+  // ======================================================================= EASY
+  T({
+    id: 'cs-oct-to-dec',
+    difficulty: 'easy',
+    topic: 'number-systems',
+    max: 15,
+    make(r) {
+      const n = r.int(9, 511);
+      const o = n.toString(8);
+      return {
+        prompt: `What is the octal number ${o} (base 8) in decimal?`,
+        verify: py(`print(int('${o}', 8))`),
+        expected: String(n),
+        distractors: [Number(o), n + 8, n - 8, n + 1],
+        explanation: `Octal places are powers of 8. ${o} = ${[...o].map((d, i) => `${d}×${8 ** (o.length - 1 - i)}`).join(' + ')} = ${n}.`,
+      };
+    },
+  }),
+  T({
+    id: 'cs-bin-add',
+    difficulty: 'easy',
+    topic: 'number-systems',
+    max: 20,
+    make(r) {
+      const a = r.int(3, 40);
+      const b = r.int(3, 40);
+      const s = a + b;
+      return {
+        prompt: `What is ${bin(a)} + ${bin(b)} in binary?`,
+        verify: py(`print(bin(0b${bin(a)} + 0b${bin(b)})[2:])`),
+        expected: bin(s),
+        distractors: [bin(a ^ b), bin(a | b), bin(s + 1), bin(s - 1), String(Number(bin(a)) + Number(bin(b)))],
+        explanation: `${bin(a)} is ${a} and ${bin(b)} is ${b}. ${a} + ${b} = ${s} = ${bin(s)}. Adding bit by bit, 1 + 1 = 10: write 0 and carry 1.`,
+      };
+    },
+  }),
+  T({
+    id: 'cs-popcount',
+    difficulty: 'easy',
+    topic: 'number-systems',
+    max: 15,
+    make(r) {
+      const n = r.int(10, 600);
+      const b = bin(n);
+      const ones = [...b].filter((c) => c === '1').length;
+      return {
+        prompt: `How many 1 bits are in the binary form of ${n}?`,
+        verify: py(`print(bin(${n}).count('1'))`),
+        expected: String(ones),
+        distractors: [b.length - ones, b.length, ones + 1, ones - 1],
+        explanation: `${n} in binary is ${b}, which has ${ones} one(s) and ${b.length - ones} zero(s).`,
+      };
+    },
+  }),
+  T({
+    id: 'cs-sql-between-in',
+    difficulty: 'easy',
+    topic: 'sql',
+    max: 20,
+    make(r) {
+      const rows = students(r);
+      const marks = rows.map(([, m]) => m).sort((a, b) => a - b);
+      const table = (query, n, explanation, wrong) => ({
+        prompt: 'What does this query return?',
+        code: `${showTable('students', ['name', 'marks'], rows)}\n\n${query}`,
+        codeLabel: 'SQL',
+        verify: sqlProof([{ name: 'students', cols: ['name', 'marks'], types: ['TEXT', 'INTEGER'], rows }], query, 'flat'),
+        expected: String(n),
+        distractors: [...wrong, n + 1, n - 1, rows.length],
+        explanation,
+      });
+      if (r.bool()) {
+        // Often one end is an actual mark, so "BETWEEN includes its ends" decides the answer.
+        const lo = r.bool() ? marks[r.int(1, 2)] : marks[1] - 1;
+        const hi = marks[marks.length - r.int(2, 3)];
+        const n = marks.filter((m) => m >= lo && m <= hi).length;
+        const strict = marks.filter((m) => m > lo && m < hi).length;
+        return table(
+          `SELECT COUNT(*) FROM students WHERE marks BETWEEN ${lo} AND ${hi};`,
+          n,
+          `BETWEEN includes both ends: ${lo} ≤ marks ≤ ${hi}. ${n} row(s) match${strict !== n ? ` (${strict} if the ends were excluded)` : ''}.`,
+          [strict, rows.length - n],
+        );
+      }
+      const inTable = rows.map(([nm]) => nm);
+      const asked = [...r.sample(inTable, r.int(1, 3)), ...r.sample(NAMES.filter((x) => !inTable.includes(x)), r.int(1, 2))];
+      const n = asked.filter((x) => inTable.includes(x)).length;
+      return table(
+        `SELECT COUNT(*) FROM students WHERE name IN (${asked.map((x) => `'${x}'`).join(', ')});`,
+        n,
+        `IN matches any name in the list. ${n} of the ${asked.length} names are in the table, so COUNT(*) is ${n}.`,
+        [asked.length, rows.length - n],
+      );
+    },
+  }),
+  T({
+    id: 'cs-pseudo-collatz',
+    difficulty: 'easy',
+    topic: 'programming-basics',
+    max: 20,
+    make(r) {
+      const start = r.int(3, 40);
+      const k = r.int(2, 4);
+      const xs = [start];
+      for (let i = 0; i < k + 1; i++) xs.push(xs.at(-1) % 2 === 0 ? xs.at(-1) / 2 : 3 * xs.at(-1) + 1);
+      return {
+        prompt: 'What is x at the end?',
+        code: `x = ${start}\nrepeat ${k} times:\n    if x is even:\n        x = x / 2\n    else:\n        x = 3 * x + 1`,
+        codeLabel: 'Pseudocode',
+        verify: py(`x = ${start}\nfor _ in range(${k}):\n    x = x // 2 if x % 2 == 0 else 3 * x + 1\nprint(x)`),
+        expected: String(xs[k]),
+        distractors: [xs[k - 1], xs[k + 1], start, xs[k] + 1],
+        explanation: `Trace it step by step: ${xs.slice(0, k + 1).join(' → ')}. After ${k} repeats x is ${xs[k]}.`,
+      };
+    },
+  }),
+  T({
+    id: 'cs-pseudo-sum',
+    difficulty: 'easy',
+    topic: 'programming-basics',
+    max: 20,
+    make(r) {
+      const n = r.int(6, 20);
+      const k = r.int(2, 5);
+      const hits = Array.from({ length: n }, (_, i) => i + 1).filter((i) => i % k === 0);
+      const total = sum(hits);
+      return {
+        prompt: 'What is total at the end?',
+        code: `total = 0\nfor i = 1 to ${n}:\n    if i % ${k} == 0:\n        total = total + i`,
+        codeLabel: 'Pseudocode',
+        verify: py(`print(sum(i for i in range(1, ${n} + 1) if i % ${k} == 0))`),
+        expected: String(total),
+        distractors: [hits.length, total - hits.at(-1), (n * (n + 1)) / 2, total + k],
+        explanation: `Only multiples of ${k} are added: ${hits.join(' + ')} = ${total}. "for i = 1 to ${n}" includes ${n}.`,
+      };
+    },
+  }),
+  T({
+    id: 'cs-sql-count-distinct',
+    difficulty: 'easy',
+    topic: 'sql',
+    max: 15,
+    make(r) {
+      const cities = r.sample(['Pune', 'Delhi', 'Agra', 'Goa', 'Kochi'], r.int(2, 4));
+      const rows = r.sample(NAMES, r.int(5, 7)).map((n) => [n, r.pick(cities)]);
+      const distinct = new Set(rows.map(([, c]) => c)).size;
+      const query = 'SELECT COUNT(DISTINCT city) FROM users;';
+      return {
+        prompt: 'What does this query return?',
+        code: `${showTable('users', ['name', 'city'], rows)}\n\n${query}`,
+        codeLabel: 'SQL',
+        verify: sqlProof([{ name: 'users', cols: ['name', 'city'], types: ['TEXT', 'TEXT'], rows }], query, 'flat'),
+        expected: String(distinct),
+        distractors: [rows.length, distinct + 1, distinct - 1, rows.length - distinct],
+        explanation: `COUNT(DISTINCT city) counts different cities, not rows: ${[...new Set(rows.map(([, c]) => c))].join(', ')} → ${distinct}.`,
+      };
+    },
+  }),
+
+  // ===================================================================== MEDIUM
+  T({
+    id: 'cs-page-offset',
+    difficulty: 'medium',
+    topic: 'os-advanced',
+    max: 15,
+    make(r) {
+      const kb = r.pick([1, 2, 4]);
+      const size = kb * 1024;
+      const page = r.int(1, 30);
+      const offset = r.int(1, size - 1);
+      const addr = page * size + offset;
+      return {
+        prompt: `With ${kb} KB pages, what is the offset of virtual address ${addr} within its page?`,
+        verify: py(`print(${addr} % ${size})`),
+        expected: String(offset),
+        distractors: [page, addr % 1000, offset + 1, size - offset],
+        explanation: `Offset = address mod page size: ${addr} = ${page} × ${size} + ${offset}, so page ${page}, offset ${offset}.`,
+      };
+    },
+  }),
+  T({
+    id: 'cs-transfer-time',
+    difficulty: 'medium',
+    topic: 'networks',
+    max: 15,
+    make(r) {
+      const mb = r.int(1, 40) * 5;
+      const mbps = r.pick([10, 20, 25, 40, 50, 100]);
+      const s = (mb * 8) / mbps;
+      const fmt = (x) => `${+x.toFixed(6)}`;
+      return {
+        prompt: `Ignoring overhead, how many seconds does a ${mb} MB file take to send over a ${mbps} Mbps link? (1 byte = 8 bits)`,
+        verify: py(`print(f"{${mb} * 8 / ${mbps}:g}")`),
+        expected: fmt(s),
+        distractors: [fmt(mb / mbps), fmt(s * 8), fmt((mb * mbps) / 8), fmt(s * 2)].filter((x) => x !== fmt(s)),
+        explanation: `MB is megabytes, Mbps is megabits per second. ${mb} MB = ${mb * 8} megabits, and ${mb * 8} ÷ ${mbps} = ${fmt(s)} s.`,
+      };
+    },
+  }),
+  T({
+    id: 'cs-hex-to-bin',
+    difficulty: 'medium',
+    topic: 'number-systems',
+    max: 15,
+    make(r) {
+      const n = r.int(17, 255);
+      const h = hex(n).padStart(2, '0');
+      const b = n.toString(2).padStart(8, '0');
+      const swapped = b.slice(4) + b.slice(0, 4);
+      return {
+        prompt: `What is 0x${h} as 8 binary digits?`,
+        verify: py(`print(format(0x${h}, '08b'))`),
+        expected: b,
+        distractors: [swapped, ((n + 1) & 0xff).toString(2).padStart(8, '0'), (n ^ 0x10).toString(2).padStart(8, '0'), (n ^ 0x01).toString(2).padStart(8, '0')],
+        explanation: `Each hex digit is exactly 4 bits: ${h[0]} = ${b.slice(0, 4)} and ${h[1]} = ${b.slice(4)}, so 0x${h} = ${b}.`,
+      };
+    },
+  }),
+  T({
+    id: 'cs-disk-fcfs',
+    difficulty: 'medium',
+    topic: 'os-advanced',
+    max: 15,
+    make(r) {
+      const start = r.int(20, 180);
+      const reqs = r.distinctInts(r.int(4, 5), 0, 199).filter((c) => c !== start);
+      const t = diskTotal(start, reqs);
+      const sorted = [...reqs].sort((a, b) => a - b);
+      return {
+        prompt: `The disk head is at cylinder ${start}. Requests arrive in this order: ${reqs.join(', ')}. With FCFS scheduling, how many cylinders does the head move in total?`,
+        verify: py(`${PY_DISK}print(total(${start}, [${reqs.join(', ')}]))`),
+        expected: String(t),
+        distractors: [diskTotal(start, sstfOrder(start, reqs) ?? sorted), diskTotal(start, sorted), Math.max(...reqs) - Math.min(...reqs), t + 10],
+        explanation: `FCFS serves requests in arrival order: ${[start, ...reqs].join(' → ')}. Adding each jump gives ${t} cylinders.`,
+      };
+    },
+  }),
+
+  // ======================================================================= HARD
+  T({
+    id: 'cs-tlb-eat',
+    difficulty: 'hard',
+    topic: 'os-advanced',
+    max: 15,
+    make(r) {
+      const h = r.pick([75, 80, 85, 90, 95, 98]);
+      const t = r.pick([5, 10, 20]);
+      const m = r.pick([50, 80, 100, 120, 200]);
+      const cents = h * (t + m) + (100 - h) * (t + 2 * m); // EAT × 100, an integer
+      const eat = cents / 100;
+      return {
+        prompt: `A TLB lookup takes ${t} ns and a memory access ${m} ns. The TLB hit ratio is ${h}%, and a miss needs one extra memory access for the page table. What is the effective access time in ns? (2 decimal places)`,
+        verify: py(pyF2(`(${h} * (${t} + ${m}) + (100 - ${h}) * (${t} + 2 * ${m})) / 100`)),
+        expected: f2(eat),
+        distractors: [f2((h * m + (100 - h) * 2 * m) / 100), f2(t + m), f2(t + 2 * m), f2(eat + t)].filter((x) => x !== f2(eat)),
+        explanation: `EAT = hit × (TLB + memory) + miss × (TLB + 2 × memory) = ${h / 100} × ${t + m} + ${(100 - h) / 100} × ${t + 2 * m} = ${f2(eat)} ns.`,
+      };
+    },
+  }),
+  T({
+    id: 'cs-disk-sstf-look',
+    difficulty: 'hard',
+    topic: 'os-advanced',
+    max: 20,
+    make(r) {
+      const start = r.int(40, 160);
+      const reqs = r.distinctInts(r.int(5, 6), 0, 199).filter((c) => c !== start);
+      if (!reqs.some((c) => c > start) || !reqs.some((c) => c < start)) return this.make(r);
+      const sstf = sstfOrder(start, reqs);
+      if (!sstf) return this.make(r);
+      const look = lookOrder(start, reqs);
+      const useSstf = r.bool();
+      const order = useSstf ? sstf : look;
+      const t = diskTotal(start, order);
+      return {
+        prompt: useSstf
+          ? `The disk head is at cylinder ${start}. Pending requests: ${reqs.join(', ')}. With SSTF scheduling, how many cylinders does the head move in total?`
+          : `The disk head is at cylinder ${start}, moving towards higher cylinders. Pending requests: ${reqs.join(', ')}. With LOOK scheduling, how many cylinders does the head move in total?`,
+        verify: py(`${PY_DISK}print(total(${start}, ${useSstf ? 'sstf' : 'look'}(${start}, [${reqs.join(', ')}])))`),
+        expected: String(t),
+        distractors: [diskTotal(start, reqs), diskTotal(start, useSstf ? look : sstf), diskTotal(start, [...look.filter((c) => c >= start), 199, ...look.filter((c) => c < start)]), t + 10],
+        explanation: useSstf
+          ? `SSTF always serves the nearest request next: ${[start, ...order].join(' → ')}, ${t} cylinders in total. It is efficient but can starve far requests.`
+          : `LOOK sweeps up to the highest request, then reverses: ${[start, ...order].join(' → ')}, ${t} cylinders. Unlike SCAN, it doesn't travel on to the last cylinder.`,
+      };
+    },
+  }),
+);
+
+// One quota per difficulty for this group. With the hand-written concepts and
+// samples, Core CS reaches 500 / 300 / 200.
+export const CORE_CS_QUOTA = Object.freeze({ easy: 330, medium: 190, hard: 125 });

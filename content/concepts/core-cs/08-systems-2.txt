@@ -1,0 +1,581 @@
+# Batch 2 for the systems chapters: networks, databases, SQL, operating
+# systems, memory, Java, and the later chapters.
+
+@topic networks
+@difficulty easy
+
+? What does DNS stand for?
+= Domain Name System
+- Data Network Service
+- Digital Name Server
+- Direct Node Switching
+: The Domain Name System is the internet's phone book for turning names into addresses.
+
+? What does a URL like https://example.com/docs identify?
+= A resource on the web: the protocol, the host and the path
+- Only the server's IP address
+- A file on your own computer
+- An email account
+: https is the scheme, example.com the host, and /docs the path to the resource.
+
+? What is a LAN?
+= A network covering a small area, such as a home or office
+- The whole internet
+- A single computer
+- A satellite link
+: A local area network connects nearby devices. A WAN spans cities or countries.
+
+? What does a firewall do?
+= Allows or blocks network traffic according to rules
+- Speeds up the internet
+- Stores web pages
+- Assigns domain names
+: Firewalls decide which connections may pass, for example allowing port 443 in and blocking everything else.
+
+? What is Wi-Fi?
+= Wireless local networking using radio waves
+- A wired network cable
+- A website
+- A kind of router password
+: Wi-Fi (IEEE 802.11) connects devices to a local network without cables.
+
+? What is bandwidth usually measured in?
+= Bits per second
+- Seconds
+- Hertz per byte
+- Packets per minute
+: A 100 Mbps connection can carry up to 100 million bits per second.
+
+? What is a "packet"?
+= A small unit of data sent across a network, with addresses in its header
+- An entire file sent in one go
+- A network cable
+- A type of router
+: Data is split into packets, which may travel different routes and are put back together at the destination.
+
+? Which protocol sends email between mail servers?
+= SMTP
+- HTTP
+- FTP
+- SSH
+: SMTP (Simple Mail Transfer Protocol) moves mail between servers. IMAP and POP3 let a client read it.
+
+? What is the job of the "default gateway" on a device?
+= It is the router that gets traffic bound for other networks
+- It assigns IP addresses
+- It stores the device's files
+- It blocks all incoming traffic
+: Anything not on the local subnet is sent to the gateway, usually the home router.
+
+? Which port does SSH use by default?
+= 22
+- 21
+- 25
+- 80
+: SSH listens on port 22. FTP uses 21 and SMTP 25.
+
+? What does a web browser send to a server to fetch a page?
+= An HTTP request, such as GET /index.html
+- An SQL query
+- A DHCP lease
+- A ping
+: The server answers with an HTTP response: a status code, headers and the page body.
+
+? Which HTTP method is normally used to submit a form that creates something?
+= POST
+- GET
+- HEAD
+- TRACE
+: GET fetches data and should not change anything. POST sends data for the server to process or store.
+
+@difficulty medium
+
+? Which OSI layer do TCP and UDP belong to?
+= Transport (layer 4)
+- Network (layer 3)
+- Application (layer 7)
+- Data link (layer 2)
+: The transport layer moves data between processes, identified by port numbers.
+
+? Which HTTP status code means the server had an internal error?
+= 500
+- 404
+- 301
+- 201
+: 5xx codes mean the server failed. 404 is a client error (not found); 301 a permanent redirect; 201 "created".
+
+? What does a proxy server do?
+= Forwards requests on behalf of clients, often adding caching or filtering
+- Assigns IP addresses to devices
+- Translates domain names
+- Encrypts the hard disk
+: A reverse proxy such as nginx sits in front of servers; a forward proxy sits in front of clients.
+
+? What is the purpose of a port number?
+= Identifying which application on a host should get the data
+- Identifying the computer on the internet
+- Measuring network speed
+- Numbering the cables in a building
+: The IP address finds the machine; the port (80, 443, 3000…) finds the program on it.
+
+@topic networks-advanced
+@difficulty hard
+
+? Why does HTTP/2 multiplexing make pages load faster than HTTP/1.1?
+= Many requests and responses share one connection at the same time
+- It compresses images better
+- It removes the need for TLS
+- It uses UDP instead of TCP
+: HTTP/1.1 needs several connections or waits for each response in turn. HTTP/2 interleaves streams on one connection.
+
+? What is the role of a certificate authority (CA) in HTTPS?
+= It signs certificates that prove a public key belongs to a domain
+- It stores every website's private key
+- It encrypts all traffic between browsers and servers
+- It assigns IP addresses to websites
+: Browsers trust a set of root CAs. A valid chain shows the server really is example.com, not an impostor.
+
+@topic dbms
+@difficulty easy
+
+? What is a "table" in a relational database?
+= A set of rows with the same columns
+- A single value
+- A backup file
+- A query result that can't be changed
+: A users table might have columns id, name and email, with one row per user.
+
+? What is a "schema" in a database?
+= The structure: tables, columns, types and relationships
+- The data inside the tables
+- A backup copy
+- A slow query
+: The schema says what can be stored. The data are the rows actually stored.
+
+? What is a "transaction"?
+= A group of operations that succeed or fail together
+- A single SELECT query
+- A database backup
+- A table with money in it
+: BEGIN … COMMIT wraps the steps. If anything fails, ROLLBACK undoes them all.
+
+? What does it mean for a column to be NOT NULL?
+= Every row must have a value in it
+- It must be a number
+- It must be unique
+- It can never be updated
+: Inserting a row without that column's value fails. NOT NULL is separate from UNIQUE.
+
+? What does a UNIQUE constraint on email guarantee?
+= No two rows can have the same email
+- Every email must be valid
+- The email column can't be empty
+- Emails are encrypted
+: Unlike a primary key, a UNIQUE column may still allow NULLs (depending on the database).
+
+? Which kind of database is best known for SQL and tables with fixed columns?
+= Relational (e.g. PostgreSQL, MySQL)
+- Key-value (e.g. Redis)
+- Graph (e.g. Neo4j)
+- Document (e.g. MongoDB)
+: Relational databases organise data into tables linked by keys and are queried with SQL.
+
+? What is a "one-to-many" relationship?
+= One row in a table relates to many rows in another, like a customer with many orders
+- Every row relates to every other row
+- A table with one column
+- Two tables with the same name
+: It is stored with a foreign key on the "many" side: orders.customer_id.
+
+? What does "CRUD" stand for?
+= Create, Read, Update, Delete
+- Copy, Run, Undo, Debug
+- Compile, Render, Upload, Deploy
+- Cache, Retry, Upsert, Drop
+: Most apps are built around these four operations on their data.
+
+@difficulty medium
+
+? What is a candidate key?
+= A minimal set of columns that could serve as the primary key
+- Any column that has numbers
+- A foreign key to another table
+- The column that is indexed first
+: A table may have several candidate keys (roll number, email). One is chosen as the primary key.
+
+? What does "referential integrity" mean?
+= Every foreign key value points to a row that actually exists
+- All tables have the same number of rows
+- Data is encrypted at rest
+- Every column has an index
+: You can't add an order for customer 99 if there is no customer 99, and deleting a referenced customer is blocked or cascaded.
+
+? Why might a query with an index on a column still scan the whole table?
+= The condition wraps the column in a function, such as WHERE LOWER(email) = '...'
+- Indexes only work on numbers
+- The table has a primary key
+- The query uses SELECT *
+: The index stores email, not LOWER(email). An expression index, or storing a normalised value, fixes it.
+
+@topic dbms-advanced
+@difficulty hard
+
+? What is a "dirty read"?
+= Reading data another transaction has changed but not yet committed
+- Reading data from a corrupted disk
+- Reading a deleted row
+- Reading the same row twice
+: If the other transaction rolls back, you read a value that never officially existed. READ COMMITTED prevents it.
+
+? What does the "N+1 query problem" refer to?
+= Loading a list with one query and then running one more query per item
+- A table with one too many columns
+- A transaction that runs N+1 times
+- An index with N+1 levels
+: 100 posts plus their authors becomes 101 queries. A join or a batched IN query fetches them in 1 or 2.
+
+@topic sql
+@difficulty easy
+
+? Which SQL command adds a new row to a table?
+= INSERT INTO
+- ADD ROW
+- UPDATE
+- CREATE ROW
+: INSERT INTO users (name, city) VALUES ('Asha', 'Pune');
+
+? What does SELECT * mean?
+= Select every column
+- Select every table
+- Select the first row only
+- Multiply all columns
+: SELECT * FROM users returns all columns. Listing only the needed columns is usually better in real code.
+
+? What does COUNT(*) return?
+= The number of rows
+- The sum of a column
+- The largest value
+- The number of columns
+: SELECT COUNT(*) FROM users tells you how many users there are.
+
+? Which keyword renames a column in the result, as in SELECT name ___ player?
+= AS
+- TO
+- RENAME
+- IS
+: SELECT name AS player FROM users shows the column with the heading "player".
+
+? Which SQL statement removes a whole table and its structure?
+= DROP TABLE
+- DELETE TABLE
+- REMOVE TABLE
+- TRUNCATE ROWS
+: DROP TABLE users removes the table entirely. DELETE removes rows but keeps the table.
+
+? What does LIMIT 5 do at the end of a query?
+= Returns at most 5 rows
+- Skips the first 5 rows
+- Returns rows with id under 5
+- Runs the query 5 times
+: Combined with ORDER BY it gives "top 5" lists. OFFSET skips rows.
+
+? Which operator checks if a value is in a list, as in WHERE city ___ ('Pune', 'Agra')?
+= IN
+- BETWEEN
+- LIKE
+- HAS
+: IN is a short way of writing city = 'Pune' OR city = 'Agra'.
+
+? Which SQL function returns the average of a column?
+= AVG()
+- MEAN()
+- MEDIAN()
+- AVERAGE()
+: AVG(marks) adds the non-NULL values and divides by how many there are.
+
+@difficulty medium
+
+? What does GROUP BY do?
+= Puts rows with the same value together so aggregates are computed per group
+- Sorts the rows
+- Removes duplicate rows
+- Joins two tables
+: SELECT dept, COUNT(*) FROM employees GROUP BY dept gives one row per department with its count.
+
+? Why does COUNT(column) sometimes give a smaller number than COUNT(*)?
+= COUNT(column) skips NULL values
+- COUNT(*) counts columns as well as rows
+- COUNT(column) only counts unique values
+- COUNT(*) includes deleted rows
+: COUNT(*) counts rows. COUNT(phone) counts rows where phone is not NULL.
+
+? What is a subquery?
+= A query nested inside another query
+- A query that runs on a backup
+- A query with no WHERE clause
+- A query that only reads one row
+: SELECT name FROM users WHERE id IN (SELECT user_id FROM orders) finds users who have ordered.
+
+? What is a view in SQL?
+= A saved query that can be used like a table
+- A copy of a table on disk
+- A graphical chart of the data
+- An index on several columns
+: CREATE VIEW top_players AS SELECT … lets you query top_players without repeating the logic.
+
+@topic os
+@difficulty easy
+
+? What is multitasking in an operating system?
+= Running several programs seemingly at the same time by sharing the CPU
+- Running one program on many computers
+- Using two monitors
+- Installing several operating systems
+: The scheduler switches between processes many times per second, so they all seem to run at once.
+
+? What is a device driver?
+= Software that lets the OS talk to a specific piece of hardware
+- A person who repairs computers
+- A program that drives a car
+- A type of CPU
+: Printers, graphics cards and Wi-Fi chips each need a driver that knows their commands.
+
+? What is the "shell" in an operating system?
+= A program that takes typed commands and runs them
+- The kernel's memory
+- The computer's case
+- A kind of virus
+: bash, zsh and PowerShell are shells. They start programs, pipe output and run scripts.
+
+? What is a "file path" like /home/asha/notes.txt?
+= The location of a file in the folder tree
+- The file's size
+- The file's contents
+- The program that opens the file
+: Folders are separated by / on Linux and macOS, and by \ on Windows.
+
+? What happens when a program needs more memory than the free RAM?
+= The OS moves less-used pages to disk (swap), which slows things down
+- The computer adds more RAM automatically
+- The program's data is deleted
+- The CPU stores the extra data in its registers
+: Swapping lets programs keep running, but disk is far slower than RAM.
+
+? What is the "root" or "administrator" account?
+= An account with full control over the system
+- The first file on the disk
+- A guest account with no rights
+- The account that boots the computer only
+: Running everyday work as root is risky: any mistake or malware gets full power.
+
+? What does "kill" do in a Unix terminal?
+= Sends a signal to a process, usually to stop it
+- Deletes a file
+- Shuts down the computer
+- Removes a user account
+: kill 1234 sends SIGTERM to process 1234, asking it to exit. kill -9 forces it.
+
+? What is an "interrupt"?
+= A signal that makes the CPU pause its current work to handle an event
+- A program crash
+- A network timeout
+- A key on the keyboard
+: A key press, a finished disk read or a timer tick raises an interrupt, and the OS runs a handler.
+
+@difficulty medium
+
+? What is the difference between a process and a thread when one of them crashes?
+= A crashing thread can bring down its whole process, but separate processes are isolated
+- Threads are always isolated from each other
+- A crashing process takes down every other process
+- There is no difference
+: Threads share an address space, so a bad write can corrupt the others. Processes have separate memory.
+
+? What is "busy waiting"?
+= Repeatedly checking a condition in a loop instead of sleeping until it changes
+- Waiting for the disk
+- A process in the blocked state
+- Waiting in the ready queue
+: A spinlock busy-waits. It wastes CPU unless the wait is very short.
+
+? What does the OS do on a page fault for a valid page?
+= Loads the page from disk into a free frame and resumes the program
+- Ends the program immediately
+- Restarts the computer
+- Deletes the page
+: An invalid address, by contrast, ends with a segmentation fault.
+
+? What is inter-process communication (IPC)?
+= Ways for separate processes to exchange data, such as pipes, sockets and shared memory
+- One process reading its own memory
+- A process restarting itself
+- Communication between CPU cores
+: ls | grep txt uses a pipe: the output of one process becomes the input of the other.
+
+@topic os-advanced
+@difficulty hard
+
+? What does a "safe state" mean in deadlock avoidance?
+= There is some order in which every process can get what it needs and finish
+- No process holds any resources
+- Every resource is free
+- Only one process is running
+: An unsafe state is not yet a deadlock, but it might lead to one. The Banker's algorithm keeps the system safe.
+
+? What is a "segmentation fault"?
+= A program accessing memory it is not allowed to use
+- A disk with bad sectors
+- A network packet split in two
+- A process using too much CPU
+: Dereferencing a NULL or freed pointer usually triggers it, and the OS stops the program.
+
+@topic scheduling
+@difficulty hard
+
+? Why does preemptive Shortest Remaining Time First give lower average waiting time than non-preemptive SJF when jobs arrive at different times?
+= A new short job can take the CPU from a long job instead of waiting behind it
+- It never switches between processes
+- It runs the longest job first
+- It ignores arrival times
+: SRTF re-decides whenever a job arrives, at the cost of more context switches.
+
+@topic memory
+@difficulty medium
+
+? What is the heap used for?
+= Memory allocated at run time whose lifetime is not tied to one function call
+- Storing a function's local variables
+- Holding CPU instructions only
+- Storing files
+: new in Java and malloc in C take memory from the heap. It lives until freed or garbage collected.
+
+? What is a buffer overflow?
+= Writing past the end of a buffer into neighbouring memory
+- A disk running out of space
+- A queue with too many items
+- An integer that is too large
+: In C, copying a long string into a small array can overwrite other data, a classic security hole.
+
+@topic java
+@difficulty medium
+
+? What is the difference between ArrayList and LinkedList in Java?
+= ArrayList gives fast access by index; LinkedList gives fast inserts at the ends via its nodes
+- LinkedList is always faster
+- ArrayList can't grow
+- They are the same class
+: get(i) is O(1) on ArrayList and O(n) on LinkedList. In practice ArrayList is the usual choice.
+
+? What happens when a Java exception is not caught anywhere?
+= The thread ends and the stack trace is printed
+- Java ignores it
+- The program pauses until the user clicks OK
+- The method returns null
+: An uncaught exception in main ends the program with an error and the call chain that led to it.
+
+? What is the difference between checked and unchecked exceptions in Java?
+= Checked ones must be caught or declared with throws; unchecked ones (RuntimeException) need not be
+- Unchecked exceptions can't be caught
+- Checked exceptions only happen at compile time
+- There is no difference
+: IOException is checked. NullPointerException is unchecked.
+
+@topic architecture
+@difficulty medium
+
+? What does a multi-core CPU allow?
+= Several threads to run truly at the same time
+- One thread to run faster than its clock
+- More RAM to be installed
+- Programs to run without an OS
+: A 4-core CPU can execute 4 threads in parallel. Programs must be written to use that parallelism.
+
+? Why is the L1 cache smaller than the L3 cache?
+= Small memory can be made faster and placed closer to the core
+- L1 is older technology
+- L3 holds only instructions
+- Larger caches are always faster
+: Each level trades size for speed: L1 ≈ tens of KB in about 1 ns, L3 several MB, shared and slower.
+
+@difficulty hard
+
+? What is SIMD?
+= One instruction applying the same operation to several data items at once
+- Several CPUs sharing one memory
+- An instruction set used only in phones
+- A cache replacement policy
+: Single Instruction, Multiple Data: adding 8 pairs of numbers in one vector instruction. Used heavily in graphics and ML.
+
+? What does "memory-bound" mean for a program?
+= Its speed is limited by moving data to and from memory, not by computation
+- It uses all the RAM
+- It can only run in memory, not on disk
+- It has a memory leak
+: Improving cache locality, not a faster CPU, speeds up a memory-bound program.
+
+@topic security
+@difficulty medium
+
+? What does two-factor authentication (2FA) add?
+= A second proof of identity, such as a code from your phone, besides the password
+- A second password typed twice
+- Encryption of the hard disk
+- A faster login
+: A stolen password alone is no longer enough to get into the account.
+
+? What is the principle of least privilege?
+= Give each user and program only the permissions it needs
+- Give administrators every permission
+- Never use passwords
+- Encrypt only the least important data
+: A web app's database user that can only read and write its own tables limits the damage of a breach.
+
+? What is malware?
+= Software designed to harm, spy on or take control of a system
+- Any software with bugs
+- Old software that is no longer updated
+- Software that runs slowly
+: Viruses, worms, trojans, ransomware and spyware are all malware.
+
+@difficulty hard
+
+? What does a "man-in-the-middle" attack do?
+= Secretly relays and possibly alters traffic between two parties who think they talk directly
+- Floods a server with requests
+- Guesses passwords one by one
+- Deletes files on a server
+: TLS with certificate checks defeats it: the attacker can't prove they own the real server's key.
+
+? Why should a server never trust input validated only in the browser?
+= Attackers can skip the browser and send any request directly
+- Browsers can't run validation code
+- Validation slows down the server
+- Browsers change the input on purpose
+: Client-side checks are for user experience. The server must validate everything again.
+
+@topic distributed
+@difficulty hard
+
+? What does a load balancer do?
+= Spreads incoming requests across several servers
+- Stores a copy of the database
+- Encrypts traffic between servers
+- Balances the weight of server racks
+: Round robin, least connections and health checks keep any one server from being overloaded.
+
+? What is the difference between horizontal and vertical scaling?
+= Horizontal adds more machines; vertical makes one machine bigger
+- Horizontal adds RAM; vertical adds disks
+- They are the same
+- Vertical adds more machines; horizontal makes one bigger
+: Vertical scaling hits a ceiling. Horizontal scaling needs the app to share state carefully, for example via a shared database or Redis.
+
+@topic compilers
+@difficulty hard
+
+? What is "dead code elimination"?
+= Removing code whose result is never used or that can never run
+- Deleting old files from a project
+- Removing comments
+- Stopping a program that hangs
+: if (false) { … } and a computed value that is never read can both be dropped by the compiler.

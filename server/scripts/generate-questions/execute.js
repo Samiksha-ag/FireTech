@@ -21,7 +21,7 @@ const RUN_TIMEOUT_MS = 60_000;
 function run(cmd, args) {
   return new Promise((resolve, reject) => {
     execFile(cmd, args, { timeout: RUN_TIMEOUT_MS, windowsHide: true }, (err, stdout, stderr) => {
-      if (err?.killed) reject(new Error(`${cmd} timed out after ${RUN_TIMEOUT_MS / 1000} s: ${args.at(-1)}`));
+      if (err?.killed) reject(Object.assign(new Error(`${cmd} timed out after ${RUN_TIMEOUT_MS / 1000} s: ${args.at(-1)}`), { timedOut: true }));
       else if (err) reject(new Error(`${cmd} failed: ${stderr || err.message}`));
       else resolve(stdout);
     });
@@ -96,7 +96,14 @@ export async function runAll(snippets, concurrency = 6) {
   async function worker() {
     while (next < snippets.length) {
       const i = next++;
-      out[i] = await runSnippet(snippets[i].language, snippets[i].code);
+      const { language, code } = snippets[i];
+      // A stall on a busy machine (an antivirus scan, a paused JVM) gets one more
+      // try; a snippet that really never ends times out twice and fails the run.
+      out[i] = await runSnippet(language, code).catch((err) => {
+        if (!err.timedOut) throw err;
+        console.warn(`\n${err.message}; retrying once`);
+        return runSnippet(language, code);
+      });
     }
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, snippets.length) }, worker));
