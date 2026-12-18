@@ -1,0 +1,769 @@
+# Batch 2, early chapters: JavaScript basics (0), HTML and CSS (1),
+# Tools of the trade (2), Objects (5), React and Docker (10). All easy.
+
+@topic html
+@difficulty easy
+
+? Which tag makes a line break inside text?
+= <br>
+- <lb>
+- <break>
+- <hr>
+: <br> breaks the line. <hr> draws a horizontal rule between sections.
+
+? Which tag shows a picture?
+= <img>
+- <picture-src>
+- <image>
+- <photo>
+: <img src="cat.png" alt="A sleeping cat"> displays an image. It has no closing tag.
+
+? Which tag holds the main navigation links of a site?
+= <nav>
+- <menu-bar>
+- <links>
+- <head>
+: <nav> marks a block of navigation links, which helps screen-reader users jump straight to it.
+
+? Which tag creates a table row?
+= <tr>
+- <td>
+- <th>
+- <row>
+: <tr> is a row; <td> is a data cell and <th> a header cell inside it.
+
+? What does the target="_blank" attribute on a link do?
+= Opens the link in a new tab
+- Makes the link invisible
+- Downloads the linked file
+- Disables the link
+: Add rel="noopener" too, so the new page can't control the original tab.
+
+? Which input type shows a date picker in modern browsers?
+= <input type="date">
+- <input type="calendar">
+- <input type="day">
+- <date>
+: The browser provides the picker and returns the value as YYYY-MM-DD.
+
+? Which element is used for a multi-line text field?
+= <textarea>
+- <input type="multiline">
+- <text>
+- <para>
+: <textarea rows="4"> lets users type several lines, such as a message or a bio.
+
+? Which attribute makes a form field mandatory before the form can be submitted?
+= required
+- mandatory
+- needed
+- validate
+: The browser blocks submission and highlights the empty field. The server must still validate too.
+
+? Which element is the right choice for a clickable action like "Save"?
+= <button>
+- <div onclick>
+- <span>
+- <label>
+: A real <button> is focusable, works with the keyboard and is announced correctly by screen readers.
+
+? What does the <main> element mark?
+= The page's main, unique content
+- The first paragraph
+- The site's logo
+- The JavaScript entry point
+: There should be one <main> per page, excluding headers, footers and navigation repeated on every page.
+
+? What is the <meta name="viewport"> tag mainly for?
+= Making the page scale correctly on mobile screens
+- Adding keywords for search engines
+- Loading fonts
+- Setting the page title
+: width=device-width, initial-scale=1 stops phones from showing a zoomed-out desktop layout.
+
+? Where is a <script> tag with the defer attribute run?
+= After the HTML has been parsed, in order
+- Before anything else on the page
+- Only when the user clicks
+- Never in modern browsers
+: defer downloads the script in parallel and runs it once the document is parsed, so it doesn't block rendering.
+
+@topic css
+@difficulty easy
+
+? Which property sets the space outside an element's border?
+= margin
+- padding
+- spacing
+- border-gap
+: margin pushes other elements away; padding adds space inside the border.
+
+? Which property makes text bold?
+= font-weight
+- font-style
+- text-bold
+- font-size
+: font-weight: 700 (or bold). font-style: italic makes it slanted.
+
+? How do you select all <p> elements inside a <section>?
+= section p
+- section + p
+- section.p
+- section#p
+: A space is the descendant selector. + selects only the sibling immediately after.
+
+? What does display: none do?
+= Removes the element from the layout entirely
+- Makes it transparent but keeps its space
+- Shrinks it to zero width but keeps its height
+- Moves it off-screen
+: visibility: hidden hides it but keeps its space; display: none takes it out completely.
+
+? What does :hover select?
+= An element while the mouse pointer is over it
+- An element that was clicked once
+- The first child of an element
+- Every link on the page
+: a:hover { text-decoration: underline; } changes links as the pointer passes over them.
+
+? In flexbox, which property centres items along the main axis?
+= justify-content: center
+- align-items: center
+- text-align: center
+- flex-center: true
+: justify-content works along the main axis (a row by default); align-items works across it.
+
+? What does z-index control?
+= Which positioned elements appear on top when they overlap
+- The zoom level
+- The order of HTML in the file
+- Font size
+: Higher z-index is closer to the viewer. It only applies to positioned elements (and flex/grid items).
+
+? What does a CSS variable like --brand: #e11d48 let you do?
+= Define a value once and reuse it with var(--brand)
+- Run JavaScript inside CSS
+- Import another stylesheet
+- Make the colour change randomly
+: Change the variable in one place and every use updates, which is how themes and dark modes are built.
+
+? Which unit is relative to the viewport's width?
+= vw
+- px
+- em
+- pt
+: 100vw is the full width of the browser window; vh is the height.
+
+? What is a CSS pseudo-element like ::before used for?
+= Inserting decorative content before an element's content, from CSS
+- Selecting the previous sibling
+- Running code before the page loads
+- Styling the browser's scrollbar only
+: a::before { content: '→ '; } adds an arrow before every link without changing the HTML.
+
+? What does transition: color 0.3s do?
+= Animates changes to color over 0.3 seconds
+- Changes the colour every 0.3 seconds
+- Delays loading the page by 0.3 seconds
+- Fades the element in on load
+: When the colour changes (say on :hover), it moves smoothly instead of jumping.
+
+? Which approach is "mobile-first" CSS?
+= Write the base styles for small screens, then add min-width media queries for larger ones
+- Design only for phones
+- Hide content on phones
+- Use max-width media queries only
+: Small screens get the simplest styles; larger screens layer on columns and extra space.
+
+@topic javascript
+@difficulty easy
+
+? Which method adds an item to the end of an array?
+= push()
+- pop()
+- shift()
+- unshift()
+: push adds at the end and pop removes from the end; unshift and shift do the same at the start.
+
+? What does the typeof operator return?
+= A string naming the value's type
+- The value itself
+- true or false
+- The variable's name
+: typeof 42 is "number", typeof "hi" is "string".
+
+? What does a for...of loop iterate over?
+= The values of an iterable, such as an array
+- The keys of an object
+- Only numbers
+- Lines in a file
+: for (const n of [1, 2]) gives 1 then 2. for...in iterates over keys.
+
+? Which method waits for a promise and gives you its value?
+= await (inside an async function), or .then()
+- wait()
+- pause()
+- sleep()
+: const data = await fetch(url) pauses that async function until the promise settles.
+
+? What does fetch() return?
+= A promise for the HTTP response
+- The JSON data directly
+- A string of HTML
+- Nothing
+: Call await res.json() to read the body as JSON.
+
+? What does localStorage do in the browser?
+= Stores small key-value strings that survive page reloads
+- Stores files on the server
+- Caches images automatically
+- Encrypts cookies
+: localStorage.setItem('theme', 'dark'). Never store secrets there: any script on the page can read it.
+
+? What does setTimeout(fn, 1000) do?
+= Runs fn once after about 1 second
+- Runs fn every second
+- Pauses the whole program for 1 second
+- Runs fn 1000 times
+: setInterval repeats; setTimeout runs once. Neither blocks other code from running.
+
+? Which of these is a falsy value in JavaScript?
+= 0
+- "0"
+- []
+- {}
+: The falsy values are false, 0, -0, 0n, "", null, undefined and NaN. Everything else, even "0" and [], is truthy.
+
+? What does the spread syntax ... do in [...a, ...b]?
+= Expands both arrays' elements into a new array
+- Multiplies the arrays
+- Deletes the arrays
+- Creates nested arrays
+: [...[1, 2], ...[3]] is [1, 2, 3]. It works for objects too: { ...a, ...b }.
+
+? What is a callback function?
+= A function passed to another function, to be called later
+- A function that calls itself
+- A function that returns a promise
+- A function stored in a database
+: button.addEventListener('click', handleClick): handleClick is a callback.
+
+? What is the result type of 10 / 4 in JavaScript?
+= A number: 2.5
+- An integer: 2
+- A string: "2.5"
+- An error
+: JavaScript has one number type (64-bit floating point), so division never truncates.
+
+? What does Array.isArray([]) return?
+= true
+- false
+- "array"
+- "object"
+: typeof [] is "object", so Array.isArray is the reliable way to check for arrays.
+
+@topic types
+@difficulty easy
+
+? How many primitive types does JavaScript have?
+= 7
+- 3
+- 5
+- 10
+: string, number, bigint, boolean, undefined, symbol and null. Everything else is an object.
+
+? What is NaN?
+= A special number value meaning "not a valid number"
+- A string
+- An error that stops the program
+- The same as null
+: 0 / 0 and Number("abc") give NaN. Test with Number.isNaN(x), because NaN !== NaN.
+
+? Which value means "intentionally empty"?
+= null
+- undefined
+- 0
+- NaN
+: Developers assign null on purpose. undefined usually means "never set".
+
+? What is Number.MAX_SAFE_INTEGER about?
+= The largest integer a JavaScript number can represent exactly (2^53 − 1)
+- The largest number JavaScript can show
+- The maximum array length
+- The largest string length
+: Beyond it, integers lose precision. Use BigInt (123n) for larger exact integers.
+
+? What does String(42) return?
+= "42"
+- 42
+- "forty-two"
+- NaN
+: String() converts any value to its text form.
+
+? Which is a correct way to convert "3.7" to a number?
+= Number("3.7")
+- Integer("3.7")
+- "3.7".number
+- toNumber("3.7")
+: Number() converts the whole string; parseFloat reads the leading number and ignores trailing text.
+
+@topic strings
+@difficulty easy
+
+? Are JavaScript strings mutable?
+= No: string methods return new strings
+- Yes: str[0] = 'X' changes the string
+- Only strings declared with let
+- Only in strict mode
+: s.toUpperCase() leaves s unchanged and returns a new string.
+
+? Which method removes spaces from both ends of a string?
+= trim()
+- strip()
+- clean()
+- cut()
+: "  hi  ".trim() is "hi". trimStart and trimEnd remove from one side only.
+
+? Which method checks whether a string starts with a given prefix?
+= startsWith()
+- beginsWith()
+- first()
+- hasPrefix()
+: "https://x.com".startsWith("https") is true. endsWith checks the end.
+
+? Which quotes allow ${expressions} and line breaks inside a string?
+= Backticks
+- Single quotes
+- Double quotes
+- Any of them
+: Template literals use backticks: `Hello, ${name}`.
+
+@topic arrays
+@difficulty easy
+
+? What does arr.length give for [10, 20, 30]?
+= 3
+- 2
+- 30
+- 60
+: length is the number of elements. The last index is length − 1.
+
+? Which method removes the last element of an array and returns it?
+= pop()
+- push()
+- shift()
+- slice()
+: pop changes the array. shift removes the first element.
+
+? Which method makes a new array by transforming every element?
+= map()
+- forEach()
+- filter()
+- find()
+: forEach only runs a function for each element and returns undefined; map collects the results.
+
+? Which method checks whether an array contains a value?
+= includes()
+- contains()
+- has()
+- exists()
+: [1, 2, 3].includes(2) is true. Sets use has().
+
+? What does arr.join(' - ') return?
+= A string of the elements separated by " - "
+- A new array with " - " added
+- The number of elements
+- The array reversed
+: ['a', 'b'].join(' - ') gives "a - b".
+
+? What does Array.from({ length: 3 }, (_, i) => i) create?
+= [0, 1, 2]
+- [3, 3, 3]
+- [1, 2, 3]
+- [undefined, undefined, undefined]
+: Array.from calls the function for each index, a handy way to build ranges.
+
+@topic git
+@difficulty easy
+
+? What is GitHub?
+= A website that hosts Git repositories and adds collaboration tools
+- The inventor of Git
+- A command inside Git
+- A programming language
+: Git is the version control tool; GitHub (like GitLab or Bitbucket) hosts repositories online.
+
+? What does git init do?
+= Creates a new Git repository in the current folder
+- Downloads Git
+- Deletes the repository
+- Commits all files
+: It adds a hidden .git folder that holds the history.
+
+? What does git diff show?
+= Changes in your files that are not yet staged
+- The commit history
+- The list of branches
+- The remote URL
+: git diff --staged shows what is staged for the next commit.
+
+? What is "origin" in Git?
+= The default name for the remote repository you cloned from
+- The first commit
+- The main branch
+- Your username
+: git push origin main sends your main branch to that remote.
+
+? Which command switches to an existing branch named dev?
+= git switch dev
+- git branch dev
+- git go dev
+- git move dev
+: git switch (or the older git checkout dev) changes branch. git branch dev only creates it.
+
+? What does HEAD mean in Git?
+= The commit you currently have checked out
+- The first commit ever made
+- The remote server
+- The newest branch
+: Usually HEAD points to a branch, which points to its latest commit.
+
+? What makes a good commit message?
+= A short summary of what changed and why
+- "fix" or "update"
+- The full list of files changed
+- The date and time
+: "Add rate limit to login to stop brute force" tells reviewers and your future self what happened.
+
+? Why commit often, in small steps?
+= Small commits are easier to review, understand and undo
+- Git charges per commit
+- Large commits are not allowed
+- It makes the code run faster
+: If something breaks, a small commit narrows down where.
+
+? What does git merge feature do while you are on main?
+= Brings the commits from feature into main
+- Deletes the feature branch
+- Copies main into feature
+- Renames feature to main
+: If both branches changed the same lines, you'll need to resolve a merge conflict.
+
+? Which file lists files and folders Git should never track?
+= .gitignore
+- .gitconfig
+- .gitkeep
+- README.md
+: Typical entries: node_modules/, dist/, .env.
+
+@topic npm
+@difficulty easy
+
+? What is package.json?
+= The file describing a Node project: name, scripts and dependencies
+- A file of compiled code
+- The npm password file
+- A list of installed browsers
+: npm reads it to install packages and run scripts.
+
+? What does npm install with no arguments do?
+= Installs every dependency listed in package.json
+- Installs npm itself
+- Creates a new project
+- Publishes the package
+: With package-lock.json present, it installs the exact locked versions.
+
+? What does npm init -y do?
+= Creates a package.json with default values
+- Installs all packages globally
+- Deletes node_modules
+- Updates npm
+: -y accepts every default instead of asking questions.
+
+? Should node_modules be committed to Git?
+= No: it can be rebuilt from package.json and package-lock.json
+- Yes, always
+- Only on Windows
+- Only for small projects
+: It is large and platform-specific. Add it to .gitignore.
+
+? What does npm uninstall lodash do?
+= Removes lodash from node_modules and from package.json
+- Deletes npm
+- Disables lodash temporarily
+- Removes all packages
+: It updates both the dependency list and the lock file.
+
+? What is a "dependency" in a project?
+= A package your code needs in order to run or build
+- A bug in your code
+- A file you wrote yourself
+- A Git branch
+: Express, React or zod listed in package.json are dependencies.
+
+@topic http
+@difficulty easy
+
+? What is the difference between HTTP and HTTPS?
+= HTTPS is HTTP encrypted with TLS
+- HTTPS is faster but less secure
+- HTTPS is only for images
+- There is no difference
+: The S means secure: nobody on the network can read or change the traffic.
+
+? Which HTTP status code means "Created"?
+= 201
+- 200
+- 204
+- 202
+: An API typically returns 201 after a POST creates a new resource.
+
+? What does a 500 status code mean?
+= The server hit an unexpected error
+- The page was not found
+- The user is not logged in
+- The request succeeded
+: 500 Internal Server Error usually means a bug or crash on the server.
+
+? Which part of an HTTP request carries the data of a POST, such as a JSON object?
+= The body
+- The URL path
+- The status line
+- The cookie name
+: GET requests usually have no body; POST, PUT and PATCH send one.
+
+? Where do query parameters appear?
+= In the URL after ?, like /search?q=react&page=2
+- In the response body
+- In the cookie
+- In the HTML head
+: They suit filters and pagination. Never put secrets in URLs: they end up in logs and history.
+
+? What does the browser's Network tab in DevTools show?
+= Every request the page makes, with its status, headers, timing and response
+- The CSS of the page
+- The JavaScript console
+- The computer's Wi-Fi settings
+: It's the first place to look when an API call fails.
+
+? What is a "cookie"?
+= A small piece of data the server asks the browser to store and send back with requests
+- A file with the page's images
+- A browser plugin
+- A type of HTTP method
+: Set-Cookie in a response stores it; the browser then sends it in the Cookie header on matching requests.
+
+? Which status code means "No Content" (success, nothing to send back)?
+= 204
+- 200
+- 404
+- 304
+: Common after a successful DELETE.
+
+? What is "latency" when calling an API?
+= The time a request takes to get a response
+- The size of the response
+- The number of users
+- The server's memory
+: Users notice latency. Servers far away, slow queries and large payloads all add to it.
+
+? What is a "domain name"?
+= A human-friendly name, like example.com, that DNS maps to an IP address
+- The server's password
+- The name of a folder on the server
+- The website's logo
+: You buy domains from registrars and point them at your server with DNS records.
+
+@topic rest-api
+@difficulty easy
+
+? In GET /users/42, what does 42 usually mean?
+= The id of the user to fetch
+- The page number
+- The number of users to return
+- The API version
+: The path identifies one resource in the collection.
+
+? Which tool is commonly used to try out API requests by hand?
+= Postman (or curl)
+- Photoshop
+- Excel
+- Word
+: They let you set the method, headers and body and inspect the response.
+
+? What should an API return when a requested user doesn't exist?
+= 404 Not Found
+- 200 with an empty body
+- 500 Internal Server Error
+- 301 Moved Permanently
+: Correct status codes let clients react properly without parsing error text.
+
+? Why is API versioning, like /v1/users, used?
+= To change the API without breaking existing clients
+- To make URLs shorter
+- To speed up requests
+- To encrypt data
+: Old apps keep using v1 while new ones move to v2.
+
+? What does an API key usually do?
+= Identifies the calling app so the API can authorise and rate-limit it
+- Encrypts every request
+- Speeds up the API
+- Replaces HTTPS
+: Keep API keys on the server, never in frontend code, where anyone can read them.
+
+? What does it mean for a REST API to be stateless?
+= Each request carries everything needed to handle it; the server keeps no session between requests
+- The API stores no data at all
+- The API can't use a database
+- Every request must be a GET
+: Authentication goes with each request, for example as a token in the Authorization header.
+
+? What should a POST /users request with an invalid email return?
+= 400 Bad Request, with a message saying what is wrong
+- 200 OK
+- 500 Internal Server Error
+- 404 Not Found
+: 4xx says the client must fix the request; a clear message helps them do it.
+
+? What does CRUD map to in a REST API?
+= POST, GET, PUT/PATCH and DELETE
+- SELECT, INSERT, UPDATE and DELETE only
+- HTML, CSS and JavaScript
+- Commit, push, pull and merge
+: Create → POST, Read → GET, Update → PUT or PATCH, Delete → DELETE.
+
+@topic react
+@difficulty easy
+
+? What must a React component's name start with?
+= A capital letter
+- The word "react"
+- An underscore
+- A number
+: <Card /> is a component; <card /> is treated as a plain HTML tag.
+
+? How do you pass a function to handle a button click in React?
+= <button onClick={handleClick}>
+- <button onclick="handleClick()">
+- <button click={handleClick()}>
+- <button on-click={handleClick}>
+: Pass the function itself in camelCase onClick. Writing handleClick() would call it during render.
+
+? What does a React component return?
+= JSX describing what should appear on screen
+- A CSS file
+- An HTTP response
+- A database query
+: React turns the JSX into DOM updates.
+
+? In JSX, which attribute is used instead of class?
+= className
+- class
+- cssClass
+- styleName
+: class is a reserved word in JavaScript, so JSX uses className.
+
+? How do you embed a JavaScript value in JSX?
+= Wrap it in curly braces: {score}
+- Wrap it in quotes: "score"
+- Use $score
+- Use <%= score %>
+: Any expression works inside braces: {score * 2}, {user.name}, {items.length}.
+
+? What is a React "hook"?
+= A function, like useState or useEffect, that lets components use React features
+- A CSS class
+- A way to fetch data from a URL
+- A Git command
+: Hooks must be called at the top level of a component, never inside loops or conditions.
+
+? How do you render a list of items in React?
+= items.map((item) => <li key={item.id}>{item.name}</li>)
+- for (item of items) <li>{item}</li>
+- <list items={items} />
+- items.forEach((item) => <li>{item}</li>)
+: map returns an array of elements, which React renders; forEach returns nothing.
+
+? What is a Single Page Application (SPA)?
+= An app that loads one page and updates it with JavaScript instead of loading new pages
+- A website with only one section
+- An app that runs on one server
+- An app with one component
+: React apps are often SPAs, with a router changing views without full page reloads.
+
+? What does "npm create vite@latest" help you do?
+= Start a new frontend project, such as a React app, with a fast dev server
+- Deploy an app
+- Install React Native
+- Create a database
+: Vite gives instant start-up and hot reloading while you develop.
+
+? What is a "fragment" (<>...</>) in React used for?
+= Returning several elements without adding an extra wrapper element to the DOM
+- Splitting a component into two files
+- Lazy loading
+- Creating a new route
+: A component returns one root; a fragment groups siblings without an extra <div>.
+
+@topic docker
+@difficulty easy
+
+? What is a Docker image?
+= A read-only template with an app and everything it needs to run
+- A screenshot of a running app
+- A virtual machine with a full OS
+- A running process
+: A container is a running instance of an image.
+
+? What does docker ps list?
+= Running containers
+- All images on the machine
+- Docker's settings
+- Processes inside the container
+: docker ps -a also shows stopped containers.
+
+? What does FROM node:22 at the top of a Dockerfile mean?
+= Start building from the official Node.js 22 image
+- Copy files from a folder called node:22
+- Install Node 22 on your computer
+- Run the app on port 22
+: Every image starts from a base image.
+
+? Why is a container usually lighter than a virtual machine?
+= Containers share the host's OS kernel instead of running a full OS each
+- Containers have no files
+- Containers can't use the network
+- Virtual machines can't run Linux
+: That makes containers start in seconds and use far less memory.
+
+@topic objects
+@difficulty easy
+
+? How do you read the property name of an object user?
+= user.name or user['name']
+- user->name
+- user::name
+- name(user)
+: Dot notation is common; brackets are needed when the key is in a variable or has special characters.
+
+? What is a method in a JavaScript object?
+= A property whose value is a function
+- A property that holds a number
+- A way to copy the object
+- A comment inside the object
+: const dog = { bark() { return 'woof'; } }; dog.bark() calls it.
+
+? What does Object.keys(obj) return?
+= An array of the object's own property names
+- The number of properties
+- The object's values
+- A copy of the object
+: Object.values gives the values and Object.entries gives [key, value] pairs.
+
+? What is the shorthand { name } in an object literal equivalent to?
+= { name: name }
+- { "name": "" }
+- { name: undefined }
+- { [name]: name }
+: Property shorthand uses a variable with the same name as the key.

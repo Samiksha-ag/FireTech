@@ -1,0 +1,720 @@
+# Batch 2, middle and late chapters: medium and hard.
+
+@topic objects
+@difficulty medium
+
+? What does Object.freeze(obj) do?
+= Stops properties from being added, removed or changed on obj (shallowly)
+- Deletes all properties
+- Makes a deep copy
+- Converts obj to JSON
+: Nested objects are not frozen. In strict mode, writes to a frozen object throw.
+
+? How does structuredClone(obj) differ from { ...obj }?
+= structuredClone makes a deep copy; spread copies only the top level
+- Spread makes a deep copy
+- They are identical
+- structuredClone only copies strings
+: With spread, nested arrays and objects are still shared with the original.
+
+? What is a prototype in JavaScript?
+= An object that other objects inherit properties and methods from
+- A first draft of a program
+- A TypeScript type
+- A copy of a class
+: [].map is found on Array.prototype. Classes are syntax over prototypes.
+
+? What does the in operator check, as in 'name' in user?
+= Whether the property exists on the object or its prototype chain
+- Whether the value contains the text "name"
+- Whether user is an array
+- Whether the property is a number
+: Object.hasOwn(user, 'name') checks only the object's own properties.
+
+@topic coercion
+@difficulty medium
+
+? Why do most style guides prefer === over ==?
+= == converts types by complex rules, which hides bugs
+- === is always faster
+- == doesn't work with numbers
+- === converts both sides to strings
+: 0 == '' is true but 0 === '' is false. With === you see exactly what you compare.
+
+? What does !!value do?
+= Converts value to its boolean equivalent
+- Negates the value twice and returns a number
+- Throws if value is falsy
+- Deletes the value
+: !!'text' is true and !!0 is false.
+
+? What does Number(null) give?
+= 0
+- NaN
+- null
+- undefined
+: null converts to 0 in arithmetic, while undefined converts to NaN.
+
+@topic scope
+@difficulty medium
+
+? What is the "temporal dead zone"?
+= The period before a let or const declaration runs, when the variable exists but can't be used
+- A part of the code that never runs
+- A time when the garbage collector pauses
+- A timezone bug in Date
+: Reading it there throws a ReferenceError, unlike var, which gives undefined.
+
+? What does strict mode ("use strict") change?
+= It turns silent mistakes, like assigning to an undeclared variable, into errors
+- It makes code run twice as fast
+- It forbids using functions
+- It removes the need for semicolons
+: ES modules and classes are always in strict mode.
+
+? What is lexical scope?
+= A function can see the variables of the places where it was written, not where it was called
+- Variables are visible everywhere
+- Each line has its own scope
+- Scope is decided at run time by the caller
+: That is what makes closures work.
+
+? Why is creating global variables usually avoided?
+= Any code can change them, and names can clash between scripts
+- Globals are slower to read in every case
+- Browsers block global variables
+- Globals can only hold strings
+: Modules and functions keep variables private to the code that needs them.
+
+@topic react
+@difficulty medium
+
+? Why can calling setCount(count + 1) twice in one click add only 1?
+= Both calls read the same count from that render
+- React ignores the second call
+- setCount is asynchronous and fails
+- count is const and can't change
+: Use the updater form, setCount((c) => c + 1), so each call starts from the latest value.
+
+? What does a useEffect cleanup function do?
+= Runs before the effect re-runs and when the component unmounts, to undo it
+- Clears all state
+- Deletes the component
+- Removes CSS
+: Remove event listeners, cancel timers and close sockets there to avoid leaks.
+
+? What does the dependency array of useEffect control?
+= When the effect re-runs: only after a listed value changes
+- Which components re-render
+- The order of effects
+- Which props are required
+: Leaving a used value out makes the effect see stale data; the lint rule catches that.
+
+? What does useRef give you?
+= A mutable box (.current) that persists across renders without causing re-renders
+- A new state variable
+- A reference to the parent component
+- A copy of the props
+: Common uses: pointing at a DOM element to focus it, or keeping a timer id.
+
+? When does a React component re-render?
+= When its state changes, or its parent re-renders
+- Every second
+- Only when the page reloads
+- Only when props are deleted
+: React.memo can skip re-rendering a child whose props didn't change.
+
+? What does React.StrictMode do in development?
+= Runs extra checks, such as calling some functions twice, to expose bugs
+- Speeds up production builds
+- Blocks all warnings
+- Makes state immutable at run time
+: Effects that break when run twice usually lack a proper cleanup.
+
+? Why is fetching data in a component a common source of race conditions?
+= A slower, older request can finish after a newer one and overwrite its result
+- fetch can only run once per page
+- React blocks network requests
+- JSON parsing is not thread-safe
+: Ignore stale responses in the effect cleanup, or use a data library that handles it.
+
+? What does a custom hook, like useFriends(), let you do?
+= Reuse stateful logic across components
+- Create a new HTML element
+- Skip rendering
+- Access other components' private state
+: A custom hook is a function starting with "use" that calls other hooks.
+
+@topic docker
+@difficulty medium
+
+? What is a multi-stage Docker build used for?
+= Building in one stage and copying only the result into a small final image
+- Running several containers at once
+- Building for several operating systems
+- Backing up images
+: The final image doesn't contain compilers or dev dependencies, so it's smaller and safer.
+
+? What does .dockerignore do?
+= Keeps files like node_modules and .env out of the build context
+- Lists containers to stop
+- Ignores errors during build
+- Hides logs
+: Smaller contexts build faster, and secrets don't end up in images.
+
+? What does docker logs <container> show?
+= What the container's process wrote to stdout and stderr
+- Docker's installation log
+- The Dockerfile
+- The host's system log
+: Apps in containers should log to stdout so these tools can collect them.
+
+? Why shouldn't containers run as root when it can be avoided?
+= A breakout or bug would have more power over the host
+- Root can't use the network
+- Docker forbids root
+- It is slower
+: Add USER node (or another unprivileged user) to the Dockerfile.
+
+? What does EXPOSE 3000 in a Dockerfile do?
+= Documents the port the app listens on; publishing still needs -p
+- Opens port 3000 on the host automatically
+- Blocks port 3000
+- Sets the app's port to 3000
+: Without -p or a compose ports entry, nothing outside the container can reach it.
+
+@topic closures
+@difficulty medium
+
+? What is a closure?
+= A function together with the variables from the scope where it was created
+- A function that has finished running
+- A way to close a browser tab
+- A function without parameters
+: A counter returned from makeCounter() still remembers its own count variable.
+
+? Why does for (var i = 0; i < 3; i++) setTimeout(() => console.log(i)) print 3 3 3?
+= All callbacks share the one var i, which is 3 when they run
+- setTimeout always prints 3
+- var variables reset to 3
+- The loop runs four times
+: With let, each iteration gets its own i, so it prints 0 1 2.
+
+? How can closures keep data private?
+= Variables in the outer function can only be reached through the returned functions
+- Closures encrypt variables
+- Closures delete variables after use
+- Closures make variables read-only by default
+: This "module pattern" hides state without classes.
+
+@topic cors
+@difficulty medium
+
+? What does CORS control?
+= Which other origins a browser lets read your server's responses
+- Which users can log in
+- Which servers can send email
+- How fast a page loads
+: It is enforced by browsers. curl or a server can call the API regardless.
+
+? What counts as a different origin?
+= A different scheme, host or port
+- A different page path
+- A different query string
+- A different HTTP method
+: http://localhost:5173 and http://localhost:3000 are different origins because the ports differ.
+
+? What is a CORS preflight request?
+= An OPTIONS request the browser sends first to ask if the real request is allowed
+- A request that warms up the server cache
+- A DNS lookup
+- A retry after an error
+: Requests with custom headers, or methods like PUT and DELETE, trigger a preflight.
+
+? Why is Access-Control-Allow-Origin: * not allowed together with cookies (credentials)?
+= It would let any website make logged-in requests and read the answers
+- Browsers don't support the * character
+- Cookies only work over HTTP/1
+- It makes the response too large
+: With credentials, the server must name the exact allowed origin.
+
+@topic async
+@difficulty medium
+
+? What does an async function always return?
+= A promise
+- The value directly
+- undefined
+- A callback
+: return 5 inside an async function resolves its promise with 5.
+
+? What happens when an awaited promise rejects and there is no try/catch?
+= The async function's own promise rejects with that error
+- The error is silently ignored
+- The program waits for ever
+- await returns undefined
+: Handle it with try/catch around the await, or .catch() on the returned promise.
+
+? How do you run two independent requests at the same time and wait for both?
+= await Promise.all([fetchA(), fetchB()])
+- await fetchA(); await fetchB();
+- fetchA().fetchB()
+- await (fetchA() && fetchB())
+: Sequential awaits take the sum of both durations; Promise.all takes only the longer one.
+
+? What does a promise's .finally() callback do?
+= Runs after the promise settles, whether it fulfilled or rejected
+- Runs only on success
+- Runs only on errors
+- Cancels the promise
+: It suits cleanup, such as hiding a loading spinner.
+
+? What are the three states of a promise?
+= Pending, fulfilled and rejected
+- Started, running and stopped
+- Open, closed and waiting
+- True, false and null
+: Once settled (fulfilled or rejected), a promise never changes state again.
+
+? What does AbortController let you do with fetch?
+= Cancel the request
+- Retry it automatically
+- Make it synchronous
+- Cache the response
+: Pass controller.signal to fetch, then call controller.abort(), for example when a component unmounts.
+
+@topic event-loop
+@difficulty medium
+
+? Which runs first: a resolved promise's .then callback or a setTimeout(fn, 0) callback?
+= The .then callback (a microtask)
+- The setTimeout callback
+- Whichever was written first
+- They run at the same time
+: Microtasks run as soon as the current script finishes, before the next macrotask such as a timer.
+
+? Why does a long synchronous loop freeze a web page?
+= JavaScript runs on one main thread, so nothing else (clicks, painting) can run until it ends
+- The browser limits loops to one per page
+- Loops slow down the network
+- The DOM is locked by loops
+: Split work into chunks, or move it to a Web Worker.
+
+? What does the call stack hold?
+= The functions currently being executed, innermost on top
+- Pending timers
+- Network requests
+- Every function ever defined
+: When the stack is empty, the event loop can pick the next task.
+
+@topic node
+@difficulty medium
+
+? What is the difference between CommonJS require() and ES module import?
+= require loads synchronously at run time; import is static and supports tree shaking
+- import only works in browsers
+- require is the newer standard
+- They are identical
+: Modern Node supports both; "type": "module" in package.json makes .js files ES modules.
+
+? What does npm start run by default?
+= The "start" script, or node server.js if none is defined
+- The test suite
+- npm install
+- A browser
+: Scripts make commands repeatable for every developer and for deployment.
+
+? Why should a Node server listen on process.env.PORT when deployed?
+= Hosting platforms choose the port and pass it in that variable
+- Port 80 is forbidden in Node
+- It makes the server faster
+- Node can only read ports from the environment
+: Locally it falls back to a default, for example process.env.PORT ?? 3000.
+
+? What does an EventEmitter do in Node.js?
+= Lets objects emit named events that listeners subscribe to
+- Sends emails
+- Schedules cron jobs
+- Logs errors to a file
+: Streams, HTTP servers and sockets are all EventEmitters.
+
+? What is a stream in Node.js?
+= A way to process data piece by piece instead of loading it all into memory
+- A video player
+- A list of promises
+- A type of database
+: Piping a large file to an HTTP response with streams uses little memory.
+
+@topic express
+@difficulty medium
+
+? What does app.use(express.json()) do?
+= Parses JSON request bodies into req.body
+- Sends every response as JSON
+- Validates the JSON schema
+- Converts the app to a REST API
+: Without it, req.body is undefined for JSON requests.
+
+? How do you send a JSON response with status 201 in Express?
+= res.status(201).json(data)
+- res.send(201, data)
+- return 201, data
+- res.json(201)
+: status sets the code; json serialises the data and sets Content-Type.
+
+? What does express.Router() help with?
+= Grouping related routes into modules, like a users router
+- Routing network packets
+- Serving static files only
+- Connecting to a database
+: app.use('/users', usersRouter) mounts the group under one path.
+
+? Where should input validation happen in an Express API?
+= On the server, before using the data, for example with a schema library
+- Only in the frontend
+- Only in the database
+- Nowhere: Express validates automatically
+: A schema such as zod rejects bad input with a 400 before it reaches your logic.
+
+@topic databases
+@difficulty medium
+
+? What is the difference between SQL and NoSQL databases, broadly?
+= SQL uses tables with a fixed schema and joins; NoSQL uses other models like documents or key-value pairs
+- NoSQL can't store text
+- SQL databases can't scale at all
+- They are identical
+: Choose by data shape and access patterns, not by fashion.
+
+? Why store a createdAt timestamp on records?
+= To sort, audit and debug by when things happened
+- Databases require it
+- It speeds up every query
+- It replaces the primary key
+: Store timestamps in UTC and convert to local time only for display.
+
+? What does "soft delete" mean?
+= Marking a record as deleted (e.g. deletedAt) instead of removing it
+- Deleting slowly
+- Deleting from the cache only
+- Deleting after user confirmation
+: It allows undo and audits, but every query must remember to filter deleted rows.
+
+? What is a transaction useful for in an app, such as when placing an order?
+= Making several related writes succeed or fail together
+- Making reads faster
+- Encrypting the order
+- Sending the order email
+: Reducing stock and creating the order belong together: if one fails, neither should happen.
+
+? Why should you store money as integer cents (or a decimal type) rather than a float?
+= Floats can't represent many decimal amounts exactly, causing rounding errors
+- Floats use too much storage
+- Databases can't sort floats
+- Integers are always encrypted
+: 0.1 + 0.2 is not exactly 0.3. 30 cents stored as 30 is exact.
+
+@topic typescript
+@difficulty medium
+
+? What is an interface in TypeScript?
+= A named description of an object's shape
+- A class that runs code
+- A UI component
+- A database connection
+: interface User { id: string; name: string } lets the compiler check every use.
+
+? What does the ? in name?: string mean?
+= The property is optional
+- The property is private
+- The property can be any type
+- The property is a question
+: Its type becomes string | undefined, so you must handle the missing case.
+
+? What does tsc do?
+= Type-checks TypeScript and compiles it to JavaScript
+- Runs tests
+- Starts a server
+- Installs types
+: Many tools (Vite, esbuild) strip types quickly and leave type-checking to tsc or the editor.
+
+? What does "type inference" mean?
+= TypeScript works out a type from the value, so you needn't write it
+- Types are fetched from the internet
+- Types are checked at run time
+- Every variable must be annotated
+: const n = 5 is inferred as number (in fact the literal type 5).
+
+@topic testing
+@difficulty medium
+
+? What does an assertion in a test do?
+= Checks that an actual value matches the expected one, failing the test if not
+- Prints a value
+- Skips the test
+- Measures speed
+: assert.equal(add(2, 3), 5).
+
+? What is an end-to-end (E2E) test?
+= A test that drives the real app like a user, through the browser
+- A test of one function
+- A test of the database alone
+- A manual check by a developer
+: Tools like Playwright and Puppeteer click buttons and read the page. E2E tests are slow, so keep them few.
+
+? What is a flaky test?
+= A test that passes or fails randomly without code changes
+- A test with no assertions
+- A test that is too fast
+- A test written in another language
+: Timing, shared state and real network calls are typical causes. Flaky tests erode trust in the suite.
+
+@topic typescript
+@difficulty hard
+
+? What does a discriminated union, like { kind: 'ok'; data: T } | { kind: 'error'; message: string }, give you?
+= After checking kind, TypeScript knows exactly which fields exist
+- Faster code at run time
+- Automatic error handling
+- Runtime validation
+: switch (result.kind) narrows the type in each branch, and the compiler can check all cases are handled.
+
+? What does the satisfies operator check?
+= That a value matches a type while keeping the value's more specific inferred type
+- That a value is not null at run time
+- That two types are equal
+- That a function has no side effects
+: const config = { port: 3000 } satisfies Config checks it but keeps port as the literal 3000.
+
+@topic testing
+@difficulty hard
+
+? What is the testing pyramid?
+= Many fast unit tests, fewer integration tests, and a few slow end-to-end tests
+- One test per file
+- Only end-to-end tests
+- Tests written in order of importance
+: It balances confidence with speed and maintenance cost.
+
+? Why inject dependencies, such as a clock or a repository, instead of importing them directly?
+= Tests can pass in fakes, making them fast and deterministic
+- Imports are slower
+- It removes the need for tests
+- It makes the code shorter
+: A fake clock lets a test skip 30 seconds instantly instead of waiting.
+
+@topic auth
+@difficulty hard
+
+? What is the difference between session-based and token-based authentication?
+= Sessions keep login state on the server; tokens carry signed claims checked on each request
+- Sessions are always more secure
+- Tokens can't expire
+- Sessions only work in mobile apps
+: Sessions are easy to revoke; tokens scale without shared server state but need short lifetimes or a revocation strategy.
+
+? Why should login error messages say "wrong email or password" rather than "no such email"?
+= Specific messages let attackers find out which emails have accounts
+- Users prefer vague messages
+- It makes logins faster
+- Databases can't tell which one is wrong
+: Account enumeration is a first step for targeted attacks.
+
+? What is role-based access control (RBAC)?
+= Granting permissions to roles (admin, editor) and assigning roles to users
+- Letting every user do everything
+- Checking passwords twice
+- Encrypting user roles
+: Checks like "can this role delete posts?" happen on the server for every request.
+
+@topic web-security
+@difficulty hard
+
+? Why is dangerouslySetInnerHTML in React risky?
+= It inserts raw HTML, so untrusted content can run scripts (XSS)
+- It is slower than JSX
+- It only works in old browsers
+- It removes event handlers
+: React escapes values by default. Only insert HTML you've sanitised.
+
+? What is clickjacking?
+= Tricking a user into clicking something on your site hidden inside another site's frame
+- Stealing cookies over Wi-Fi
+- Guessing passwords
+- Flooding a server
+: Prevent framing with Content-Security-Policy: frame-ancestors 'none' (or X-Frame-Options).
+
+? Why should dependencies be updated and audited (e.g. npm audit)?
+= Libraries can have known vulnerabilities that attackers exploit
+- Newer versions are always faster
+- npm deletes old packages
+- To reduce file size
+: Supply-chain issues are common; automated alerts help you patch quickly.
+
+? What is the point of rate-limiting a login endpoint?
+= Slowing brute-force password guessing
+- Speeding up logins
+- Saving database space
+- Preventing XSS
+: For example, at most 5 attempts per minute per account and IP.
+
+@topic performance
+@difficulty hard
+
+? What does code splitting do?
+= Breaks the JavaScript bundle into chunks loaded only when needed
+- Splits a file into two languages
+- Runs code on two threads
+- Divides CSS from HTML
+: Users download the code for the page they visit, not the whole app.
+
+? Why are images often the biggest performance win on web pages?
+= They are usually the largest downloads; modern formats and right-sized images cut them a lot
+- Images block JavaScript
+- Images are loaded twice
+- Browsers can't cache images
+: Use WebP or AVIF, responsive srcset sizes, and loading="lazy" for images below the fold.
+
+? What does memoisation do?
+= Caches a function's results for inputs it has already seen
+- Writes notes in code
+- Saves state to the disk
+- Compresses memory
+: It trades memory for speed, and only works for pure functions.
+
+@topic caching
+@difficulty hard
+
+? What does an ETag let a browser do?
+= Ask "has this changed?" and get a tiny 304 Not Modified if it hasn't
+- Encrypt the response
+- Choose a server
+- Download faster over UDP
+: The browser sends If-None-Match with the ETag; an unchanged resource costs no body transfer.
+
+? Why do build tools put a hash in file names, like app.3f9a2c.js?
+= The name changes whenever the content does, so files can be cached for ever safely
+- To hide the code
+- To make files smaller
+- To sort files alphabetically
+: The HTML points to the new name after a deploy, so users never get a stale script.
+
+? What is a "cache stampede"?
+= Many requests missing the cache at once and all hitting the database together
+- A cache that is too large
+- A browser clearing its cache
+- Two caches with the same key
+: When a popular key expires, lock or refresh early so only one request rebuilds it.
+
+@topic ci-cd
+@difficulty hard
+
+? What does a CI pipeline typically run on every push?
+= Install, lint, type-check, test and build
+- Only a deploy to production
+- A database backup
+- A new Git branch
+: If any step fails, the change is flagged before it is merged.
+
+? Why should secrets in CI be stored as encrypted pipeline secrets, not in the repository?
+= Anyone with read access to the repository, or its history, could see them
+- CI can't read files from the repository
+- Secrets make the build slower
+- Git can't store text files
+: Rotate any secret that was ever committed: removing it later doesn't remove it from history.
+
+? What is a feature flag?
+= A switch that turns a feature on or off without redeploying
+- A Git tag on a release
+- A failing test
+- A comment marking new code
+: Flags enable gradual rollouts and instant switch-offs if something breaks.
+
+@topic cloud
+@difficulty hard
+
+? What is a region in cloud computing?
+= A geographic area with its own data centres
+- A user group
+- A billing plan
+- A type of server
+: Hosting near users cuts latency; using several regions adds resilience.
+
+? What is "infrastructure as code"?
+= Describing servers, networks and databases in versioned files that tools apply
+- Writing code on a server
+- Running code in a VM
+- Hard-coding IP addresses
+: Terraform and similar tools make environments repeatable and reviewable.
+
+? Why set up health checks for a deployed app?
+= So the platform can detect a broken instance and restart it or stop sending it traffic
+- To measure user health
+- To speed up deploys
+- To encrypt traffic
+: A /health endpoint that checks dependencies is a common pattern.
+
+@topic web-architecture
+@difficulty hard
+
+? What is a message queue used for between services?
+= Passing work asynchronously, so a slow consumer doesn't block the producer
+- Storing user passwords
+- Rendering HTML
+- Replacing the database
+: Sending emails after sign-up via a queue keeps the sign-up request fast and retries failures.
+
+? What is the purpose of an API gateway?
+= A single entry point that routes requests to services and handles auth, rate limits and logging
+- A database for APIs
+- A frontend framework
+- A type of DNS record
+: Clients talk to one host while services behind it can change.
+
+? What does "separation of concerns" mean in an app?
+= Each part has one job, such as UI, business rules and data access kept apart
+- Splitting the team into groups
+- Using a different language per file
+- Keeping CSS in JavaScript
+: Pure game logic separate from sockets and databases is easy to test on its own.
+
+@topic realtime
+@difficulty hard
+
+? What is a heartbeat (ping/pong) on a WebSocket connection for?
+= Detecting dead connections that never closed cleanly
+- Encrypting messages
+- Speeding up messages
+- Compressing data
+: Mobile networks often drop connections silently; without heartbeats the server keeps ghost players.
+
+? Why should a real-time game server, not the client, decide scores?
+= Clients can be modified, so a server-authoritative design prevents cheating
+- Clients can't do maths
+- Servers are always faster
+- WebSockets only send from server to client
+: The client sends answers; the server checks them and broadcasts the results.
+
+@topic scaling
+@difficulty hard
+
+? What is a CDN edge cache best for?
+= Serving static files (scripts, images) from locations near users
+- Running database transactions
+- Storing user sessions securely
+- Replacing the backend
+: It cuts latency for everyone and offloads traffic from your servers.
+
+? What is backpressure?
+= A slow consumer signalling a fast producer to slow down
+- Air pressure in a data centre
+- A queue that is empty
+- A CPU running hot
+: Without it, buffers grow until memory runs out. Node streams handle it with pipe().
+
+? What does "graceful shutdown" of a server mean?
+= Stop accepting new work, finish in-flight requests, then exit
+- Shutting down slowly on purpose
+- Crashing without logs
+- Restarting every hour
+: Deploys then don't cut off users mid-request.

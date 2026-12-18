@@ -1,0 +1,308 @@
+# Chapter: Tools of the trade (level 2): git, npm, http, rest-api
+
+@topic git
+@difficulty easy
+
+? What does git commit do?
+= Saves a snapshot of the staged changes in the local repository
+- Uploads changes to GitHub
+- Downloads the latest changes
+- Deletes a branch
+: A commit is local. git push sends commits to a remote such as GitHub.
+
+? What does git add file.js do?
+= Stages the file's changes for the next commit
+- Commits the file immediately
+- Creates a new file
+- Pushes the file to the remote
+: The staging area lets you choose exactly which changes go into a commit.
+
+? Which command shows which files have changed and which are staged?
+= git status
+- git log
+- git show
+- git branch
+: git status is the command to run whenever you're unsure what state your work is in.
+
+? What does git push do?
+= Sends your local commits to a remote repository
+- Saves a snapshot locally
+- Merges two branches
+- Removes untracked files
+: After pushing, teammates can pull your commits.
+
+? What does git pull do?
+= Fetches changes from the remote and merges them into your current branch
+- Uploads your commits
+- Creates a new branch
+- Undoes your last commit
+: git pull = git fetch + git merge (or rebase, if configured).
+
+? What is the purpose of a .gitignore file?
+= Listing files Git should not track, such as node_modules and .env
+- Listing files to delete
+- Storing Git passwords
+- Listing branches to ignore
+: Secrets (.env), build output and dependencies should stay out of the repository.
+
+? What does git clone URL do?
+= Copies a remote repository, with its history, to your computer
+- Creates an empty repository
+- Copies one file from the remote
+- Duplicates a branch
+: You get a working copy plus the full history, with the remote saved as "origin".
+
+? What does git log show?
+= The history of commits
+- The current changes not yet staged
+- The list of remotes
+- Errors from the last command
+: git log --oneline shows one short line per commit.
+
+? What is a branch in Git?
+= An independent line of development, pointing to a commit
+- A copy of the whole repository on a server
+- A backup file
+- A kind of merge conflict
+: Branches let you build a feature without disturbing main, then merge it when ready.
+
+? What is a "merge conflict"?
+= Two branches changed the same lines, and Git needs you to choose the result
+- A branch that can't be deleted
+- A failed push because of network errors
+- Two people with the same username
+: Git marks the conflict with <<<<<<<, ======= and >>>>>>>. Edit the file, then add and commit.
+
+@difficulty medium
+
+? What is the difference between git fetch and git pull?
+= fetch only downloads remote changes; pull also merges them into your branch
+- fetch merges; pull only downloads
+- They are identical
+- fetch deletes local commits
+: fetch is safe to run any time; it updates remote-tracking branches like origin/main without touching your work.
+
+? What does git stash do?
+= Temporarily shelves uncommitted changes so the working tree is clean
+- Deletes uncommitted changes for ever
+- Pushes changes to a hidden branch on the server
+- Commits all changes with a default message
+: git stash pop brings them back. Handy when you must switch branches mid-task.
+
+? What does git revert <commit> do?
+= Creates a new commit that undoes the given commit
+- Deletes the commit from history
+- Moves the branch back to that commit
+- Restores a deleted branch
+: revert is safe on shared branches because it doesn't rewrite history, unlike reset.
+
+? What is a pull request?
+= A request to merge a branch, where teammates can review and discuss the changes
+- A git command that downloads code
+- An error when pulling
+- A request for repository access
+: Pull requests (merge requests on GitLab) are where code review and automatic checks happen.
+
+@topic npm
+@difficulty easy
+
+? What is npm?
+= The package manager for Node.js
+- A JavaScript framework
+- A database
+- A code editor
+: npm installs packages from the npm registry and runs project scripts.
+
+? Which folder holds packages installed with npm?
+= node_modules
+- packages
+- lib
+- vendor
+: node_modules can be huge and is rebuilt from package.json, so it is never committed.
+
+? What does npm run dev do?
+= Runs the "dev" script defined in package.json
+- Installs development packages
+- Starts a web browser
+- Deploys the app
+: The scripts section maps names to commands, for example "dev": "vite".
+
+? What is package-lock.json for?
+= Recording the exact installed version of every package, so installs are repeatable
+- Locking the project so nobody can edit it
+- Storing npm passwords
+- Listing scripts
+: Commit it, so every machine and CI run installs the same dependency tree.
+
+? What does npm install --save-dev (or -D) do?
+= Adds a package needed only for development, such as a test runner
+- Installs the package globally
+- Installs the newest beta version
+- Removes the package
+: devDependencies aren't needed in production. Runtime packages go in dependencies.
+
+? What does the caret in "react": "^19.1.0" allow?
+= Any 19.x.y version from 19.1.0 up, but not 20
+- Exactly version 19.1.0 only
+- Any version at all
+- Only versions below 19.1.0
+: Semantic versioning: a major bump (20.0.0) may break things, so ^ stays within the same major version.
+
+@difficulty medium
+
+? What does npx do?
+= Runs a package's command without installing it globally
+- Publishes a package
+- Deletes node_modules
+- Upgrades npm itself
+: npx create-vite my-app downloads and runs the tool once.
+
+? In semantic versioning, which number changes for a backward-incompatible change?
+= The major version (the first number)
+- The minor version (the second number)
+- The patch version (the third number)
+- None: versions never signal breaking changes
+: MAJOR.MINOR.PATCH: breaking change → major, new feature → minor, bug fix → patch.
+
+@topic http
+@difficulty easy
+
+? What does HTTP stand for?
+= HyperText Transfer Protocol
+- High Transfer Text Protocol
+- Host To Host Protocol
+- Hyperlink Transmission Process
+: HTTP is the request/response protocol browsers and APIs use to talk to servers.
+
+? Which HTTP status code means success?
+= 200
+- 404
+- 500
+- 302
+: 200 OK. 201 Created is common after a successful POST.
+
+? Which HTTP method is used to fetch data without changing anything?
+= GET
+- POST
+- DELETE
+- PATCH
+: GET should be safe: it only reads. That's why browsers and caches may repeat GET requests freely.
+
+? What is an HTTP header?
+= A key-value line of extra information sent with a request or response
+- The first line of HTML
+- The title of a web page
+- The server's IP address
+: Content-Type, Authorization and Cache-Control are common headers.
+
+? What does the Content-Type: application/json header tell the receiver?
+= The body is JSON
+- The body is an image
+- The request needs a login
+- The response must not be cached
+: The server or client uses it to know how to parse the body.
+
+? Which status code range means the client made a mistake?
+= 4xx
+- 2xx
+- 3xx
+- 5xx
+: 400 bad request, 401 unauthorised, 403 forbidden, 404 not found, 429 too many requests.
+
+? What does a 301 status code mean?
+= The resource has moved permanently to a new URL
+- The server crashed
+- The request was successful and created something
+- The user is not logged in
+: 301 is permanent and 302 temporary. The Location header gives the new URL.
+
+? Is HTTP itself stateless?
+= Yes: each request stands alone, so apps use cookies or tokens to remember users
+- No: the server remembers every previous request automatically
+- Only on port 80
+- Only for GET requests
+: Logins work by sending something (a session cookie or a token) with every request.
+
+@difficulty medium
+
+? What is the difference between 401 and 403?
+= 401 means not authenticated; 403 means authenticated but not allowed
+- 401 means forbidden; 403 means not found
+- They are interchangeable
+- 403 means the server is down
+: Log in to fix a 401. A 403 won't change by logging in again: you lack permission.
+
+? Which status code tells a client it is sending too many requests?
+= 429
+- 418
+- 503
+- 409
+: 429 Too Many Requests comes from rate limiting, often with a Retry-After header.
+
+? What does a cookie with the HttpOnly flag prevent?
+= JavaScript in the page from reading the cookie
+- The cookie from being sent over HTTP
+- The cookie from expiring
+- The server from reading the cookie
+: HttpOnly protects session cookies from being stolen by an XSS attack.
+
+@topic rest-api
+@difficulty easy
+
+? What is an API?
+= A defined way for programs to talk to each other
+- A kind of database
+- A programming language
+- A web browser
+: A web API lets a frontend, a mobile app or another server request data and actions over HTTP.
+
+? In REST, which URL style best names a collection of users?
+= /users
+- /getAllUsers
+- /user-list.php?action=get
+- /doUsers
+: REST URLs name resources (nouns); the HTTP method says what to do with them.
+
+? Which HTTP method is used to delete a resource in a REST API?
+= DELETE
+- REMOVE
+- POST
+- GET
+: DELETE /users/42 removes user 42.
+
+? What format do most modern REST APIs use for request and response bodies?
+= JSON
+- XML only
+- CSV
+- Plain HTML
+: JSON is light, readable and maps directly to JavaScript objects.
+
+? What does PATCH usually mean in a REST API?
+= Update part of a resource
+- Replace the whole resource
+- Delete a resource
+- Read a resource
+: PATCH /users/42 with {"city": "Pune"} changes only the city. PUT usually replaces the whole resource.
+
+? What is an API endpoint?
+= A specific URL and method the API responds to, like GET /users/42
+- The last line of the API's code
+- The server's power supply
+- The API's documentation page
+: Each endpoint does one job: list users, fetch one user, create one, and so on.
+
+@difficulty medium
+
+? What does it mean that PUT is idempotent?
+= Sending the same PUT request several times has the same effect as sending it once
+- PUT requests can never fail
+- PUT requests are cached by the browser
+- PUT creates a new resource every time
+: Retrying a PUT after a timeout is safe. POST, which often creates something new each time, is not idempotent.
+
+? Why do APIs use pagination, like GET /posts?page=2&limit=20?
+= To return large collections in small chunks instead of everything at once
+- To encrypt the data
+- To sort results alphabetically
+- To make URLs longer
+: Without pagination, a list of a million rows would be slow to send and to render.

@@ -14,7 +14,7 @@ import { loadLanguages, saveLanguages } from '../../lib/preferences.js';
 const ARENA_INFO = {
   dsa: { icon: '⟨/⟩', skills: 'Complexity · arrays · trees · recursion' },
   'core-cs': { icon: '⚙', skills: 'OS · DBMS · networks · OOP' },
-  development: { icon: '⌘', skills: 'Git · HTTP · JavaScript · React · Docker', fresh: true },
+  development: { icon: '⌘', skills: 'HTML/CSS · JavaScript · Git · React · Node · Docker', fresh: true },
   debugging: { icon: '🐞', skills: 'Find the bug, fix the line' },
   ai: { icon: '✦', skills: 'LLMs · tokens · RAG · embeddings · ML', fresh: true },
   'system-design': { icon: '⛁', skills: 'Caching · queues · scaling' },

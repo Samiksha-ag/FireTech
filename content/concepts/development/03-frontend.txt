@@ -1,0 +1,261 @@
+# Chapters: JavaScript basics (0), Scope, React and Docker (10)
+
+@topic javascript
+@difficulty easy
+
+? Which keyword declares a variable that can't be reassigned?
+= const
+- let
+- var
+- static
+: const fixes the binding. If it holds an object, the object's contents can still change.
+
+? What is the difference between let and var?
+= let is block-scoped; var is function-scoped and hoisted
+- var is block-scoped; let is global
+- let can't be changed; var can
+- There is no difference
+: A let inside a for loop or an if block is not visible outside it. Prefer let and const in modern code.
+
+? Where does JavaScript run?
+= In browsers and, with Node.js, on servers
+- Only in browsers
+- Only on servers
+- Only on Windows
+: Node.js runs JavaScript outside the browser using Chrome's V8 engine.
+
+? What does console.log() do?
+= Prints values to the console, for debugging
+- Shows a pop-up to the user
+- Saves data to a file
+- Sends data to the server
+: In a browser, open DevTools (F12) to see the console. In Node, it prints to the terminal.
+
+? What is an arrow function?
+= A shorter function syntax, like (a, b) => a + b
+- A function that points to another function
+- A function that runs in reverse
+- A loop written with arrows
+: Arrow functions don't have their own this, which makes them handy for callbacks.
+
+? What does === check that == doesn't?
+= That the types are the same, as well as the values
+- That the values are greater
+- That both are objects
+- Nothing: they are identical
+: 1 == "1" is true because == converts types. 1 === "1" is false. Prefer ===.
+
+? What is the DOM?
+= The browser's tree of objects representing the page, which JavaScript can change
+- A database for websites
+- A CSS framework
+- The server that hosts the page
+: document.querySelector('h1').textContent = 'Hi' changes the page through the DOM.
+
+? Which method adds a click handler to a button element?
+= button.addEventListener('click', handler)
+- button.onClick(handler)
+- button.listen('click', handler)
+- button.click = handler()
+: addEventListener can attach several handlers and is the standard way to react to events.
+
+? What is the value of a variable declared with let but not assigned?
+= undefined
+- null
+- 0
+- An error
+: Declared but not assigned variables hold undefined. null is a value you assign on purpose to mean "nothing".
+
+? Which method turns a JavaScript object into a JSON string?
+= JSON.stringify()
+- JSON.parse()
+- Object.toJSON()
+- String.json()
+: stringify turns an object into text; parse turns JSON text back into an object.
+
+@difficulty medium
+
+? What does "hoisting" mean in JavaScript?
+= Declarations are processed before the code runs, so some can be used before the line they appear on
+- Variables move to the top of the screen
+- Functions run in reverse order
+- Code is uploaded to a server
+: Function declarations are fully hoisted. var is hoisted as undefined; let and const are hoisted but unusable until declared (the temporal dead zone).
+
+? What is event bubbling?
+= An event on an element also fires on its ancestors, from the inside out
+- Events firing twice by mistake
+- An event that never stops
+- A sound when a button is clicked
+: That is why one listener on a list can handle clicks on any of its items (event delegation). event.stopPropagation() stops it.
+
+? Why does an ES module use import/export instead of putting everything in global variables?
+= Each module has its own scope and states its dependencies explicitly
+- Globals are not allowed in JavaScript
+- Modules make code run faster than any other style
+- import downloads code from npm at run time
+: Explicit imports avoid name clashes and let bundlers drop unused code (tree shaking).
+
+@topic react
+@difficulty easy
+
+? What is React mainly used for?
+= Building user interfaces out of components
+- Storing data in a database
+- Running servers
+- Styling pages with CSS
+: React describes the UI as a function of state and updates the DOM efficiently when state changes.
+
+? What is JSX?
+= A syntax that lets you write HTML-like markup inside JavaScript
+- A JavaScript database
+- A CSS preprocessor
+- A testing library
+: <h1>{title}</h1> in JSX compiles to a function call that creates a React element.
+
+? What are props in React?
+= Inputs passed from a parent component to a child
+- The component's private state
+- CSS styles
+- HTTP requests
+: <Avatar size={40} /> passes size as a prop. A child should not modify its props.
+
+? What does useState return?
+= The current value and a function to update it
+- Only the current value
+- A promise
+- The component's props
+: const [count, setCount] = useState(0). Calling setCount re-renders the component with the new value.
+
+? What happens when a component's state changes?
+= React re-renders the component to reflect the new state
+- The whole page reloads
+- Nothing until the user refreshes
+- The state is saved to the server
+: React compares the new output with the old and updates only what changed in the DOM.
+
+? Why does React need a key prop on items in a list?
+= To match each item to its previous render when the list changes
+- To encrypt list items
+- To sort the list automatically
+- To make the items clickable
+: Use a stable id, not the array index, so React doesn't mix up items when they move or are removed.
+
+? What is a React component?
+= A reusable function that returns UI
+- A CSS file
+- A database table
+- A browser plugin
+: function Button({ label }) { return <button>{label}</button>; } can be used anywhere as <Button label="Play" />.
+
+? How do you render something only when a condition is true in JSX?
+= {isLoggedIn && <Profile />}
+- <if isLoggedIn><Profile /></if>
+- {if (isLoggedIn) <Profile />}
+- <Profile show-if="isLoggedIn" />
+: JSX has no if tag. Use && or a ternary (cond ? <A /> : <B />) inside braces.
+
+@difficulty medium
+
+? When does useEffect(fn, []) run fn?
+= Once, after the component first appears on screen
+- Before every render
+- Every time any state changes
+- Never
+: The empty dependency array means "no dependencies". The function can return a cleanup that runs when the component unmounts.
+
+? What is "lifting state up"?
+= Moving shared state to the closest common parent and passing it down as props
+- Storing state in localStorage
+- Making state global with window
+- Moving state into CSS
+: If two siblings need the same data, their parent owns it, so both stay in sync.
+
+? What is a controlled input in React?
+= An input whose value comes from state and changes through onChange
+- An input that can't be edited
+- An input validated by the server
+- An input inside a form tag
+: <input value={name} onChange={(e) => setName(e.target.value)} /> keeps React state as the single source of truth.
+
+? Why shouldn't you change state directly, like state.items.push(x)?
+= React won't notice the change, so it won't re-render correctly
+- It is a syntax error
+- It deletes the state
+- It works the same as setState
+: Create a new array or object instead: setItems([...items, x]).
+
+? What problem does useMemo solve?
+= Avoiding an expensive recalculation on every render when its inputs haven't changed
+- Storing data permanently
+- Making HTTP requests
+- Sharing state between components
+: useMemo(() => sortBig(list), [list]) recomputes only when list changes.
+
+? What is "prop drilling", and what is a common fix?
+= Passing props through many layers that don't use them; React Context is a common fix
+- Props that are too large; compress them
+- A security hole in props; validate them
+- Props passed in the wrong order; sort them
+: Context lets deep components read a value (theme, the signed-in user) without every layer passing it on.
+
+@topic docker
+@difficulty easy
+
+? What is Docker used for?
+= Packaging an app and its dependencies into containers that run the same everywhere
+- Writing JavaScript
+- Designing web pages
+- Hosting domain names
+: "It works on my machine" stops being a problem when the machine is defined in the image.
+
+? Which file describes how to build a Docker image?
+= Dockerfile
+- docker.json
+- package.json
+- compose.html
+: A Dockerfile lists steps: a base image, files to copy, commands to run, and the start command.
+
+? What does docker run do?
+= Starts a new container from an image
+- Builds an image from a Dockerfile
+- Uploads an image
+- Deletes all containers
+: docker build makes an image; docker run starts a container from it.
+
+? Where are public Docker images commonly downloaded from?
+= Docker Hub
+- npm
+- GitHub Pages
+- Stack Overflow
+: docker pull node:22 fetches the official Node.js image from Docker Hub.
+
+@difficulty medium
+
+? What does docker compose help with?
+= Defining and running several containers together, such as an app and its database
+- Compressing images
+- Writing Dockerfiles automatically
+- Monitoring CPU temperature
+: compose.yaml lists the services, their ports, volumes and networks; docker compose up starts them all.
+
+? Why are Docker volumes used for databases?
+= Data in a container's own filesystem is lost when the container is removed
+- Volumes make queries faster
+- Databases can't run without a volume
+- Volumes encrypt the data automatically
+: A volume lives outside the container's lifecycle, so the data survives upgrades and restarts.
+
+? Why are Dockerfile steps that rarely change (like npm install) placed before copying the source code?
+= Docker caches each layer, so unchanged early steps are reused on the next build
+- Docker runs the steps in reverse order
+- npm install must always be the first line
+- It makes the image smaller by itself
+: COPY package*.json, then RUN npm install, then COPY the rest: editing code no longer reinstalls every dependency.
+
+? What does -p 8080:3000 mean in docker run?
+= Map port 8080 on the host to port 3000 inside the container
+- Use 8080 MB of memory and 3000 MB of disk
+- Run 8080 copies with 3000 threads
+- Map port 3000 on the host to 8080 in the container
+: The format is host:container. Visiting localhost:8080 reaches the app listening on 3000 in the container.

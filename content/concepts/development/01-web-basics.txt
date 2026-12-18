@@ -1,0 +1,175 @@
+# Chapter: HTML and CSS (level 1)
+
+@topic html
+@difficulty easy
+
+? What does HTML stand for?
+= HyperText Markup Language
+- High-level Text Machine Language
+- Hyperlink and Text Management Language
+- Home Tool Markup Language
+: HTML describes the structure of a web page with tags such as <h1>, <p> and <a>.
+
+? Which tag creates a link to another page?
+= <a href="...">
+- <link to="...">
+- <href>
+- <url>
+: The anchor tag <a> with an href attribute makes a clickable link. <link> in the <head> loads things like stylesheets.
+
+? Which tag is used for the largest, most important heading?
+= <h1>
+- <h6>
+- <head>
+- <header>
+: Headings run from <h1> (most important) to <h6>. A page usually has one <h1>.
+
+? Why should every <img> have an alt attribute?
+= It describes the image for screen readers and shows if the image fails to load
+- It makes the image load faster
+- It sets the image's width
+- It is required for the image to appear at all
+: alt text is essential for accessibility. Purely decorative images use alt="".
+
+? Which part of an HTML document holds the title, meta tags and stylesheet links?
+= <head>
+- <body>
+- <footer>
+- <main>
+: <head> holds information about the page; <body> holds what is shown.
+
+? Which tag makes a numbered list?
+= <ol>
+- <ul>
+- <li>
+- <nl>
+: <ol> is an ordered (numbered) list and <ul> an unordered (bulleted) list. Each item is an <li>.
+
+? Which element groups inputs that are submitted together?
+= <form>
+- <section>
+- <div>
+- <table>
+: A <form> collects its inputs and sends them when submitted, to the URL in its action attribute.
+
+? What is a "semantic" HTML element?
+= One whose name describes its meaning, like <nav>, <article> or <footer>
+- One that has CSS applied
+- One that runs JavaScript
+- Any element with an id
+: Semantic tags help screen readers, search engines and other developers understand the page. <div> carries no meaning.
+
+? Which input type hides what the user types?
+= <input type="password">
+- <input type="hidden">
+- <input type="secret">
+- <input type="text" hide>
+: type="hidden" isn't shown at all and can't be typed into; type="password" shows dots instead of characters.
+
+? What does <!DOCTYPE html> at the top of a file do?
+= Tells the browser to use standard HTML5 rendering mode
+- Imports the HTML library
+- Makes the page load faster
+- Hides the source code
+: Without it, browsers fall back to "quirks mode", which imitates old, inconsistent behaviour.
+
+? What is the difference between an id and a class attribute?
+= An id should be unique on the page; a class can be shared by many elements
+- A class must be unique; an id can repeat
+- Only ids can be styled with CSS
+- They are exactly the same
+: Use id for one specific element (a target for a link or a label) and class for groups that look or behave alike.
+
+? Which attribute links a <label> to its input?
+= for (matching the input's id)
+- name
+- href
+- link
+: <label for="email"> focuses the input with id="email" when clicked, and screen readers announce them together.
+
+@topic css
+@difficulty easy
+
+? What does CSS control?
+= How HTML elements look and are laid out
+- What data the server stores
+- How the page is translated
+- Which scripts run first
+: CSS sets colours, fonts, spacing and layout. HTML gives structure; JavaScript adds behaviour.
+
+? Which selector targets every element with class="card"?
+= .card
+- #card
+- card
+- *card
+: A dot selects by class, # selects by id, and a bare name selects by tag.
+
+? In the CSS box model, what lies between the content and the border?
+= Padding
+- Margin
+- Outline
+- Gap
+: From inside out: content, padding, border, margin. Padding is inside the border; margin is outside.
+
+? Which property changes the text colour?
+= color
+- font-color
+- text-color
+- background
+: color sets the text colour; background-color sets the fill behind it.
+
+? What does display: flex do to a container?
+= Lays out its children in a row or column with flexible sizing
+- Hides the container
+- Makes the text bold
+- Turns the container into a table
+: Flexbox makes alignment easy: justify-content along the main axis, align-items across it.
+
+? What does "rem" mean as a CSS unit?
+= Relative to the root (<html>) font size
+- Relative to the parent element's width
+- A fixed number of pixels
+- Relative to the screen height
+: If the root font size is 16px, 2rem is 32px. em is relative to the element's own font size.
+
+? What does a media query like @media (max-width: 600px) do?
+= Applies the styles inside only when the screen is 600px wide or less
+- Loads a video
+- Makes images 600px wide
+- Blocks the page on small screens
+: Media queries make layouts responsive, for example switching to one column on phones.
+
+? Which rule wins when two rules set the same property on the same element with equal specificity?
+= The one that appears later in the CSS
+- The one that appears first
+- The shorter one
+- Neither: the browser picks randomly
+: With equal specificity, the last rule wins. That is the "cascade" in Cascading Style Sheets.
+
+? Which selector is more specific: #main or .content?
+= #main
+- .content
+- They are equal
+- It depends on the order in the file
+: ID selectors outrank class selectors, which outrank tag selectors, whatever their order.
+
+? What does position: absolute do?
+= Positions the element relative to its nearest positioned ancestor and takes it out of normal flow
+- Fixes it to the screen while scrolling
+- Makes it the same size as its parent
+- Centres it on the page
+: position: fixed is relative to the viewport. absolute uses the nearest ancestor with position other than static.
+
+? What does CSS Grid make easy?
+= Two-dimensional layouts of rows and columns
+- Animating text
+- Loading fonts
+- Writing selectors
+: grid-template-columns: repeat(3, 1fr) makes three equal columns. Flexbox is mainly one-dimensional.
+
+? What does box-sizing: border-box change?
+= width and height include padding and border
+- Adds a border to every box
+- Removes margins
+- Makes boxes square
+: With border-box, a 200px-wide box stays 200px when you add padding, which makes layouts easier to reason about.

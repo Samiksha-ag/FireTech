@@ -1,0 +1,399 @@
+# Chapters: Node.js and Express (28), Databases in apps (34), TypeScript and
+# testing (40), Auth and web security (50), Performance and caching (60),
+# DevOps and the cloud (70), Architecture (80), Real-time and scale (90).
+# Players this far get medium and hard rounds, so these are medium and hard.
+
+@topic node
+@difficulty medium
+
+? Why is Node.js good at handling many connections at once?
+= It uses non-blocking I/O on an event loop instead of one thread per connection
+- It runs every request on a separate CPU
+- It is compiled to machine code ahead of time
+- It caches every response automatically
+: While one request waits for the database, Node serves others. CPU-heavy work, however, blocks everyone.
+
+? What is process.env used for in Node.js?
+= Reading environment variables, such as secrets and configuration
+- Listing running processes
+- Changing the Node.js version
+- Storing user sessions
+: Keeping config like DATABASE_URL in the environment keeps secrets out of the code and the repository.
+
+? What does a function with the signature (err, data) => {} usually indicate in older Node.js APIs?
+= An error-first callback
+- A promise
+- A React component
+- A class constructor
+: Node's classic convention: the first argument is an error (or null), the rest are the results.
+
+? What does fs.readFileSync do differently from fs.promises.readFile?
+= It blocks the event loop until the file is read
+- It reads only the first line
+- It can read files on other computers
+- It is faster in every case
+: Sync calls are fine in a start-up script but stall every request when used in a busy server.
+
+@difficulty hard
+
+? Which kind of work should be moved to a worker thread or another service in a Node.js server?
+= Long CPU-heavy computation, such as image processing
+- Database queries
+- Reading files with promises
+- Sending HTTP responses
+: I/O is already non-blocking. A tight CPU loop on the main thread freezes every request until it finishes.
+
+@topic express
+@difficulty medium
+
+? What is middleware in Express?
+= A function that runs on a request before the final handler, with (req, res, next)
+- A database driver
+- A frontend framework
+- A type of HTTP status code
+: Middleware parses bodies, checks logins and logs requests. Calling next() passes control on.
+
+? How do you read the id in a route like app.get('/users/:id', ...)?
+= req.params.id
+- req.query.id
+- req.body.id
+- req.id
+: :id is a route parameter. ?page=2 would be in req.query, and a JSON body in req.body.
+
+? What happens if middleware neither sends a response nor calls next()?
+= The request hangs until it times out
+- Express sends a 200 automatically
+- Express skips to the next route
+- The server crashes
+: Every request must either be answered or passed on.
+
+@difficulty hard
+
+? Why does an Express error handler need four parameters, (err, req, res, next)?
+= Express recognises error-handling middleware by its four arguments
+- The fourth is the database connection
+- Three parameters are not allowed in JavaScript
+- It makes the handler run first
+: Calling next(err) skips normal middleware and jumps to the error handlers.
+
+@topic databases
+@difficulty medium
+
+? Why should database queries use parameters rather than building SQL with string concatenation?
+= To prevent SQL injection, because data never becomes part of the SQL code
+- Parameters make queries return more rows
+- String concatenation is not allowed in JavaScript
+- Parameters remove the need for indexes
+: db.query('SELECT * FROM users WHERE email = $1', [email]) keeps user input as data.
+
+? What is an ORM or ODM, such as Prisma or Mongoose?
+= A library that maps database rows or documents to objects in code
+- A database server
+- A backup tool
+- A query optimiser built into the database
+: It saves boilerplate and adds validation, but you still need to understand the queries it generates.
+
+? Why do apps use a connection pool to the database?
+= Opening a new connection for every query is slow, so connections are reused
+- To store passwords safely
+- To split the data across servers
+- To make the database read-only
+: A pool keeps a few connections open and lends them to requests as needed.
+
+? What is a database migration?
+= A versioned script that changes the database schema in a controlled way
+- Moving the database to a new country
+- A backup of the data
+- A slow query
+: Migrations run in order on every environment, so development, test and production schemas match.
+
+@difficulty hard
+
+? When does a document database like MongoDB fit better than a relational one?
+= When data is naturally nested and read together, with a flexible shape
+- When many tables must be joined in complex ways
+- When strict multi-row transactions are the main need
+- Never: relational is always better
+: A blog post with its comments embedded is read in one go. Highly relational data with many joins suits SQL.
+
+? An index on a field makes reads faster. What does it cost?
+= Extra storage and slower writes, since the index must be updated too
+- Nothing at all
+- Reads of other fields become slower
+- The data can no longer be updated
+: Index the fields you filter and sort by, not every field.
+
+@topic typescript
+@difficulty medium
+
+? What does TypeScript add to JavaScript?
+= Static types checked before the code runs
+- A faster runtime
+- A new browser
+- Automatic database access
+: TypeScript catches mistakes like passing a string where a number is expected, then compiles to plain JavaScript.
+
+? What does the type string | null mean?
+= The value is either a string or null
+- The value is a string that can't be null
+- The value is both a string and null
+- The value is an array of strings
+: Union types make "this might be missing" explicit, and the compiler makes you check before use.
+
+@difficulty hard
+
+? Does TypeScript check types while the program is running?
+= No: types are erased at compile time, so data from outside still needs runtime validation
+- Yes, every assignment is checked at run time
+- Only in the browser
+- Only for numbers
+: An API response typed as User could be anything. Libraries such as zod validate data at run time.
+
+? What does the any type do?
+= Turns off type checking for that value
+- Means the value can be any number
+- Forces a runtime check
+- Makes the value read-only
+: any spreads silently. unknown is the safe alternative: you must narrow it before using it.
+
+? What is a generic, as in function first<T>(items: T[]): T?
+= A type parameter, so the function keeps the caller's type
+- A function that works only with strings
+- A type that can never be null
+- A default export
+: first([1, 2]) returns number and first(['a']) returns string, with one implementation.
+
+@topic testing
+@difficulty medium
+
+? What is a unit test?
+= A test of one small piece of code, such as a function, in isolation
+- A test of the whole app through the browser
+- A test run only by users
+- A test of the server's hardware
+: Unit tests are fast and pinpoint failures. Integration and end-to-end tests check how pieces work together.
+
+? Why are automated tests run on every push in many teams?
+= To catch regressions before the change is merged
+- To make the code run faster
+- To format the code
+- To deploy the app to users
+: Continuous integration runs the test suite on every change, so broken code is noticed early.
+
+@difficulty hard
+
+? What is a mock in testing?
+= A stand-in for a real dependency, such as a fake API, that the test controls
+- A test that always passes
+- A copy of the production database
+- A user who tests the app
+: Mocks make tests fast and predictable, but too many can hide real integration problems.
+
+? What does test-driven development (TDD) mean?
+= Write a failing test first, then the code to pass it, then refactor
+- Test only after the app is deployed
+- Let users find the bugs
+- Write tests in a different language from the code
+: Red, green, refactor. The tests then document and protect the behaviour.
+
+? Why can 100% code coverage still miss bugs?
+= Coverage shows lines ran, not that the results were checked for every case
+- Coverage tools are always wrong
+- 100% coverage is impossible
+- Tests slow the code down
+: A test that runs a function without asserting the right output still counts as coverage.
+
+@topic auth
+@difficulty hard
+
+? What is a JWT?
+= A signed token carrying claims, such as the user id, that the server can verify
+- An encrypted password file
+- A kind of session cookie that can't expire
+- A JavaScript testing tool
+: Anyone can read a JWT's payload (it's only base64), so never put secrets in it. The signature stops tampering.
+
+? Why are access tokens often short-lived, with a separate refresh token?
+= A stolen access token is only useful for a few minutes
+- Short tokens are smaller
+- Servers can't store long tokens
+- Browsers delete tokens after 15 minutes
+: The refresh token, kept in an HttpOnly cookie, gets new access tokens and can be revoked.
+
+? What is OAuth used for?
+= Letting users grant an app limited access via another provider, as in "Sign in with Google"
+- Encrypting passwords
+- Blocking spam emails
+- Compressing tokens
+: The app never sees the user's Google password; it gets a token with only the scopes the user approved.
+
+? Why must password hashing use a slow algorithm like bcrypt, scrypt or Argon2?
+= Slowness makes guessing billions of passwords from a leaked database impractical
+- Slow hashes are shorter
+- Fast hashes can't be stored in a database
+- It makes logins safer from typos
+: SHA-256 is designed to be fast, which helps attackers. Password hashes are designed to be expensive.
+
+@topic web-security
+@difficulty hard
+
+? Which header tells browsers to use only HTTPS for a site from now on?
+= Strict-Transport-Security
+- Content-Type
+- Access-Control-Allow-Origin
+- X-Powered-By
+: HSTS stops downgrade attacks to plain HTTP after the first visit.
+
+? What does a Content Security Policy (CSP) help prevent?
+= XSS, by limiting which scripts and resources the page may load
+- SQL injection
+- Slow page loads
+- Weak passwords
+: A strict CSP blocks inline scripts and unknown domains, so injected script tags don't run.
+
+? What does the SameSite cookie attribute protect against?
+= CSRF, by not sending the cookie on requests started from other sites
+- XSS
+- Brute-force logins
+- DNS spoofing
+: SameSite=Lax or Strict stops another site's form from riding on your session cookie.
+
+? Why should error responses in production not include stack traces?
+= They reveal internal paths, libraries and logic that help attackers
+- Stack traces make responses too slow
+- Browsers can't display them
+- They contain the user's password
+: Log the details on the server and return a short, generic message to the client.
+
+@topic performance
+@difficulty hard
+
+? What does lazy loading a route or component in a web app do?
+= Downloads its code only when it is first needed
+- Delays every request by a fixed time
+- Loads all code at once, but later
+- Makes images lower quality
+: Smaller initial bundles mean a faster first page; dynamic import() creates a separate chunk.
+
+? What is debouncing an input handler?
+= Waiting until the user stops typing for a moment before running the handler
+- Running the handler twice for safety
+- Blocking the input
+- Running the handler before every keystroke
+: A search box that calls the API 300 ms after the last keystroke avoids a request per letter.
+
+? What does Largest Contentful Paint (LCP) measure?
+= How long until the biggest visible element of the page has rendered
+- The size of the largest image file
+- The number of DOM elements
+- The time to download all JavaScript
+: It is one of Google's Core Web Vitals; under 2.5 s is considered good.
+
+@topic caching
+@difficulty hard
+
+? What does Cache-Control: max-age=3600 tell a browser?
+= It may reuse the response for an hour without asking the server again
+- The server will crash after an hour
+- The response must never be cached
+- The file is 3600 bytes
+: For files that never change (with a hash in the name), a long max-age plus immutable makes repeat visits instant.
+
+? What is cache invalidation?
+= Removing or updating cached data when the original changes
+- Encrypting the cache
+- Making the cache larger
+- Turning the cache on
+: It's famously hard: serve stale data too long and users see wrong values; invalidate too eagerly and the cache does nothing.
+
+? Why might an app put Redis in front of its database?
+= To serve frequently read data from memory, cutting database load and latency
+- Redis replaces the need for any database
+- Redis makes writes permanent
+- Redis encrypts the database
+: Typical uses: session data, leaderboards, rate-limit counters and cached query results.
+
+@topic ci-cd
+@difficulty hard
+
+? What is continuous deployment?
+= Every change that passes the automated pipeline is released to production automatically
+- Deploying by copying files manually
+- Deploying once a year
+- Running the app on many servers
+: It needs good tests and easy rollback, because there is no manual gate.
+
+? What is a blue-green deployment?
+= Running the new version beside the old one and switching traffic over once it is healthy
+- Deploying only on weekdays
+- Colour-coding log messages
+- Deploying to two different clouds at random
+: If the new (green) version misbehaves, traffic switches straight back to blue.
+
+@topic cloud
+@difficulty hard
+
+? What does "serverless" mean for a function like AWS Lambda?
+= You deploy code; the provider runs and scales it per request, and you don't manage servers
+- The code runs without any computers
+- It only runs in the browser
+- It never costs money
+: Servers still exist, but provisioning and scaling are the provider's job. Cold starts and time limits are the trade-off.
+
+? Why is object storage, such as S3, used for user uploads instead of the app server's disk?
+= It is durable, scales independently, and survives the app server being replaced
+- It is faster than RAM
+- It can run JavaScript
+- It is required by HTTP
+: App servers should be disposable. Files on their local disk disappear when they're replaced or scaled out.
+
+@topic web-architecture
+@difficulty hard
+
+? What is a monolith, compared with microservices?
+= One deployable app containing all features, rather than many small services
+- A database with one table
+- A frontend without a backend
+- A server with one CPU
+: Monoliths are simpler to build and deploy. Microservices help large teams scale separately, at the cost of network complexity.
+
+? Why is a stateless API server easier to scale?
+= Any instance can handle any request, so you just add more instances behind a load balancer
+- It uses less memory per request
+- It doesn't need a database
+- It can't crash
+: Keep sessions in tokens or a shared store like Redis, not in one server's memory.
+
+@topic realtime
+@difficulty hard
+
+? Why do multiplayer games and chat apps use WebSockets instead of plain HTTP requests?
+= The connection stays open, so the server can push updates instantly in both directions
+- WebSockets are encrypted and HTTP never is
+- WebSockets don't need a server
+- HTTP can't carry JSON
+: Polling with HTTP wastes requests and adds delay. A WebSocket sends small messages either way as soon as something happens.
+
+? With several WebSocket servers behind a load balancer, why is a shared pub/sub (like Redis) often needed?
+= Players connected to different servers must still receive each other's events
+- WebSockets can't send JSON otherwise
+- Load balancers block WebSockets
+- To encrypt the messages
+: A message published on one server is relayed to the others, which forward it to their own connected clients.
+
+@topic scaling
+@difficulty hard
+
+? What does a read replica do?
+= Serves read queries from a copy of the database, taking load off the primary
+- Accepts all writes instead of the primary
+- Backs up the database once a day
+- Encrypts the database
+: Replicas may lag slightly behind, so reads that must see the latest write go to the primary.
+
+? What is rate limiting?
+= Capping how many requests a client can make in a time window
+- Limiting the size of the database
+- Slowing down every request on purpose
+- Limiting the number of servers
+: It protects a service from abuse and overload, answering extra requests with 429.

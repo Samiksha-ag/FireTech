@@ -64,10 +64,12 @@ async function main() {
   }
 
   const rand = makeRand(seed);
-  // One group per arena and language, so every language gets `per` questions per difficulty.
+  // One group per arena and language, so every language gets `per` questions per
+  // difficulty. A later template set (`set`) forms its own group at the end, so
+  // adding it never changes what earlier groups draw from the seeded stream.
   const groups = new Map();
   for (const t of TEMPLATES) {
-    const key = `${t.arena}/${t.language ?? 'any'}`;
+    const key = `${t.arena}/${t.language ?? 'any'}${t.set ? `#${t.set}` : ''}`;
     groups.set(key, [...(groups.get(key) ?? []), t]);
   }
 
