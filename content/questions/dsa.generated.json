@@ -38898,5 +38898,7587 @@
   ],
   "correctOptionId": "b",
   "explanation": "A lambda looks up i when it is called, not when it is made. By then the loop has finished with i = 4, so every function returns 20. Write lambda i=i: … to capture the current value."
+ },
+ {
+  "id": "gen-js2-array-methods-143fc826",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [6, 9, 2];\na.shift();\na.unshift(23);\na.push(15);\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 15, 6, 9, 23 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 15, 2, 9, 23 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 23, 9, 2 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 23, 9, 2, 15 ]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "push and pop work at the end; unshift and shift work at the front; splice(i, 1) removes the item at index i. Step by step the array ends as [ 23, 9, 2, 15 ]. (const stops reassigning a, not changing its contents.)"
+ },
+ {
+  "id": "gen-js2-negative-index-a5852131",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [48, 35, 29, 46, 5, 31];\nconsole.log(a[-3]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "null"
+   },
+   {
+    "id": "b",
+    "text": "46"
+   },
+   {
+    "id": "c",
+    "text": "undefined"
+   },
+   {
+    "id": "d",
+    "text": "RangeError"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Square brackets don't count from the end in JavaScript. a[-3] looks for a property named \"-3\", which doesn't exist, so it is undefined. Use a.at(-3) instead."
+ },
+ {
+  "id": "gen-js2-string-methods-2c1febd9",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = 'balloon';\nconsole.log(s.slice(-4), s.substring(-4));",
+  "options": [
+   {
+    "id": "a",
+    "text": "ball balloon"
+   },
+   {
+    "id": "b",
+    "text": "loon loon"
+   },
+   {
+    "id": "c",
+    "text": "loon ball"
+   },
+   {
+    "id": "d",
+    "text": "loon balloon"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "slice(-4) counts from the end and gives \"loon\". substring treats negative numbers as 0, so substring(-4) is the whole string."
+ },
+ {
+  "id": "gen-js2-map-ops-34f34122",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const m = new Map([['e', 9], ['f', 1], ['d', 1]]);\nm.set('d', 6);\nm.set('e', 7);\nconsole.log(m.size, m.get('d') ?? 0);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 6"
+   },
+   {
+    "id": "b",
+    "text": "3 0"
+   },
+   {
+    "id": "c",
+    "text": "3 6"
+   },
+   {
+    "id": "d",
+    "text": "2 6"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "set on an existing key replaces its value, so the size only grows for new keys; delete removes one. That leaves 3. m.get('d') is 6."
+ },
+ {
+  "id": "gen-js2-while-loop-2ab35d1c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let n = 31459;\nlet total = 0;\nwhile (n > 0) {\n  total += n % 10;\n  n = Math.floor(n / 10);\n}\nconsole.log(total);",
+  "options": [
+   {
+    "id": "a",
+    "text": "22"
+   },
+   {
+    "id": "b",
+    "text": "25"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "13"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "n % 10 is the last digit and Math.floor(n / 10) drops it: 3 + 1 + 4 + 5 + 9 = 22."
+ },
+ {
+  "id": "gen-js2-number-ops-03d125e1",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(-40 % 7);",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "-5"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "-2"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "% in JavaScript is a remainder that keeps the sign of the dividend: -40 % 7 = -5. Python's % follows the divisor and would give 2. For a non-negative index, use ((x % n) + n) % n."
+ },
+ {
+  "id": "gen-js2-for-in-of-3592b685",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [7, 8, 6, 2];\nlet t = 0;\nfor (const i in a) {\n  t += i;\n}\nconsole.log(t);",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "00123"
+   },
+   {
+    "id": "c",
+    "text": "23"
+   },
+   {
+    "id": "d",
+    "text": "0123"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The keys from for...in are strings. 0 + \"0\" is the string \"00\", and every later += appends, so t ends as \"00123\" instead of the number 6."
+ },
+ {
+  "id": "gen-js2-map-filter-6439db19",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [5, 8, 3, 2, 9, 4];\nconsole.log(a.findIndex((x) => x > 8), a.find((x) => x > 8));",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 9"
+   },
+   {
+    "id": "b",
+    "text": "5 9"
+   },
+   {
+    "id": "c",
+    "text": "9 4"
+   },
+   {
+    "id": "d",
+    "text": "4 8"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "findIndex returns the index of the first match and find returns the value itself: the first value above 8 is 9, at index 4."
+ },
+ {
+  "id": "gen-js2-destructure-swap-5f9fbcb1",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let a = 0;\nlet b = 2;\nfor (let i = 0; i < 4; i++) {\n  [a, b] = [b, a + b];\n}\nconsole.log(a, b);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 6"
+   },
+   {
+    "id": "b",
+    "text": "10 16"
+   },
+   {
+    "id": "c",
+    "text": "16 32"
+   },
+   {
+    "id": "d",
+    "text": "6 10"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The array on the right, [b, a + b], is built from the old values before anything is assigned, so this swaps in one step. After 4 rounds a, b = 6, 10. Two separate lines (a = b; b = a + b) would give 16 32."
+ },
+ {
+  "id": "gen-js2-sort-traps-e4cfac58",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [9, 50, 13, 27, 17, 2];\na.sort((x, y) => y - x);\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 2, 9, 13, 17, 27, 50 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 50, 27, 17, 13, 9, 2 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 13, 17, 2, 27, 50, 9 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 9, 50, 13, 27, 17, 2 ]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The comparator returns a positive number when y should come first, so (x, y) => y - x sorts from largest to smallest: [ 50, 27, 17, 13, 9, 2 ]."
+ },
+ {
+  "id": "gen-js2-reduce-2c81df68",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [20, 10, 6, 17];\nconsole.log(a.reduce((m, x) => Math.max(m, x)));",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "20"
+   },
+   {
+    "id": "c",
+    "text": "53"
+   },
+   {
+    "id": "d",
+    "text": "17"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "With no initial value, reduce starts with the first element and keeps the larger of m and x each step, ending at the maximum, 20."
+ },
+ {
+  "id": "gen-js2-array-methods-35096b31",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [25, 21, 29];\na.splice(2, 1);\na.splice(1, 1);\na.unshift(2);\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 25, 21, 29 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 25 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 2, 25 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 25, 2 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "push and pop work at the end; unshift and shift work at the front; splice(i, 1) removes the item at index i. Step by step the array ends as [ 2, 25 ]. (const stops reassigning a, not changing its contents.)"
+ },
+ {
+  "id": "gen-js2-string-methods-1f79d795",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(String(506).padStart(6, '0'));",
+  "options": [
+   {
+    "id": "a",
+    "text": "000506"
+   },
+   {
+    "id": "b",
+    "text": "506000"
+   },
+   {
+    "id": "c",
+    "text": "000000506"
+   },
+   {
+    "id": "d",
+    "text": "506"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "padStart(6, '0') adds zeros on the left until the string is 6 characters long: 000506. A string that is already long enough is left alone."
+ },
+ {
+  "id": "gen-js2-map-ops-7103827f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const m = new Map([['c', 6], ['a', 6], ['f', 8]]);\nm.delete('c');\nm.delete('a');\nconsole.log(m.size, m.get('c') ?? 0);",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 0"
+   },
+   {
+    "id": "b",
+    "text": "0 0"
+   },
+   {
+    "id": "c",
+    "text": "2 0"
+   },
+   {
+    "id": "d",
+    "text": "1 undefined"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "set on an existing key replaces its value, so the size only grows for new keys; delete removes one. That leaves 1. m.get('c') is undefined because the key is missing, and ?? 0 turns that into 0."
+ },
+ {
+  "id": "gen-js2-set-ops-4cc75874",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [6, 1, 2, 4, 4, 9];\nconsole.log([...new Set(a)]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 9, 4, 2, 1, 6 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 6, 1, 2, 4, 9 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 1, 2, 4, 6, 9 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 6, 1, 2, 4, 4, 9 ]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A Set keeps each value once, in the order it was first added, so spreading it back into an array removes duplicates without sorting: [ 6, 1, 2, 4, 9 ]."
+ },
+ {
+  "id": "gen-js2-while-loop-93603f4f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let n = 10;\nlet steps = 0;\nwhile (n !== 1) {\n  n = n % 2 === 0 ? n / 2 : 3 * n + 1;\n  steps++;\n}\nconsole.log(steps);",
+  "options": [
+   {
+    "id": "a",
+    "text": "7"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Halve even numbers and send odd n to 3n + 1, counting steps until n reaches 1. Starting from 10 that takes 6 steps."
+ },
+ {
+  "id": "gen-js2-number-ops-c5fec019",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(34 / 8);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4.25"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "JavaScript has one number type, so / always divides exactly: 34 / 8 = 4.25. A whole result prints without \".0\". Use Math.floor or Math.trunc for integer division."
+ },
+ {
+  "id": "gen-js2-for-in-of-e1f7a9db",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [4, 6, 2, 5, 9];\nlet s = '';\nfor (const i in a) {\n  s += i;\n}\nconsole.log(s);",
+  "options": [
+   {
+    "id": "a",
+    "text": "26"
+   },
+   {
+    "id": "b",
+    "text": "01234"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "46259"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "for...in loops over the keys of an object, and an array's keys are its indices as strings: \"0\", \"1\", \"2\", \"3\", \"4\". Use for...of for the values."
+ },
+ {
+  "id": "gen-js2-map-filter-142ae3ed",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [10, 7, 5, 11, 9, 12];\nconsole.log(a.map((x) => x * 2).filter((x) => x > 11));",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 20, 14, 10, 22, 18, 24 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 12 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 24 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 20, 14, 22, 18, 24 ]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "map doubles every value first, then filter keeps the doubled values above 11: [ 20, 14, 22, 18, 24 ]. Swapping the order would filter the original values instead."
+ },
+ {
+  "id": "gen-js2-destructure-swap-4433e16b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let a = 3;\nlet b = 2;\nfor (let i = 0; i < 4; i++) {\n  [a, b] = [b, a + b];\n}\nconsole.log(a, b);",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 12"
+   },
+   {
+    "id": "b",
+    "text": "19 31"
+   },
+   {
+    "id": "c",
+    "text": "16 32"
+   },
+   {
+    "id": "d",
+    "text": "12 19"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The array on the right, [b, a + b], is built from the old values before anything is assigned, so this swaps in one step. After 4 rounds a, b = 12, 19. Two separate lines (a = b; b = a + b) would give 16 32."
+ },
+ {
+  "id": "gen-js2-sort-traps-ba1c71ea",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [100, 10, 2, 3];\na.sort();\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 10, 100, 2, 3 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 2, 3, 10, 100 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 100, 10, 2, 3 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 100, 10, 3, 2 ]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "With no comparator, sort() converts the values to strings and compares them character by character, so \"100\" comes before \"9\": [ 10, 100, 2, 3 ]. Pass (x, y) => x - y to sort numbers."
+ },
+ {
+  "id": "gen-js2-reduce-192f4541",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [18, 16, 19, 4];\nconsole.log(a.reduce((m, x) => Math.max(m, x)));",
+  "options": [
+   {
+    "id": "a",
+    "text": "57"
+   },
+   {
+    "id": "b",
+    "text": "19"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "18"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "With no initial value, reduce starts with the first element and keeps the larger of m and x each step, ending at the maximum, 19."
+ },
+ {
+  "id": "gen-js2-array-methods-ab84b763",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [6, 20, 2];\na.splice(1, 1);\na.push(7);\na.shift();\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 6, 2, 7 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 2, 7 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 7, 6 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 7, 2 ]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "push and pop work at the end; unshift and shift work at the front; splice(i, 1) removes the item at index i. Step by step the array ends as [ 2, 7 ]. (const stops reassigning a, not changing its contents.)"
+ },
+ {
+  "id": "gen-js2-negative-index-95f5f461",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [38, 35, 1, 3, 6, 47];\nconsole.log(a.at(-2));",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "undefined"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "at() accepts negative indices that count from the end: a.at(-2) is a[a.length − 2] = 6."
+ },
+ {
+  "id": "gen-js2-string-methods-a92e0da4",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = 'success';\nconsole.log(s.slice(-2), s.substring(-2));",
+  "options": [
+   {
+    "id": "a",
+    "text": "ss success"
+   },
+   {
+    "id": "b",
+    "text": "su success"
+   },
+   {
+    "id": "c",
+    "text": "ss su"
+   },
+   {
+    "id": "d",
+    "text": "ss ss"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "slice(-2) counts from the end and gives \"ss\". substring treats negative numbers as 0, so substring(-2) is the whole string."
+ },
+ {
+  "id": "gen-js2-map-ops-db7df954",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const m = new Map([['c', 1], ['a', 8], ['d', 2]]);\nm.delete('d');\nm.set('e', 2);\nconsole.log(m.size, m.get('f') ?? 0);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 0"
+   },
+   {
+    "id": "b",
+    "text": "3 undefined"
+   },
+   {
+    "id": "c",
+    "text": "4 0"
+   },
+   {
+    "id": "d",
+    "text": "3 0"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "set on an existing key replaces its value, so the size only grows for new keys; delete removes one. That leaves 3. m.get('f') is undefined because the key is missing, and ?? 0 turns that into 0."
+ },
+ {
+  "id": "gen-js2-set-ops-5cfabfb2",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [6, 4, 6, 5, 6, 5];\nconsole.log([...new Set(a)]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 5, 4, 6 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 4, 5, 6 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 6, 4, 6, 5, 6, 5 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 6, 4, 5 ]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A Set keeps each value once, in the order it was first added, so spreading it back into an array removes duplicates without sorting: [ 6, 4, 5 ]."
+ },
+ {
+  "id": "gen-js2-while-loop-5ccbb7ba",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let n = 257;\nlet count = 0;\nwhile (n > 0) {\n  n = Math.floor(n / 2);\n  count++;\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "128"
+   },
+   {
+    "id": "b",
+    "text": "10"
+   },
+   {
+    "id": "c",
+    "text": "9"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Halving 257 until it reaches 0 takes 9 steps, one per bit of 257 (100000001). Without Math.floor, n / 2 would never reach exactly 0 and the loop would run about a thousand times."
+ },
+ {
+  "id": "gen-js2-number-ops-8c35305a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(-33 % 5);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "-3"
+   },
+   {
+    "id": "c",
+    "text": "-2"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "% in JavaScript is a remainder that keeps the sign of the dividend: -33 % 5 = -3. Python's % follows the divisor and would give 2. For a non-negative index, use ((x % n) + n) % n."
+ },
+ {
+  "id": "gen-js2-for-in-of-45a165aa",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [3, 5, 1, 4, 7];\nlet t = 0;\nfor (const i in a) {\n  t += i;\n}\nconsole.log(t);",
+  "options": [
+   {
+    "id": "a",
+    "text": "20"
+   },
+   {
+    "id": "b",
+    "text": "001234"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "01234"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The keys from for...in are strings. 0 + \"0\" is the string \"00\", and every later += appends, so t ends as \"001234\" instead of the number 10."
+ },
+ {
+  "id": "gen-js2-map-filter-44d13df6",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [6, 7, 3, 11, 9, 8];\nconsole.log(a.findIndex((x) => x > 8), a.find((x) => x > 8));",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 11"
+   },
+   {
+    "id": "b",
+    "text": "4 11"
+   },
+   {
+    "id": "c",
+    "text": "4 9"
+   },
+   {
+    "id": "d",
+    "text": "11 3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "findIndex returns the index of the first match and find returns the value itself: the first value above 8 is 11, at index 3."
+ },
+ {
+  "id": "gen-js2-destructure-swap-f0614bb5",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let a = 3;\nlet b = 4;\nfor (let i = 0; i < 4; i++) {\n  [a, b] = [b, a + b];\n}\nconsole.log(a, b);",
+  "options": [
+   {
+    "id": "a",
+    "text": "18 29"
+   },
+   {
+    "id": "b",
+    "text": "32 64"
+   },
+   {
+    "id": "c",
+    "text": "11 18"
+   },
+   {
+    "id": "d",
+    "text": "29 47"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The array on the right, [b, a + b], is built from the old values before anything is assigned, so this swaps in one step. After 4 rounds a, b = 18, 29. Two separate lines (a = b; b = a + b) would give 32 64."
+ },
+ {
+  "id": "gen-js2-sort-traps-4a0be6f0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [23, 50, 40, 21];\na.sort((x, y) => y - x);\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 21, 23, 40, 50 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 21, 40, 50, 23 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 23, 50, 40, 21 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 50, 40, 23, 21 ]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The comparator returns a positive number when y should come first, so (x, y) => y - x sorts from largest to smallest: [ 50, 40, 23, 21 ]."
+ },
+ {
+  "id": "gen-js2-reduce-98a48597",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [17, 4, 5, 14, 8];\nconsole.log(a.reduce((m, x) => Math.max(m, x)));",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "48"
+   },
+   {
+    "id": "c",
+    "text": "17"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "With no initial value, reduce starts with the first element and keeps the larger of m and x each step, ending at the maximum, 17."
+ },
+ {
+  "id": "gen-js2-array-methods-9bf979bc",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [24, 21, 16];\na.shift();\na.push(10);\na.unshift(11);\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 10, 16, 21, 11 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 11, 21, 16, 10 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 10, 24, 21, 11 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 21, 16, 10 ]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "push and pop work at the end; unshift and shift work at the front; splice(i, 1) removes the item at index i. Step by step the array ends as [ 11, 21, 16, 10 ]. (const stops reassigning a, not changing its contents.)"
+ },
+ {
+  "id": "gen-js2-string-methods-619e4c37",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = 'parallel';\nconsole.log(s.split('').reverse().join(''));",
+  "options": [
+   {
+    "id": "a",
+    "text": "ellarapl"
+   },
+   {
+    "id": "b",
+    "text": "parallel"
+   },
+   {
+    "id": "c",
+    "text": "aaelllpr"
+   },
+   {
+    "id": "d",
+    "text": "lellarap"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Strings have no reverse(), so split('') makes an array of characters, reverse() flips it, and join('') glues it back: lellarap."
+ },
+ {
+  "id": "gen-js2-map-ops-36b19c4d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const m = new Map([['a', 5], ['b', 7], ['c', 5]]);\nm.delete('c');\nm.set('e', 9);\nconsole.log(m.size, m.get('a') ?? 0);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 5"
+   },
+   {
+    "id": "b",
+    "text": "3 5"
+   },
+   {
+    "id": "c",
+    "text": "2 5"
+   },
+   {
+    "id": "d",
+    "text": "3 0"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "set on an existing key replaces its value, so the size only grows for new keys; delete removes one. That leaves 3. m.get('a') is 5."
+ },
+ {
+  "id": "gen-js2-set-ops-a3e7cb2a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [4, 3, 4, 4, 7, 1];\nconst s = new Set(a);\nconsole.log(a.length, s.size);",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 6"
+   },
+   {
+    "id": "b",
+    "text": "4 6"
+   },
+   {
+    "id": "c",
+    "text": "6 4"
+   },
+   {
+    "id": "d",
+    "text": "6 5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Arrays have length and Sets have size. The 2 repeated value(s) are stored once in the Set, so its size is 4."
+ },
+ {
+  "id": "gen-js2-while-loop-ad956c35",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let n = 255;\nlet count = 0;\nwhile (n > 0) {\n  n = Math.floor(n / 2);\n  count++;\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "7"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "127"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Halving 255 until it reaches 0 takes 8 steps, one per bit of 255 (11111111). Without Math.floor, n / 2 would never reach exactly 0 and the loop would run about a thousand times."
+ },
+ {
+  "id": "gen-js2-number-ops-8d2efd61",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(15 / 4);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3.75"
+   },
+   {
+    "id": "b",
+    "text": "4.75"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "JavaScript has one number type, so / always divides exactly: 15 / 4 = 3.75. A whole result prints without \".0\". Use Math.floor or Math.trunc for integer division."
+ },
+ {
+  "id": "gen-js2-for-in-of-5aba9362",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [7, 8, 4, 9, 1];\nlet t = 0;\nfor (const i in a) {\n  t += i;\n}\nconsole.log(t);",
+  "options": [
+   {
+    "id": "a",
+    "text": "001234"
+   },
+   {
+    "id": "b",
+    "text": "29"
+   },
+   {
+    "id": "c",
+    "text": "01234"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The keys from for...in are strings. 0 + \"0\" is the string \"00\", and every later += appends, so t ends as \"001234\" instead of the number 10."
+ },
+ {
+  "id": "gen-js2-map-filter-3e86c2e0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [7, 2, 12, 1, 3, 6];\nconsole.log(a.findIndex((x) => x > 7), a.find((x) => x > 7));",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 7"
+   },
+   {
+    "id": "b",
+    "text": "12 2"
+   },
+   {
+    "id": "c",
+    "text": "3 12"
+   },
+   {
+    "id": "d",
+    "text": "2 12"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "findIndex returns the index of the first match and find returns the value itself: the first value above 7 is 12, at index 2."
+ },
+ {
+  "id": "gen-js2-destructure-swap-84f62de4",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let a = 3;\nlet b = 1;\nfor (let i = 0; i < 5; i++) {\n  [a, b] = [b, a + b];\n}\nconsole.log(a, b);",
+  "options": [
+   {
+    "id": "a",
+    "text": "16 32"
+   },
+   {
+    "id": "b",
+    "text": "9 14"
+   },
+   {
+    "id": "c",
+    "text": "14 23"
+   },
+   {
+    "id": "d",
+    "text": "23 37"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The array on the right, [b, a + b], is built from the old values before anything is assigned, so this swaps in one step. After 5 rounds a, b = 14, 23. Two separate lines (a = b; b = a + b) would give 16 32."
+ },
+ {
+  "id": "gen-js2-sort-traps-26650cb4",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [46, 19, 40, 32, 17];\na.sort((x, y) => y - x);\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 17, 19, 32, 40, 46 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 46, 40, 32, 19, 17 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 46, 19, 40, 32, 17 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 17, 32, 40, 19, 46 ]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The comparator returns a positive number when y should come first, so (x, y) => y - x sorts from largest to smallest: [ 46, 40, 32, 19, 17 ]."
+ },
+ {
+  "id": "gen-js2-reduce-017c8006",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [17, 4, 6, 14, 18, 9];\nconsole.log(a.reduce((m, x) => Math.max(m, x)));",
+  "options": [
+   {
+    "id": "a",
+    "text": "17"
+   },
+   {
+    "id": "b",
+    "text": "18"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "9"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "With no initial value, reduce starts with the first element and keeps the larger of m and x each step, ending at the maximum, 18."
+ },
+ {
+  "id": "gen-js2-array-methods-d6a60d69",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [14, 5, 27];\na.shift();\na.shift();\na.unshift(20);\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 14, 20 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 27, 20 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 27 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 20, 27 ]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "push and pop work at the end; unshift and shift work at the front; splice(i, 1) removes the item at index i. Step by step the array ends as [ 20, 27 ]. (const stops reassigning a, not changing its contents.)"
+ },
+ {
+  "id": "gen-js2-negative-index-d50cf077",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [11, 1, 41, 30, 2, 33];\nconsole.log(a.slice(-2));",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 11, 1, 41, 30 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 30, 2, 33 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 2, 33 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 41, 30, 2, 33 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "slice(-2) starts 2 from the end and runs to the end: [ 2, 33 ]."
+ },
+ {
+  "id": "gen-js2-string-methods-0fbaa922",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = 'coffee';\nconsole.log(s.slice(-4), s.substring(-4));",
+  "options": [
+   {
+    "id": "a",
+    "text": "coff coffee"
+   },
+   {
+    "id": "b",
+    "text": "ffee coffee"
+   },
+   {
+    "id": "c",
+    "text": "ffee coff"
+   },
+   {
+    "id": "d",
+    "text": "ffee ffee"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "slice(-4) counts from the end and gives \"ffee\". substring treats negative numbers as 0, so substring(-4) is the whole string."
+ },
+ {
+  "id": "gen-js2-map-ops-e478b338",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const m = new Map([['c', 7], ['e', 9], ['b', 3]]);\nm.set('e', 7);\nm.delete('b');\nconsole.log(m.size, m.get('b') ?? 0);",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 0"
+   },
+   {
+    "id": "b",
+    "text": "2 0"
+   },
+   {
+    "id": "c",
+    "text": "3 0"
+   },
+   {
+    "id": "d",
+    "text": "2 undefined"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "set on an existing key replaces its value, so the size only grows for new keys; delete removes one. That leaves 2. m.get('b') is undefined because the key is missing, and ?? 0 turns that into 0."
+ },
+ {
+  "id": "gen-js2-while-loop-65b221d8",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let n = 276;\nlet count = 0;\nwhile (n > 0) {\n  n = Math.floor(n / 2);\n  count++;\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "9"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "138"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Halving 276 until it reaches 0 takes 9 steps, one per bit of 276 (100010100). Without Math.floor, n / 2 would never reach exactly 0 and the loop would run about a thousand times."
+ },
+ {
+  "id": "gen-js2-number-ops-1506cdcb",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(5 / 2);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "2.5"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "1"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "JavaScript has one number type, so / always divides exactly: 5 / 2 = 2.5. A whole result prints without \".0\". Use Math.floor or Math.trunc for integer division."
+ },
+ {
+  "id": "gen-js2-for-in-of-b446310b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [6, 9, 4, 2, 3];\nlet s = '';\nfor (const i in a) {\n  s += i;\n}\nconsole.log(s);",
+  "options": [
+   {
+    "id": "a",
+    "text": "24"
+   },
+   {
+    "id": "b",
+    "text": "01234"
+   },
+   {
+    "id": "c",
+    "text": "69423"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "for...in loops over the keys of an object, and an array's keys are its indices as strings: \"0\", \"1\", \"2\", \"3\", \"4\". Use for...of for the values."
+ },
+ {
+  "id": "gen-js2-map-filter-837e4b7b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [3, 1, 9, 12, 6, 4];\nconsole.log(a.findIndex((x) => x > 3), a.find((x) => x > 3));",
+  "options": [
+   {
+    "id": "a",
+    "text": "9 2"
+   },
+   {
+    "id": "b",
+    "text": "5 4"
+   },
+   {
+    "id": "c",
+    "text": "2 9"
+   },
+   {
+    "id": "d",
+    "text": "3 9"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "findIndex returns the index of the first match and find returns the value itself: the first value above 3 is 9, at index 2."
+ },
+ {
+  "id": "gen-js2-destructure-swap-b8f725ee",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let a = 2;\nlet b = 3;\nfor (let i = 0; i < 5; i++) {\n  [a, b] = [b, a + b];\n}\nconsole.log(a, b);",
+  "options": [
+   {
+    "id": "a",
+    "text": "21 34"
+   },
+   {
+    "id": "b",
+    "text": "48 96"
+   },
+   {
+    "id": "c",
+    "text": "34 55"
+   },
+   {
+    "id": "d",
+    "text": "13 21"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The array on the right, [b, a + b], is built from the old values before anything is assigned, so this swaps in one step. After 5 rounds a, b = 21, 34. Two separate lines (a = b; b = a + b) would give 48 96."
+ },
+ {
+  "id": "gen-js2-sort-traps-7ef69ae4",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [21, 12, 100, 25, 10];\na.sort();\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 21, 12, 100, 25, 10 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 100, 25, 21, 12, 10 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 10, 12, 21, 25, 100 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 10, 100, 12, 21, 25 ]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "With no comparator, sort() converts the values to strings and compares them character by character, so \"100\" comes before \"9\": [ 10, 100, 12, 21, 25 ]. Pass (x, y) => x - y to sort numbers."
+ },
+ {
+  "id": "gen-js2-reduce-1f91e490",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [6, 8, 17, 15, 16];\nconsole.log(a.reduce((m, x) => Math.max(m, x)));",
+  "options": [
+   {
+    "id": "a",
+    "text": "16"
+   },
+   {
+    "id": "b",
+    "text": "62"
+   },
+   {
+    "id": "c",
+    "text": "17"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "With no initial value, reduce starts with the first element and keeps the larger of m and x each step, ending at the maximum, 17."
+ },
+ {
+  "id": "gen-js2-array-methods-dad30805",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [15, 16, 1];\na.pop();\na.unshift(27);\na.pop();\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 15, 27 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 27, 15, 16 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 27, 15 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 1, 27 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "push and pop work at the end; unshift and shift work at the front; splice(i, 1) removes the item at index i. Step by step the array ends as [ 27, 15 ]. (const stops reassigning a, not changing its contents.)"
+ },
+ {
+  "id": "gen-js2-negative-index-8861b4eb",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [33, 13, 10, 17, 32, 2];\nconsole.log(a.at(-3));",
+  "options": [
+   {
+    "id": "a",
+    "text": "undefined"
+   },
+   {
+    "id": "b",
+    "text": "17"
+   },
+   {
+    "id": "c",
+    "text": "18"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "at() accepts negative indices that count from the end: a.at(-3) is a[a.length − 3] = 17."
+ },
+ {
+  "id": "gen-js2-string-methods-ecde7715",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = 'assessment';\nconsole.log(s.slice(-4), s.substring(-4));",
+  "options": [
+   {
+    "id": "a",
+    "text": "ment ment"
+   },
+   {
+    "id": "b",
+    "text": "ment asse"
+   },
+   {
+    "id": "c",
+    "text": "asse assessment"
+   },
+   {
+    "id": "d",
+    "text": "ment assessment"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "slice(-4) counts from the end and gives \"ment\". substring treats negative numbers as 0, so substring(-4) is the whole string."
+ },
+ {
+  "id": "gen-js2-map-ops-08229e12",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const m = new Map([['b', 3], ['a', 8], ['c', 6]]);\nm.delete('b');\nm.set('d', 3);\nconsole.log(m.size, m.get('f') ?? 0);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 0"
+   },
+   {
+    "id": "b",
+    "text": "2 0"
+   },
+   {
+    "id": "c",
+    "text": "3 undefined"
+   },
+   {
+    "id": "d",
+    "text": "4 0"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "set on an existing key replaces its value, so the size only grows for new keys; delete removes one. That leaves 3. m.get('f') is undefined because the key is missing, and ?? 0 turns that into 0."
+ },
+ {
+  "id": "gen-js2-while-loop-ee87f25e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let n = 21;\nlet steps = 0;\nwhile (n !== 1) {\n  n = n % 2 === 0 ? n / 2 : 3 * n + 1;\n  steps++;\n}\nconsole.log(steps);",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Halve even numbers and send odd n to 3n + 1, counting steps until n reaches 1. Starting from 21 that takes 7 steps."
+ },
+ {
+  "id": "gen-js2-number-ops-7b7e9df0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(39 / 4);",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "10"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "9.75"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "JavaScript has one number type, so / always divides exactly: 39 / 4 = 9.75. A whole result prints without \".0\". Use Math.floor or Math.trunc for integer division."
+ },
+ {
+  "id": "gen-js2-for-in-of-5cec7e7f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [7, 9, 2, 6];\nlet t = 0;\nfor (const i in a) {\n  t += i;\n}\nconsole.log(t);",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "24"
+   },
+   {
+    "id": "c",
+    "text": "0123"
+   },
+   {
+    "id": "d",
+    "text": "00123"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The keys from for...in are strings. 0 + \"0\" is the string \"00\", and every later += appends, so t ends as \"00123\" instead of the number 6."
+ },
+ {
+  "id": "gen-js2-map-filter-f4cf051a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [11, 8, 7, 10, 5, 3];\nconsole.log(a.map((x) => x * 2).filter((x) => x > 5));",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 6, 10, 14, 16, 20, 22 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 22, 16, 14, 20 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 22, 16, 14, 20, 10, 6 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 11, 8, 7, 10 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "map doubles every value first, then filter keeps the doubled values above 5: [ 22, 16, 14, 20, 10, 6 ]. Swapping the order would filter the original values instead."
+ },
+ {
+  "id": "gen-js2-destructure-swap-e1fc6f7a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let a = 3;\nlet b = 4;\nfor (let i = 0; i < 5; i++) {\n  [a, b] = [b, a + b];\n}\nconsole.log(a, b);",
+  "options": [
+   {
+    "id": "a",
+    "text": "29 47"
+   },
+   {
+    "id": "b",
+    "text": "18 29"
+   },
+   {
+    "id": "c",
+    "text": "64 128"
+   },
+   {
+    "id": "d",
+    "text": "47 76"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The array on the right, [b, a + b], is built from the old values before anything is assigned, so this swaps in one step. After 5 rounds a, b = 29, 47. Two separate lines (a = b; b = a + b) would give 64 128."
+ },
+ {
+  "id": "gen-js2-sort-traps-570675cc",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [25, 42, 47, 38];\na.sort((x, y) => y - x);\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 47, 42, 38, 25 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 38, 47, 42, 25 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 25, 38, 42, 47 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 25, 42, 47, 38 ]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The comparator returns a positive number when y should come first, so (x, y) => y - x sorts from largest to smallest: [ 47, 42, 38, 25 ]."
+ },
+ {
+  "id": "gen-js2-reduce-8895dea0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [5, 17, 1, 19];\nconsole.log(a.reduce((acc, x) => acc + x, 0));",
+  "options": [
+   {
+    "id": "a",
+    "text": "37"
+   },
+   {
+    "id": "b",
+    "text": "42"
+   },
+   {
+    "id": "c",
+    "text": "19"
+   },
+   {
+    "id": "d",
+    "text": "46"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "reduce carries acc through the array, starting at 0 and adding each value: 5 + 17 + 1 + 19 = 42."
+ },
+ {
+  "id": "gen-js2-array-methods-543790ad",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 17, 29];\na.unshift(3);\na.pop();\na.pop();\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 3, 2 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 29, 3 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 3, 2, 17 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 2, 3 ]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "push and pop work at the end; unshift and shift work at the front; splice(i, 1) removes the item at index i. Step by step the array ends as [ 3, 2 ]. (const stops reassigning a, not changing its contents.)"
+ },
+ {
+  "id": "gen-js2-negative-index-81b12213",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [28, 47, 26, 43, 40, 5];\nconsole.log(a[-3]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "RangeError"
+   },
+   {
+    "id": "b",
+    "text": "43"
+   },
+   {
+    "id": "c",
+    "text": "undefined"
+   },
+   {
+    "id": "d",
+    "text": "null"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Square brackets don't count from the end in JavaScript. a[-3] looks for a property named \"-3\", which doesn't exist, so it is undefined. Use a.at(-3) instead."
+ },
+ {
+  "id": "gen-js2-string-methods-90eafb3e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = 'balloon';\nconsole.log(s.slice(-2), s.substring(-2));",
+  "options": [
+   {
+    "id": "a",
+    "text": "on on"
+   },
+   {
+    "id": "b",
+    "text": "ba balloon"
+   },
+   {
+    "id": "c",
+    "text": "on ba"
+   },
+   {
+    "id": "d",
+    "text": "on balloon"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "slice(-2) counts from the end and gives \"on\". substring treats negative numbers as 0, so substring(-2) is the whole string."
+ },
+ {
+  "id": "gen-js2-map-ops-76b84a99",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const m = new Map([['a', 1], ['f', 4], ['d', 2]]);\nm.set('a', 2);\nm.delete('f');\nconsole.log(m.size, m.get('e') ?? 0);",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 0"
+   },
+   {
+    "id": "b",
+    "text": "3 0"
+   },
+   {
+    "id": "c",
+    "text": "2 undefined"
+   },
+   {
+    "id": "d",
+    "text": "2 0"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "set on an existing key replaces its value, so the size only grows for new keys; delete removes one. That leaves 2. m.get('e') is undefined because the key is missing, and ?? 0 turns that into 0."
+ },
+ {
+  "id": "gen-js2-while-loop-41c1098e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let n = 137;\nlet count = 0;\nwhile (n > 0) {\n  n = Math.floor(n / 2);\n  count++;\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "7"
+   },
+   {
+    "id": "c",
+    "text": "68"
+   },
+   {
+    "id": "d",
+    "text": "9"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Halving 137 until it reaches 0 takes 8 steps, one per bit of 137 (10001001). Without Math.floor, n / 2 would never reach exactly 0 and the loop would run about a thousand times."
+ },
+ {
+  "id": "gen-js2-number-ops-b275d3fe",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(Math.trunc(-29 / 2), Math.floor(-29 / 2));",
+  "options": [
+   {
+    "id": "a",
+    "text": "-14 -15"
+   },
+   {
+    "id": "b",
+    "text": "-14 -14"
+   },
+   {
+    "id": "c",
+    "text": "-15 -15"
+   },
+   {
+    "id": "d",
+    "text": "-15 -14"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "-29 / 2 ≈ -14.50. Math.trunc cuts towards zero (-14); Math.floor rounds down towards −∞ (-15). They differ only for negative numbers."
+ },
+ {
+  "id": "gen-js2-for-in-of-7447c01d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [3, 9, 4];\nlet s = '';\nfor (const i in a) {\n  s += i;\n}\nconsole.log(s);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "394"
+   },
+   {
+    "id": "c",
+    "text": "012"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "for...in loops over the keys of an object, and an array's keys are its indices as strings: \"0\", \"1\", \"2\". Use for...of for the values."
+ },
+ {
+  "id": "gen-js2-map-filter-b7deeaa4",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [1, 9, 12, 2, 6, 4];\nconsole.log(a.filter((x) => x % 2 === 0).map((x) => x / 2));",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 1, 9 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 12, 2, 6, 4 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 6, 1, 3, 2 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 6, 2 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "filter keeps the even values, then map halves each one, keeping their order: [ 6, 1, 3, 2 ]."
+ },
+ {
+  "id": "gen-js2-destructure-swap-a74d2df1",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let a = 0;\nlet b = 3;\nfor (let i = 0; i < 4; i++) {\n  [a, b] = [b, a + b];\n}\nconsole.log(a, b);",
+  "options": [
+   {
+    "id": "a",
+    "text": "15 24"
+   },
+   {
+    "id": "b",
+    "text": "6 9"
+   },
+   {
+    "id": "c",
+    "text": "24 48"
+   },
+   {
+    "id": "d",
+    "text": "9 15"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The array on the right, [b, a + b], is built from the old values before anything is assigned, so this swaps in one step. After 4 rounds a, b = 9, 15. Two separate lines (a = b; b = a + b) would give 24 48."
+ },
+ {
+  "id": "gen-js2-sort-traps-8e882d64",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 5, 12, 21, 9];\na.sort();\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 2, 5, 12, 21, 9 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 2, 5, 9, 12, 21 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 12, 2, 21, 5, 9 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 21, 12, 9, 5, 2 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "With no comparator, sort() converts the values to strings and compares them character by character, so \"100\" comes before \"9\": [ 12, 2, 21, 5, 9 ]. Pass (x, y) => x - y to sort numbers."
+ },
+ {
+  "id": "gen-js2-reduce-272f3f6a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [4, 11, 15, 14, 9, 7];\nconsole.log(a.reduce((m, x) => Math.max(m, x)));",
+  "options": [
+   {
+    "id": "a",
+    "text": "7"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "15"
+   },
+   {
+    "id": "d",
+    "text": "60"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "With no initial value, reduce starts with the first element and keeps the larger of m and x each step, ending at the maximum, 15."
+ },
+ {
+  "id": "gen-js2-array-methods-8bf88b69",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [29, 22, 5];\na.push(2);\na.splice(2, 1);\na.pop();\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 29, 22, 2 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 29, 22, 5 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 22, 29 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 29, 22 ]"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "push and pop work at the end; unshift and shift work at the front; splice(i, 1) removes the item at index i. Step by step the array ends as [ 29, 22 ]. (const stops reassigning a, not changing its contents.)"
+ },
+ {
+  "id": "gen-js2-negative-index-90f9d591",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [9, 36, 46, 16, 7, 42];\nconsole.log(a.slice(-1));",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 36, 46, 16, 7, 42 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 9, 36, 46, 16, 7 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 42 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 7, 42 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "slice(-1) starts 1 from the end and runs to the end: [ 42 ]."
+ },
+ {
+  "id": "gen-js2-string-methods-d9bed9fd",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(String(467).padStart(6, '0'));",
+  "options": [
+   {
+    "id": "a",
+    "text": "467000"
+   },
+   {
+    "id": "b",
+    "text": "000000467"
+   },
+   {
+    "id": "c",
+    "text": "000467"
+   },
+   {
+    "id": "d",
+    "text": "467"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "padStart(6, '0') adds zeros on the left until the string is 6 characters long: 000467. A string that is already long enough is left alone."
+ },
+ {
+  "id": "gen-js2-map-ops-7fb30273",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const m = new Map([['c', 2], ['b', 5], ['f', 3]]);\nm.delete('f');\nm.set('e', 9);\nconsole.log(m.size, m.get('e') ?? 0);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 9"
+   },
+   {
+    "id": "b",
+    "text": "2 9"
+   },
+   {
+    "id": "c",
+    "text": "3 9"
+   },
+   {
+    "id": "d",
+    "text": "3 0"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "set on an existing key replaces its value, so the size only grows for new keys; delete removes one. That leaves 3. m.get('e') is 9."
+ },
+ {
+  "id": "gen-js2-set-ops-03be83f0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 6, 2, 4, 2, 3];\nconst s = new Set(a);\nconsole.log(a.length, s.size);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 6"
+   },
+   {
+    "id": "b",
+    "text": "6 6"
+   },
+   {
+    "id": "c",
+    "text": "6 4"
+   },
+   {
+    "id": "d",
+    "text": "6 5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Arrays have length and Sets have size. The 2 repeated value(s) are stored once in the Set, so its size is 4."
+ },
+ {
+  "id": "gen-js2-while-loop-1a2a9955",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let n = 219;\nlet count = 0;\nwhile (n > 0) {\n  n = Math.floor(n / 2);\n  count++;\n}\nconsole.log(count);",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "109"
+   },
+   {
+    "id": "c",
+    "text": "7"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Halving 219 until it reaches 0 takes 8 steps, one per bit of 219 (11011011). Without Math.floor, n / 2 would never reach exactly 0 and the loop would run about a thousand times."
+ },
+ {
+  "id": "gen-js2-number-ops-abceb7f1",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(Math.trunc(-7 / 6), Math.floor(-7 / 6));",
+  "options": [
+   {
+    "id": "a",
+    "text": "-2 -1"
+   },
+   {
+    "id": "b",
+    "text": "-2 -2"
+   },
+   {
+    "id": "c",
+    "text": "-1 -2"
+   },
+   {
+    "id": "d",
+    "text": "-1 -1"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "-7 / 6 ≈ -1.17. Math.trunc cuts towards zero (-1); Math.floor rounds down towards −∞ (-2). They differ only for negative numbers."
+ },
+ {
+  "id": "gen-js2-for-in-of-7c712c14",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [8, 4, 2];\nlet t = 0;\nfor (const i in a) {\n  t += i;\n}\nconsole.log(t);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "0012"
+   },
+   {
+    "id": "c",
+    "text": "012"
+   },
+   {
+    "id": "d",
+    "text": "14"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The keys from for...in are strings. 0 + \"0\" is the string \"00\", and every later += appends, so t ends as \"0012\" instead of the number 3."
+ },
+ {
+  "id": "gen-js2-map-filter-f2409906",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [8, 4, 6, 12, 5, 7];\nconsole.log(a.findIndex((x) => x > 7), a.find((x) => x > 7));",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 12"
+   },
+   {
+    "id": "b",
+    "text": "8 0"
+   },
+   {
+    "id": "c",
+    "text": "0 8"
+   },
+   {
+    "id": "d",
+    "text": "1 8"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "findIndex returns the index of the first match and find returns the value itself: the first value above 7 is 8, at index 0."
+ },
+ {
+  "id": "gen-js2-destructure-swap-60d894c7",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let a = 0;\nlet b = 4;\nfor (let i = 0; i < 3; i++) {\n  [a, b] = [b, a + b];\n}\nconsole.log(a, b);",
+  "options": [
+   {
+    "id": "a",
+    "text": "8 12"
+   },
+   {
+    "id": "b",
+    "text": "16 32"
+   },
+   {
+    "id": "c",
+    "text": "4 8"
+   },
+   {
+    "id": "d",
+    "text": "12 20"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The array on the right, [b, a + b], is built from the old values before anything is assigned, so this swaps in one step. After 3 rounds a, b = 8, 12. Two separate lines (a = b; b = a + b) would give 16 32."
+ },
+ {
+  "id": "gen-js2-sort-traps-1aae31c5",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 5, 12, 10];\na.sort();\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 2, 5, 12, 10 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 10, 12, 2, 5 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 12, 10, 5, 2 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 2, 5, 10, 12 ]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "With no comparator, sort() converts the values to strings and compares them character by character, so \"100\" comes before \"9\": [ 10, 12, 2, 5 ]. Pass (x, y) => x - y to sort numbers."
+ },
+ {
+  "id": "gen-js2-reduce-a6be8043",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 5, 19, 7, 8, 3];\nconsole.log(a.reduce((m, x) => Math.max(m, x)));",
+  "options": [
+   {
+    "id": "a",
+    "text": "44"
+   },
+   {
+    "id": "b",
+    "text": "19"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "With no initial value, reduce starts with the first element and keeps the larger of m and x each step, ending at the maximum, 19."
+ },
+ {
+  "id": "gen-js2-array-methods-8406d484",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [5, 20, 3];\na.splice(2, 1);\na.push(4);\na.pop();\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 20, 5 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 5, 20, 3 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 5, 20 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 5, 20, 4 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "push and pop work at the end; unshift and shift work at the front; splice(i, 1) removes the item at index i. Step by step the array ends as [ 5, 20 ]. (const stops reassigning a, not changing its contents.)"
+ },
+ {
+  "id": "gen-js2-negative-index-c3fd8b74",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [14, 21, 7, 13, 19, 44];\nconsole.log(a[-2]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "19"
+   },
+   {
+    "id": "b",
+    "text": "undefined"
+   },
+   {
+    "id": "c",
+    "text": "null"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Square brackets don't count from the end in JavaScript. a[-2] looks for a property named \"-2\", which doesn't exist, so it is undefined. Use a.at(-2) instead."
+ },
+ {
+  "id": "gen-js2-string-methods-d1799427",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = 'mississippi';\nconsole.log(s.indexOf('s'), s.lastIndexOf('s'));",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 6"
+   },
+   {
+    "id": "b",
+    "text": "6 2"
+   },
+   {
+    "id": "c",
+    "text": "3 7"
+   },
+   {
+    "id": "d",
+    "text": "2 4"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "indexOf finds the first \"s\" (index 2) and lastIndexOf the last one (index 6), both counting from 0."
+ },
+ {
+  "id": "gen-js2-map-ops-e1e5902d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const m = new Map([['e', 8], ['b', 8], ['a', 7]]);\nm.delete('e');\nm.delete('b');\nconsole.log(m.size, m.get('e') ?? 0);",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 0"
+   },
+   {
+    "id": "b",
+    "text": "0 0"
+   },
+   {
+    "id": "c",
+    "text": "1 undefined"
+   },
+   {
+    "id": "d",
+    "text": "2 0"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "set on an existing key replaces its value, so the size only grows for new keys; delete removes one. That leaves 1. m.get('e') is undefined because the key is missing, and ?? 0 turns that into 0."
+ },
+ {
+  "id": "gen-js2-set-ops-90a267d4",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [4, 5, 8, 8, 1, 9];\nconst s = new Set(a);\nconsole.log(a.length, s.size);",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 undefined"
+   },
+   {
+    "id": "b",
+    "text": "6 5"
+   },
+   {
+    "id": "c",
+    "text": "6 6"
+   },
+   {
+    "id": "d",
+    "text": "5 6"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Arrays have length and Sets have size. The 1 repeated value(s) are stored once in the Set, so its size is 5."
+ },
+ {
+  "id": "gen-js2-while-loop-78bcf55d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let n = 84935;\nlet total = 0;\nwhile (n > 0) {\n  total += n % 10;\n  n = Math.floor(n / 10);\n}\nconsole.log(total);",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "24"
+   },
+   {
+    "id": "c",
+    "text": "37"
+   },
+   {
+    "id": "d",
+    "text": "29"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "n % 10 is the last digit and Math.floor(n / 10) drops it: 8 + 4 + 9 + 3 + 5 = 29."
+ },
+ {
+  "id": "gen-js2-number-ops-c4b8e24e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(parseInt('61px'), Number('61px'));",
+  "options": [
+   {
+    "id": "a",
+    "text": "NaN NaN"
+   },
+   {
+    "id": "b",
+    "text": "61 NaN"
+   },
+   {
+    "id": "c",
+    "text": "61 61"
+   },
+   {
+    "id": "d",
+    "text": "NaN 61"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "parseInt reads digits from the start and stops at the first non-digit, so it gives 61. Number() needs the whole string to be numeric, so \"61px\" becomes NaN."
+ },
+ {
+  "id": "gen-js2-for-in-of-c58fd0e0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [5, 7, 6];\nlet s = '';\nfor (const v of a) {\n  s += v;\n}\nconsole.log(s);",
+  "options": [
+   {
+    "id": "a",
+    "text": "576"
+   },
+   {
+    "id": "b",
+    "text": "18"
+   },
+   {
+    "id": "c",
+    "text": "675"
+   },
+   {
+    "id": "d",
+    "text": "012"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "for...of loops over the values. s starts as a string, so += joins text rather than adding numbers: \"576\"."
+ },
+ {
+  "id": "gen-js2-map-filter-d784ca5a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [12, 11, 4, 5, 1, 2];\nconsole.log(a.map((x) => x * 2).filter((x) => x > 11));",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 24, 22, 8, 10, 2, 4 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 12 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 24, 22 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 24 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "map doubles every value first, then filter keeps the doubled values above 11: [ 24, 22 ]. Swapping the order would filter the original values instead."
+ },
+ {
+  "id": "gen-js2-destructure-swap-afe0191d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let a = 2;\nlet b = 4;\nfor (let i = 0; i < 3; i++) {\n  [a, b] = [b, a + b];\n}\nconsole.log(a, b);",
+  "options": [
+   {
+    "id": "a",
+    "text": "10 16"
+   },
+   {
+    "id": "b",
+    "text": "16 32"
+   },
+   {
+    "id": "c",
+    "text": "16 26"
+   },
+   {
+    "id": "d",
+    "text": "6 10"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The array on the right, [b, a + b], is built from the old values before anything is assigned, so this swaps in one step. After 3 rounds a, b = 10, 16. Two separate lines (a = b; b = a + b) would give 16 32."
+ },
+ {
+  "id": "gen-js2-sort-traps-8324ca44",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [25, 5, 47, 44, 17];\na.sort((x, y) => y - x);\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 25, 5, 47, 44, 17 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 17, 25, 44, 47, 5 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 47, 44, 25, 17, 5 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 5, 17, 25, 44, 47 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The comparator returns a positive number when y should come first, so (x, y) => y - x sorts from largest to smallest: [ 47, 44, 25, 17, 5 ]."
+ },
+ {
+  "id": "gen-js2-reduce-774a6b1b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [14, 16, 3, 8, 13];\nconsole.log(a.reduce((m, x) => Math.max(m, x)));",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "14"
+   },
+   {
+    "id": "c",
+    "text": "13"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "With no initial value, reduce starts with the first element and keeps the larger of m and x each step, ending at the maximum, 16."
+ },
+ {
+  "id": "gen-js2-negative-index-ee3fddbe",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [12, 26, 10, 32, 42, 27];\nconsole.log(a.at(-3));",
+  "options": [
+   {
+    "id": "a",
+    "text": "10"
+   },
+   {
+    "id": "b",
+    "text": "33"
+   },
+   {
+    "id": "c",
+    "text": "undefined"
+   },
+   {
+    "id": "d",
+    "text": "32"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "at() accepts negative indices that count from the end: a.at(-3) is a[a.length − 3] = 32."
+ },
+ {
+  "id": "gen-js2-map-ops-8d06be18",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const m = new Map([['a', 4], ['e', 2], ['b', 2]]);\nm.delete('a');\nm.delete('e');\nconsole.log(m.size, m.get('a') ?? 0);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 0"
+   },
+   {
+    "id": "b",
+    "text": "1 0"
+   },
+   {
+    "id": "c",
+    "text": "0 0"
+   },
+   {
+    "id": "d",
+    "text": "1 undefined"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "set on an existing key replaces its value, so the size only grows for new keys; delete removes one. That leaves 1. m.get('a') is undefined because the key is missing, and ?? 0 turns that into 0."
+ },
+ {
+  "id": "gen-js2-while-loop-a862bf42",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let n = 58127;\nlet total = 0;\nwhile (n > 0) {\n  total += n % 10;\n  n = Math.floor(n / 10);\n}\nconsole.log(total);",
+  "options": [
+   {
+    "id": "a",
+    "text": "16"
+   },
+   {
+    "id": "b",
+    "text": "28"
+   },
+   {
+    "id": "c",
+    "text": "23"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "n % 10 is the last digit and Math.floor(n / 10) drops it: 5 + 8 + 1 + 2 + 7 = 23."
+ },
+ {
+  "id": "gen-js2-number-ops-69030e3f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(6 / 8);",
+  "options": [
+   {
+    "id": "a",
+    "text": "0.75"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "0"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "JavaScript has one number type, so / always divides exactly: 6 / 8 = 0.75. A whole result prints without \".0\". Use Math.floor or Math.trunc for integer division."
+ },
+ {
+  "id": "gen-js2-for-in-of-6d465574",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [8, 2, 7];\nlet s = '';\nfor (const v of a) {\n  s += v;\n}\nconsole.log(s);",
+  "options": [
+   {
+    "id": "a",
+    "text": "012"
+   },
+   {
+    "id": "b",
+    "text": "17"
+   },
+   {
+    "id": "c",
+    "text": "827"
+   },
+   {
+    "id": "d",
+    "text": "728"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "for...of loops over the values. s starts as a string, so += joins text rather than adding numbers: \"827\"."
+ },
+ {
+  "id": "gen-js2-map-filter-b3c5735f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [6, 2, 10, 8, 9, 11];\nconsole.log(a.filter((x) => x % 2 === 0).map((x) => x / 2));",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 9, 11 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 3, 1, 5, 4 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 4 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 6, 2, 10, 8 ]"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "filter keeps the even values, then map halves each one, keeping their order: [ 3, 1, 5, 4 ]."
+ },
+ {
+  "id": "gen-js2-destructure-swap-94a8dcbe",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let a = 1;\nlet b = 3;\nfor (let i = 0; i < 3; i++) {\n  [a, b] = [b, a + b];\n}\nconsole.log(a, b);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 7"
+   },
+   {
+    "id": "b",
+    "text": "12 24"
+   },
+   {
+    "id": "c",
+    "text": "11 18"
+   },
+   {
+    "id": "d",
+    "text": "7 11"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The array on the right, [b, a + b], is built from the old values before anything is assigned, so this swaps in one step. After 3 rounds a, b = 7, 11. Two separate lines (a = b; b = a + b) would give 12 24."
+ },
+ {
+  "id": "gen-js2-sort-traps-7fe1c96f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [28, 22, 10, 13, 33];\nconst s = a.sort((x, y) => x - y);\nconsole.log(a[0], s[0]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "28 10"
+   },
+   {
+    "id": "b",
+    "text": "28 28"
+   },
+   {
+    "id": "c",
+    "text": "10 10"
+   },
+   {
+    "id": "d",
+    "text": "10 28"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "sort() sorts the array in place and returns that same array, so a and s are one array and both start with 10."
+ },
+ {
+  "id": "gen-js2-reduce-8c26b59a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 16, 19, 9, 15];\nconsole.log(a.reduce((acc, x) => acc + x, 0));",
+  "options": [
+   {
+    "id": "a",
+    "text": "66"
+   },
+   {
+    "id": "b",
+    "text": "61"
+   },
+   {
+    "id": "c",
+    "text": "59"
+   },
+   {
+    "id": "d",
+    "text": "19"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "reduce carries acc through the array, starting at 0 and adding each value: 2 + 16 + 19 + 9 + 15 = 61."
+ },
+ {
+  "id": "gen-js2-array-methods-8da2d47d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [6, 25, 24];\na.unshift(9);\na.pop();\na.unshift(8);\nconsole.log(a);",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 25, 6, 9, 8 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 9, 6, 25 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 8, 9, 6, 25 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 25, 24, 9, 8 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "push and pop work at the end; unshift and shift work at the front; splice(i, 1) removes the item at index i. Step by step the array ends as [ 8, 9, 6, 25 ]. (const stops reassigning a, not changing its contents.)"
+ },
+ {
+  "id": "gen-js2-negative-index-79fe5902",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "slicing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [4, 38, 39, 19, 13, 28];\nconsole.log(a.at(-1));",
+  "options": [
+   {
+    "id": "a",
+    "text": "13"
+   },
+   {
+    "id": "b",
+    "text": "38"
+   },
+   {
+    "id": "c",
+    "text": "undefined"
+   },
+   {
+    "id": "d",
+    "text": "28"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "at() accepts negative indices that count from the end: a.at(-1) is a[a.length − 1] = 28."
+ },
+ {
+  "id": "gen-js2-string-methods-443cadf2",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = 'engineering';\nconsole.log(s.slice(-4), s.substring(-4));",
+  "options": [
+   {
+    "id": "a",
+    "text": "ring ring"
+   },
+   {
+    "id": "b",
+    "text": "ring engi"
+   },
+   {
+    "id": "c",
+    "text": "ring engineering"
+   },
+   {
+    "id": "d",
+    "text": "engi engineering"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "slice(-4) counts from the end and gives \"ring\". substring treats negative numbers as 0, so substring(-4) is the whole string."
+ },
+ {
+  "id": "gen-js2-map-ops-aca0c0e1",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const m = new Map([['f', 5], ['d', 2], ['c', 5]]);\nm.set('b', 3);\nm.delete('d');\nconsole.log(m.size, m.get('d') ?? 0);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 0"
+   },
+   {
+    "id": "b",
+    "text": "2 0"
+   },
+   {
+    "id": "c",
+    "text": "4 0"
+   },
+   {
+    "id": "d",
+    "text": "3 undefined"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "set on an existing key replaces its value, so the size only grows for new keys; delete removes one. That leaves 3. m.get('d') is undefined because the key is missing, and ?? 0 turns that into 0."
+ },
+ {
+  "id": "gen-js2-set-ops-3e8fd09e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [8, 3, 4, 5, 6, 6];\nconst b = new Set([1, 2, 6, 5]);\nconsole.log(a.filter((x) => b.has(x)));",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 5, 6, 6 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 5, 6 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 6, 5 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 8, 3, 4 ]"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Each value of a is kept if b has it; Set.has is O(1), so this intersection is O(n). Duplicates in a are kept: [ 5, 6, 6 ]."
+ },
+ {
+  "id": "gen-js2-while-loop-289e4fb6",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "let n = 45562;\nlet total = 0;\nwhile (n > 0) {\n  total += n % 10;\n  n = Math.floor(n / 10);\n}\nconsole.log(total);",
+  "options": [
+   {
+    "id": "a",
+    "text": "26"
+   },
+   {
+    "id": "b",
+    "text": "20"
+   },
+   {
+    "id": "c",
+    "text": "22"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "n % 10 is the last digit and Math.floor(n / 10) drops it: 4 + 5 + 5 + 6 + 2 = 22."
+ },
+ {
+  "id": "gen-js2-number-ops-0467c32d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(parseInt('75px'), Number('75px'));",
+  "options": [
+   {
+    "id": "a",
+    "text": "75 75"
+   },
+   {
+    "id": "b",
+    "text": "75 NaN"
+   },
+   {
+    "id": "c",
+    "text": "NaN NaN"
+   },
+   {
+    "id": "d",
+    "text": "NaN 75"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "parseInt reads digits from the start and stops at the first non-digit, so it gives 75. Number() needs the whole string to be numeric, so \"75px\" becomes NaN."
+ },
+ {
+  "id": "gen-js2-for-in-of-6d56f25e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [6, 4, 3];\nlet t = 0;\nfor (const i in a) {\n  t += i;\n}\nconsole.log(t);",
+  "options": [
+   {
+    "id": "a",
+    "text": "13"
+   },
+   {
+    "id": "b",
+    "text": "012"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "0012"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The keys from for...in are strings. 0 + \"0\" is the string \"00\", and every later += appends, so t ends as \"0012\" instead of the number 3."
+ },
+ {
+  "id": "gen-js2-map-filter-24389942",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [4, 5, 10, 3, 12, 6];\nconsole.log(a.filter((x) => x % 2 === 0).map((x) => x / 2));",
+  "options": [
+   {
+    "id": "a",
+    "text": "[ 4, 10, 12, 6 ]"
+   },
+   {
+    "id": "b",
+    "text": "[ 2, 6 ]"
+   },
+   {
+    "id": "c",
+    "text": "[ 2, 5, 6, 3 ]"
+   },
+   {
+    "id": "d",
+    "text": "[ 5, 3 ]"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "filter keeps the even values, then map halves each one, keeping their order: [ 2, 5, 6, 3 ]."
+ },
+ {
+  "id": "gen-js2-char-count-7bfa87a4",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const counts = {};\nfor (const ch of 'coffee') {\n  counts[ch] = (counts[ch] || 0) + 1;\n}\nconsole.log(counts['z'], counts['z'] ?? 0);",
+  "options": [
+   {
+    "id": "a",
+    "text": "null 0"
+   },
+   {
+    "id": "b",
+    "text": "undefined 0"
+   },
+   {
+    "id": "c",
+    "text": "0 0"
+   },
+   {
+    "id": "d",
+    "text": "undefined undefined"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A missing property is undefined (not 0, and no error), which is exactly why the loop uses (counts[ch] || 0). The ?? 0 turns undefined into 0."
+ },
+ {
+  "id": "gen-js2-fill-alias-edbab0fd",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const rows = Array(3).fill([]);\nrows[0].push(9);\nrows[1].push(8);\nrows[2].push(1);\nrows[0].push(7);\nconsole.log(rows[0].length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "fill([]) evaluates [] once and puts that same array in every slot, so all 3 rows are one array. Every push lands in it: length 4. Array.from with a function makes a new array per row."
+ },
+ {
+  "id": "gen-js2-shallow-copy-d6ed6cc5",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [[5, 4], [8]];\nconst b = a;\nb[0].push(21);\nb.push([0]);\nconsole.log(a.length, a[0].length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 2"
+   },
+   {
+    "id": "b",
+    "text": "2 2"
+   },
+   {
+    "id": "c",
+    "text": "3 3"
+   },
+   {
+    "id": "d",
+    "text": "2 3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "b = a copies nothing: both names point to one array, so both pushes change a (3 rows, and a[0] has 3 items)."
+ },
+ {
+  "id": "gen-js2-lower-bound-df40143c",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 11, 14, 14, 15, 19];\nlet lo = 0;\nlet hi = a.length;\nwhile (lo < hi) {\n  const mid = (lo + hi) >> 1;\n  if (a[mid] < 14) lo = mid + 1;\n  else hi = mid;\n}\nconsole.log(lo);",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "This binary search keeps hi as \"first index known to fail\". With < it finds the first index whose value is at least 14 (a lower bound): 2. (lo + hi) >> 1 is integer division by 2."
+ },
+ {
+  "id": "gen-js2-queue-order-aa6f8b71",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const q = [1];\nconst out = [];\nwhile (out.length < 6) {\n  const x = q.shift();\n  out.push(x);\n  q.push(x + 3, x * 3);\n}\nconsole.log(out.join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 3 9 27 81 243"
+   },
+   {
+    "id": "b",
+    "text": "1 4 3 7 12"
+   },
+   {
+    "id": "c",
+    "text": "1 3 4 6 7 12"
+   },
+   {
+    "id": "d",
+    "text": "1 4 3 7 12 6"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "shift takes from the front and push adds to the back, so this is a queue and values come out level by level (breadth-first): 1 4 3 7 12 6. With pop instead of shift it would act as a stack and dive down one branch."
+ },
+ {
+  "id": "gen-js2-brackets-aa49e37d",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = '{[][]}';\nconst pairs = { ')': '(', ']': '[', '}': '{' };\nconst stack = [];\nlet depth = 0;\nlet bad = -1;\nfor (let i = 0; i < s.length; i++) {\n  const c = s[i];\n  if ('([{'.includes(c)) {\n    stack.push(c);\n    depth = Math.max(depth, stack.length);\n  } else if (pairs[c] !== stack.pop()) {\n    bad = i;\n    break;\n  }\n}\nconsole.log(depth, bad);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 -1"
+   },
+   {
+    "id": "b",
+    "text": "3 -1"
+   },
+   {
+    "id": "c",
+    "text": "2 0"
+   },
+   {
+    "id": "d",
+    "text": "1 -1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Each opener is pushed; each closer must match the opener on top of the stack. The deepest nesting is 2, and every closer matches, so bad stays -1."
+ },
+ {
+  "id": "gen-js2-sort-stable-039c47f6",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const people = [\n  { name: 'farah', score: 90 },\n  { name: 'dev', score: 70 },\n  { name: 'hari', score: 90 },\n  { name: 'gita', score: 80 },\n  { name: 'eva', score: 60 },\n];\npeople.sort((a, b) => b.score - a.score);\nconsole.log(people.map((p) => p.name).join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "eva dev gita farah hari"
+   },
+   {
+    "id": "b",
+    "text": "dev eva farah gita hari"
+   },
+   {
+    "id": "c",
+    "text": "farah hari gita dev eva"
+   },
+   {
+    "id": "d",
+    "text": "hari farah gita dev eva"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "b.score - a.score sorts from high to low. Array.prototype.sort is stable (guaranteed since ES2019), so people with equal scores keep their original order: farah hari gita dev eva."
+ },
+ {
+  "id": "gen-js2-window-code-a77fc860",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sliding-window",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [5, 5, 9, 8, 6, 6, 5, 2];\nconst k = 3;\nlet win = 0;\nfor (let i = 0; i < k; i++) win += a[i];\nlet best = win;\nlet at = 0;\nfor (let i = k; i < a.length; i++) {\n  win += a[i] - a[i - k];\n  if (win > best) {\n    best = win;\n    at = i - k + 1;\n  }\n}\nconsole.log(best, at);",
+  "options": [
+   {
+    "id": "a",
+    "text": "23 3"
+   },
+   {
+    "id": "b",
+    "text": "24 2"
+   },
+   {
+    "id": "c",
+    "text": "23 4"
+   },
+   {
+    "id": "d",
+    "text": "23 2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The window adds the value entering and subtracts the one leaving, O(1) per step. The best sum is 23, first reached by the window starting at index 2. Because the test is > (not >=), a later tie doesn't move at."
+ },
+ {
+  "id": "gen-js2-key-order-c11cd3f0",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const o = { 12: 0, x: 1, a: 2, 16: 3, z: 4 };\nconsole.log(Object.keys(o).join(','));",
+  "options": [
+   {
+    "id": "a",
+    "text": "12,16,x,a,z"
+   },
+   {
+    "id": "b",
+    "text": "x,a,z,12,16"
+   },
+   {
+    "id": "c",
+    "text": "12,x,a,16,z"
+   },
+   {
+    "id": "d",
+    "text": "12,16,a,x,z"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Object keys that look like array indices (non-negative integers) always come first, in ascending order; the other string keys follow in insertion order. Use a Map when insertion order must be kept exactly."
+ },
+ {
+  "id": "gen-js2-char-count-a346c6fa",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const counts = {};\nfor (const ch of 'parallel') {\n  counts[ch] = (counts[ch] || 0) + 1;\n}\nconsole.log(Object.keys(counts).length, counts['e']);",
+  "options": [
+   {
+    "id": "a",
+    "text": "5 1"
+   },
+   {
+    "id": "b",
+    "text": "8 1"
+   },
+   {
+    "id": "c",
+    "text": "5 2"
+   },
+   {
+    "id": "d",
+    "text": "5 undefined"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "(counts[ch] || 0) + 1 starts each new letter at 1 and adds 1 for every repeat. \"parallel\" has 5 distinct letters, and \"e\" appears 1 time(s)."
+ },
+ {
+  "id": "gen-js2-fill-alias-23f45376",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const rows = Array(4).fill([]);\nrows[2].push(8);\nrows[1].push(3);\nrows[2].push(3);\nconsole.log(rows[0].length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "0"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "fill([]) evaluates [] once and puts that same array in every slot, so all 4 rows are one array. Every push lands in it: length 3. Array.from with a function makes a new array per row."
+ },
+ {
+  "id": "gen-js2-shallow-copy-56b84df3",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [[6, 7], [6]];\nconst b = structuredClone(a);\nb[0].push(27);\nb.push([0]);\nconsole.log(a.length, a[0].length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 3"
+   },
+   {
+    "id": "b",
+    "text": "2 3"
+   },
+   {
+    "id": "c",
+    "text": "2 2"
+   },
+   {
+    "id": "d",
+    "text": "3 2"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "structuredClone makes a deep copy: new outer and inner arrays, so a is untouched (2 rows, a[0] still has 2 items)."
+ },
+ {
+  "id": "gen-js2-lower-bound-5c196f6b",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [7, 11, 12, 13, 17, 17, 19];\nlet lo = 0;\nlet hi = a.length;\nwhile (lo < hi) {\n  const mid = (lo + hi) >> 1;\n  if (a[mid] <= 12) lo = mid + 1;\n  else hi = mid;\n}\nconsole.log(lo);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "7"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "This binary search keeps hi as \"first index known to fail\". With <= it finds the first index whose value is greater than 12 (an upper bound): 3. (lo + hi) >> 1 is integer division by 2."
+ },
+ {
+  "id": "gen-js2-queue-order-6c062609",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const q = [2];\nconst out = [];\nwhile (out.length < 5) {\n  const x = q.shift();\n  out.push(x);\n  q.push(x + 1, x * 2);\n}\nconsole.log(out.join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 3 4 4 6"
+   },
+   {
+    "id": "b",
+    "text": "2 4 8 16 32"
+   },
+   {
+    "id": "c",
+    "text": "3 4 4 6 2"
+   },
+   {
+    "id": "d",
+    "text": "2 3 4 4"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "shift takes from the front and push adds to the back, so this is a queue and values come out level by level (breadth-first): 2 3 4 4 6. With pop instead of shift it would act as a stack and dive down one branch."
+ },
+ {
+  "id": "gen-js2-brackets-1bc29a03",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = '[]{{}}';\nconst pairs = { ')': '(', ']': '[', '}': '{' };\nconst stack = [];\nlet depth = 0;\nlet bad = -1;\nfor (let i = 0; i < s.length; i++) {\n  const c = s[i];\n  if ('([{'.includes(c)) {\n    stack.push(c);\n    depth = Math.max(depth, stack.length);\n  } else if (pairs[c] !== stack.pop()) {\n    bad = i;\n    break;\n  }\n}\nconsole.log(depth, bad);",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 -1"
+   },
+   {
+    "id": "b",
+    "text": "3 -1"
+   },
+   {
+    "id": "c",
+    "text": "2 -1"
+   },
+   {
+    "id": "d",
+    "text": "2 0"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Each opener is pushed; each closer must match the opener on top of the stack. The deepest nesting is 2, and every closer matches, so bad stays -1."
+ },
+ {
+  "id": "gen-js2-sort-stable-1da2744f",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const people = [\n  { name: 'asha', score: 90 },\n  { name: 'ben', score: 80 },\n  { name: 'hari', score: 60 },\n  { name: 'dev', score: 90 },\n  { name: 'gita', score: 80 },\n];\npeople.sort((a, b) => b.score - a.score);\nconsole.log(people.map((p) => p.name).join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "hari ben gita asha dev"
+   },
+   {
+    "id": "b",
+    "text": "asha dev ben gita hari"
+   },
+   {
+    "id": "c",
+    "text": "asha ben dev gita hari"
+   },
+   {
+    "id": "d",
+    "text": "dev asha gita ben hari"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "b.score - a.score sorts from high to low. Array.prototype.sort is stable (guaranteed since ES2019), so people with equal scores keep their original order: asha dev ben gita hari."
+ },
+ {
+  "id": "gen-js2-window-code-7c7eb9ca",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sliding-window",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [8, 5, 2, 6, 9, 5];\nconst k = 2;\nlet win = 0;\nfor (let i = 0; i < k; i++) win += a[i];\nlet best = win;\nlet at = 0;\nfor (let i = k; i < a.length; i++) {\n  win += a[i] - a[i - k];\n  if (win > best) {\n    best = win;\n    at = i - k + 1;\n  }\n}\nconsole.log(best, at);",
+  "options": [
+   {
+    "id": "a",
+    "text": "15 3"
+   },
+   {
+    "id": "b",
+    "text": "15 4"
+   },
+   {
+    "id": "c",
+    "text": "17 3"
+   },
+   {
+    "id": "d",
+    "text": "16 3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The window adds the value entering and subtracts the one leaving, O(1) per step. The best sum is 15, first reached by the window starting at index 3. Because the test is > (not >=), a later tie doesn't move at."
+ },
+ {
+  "id": "gen-js2-key-order-75ed8403",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const o = { m: 0, 15: 1, 6: 2, a: 3, b: 4 };\nconsole.log(Object.keys(o).join(','));",
+  "options": [
+   {
+    "id": "a",
+    "text": "m,a,b,6,15"
+   },
+   {
+    "id": "b",
+    "text": "m,15,6,a,b"
+   },
+   {
+    "id": "c",
+    "text": "15,6,a,b,m"
+   },
+   {
+    "id": "d",
+    "text": "6,15,m,a,b"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Object keys that look like array indices (non-negative integers) always come first, in ascending order; the other string keys follow in insertion order. Use a Map when insertion order must be kept exactly."
+ },
+ {
+  "id": "gen-js2-char-count-ff49908a",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const counts = {};\nfor (const ch of 'assessment') {\n  counts[ch] = (counts[ch] || 0) + 1;\n}\nconsole.log(Object.keys(counts).length, counts['m']);",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 2"
+   },
+   {
+    "id": "b",
+    "text": "10 1"
+   },
+   {
+    "id": "c",
+    "text": "6 undefined"
+   },
+   {
+    "id": "d",
+    "text": "6 1"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "(counts[ch] || 0) + 1 starts each new letter at 1 and adds 1 for every repeat. \"assessment\" has 6 distinct letters, and \"m\" appears 1 time(s)."
+ },
+ {
+  "id": "gen-js2-fill-alias-4f1c8ffb",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const rows = Array(4).fill([]);\nrows[1].push(9);\nrows[2].push(5);\nconsole.log(rows[3].length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "0"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "fill([]) evaluates [] once and puts that same array in every slot, so all 4 rows are one array. Every push lands in it: length 2. Array.from with a function makes a new array per row."
+ },
+ {
+  "id": "gen-js2-shallow-copy-4bd45dec",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [[6, 5], [6]];\nconst b = [...a];\nb[0].push(79);\nb.push([0]);\nconsole.log(a.length, a[0].length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 2"
+   },
+   {
+    "id": "b",
+    "text": "3 3"
+   },
+   {
+    "id": "c",
+    "text": "3 2"
+   },
+   {
+    "id": "d",
+    "text": "2 3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "[...a] is a shallow copy: b is a new outer array (pushing to b leaves a with 2 rows), but its rows are the same inner arrays, so b[0].push also grows a[0] to 3 items."
+ },
+ {
+  "id": "gen-js2-lower-bound-677e6063",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [3, 7, 7, 8, 9, 18];\nlet lo = 0;\nlet hi = a.length;\nwhile (lo < hi) {\n  const mid = (lo + hi) >> 1;\n  if (a[mid] <= 21) lo = mid + 1;\n  else hi = mid;\n}\nconsole.log(lo);",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "-1"
+   },
+   {
+    "id": "c",
+    "text": "7"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "This binary search keeps hi as \"first index known to fail\". With <= it finds the first index whose value is greater than 21 (an upper bound): 6. (lo + hi) >> 1 is integer division by 2."
+ },
+ {
+  "id": "gen-js2-queue-order-c1353c5f",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const q = [1];\nconst out = [];\nwhile (out.length < 7) {\n  const x = q.shift();\n  out.push(x);\n  q.push(x + 3, x * 2);\n}\nconsole.log(out.join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 4 2 7 8 5 4"
+   },
+   {
+    "id": "b",
+    "text": "1 4 2 7 8 5"
+   },
+   {
+    "id": "c",
+    "text": "1 2 4 8 16 32 64"
+   },
+   {
+    "id": "d",
+    "text": "1 2 4 4 5 7 8"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "shift takes from the front and push adds to the back, so this is a queue and values come out level by level (breadth-first): 1 4 2 7 8 5 4. With pop instead of shift it would act as a stack and dive down one branch."
+ },
+ {
+  "id": "gen-js2-brackets-24bd0669",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = '({{}})';\nconst pairs = { ')': '(', ']': '[', '}': '{' };\nconst stack = [];\nlet depth = 0;\nlet bad = -1;\nfor (let i = 0; i < s.length; i++) {\n  const c = s[i];\n  if ('([{'.includes(c)) {\n    stack.push(c);\n    depth = Math.max(depth, stack.length);\n  } else if (pairs[c] !== stack.pop()) {\n    bad = i;\n    break;\n  }\n}\nconsole.log(depth, bad);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 -1"
+   },
+   {
+    "id": "b",
+    "text": "3 -1"
+   },
+   {
+    "id": "c",
+    "text": "3 0"
+   },
+   {
+    "id": "d",
+    "text": "2 -1"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each opener is pushed; each closer must match the opener on top of the stack. The deepest nesting is 3, and every closer matches, so bad stays -1."
+ },
+ {
+  "id": "gen-js2-sort-stable-062f52c8",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const people = [\n  { name: 'ben', score: 90 },\n  { name: 'hari', score: 90 },\n  { name: 'eva', score: 80 },\n  { name: 'chen', score: 60 },\n  { name: 'asha', score: 70 },\n];\npeople.sort((a, b) => b.score - a.score);\nconsole.log(people.map((p) => p.name).join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "hari ben eva asha chen"
+   },
+   {
+    "id": "b",
+    "text": "chen asha eva ben hari"
+   },
+   {
+    "id": "c",
+    "text": "asha ben chen eva hari"
+   },
+   {
+    "id": "d",
+    "text": "ben hari eva asha chen"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "b.score - a.score sorts from high to low. Array.prototype.sort is stable (guaranteed since ES2019), so people with equal scores keep their original order: ben hari eva asha chen."
+ },
+ {
+  "id": "gen-js2-window-code-1a7efc9b",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sliding-window",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 7, 5, 7, 3, 8, 6, 8];\nconst k = 3;\nlet win = 0;\nfor (let i = 0; i < k; i++) win += a[i];\nlet best = win;\nlet at = 0;\nfor (let i = k; i < a.length; i++) {\n  win += a[i] - a[i - k];\n  if (win > best) {\n    best = win;\n    at = i - k + 1;\n  }\n}\nconsole.log(best, at);",
+  "options": [
+   {
+    "id": "a",
+    "text": "22 5"
+   },
+   {
+    "id": "b",
+    "text": "22 6"
+   },
+   {
+    "id": "c",
+    "text": "22 7"
+   },
+   {
+    "id": "d",
+    "text": "23 5"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The window adds the value entering and subtracts the one leaving, O(1) per step. The best sum is 22, first reached by the window starting at index 5. Because the test is > (not >=), a later tie doesn't move at."
+ },
+ {
+  "id": "gen-js2-key-order-ca3c8aed",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const o = { 20: 0, x: 1, z: 2, a: 3, 14: 4 };\nconsole.log(Object.keys(o).join(','));",
+  "options": [
+   {
+    "id": "a",
+    "text": "20,x,z,a,14"
+   },
+   {
+    "id": "b",
+    "text": "14,20,a,x,z"
+   },
+   {
+    "id": "c",
+    "text": "x,z,a,14,20"
+   },
+   {
+    "id": "d",
+    "text": "14,20,x,z,a"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Object keys that look like array indices (non-negative integers) always come first, in ascending order; the other string keys follow in insertion order. Use a Map when insertion order must be kept exactly."
+ },
+ {
+  "id": "gen-js2-char-count-9106a6c7",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const counts = {};\nfor (const ch of 'mississippi') {\n  counts[ch] = (counts[ch] || 0) + 1;\n}\nconsole.log(counts['z'], counts['z'] ?? 0);",
+  "options": [
+   {
+    "id": "a",
+    "text": "undefined 0"
+   },
+   {
+    "id": "b",
+    "text": "null 0"
+   },
+   {
+    "id": "c",
+    "text": "0 0"
+   },
+   {
+    "id": "d",
+    "text": "undefined undefined"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A missing property is undefined (not 0, and no error), which is exactly why the loop uses (counts[ch] || 0). The ?? 0 turns undefined into 0."
+ },
+ {
+  "id": "gen-js2-fill-alias-9c2e2b36",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const rows = Array(4).fill([]);\nrows[2].push(4);\nrows[0].push(4);\nrows[0].push(8);\nconsole.log(rows[3].length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "0"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "fill([]) evaluates [] once and puts that same array in every slot, so all 4 rows are one array. Every push lands in it: length 3. Array.from with a function makes a new array per row."
+ },
+ {
+  "id": "gen-js2-shallow-copy-1d80a15d",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [[1, 9], [2]];\nconst b = structuredClone(a);\nb[0].push(87);\nb.push([0]);\nconsole.log(a.length, a[0].length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 2"
+   },
+   {
+    "id": "b",
+    "text": "2 2"
+   },
+   {
+    "id": "c",
+    "text": "3 3"
+   },
+   {
+    "id": "d",
+    "text": "2 3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "structuredClone makes a deep copy: new outer and inner arrays, so a is untouched (2 rows, a[0] still has 2 items)."
+ },
+ {
+  "id": "gen-js2-lower-bound-40cc9319",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [5, 8, 9, 11, 15, 16, 17];\nlet lo = 0;\nlet hi = a.length;\nwhile (lo < hi) {\n  const mid = (lo + hi) >> 1;\n  if (a[mid] < 16) lo = mid + 1;\n  else hi = mid;\n}\nconsole.log(lo);",
+  "options": [
+   {
+    "id": "a",
+    "text": "7"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "This binary search keeps hi as \"first index known to fail\". With < it finds the first index whose value is at least 16 (a lower bound): 5. (lo + hi) >> 1 is integer division by 2."
+ },
+ {
+  "id": "gen-js2-queue-order-d385d332",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const q = [3];\nconst out = [];\nwhile (out.length < 5) {\n  const x = q.shift();\n  out.push(x);\n  q.push(x + 3, x * 2);\n}\nconsole.log(out.join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 6 6 9"
+   },
+   {
+    "id": "b",
+    "text": "6 6 9 12 3"
+   },
+   {
+    "id": "c",
+    "text": "3 6 6 9 12"
+   },
+   {
+    "id": "d",
+    "text": "3 6 12 24 48"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "shift takes from the front and push adds to the back, so this is a queue and values come out level by level (breadth-first): 3 6 6 9 12. With pop instead of shift it would act as a stack and dive down one branch."
+ },
+ {
+  "id": "gen-js2-brackets-48a78516",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = '{[]{}}';\nconst pairs = { ')': '(', ']': '[', '}': '{' };\nconst stack = [];\nlet depth = 0;\nlet bad = -1;\nfor (let i = 0; i < s.length; i++) {\n  const c = s[i];\n  if ('([{'.includes(c)) {\n    stack.push(c);\n    depth = Math.max(depth, stack.length);\n  } else if (pairs[c] !== stack.pop()) {\n    bad = i;\n    break;\n  }\n}\nconsole.log(depth, bad);",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 -1"
+   },
+   {
+    "id": "b",
+    "text": "3 -1"
+   },
+   {
+    "id": "c",
+    "text": "2 0"
+   },
+   {
+    "id": "d",
+    "text": "2 -1"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Each opener is pushed; each closer must match the opener on top of the stack. The deepest nesting is 2, and every closer matches, so bad stays -1."
+ },
+ {
+  "id": "gen-js2-sort-stable-58bb5a67",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const people = [\n  { name: 'dev', score: 70 },\n  { name: 'eva', score: 60 },\n  { name: 'asha', score: 80 },\n  { name: 'gita', score: 90 },\n  { name: 'hari', score: 80 },\n];\npeople.sort((a, b) => b.score - a.score);\nconsole.log(people.map((p) => p.name).join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "gita hari asha dev eva"
+   },
+   {
+    "id": "b",
+    "text": "asha dev eva gita hari"
+   },
+   {
+    "id": "c",
+    "text": "eva dev asha hari gita"
+   },
+   {
+    "id": "d",
+    "text": "gita asha hari dev eva"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "b.score - a.score sorts from high to low. Array.prototype.sort is stable (guaranteed since ES2019), so people with equal scores keep their original order: gita asha hari dev eva."
+ },
+ {
+  "id": "gen-js2-window-code-35aae72c",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sliding-window",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [8, 3, 1, 7, 5, 1, 6];\nconst k = 2;\nlet win = 0;\nfor (let i = 0; i < k; i++) win += a[i];\nlet best = win;\nlet at = 0;\nfor (let i = k; i < a.length; i++) {\n  win += a[i] - a[i - k];\n  if (win > best) {\n    best = win;\n    at = i - k + 1;\n  }\n}\nconsole.log(best, at);",
+  "options": [
+   {
+    "id": "a",
+    "text": "12 4"
+   },
+   {
+    "id": "b",
+    "text": "15 3"
+   },
+   {
+    "id": "c",
+    "text": "12 3"
+   },
+   {
+    "id": "d",
+    "text": "13 3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The window adds the value entering and subtracts the one leaving, O(1) per step. The best sum is 12, first reached by the window starting at index 3. Because the test is > (not >=), a later tie doesn't move at."
+ },
+ {
+  "id": "gen-js2-key-order-ea8e367b",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const o = { m: 0, a: 1, 12: 2, 20: 3, b: 4 };\nconsole.log(Object.keys(o).join(','));",
+  "options": [
+   {
+    "id": "a",
+    "text": "m,a,b,12,20"
+   },
+   {
+    "id": "b",
+    "text": "12,20,a,b,m"
+   },
+   {
+    "id": "c",
+    "text": "12,20,m,a,b"
+   },
+   {
+    "id": "d",
+    "text": "m,a,12,20,b"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Object keys that look like array indices (non-negative integers) always come first, in ascending order; the other string keys follow in insertion order. Use a Map when insertion order must be kept exactly."
+ },
+ {
+  "id": "gen-js2-char-count-53717ff8",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const counts = {};\nfor (const ch of 'referee') {\n  counts[ch] = (counts[ch] || 0) + 1;\n}\nconsole.log(counts['z'], counts['z'] ?? 0);",
+  "options": [
+   {
+    "id": "a",
+    "text": "undefined 0"
+   },
+   {
+    "id": "b",
+    "text": "0 0"
+   },
+   {
+    "id": "c",
+    "text": "undefined undefined"
+   },
+   {
+    "id": "d",
+    "text": "null 0"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A missing property is undefined (not 0, and no error), which is exactly why the loop uses (counts[ch] || 0). The ?? 0 turns undefined into 0."
+ },
+ {
+  "id": "gen-js2-fill-alias-640702d2",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const rows = Array(3).fill([]);\nrows[2].push(9);\nrows[0].push(8);\nconsole.log(rows[1].length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "0"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "fill([]) evaluates [] once and puts that same array in every slot, so all 3 rows are one array. Every push lands in it: length 2. Array.from with a function makes a new array per row."
+ },
+ {
+  "id": "gen-js2-shallow-copy-aae3d0e7",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [[3, 8], [5]];\nconst b = structuredClone(a);\nb[0].push(50);\nb.push([0]);\nconsole.log(a.length, a[0].length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 3"
+   },
+   {
+    "id": "b",
+    "text": "3 3"
+   },
+   {
+    "id": "c",
+    "text": "2 2"
+   },
+   {
+    "id": "d",
+    "text": "3 2"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "structuredClone makes a deep copy: new outer and inner arrays, so a is untouched (2 rows, a[0] still has 2 items)."
+ },
+ {
+  "id": "gen-js2-lower-bound-2448a162",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [3, 3, 5, 5, 7, 9, 13, 16];\nlet lo = 0;\nlet hi = a.length;\nwhile (lo < hi) {\n  const mid = (lo + hi) >> 1;\n  if (a[mid] < 3) lo = mid + 1;\n  else hi = mid;\n}\nconsole.log(lo);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "0"
+   },
+   {
+    "id": "c",
+    "text": "-1"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "This binary search keeps hi as \"first index known to fail\". With < it finds the first index whose value is at least 3 (a lower bound): 0. (lo + hi) >> 1 is integer division by 2."
+ },
+ {
+  "id": "gen-js2-queue-order-3c9fc127",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const q = [3];\nconst out = [];\nwhile (out.length < 5) {\n  const x = q.shift();\n  out.push(x);\n  q.push(x + 1, x * 2);\n}\nconsole.log(out.join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 4 6 5 8"
+   },
+   {
+    "id": "b",
+    "text": "3 4 6 5"
+   },
+   {
+    "id": "c",
+    "text": "3 6 12 24 48"
+   },
+   {
+    "id": "d",
+    "text": "3 4 5 6 8"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "shift takes from the front and push adds to the back, so this is a queue and values come out level by level (breadth-first): 3 4 6 5 8. With pop instead of shift it would act as a stack and dive down one branch."
+ },
+ {
+  "id": "gen-js2-brackets-6d534245",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = '([]())[}';\nconst pairs = { ')': '(', ']': '[', '}': '{' };\nconst stack = [];\nlet depth = 0;\nlet bad = -1;\nfor (let i = 0; i < s.length; i++) {\n  const c = s[i];\n  if ('([{'.includes(c)) {\n    stack.push(c);\n    depth = Math.max(depth, stack.length);\n  } else if (pairs[c] !== stack.pop()) {\n    bad = i;\n    break;\n  }\n}\nconsole.log(depth, bad);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 7"
+   },
+   {
+    "id": "b",
+    "text": "2 7"
+   },
+   {
+    "id": "c",
+    "text": "4 7"
+   },
+   {
+    "id": "d",
+    "text": "2 -1"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each opener is pushed; each closer must match the opener on top of the stack. The deepest nesting is 2, and the closer at index 7 doesn't match, so the scan stops there."
+ },
+ {
+  "id": "gen-js2-sort-stable-2b1e7bc8",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const people = [\n  { name: 'farah', score: 80 },\n  { name: 'dev', score: 60 },\n  { name: 'chen', score: 90 },\n  { name: 'hari', score: 70 },\n  { name: 'ben', score: 70 },\n];\npeople.sort((a, b) => b.score - a.score);\nconsole.log(people.map((p) => p.name).join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "chen farah hari ben dev"
+   },
+   {
+    "id": "b",
+    "text": "dev hari ben farah chen"
+   },
+   {
+    "id": "c",
+    "text": "chen farah ben hari dev"
+   },
+   {
+    "id": "d",
+    "text": "ben chen dev farah hari"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "b.score - a.score sorts from high to low. Array.prototype.sort is stable (guaranteed since ES2019), so people with equal scores keep their original order: chen farah hari ben dev."
+ },
+ {
+  "id": "gen-js2-window-code-9b6a2010",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sliding-window",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 6, 8, 4, 4, 3, 8];\nconst k = 4;\nlet win = 0;\nfor (let i = 0; i < k; i++) win += a[i];\nlet best = win;\nlet at = 0;\nfor (let i = k; i < a.length; i++) {\n  win += a[i] - a[i - k];\n  if (win > best) {\n    best = win;\n    at = i - k + 1;\n  }\n}\nconsole.log(best, at);",
+  "options": [
+   {
+    "id": "a",
+    "text": "22 4"
+   },
+   {
+    "id": "b",
+    "text": "23 1"
+   },
+   {
+    "id": "c",
+    "text": "22 2"
+   },
+   {
+    "id": "d",
+    "text": "22 1"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The window adds the value entering and subtracts the one leaving, O(1) per step. The best sum is 22, first reached by the window starting at index 1. Because the test is > (not >=), a later tie doesn't move at."
+ },
+ {
+  "id": "gen-js2-key-order-169f840a",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const o = { m: 0, a: 1, 14: 2, 10: 3, b: 4 };\nconsole.log(Object.keys(o).join(','));",
+  "options": [
+   {
+    "id": "a",
+    "text": "m,a,14,10,b"
+   },
+   {
+    "id": "b",
+    "text": "10,14,a,b,m"
+   },
+   {
+    "id": "c",
+    "text": "m,a,b,10,14"
+   },
+   {
+    "id": "d",
+    "text": "10,14,m,a,b"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Object keys that look like array indices (non-negative integers) always come first, in ascending order; the other string keys follow in insertion order. Use a Map when insertion order must be kept exactly."
+ },
+ {
+  "id": "gen-js2-char-count-ad54c6ce",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const counts = {};\nfor (const ch of 'parallel') {\n  counts[ch] = (counts[ch] || 0) + 1;\n}\nconsole.log(counts['j'], counts['j'] ?? 0);",
+  "options": [
+   {
+    "id": "a",
+    "text": "null 0"
+   },
+   {
+    "id": "b",
+    "text": "undefined undefined"
+   },
+   {
+    "id": "c",
+    "text": "0 0"
+   },
+   {
+    "id": "d",
+    "text": "undefined 0"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A missing property is undefined (not 0, and no error), which is exactly why the loop uses (counts[ch] || 0). The ?? 0 turns undefined into 0."
+ },
+ {
+  "id": "gen-js2-fill-alias-812c6c47",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const rows = Array(4).fill([]);\nrows[3].push(4);\nrows[0].push(3);\nconsole.log(rows[2].length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "0"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "fill([]) evaluates [] once and puts that same array in every slot, so all 4 rows are one array. Every push lands in it: length 2. Array.from with a function makes a new array per row."
+ },
+ {
+  "id": "gen-js2-shallow-copy-049bdba0",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [[1, 3], [1]];\nconst b = structuredClone(a);\nb[0].push(39);\nb.push([0]);\nconsole.log(a.length, a[0].length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 2"
+   },
+   {
+    "id": "b",
+    "text": "3 3"
+   },
+   {
+    "id": "c",
+    "text": "2 3"
+   },
+   {
+    "id": "d",
+    "text": "2 2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "structuredClone makes a deep copy: new outer and inner arrays, so a is untouched (2 rows, a[0] still has 2 items)."
+ },
+ {
+  "id": "gen-js2-lower-bound-25f8fe13",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 6, 6, 8, 12, 14, 16];\nlet lo = 0;\nlet hi = a.length;\nwhile (lo < hi) {\n  const mid = (lo + hi) >> 1;\n  if (a[mid] < 10) lo = mid + 1;\n  else hi = mid;\n}\nconsole.log(lo);",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "-1"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "This binary search keeps hi as \"first index known to fail\". With < it finds the first index whose value is at least 10 (a lower bound): 4. (lo + hi) >> 1 is integer division by 2."
+ },
+ {
+  "id": "gen-js2-queue-order-2d5573fd",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const q = [4];\nconst out = [];\nwhile (out.length < 6) {\n  const x = q.shift();\n  out.push(x);\n  q.push(x + 1, x * 2);\n}\nconsole.log(out.join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 5 6 8 9 10"
+   },
+   {
+    "id": "b",
+    "text": "4 8 16 32 64 128"
+   },
+   {
+    "id": "c",
+    "text": "4 5 8 6 10 9"
+   },
+   {
+    "id": "d",
+    "text": "4 5 8 6 10"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "shift takes from the front and push adds to the back, so this is a queue and values come out level by level (breadth-first): 4 5 8 6 10 9. With pop instead of shift it would act as a stack and dive down one branch."
+ },
+ {
+  "id": "gen-js2-brackets-71504e93",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = '[{}][}';\nconst pairs = { ')': '(', ']': '[', '}': '{' };\nconst stack = [];\nlet depth = 0;\nlet bad = -1;\nfor (let i = 0; i < s.length; i++) {\n  const c = s[i];\n  if ('([{'.includes(c)) {\n    stack.push(c);\n    depth = Math.max(depth, stack.length);\n  } else if (pairs[c] !== stack.pop()) {\n    bad = i;\n    break;\n  }\n}\nconsole.log(depth, bad);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 5"
+   },
+   {
+    "id": "b",
+    "text": "2 -1"
+   },
+   {
+    "id": "c",
+    "text": "1 5"
+   },
+   {
+    "id": "d",
+    "text": "3 5"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Each opener is pushed; each closer must match the opener on top of the stack. The deepest nesting is 2, and the closer at index 5 doesn't match, so the scan stops there."
+ },
+ {
+  "id": "gen-js2-sort-stable-78979765",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const people = [\n  { name: 'gita', score: 70 },\n  { name: 'chen', score: 70 },\n  { name: 'hari', score: 70 },\n  { name: 'eva', score: 90 },\n  { name: 'asha', score: 60 },\n];\npeople.sort((a, b) => b.score - a.score);\nconsole.log(people.map((p) => p.name).join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "eva hari chen gita asha"
+   },
+   {
+    "id": "b",
+    "text": "asha chen eva gita hari"
+   },
+   {
+    "id": "c",
+    "text": "asha gita chen hari eva"
+   },
+   {
+    "id": "d",
+    "text": "eva gita chen hari asha"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "b.score - a.score sorts from high to low. Array.prototype.sort is stable (guaranteed since ES2019), so people with equal scores keep their original order: eva gita chen hari asha."
+ },
+ {
+  "id": "gen-js2-key-order-67eaf843",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const o = { 15: 0, 4: 1, x: 2, z: 3, b: 4 };\nconsole.log(Object.keys(o).join(','));",
+  "options": [
+   {
+    "id": "a",
+    "text": "15,4,b,x,z"
+   },
+   {
+    "id": "b",
+    "text": "x,z,b,4,15"
+   },
+   {
+    "id": "c",
+    "text": "15,4,x,z,b"
+   },
+   {
+    "id": "d",
+    "text": "4,15,x,z,b"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Object keys that look like array indices (non-negative integers) always come first, in ascending order; the other string keys follow in insertion order. Use a Map when insertion order must be kept exactly."
+ },
+ {
+  "id": "gen-js2-char-count-d14f8347",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const counts = {};\nfor (const ch of 'referee') {\n  counts[ch] = (counts[ch] || 0) + 1;\n}\nconsole.log(Object.keys(counts).length, counts['e']);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 4"
+   },
+   {
+    "id": "b",
+    "text": "3 5"
+   },
+   {
+    "id": "c",
+    "text": "7 4"
+   },
+   {
+    "id": "d",
+    "text": "3 3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "(counts[ch] || 0) + 1 starts each new letter at 1 and adds 1 for every repeat. \"referee\" has 3 distinct letters, and \"e\" appears 4 time(s)."
+ },
+ {
+  "id": "gen-js2-fill-alias-c0149a1c",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const rows = Array(4).fill([]);\nrows[2].push(6);\nrows[0].push(5);\nconsole.log(rows[3].length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "0"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "fill([]) evaluates [] once and puts that same array in every slot, so all 4 rows are one array. Every push lands in it: length 2. Array.from with a function makes a new array per row."
+ },
+ {
+  "id": "gen-js2-shallow-copy-b6ff3ef4",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [[9, 7], [6]];\nconst b = structuredClone(a);\nb[0].push(52);\nb.push([0]);\nconsole.log(a.length, a[0].length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 2"
+   },
+   {
+    "id": "b",
+    "text": "3 2"
+   },
+   {
+    "id": "c",
+    "text": "3 3"
+   },
+   {
+    "id": "d",
+    "text": "2 3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "structuredClone makes a deep copy: new outer and inner arrays, so a is untouched (2 rows, a[0] still has 2 items)."
+ },
+ {
+  "id": "gen-js2-lower-bound-7cd8e826",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [3, 11, 11, 13, 14, 19, 20];\nlet lo = 0;\nlet hi = a.length;\nwhile (lo < hi) {\n  const mid = (lo + hi) >> 1;\n  if (a[mid] <= 3) lo = mid + 1;\n  else hi = mid;\n}\nconsole.log(lo);",
+  "options": [
+   {
+    "id": "a",
+    "text": "0"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "This binary search keeps hi as \"first index known to fail\". With <= it finds the first index whose value is greater than 3 (an upper bound): 1. (lo + hi) >> 1 is integer division by 2."
+ },
+ {
+  "id": "gen-js2-queue-order-707fba87",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const q = [4];\nconst out = [];\nwhile (out.length < 6) {\n  const x = q.shift();\n  out.push(x);\n  q.push(x + 1, x * 3);\n}\nconsole.log(out.join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 5 6 12 13 15"
+   },
+   {
+    "id": "b",
+    "text": "4 5 12 6 15"
+   },
+   {
+    "id": "c",
+    "text": "4 5 12 6 15 13"
+   },
+   {
+    "id": "d",
+    "text": "4 12 36 108 324 972"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "shift takes from the front and push adds to the back, so this is a queue and values come out level by level (breadth-first): 4 5 12 6 15 13. With pop instead of shift it would act as a stack and dive down one branch."
+ },
+ {
+  "id": "gen-js2-brackets-cd5bb604",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = '[]()[][]';\nconst pairs = { ')': '(', ']': '[', '}': '{' };\nconst stack = [];\nlet depth = 0;\nlet bad = -1;\nfor (let i = 0; i < s.length; i++) {\n  const c = s[i];\n  if ('([{'.includes(c)) {\n    stack.push(c);\n    depth = Math.max(depth, stack.length);\n  } else if (pairs[c] !== stack.pop()) {\n    bad = i;\n    break;\n  }\n}\nconsole.log(depth, bad);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 -1"
+   },
+   {
+    "id": "b",
+    "text": "1 -1"
+   },
+   {
+    "id": "c",
+    "text": "2 -1"
+   },
+   {
+    "id": "d",
+    "text": "1 0"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each opener is pushed; each closer must match the opener on top of the stack. The deepest nesting is 1, and every closer matches, so bad stays -1."
+ },
+ {
+  "id": "gen-js2-sort-stable-e950361e",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const people = [\n  { name: 'ben', score: 60 },\n  { name: 'eva', score: 80 },\n  { name: 'farah', score: 90 },\n  { name: 'hari', score: 70 },\n  { name: 'gita', score: 80 },\n];\npeople.sort((a, b) => b.score - a.score);\nconsole.log(people.map((p) => p.name).join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "farah eva gita hari ben"
+   },
+   {
+    "id": "b",
+    "text": "farah gita eva hari ben"
+   },
+   {
+    "id": "c",
+    "text": "ben eva farah gita hari"
+   },
+   {
+    "id": "d",
+    "text": "ben hari eva gita farah"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "b.score - a.score sorts from high to low. Array.prototype.sort is stable (guaranteed since ES2019), so people with equal scores keep their original order: farah eva gita hari ben."
+ },
+ {
+  "id": "gen-js2-window-code-f0147ef6",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sliding-window",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 8, 7, 2, 9, 8, 1, 4];\nconst k = 4;\nlet win = 0;\nfor (let i = 0; i < k; i++) win += a[i];\nlet best = win;\nlet at = 0;\nfor (let i = k; i < a.length; i++) {\n  win += a[i] - a[i - k];\n  if (win > best) {\n    best = win;\n    at = i - k + 1;\n  }\n}\nconsole.log(best, at);",
+  "options": [
+   {
+    "id": "a",
+    "text": "26 2"
+   },
+   {
+    "id": "b",
+    "text": "26 1"
+   },
+   {
+    "id": "c",
+    "text": "26 4"
+   },
+   {
+    "id": "d",
+    "text": "27 1"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The window adds the value entering and subtracts the one leaving, O(1) per step. The best sum is 26, first reached by the window starting at index 1. Because the test is > (not >=), a later tie doesn't move at."
+ },
+ {
+  "id": "gen-js2-key-order-1fbd6570",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const o = { a: 0, 14: 1, m: 2, 9: 3, z: 4 };\nconsole.log(Object.keys(o).join(','));",
+  "options": [
+   {
+    "id": "a",
+    "text": "9,14,a,m,z"
+   },
+   {
+    "id": "b",
+    "text": "a,m,z,9,14"
+   },
+   {
+    "id": "c",
+    "text": "14,9,a,m,z"
+   },
+   {
+    "id": "d",
+    "text": "a,14,m,9,z"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Object keys that look like array indices (non-negative integers) always come first, in ascending order; the other string keys follow in insertion order. Use a Map when insertion order must be kept exactly."
+ },
+ {
+  "id": "gen-js2-char-count-e23fdfab",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const counts = {};\nfor (const ch of 'coffee') {\n  counts[ch] = (counts[ch] || 0) + 1;\n}\nconsole.log(Object.keys(counts).length, counts['e']);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 2"
+   },
+   {
+    "id": "b",
+    "text": "4 3"
+   },
+   {
+    "id": "c",
+    "text": "6 2"
+   },
+   {
+    "id": "d",
+    "text": "4 1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "(counts[ch] || 0) + 1 starts each new letter at 1 and adds 1 for every repeat. \"coffee\" has 4 distinct letters, and \"e\" appears 2 time(s)."
+ },
+ {
+  "id": "gen-js2-fill-alias-81e359fd",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const rows = Array(3).fill([]);\nrows[2].push(7);\nrows[0].push(2);\nrows[2].push(2);\nconsole.log(rows[1].length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "0"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "fill([]) evaluates [] once and puts that same array in every slot, so all 3 rows are one array. Every push lands in it: length 3. Array.from with a function makes a new array per row."
+ },
+ {
+  "id": "gen-js2-shallow-copy-7243cdd5",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [[4, 6], [5]];\nconst b = structuredClone(a);\nb[0].push(61);\nb.push([0]);\nconsole.log(a.length, a[0].length);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 2"
+   },
+   {
+    "id": "b",
+    "text": "3 3"
+   },
+   {
+    "id": "c",
+    "text": "2 3"
+   },
+   {
+    "id": "d",
+    "text": "2 2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "structuredClone makes a deep copy: new outer and inner arrays, so a is untouched (2 rows, a[0] still has 2 items)."
+ },
+ {
+  "id": "gen-js2-lower-bound-d974862a",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const a = [2, 8, 9, 13, 13, 13, 20];\nlet lo = 0;\nlet hi = a.length;\nwhile (lo < hi) {\n  const mid = (lo + hi) >> 1;\n  if (a[mid] <= 9) lo = mid + 1;\n  else hi = mid;\n}\nconsole.log(lo);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "This binary search keeps hi as \"first index known to fail\". With <= it finds the first index whose value is greater than 9 (an upper bound): 3. (lo + hi) >> 1 is integer division by 2."
+ },
+ {
+  "id": "gen-js2-queue-order-91e00692",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "queue",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const q = [4];\nconst out = [];\nwhile (out.length < 5) {\n  const x = q.shift();\n  out.push(x);\n  q.push(x + 3, x * 2);\n}\nconsole.log(out.join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 7 8 10 14"
+   },
+   {
+    "id": "b",
+    "text": "7 8 10 14 4"
+   },
+   {
+    "id": "c",
+    "text": "4 7 8 10"
+   },
+   {
+    "id": "d",
+    "text": "4 8 16 32 64"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "shift takes from the front and push adds to the back, so this is a queue and values come out level by level (breadth-first): 4 7 8 10 14. With pop instead of shift it would act as a stack and dive down one branch."
+ },
+ {
+  "id": "gen-js2-brackets-93a0c845",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "stack",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const s = '[({})()]';\nconst pairs = { ')': '(', ']': '[', '}': '{' };\nconst stack = [];\nlet depth = 0;\nlet bad = -1;\nfor (let i = 0; i < s.length; i++) {\n  const c = s[i];\n  if ('([{'.includes(c)) {\n    stack.push(c);\n    depth = Math.max(depth, stack.length);\n  } else if (pairs[c] !== stack.pop()) {\n    bad = i;\n    break;\n  }\n}\nconsole.log(depth, bad);",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 -1"
+   },
+   {
+    "id": "b",
+    "text": "4 -1"
+   },
+   {
+    "id": "c",
+    "text": "2 -1"
+   },
+   {
+    "id": "d",
+    "text": "3 0"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Each opener is pushed; each closer must match the opener on top of the stack. The deepest nesting is 3, and every closer matches, so bad stays -1."
+ },
+ {
+  "id": "gen-js2-memo-calls-40ae72e9",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const memo = new Map();\nlet calls = 0;\nfunction f(n) {\n  calls++;\n  if (n < 2) return n;\n  if (memo.has(n)) return memo.get(n);\n  const v = f(n - 1) + f(n - 2);\n  memo.set(n, v);\n  return v;\n}\nconsole.log(f(16), calls);",
+  "options": [
+   {
+    "id": "a",
+    "text": "987 31"
+   },
+   {
+    "id": "b",
+    "text": "987 32"
+   },
+   {
+    "id": "c",
+    "text": "987 17"
+   },
+   {
+    "id": "d",
+    "text": "987 16"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "calls++ runs before the memo check, so cache hits are counted too. f(n) fully computes f(n − 1), after which f(n − 2) is a cache hit or a base case, so about two calls per level: 31 calls for f(16) = 987. Without the memo it would be exponential."
+ },
+ {
+  "id": "gen-js2-coin-dp-43c921db",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const coins = [1, 4, 5];\nconst n = 12;\nconst dp = Array(n + 1).fill(Infinity);\ndp[0] = 0;\nfor (let i = 1; i <= n; i++) {\n  for (const c of coins) {\n    if (c <= i) dp[i] = Math.min(dp[i], dp[i - c] + 1);\n  }\n}\nconsole.log(dp[n]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "Infinity"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "dp[i] is the fewest coins that make i: try each coin c and take 1 + dp[i − c]. dp[12] = 3. Always taking the biggest coin would give 4, so greedy is not safe for these coins."
+ },
+ {
+  "id": "gen-js2-grid-bfs-18ca8eb1",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const grid = [\n  '...#',\n  '.###',\n  '..#.',\n  '#.#.',\n];\nconst dist = grid.map((row) => Array(row.length).fill(-1));\ndist[0][0] = 0;\nconst q = [[0, 0]];\nwhile (q.length) {\n  const [i, j] = q.shift();\n  for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n    const a = i + di, b = j + dj;\n    if (grid[a]?.[b] === '.' && dist[a][b] === -1) {\n      dist[a][b] = dist[i][j] + 1;\n      q.push([a, b]);\n    }\n  }\n}\nconsole.log(dist[3][3]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "6"
+   },
+   {
+    "id": "b",
+    "text": "-1"
+   },
+   {
+    "id": "c",
+    "text": "0"
+   },
+   {
+    "id": "d",
+    "text": "1"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Walls (#) cut the bottom-right corner off, so BFS never reaches it and dist stays -1."
+ },
+ {
+  "id": "gen-js2-heap-code-c77c6ba7",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const h = [];\nfunction push(x) {\n  h.push(x);\n  let i = h.length - 1;\n  while (i > 0 && h[(i - 1) >> 1] > h[i]) {\n    const p = (i - 1) >> 1;\n    [h[p], h[i]] = [h[i], h[p]];\n    i = p;\n  }\n}\nfor (const x of [7, 34, 28, 9, 6, 15, 18]) push(x);\nconsole.log(h.join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 7 9 15 18 28 34"
+   },
+   {
+    "id": "b",
+    "text": "6 7 15 34 9 28 18"
+   },
+   {
+    "id": "c",
+    "text": "7 34 28 9 6 15 18"
+   },
+   {
+    "id": "d",
+    "text": "34 28 18 15 9 7 6"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each push adds at the end and swaps up while the parent (index (i − 1) >> 1) is bigger. The result is a valid min-heap, smallest at h[0], but not a sorted array: 6 7 15 34 9 28 18."
+ },
+ {
+  "id": "gen-js2-permutations-bcd588c3",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const out = [];\nfunction perm(prefix, rest) {\n  if (!rest.length) {\n    out.push(prefix);\n    return;\n  }\n  for (let i = 0; i < rest.length; i++) {\n    perm(prefix + rest[i], rest.slice(0, i) + rest.slice(i + 1));\n  }\n}\nperm('', 'abc');\nconsole.log(out.length, out[2]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 bac"
+   },
+   {
+    "id": "b",
+    "text": "6 bca"
+   },
+   {
+    "id": "c",
+    "text": "27 bac"
+   },
+   {
+    "id": "d",
+    "text": "6 acb"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Each level picks one remaining letter and recurses on the rest, so there are 3! = 6 permutations, produced in order of the letters' positions. Index 2 is \"bac\"."
+ },
+ {
+  "id": "gen-js2-number-limits-7691229f",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(1.1 + 2.2);",
+  "options": [
+   {
+    "id": "a",
+    "text": "NaN"
+   },
+   {
+    "id": "b",
+    "text": "3.30000000000001"
+   },
+   {
+    "id": "c",
+    "text": "3.3000000000000003"
+   },
+   {
+    "id": "d",
+    "text": "3.3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "1.1 and friends have no exact binary form, so the result carries a tiny rounding error and prints as 3.3000000000000003. Compare floats with a tolerance, such as Math.abs(x − y) < 1e-9."
+ },
+ {
+  "id": "gen-js2-memo-calls-ed02f65c",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const memo = new Map();\nlet calls = 0;\nfunction f(n) {\n  calls++;\n  if (n < 2) return n;\n  if (memo.has(n)) return memo.get(n);\n  const v = f(n - 1) + f(n - 2);\n  memo.set(n, v);\n  return v;\n}\nconsole.log(f(28), calls);",
+  "options": [
+   {
+    "id": "a",
+    "text": "317811 29"
+   },
+   {
+    "id": "b",
+    "text": "317811 56"
+   },
+   {
+    "id": "c",
+    "text": "317811 28"
+   },
+   {
+    "id": "d",
+    "text": "317811 55"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "calls++ runs before the memo check, so cache hits are counted too. f(n) fully computes f(n − 1), after which f(n − 2) is a cache hit or a base case, so about two calls per level: 55 calls for f(28) = 317811. Without the memo it would be exponential."
+ },
+ {
+  "id": "gen-js2-coin-dp-205a57b3",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const coins = [1, 3, 4];\nconst n = 7;\nconst dp = Array(n + 1).fill(Infinity);\ndp[0] = 0;\nfor (let i = 1; i <= n; i++) {\n  for (const c of coins) {\n    if (c <= i) dp[i] = Math.min(dp[i], dp[i - c] + 1);\n  }\n}\nconsole.log(dp[n]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "Infinity"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "dp[i] is the fewest coins that make i: try each coin c and take 1 + dp[i − c]. dp[7] = 2."
+ },
+ {
+  "id": "gen-js2-grid-bfs-8310f558",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const grid = [\n  '....',\n  '...#',\n  '#...',\n  '.#..',\n];\nconst dist = grid.map((row) => Array(row.length).fill(-1));\ndist[0][0] = 0;\nconst q = [[0, 0]];\nwhile (q.length) {\n  const [i, j] = q.shift();\n  for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n    const a = i + di, b = j + dj;\n    if (grid[a]?.[b] === '.' && dist[a][b] === -1) {\n      dist[a][b] = dist[i][j] + 1;\n      q.push([a, b]);\n    }\n  }\n}\nconsole.log(dist[3][3]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "7"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "-1"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "BFS from the top-left fills distances ring by ring around the walls (#); the bottom-right corner is 6 steps away. grid[a]?.[b] safely returns undefined outside the grid."
+ },
+ {
+  "id": "gen-js2-heap-code-d5c5b248",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const h = [];\nfunction push(x) {\n  h.push(x);\n  let i = h.length - 1;\n  while (i > 0 && h[(i - 1) >> 1] > h[i]) {\n    const p = (i - 1) >> 1;\n    [h[p], h[i]] = [h[i], h[p]];\n    i = p;\n  }\n}\nfor (const x of [6, 3, 41, 14, 33, 27]) push(x);\nconsole.log(h.join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 6 27 14 33 41"
+   },
+   {
+    "id": "b",
+    "text": "41 33 27 14 6 3"
+   },
+   {
+    "id": "c",
+    "text": "3 6 14 27 33 41"
+   },
+   {
+    "id": "d",
+    "text": "6 3 41 14 33 27"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Each push adds at the end and swaps up while the parent (index (i − 1) >> 1) is bigger. The result is a valid min-heap, smallest at h[0], but not a sorted array: 3 6 27 14 33 41."
+ },
+ {
+  "id": "gen-js2-permutations-86acec02",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const out = [];\nfunction perm(prefix, rest) {\n  if (!rest.length) {\n    out.push(prefix);\n    return;\n  }\n  for (let i = 0; i < rest.length; i++) {\n    perm(prefix + rest[i], rest.slice(0, i) + rest.slice(i + 1));\n  }\n}\nperm('', 'cbda');\nconsole.log(out.length, out[10]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "24 badc"
+   },
+   {
+    "id": "b",
+    "text": "256 bacd"
+   },
+   {
+    "id": "c",
+    "text": "24 bacd"
+   },
+   {
+    "id": "d",
+    "text": "24 bdac"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Each level picks one remaining letter and recurses on the rest, so there are 4! = 24 permutations, produced in order of the letters' positions. Index 10 is \"bacd\"."
+ },
+ {
+  "id": "gen-js2-number-limits-99f25e7b",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(0.1 + 0.2);",
+  "options": [
+   {
+    "id": "a",
+    "text": "0.30000000000000004"
+   },
+   {
+    "id": "b",
+    "text": "NaN"
+   },
+   {
+    "id": "c",
+    "text": "0.3"
+   },
+   {
+    "id": "d",
+    "text": "0.30000000000001"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "0.1 and friends have no exact binary form, so the result carries a tiny rounding error and prints as 0.30000000000000004. Compare floats with a tolerance, such as Math.abs(x − y) < 1e-9."
+ },
+ {
+  "id": "gen-js2-memo-calls-cc813e04",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const memo = new Map();\nlet calls = 0;\nfunction f(n) {\n  calls++;\n  if (n < 2) return n;\n  if (memo.has(n)) return memo.get(n);\n  const v = f(n - 1) + f(n - 2);\n  memo.set(n, v);\n  return v;\n}\nconsole.log(f(11), calls);",
+  "options": [
+   {
+    "id": "a",
+    "text": "89 12"
+   },
+   {
+    "id": "b",
+    "text": "89 21"
+   },
+   {
+    "id": "c",
+    "text": "89 22"
+   },
+   {
+    "id": "d",
+    "text": "89 11"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "calls++ runs before the memo check, so cache hits are counted too. f(n) fully computes f(n − 1), after which f(n − 2) is a cache hit or a base case, so about two calls per level: 21 calls for f(11) = 89. Without the memo it would be exponential."
+ },
+ {
+  "id": "gen-js2-coin-dp-225d534e",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const coins = [1, 7, 10];\nconst n = 9;\nconst dp = Array(n + 1).fill(Infinity);\ndp[0] = 0;\nfor (let i = 1; i <= n; i++) {\n  for (const c of coins) {\n    if (c <= i) dp[i] = Math.min(dp[i], dp[i - c] + 1);\n  }\n}\nconsole.log(dp[n]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "Infinity"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "dp[i] is the fewest coins that make i: try each coin c and take 1 + dp[i − c]. dp[9] = 3."
+ },
+ {
+  "id": "gen-js2-grid-bfs-f237cf1d",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const grid = [\n  '....',\n  '..#.',\n  '..#.',\n  '....',\n];\nconst dist = grid.map((row) => Array(row.length).fill(-1));\ndist[0][0] = 0;\nconst q = [[0, 0]];\nwhile (q.length) {\n  const [i, j] = q.shift();\n  for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n    const a = i + di, b = j + dj;\n    if (grid[a]?.[b] === '.' && dist[a][b] === -1) {\n      dist[a][b] = dist[i][j] + 1;\n      q.push([a, b]);\n    }\n  }\n}\nconsole.log(dist[3][3]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "-1"
+   },
+   {
+    "id": "c",
+    "text": "7"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "BFS from the top-left fills distances ring by ring around the walls (#); the bottom-right corner is 6 steps away. grid[a]?.[b] safely returns undefined outside the grid."
+ },
+ {
+  "id": "gen-js2-heap-code-8cac46e1",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const h = [];\nfunction push(x) {\n  h.push(x);\n  let i = h.length - 1;\n  while (i > 0 && h[(i - 1) >> 1] > h[i]) {\n    const p = (i - 1) >> 1;\n    [h[p], h[i]] = [h[i], h[p]];\n    i = p;\n  }\n}\nfor (const x of [23, 29, 34, 15, 11, 12, 13]) push(x);\nconsole.log(h.join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "34 29 23 15 13 12 11"
+   },
+   {
+    "id": "b",
+    "text": "11 12 13 15 23 29 34"
+   },
+   {
+    "id": "c",
+    "text": "11 15 12 29 23 34 13"
+   },
+   {
+    "id": "d",
+    "text": "23 29 34 15 11 12 13"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Each push adds at the end and swaps up while the parent (index (i − 1) >> 1) is bigger. The result is a valid min-heap, smallest at h[0], but not a sorted array: 11 15 12 29 23 34 13."
+ },
+ {
+  "id": "gen-js2-permutations-755e1195",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const out = [];\nfunction perm(prefix, rest) {\n  if (!rest.length) {\n    out.push(prefix);\n    return;\n  }\n  for (let i = 0; i < rest.length; i++) {\n    perm(prefix + rest[i], rest.slice(0, i) + rest.slice(i + 1));\n  }\n}\nperm('', 'acd');\nconsole.log(out.length, out[2]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 adc"
+   },
+   {
+    "id": "b",
+    "text": "6 cad"
+   },
+   {
+    "id": "c",
+    "text": "27 cad"
+   },
+   {
+    "id": "d",
+    "text": "6 cda"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each level picks one remaining letter and recurses on the rest, so there are 3! = 6 permutations, produced in order of the letters' positions. Index 2 is \"cad\"."
+ },
+ {
+  "id": "gen-js2-number-limits-e426e6e3",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(2 ** 53 + 2);",
+  "options": [
+   {
+    "id": "a",
+    "text": "9007199254740996"
+   },
+   {
+    "id": "b",
+    "text": "9007199254740994"
+   },
+   {
+    "id": "c",
+    "text": "9007199254740992"
+   },
+   {
+    "id": "d",
+    "text": "9007199254740995"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Numbers are 64-bit floats with 53 bits of precision, so above Number.MAX_SAFE_INTEGER (2^53 − 1) not every integer exists. 2^53 + 2 rounds to the nearest representable value, 9007199254740994. Use BigInt (2n ** 53n + 2n) for exact big integers."
+ },
+ {
+  "id": "gen-js2-memo-calls-f0882441",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const memo = new Map();\nlet calls = 0;\nfunction f(n) {\n  calls++;\n  if (n < 2) return n;\n  if (memo.has(n)) return memo.get(n);\n  const v = f(n - 1) + f(n - 2);\n  memo.set(n, v);\n  return v;\n}\nconsole.log(f(8), calls);",
+  "options": [
+   {
+    "id": "a",
+    "text": "21 16"
+   },
+   {
+    "id": "b",
+    "text": "21 9"
+   },
+   {
+    "id": "c",
+    "text": "21 15"
+   },
+   {
+    "id": "d",
+    "text": "21 8"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "calls++ runs before the memo check, so cache hits are counted too. f(n) fully computes f(n − 1), after which f(n − 2) is a cache hit or a base case, so about two calls per level: 15 calls for f(8) = 21. Without the memo it would be exponential."
+ },
+ {
+  "id": "gen-js2-coin-dp-6bbac2ab",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const coins = [1, 3, 4];\nconst n = 8;\nconst dp = Array(n + 1).fill(Infinity);\ndp[0] = 0;\nfor (let i = 1; i <= n; i++) {\n  for (const c of coins) {\n    if (c <= i) dp[i] = Math.min(dp[i], dp[i - c] + 1);\n  }\n}\nconsole.log(dp[n]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "Infinity"
+   },
+   {
+    "id": "d",
+    "text": "1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "dp[i] is the fewest coins that make i: try each coin c and take 1 + dp[i − c]. dp[8] = 2."
+ },
+ {
+  "id": "gen-js2-grid-bfs-9a81946c",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const grid = [\n  '....',\n  '..#.',\n  '....',\n  '....',\n];\nconst dist = grid.map((row) => Array(row.length).fill(-1));\ndist[0][0] = 0;\nconst q = [[0, 0]];\nwhile (q.length) {\n  const [i, j] = q.shift();\n  for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n    const a = i + di, b = j + dj;\n    if (grid[a]?.[b] === '.' && dist[a][b] === -1) {\n      dist[a][b] = dist[i][j] + 1;\n      q.push([a, b]);\n    }\n  }\n}\nconsole.log(dist[3][3]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "-1"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "7"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "BFS from the top-left fills distances ring by ring around the walls (#); the bottom-right corner is 6 steps away. grid[a]?.[b] safely returns undefined outside the grid."
+ },
+ {
+  "id": "gen-js2-heap-code-8e693587",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const h = [];\nfunction push(x) {\n  h.push(x);\n  let i = h.length - 1;\n  while (i > 0 && h[(i - 1) >> 1] > h[i]) {\n    const p = (i - 1) >> 1;\n    [h[p], h[i]] = [h[i], h[p]];\n    i = p;\n  }\n}\nfor (const x of [47, 17, 32, 36, 16, 27]) push(x);\nconsole.log(h.join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "47 36 32 27 17 16"
+   },
+   {
+    "id": "b",
+    "text": "47 17 32 36 16 27"
+   },
+   {
+    "id": "c",
+    "text": "16 17 27 32 36 47"
+   },
+   {
+    "id": "d",
+    "text": "16 17 27 47 36 32"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Each push adds at the end and swaps up while the parent (index (i − 1) >> 1) is bigger. The result is a valid min-heap, smallest at h[0], but not a sorted array: 16 17 27 47 36 32."
+ },
+ {
+  "id": "gen-js2-permutations-4838ab66",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const out = [];\nfunction perm(prefix, rest) {\n  if (!rest.length) {\n    out.push(prefix);\n    return;\n  }\n  for (let i = 0; i < rest.length; i++) {\n    perm(prefix + rest[i], rest.slice(0, i) + rest.slice(i + 1));\n  }\n}\nperm('', 'dab');\nconsole.log(out.length, out[4]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 abd"
+   },
+   {
+    "id": "b",
+    "text": "27 bda"
+   },
+   {
+    "id": "c",
+    "text": "6 bad"
+   },
+   {
+    "id": "d",
+    "text": "6 bda"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Each level picks one remaining letter and recurses on the rest, so there are 3! = 6 permutations, produced in order of the letters' positions. Index 4 is \"bda\"."
+ },
+ {
+  "id": "gen-js2-number-limits-a55bb4fe",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(2 ** 53 + 4);",
+  "options": [
+   {
+    "id": "a",
+    "text": "9007199254740997"
+   },
+   {
+    "id": "b",
+    "text": "9007199254740998"
+   },
+   {
+    "id": "c",
+    "text": "9007199254740992"
+   },
+   {
+    "id": "d",
+    "text": "9007199254740996"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Numbers are 64-bit floats with 53 bits of precision, so above Number.MAX_SAFE_INTEGER (2^53 − 1) not every integer exists. 2^53 + 4 rounds to the nearest representable value, 9007199254740996. Use BigInt (2n ** 53n + 4n) for exact big integers."
+ },
+ {
+  "id": "gen-js2-memo-calls-e69c5a87",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const memo = new Map();\nlet calls = 0;\nfunction f(n) {\n  calls++;\n  if (n < 2) return n;\n  if (memo.has(n)) return memo.get(n);\n  const v = f(n - 1) + f(n - 2);\n  memo.set(n, v);\n  return v;\n}\nconsole.log(f(19), calls);",
+  "options": [
+   {
+    "id": "a",
+    "text": "4181 38"
+   },
+   {
+    "id": "b",
+    "text": "4181 20"
+   },
+   {
+    "id": "c",
+    "text": "4181 37"
+   },
+   {
+    "id": "d",
+    "text": "4181 19"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "calls++ runs before the memo check, so cache hits are counted too. f(n) fully computes f(n − 1), after which f(n − 2) is a cache hit or a base case, so about two calls per level: 37 calls for f(19) = 4181. Without the memo it would be exponential."
+ },
+ {
+  "id": "gen-js2-coin-dp-ae41e4a2",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const coins = [1, 7, 10];\nconst n = 13;\nconst dp = Array(n + 1).fill(Infinity);\ndp[0] = 0;\nfor (let i = 1; i <= n; i++) {\n  for (const c of coins) {\n    if (c <= i) dp[i] = Math.min(dp[i], dp[i - c] + 1);\n  }\n}\nconsole.log(dp[n]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "Infinity"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "dp[i] is the fewest coins that make i: try each coin c and take 1 + dp[i − c]. dp[13] = 4."
+ },
+ {
+  "id": "gen-js2-grid-bfs-edc63f20",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const grid = [\n  '....',\n  '####',\n  '##..',\n  '.#..',\n];\nconst dist = grid.map((row) => Array(row.length).fill(-1));\ndist[0][0] = 0;\nconst q = [[0, 0]];\nwhile (q.length) {\n  const [i, j] = q.shift();\n  for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n    const a = i + di, b = j + dj;\n    if (grid[a]?.[b] === '.' && dist[a][b] === -1) {\n      dist[a][b] = dist[i][j] + 1;\n      q.push([a, b]);\n    }\n  }\n}\nconsole.log(dist[3][3]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "0"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "-1"
+   },
+   {
+    "id": "d",
+    "text": "1"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Walls (#) cut the bottom-right corner off, so BFS never reaches it and dist stays -1."
+ },
+ {
+  "id": "gen-js2-heap-code-ab1acf1d",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const h = [];\nfunction push(x) {\n  h.push(x);\n  let i = h.length - 1;\n  while (i > 0 && h[(i - 1) >> 1] > h[i]) {\n    const p = (i - 1) >> 1;\n    [h[p], h[i]] = [h[i], h[p]];\n    i = p;\n  }\n}\nfor (const x of [5, 26, 31, 12, 18, 29]) push(x);\nconsole.log(h.join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "5 12 18 26 29 31"
+   },
+   {
+    "id": "b",
+    "text": "5 26 31 12 18 29"
+   },
+   {
+    "id": "c",
+    "text": "31 29 26 18 12 5"
+   },
+   {
+    "id": "d",
+    "text": "5 12 29 26 18 31"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Each push adds at the end and swaps up while the parent (index (i − 1) >> 1) is bigger. The result is a valid min-heap, smallest at h[0], but not a sorted array: 5 12 29 26 18 31."
+ },
+ {
+  "id": "gen-js2-permutations-5fbe60c8",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const out = [];\nfunction perm(prefix, rest) {\n  if (!rest.length) {\n    out.push(prefix);\n    return;\n  }\n  for (let i = 0; i < rest.length; i++) {\n    perm(prefix + rest[i], rest.slice(0, i) + rest.slice(i + 1));\n  }\n}\nperm('', 'acdb');\nconsole.log(out.length, out[19]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "24 badc"
+   },
+   {
+    "id": "b",
+    "text": "24 bacd"
+   },
+   {
+    "id": "c",
+    "text": "24 bcad"
+   },
+   {
+    "id": "d",
+    "text": "256 badc"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Each level picks one remaining letter and recurses on the rest, so there are 4! = 24 permutations, produced in order of the letters' positions. Index 19 is \"badc\"."
+ },
+ {
+  "id": "gen-js2-coin-dp-da22e9da",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const coins = [1, 5, 6, 9];\nconst n = 8;\nconst dp = Array(n + 1).fill(Infinity);\ndp[0] = 0;\nfor (let i = 1; i <= n; i++) {\n  for (const c of coins) {\n    if (c <= i) dp[i] = Math.min(dp[i], dp[i - c] + 1);\n  }\n}\nconsole.log(dp[n]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "Infinity"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "dp[i] is the fewest coins that make i: try each coin c and take 1 + dp[i − c]. dp[8] = 3."
+ },
+ {
+  "id": "gen-js2-grid-bfs-d1df0220",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const grid = [\n  '..##',\n  '#..#',\n  '...#',\n  '....',\n];\nconst dist = grid.map((row) => Array(row.length).fill(-1));\ndist[0][0] = 0;\nconst q = [[0, 0]];\nwhile (q.length) {\n  const [i, j] = q.shift();\n  for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n    const a = i + di, b = j + dj;\n    if (grid[a]?.[b] === '.' && dist[a][b] === -1) {\n      dist[a][b] = dist[i][j] + 1;\n      q.push([a, b]);\n    }\n  }\n}\nconsole.log(dist[3][3]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "7"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "-1"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "BFS from the top-left fills distances ring by ring around the walls (#); the bottom-right corner is 6 steps away. grid[a]?.[b] safely returns undefined outside the grid."
+ },
+ {
+  "id": "gen-js2-heap-code-4302c9cf",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const h = [];\nfunction push(x) {\n  h.push(x);\n  let i = h.length - 1;\n  while (i > 0 && h[(i - 1) >> 1] > h[i]) {\n    const p = (i - 1) >> 1;\n    [h[p], h[i]] = [h[i], h[p]];\n    i = p;\n  }\n}\nfor (const x of [5, 26, 20, 23, 16, 37]) push(x);\nconsole.log(h.join(' '));",
+  "options": [
+   {
+    "id": "a",
+    "text": "5 16 20 23 26 37"
+   },
+   {
+    "id": "b",
+    "text": "5 16 20 26 23 37"
+   },
+   {
+    "id": "c",
+    "text": "5 26 20 23 16 37"
+   },
+   {
+    "id": "d",
+    "text": "37 26 23 20 16 5"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each push adds at the end and swaps up while the parent (index (i − 1) >> 1) is bigger. The result is a valid min-heap, smallest at h[0], but not a sorted array: 5 16 20 26 23 37."
+ },
+ {
+  "id": "gen-js2-permutations-126f7ddb",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const out = [];\nfunction perm(prefix, rest) {\n  if (!rest.length) {\n    out.push(prefix);\n    return;\n  }\n  for (let i = 0; i < rest.length; i++) {\n    perm(prefix + rest[i], rest.slice(0, i) + rest.slice(i + 1));\n  }\n}\nperm('', 'bcd');\nconsole.log(out.length, out[1]);",
+  "options": [
+   {
+    "id": "a",
+    "text": "27 bdc"
+   },
+   {
+    "id": "b",
+    "text": "6 bcd"
+   },
+   {
+    "id": "c",
+    "text": "6 cbd"
+   },
+   {
+    "id": "d",
+    "text": "6 bdc"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Each level picks one remaining letter and recurses on the rest, so there are 3! = 6 permutations, produced in order of the letters' positions. Index 1 is \"bdc\"."
+ },
+ {
+  "id": "gen-js2-number-limits-98ac10e9",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "console.log(2 ** 53 + 1);",
+  "options": [
+   {
+    "id": "a",
+    "text": "9007199254740995"
+   },
+   {
+    "id": "b",
+    "text": "Infinity"
+   },
+   {
+    "id": "c",
+    "text": "9007199254740993"
+   },
+   {
+    "id": "d",
+    "text": "9007199254740992"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Numbers are 64-bit floats with 53 bits of precision, so above Number.MAX_SAFE_INTEGER (2^53 − 1) not every integer exists. 2^53 + 1 rounds to the nearest representable value, 9007199254740992. Use BigInt (2n ** 53n + 1n) for exact big integers."
+ },
+ {
+  "id": "gen-js2-memo-calls-fd05ceea",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "javascript",
+  "codeBlock": "const memo = new Map();\nlet calls = 0;\nfunction f(n) {\n  calls++;\n  if (n < 2) return n;\n  if (memo.has(n)) return memo.get(n);\n  const v = f(n - 1) + f(n - 2);\n  memo.set(n, v);\n  return v;\n}\nconsole.log(f(15), calls);",
+  "options": [
+   {
+    "id": "a",
+    "text": "610 29"
+   },
+   {
+    "id": "b",
+    "text": "610 16"
+   },
+   {
+    "id": "c",
+    "text": "610 15"
+   },
+   {
+    "id": "d",
+    "text": "610 30"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "calls++ runs before the memo check, so cache hits are counted too. f(n) fully computes f(n − 1), after which f(n − 2) is a cache hit or a base case, so about two calls per level: 29 calls for f(15) = 610. Without the memo it would be exponential."
  }
 ]
