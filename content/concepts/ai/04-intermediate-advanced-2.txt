@@ -1,0 +1,425 @@
+# Batch 2, middle chapters as medium, later chapters as hard.
+
+@topic regression
+@difficulty medium
+
+? What does the slope w mean in y = w·x + b?
+= How much y changes when x increases by 1
+- The value of y when x is 0
+- The model's error
+- The number of features
+: b, the intercept, is y when x = 0.
+
+? What is polynomial regression?
+= Linear regression on features like x² and x³ to fit curves
+- Regression with many targets
+- A tree-based model
+- Clustering with polynomials
+: It's still linear in its weights, which keeps fitting simple.
+
+? Why can extrapolating a regression model far beyond the training range be dangerous?
+= The learned trend may not hold outside the data it saw
+- Models refuse to predict outside the range
+- It always returns zero
+- It makes training slower
+: A model fitted on prices from 1 to 10 lakh knows nothing about 10 crore homes.
+
+@topic decision-trees
+@difficulty medium
+
+? What is "pruning" a decision tree?
+= Removing branches that add little, to reduce overfitting
+- Adding more branches
+- Sorting the leaves
+- Training it twice
+: Simpler trees generalise better.
+
+? What is "feature importance" in a tree ensemble?
+= How much each feature contributed to the model's splits
+- The order of the columns
+- How expensive each feature is to collect
+- The number of missing values
+: It's a quick way to see what drives predictions, though it can mislead with correlated features.
+
+? Why are tree ensembles popular for spreadsheets of business data?
+= They handle mixed feature types well and need little preprocessing
+- They need GPUs
+- They only work on images
+- They never overfit
+: Gradient-boosted trees often beat neural networks on tabular data.
+
+@topic knn
+@difficulty medium
+
+? Why should features be scaled before using kNN?
+= Distances are dominated by features with large ranges otherwise
+- kNN can't read decimals
+- It makes the model smaller
+- kNN requires negative numbers
+: Salary in rupees would drown out age in years.
+
+? What is the "curse of dimensionality" for kNN?
+= In very many dimensions, all points end up roughly equally far apart
+- kNN can only use two dimensions
+- More features always help
+- Distances become negative
+: Neighbours stop being meaningful, so dimensionality reduction often helps.
+
+@topic clustering
+@difficulty medium
+
+? What does hierarchical clustering produce?
+= A tree of nested clusters (a dendrogram)
+- Exactly two clusters
+- Labels for supervised learning
+- A regression line
+: Cut the tree at any height to get the number of clusters you want.
+
+? What does DBSCAN do with points in sparse regions?
+= Marks them as noise rather than forcing them into a cluster
+- Deletes the dataset
+- Adds them to the largest cluster
+- Creates one cluster per point
+: It finds dense regions of any shape.
+
+? How do you choose k in k-means without labels?
+= With heuristics like the elbow method or silhouette score, plus domain sense
+- k must equal the number of features
+- k is always 3
+- By testing on labelled data only
+: Business needs, like "five customer segments", often decide it too.
+
+@topic loss-functions
+@difficulty medium
+
+? Which loss suits binary classification with a sigmoid output?
+= Binary cross-entropy
+- Mean squared error only
+- Absolute error
+- Hinge loss only
+: It compares the predicted probability with the 0/1 label.
+
+? Why is the Huber loss used in regression?
+= It behaves like MSE for small errors and like MAE for large ones, resisting outliers
+- It is always zero
+- It only works for classification
+- It ignores large errors completely
+: A middle ground when the data has occasional extreme errors.
+
+? What does a loss curve that is flat from the very start suggest?
+= The model isn't learning: check the learning rate, data or labels
+- Training is perfect
+- The model has converged
+- The dataset is too large
+: Common culprits: learning rate too small or too big, frozen weights, or shuffled labels.
+
+@topic transformers
+@difficulty medium
+
+? What are query, key and value in attention?
+= Learned projections: queries match against keys, and the matching weights mix the values
+- Three different datasets
+- Database columns
+- Training, validation and test sets
+: Attention = softmax(QKᵀ / √d) · V.
+
+? What is an encoder-only model like BERT mainly used for?
+= Understanding tasks such as classification and embeddings
+- Generating long stories
+- Image generation
+- Speech synthesis
+: It reads the whole input in both directions at once.
+
+? Why are attention scores divided by √d?
+= To keep the dot products from growing too large and saturating the softmax
+- To save memory
+- To make the output positive
+- To speed up tokenisation
+: Without scaling, softmax becomes extremely peaked and gradients vanish.
+
+? What does a residual (skip) connection do in a Transformer block?
+= Adds the block's input to its output, helping gradients flow through deep stacks
+- Skips the training data
+- Removes layers
+- Doubles the vocabulary
+: Residuals let very deep networks train stably.
+
+@topic fine-tuning
+@difficulty medium
+
+? What is "catastrophic forgetting"?
+= A model losing earlier abilities after fine-tuning on a narrow task
+- Deleting the training data
+- A model crashing during training
+- Forgetting the API key
+: Mixing in general data or using adapter methods like LoRA reduces it.
+
+? How much data does a small fine-tuning job often need to change style or format?
+= Hundreds to a few thousand good examples
+- Billions of examples
+- Exactly one example
+- No examples
+: Quality and consistency matter more than raw volume.
+
+? What is "distillation"?
+= Training a smaller model to imitate a larger model's outputs
+- Removing water from data
+- Deleting layers at random
+- Compressing images
+: It produces cheaper, faster models that keep much of the teacher's skill.
+
+@topic neural-networks
+@difficulty medium
+
+? What is a "hidden layer"?
+= A layer between the input and the output
+- A layer that is not trained
+- A secret layer only admins can see
+- The output layer
+: Hidden layers learn intermediate features.
+
+? What does batch normalisation do?
+= Normalises layer inputs across a batch to stabilise and speed up training
+- Makes all batches the same size
+- Removes bad examples
+- Normalises the labels
+: Transformers usually use layer normalisation instead.
+
+? What is "early stopping"?
+= Stopping training when validation loss stops improving
+- Stopping after one epoch always
+- Stopping when the GPU is hot
+- Stopping before data is loaded
+: It is a simple, effective guard against overfitting.
+
+? What is weight initialisation, and why does it matter?
+= Choosing starting weights so signals neither vanish nor explode through the layers
+- Setting all weights to zero so training is fair
+- Loading the dataset
+- Choosing the output layer size
+: All-zero weights make every neuron learn the same thing.
+
+@topic gradient-descent
+@difficulty medium
+
+? What is stochastic gradient descent (SGD)?
+= Updating weights using the gradient from a small random batch instead of the full dataset
+- Gradient descent with random learning rates
+- Training without gradients
+- Picking weights at random
+: Noisy but cheap steps; the noise can even help escape poor regions.
+
+? What does momentum do in an optimiser?
+= Carries part of the previous update forward, smoothing and speeding up progress
+- Stops training when it slows
+- Increases the batch size
+- Resets the weights
+: Like a ball rolling downhill, it keeps moving through small bumps.
+
+? What is a learning-rate warm-up?
+= Starting with a small learning rate and increasing it over the first steps
+- Training on a warm GPU
+- Using the largest rate first
+- Skipping the first epoch
+: It avoids unstable early updates, especially in Transformers.
+
+@topic prompting
+@difficulty medium
+
+? Why put reference text between clear delimiters, like XML tags, in a prompt?
+= So the model can tell instructions apart from the material to work on
+- Models only read XML
+- It makes the answer longer
+- It reduces cost to zero
+: <document>…</document> makes it clear what to summarise and what the task is.
+
+? What does "prompt chaining" mean?
+= Splitting a task into steps, feeding each step's output into the next prompt
+- Sending the same prompt repeatedly
+- Linking prompts with hyperlinks
+- Encrypting prompts
+: Extract facts → check them → write the summary, each with a focused prompt.
+
+? Why ask a model to answer "I don't know" when unsure?
+= It gives it a permitted alternative to guessing
+- It makes the model smarter
+- It reduces token usage to zero
+- Models can't say "I don't know" otherwise
+: Explicit permission noticeably reduces confident made-up answers.
+
+? Why test a prompt on many varied inputs before shipping?
+= A prompt that works on one example can fail on others
+- Prompts expire after one use
+- Testing changes the model's weights
+- It is required by the API
+: Build a small evaluation set and re-run it when you change the prompt.
+
+@topic llm-apps
+@difficulty medium
+
+? What is "structured output" from an LLM?
+= A response constrained to a format such as JSON matching a schema
+- A response with headings
+- An answer in a table image
+- A very long answer
+: Apps can parse it directly instead of scraping free text.
+
+? Why do LLM apps keep conversation history short or summarised?
+= The context window is limited and every token costs time and money
+- Models forget everything anyway
+- History is illegal to store
+- Long history makes the model smarter
+: Summarise older turns and keep the recent ones verbatim.
+
+? What is a "fallback" in an LLM app?
+= A backup path, like a retry or a simpler model, when a call fails or times out
+- The model's first answer
+- A cached training set
+- An error the user must fix
+: APIs have outages and rate limits; apps should degrade gracefully.
+
+@topic evaluation
+@difficulty hard
+
+? Why can a benchmark score overstate a model's real-world ability?
+= The model may have seen the benchmark (contamination), or the benchmark may not match your task
+- Benchmarks are always too hard
+- Scores are randomly generated
+- Benchmarks only test speed
+: Build an evaluation set from your own real use cases.
+
+? What is a "golden dataset" for evaluating an LLM feature?
+= A curated set of inputs with known good outputs, re-run after every change
+- The training data
+- A dataset made of real gold prices
+- The largest public dataset
+: It catches regressions when prompts, models or retrieval change.
+
+@topic vision
+@difficulty hard
+
+? What does object detection output that classification doesn't?
+= Bounding boxes locating each object
+- A single label for the whole image
+- A caption
+- A new image
+: Detectors like YOLO output a class and a box for every object found.
+
+? Why is data augmentation (flips, crops, colour shifts) used for images?
+= It creates varied training examples so the model generalises better
+- It compresses the images
+- It labels the images automatically
+- It removes duplicate images
+: The model learns that a flipped cat is still a cat.
+
+@topic nlp
+@difficulty hard
+
+? What is named entity recognition (NER)?
+= Finding and labelling names of people, places, organisations and so on in text
+- Recognising the author of a text
+- Counting nouns
+- Translating names
+: "Sundar Pichai visited Bengaluru" → PERSON, LOCATION.
+
+? Why can bag-of-words models misread "not good"?
+= They ignore word order, so "not" and "good" are counted separately
+- They can't read the word "good"
+- They only read the first word
+- They translate everything first
+: Sequence models and Transformers capture context and order.
+
+@topic agents
+@difficulty hard
+
+? Why give an agent a small, well-described set of tools rather than dozens?
+= Clear, focused tools make it easier for the model to choose correctly
+- Models can only call one tool
+- More tools are always faster
+- Tools cost nothing
+: Good names, descriptions and argument schemas matter as much as the prompt.
+
+? What is "human in the loop" for an agent?
+= A person reviews or approves key actions before they take effect
+- A human types every answer
+- The agent runs on a human's laptop
+- The agent learns from one human only
+: Approving emails or payments before sending keeps people in control.
+
+@topic vector-search
+@difficulty hard
+
+? What trade-off does an ANN index setting like HNSW's ef_search control?
+= Higher values search more of the graph: better recall but slower queries
+- Higher values make the index smaller
+- It sets the embedding size
+- It changes the distance metric
+: Tune it against latency and recall targets.
+
+? Why might you store both a chunk's text and its embedding in the vector database?
+= So matching text can be returned directly without another lookup
+- Embeddings can't be stored alone
+- Text makes the vectors more accurate
+- It encrypts the chunk
+: The text goes into the prompt; the vector is only for finding it.
+
+@topic ml-systems
+@difficulty hard
+
+? Why does LLM generation speed often depend more on memory bandwidth than raw compute?
+= Each new token needs the model's weights read from memory
+- GPUs can't multiply matrices
+- Tokens are stored on disk
+- The network is always the bottleneck
+: Batching many users and quantising weights help use the bandwidth better.
+
+? What is model parallelism?
+= Splitting one model's layers or tensors across several GPUs
+- Training several models at once
+- Running the same model on two datasets
+- Using parallel test sets
+: Needed when a model is too big for one GPU's memory.
+
+@topic mlops
+@difficulty hard
+
+? What does a "feature store" provide?
+= One consistent source of features for training and serving
+- A shop for buying datasets
+- A list of model features for marketing
+- A GPU cluster
+: It prevents training-serving skew, where features are computed differently in production.
+
+? What is a "shadow deployment" of a model?
+= Running the new model on live traffic without showing its outputs, to compare safely
+- Deploying only at night
+- Hiding the model's code
+- Deploying without monitoring
+: You see real-world behaviour before any user is affected.
+
+@topic responsible-ai
+@difficulty hard
+
+? What is "explainability" in AI?
+= Being able to show why a model made a particular prediction
+- Writing documentation for the code
+- Making the model run faster
+- Translating outputs into many languages
+: Loan decisions, for example, often must be explainable by law.
+
+? Why red-team an AI system before launch?
+= To find harmful or unexpected behaviours by deliberately trying to break it
+- To paint the UI red
+- To speed up training
+- To reduce costs
+: Red-teamers try jailbreaks, prompt injection and misuse scenarios.
+
+@topic frontiers
+@difficulty hard
+
+? What do diffusion models generate images by?
+= Starting from noise and removing it step by step
+- Copying images from the internet
+- Drawing pixels left to right
+- Mixing two existing photos
+: They learn to reverse a gradual noising process.

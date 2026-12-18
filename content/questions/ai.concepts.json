@@ -4798,5 +4798,4869 @@
   ],
   "correctOptionId": "c",
   "explanation": "Only part of the network runs per token, so total parameters can grow without the same compute cost."
+ },
+ {
+  "id": "c-ai-e846a3a311",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "ml-basics",
+   "concept"
+  ],
+  "prompt": "What is \"generalisation\" in machine learning?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Performing well on new data, not just the training data"
+   },
+   {
+    "id": "b",
+    "text": "Using general-purpose hardware"
+   },
+   {
+    "id": "c",
+    "text": "Training on every possible example"
+   },
+   {
+    "id": "d",
+    "text": "Making a model bigger"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The whole point of a model is to work on inputs it has never seen."
+ },
+ {
+  "id": "c-ai-3609ad509a",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "ml-basics",
+   "concept"
+  ],
+  "prompt": "Which of these is a typical supervised learning task?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Compressing images"
+   },
+   {
+    "id": "b",
+    "text": "Teaching a robot by trial and reward"
+   },
+   {
+    "id": "c",
+    "text": "Predicting house prices from past sales"
+   },
+   {
+    "id": "d",
+    "text": "Grouping news articles with no labels"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Past sales with known prices are labelled examples."
+ },
+ {
+  "id": "c-ai-40726fc42c",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "ml-basics",
+   "concept"
+  ],
+  "prompt": "What is a \"baseline\" model?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The largest model available"
+   },
+   {
+    "id": "b",
+    "text": "The final production model"
+   },
+   {
+    "id": "c",
+    "text": "A model with no parameters at all"
+   },
+   {
+    "id": "d",
+    "text": "A simple model to compare against, such as predicting the average"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "If a fancy model can't beat the baseline, something is wrong."
+ },
+ {
+  "id": "c-ai-f84662dd3c",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "ml-basics",
+   "concept"
+  ],
+  "prompt": "What is \"data cleaning\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Encrypting the data"
+   },
+   {
+    "id": "b",
+    "text": "Fixing or removing wrong, missing or duplicate data before training"
+   },
+   {
+    "id": "c",
+    "text": "Sorting the data alphabetically"
+   },
+   {
+    "id": "d",
+    "text": "Deleting the whole dataset"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Real data is messy; cleaning often takes more time than modelling."
+ },
+ {
+  "id": "c-ai-0a1444ed28",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "ml-basics",
+   "concept"
+  ],
+  "prompt": "What is \"feature engineering\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Designing the model's output layer"
+   },
+   {
+    "id": "b",
+    "text": "Removing all features"
+   },
+   {
+    "id": "c",
+    "text": "Building hardware for ML"
+   },
+   {
+    "id": "d",
+    "text": "Creating useful input features from raw data"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Turning a date into \"day of week\" can help a sales model a lot."
+ },
+ {
+  "id": "c-ai-bb0462765f",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "ml-basics",
+   "concept"
+  ],
+  "prompt": "What does \"garbage in, garbage out\" mean for ML?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A model trained on bad data will make bad predictions"
+   },
+   {
+    "id": "b",
+    "text": "Bad models produce clean data"
+   },
+   {
+    "id": "c",
+    "text": "Data quality doesn't matter with enough compute"
+   },
+   {
+    "id": "d",
+    "text": "Models delete bad data automatically"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "No algorithm can learn the right patterns from wrong labels."
+ },
+ {
+  "id": "c-ai-7fcee7ea4e",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "ml-basics",
+   "concept"
+  ],
+  "prompt": "What is a \"pre-trained\" model?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A model trained only on your data"
+   },
+   {
+    "id": "b",
+    "text": "A model that has never seen data"
+   },
+   {
+    "id": "c",
+    "text": "A model already trained on a large dataset, ready to use or adapt"
+   },
+   {
+    "id": "d",
+    "text": "A model that is still training"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Starting from pre-trained models saves huge amounts of data and compute."
+ },
+ {
+  "id": "c-ai-bbfc73a385",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "ml-basics",
+   "concept"
+  ],
+  "prompt": "What is \"transfer learning\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Training two models at the same time"
+   },
+   {
+    "id": "b",
+    "text": "Copying data from one table to another"
+   },
+   {
+    "id": "c",
+    "text": "Moving a model between computers"
+   },
+   {
+    "id": "d",
+    "text": "Reusing what a model learned on one task to help with another"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "An image model trained on millions of photos can be adapted to X-rays with few examples."
+ },
+ {
+  "id": "c-ai-5c90a65853",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "ml-basics",
+   "concept"
+  ],
+  "prompt": "What does an \"anomaly detection\" model look for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Missing labels"
+   },
+   {
+    "id": "b",
+    "text": "Unusual data points, such as fraud or machine faults"
+   },
+   {
+    "id": "c",
+    "text": "Duplicate rows only"
+   },
+   {
+    "id": "d",
+    "text": "The most common values"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "It learns what normal looks like and flags what doesn't fit."
+ },
+ {
+  "id": "c-ai-7cda00dd0f",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "ml-basics",
+   "concept"
+  ],
+  "prompt": "What is a recommender system?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A model that deletes bad items"
+   },
+   {
+    "id": "b",
+    "text": "A model that suggests items a user is likely to want"
+   },
+   {
+    "id": "c",
+    "text": "A search engine for code"
+   },
+   {
+    "id": "d",
+    "text": "A model that writes reviews"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Streaming services and shops recommend from your history and similar users'."
+ },
+ {
+  "id": "c-ai-36ec27a5ac",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "ml-basics",
+   "concept"
+  ],
+  "prompt": "What is \"labelling\" data?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Attaching the correct answers to examples, often by people"
+   },
+   {
+    "id": "b",
+    "text": "Adding file names to data"
+   },
+   {
+    "id": "c",
+    "text": "Sorting data by size"
+   },
+   {
+    "id": "d",
+    "text": "Compressing data"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Good labels are expensive but essential for supervised learning."
+ },
+ {
+  "id": "c-ai-344664e002",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "ml-basics",
+   "concept"
+  ],
+  "prompt": "What is \"time series\" data?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Values recorded in order over time, like daily temperatures"
+   },
+   {
+    "id": "b",
+    "text": "Data with no order"
+   },
+   {
+    "id": "c",
+    "text": "A dictionary of words"
+   },
+   {
+    "id": "d",
+    "text": "A list of images"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Time series can't be shuffled freely: the test set must come after the training period."
+ },
+ {
+  "id": "c-ai-bfc3076e2b",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-basics",
+   "concept"
+  ],
+  "prompt": "What is \"max tokens\" (or max output tokens) in an LLM API call?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The size of the model"
+   },
+   {
+    "id": "b",
+    "text": "A limit on how long the model's reply can be"
+   },
+   {
+    "id": "c",
+    "text": "The training data size"
+   },
+   {
+    "id": "d",
+    "text": "The number of users allowed"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "If the limit is hit, the answer is cut off mid-sentence."
+ },
+ {
+  "id": "c-ai-97c04bdf6c",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-basics",
+   "concept"
+  ],
+  "prompt": "What does a lower temperature setting usually give?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Faster training"
+   },
+   {
+    "id": "b",
+    "text": "More creative, random answers"
+   },
+   {
+    "id": "c",
+    "text": "Longer answers"
+   },
+   {
+    "id": "d",
+    "text": "More focused, predictable answers"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Use low temperature for facts and code, higher for brainstorming."
+ },
+ {
+  "id": "c-ai-c3be6be6f3",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-basics",
+   "concept"
+  ],
+  "prompt": "What is a \"chat completion\" API?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A way to train a model"
+   },
+   {
+    "id": "b",
+    "text": "A database of chats"
+   },
+   {
+    "id": "c",
+    "text": "An API that completes your typing in a text box only"
+   },
+   {
+    "id": "d",
+    "text": "An API where you send a list of messages and get the model's next message"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Messages have roles such as system, user and assistant."
+ },
+ {
+  "id": "c-ai-471382b8ec",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-basics",
+   "concept"
+  ],
+  "prompt": "What is \"zero-shot prompting\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Asking with zero words"
+   },
+   {
+    "id": "b",
+    "text": "Asking the model to do a task with no examples"
+   },
+   {
+    "id": "c",
+    "text": "Training with no data"
+   },
+   {
+    "id": "d",
+    "text": "Turning the temperature to zero"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Modern LLMs handle many tasks zero-shot; examples help when the format is unusual."
+ },
+ {
+  "id": "c-ai-d4042d9df5",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-basics",
+   "concept"
+  ],
+  "prompt": "Why do LLMs sometimes struggle to count letters in a word?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They are trained only on numbers"
+   },
+   {
+    "id": "b",
+    "text": "They can't do any maths"
+   },
+   {
+    "id": "c",
+    "text": "They see tokens (word pieces), not individual letters"
+   },
+   {
+    "id": "d",
+    "text": "They don't know the alphabet"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "\"strawberry\" may be one or two tokens, so its letters aren't directly visible to the model."
+ },
+ {
+  "id": "c-ai-6cf108d3fa",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-basics",
+   "concept"
+  ],
+  "prompt": "What does an LLM \"parameter\" count, like 7B, refer to?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The number of learned weights, here about 7 billion"
+   },
+   {
+    "id": "b",
+    "text": "The size of the vocabulary"
+   },
+   {
+    "id": "c",
+    "text": "The number of users"
+   },
+   {
+    "id": "d",
+    "text": "The number of training days"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "More parameters can store more patterns but need more memory and compute."
+ },
+ {
+  "id": "c-ai-f5291c61ed",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-basics",
+   "concept"
+  ],
+  "prompt": "What is a \"base model\" compared with a \"chat model\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A base model is always larger"
+   },
+   {
+    "id": "b",
+    "text": "A chat model can't write code"
+   },
+   {
+    "id": "c",
+    "text": "A base model only continues text; a chat model is tuned to follow instructions in conversation"
+   },
+   {
+    "id": "d",
+    "text": "They are the same thing"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Instruction tuning and preference training turn a base model into an assistant."
+ },
+ {
+  "id": "c-ai-674e9d928a",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-basics",
+   "concept"
+  ],
+  "prompt": "What is an \"AI API key\" used for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Encrypting the model's weights"
+   },
+   {
+    "id": "b",
+    "text": "Authenticating your app's requests to a model provider"
+   },
+   {
+    "id": "c",
+    "text": "Choosing the model's language"
+   },
+   {
+    "id": "d",
+    "text": "Unlocking a laptop"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Keep it on the server; anyone with it can spend your credits."
+ },
+ {
+  "id": "c-ai-21f3a4e777",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-basics",
+   "concept"
+  ],
+  "prompt": "Why might an LLM give an outdated answer about a recent event?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It was trained on random text"
+   },
+   {
+    "id": "b",
+    "text": "Recent events are blocked by law"
+   },
+   {
+    "id": "c",
+    "text": "It is lying on purpose"
+   },
+   {
+    "id": "d",
+    "text": "Its training data ends at a cutoff date"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Give it current information through search or retrieval when freshness matters."
+ },
+ {
+  "id": "c-ai-a5f6bc85e4",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-basics",
+   "concept"
+  ],
+  "prompt": "What is \"grounding\" an LLM's answer?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Making it shorter"
+   },
+   {
+    "id": "b",
+    "text": "Turning off its output"
+   },
+   {
+    "id": "c",
+    "text": "Training it underground"
+   },
+   {
+    "id": "d",
+    "text": "Basing it on provided sources, such as retrieved documents"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Grounded answers can cite where each claim came from."
+ },
+ {
+  "id": "c-ai-e35364602c",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-basics",
+   "concept"
+  ],
+  "prompt": "What is a \"stop sequence\" in text generation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The last token in the vocabulary"
+   },
+   {
+    "id": "b",
+    "text": "An error code"
+   },
+   {
+    "id": "c",
+    "text": "A string that tells the model to stop generating when it appears"
+   },
+   {
+    "id": "d",
+    "text": "A button that cancels a subscription"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "For example, stopping at \"\\n\\n\" to get exactly one paragraph."
+ },
+ {
+  "id": "c-ai-1ed5a57549",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-basics",
+   "concept"
+  ],
+  "prompt": "What is an \"embedding\" API used for, compared with a chat API?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Translating code"
+   },
+   {
+    "id": "b",
+    "text": "Generating images"
+   },
+   {
+    "id": "c",
+    "text": "Writing longer answers"
+   },
+   {
+    "id": "d",
+    "text": "Turning text into vectors for search and similarity, not generating text"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Apps often use both: embeddings to find documents, chat to answer with them."
+ },
+ {
+  "id": "c-ai-84e18e9977",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-basics",
+   "concept"
+  ],
+  "prompt": "What is \"speech-to-text\" (ASR)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Compressing audio"
+   },
+   {
+    "id": "b",
+    "text": "Translating text into speech"
+   },
+   {
+    "id": "c",
+    "text": "Converting spoken audio into written text"
+   },
+   {
+    "id": "d",
+    "text": "Reading text aloud"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Voice assistants transcribe speech, then pass the text to a language model."
+ },
+ {
+  "id": "c-ai-9c4f2adccf",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-basics",
+   "concept"
+  ],
+  "prompt": "What do \"guardrails\" in an AI app do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Check inputs and outputs to block unsafe or off-topic content"
+   },
+   {
+    "id": "b",
+    "text": "Store user passwords"
+   },
+   {
+    "id": "c",
+    "text": "Speed up the model"
+   },
+   {
+    "id": "d",
+    "text": "Train the model"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Examples: filtering personal data, refusing harmful requests, checking output formats."
+ },
+ {
+  "id": "c-ai-d151bf6da4",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "classification",
+   "concept"
+  ],
+  "prompt": "What does a \"decision boundary\" separate?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Fast models from slow ones"
+   },
+   {
+    "id": "b",
+    "text": "Training data from test data"
+   },
+   {
+    "id": "c",
+    "text": "The regions of input space assigned to different classes"
+   },
+   {
+    "id": "d",
+    "text": "Two GPUs"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Linear models draw straight boundaries; trees and neural nets can draw curved ones."
+ },
+ {
+  "id": "c-ai-5aaa3ba4cb",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "classification",
+   "concept"
+  ],
+  "prompt": "A model predicts \"cat\" with probability 0.9. What does a calibrated model mean by that?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It will be correct exactly 9 times out of 9"
+   },
+   {
+    "id": "b",
+    "text": "About 90% of such predictions are actually correct"
+   },
+   {
+    "id": "c",
+    "text": "The image is 90% cat"
+   },
+   {
+    "id": "d",
+    "text": "The model is 90% trained"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Calibration means the probabilities can be trusted as probabilities."
+ },
+ {
+  "id": "c-ai-5d78daffc1",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "classification",
+   "concept"
+  ],
+  "prompt": "What is sentiment analysis?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Classifying text as positive, negative or neutral"
+   },
+   {
+    "id": "b",
+    "text": "Translating reviews"
+   },
+   {
+    "id": "c",
+    "text": "Counting words in a review"
+   },
+   {
+    "id": "d",
+    "text": "Generating new reviews"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Companies use it to track opinions about products at scale."
+ },
+ {
+  "id": "c-ai-8599c9009d",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "classification",
+   "concept"
+  ],
+  "prompt": "What is image classification?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Finding every object's position"
+   },
+   {
+    "id": "b",
+    "text": "Compressing photos"
+   },
+   {
+    "id": "c",
+    "text": "Assigning a label to a whole image, such as \"dog\""
+   },
+   {
+    "id": "d",
+    "text": "Generating new images"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Object detection additionally draws boxes around each object."
+ },
+ {
+  "id": "c-ai-2881e1cebe",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "classification",
+   "concept"
+  ],
+  "prompt": "Why is \"accuracy\" a poor metric for spotting rare diseases?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Predicting \"healthy\" for everyone already scores very high"
+   },
+   {
+    "id": "b",
+    "text": "Accuracy is always 50%"
+   },
+   {
+    "id": "c",
+    "text": "Accuracy can't be computed for diseases"
+   },
+   {
+    "id": "d",
+    "text": "Doctors don't use numbers"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Recall on the disease class matters far more."
+ },
+ {
+  "id": "c-ai-0dd67d80b3",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "classification",
+   "concept"
+  ],
+  "prompt": "What is a \"one-vs-rest\" approach?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Removing all but one class"
+   },
+   {
+    "id": "b",
+    "text": "Picking one class at random"
+   },
+   {
+    "id": "c",
+    "text": "Training one model on one example"
+   },
+   {
+    "id": "d",
+    "text": "Training one binary classifier per class to tell it apart from all others"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It turns any binary classifier into a multi-class one."
+ },
+ {
+  "id": "c-ai-b307085011",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "classification",
+   "concept"
+  ],
+  "prompt": "Which output does a spam classifier produce?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A new email"
+   },
+   {
+    "id": "b",
+    "text": "A class: spam or not spam (often with a probability)"
+   },
+   {
+    "id": "c",
+    "text": "A number like a price"
+   },
+   {
+    "id": "d",
+    "text": "A cluster id"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Classification outputs categories; regression outputs numbers."
+ },
+ {
+  "id": "c-ai-e999ab9398",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "classification",
+   "concept"
+  ],
+  "prompt": "Why might you lower the threshold of a fraud classifier?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To reduce training time"
+   },
+   {
+    "id": "b",
+    "text": "To make it faster"
+   },
+   {
+    "id": "c",
+    "text": "To lower recall"
+   },
+   {
+    "id": "d",
+    "text": "To catch more fraud, accepting more false alarms"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A lower threshold flags more cases: recall rises, precision usually falls."
+ },
+ {
+  "id": "c-ai-af8e3e01e7",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "python-data",
+   "concept"
+  ],
+  "prompt": "What does df['age'].mean() compute in pandas?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The most common age"
+   },
+   {
+    "id": "b",
+    "text": "The average of the age column"
+   },
+   {
+    "id": "c",
+    "text": "The number of rows"
+   },
+   {
+    "id": "d",
+    "text": "The middle age"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "pandas has .median(), .max(), .std() and more on any column."
+ },
+ {
+  "id": "c-ai-3d80d912ce",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "python-data",
+   "concept"
+  ],
+  "prompt": "What does df[df['age'] > 30] return?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The ages above 30 as a list"
+   },
+   {
+    "id": "b",
+    "text": "Only the rows where age is greater than 30"
+   },
+   {
+    "id": "c",
+    "text": "True or False"
+   },
+   {
+    "id": "d",
+    "text": "The first 30 rows"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Boolean indexing filters rows by a condition."
+ },
+ {
+  "id": "c-ai-58781f7a9c",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "python-data",
+   "concept"
+  ],
+  "prompt": "What does np.array([1, 2, 3]) * 2 give?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An error"
+   },
+   {
+    "id": "b",
+    "text": "array([2, 4, 6])"
+   },
+   {
+    "id": "c",
+    "text": "[1, 2, 3, 1, 2, 3]"
+   },
+   {
+    "id": "d",
+    "text": "12"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "NumPy multiplies element-wise. A plain Python list * 2 repeats the list instead."
+ },
+ {
+  "id": "c-ai-5372738d40",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "python-data",
+   "concept"
+  ],
+  "prompt": "What does [1, 2, 3] * 2 give for a plain Python list?",
+  "options": [
+   {
+    "id": "a",
+    "text": "[2, 4, 6]"
+   },
+   {
+    "id": "b",
+    "text": "[1, 2, 3, 1, 2, 3]"
+   },
+   {
+    "id": "c",
+    "text": "12"
+   },
+   {
+    "id": "d",
+    "text": "An error"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Lists repeat; NumPy arrays multiply element-wise."
+ },
+ {
+  "id": "c-ai-9d4433849b",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "python-data",
+   "concept"
+  ],
+  "prompt": "What does .shape tell you about a NumPy array?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Its data type"
+   },
+   {
+    "id": "b",
+    "text": "Whether it's sorted"
+   },
+   {
+    "id": "c",
+    "text": "Its size along each dimension, like (100, 3)"
+   },
+   {
+    "id": "d",
+    "text": "Its maximum value"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "(100, 3) means 100 rows and 3 columns."
+ },
+ {
+  "id": "c-ai-8dbb3f734f",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "python-data",
+   "concept"
+  ],
+  "prompt": "Which pandas function reads a CSV file?",
+  "options": [
+   {
+    "id": "a",
+    "text": "pd.csv()"
+   },
+   {
+    "id": "b",
+    "text": "pd.load_table()"
+   },
+   {
+    "id": "c",
+    "text": "pd.open()"
+   },
+   {
+    "id": "d",
+    "text": "pd.read_csv()"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "df = pd.read_csv(\"data.csv\") loads it into a DataFrame."
+ },
+ {
+  "id": "c-ai-9db377d072",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "python-data",
+   "concept"
+  ],
+  "prompt": "What does df.groupby('city')['sales'].sum() do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Sorts the cities"
+   },
+   {
+    "id": "b",
+    "text": "Totals sales for each city"
+   },
+   {
+    "id": "c",
+    "text": "Counts the rows"
+   },
+   {
+    "id": "d",
+    "text": "Deletes duplicate cities"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "groupby splits rows into groups, then aggregates each one."
+ },
+ {
+  "id": "c-ai-2dc930af9d",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "python-data",
+   "concept"
+  ],
+  "prompt": "What does pip install scikit-learn do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Creates a virtual environment"
+   },
+   {
+    "id": "b",
+    "text": "Starts a Python program"
+   },
+   {
+    "id": "c",
+    "text": "Installs the scikit-learn library for classic ML"
+   },
+   {
+    "id": "d",
+    "text": "Trains a model"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "scikit-learn offers models like LogisticRegression and RandomForestClassifier with one simple API."
+ },
+ {
+  "id": "c-ai-a1075cddc9",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "python-data",
+   "concept"
+  ],
+  "prompt": "Why use a virtual environment (venv) for a Python project?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To encrypt the code"
+   },
+   {
+    "id": "b",
+    "text": "To keep the project's packages separate from other projects"
+   },
+   {
+    "id": "c",
+    "text": "To run Python in the browser"
+   },
+   {
+    "id": "d",
+    "text": "To make Python faster"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Different projects can then use different versions of the same library."
+ },
+ {
+  "id": "c-ai-b0db611921",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "python-data",
+   "concept"
+  ],
+  "prompt": "What does model.fit(X, y) do in scikit-learn?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Trains the model on features X and labels y"
+   },
+   {
+    "id": "b",
+    "text": "Plots the data"
+   },
+   {
+    "id": "c",
+    "text": "Makes predictions"
+   },
+   {
+    "id": "d",
+    "text": "Saves the model to disk"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Afterwards, model.predict(X_new) gives predictions."
+ },
+ {
+  "id": "c-ai-6b1cfafe0a",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "python-data",
+   "concept"
+  ],
+  "prompt": "In scikit-learn, what is X usually?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The model's weights"
+   },
+   {
+    "id": "b",
+    "text": "The 2D table of features, one row per example"
+   },
+   {
+    "id": "c",
+    "text": "The labels"
+   },
+   {
+    "id": "d",
+    "text": "The predictions"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "y is the 1D array of labels, one per row of X."
+ },
+ {
+  "id": "c-ai-c23c3b74ff",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "python-data",
+   "concept"
+  ],
+  "prompt": "What does df.dropna() do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Removes rows that have missing values"
+   },
+   {
+    "id": "b",
+    "text": "Counts missing values"
+   },
+   {
+    "id": "c",
+    "text": "Deletes the whole DataFrame"
+   },
+   {
+    "id": "d",
+    "text": "Fills missing values with zeros"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "df.fillna(value) fills them in instead."
+ },
+ {
+  "id": "c-ai-4045806bf5",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "python-data",
+   "concept"
+  ],
+  "prompt": "What does a Python dictionary comprehension like {w: len(w) for w in words} build?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A list of lengths"
+   },
+   {
+    "id": "b",
+    "text": "A string"
+   },
+   {
+    "id": "c",
+    "text": "A set of words"
+   },
+   {
+    "id": "d",
+    "text": "A dict mapping each word to its length"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Comprehensions build lists, dicts and sets in one readable line."
+ },
+ {
+  "id": "c-ai-54811f48e8",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "python-data",
+   "concept"
+  ],
+  "prompt": "What does random.seed(42) do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Makes the output more random"
+   },
+   {
+    "id": "b",
+    "text": "Speeds up the program"
+   },
+   {
+    "id": "c",
+    "text": "Makes the random numbers repeatable on each run"
+   },
+   {
+    "id": "d",
+    "text": "Picks the number 42"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Fixed seeds make experiments reproducible."
+ },
+ {
+  "id": "c-ai-181c39e29f",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "activation-functions",
+   "concept"
+  ],
+  "prompt": "What is an \"activation\" in a neural network?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The input data"
+   },
+   {
+    "id": "b",
+    "text": "The output of a neuron after its activation function"
+   },
+   {
+    "id": "c",
+    "text": "A licence key for the model"
+   },
+   {
+    "id": "d",
+    "text": "The moment training starts"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each layer's activations are the next layer's inputs."
+ },
+ {
+  "id": "c-ai-47fc7e5c1b",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "activation-functions",
+   "concept"
+  ],
+  "prompt": "Which activation function is used for most hidden layers in modern networks?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Step function"
+   },
+   {
+    "id": "b",
+    "text": "ReLU (or a close variant such as GELU)"
+   },
+   {
+    "id": "c",
+    "text": "Sigmoid in every layer"
+   },
+   {
+    "id": "d",
+    "text": "No activation"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "ReLU-like functions are cheap and avoid much of the vanishing-gradient problem."
+ },
+ {
+  "id": "c-ai-75c1b96404",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "activation-functions",
+   "concept"
+  ],
+  "prompt": "What does softmax guarantee about its outputs?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They are all 0 or 1"
+   },
+   {
+    "id": "b",
+    "text": "They are sorted"
+   },
+   {
+    "id": "c",
+    "text": "They are positive and add up to 1"
+   },
+   {
+    "id": "d",
+    "text": "They are integers"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "That lets them be read as probabilities over classes."
+ },
+ {
+  "id": "c-ai-0b64fdbd7b",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "activation-functions",
+   "concept"
+  ],
+  "prompt": "What is GELU?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A loss function"
+   },
+   {
+    "id": "b",
+    "text": "A smooth ReLU-like activation used in many Transformers"
+   },
+   {
+    "id": "c",
+    "text": "An optimiser"
+   },
+   {
+    "id": "d",
+    "text": "A type of GPU"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "It lets small negative values through instead of cutting them to exactly 0."
+ },
+ {
+  "id": "c-ai-3b90b08086",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "activation-functions",
+   "concept"
+  ],
+  "prompt": "Which output activation suits predicting a house price?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Softmax"
+   },
+   {
+    "id": "b",
+    "text": "None (a linear output)"
+   },
+   {
+    "id": "c",
+    "text": "Sigmoid"
+   },
+   {
+    "id": "d",
+    "text": "Step"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Prices aren't limited to (0, 1), so the output layer stays linear."
+ },
+ {
+  "id": "c-ai-95a2ba7b45",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "metrics",
+   "concept"
+  ],
+  "prompt": "Which metric would you watch for a model that must not miss any fraud?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Training time"
+   },
+   {
+    "id": "b",
+    "text": "Recall"
+   },
+   {
+    "id": "c",
+    "text": "Model size"
+   },
+   {
+    "id": "d",
+    "text": "Precision"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "High recall means few fraud cases slip through."
+ },
+ {
+  "id": "c-ai-107d4643fb",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "metrics",
+   "concept"
+  ],
+  "prompt": "What does a precision of 1.0 mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The model predicted nothing"
+   },
+   {
+    "id": "b",
+    "text": "The model is perfect at everything"
+   },
+   {
+    "id": "c",
+    "text": "Every positive case was found"
+   },
+   {
+    "id": "d",
+    "text": "Every positive prediction was correct"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It may still have missed positives (low recall)."
+ },
+ {
+  "id": "c-ai-d00a89aecc",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "metrics",
+   "concept"
+  ],
+  "prompt": "What is \"true negative\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Wrongly predicting negative"
+   },
+   {
+    "id": "b",
+    "text": "Correctly predicting the negative class"
+   },
+   {
+    "id": "c",
+    "text": "A missing label"
+   },
+   {
+    "id": "d",
+    "text": "Wrongly predicting positive"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A legitimate email correctly left in the inbox is a true negative."
+ },
+ {
+  "id": "c-ai-90632203d5",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "metrics",
+   "concept"
+  ],
+  "prompt": "What does RMSE stand for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Relative model size estimate"
+   },
+   {
+    "id": "b",
+    "text": "Recall minus squared error"
+   },
+   {
+    "id": "c",
+    "text": "Root mean squared error"
+   },
+   {
+    "id": "d",
+    "text": "Random mean sample error"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "RMSE is in the same units as the target, which makes it easy to interpret."
+ },
+ {
+  "id": "c-ai-2655b6c07e",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "metrics",
+   "concept"
+  ],
+  "prompt": "Why look at more than one metric?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Metrics change randomly"
+   },
+   {
+    "id": "b",
+    "text": "Each metric hides some kinds of mistakes"
+   },
+   {
+    "id": "c",
+    "text": "More metrics make the model better"
+   },
+   {
+    "id": "d",
+    "text": "One metric is always wrong"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Accuracy, precision, recall and F1 together tell a fuller story."
+ },
+ {
+  "id": "c-ai-ef13deb1fb",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "metrics",
+   "concept"
+  ],
+  "prompt": "What does an F1 score of 0 mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The model is perfect"
+   },
+   {
+    "id": "b",
+    "text": "Precision equals recall"
+   },
+   {
+    "id": "c",
+    "text": "The data has no labels"
+   },
+   {
+    "id": "d",
+    "text": "The model got no true positives"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "F1 is 0 whenever precision or recall is 0."
+ },
+ {
+  "id": "c-ai-d1727e9c68",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "metrics",
+   "concept"
+  ],
+  "prompt": "What does ROC AUC measure?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The number of classes"
+   },
+   {
+    "id": "b",
+    "text": "How well the model ranks positives above negatives across all thresholds"
+   },
+   {
+    "id": "c",
+    "text": "The model's accuracy at 0.5"
+   },
+   {
+    "id": "d",
+    "text": "The training loss"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "0.5 is random ranking; 1.0 is perfect."
+ },
+ {
+  "id": "c-ai-78be20e341",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "metrics",
+   "concept"
+  ],
+  "prompt": "Why compare training and test scores?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To make training faster"
+   },
+   {
+    "id": "b",
+    "text": "A big gap reveals overfitting"
+   },
+   {
+    "id": "c",
+    "text": "They should always be identical"
+   },
+   {
+    "id": "d",
+    "text": "The test score is never used"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "High training accuracy with low test accuracy means memorising, not learning."
+ },
+ {
+  "id": "c-ai-0aec4e0b42",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "metrics",
+   "concept"
+  ],
+  "prompt": "What is \"top-5 accuracy\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Accuracy on the 5 best examples"
+   },
+   {
+    "id": "b",
+    "text": "Accuracy with 5 classes only"
+   },
+   {
+    "id": "c",
+    "text": "The right answer is among the model's 5 highest-scoring guesses"
+   },
+   {
+    "id": "d",
+    "text": "Accuracy measured 5 times"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "It's common for image tasks with many similar classes."
+ },
+ {
+  "id": "c-ai-41bf34c40d",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "statistics",
+   "concept"
+  ],
+  "prompt": "What is the range of a dataset?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The largest value minus the smallest"
+   },
+   {
+    "id": "b",
+    "text": "The average"
+   },
+   {
+    "id": "c",
+    "text": "The middle value"
+   },
+   {
+    "id": "d",
+    "text": "The number of values"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The range of 3, 7, 12 is 9."
+ },
+ {
+  "id": "c-ai-b3375dea6b",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "statistics",
+   "concept"
+  ],
+  "prompt": "If an event has probability 0.3, what is the probability it does not happen?",
+  "options": [
+   {
+    "id": "a",
+    "text": "0"
+   },
+   {
+    "id": "b",
+    "text": "1.3"
+   },
+   {
+    "id": "c",
+    "text": "0.3"
+   },
+   {
+    "id": "d",
+    "text": "0.7"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Complementary events add up to 1."
+ },
+ {
+  "id": "c-ai-38f49e16bf",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "statistics",
+   "concept"
+  ],
+  "prompt": "What is a \"sample\" in statistics?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The whole population"
+   },
+   {
+    "id": "b",
+    "text": "A subset of a population used to learn about the whole"
+   },
+   {
+    "id": "c",
+    "text": "A chart"
+   },
+   {
+    "id": "d",
+    "text": "One random number"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A survey of 1,000 voters is a sample of all voters."
+ },
+ {
+  "id": "c-ai-790982996f",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "statistics",
+   "concept"
+  ],
+  "prompt": "Why are larger samples generally better?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They remove the need for analysis"
+   },
+   {
+    "id": "b",
+    "text": "Their estimates vary less from the true value"
+   },
+   {
+    "id": "c",
+    "text": "They are always unbiased"
+   },
+   {
+    "id": "d",
+    "text": "They take less time to collect"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "But a large biased sample is still biased."
+ },
+ {
+  "id": "c-ai-13a3c47a16",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "statistics",
+   "concept"
+  ],
+  "prompt": "What does a percentile, like the 90th percentile, mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The mean plus 90"
+   },
+   {
+    "id": "b",
+    "text": "The top 90 values"
+   },
+   {
+    "id": "c",
+    "text": "90% of the maximum value"
+   },
+   {
+    "id": "d",
+    "text": "The value below which 90% of the data falls"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Latency targets often use percentiles: p99 is the slowest 1% boundary."
+ },
+ {
+  "id": "c-ai-1831953197",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "statistics",
+   "concept"
+  ],
+  "prompt": "What does variance measure?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The middle value"
+   },
+   {
+    "id": "b",
+    "text": "The sum of all values"
+   },
+   {
+    "id": "c",
+    "text": "The most common value"
+   },
+   {
+    "id": "d",
+    "text": "The average squared distance from the mean"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The standard deviation is the square root of the variance."
+ },
+ {
+  "id": "c-ai-3491680a72",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "statistics",
+   "concept"
+  ],
+  "prompt": "What is \"independence\" of two events?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They have the same probability"
+   },
+   {
+    "id": "b",
+    "text": "One happening doesn't change the probability of the other"
+   },
+   {
+    "id": "c",
+    "text": "They always happen together"
+   },
+   {
+    "id": "d",
+    "text": "They never happen"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Two coin tosses are independent."
+ },
+ {
+  "id": "c-ai-5dbea45e8a",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "statistics",
+   "concept"
+  ],
+  "prompt": "What does a scatter plot show?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Proportions of a whole"
+   },
+   {
+    "id": "b",
+    "text": "A single variable's distribution"
+   },
+   {
+    "id": "c",
+    "text": "Text frequency"
+   },
+   {
+    "id": "d",
+    "text": "The relationship between two numeric variables, as points"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Trends, clusters and outliers become visible at a glance."
+ },
+ {
+  "id": "c-ai-12106ace10",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "statistics",
+   "concept"
+  ],
+  "prompt": "Which is more affected by one huge outlier: the mean or the median?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The median"
+   },
+   {
+    "id": "b",
+    "text": "The mean"
+   },
+   {
+    "id": "c",
+    "text": "Neither"
+   },
+   {
+    "id": "d",
+    "text": "Both equally"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "One billionaire in a room changes the mean income a lot but barely moves the median."
+ },
+ {
+  "id": "c-ai-bba81bf3a9",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "statistics",
+   "concept"
+  ],
+  "prompt": "What is \"sampling bias\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "When the sample doesn't represent the population fairly"
+   },
+   {
+    "id": "b",
+    "text": "When the mean equals the median"
+   },
+   {
+    "id": "c",
+    "text": "When the sample is too large"
+   },
+   {
+    "id": "d",
+    "text": "When the data is sorted"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Surveying only app users tells you little about people without the app."
+ },
+ {
+  "id": "c-ai-dc20e5acd2",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "statistics",
+   "concept"
+  ],
+  "prompt": "What does a correlation of −1 mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An error"
+   },
+   {
+    "id": "b",
+    "text": "A perfect inverse linear relationship"
+   },
+   {
+    "id": "c",
+    "text": "A perfect positive relationship"
+   },
+   {
+    "id": "d",
+    "text": "No relationship"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "As one variable rises, the other falls in exact proportion."
+ },
+ {
+  "id": "c-ai-16d27afa96",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "statistics",
+   "concept"
+  ],
+  "prompt": "What is the expected value of a fair six-sided die?",
+  "options": [
+   {
+    "id": "a",
+    "text": "3.5"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "(1 + 2 + 3 + 4 + 5 + 6) / 6 = 3.5, even though you can never roll 3.5."
+ },
+ {
+  "id": "c-ai-bad6e35151",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "embeddings",
+   "concept"
+  ],
+  "prompt": "What is a \"vector\" in the context of embeddings?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A database table"
+   },
+   {
+    "id": "b",
+    "text": "A sentence"
+   },
+   {
+    "id": "c",
+    "text": "An ordered list of numbers"
+   },
+   {
+    "id": "d",
+    "text": "A picture"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "An embedding like [0.12, −0.5, 0.33, …] places text as a point in space."
+ },
+ {
+  "id": "c-ai-486bc18ec1",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "embeddings",
+   "concept"
+  ],
+  "prompt": "What can embeddings be used for besides search?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Encrypting text"
+   },
+   {
+    "id": "b",
+    "text": "Only search"
+   },
+   {
+    "id": "c",
+    "text": "Only image generation"
+   },
+   {
+    "id": "d",
+    "text": "Clustering, recommendations and duplicate detection"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Anything that needs \"how similar are these?\" can use embeddings."
+ },
+ {
+  "id": "c-ai-4d12dd1e1b",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "embeddings",
+   "concept"
+  ],
+  "prompt": "Why do you embed documents ahead of time in a search app?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Because embeddings expire quickly"
+   },
+   {
+    "id": "b",
+    "text": "To save the documents' text"
+   },
+   {
+    "id": "c",
+    "text": "So only the query needs embedding at search time, keeping searches fast"
+   },
+   {
+    "id": "d",
+    "text": "It isn't needed at all"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Document vectors are computed once and stored in an index."
+ },
+ {
+  "id": "c-ai-1984cc0684",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "embeddings",
+   "concept"
+  ],
+  "prompt": "Must the query and the documents be embedded with the same model?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only if the texts are long"
+   },
+   {
+    "id": "b",
+    "text": "Yes: different models produce incompatible vector spaces"
+   },
+   {
+    "id": "c",
+    "text": "No, any model works"
+   },
+   {
+    "id": "d",
+    "text": "Only for images"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Mixing models makes similarity scores meaningless."
+ },
+ {
+  "id": "c-ai-9f16efa0a3",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "embeddings",
+   "concept"
+  ],
+  "prompt": "What does cosine similarity of 1 mean between two embeddings?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They are opposite"
+   },
+   {
+    "id": "b",
+    "text": "They point in exactly the same direction"
+   },
+   {
+    "id": "c",
+    "text": "One of them is zero"
+   },
+   {
+    "id": "d",
+    "text": "They are completely unrelated"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "0 means unrelated (perpendicular), −1 opposite."
+ },
+ {
+  "id": "c-ai-5d0f1350a0",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "embeddings",
+   "concept"
+  ],
+  "prompt": "Can images and text share one embedding space?",
+  "options": [
+   {
+    "id": "a",
+    "text": "No, never"
+   },
+   {
+    "id": "b",
+    "text": "Only for black-and-white images"
+   },
+   {
+    "id": "c",
+    "text": "Yes: multimodal models like CLIP place matching images and captions close together"
+   },
+   {
+    "id": "d",
+    "text": "Only with a database"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "That enables searching photos with a text description."
+ },
+ {
+  "id": "c-ai-3c9bdc6c3c",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "embeddings",
+   "concept"
+  ],
+  "prompt": "What does \"dimensionality\" of an embedding mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "How old it is"
+   },
+   {
+    "id": "b",
+    "text": "How many words it describes"
+   },
+   {
+    "id": "c",
+    "text": "Its file size in MB"
+   },
+   {
+    "id": "d",
+    "text": "How many numbers it contains"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Higher dimensions can capture more nuance but cost more storage."
+ },
+ {
+  "id": "c-ai-1cba8448df",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "embeddings",
+   "concept"
+  ],
+  "prompt": "What is \"nearest neighbour\" search over embeddings?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Finding the stored vectors most similar to a query vector"
+   },
+   {
+    "id": "b",
+    "text": "Sorting vectors alphabetically"
+   },
+   {
+    "id": "c",
+    "text": "Finding the largest vector"
+   },
+   {
+    "id": "d",
+    "text": "Searching for your neighbours' houses"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "It's the core operation behind semantic search and RAG."
+ },
+ {
+  "id": "c-ai-b32c31f959",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "embeddings",
+   "concept"
+  ],
+  "prompt": "Why normalise embeddings to length 1?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is required by Python"
+   },
+   {
+    "id": "b",
+    "text": "It makes them shorter in text"
+   },
+   {
+    "id": "c",
+    "text": "Then a dot product equals cosine similarity, which is fast to compute"
+   },
+   {
+    "id": "d",
+    "text": "It removes their meaning"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Many vector databases expect or recommend normalised vectors."
+ },
+ {
+  "id": "c-ai-9640560e1f",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "embeddings",
+   "concept"
+  ],
+  "prompt": "Which of these pairs would a good text embedding place closest together?",
+  "options": [
+   {
+    "id": "a",
+    "text": "\"How do I reset my password?\" and \"Best pizza in town\""
+   },
+   {
+    "id": "b",
+    "text": "\"How do I reset my password?\" and \"I forgot my login password\""
+   },
+   {
+    "id": "c",
+    "text": "\"Football\" and \"Photosynthesis\""
+   },
+   {
+    "id": "d",
+    "text": "\"Cat\" and \"Quarterly tax report\""
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Same intent, different words: that's what embeddings capture."
+ },
+ {
+  "id": "c-ai-716c1ec7df",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "feature-scaling",
+   "concept"
+  ],
+  "prompt": "When should scaling parameters (like the mean and std) be computed?",
+  "options": [
+   {
+    "id": "a",
+    "text": "On the training set only, then applied to validation and test data"
+   },
+   {
+    "id": "b",
+    "text": "Separately on each set"
+   },
+   {
+    "id": "c",
+    "text": "On the whole dataset including test data"
+   },
+   {
+    "id": "d",
+    "text": "Only on the test set"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Using test data to fit the scaler leaks information into training."
+ },
+ {
+  "id": "c-ai-c6875d279b",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "feature-scaling",
+   "concept"
+  ],
+  "prompt": "What is \"log scaling\" useful for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Sorting data"
+   },
+   {
+    "id": "b",
+    "text": "Squashing features with a huge range, like incomes or view counts"
+   },
+   {
+    "id": "c",
+    "text": "Removing missing values"
+   },
+   {
+    "id": "d",
+    "text": "Making all values negative"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "log turns 10, 100, 1000 into evenly spaced 1, 2, 3."
+ },
+ {
+  "id": "c-ai-e399e42875",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "feature-scaling",
+   "concept"
+  ],
+  "prompt": "What does \"normalising\" a feature generally mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Making it the label"
+   },
+   {
+    "id": "b",
+    "text": "Converting it to text"
+   },
+   {
+    "id": "c",
+    "text": "Rescaling it to a standard range or distribution"
+   },
+   {
+    "id": "d",
+    "text": "Deleting unusual values"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Min-max and z-score are the two most common ways."
+ },
+ {
+  "id": "c-ai-e24b35eab0",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "feature-scaling",
+   "concept"
+  ],
+  "prompt": "Why can a single huge outlier ruin min-max scaling?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It deletes the minimum"
+   },
+   {
+    "id": "b",
+    "text": "It changes the labels"
+   },
+   {
+    "id": "c",
+    "text": "It makes values negative"
+   },
+   {
+    "id": "d",
+    "text": "It becomes the max, squeezing all other values into a tiny range"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Robust scaling (using the median and quartiles) resists outliers."
+ },
+ {
+  "id": "c-ai-3b2ee7a336",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "feature-scaling",
+   "concept"
+  ],
+  "prompt": "After standardisation, what is a value of 2?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The second-largest value"
+   },
+   {
+    "id": "b",
+    "text": "Two standard deviations above the mean"
+   },
+   {
+    "id": "c",
+    "text": "Twice the mean"
+   },
+   {
+    "id": "d",
+    "text": "2% of the maximum"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "z-scores say how unusual a value is."
+ },
+ {
+  "id": "c-ai-34aaa5faa0",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "feature-scaling",
+   "concept"
+  ],
+  "prompt": "Why encode categories like \"red/green/blue\" before training most models?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Categories are always errors"
+   },
+   {
+    "id": "b",
+    "text": "Text makes models faster"
+   },
+   {
+    "id": "c",
+    "text": "Models need numbers, not text"
+   },
+   {
+    "id": "d",
+    "text": "To hide the data"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "One-hot encoding is a common choice for unordered categories."
+ },
+ {
+  "id": "c-ai-49ad2c159a",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "rag",
+   "concept"
+  ],
+  "prompt": "What does the \"R\" in RAG stand for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Regression"
+   },
+   {
+    "id": "b",
+    "text": "Ranking only"
+   },
+   {
+    "id": "c",
+    "text": "Retrieval"
+   },
+   {
+    "id": "d",
+    "text": "Recursion"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Retrieval-Augmented Generation: retrieve relevant text, then generate an answer with it."
+ },
+ {
+  "id": "c-ai-8e0c91e1de",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "rag",
+   "concept"
+  ],
+  "prompt": "What problem does RAG mainly address?",
+  "options": [
+   {
+    "id": "a",
+    "text": "LLMs not knowing your private or recent information"
+   },
+   {
+    "id": "b",
+    "text": "LLMs being unable to write code"
+   },
+   {
+    "id": "c",
+    "text": "LLMs using too little memory"
+   },
+   {
+    "id": "d",
+    "text": "LLMs being too slow"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Company policies, product manuals and today's news aren't in the model's training data."
+ },
+ {
+  "id": "c-ai-8a3ec97e39",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "rag",
+   "concept"
+  ],
+  "prompt": "Which step comes first when building a RAG index?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Fine-tuning the model"
+   },
+   {
+    "id": "b",
+    "text": "Deleting old documents"
+   },
+   {
+    "id": "c",
+    "text": "Asking the user a question"
+   },
+   {
+    "id": "d",
+    "text": "Splitting documents into chunks and embedding them"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Ingestion: load, chunk, embed, store."
+ },
+ {
+  "id": "c-ai-3a71efbcc6",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "rag",
+   "concept"
+  ],
+  "prompt": "Why include chunk overlap when splitting text?",
+  "options": [
+   {
+    "id": "a",
+    "text": "So a sentence cut at a boundary still appears whole in one chunk"
+   },
+   {
+    "id": "b",
+    "text": "To confuse the retriever"
+   },
+   {
+    "id": "c",
+    "text": "Because embeddings need it"
+   },
+   {
+    "id": "d",
+    "text": "To make the index bigger on purpose"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Overlap keeps context that would otherwise be split."
+ },
+ {
+  "id": "c-ai-8e90ec882b",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "rag",
+   "concept"
+  ],
+  "prompt": "What is \"top-k\" in retrieval?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Training for k epochs"
+   },
+   {
+    "id": "b",
+    "text": "The k largest documents"
+   },
+   {
+    "id": "c",
+    "text": "Keeping only k words"
+   },
+   {
+    "id": "d",
+    "text": "Returning the k most similar chunks"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "k is a trade-off: too few may miss the answer; too many adds noise and cost."
+ },
+ {
+  "id": "c-ai-a8d8fac9e7",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "rag",
+   "concept"
+  ],
+  "prompt": "What should a RAG system do when no retrieved chunk answers the question?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Return a random chunk"
+   },
+   {
+    "id": "b",
+    "text": "Crash"
+   },
+   {
+    "id": "c",
+    "text": "Say it doesn't know, rather than guess"
+   },
+   {
+    "id": "d",
+    "text": "Make up a plausible answer"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Telling the model to answer only from the context reduces hallucinations."
+ },
+ {
+  "id": "c-ai-2e37d9bccc",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "rag",
+   "concept"
+  ],
+  "prompt": "What is \"re-ranking\" in RAG?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Training the embedding model again"
+   },
+   {
+    "id": "b",
+    "text": "Ranking users by activity"
+   },
+   {
+    "id": "c",
+    "text": "Sorting documents by date only"
+   },
+   {
+    "id": "d",
+    "text": "Re-scoring retrieved chunks with a more precise model to pick the best few"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Retrieve broadly and cheaply, then re-rank precisely."
+ },
+ {
+  "id": "c-ai-306bddcd3e",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "rag",
+   "concept"
+  ],
+  "prompt": "What is \"metadata filtering\" in retrieval?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Searching file names only"
+   },
+   {
+    "id": "b",
+    "text": "Restricting search to chunks with certain attributes, like department or date"
+   },
+   {
+    "id": "c",
+    "text": "Deleting metadata"
+   },
+   {
+    "id": "d",
+    "text": "Encrypting chunks"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "\"Only HR policies from 2026\" narrows the search before similarity ranking."
+ },
+ {
+  "id": "c-ai-888c73efb3",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "rag",
+   "concept"
+  ],
+  "prompt": "Why does chunk size matter in RAG?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It doesn't matter"
+   },
+   {
+    "id": "b",
+    "text": "Smaller is always better"
+   },
+   {
+    "id": "c",
+    "text": "Too small loses context; too large dilutes relevance and uses more tokens"
+   },
+   {
+    "id": "d",
+    "text": "Bigger is always better"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A few hundred tokens per chunk is a common starting point."
+ },
+ {
+  "id": "c-ai-e5353b0569",
+  "arena": "ai",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "rag",
+   "concept"
+  ],
+  "prompt": "What happens to a RAG system when the source documents are updated?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nothing: it updates itself magically"
+   },
+   {
+    "id": "b",
+    "text": "The changed documents must be re-embedded and re-indexed"
+   },
+   {
+    "id": "c",
+    "text": "The LLM must be retrained"
+   },
+   {
+    "id": "d",
+    "text": "The whole database must be deleted"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Keep ingestion in a pipeline that runs when documents change."
+ },
+ {
+  "id": "c-ai-0bb12269c7",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "regression",
+   "concept"
+  ],
+  "prompt": "What does the slope w mean in y = w·x + b?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The number of features"
+   },
+   {
+    "id": "b",
+    "text": "The value of y when x is 0"
+   },
+   {
+    "id": "c",
+    "text": "How much y changes when x increases by 1"
+   },
+   {
+    "id": "d",
+    "text": "The model's error"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "b, the intercept, is y when x = 0."
+ },
+ {
+  "id": "c-ai-a3d7c08c54",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "regression",
+   "concept"
+  ],
+  "prompt": "What is polynomial regression?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Linear regression on features like x² and x³ to fit curves"
+   },
+   {
+    "id": "b",
+    "text": "A tree-based model"
+   },
+   {
+    "id": "c",
+    "text": "Regression with many targets"
+   },
+   {
+    "id": "d",
+    "text": "Clustering with polynomials"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "It's still linear in its weights, which keeps fitting simple."
+ },
+ {
+  "id": "c-ai-44928ddb66",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "regression",
+   "concept"
+  ],
+  "prompt": "Why can extrapolating a regression model far beyond the training range be dangerous?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Models refuse to predict outside the range"
+   },
+   {
+    "id": "b",
+    "text": "It always returns zero"
+   },
+   {
+    "id": "c",
+    "text": "The learned trend may not hold outside the data it saw"
+   },
+   {
+    "id": "d",
+    "text": "It makes training slower"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A model fitted on prices from 1 to 10 lakh knows nothing about 10 crore homes."
+ },
+ {
+  "id": "c-ai-439ce2bc57",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "decision-trees",
+   "concept"
+  ],
+  "prompt": "What is \"pruning\" a decision tree?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Removing branches that add little, to reduce overfitting"
+   },
+   {
+    "id": "b",
+    "text": "Sorting the leaves"
+   },
+   {
+    "id": "c",
+    "text": "Adding more branches"
+   },
+   {
+    "id": "d",
+    "text": "Training it twice"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Simpler trees generalise better."
+ },
+ {
+  "id": "c-ai-300323908f",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "decision-trees",
+   "concept"
+  ],
+  "prompt": "What is \"feature importance\" in a tree ensemble?",
+  "options": [
+   {
+    "id": "a",
+    "text": "How much each feature contributed to the model's splits"
+   },
+   {
+    "id": "b",
+    "text": "The order of the columns"
+   },
+   {
+    "id": "c",
+    "text": "The number of missing values"
+   },
+   {
+    "id": "d",
+    "text": "How expensive each feature is to collect"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "It's a quick way to see what drives predictions, though it can mislead with correlated features."
+ },
+ {
+  "id": "c-ai-cf2ea75e7c",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "decision-trees",
+   "concept"
+  ],
+  "prompt": "Why are tree ensembles popular for spreadsheets of business data?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They handle mixed feature types well and need little preprocessing"
+   },
+   {
+    "id": "b",
+    "text": "They need GPUs"
+   },
+   {
+    "id": "c",
+    "text": "They never overfit"
+   },
+   {
+    "id": "d",
+    "text": "They only work on images"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Gradient-boosted trees often beat neural networks on tabular data."
+ },
+ {
+  "id": "c-ai-f1045a0ec6",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "knn",
+   "concept"
+  ],
+  "prompt": "Why should features be scaled before using kNN?",
+  "options": [
+   {
+    "id": "a",
+    "text": "kNN can't read decimals"
+   },
+   {
+    "id": "b",
+    "text": "It makes the model smaller"
+   },
+   {
+    "id": "c",
+    "text": "kNN requires negative numbers"
+   },
+   {
+    "id": "d",
+    "text": "Distances are dominated by features with large ranges otherwise"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Salary in rupees would drown out age in years."
+ },
+ {
+  "id": "c-ai-973ec58e68",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "knn",
+   "concept"
+  ],
+  "prompt": "What is the \"curse of dimensionality\" for kNN?",
+  "options": [
+   {
+    "id": "a",
+    "text": "More features always help"
+   },
+   {
+    "id": "b",
+    "text": "kNN can only use two dimensions"
+   },
+   {
+    "id": "c",
+    "text": "In very many dimensions, all points end up roughly equally far apart"
+   },
+   {
+    "id": "d",
+    "text": "Distances become negative"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Neighbours stop being meaningful, so dimensionality reduction often helps."
+ },
+ {
+  "id": "c-ai-6b581ee24b",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "clustering",
+   "concept"
+  ],
+  "prompt": "What does hierarchical clustering produce?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Exactly two clusters"
+   },
+   {
+    "id": "b",
+    "text": "A regression line"
+   },
+   {
+    "id": "c",
+    "text": "Labels for supervised learning"
+   },
+   {
+    "id": "d",
+    "text": "A tree of nested clusters (a dendrogram)"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Cut the tree at any height to get the number of clusters you want."
+ },
+ {
+  "id": "c-ai-8ccd0158a0",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "clustering",
+   "concept"
+  ],
+  "prompt": "What does DBSCAN do with points in sparse regions?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Deletes the dataset"
+   },
+   {
+    "id": "b",
+    "text": "Marks them as noise rather than forcing them into a cluster"
+   },
+   {
+    "id": "c",
+    "text": "Adds them to the largest cluster"
+   },
+   {
+    "id": "d",
+    "text": "Creates one cluster per point"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "It finds dense regions of any shape."
+ },
+ {
+  "id": "c-ai-75d8620eb6",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "clustering",
+   "concept"
+  ],
+  "prompt": "How do you choose k in k-means without labels?",
+  "options": [
+   {
+    "id": "a",
+    "text": "k must equal the number of features"
+   },
+   {
+    "id": "b",
+    "text": "k is always 3"
+   },
+   {
+    "id": "c",
+    "text": "By testing on labelled data only"
+   },
+   {
+    "id": "d",
+    "text": "With heuristics like the elbow method or silhouette score, plus domain sense"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Business needs, like \"five customer segments\", often decide it too."
+ },
+ {
+  "id": "c-ai-a14e551fb1",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "loss-functions",
+   "concept"
+  ],
+  "prompt": "Which loss suits binary classification with a sigmoid output?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Hinge loss only"
+   },
+   {
+    "id": "b",
+    "text": "Binary cross-entropy"
+   },
+   {
+    "id": "c",
+    "text": "Absolute error"
+   },
+   {
+    "id": "d",
+    "text": "Mean squared error only"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "It compares the predicted probability with the 0/1 label."
+ },
+ {
+  "id": "c-ai-73cc97eaf2",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "loss-functions",
+   "concept"
+  ],
+  "prompt": "Why is the Huber loss used in regression?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It ignores large errors completely"
+   },
+   {
+    "id": "b",
+    "text": "It is always zero"
+   },
+   {
+    "id": "c",
+    "text": "It behaves like MSE for small errors and like MAE for large ones, resisting outliers"
+   },
+   {
+    "id": "d",
+    "text": "It only works for classification"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A middle ground when the data has occasional extreme errors."
+ },
+ {
+  "id": "c-ai-43364c626a",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "loss-functions",
+   "concept"
+  ],
+  "prompt": "What does a loss curve that is flat from the very start suggest?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The dataset is too large"
+   },
+   {
+    "id": "b",
+    "text": "The model isn't learning: check the learning rate, data or labels"
+   },
+   {
+    "id": "c",
+    "text": "The model has converged"
+   },
+   {
+    "id": "d",
+    "text": "Training is perfect"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Common culprits: learning rate too small or too big, frozen weights, or shuffled labels."
+ },
+ {
+  "id": "c-ai-ef1efb941f",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "transformers",
+   "concept"
+  ],
+  "prompt": "What are query, key and value in attention?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Three different datasets"
+   },
+   {
+    "id": "b",
+    "text": "Database columns"
+   },
+   {
+    "id": "c",
+    "text": "Learned projections: queries match against keys, and the matching weights mix the values"
+   },
+   {
+    "id": "d",
+    "text": "Training, validation and test sets"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Attention = softmax(QKᵀ / √d) · V."
+ },
+ {
+  "id": "c-ai-302a2799ac",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "transformers",
+   "concept"
+  ],
+  "prompt": "What is an encoder-only model like BERT mainly used for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Understanding tasks such as classification and embeddings"
+   },
+   {
+    "id": "b",
+    "text": "Image generation"
+   },
+   {
+    "id": "c",
+    "text": "Speech synthesis"
+   },
+   {
+    "id": "d",
+    "text": "Generating long stories"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "It reads the whole input in both directions at once."
+ },
+ {
+  "id": "c-ai-27dbb2dbdf",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "transformers",
+   "concept"
+  ],
+  "prompt": "Why are attention scores divided by √d?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To keep the dot products from growing too large and saturating the softmax"
+   },
+   {
+    "id": "b",
+    "text": "To speed up tokenisation"
+   },
+   {
+    "id": "c",
+    "text": "To save memory"
+   },
+   {
+    "id": "d",
+    "text": "To make the output positive"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Without scaling, softmax becomes extremely peaked and gradients vanish."
+ },
+ {
+  "id": "c-ai-c9caae1227",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "transformers",
+   "concept"
+  ],
+  "prompt": "What does a residual (skip) connection do in a Transformer block?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Skips the training data"
+   },
+   {
+    "id": "b",
+    "text": "Doubles the vocabulary"
+   },
+   {
+    "id": "c",
+    "text": "Removes layers"
+   },
+   {
+    "id": "d",
+    "text": "Adds the block's input to its output, helping gradients flow through deep stacks"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Residuals let very deep networks train stably."
+ },
+ {
+  "id": "c-ai-832cbd3c13",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "fine-tuning",
+   "concept"
+  ],
+  "prompt": "What is \"catastrophic forgetting\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Forgetting the API key"
+   },
+   {
+    "id": "b",
+    "text": "A model losing earlier abilities after fine-tuning on a narrow task"
+   },
+   {
+    "id": "c",
+    "text": "Deleting the training data"
+   },
+   {
+    "id": "d",
+    "text": "A model crashing during training"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Mixing in general data or using adapter methods like LoRA reduces it."
+ },
+ {
+  "id": "c-ai-dd43b926f7",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "fine-tuning",
+   "concept"
+  ],
+  "prompt": "How much data does a small fine-tuning job often need to change style or format?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Hundreds to a few thousand good examples"
+   },
+   {
+    "id": "b",
+    "text": "Billions of examples"
+   },
+   {
+    "id": "c",
+    "text": "No examples"
+   },
+   {
+    "id": "d",
+    "text": "Exactly one example"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Quality and consistency matter more than raw volume."
+ },
+ {
+  "id": "c-ai-dd6faa848d",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "fine-tuning",
+   "concept"
+  ],
+  "prompt": "What is \"distillation\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Removing water from data"
+   },
+   {
+    "id": "b",
+    "text": "Compressing images"
+   },
+   {
+    "id": "c",
+    "text": "Deleting layers at random"
+   },
+   {
+    "id": "d",
+    "text": "Training a smaller model to imitate a larger model's outputs"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It produces cheaper, faster models that keep much of the teacher's skill."
+ },
+ {
+  "id": "c-ai-828a619c34",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "neural-networks",
+   "concept"
+  ],
+  "prompt": "What is a \"hidden layer\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A layer that is not trained"
+   },
+   {
+    "id": "b",
+    "text": "A secret layer only admins can see"
+   },
+   {
+    "id": "c",
+    "text": "A layer between the input and the output"
+   },
+   {
+    "id": "d",
+    "text": "The output layer"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Hidden layers learn intermediate features."
+ },
+ {
+  "id": "c-ai-59f4111977",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "neural-networks",
+   "concept"
+  ],
+  "prompt": "What does batch normalisation do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Removes bad examples"
+   },
+   {
+    "id": "b",
+    "text": "Normalises layer inputs across a batch to stabilise and speed up training"
+   },
+   {
+    "id": "c",
+    "text": "Normalises the labels"
+   },
+   {
+    "id": "d",
+    "text": "Makes all batches the same size"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Transformers usually use layer normalisation instead."
+ },
+ {
+  "id": "c-ai-a137446820",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "neural-networks",
+   "concept"
+  ],
+  "prompt": "What is \"early stopping\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Stopping training when validation loss stops improving"
+   },
+   {
+    "id": "b",
+    "text": "Stopping before data is loaded"
+   },
+   {
+    "id": "c",
+    "text": "Stopping when the GPU is hot"
+   },
+   {
+    "id": "d",
+    "text": "Stopping after one epoch always"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "It is a simple, effective guard against overfitting."
+ },
+ {
+  "id": "c-ai-f7519b7c05",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "neural-networks",
+   "concept"
+  ],
+  "prompt": "What is weight initialisation, and why does it matter?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Setting all weights to zero so training is fair"
+   },
+   {
+    "id": "b",
+    "text": "Choosing starting weights so signals neither vanish nor explode through the layers"
+   },
+   {
+    "id": "c",
+    "text": "Choosing the output layer size"
+   },
+   {
+    "id": "d",
+    "text": "Loading the dataset"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "All-zero weights make every neuron learn the same thing."
+ },
+ {
+  "id": "c-ai-c7bb008be7",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "gradient-descent",
+   "concept"
+  ],
+  "prompt": "What is stochastic gradient descent (SGD)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Gradient descent with random learning rates"
+   },
+   {
+    "id": "b",
+    "text": "Training without gradients"
+   },
+   {
+    "id": "c",
+    "text": "Picking weights at random"
+   },
+   {
+    "id": "d",
+    "text": "Updating weights using the gradient from a small random batch instead of the full dataset"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Noisy but cheap steps; the noise can even help escape poor regions."
+ },
+ {
+  "id": "c-ai-044151cc11",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "gradient-descent",
+   "concept"
+  ],
+  "prompt": "What does momentum do in an optimiser?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Carries part of the previous update forward, smoothing and speeding up progress"
+   },
+   {
+    "id": "b",
+    "text": "Increases the batch size"
+   },
+   {
+    "id": "c",
+    "text": "Resets the weights"
+   },
+   {
+    "id": "d",
+    "text": "Stops training when it slows"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Like a ball rolling downhill, it keeps moving through small bumps."
+ },
+ {
+  "id": "c-ai-a9fc407493",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "gradient-descent",
+   "concept"
+  ],
+  "prompt": "What is a learning-rate warm-up?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Using the largest rate first"
+   },
+   {
+    "id": "b",
+    "text": "Training on a warm GPU"
+   },
+   {
+    "id": "c",
+    "text": "Skipping the first epoch"
+   },
+   {
+    "id": "d",
+    "text": "Starting with a small learning rate and increasing it over the first steps"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It avoids unstable early updates, especially in Transformers."
+ },
+ {
+  "id": "c-ai-6f8b3dfc78",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "prompting",
+   "concept"
+  ],
+  "prompt": "Why put reference text between clear delimiters, like XML tags, in a prompt?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Models only read XML"
+   },
+   {
+    "id": "b",
+    "text": "It makes the answer longer"
+   },
+   {
+    "id": "c",
+    "text": "It reduces cost to zero"
+   },
+   {
+    "id": "d",
+    "text": "So the model can tell instructions apart from the material to work on"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "<document>…</document> makes it clear what to summarise and what the task is."
+ },
+ {
+  "id": "c-ai-d2bb04cc32",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "prompting",
+   "concept"
+  ],
+  "prompt": "What does \"prompt chaining\" mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Splitting a task into steps, feeding each step's output into the next prompt"
+   },
+   {
+    "id": "b",
+    "text": "Encrypting prompts"
+   },
+   {
+    "id": "c",
+    "text": "Linking prompts with hyperlinks"
+   },
+   {
+    "id": "d",
+    "text": "Sending the same prompt repeatedly"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Extract facts → check them → write the summary, each with a focused prompt."
+ },
+ {
+  "id": "c-ai-54a3346d6f",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "prompting",
+   "concept"
+  ],
+  "prompt": "Why ask a model to answer \"I don't know\" when unsure?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It reduces token usage to zero"
+   },
+   {
+    "id": "b",
+    "text": "It makes the model smarter"
+   },
+   {
+    "id": "c",
+    "text": "It gives it a permitted alternative to guessing"
+   },
+   {
+    "id": "d",
+    "text": "Models can't say \"I don't know\" otherwise"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Explicit permission noticeably reduces confident made-up answers."
+ },
+ {
+  "id": "c-ai-38a37504cc",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "prompting",
+   "concept"
+  ],
+  "prompt": "Why test a prompt on many varied inputs before shipping?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Testing changes the model's weights"
+   },
+   {
+    "id": "b",
+    "text": "A prompt that works on one example can fail on others"
+   },
+   {
+    "id": "c",
+    "text": "Prompts expire after one use"
+   },
+   {
+    "id": "d",
+    "text": "It is required by the API"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Build a small evaluation set and re-run it when you change the prompt."
+ },
+ {
+  "id": "c-ai-3b784f3d91",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-apps",
+   "concept"
+  ],
+  "prompt": "What is \"structured output\" from an LLM?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A response with headings"
+   },
+   {
+    "id": "b",
+    "text": "A response constrained to a format such as JSON matching a schema"
+   },
+   {
+    "id": "c",
+    "text": "An answer in a table image"
+   },
+   {
+    "id": "d",
+    "text": "A very long answer"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Apps can parse it directly instead of scraping free text."
+ },
+ {
+  "id": "c-ai-648d59a6b8",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-apps",
+   "concept"
+  ],
+  "prompt": "Why do LLM apps keep conversation history short or summarised?",
+  "options": [
+   {
+    "id": "a",
+    "text": "History is illegal to store"
+   },
+   {
+    "id": "b",
+    "text": "Models forget everything anyway"
+   },
+   {
+    "id": "c",
+    "text": "The context window is limited and every token costs time and money"
+   },
+   {
+    "id": "d",
+    "text": "Long history makes the model smarter"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Summarise older turns and keep the recent ones verbatim."
+ },
+ {
+  "id": "c-ai-1f41529dd7",
+  "arena": "ai",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "llm-apps",
+   "concept"
+  ],
+  "prompt": "What is a \"fallback\" in an LLM app?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The model's first answer"
+   },
+   {
+    "id": "b",
+    "text": "A backup path, like a retry or a simpler model, when a call fails or times out"
+   },
+   {
+    "id": "c",
+    "text": "An error the user must fix"
+   },
+   {
+    "id": "d",
+    "text": "A cached training set"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "APIs have outages and rate limits; apps should degrade gracefully."
+ },
+ {
+  "id": "c-ai-c0d6f04220",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "evaluation",
+   "concept"
+  ],
+  "prompt": "Why can a benchmark score overstate a model's real-world ability?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The model may have seen the benchmark (contamination), or the benchmark may not match your task"
+   },
+   {
+    "id": "b",
+    "text": "Scores are randomly generated"
+   },
+   {
+    "id": "c",
+    "text": "Benchmarks only test speed"
+   },
+   {
+    "id": "d",
+    "text": "Benchmarks are always too hard"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Build an evaluation set from your own real use cases."
+ },
+ {
+  "id": "c-ai-18db465a69",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "evaluation",
+   "concept"
+  ],
+  "prompt": "What is a \"golden dataset\" for evaluating an LLM feature?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A curated set of inputs with known good outputs, re-run after every change"
+   },
+   {
+    "id": "b",
+    "text": "The training data"
+   },
+   {
+    "id": "c",
+    "text": "The largest public dataset"
+   },
+   {
+    "id": "d",
+    "text": "A dataset made of real gold prices"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "It catches regressions when prompts, models or retrieval change."
+ },
+ {
+  "id": "c-ai-b458b59478",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "vision",
+   "concept"
+  ],
+  "prompt": "What does object detection output that classification doesn't?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A single label for the whole image"
+   },
+   {
+    "id": "b",
+    "text": "A caption"
+   },
+   {
+    "id": "c",
+    "text": "Bounding boxes locating each object"
+   },
+   {
+    "id": "d",
+    "text": "A new image"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Detectors like YOLO output a class and a box for every object found."
+ },
+ {
+  "id": "c-ai-42b7108cde",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "vision",
+   "concept"
+  ],
+  "prompt": "Why is data augmentation (flips, crops, colour shifts) used for images?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It creates varied training examples so the model generalises better"
+   },
+   {
+    "id": "b",
+    "text": "It labels the images automatically"
+   },
+   {
+    "id": "c",
+    "text": "It removes duplicate images"
+   },
+   {
+    "id": "d",
+    "text": "It compresses the images"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The model learns that a flipped cat is still a cat."
+ },
+ {
+  "id": "c-ai-192e31bd8e",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "nlp",
+   "concept"
+  ],
+  "prompt": "What is named entity recognition (NER)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Finding and labelling names of people, places, organisations and so on in text"
+   },
+   {
+    "id": "b",
+    "text": "Counting nouns"
+   },
+   {
+    "id": "c",
+    "text": "Translating names"
+   },
+   {
+    "id": "d",
+    "text": "Recognising the author of a text"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "\"Sundar Pichai visited Bengaluru\" → PERSON, LOCATION."
+ },
+ {
+  "id": "c-ai-2be38c0ed6",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "nlp",
+   "concept"
+  ],
+  "prompt": "Why can bag-of-words models misread \"not good\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They ignore word order, so \"not\" and \"good\" are counted separately"
+   },
+   {
+    "id": "b",
+    "text": "They only read the first word"
+   },
+   {
+    "id": "c",
+    "text": "They can't read the word \"good\""
+   },
+   {
+    "id": "d",
+    "text": "They translate everything first"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Sequence models and Transformers capture context and order."
+ },
+ {
+  "id": "c-ai-1089d895d2",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "agents",
+   "concept"
+  ],
+  "prompt": "Why give an agent a small, well-described set of tools rather than dozens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Clear, focused tools make it easier for the model to choose correctly"
+   },
+   {
+    "id": "b",
+    "text": "Models can only call one tool"
+   },
+   {
+    "id": "c",
+    "text": "More tools are always faster"
+   },
+   {
+    "id": "d",
+    "text": "Tools cost nothing"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Good names, descriptions and argument schemas matter as much as the prompt."
+ },
+ {
+  "id": "c-ai-8b594b59c7",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "agents",
+   "concept"
+  ],
+  "prompt": "What is \"human in the loop\" for an agent?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A human types every answer"
+   },
+   {
+    "id": "b",
+    "text": "The agent learns from one human only"
+   },
+   {
+    "id": "c",
+    "text": "A person reviews or approves key actions before they take effect"
+   },
+   {
+    "id": "d",
+    "text": "The agent runs on a human's laptop"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Approving emails or payments before sending keeps people in control."
+ },
+ {
+  "id": "c-ai-915594fa4b",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "vector-search",
+   "concept"
+  ],
+  "prompt": "What trade-off does an ANN index setting like HNSW's ef_search control?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Higher values search more of the graph: better recall but slower queries"
+   },
+   {
+    "id": "b",
+    "text": "Higher values make the index smaller"
+   },
+   {
+    "id": "c",
+    "text": "It changes the distance metric"
+   },
+   {
+    "id": "d",
+    "text": "It sets the embedding size"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Tune it against latency and recall targets."
+ },
+ {
+  "id": "c-ai-35338465d6",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "vector-search",
+   "concept"
+  ],
+  "prompt": "Why might you store both a chunk's text and its embedding in the vector database?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Embeddings can't be stored alone"
+   },
+   {
+    "id": "b",
+    "text": "Text makes the vectors more accurate"
+   },
+   {
+    "id": "c",
+    "text": "So matching text can be returned directly without another lookup"
+   },
+   {
+    "id": "d",
+    "text": "It encrypts the chunk"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The text goes into the prompt; the vector is only for finding it."
+ },
+ {
+  "id": "c-ai-7b757c71ac",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "ml-systems",
+   "concept"
+  ],
+  "prompt": "Why does LLM generation speed often depend more on memory bandwidth than raw compute?",
+  "options": [
+   {
+    "id": "a",
+    "text": "GPUs can't multiply matrices"
+   },
+   {
+    "id": "b",
+    "text": "Tokens are stored on disk"
+   },
+   {
+    "id": "c",
+    "text": "The network is always the bottleneck"
+   },
+   {
+    "id": "d",
+    "text": "Each new token needs the model's weights read from memory"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Batching many users and quantising weights help use the bandwidth better."
+ },
+ {
+  "id": "c-ai-e9cccf9cdf",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "ml-systems",
+   "concept"
+  ],
+  "prompt": "What is model parallelism?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Splitting one model's layers or tensors across several GPUs"
+   },
+   {
+    "id": "b",
+    "text": "Using parallel test sets"
+   },
+   {
+    "id": "c",
+    "text": "Running the same model on two datasets"
+   },
+   {
+    "id": "d",
+    "text": "Training several models at once"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Needed when a model is too big for one GPU's memory."
+ },
+ {
+  "id": "c-ai-0ab66cb8a0",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "mlops",
+   "concept"
+  ],
+  "prompt": "What does a \"feature store\" provide?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A GPU cluster"
+   },
+   {
+    "id": "b",
+    "text": "A shop for buying datasets"
+   },
+   {
+    "id": "c",
+    "text": "A list of model features for marketing"
+   },
+   {
+    "id": "d",
+    "text": "One consistent source of features for training and serving"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "It prevents training-serving skew, where features are computed differently in production."
+ },
+ {
+  "id": "c-ai-3f26687763",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "mlops",
+   "concept"
+  ],
+  "prompt": "What is a \"shadow deployment\" of a model?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Hiding the model's code"
+   },
+   {
+    "id": "b",
+    "text": "Deploying only at night"
+   },
+   {
+    "id": "c",
+    "text": "Running the new model on live traffic without showing its outputs, to compare safely"
+   },
+   {
+    "id": "d",
+    "text": "Deploying without monitoring"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "You see real-world behaviour before any user is affected."
+ },
+ {
+  "id": "c-ai-64d563b214",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "responsible-ai",
+   "concept"
+  ],
+  "prompt": "What is \"explainability\" in AI?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Making the model run faster"
+   },
+   {
+    "id": "b",
+    "text": "Being able to show why a model made a particular prediction"
+   },
+   {
+    "id": "c",
+    "text": "Writing documentation for the code"
+   },
+   {
+    "id": "d",
+    "text": "Translating outputs into many languages"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Loan decisions, for example, often must be explainable by law."
+ },
+ {
+  "id": "c-ai-32b82f5279",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "responsible-ai",
+   "concept"
+  ],
+  "prompt": "Why red-team an AI system before launch?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To paint the UI red"
+   },
+   {
+    "id": "b",
+    "text": "To reduce costs"
+   },
+   {
+    "id": "c",
+    "text": "To speed up training"
+   },
+   {
+    "id": "d",
+    "text": "To find harmful or unexpected behaviours by deliberately trying to break it"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Red-teamers try jailbreaks, prompt injection and misuse scenarios."
+ },
+ {
+  "id": "c-ai-d9a1b6985c",
+  "arena": "ai",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "frontiers",
+   "concept"
+  ],
+  "prompt": "What do diffusion models generate images by?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Copying images from the internet"
+   },
+   {
+    "id": "b",
+    "text": "Drawing pixels left to right"
+   },
+   {
+    "id": "c",
+    "text": "Starting from noise and removing it step by step"
+   },
+   {
+    "id": "d",
+    "text": "Mixing two existing photos"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "They learn to reverse a gradual noising process."
  }
 ]
