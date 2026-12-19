@@ -46480,5 +46480,7587 @@
   ],
   "correctOptionId": "a",
   "explanation": "calls++ runs before the memo check, so cache hits are counted too. f(n) fully computes f(n − 1), after which f(n − 2) is a cache hit or a base case, so about two calls per level: 29 calls for f(15) = 610. Without the memo it would be exponential."
+ },
+ {
+  "id": "gen-cpp2-vector-ops-1ed5141c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {24, 3, 28};\n    v.push_back(13);\n    v.erase(v.begin() + 1);\n    v.insert(v.begin() + 2, 30);\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "24 3 13 30"
+   },
+   {
+    "id": "b",
+    "text": "13 30 28 24"
+   },
+   {
+    "id": "c",
+    "text": "24 28 13"
+   },
+   {
+    "id": "d",
+    "text": "24 28 30 13"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "push_back and pop_back work at the end. insert(v.begin() + i, x) puts x at index i, shifting the rest right, and erase(v.begin() + i) removes index i. The vector ends as 24 28 30 13."
+ },
+ {
+  "id": "gen-cpp2-char-arith-2725b5d7",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    cout << (char)('A' + 13);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "78"
+   },
+   {
+    "id": "b",
+    "text": "N"
+   },
+   {
+    "id": "c",
+    "text": "n"
+   },
+   {
+    "id": "d",
+    "text": "O"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "'A' + 13 is the int 78; the (char) cast makes cout print it as a character: 'N'."
+ },
+ {
+  "id": "gen-cpp2-bool-print-e0265179",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 16, b = 16;\n    cout << (a == b) << \" \" << (a > b);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 0"
+   },
+   {
+    "id": "b",
+    "text": "0 1"
+   },
+   {
+    "id": "c",
+    "text": "false true"
+   },
+   {
+    "id": "d",
+    "text": "true false"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "By default cout prints a bool as 1 or 0, not true or false. a == b is 1, and a > b is 0."
+ },
+ {
+  "id": "gen-cpp2-string-ops-160de61e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string s = \"loop\";\n    s += \"s\";\n    cout << s.size() << \" \" << s.back();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 s"
+   },
+   {
+    "id": "b",
+    "text": "5 s"
+   },
+   {
+    "id": "c",
+    "text": "5 l"
+   },
+   {
+    "id": "d",
+    "text": "4 p"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "+= appends in place, so s is \"loops\": size 5, and back() is its last character, 's'."
+ },
+ {
+  "id": "gen-cpp2-while-loop-b1d84064",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 7699, total = 0;\n    while (n > 0) {\n        total += n % 10;\n        n /= 10;\n    }\n    cout << total;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "31"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "38"
+   },
+   {
+    "id": "d",
+    "text": "22"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "n % 10 is the last digit and n /= 10 drops it: 7 + 6 + 9 + 9 = 31."
+ },
+ {
+  "id": "gen-cpp2-array-sizeof-33286e87",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a[] = {5, 10, 25, 24, 18, 11, 4, 17};\n    int n = sizeof(a) / sizeof(a[0]);\n    int best = a[0], at = 0;\n    for (int i = 1; i < n; i++)\n        if (a[i] > best) { best = a[i]; at = i; }\n    cout << best << \" \" << at;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 6"
+   },
+   {
+    "id": "b",
+    "text": "25 7"
+   },
+   {
+    "id": "c",
+    "text": "25 2"
+   },
+   {
+    "id": "d",
+    "text": "25 3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The loop keeps the largest value so far and its index: 25 at index 2."
+ },
+ {
+  "id": "gen-cpp2-sort-algo-256b97d2",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {50, 17, 1, 28, 20};\n    sort(v.begin(), v.begin() + 3);\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 17 20 28 50"
+   },
+   {
+    "id": "b",
+    "text": "1 17 50 28 20"
+   },
+   {
+    "id": "c",
+    "text": "50 17 1 28 20"
+   },
+   {
+    "id": "d",
+    "text": "1 17 20 50 28"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "sort works on the range [begin, begin + 3), so only the first 3 elements are sorted; the rest stay where they were: 1 17 50 28 20."
+ },
+ {
+  "id": "gen-cpp2-set-basic-292ea4a2",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    set<int> s = {16, 19, 3, 18, 6, 10, 3};\n    cout << s.size() << \" \" << *s.begin() << \" \" << *s.rbegin();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 3 19"
+   },
+   {
+    "id": "b",
+    "text": "6 19 3"
+   },
+   {
+    "id": "c",
+    "text": "6 3 19"
+   },
+   {
+    "id": "d",
+    "text": "6 16 3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A set stores each value once, kept sorted, so it has 6 elements; begin() is the smallest (3) and rbegin() the largest (19)."
+ },
+ {
+  "id": "gen-cpp2-range-for-5ea0d91d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {8, 5, 1, 2};\n    for (auto& x : v) x *= 2;\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "8 5 1 2"
+   },
+   {
+    "id": "b",
+    "text": "16 10 2 4"
+   },
+   {
+    "id": "c",
+    "text": "16 10 2"
+   },
+   {
+    "id": "d",
+    "text": "4 2 10 16"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "With auto& x, x is a reference to each element, so the loop changes the vector itself: 16 10 2 4."
+ },
+ {
+  "id": "gen-cpp2-algo-misc-9c389cdc",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {6, 8, 7, 6, 2, 1};\n    auto it = max_element(v.begin(), v.end());\n    cout << *it << \" \" << it - v.begin();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 5"
+   },
+   {
+    "id": "b",
+    "text": "8 1"
+   },
+   {
+    "id": "c",
+    "text": "1 8"
+   },
+   {
+    "id": "d",
+    "text": "8 2"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "max_element returns an iterator to the first largest element. *it is the value (8); subtracting v.begin() gives its index (1)."
+ },
+ {
+  "id": "gen-cpp2-int-types-fe3ee338",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 72138;\n    long long b = (long long)a * a;\n    cout << b;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "5203891044"
+   },
+   {
+    "id": "b",
+    "text": "144276"
+   },
+   {
+    "id": "c",
+    "text": "908923748"
+   },
+   {
+    "id": "d",
+    "text": "2147483647"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "72138 × 72138 = 5203891044 is bigger than INT_MAX (2147483647). Casting one operand to long long first makes the multiplication 64-bit, so the result is exact. Writing long long b = a * a would multiply as int first and overflow."
+ },
+ {
+  "id": "gen-cpp2-vector-ops-096d6b0a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {2, 3, 26};\n    v.erase(v.begin() + 1);\n    v.erase(v.begin() + 0);\n    v.push_back(18);\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "18 26"
+   },
+   {
+    "id": "b",
+    "text": "2 18"
+   },
+   {
+    "id": "c",
+    "text": "26"
+   },
+   {
+    "id": "d",
+    "text": "26 18"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "push_back and pop_back work at the end. insert(v.begin() + i, x) puts x at index i, shifting the rest right, and erase(v.begin() + i) removes index i. The vector ends as 26 18."
+ },
+ {
+  "id": "gen-cpp2-char-arith-c335b535",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    char d = '4';\n    cout << (d - '0') * 9;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "49"
+   },
+   {
+    "id": "b",
+    "text": "36"
+   },
+   {
+    "id": "c",
+    "text": "468"
+   },
+   {
+    "id": "d",
+    "text": "84"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Digit characters are consecutive, so d - '0' turns '4' into the number 4. Times 9 gives 36. This is how you parse digits by hand."
+ },
+ {
+  "id": "gen-cpp2-bool-print-08cfb1eb",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 4, b = 14;\n    cout << boolalpha << (a != b) << \" \" << (a >= b);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 0"
+   },
+   {
+    "id": "b",
+    "text": "true false"
+   },
+   {
+    "id": "c",
+    "text": "0 1"
+   },
+   {
+    "id": "d",
+    "text": "false true"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "boolalpha makes cout print bools as true and false. a != b is true, and a >= b is false."
+ },
+ {
+  "id": "gen-cpp2-string-ops-8f90ae91",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string t(2, '*');\n    cout << t << t.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "**2"
+   },
+   {
+    "id": "b",
+    "text": "*2"
+   },
+   {
+    "id": "c",
+    "text": "*1"
+   },
+   {
+    "id": "d",
+    "text": "** 2"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "string t(2, '*') builds a string of 2 copies of '*'. cout prints it and then its size with no space between: **2."
+ },
+ {
+  "id": "gen-cpp2-while-loop-cfb377f0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 26909, total = 0;\n    while (n > 0) {\n        total += n % 10;\n        n /= 10;\n    }\n    cout << total;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "26"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "17"
+   },
+   {
+    "id": "d",
+    "text": "28"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "n % 10 is the last digit and n /= 10 drops it: 2 + 6 + 9 + 0 + 9 = 26."
+ },
+ {
+  "id": "gen-cpp2-array-sizeof-71e26c25",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a[] = {3, 6, 24, 28, 30, 22};\n    int n = sizeof(a) / sizeof(a[0]);\n    int c = 0;\n    for (int i = 0; i < n; i++)\n        if (a[i] % 2 == 0) c++;\n    cout << n << \" \" << c;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "24 5"
+   },
+   {
+    "id": "b",
+    "text": "6 1"
+   },
+   {
+    "id": "c",
+    "text": "4 5"
+   },
+   {
+    "id": "d",
+    "text": "6 5"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "sizeof(a) is the whole array's size in bytes and sizeof(a[0]) one element's, so their ratio is the length, 6. (This only works on a real array, not a pointer.) 5 of the values are even."
+ },
+ {
+  "id": "gen-cpp2-sort-algo-ff92449c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {14, 24, 40, 9, 16, 26};\n    sort(v.begin(), v.begin() + 2);\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "14 24 9 16 26 40"
+   },
+   {
+    "id": "b",
+    "text": "9 14 16 24 26 40"
+   },
+   {
+    "id": "c",
+    "text": "14 24 40 9 16 26"
+   },
+   {
+    "id": "d",
+    "text": "9 14 24 40 16 26"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "sort works on the range [begin, begin + 2), so only the first 2 elements are sorted; the rest stay where they were: 14 24 40 9 16 26."
+ },
+ {
+  "id": "gen-cpp2-precedence-116d96df",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    cout << 9 + 6 * 7 << \" \" << (9 + 6) * 7;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "51 105"
+   },
+   {
+    "id": "b",
+    "text": "105 51"
+   },
+   {
+    "id": "c",
+    "text": "51 51"
+   },
+   {
+    "id": "d",
+    "text": "105 105"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "* binds tighter than +, so 9 + 6 * 7 = 51; the parentheses force the addition first: 105."
+ },
+ {
+  "id": "gen-cpp2-set-basic-45e28a13",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    set<int> s = {3, 15, 14, 8, 18, 15, 15};\n    cout << s.size() << \" \" << *s.begin() << \" \" << *s.rbegin();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 3 18"
+   },
+   {
+    "id": "b",
+    "text": "5 18 3"
+   },
+   {
+    "id": "c",
+    "text": "5 3 18"
+   },
+   {
+    "id": "d",
+    "text": "5 3 15"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A set stores each value once, kept sorted, so it has 5 elements; begin() is the smallest (3) and rbegin() the largest (18)."
+ },
+ {
+  "id": "gen-cpp2-range-for-fc5c525b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {7, 2, 5};\n    for (auto x : v) x += 10;\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "5 2 7"
+   },
+   {
+    "id": "b",
+    "text": "17 12 15"
+   },
+   {
+    "id": "c",
+    "text": "7 2 5"
+   },
+   {
+    "id": "d",
+    "text": "7 2"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "auto x is a copy of each element. Changing the copy leaves v as it was: 7 2 5. Write auto x& to modify in place."
+ },
+ {
+  "id": "gen-cpp2-algo-misc-0b209101",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {3, 9, 3, 5, 6, 6};\n    cout << accumulate(v.begin(), v.end(), 10);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "32"
+   },
+   {
+    "id": "b",
+    "text": "45"
+   },
+   {
+    "id": "c",
+    "text": "42"
+   },
+   {
+    "id": "d",
+    "text": "10"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "accumulate adds every element to the starting value 10: 10 + 3 + 9 + 3 + 5 + 6 + 6 = 42."
+ },
+ {
+  "id": "gen-cpp2-int-types-b73ea19d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 59771;\n    long long b = (long long)a * a;\n    cout << b;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "119542"
+   },
+   {
+    "id": "b",
+    "text": "-722394855"
+   },
+   {
+    "id": "c",
+    "text": "2147483647"
+   },
+   {
+    "id": "d",
+    "text": "3572572441"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "59771 × 59771 = 3572572441 is bigger than INT_MAX (2147483647). Casting one operand to long long first makes the multiplication 64-bit, so the result is exact. Writing long long b = a * a would multiply as int first and overflow."
+ },
+ {
+  "id": "gen-cpp2-vector-ops-6fd1f20f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {26, 27, 3};\n    v.erase(v.begin() + 2);\n    v.erase(v.begin() + 0);\n    v.insert(v.begin() + 0, 8);\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "8 27"
+   },
+   {
+    "id": "b",
+    "text": "27"
+   },
+   {
+    "id": "c",
+    "text": "26 8"
+   },
+   {
+    "id": "d",
+    "text": "27 8"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "push_back and pop_back work at the end. insert(v.begin() + i, x) puts x at index i, shifting the rest right, and erase(v.begin() + i) removes index i. The vector ends as 8 27."
+ },
+ {
+  "id": "gen-cpp2-char-arith-ecc569df",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    char c = 'a' + 6;\n    cout << c;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "103"
+   },
+   {
+    "id": "b",
+    "text": "h"
+   },
+   {
+    "id": "c",
+    "text": "g"
+   },
+   {
+    "id": "d",
+    "text": "a"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A char is a small integer: 'a' is 97, so 'a' + 6 is 103. Stored in a char variable, cout prints it as the character 'g'."
+ },
+ {
+  "id": "gen-cpp2-bool-print-95146a3a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 1, b = 20;\n    cout << (a != b) << \" \" << (a > b);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "false true"
+   },
+   {
+    "id": "b",
+    "text": "true false"
+   },
+   {
+    "id": "c",
+    "text": "1 0"
+   },
+   {
+    "id": "d",
+    "text": "0 1"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "By default cout prints a bool as 1 or 0, not true or false. a != b is 1, and a > b is 0."
+ },
+ {
+  "id": "gen-cpp2-string-ops-bb0f4092",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 54;\n    cout << to_string(n) + \"5\";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "554"
+   },
+   {
+    "id": "b",
+    "text": "545"
+   },
+   {
+    "id": "c",
+    "text": "59"
+   },
+   {
+    "id": "d",
+    "text": "54 5"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "to_string turns 54 into the string \"54\", and + on two strings concatenates them: \"545\"."
+ },
+ {
+  "id": "gen-cpp2-while-loop-2fbb4a47",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 260, count = 0;\n    while (n > 0) {\n        n /= 2;\n        count++;\n    }\n    cout << count;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "9"
+   },
+   {
+    "id": "b",
+    "text": "10"
+   },
+   {
+    "id": "c",
+    "text": "8"
+   },
+   {
+    "id": "d",
+    "text": "130"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "n /= 2 on an int drops the fraction, so 260 halves down to 0 in 9 steps, one per bit of 260 (100000100)."
+ },
+ {
+  "id": "gen-cpp2-array-sizeof-2d932a32",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a[] = {4, 13, 1, 25, 12, 19, 22, 8};\n    int n = sizeof(a) / sizeof(a[0]);\n    int best = a[0], at = 0;\n    for (int i = 1; i < n; i++)\n        if (a[i] > best) { best = a[i]; at = i; }\n    cout << best << \" \" << at;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "25 7"
+   },
+   {
+    "id": "b",
+    "text": "1 2"
+   },
+   {
+    "id": "c",
+    "text": "25 4"
+   },
+   {
+    "id": "d",
+    "text": "25 3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The loop keeps the largest value so far and its index: 25 at index 3."
+ },
+ {
+  "id": "gen-cpp2-sort-algo-ffafbca9",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {31, 37, 7, 4, 9, 5};\n    sort(v.begin(), v.begin() + 3);\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "31 37 7 4 9 5"
+   },
+   {
+    "id": "b",
+    "text": "4 5 7 31 37 9"
+   },
+   {
+    "id": "c",
+    "text": "4 5 7 9 31 37"
+   },
+   {
+    "id": "d",
+    "text": "7 31 37 4 9 5"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "sort works on the range [begin, begin + 3), so only the first 3 elements are sorted; the rest stay where they were: 7 31 37 4 9 5."
+ },
+ {
+  "id": "gen-cpp2-set-basic-07e3a695",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    set<int> s = {18, 3, 3, 7, 1, 4, 19};\n    cout << s.size() << \" \" << *s.begin() << \" \" << *s.rbegin();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 1 19"
+   },
+   {
+    "id": "b",
+    "text": "7 1 19"
+   },
+   {
+    "id": "c",
+    "text": "6 18 19"
+   },
+   {
+    "id": "d",
+    "text": "6 19 1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A set stores each value once, kept sorted, so it has 6 elements; begin() is the smallest (1) and rbegin() the largest (19)."
+ },
+ {
+  "id": "gen-cpp2-range-for-d52ea8db",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {2, 9, 3};\n    for (int x : v) x = 0;\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 9 2"
+   },
+   {
+    "id": "b",
+    "text": "2 9 3"
+   },
+   {
+    "id": "c",
+    "text": "2 9"
+   },
+   {
+    "id": "d",
+    "text": "0 0 0"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "int x is a copy of each element. Changing the copy leaves v as it was: 2 9 3. Write int x& to modify in place."
+ },
+ {
+  "id": "gen-cpp2-algo-misc-594baced",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {5, 2, 9, 4, 4, 4};\n    cout << count(v.begin(), v.end(), 9);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "std::count walks the range and counts elements equal to 9: 1."
+ },
+ {
+  "id": "gen-cpp2-int-types-76421d3f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    unsigned int x = 0;\n    x = x - 8;\n    cout << x;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4294967288"
+   },
+   {
+    "id": "b",
+    "text": "-8"
+   },
+   {
+    "id": "c",
+    "text": "2147483640"
+   },
+   {
+    "id": "d",
+    "text": "0"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Unsigned arithmetic wraps around modulo 2^32, so 0 − 8 becomes 4294967296 − 8 = 4294967288. That is why size() − 1 on an empty vector is a huge number, not −1."
+ },
+ {
+  "id": "gen-cpp2-vector-ops-b97ce157",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {16, 8, 25};\n    v.insert(v.begin() + 2, 5);\n    v.erase(v.begin() + 0);\n    v.erase(v.begin() + 0);\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "25 5"
+   },
+   {
+    "id": "b",
+    "text": "16 5"
+   },
+   {
+    "id": "c",
+    "text": "5 25"
+   },
+   {
+    "id": "d",
+    "text": "8 5 25"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "push_back and pop_back work at the end. insert(v.begin() + i, x) puts x at index i, shifting the rest right, and erase(v.begin() + i) removes index i. The vector ends as 5 25."
+ },
+ {
+  "id": "gen-cpp2-char-arith-7d7f5714",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    cout << (char)('A' + 19);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "U"
+   },
+   {
+    "id": "b",
+    "text": "t"
+   },
+   {
+    "id": "c",
+    "text": "T"
+   },
+   {
+    "id": "d",
+    "text": "84"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "'A' + 19 is the int 84; the (char) cast makes cout print it as a character: 'T'."
+ },
+ {
+  "id": "gen-cpp2-bool-print-9624267f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 12, b = 12;\n    cout << boolalpha << (a < b) << \" \" << (a == b);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "false true"
+   },
+   {
+    "id": "b",
+    "text": "true false"
+   },
+   {
+    "id": "c",
+    "text": "0 1"
+   },
+   {
+    "id": "d",
+    "text": "1 0"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "boolalpha makes cout print bools as true and false. a < b is false, and a == b is true."
+ },
+ {
+  "id": "gen-cpp2-string-ops-e129b56d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string s = \"loop\";\n    cout << s.substr(2);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "op"
+   },
+   {
+    "id": "b",
+    "text": "p"
+   },
+   {
+    "id": "c",
+    "text": "o"
+   },
+   {
+    "id": "d",
+    "text": "lo"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "With one argument, substr(2) takes everything from index 2 to the end: \"op\"."
+ },
+ {
+  "id": "gen-cpp2-while-loop-0cdde8cf",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 72, count = 0;\n    while (n > 0) {\n        n /= 2;\n        count++;\n    }\n    cout << count;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "36"
+   },
+   {
+    "id": "b",
+    "text": "6"
+   },
+   {
+    "id": "c",
+    "text": "7"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "n /= 2 on an int drops the fraction, so 72 halves down to 0 in 7 steps, one per bit of 72 (1001000)."
+ },
+ {
+  "id": "gen-cpp2-array-sizeof-a58df20d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a[] = {29, 25, 9, 8, 15, 28, 18};\n    int n = sizeof(a) / sizeof(a[0]);\n    int s = 0;\n    for (int i = 1; i < n; i += 2) s += a[i];\n    cout << s;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "132"
+   },
+   {
+    "id": "b",
+    "text": "61"
+   },
+   {
+    "id": "c",
+    "text": "71"
+   },
+   {
+    "id": "d",
+    "text": "78"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "i takes the odd indices 1, 3, 5, …, so it adds 25 + 8 + 28 = 61."
+ },
+ {
+  "id": "gen-cpp2-sort-algo-a67098b5",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {1, 22, 5, 34, 43};\n    reverse(v.begin(), v.end());\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "43 34 5 22 1"
+   },
+   {
+    "id": "b",
+    "text": "43 34 22 5 1"
+   },
+   {
+    "id": "c",
+    "text": "1 22 5 34 43"
+   },
+   {
+    "id": "d",
+    "text": "1 5 22 34 43"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "reverse flips the order without sorting: 43 34 5 22 1."
+ },
+ {
+  "id": "gen-cpp2-precedence-5d78992e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 17, b = 5;\n    cout << a / b * b << \" \" << a / b * b + a % b;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "15 15"
+   },
+   {
+    "id": "b",
+    "text": "15 17"
+   },
+   {
+    "id": "c",
+    "text": "17 17"
+   },
+   {
+    "id": "d",
+    "text": "17 19"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "a / b is int division (3), so a / b * b rounds a down to a multiple of b: 15. Adding back a % b (2) always restores a = 17."
+ },
+ {
+  "id": "gen-cpp2-set-basic-d09a7040",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    set<int> s = {5, 15, 1, 5, 19, 4, 1};\n    cout << s.size() << \" \" << *s.begin() << \" \" << *s.rbegin();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 1 19"
+   },
+   {
+    "id": "b",
+    "text": "5 5 1"
+   },
+   {
+    "id": "c",
+    "text": "5 1 19"
+   },
+   {
+    "id": "d",
+    "text": "5 19 1"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A set stores each value once, kept sorted, so it has 5 elements; begin() is the smallest (1) and rbegin() the largest (19)."
+ },
+ {
+  "id": "gen-cpp2-range-for-f7e9ec78",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {1, 7, 5, 2, 9};\n    for (auto& x : v) x += 10;\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "19 12 15 17 11"
+   },
+   {
+    "id": "b",
+    "text": "11 17 15 12 19"
+   },
+   {
+    "id": "c",
+    "text": "11 17 15 12"
+   },
+   {
+    "id": "d",
+    "text": "1 7 5 2 9"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "With auto& x, x is a reference to each element, so the loop changes the vector itself: 11 17 15 12 19."
+ },
+ {
+  "id": "gen-cpp2-algo-misc-b379e5f9",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {7, 9, 5, 6, 1, 5};\n    cout << count(v.begin(), v.end(), 7);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "0"
+   },
+   {
+    "id": "d",
+    "text": "2"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "std::count walks the range and counts elements equal to 7: 1."
+ },
+ {
+  "id": "gen-cpp2-int-types-b8cfbb0f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    unsigned int x = 0;\n    x = x - 9;\n    cout << x;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4294967287"
+   },
+   {
+    "id": "b",
+    "text": "0"
+   },
+   {
+    "id": "c",
+    "text": "-9"
+   },
+   {
+    "id": "d",
+    "text": "2147483639"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Unsigned arithmetic wraps around modulo 2^32, so 0 − 9 becomes 4294967296 − 9 = 4294967287. That is why size() − 1 on an empty vector is a huge number, not −1."
+ },
+ {
+  "id": "gen-cpp2-vector-ops-9e4e33e5",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {21, 25, 15};\n    v.pop_back();\n    v.pop_back();\n    v.push_back(12);\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "21 25 15"
+   },
+   {
+    "id": "b",
+    "text": "21 12"
+   },
+   {
+    "id": "c",
+    "text": "12 21"
+   },
+   {
+    "id": "d",
+    "text": "21"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "push_back and pop_back work at the end. insert(v.begin() + i, x) puts x at index i, shifting the rest right, and erase(v.begin() + i) removes index i. The vector ends as 21 12."
+ },
+ {
+  "id": "gen-cpp2-char-arith-fa96aaaf",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    cout << (char)('A' + 20);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "V"
+   },
+   {
+    "id": "b",
+    "text": "85"
+   },
+   {
+    "id": "c",
+    "text": "u"
+   },
+   {
+    "id": "d",
+    "text": "U"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "'A' + 20 is the int 85; the (char) cast makes cout print it as a character: 'U'."
+ },
+ {
+  "id": "gen-cpp2-bool-print-98ea1e68",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 6, b = 2;\n    cout << boolalpha << (a <= b) << \" \" << (a == b);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 1"
+   },
+   {
+    "id": "b",
+    "text": "false false"
+   },
+   {
+    "id": "c",
+    "text": "true true"
+   },
+   {
+    "id": "d",
+    "text": "0 0"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "boolalpha makes cout print bools as true and false. a <= b is false, and a == b is false."
+ },
+ {
+  "id": "gen-cpp2-string-ops-7694d2be",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 97;\n    cout << to_string(n) + \"6\";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "97 6"
+   },
+   {
+    "id": "b",
+    "text": "976"
+   },
+   {
+    "id": "c",
+    "text": "697"
+   },
+   {
+    "id": "d",
+    "text": "103"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "to_string turns 97 into the string \"97\", and + on two strings concatenates them: \"976\"."
+ },
+ {
+  "id": "gen-cpp2-while-loop-15e9e32e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 4, steps = 0;\n    while (n != 1) {\n        n = (n % 2 == 0) ? n / 2 : 3 * n + 1;\n        steps++;\n    }\n    cout << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "4"
+   },
+   {
+    "id": "d",
+    "text": "3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Halve even numbers and send odd n to 3n + 1, counting steps until n reaches 1. From 4 that takes 2 steps."
+ },
+ {
+  "id": "gen-cpp2-array-sizeof-0f8bff30",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a[] = {18, 23, 6, 17, 12, 5, 27, 21};\n    int n = sizeof(a) / sizeof(a[0]);\n    int best = a[0], at = 0;\n    for (int i = 1; i < n; i++)\n        if (a[i] > best) { best = a[i]; at = i; }\n    cout << best << \" \" << at;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "5 5"
+   },
+   {
+    "id": "b",
+    "text": "21 7"
+   },
+   {
+    "id": "c",
+    "text": "27 6"
+   },
+   {
+    "id": "d",
+    "text": "27 7"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The loop keeps the largest value so far and its index: 27 at index 6."
+ },
+ {
+  "id": "gen-cpp2-sort-algo-63906188",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {29, 15, 2, 35, 34};\n    reverse(v.begin(), v.end());\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "29 15 2 35 34"
+   },
+   {
+    "id": "b",
+    "text": "34 35 2 15 29"
+   },
+   {
+    "id": "c",
+    "text": "35 34 29 15 2"
+   },
+   {
+    "id": "d",
+    "text": "2 15 29 34 35"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "reverse flips the order without sorting: 34 35 2 15 29."
+ },
+ {
+  "id": "gen-cpp2-precedence-4ce6d94b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int x = 2;\n    x *= 4 + 3;\n    cout << x;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "24"
+   },
+   {
+    "id": "b",
+    "text": "14"
+   },
+   {
+    "id": "c",
+    "text": "11"
+   },
+   {
+    "id": "d",
+    "text": "9"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The whole right side is evaluated first, so x *= 4 + 3 means x = x × (4 + 3) = 14, not 2 × 4 + 3."
+ },
+ {
+  "id": "gen-cpp2-set-basic-e724080d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    set<int> s = {1, 18, 9, 18, 12, 15, 1};\n    cout << s.size() << \" \" << *s.begin() << \" \" << *s.rbegin();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "5 18 1"
+   },
+   {
+    "id": "b",
+    "text": "5 1 1"
+   },
+   {
+    "id": "c",
+    "text": "5 1 18"
+   },
+   {
+    "id": "d",
+    "text": "7 1 18"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A set stores each value once, kept sorted, so it has 5 elements; begin() is the smallest (1) and rbegin() the largest (18)."
+ },
+ {
+  "id": "gen-cpp2-range-for-aa3214ea",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {4, 8, 2};\n    for (auto& x : v) x += 10;\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "12 18 14"
+   },
+   {
+    "id": "b",
+    "text": "14 18 12"
+   },
+   {
+    "id": "c",
+    "text": "4 8 2"
+   },
+   {
+    "id": "d",
+    "text": "14 18"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "With auto& x, x is a reference to each element, so the loop changes the vector itself: 14 18 12."
+ },
+ {
+  "id": "gen-cpp2-algo-misc-56e3e51b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {1, 2, 9, 8, 9, 7};\n    cout << count(v.begin(), v.end(), 8);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "3"
+   },
+   {
+    "id": "c",
+    "text": "1"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "std::count walks the range and counts elements equal to 8: 1."
+ },
+ {
+  "id": "gen-cpp2-int-types-bb0d70ed",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    unsigned int x = 0;\n    x = x - 1;\n    cout << x;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4294967295"
+   },
+   {
+    "id": "b",
+    "text": "2147483647"
+   },
+   {
+    "id": "c",
+    "text": "0"
+   },
+   {
+    "id": "d",
+    "text": "-1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Unsigned arithmetic wraps around modulo 2^32, so 0 − 1 becomes 4294967296 − 1 = 4294967295. That is why size() − 1 on an empty vector is a huge number, not −1."
+ },
+ {
+  "id": "gen-cpp2-vector-ops-71aac178",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {7, 21, 15};\n    v.pop_back();\n    v.push_back(24);\n    v.erase(v.begin() + 2);\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 21 24"
+   },
+   {
+    "id": "b",
+    "text": "7 21"
+   },
+   {
+    "id": "c",
+    "text": "21 7"
+   },
+   {
+    "id": "d",
+    "text": "7 21 15"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "push_back and pop_back work at the end. insert(v.begin() + i, x) puts x at index i, shifting the rest right, and erase(v.begin() + i) removes index i. The vector ends as 7 21."
+ },
+ {
+  "id": "gen-cpp2-char-arith-709829f0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    char d = '4';\n    cout << (d - '0') * 2;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "8"
+   },
+   {
+    "id": "b",
+    "text": "104"
+   },
+   {
+    "id": "c",
+    "text": "56"
+   },
+   {
+    "id": "d",
+    "text": "42"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Digit characters are consecutive, so d - '0' turns '4' into the number 4. Times 2 gives 8. This is how you parse digits by hand."
+ },
+ {
+  "id": "gen-cpp2-bool-print-7fae2d6a",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 2, b = 1;\n    cout << (a == b) << \" \" << (a >= b);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "true false"
+   },
+   {
+    "id": "b",
+    "text": "1 0"
+   },
+   {
+    "id": "c",
+    "text": "0 1"
+   },
+   {
+    "id": "d",
+    "text": "false true"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "By default cout prints a bool as 1 or 0, not true or false. a == b is 0, and a >= b is 1."
+ },
+ {
+  "id": "gen-cpp2-string-ops-392d80b0",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string t(3, 'x');\n    cout << t << t.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "xxx 3"
+   },
+   {
+    "id": "b",
+    "text": "xxx3"
+   },
+   {
+    "id": "c",
+    "text": "xx2"
+   },
+   {
+    "id": "d",
+    "text": "x3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "string t(3, 'x') builds a string of 3 copies of 'x'. cout prints it and then its size with no space between: xxx3."
+ },
+ {
+  "id": "gen-cpp2-while-loop-c176752f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 39137, total = 0;\n    while (n > 0) {\n        total += n % 10;\n        n /= 10;\n    }\n    cout << total;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "16"
+   },
+   {
+    "id": "b",
+    "text": "23"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "26"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "n % 10 is the last digit and n /= 10 drops it: 3 + 9 + 1 + 3 + 7 = 23."
+ },
+ {
+  "id": "gen-cpp2-array-sizeof-8ddbbf09",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a[] = {5, 9, 7, 20, 3, 25, 24, 26};\n    int n = sizeof(a) / sizeof(a[0]);\n    int s = 0;\n    for (int i = 1; i < n; i += 2) s += a[i];\n    cout << s;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "80"
+   },
+   {
+    "id": "b",
+    "text": "39"
+   },
+   {
+    "id": "c",
+    "text": "119"
+   },
+   {
+    "id": "d",
+    "text": "49"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "i takes the odd indices 1, 3, 5, …, so it adds 9 + 20 + 25 + 26 = 80."
+ },
+ {
+  "id": "gen-cpp2-sort-algo-b36a1e34",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {40, 15, 36, 35, 45};\n    sort(v.begin(), v.end(), greater<int>());\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "15 35 36 40 45"
+   },
+   {
+    "id": "b",
+    "text": "45 40 36 35 15"
+   },
+   {
+    "id": "c",
+    "text": "40 15 36 35 45"
+   },
+   {
+    "id": "d",
+    "text": "45 35 36 15 40"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "sort(begin, end) sorts ascending; with greater<int>() it sorts descending. Result: 45 40 36 35 15. std::sort is O(n log n) and not stable."
+ },
+ {
+  "id": "gen-cpp2-precedence-27e899a4",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int x = 4;\n    x *= 9 + 8;\n    cout << x;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "21"
+   },
+   {
+    "id": "b",
+    "text": "288"
+   },
+   {
+    "id": "c",
+    "text": "44"
+   },
+   {
+    "id": "d",
+    "text": "68"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The whole right side is evaluated first, so x *= 9 + 8 means x = x × (9 + 8) = 68, not 4 × 9 + 8."
+ },
+ {
+  "id": "gen-cpp2-set-basic-547356e3",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    set<int> s = {4, 1, 8, 19, 4, 19, 11};\n    for (int x : s) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 1 8 19 4 19 11"
+   },
+   {
+    "id": "b",
+    "text": "4 1 8 19 11"
+   },
+   {
+    "id": "c",
+    "text": "1 4 8 11 19"
+   },
+   {
+    "id": "d",
+    "text": "19 11 8 4 1"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "std::set is ordered (a balanced tree), so iterating gives the distinct values in ascending order, whatever the insertion order: 1 4 8 11 19."
+ },
+ {
+  "id": "gen-cpp2-range-for-6a6c6209",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {6, 9, 7};\n    for (auto& x : v) x *= 2;\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "12 18 14"
+   },
+   {
+    "id": "b",
+    "text": "14 18 12"
+   },
+   {
+    "id": "c",
+    "text": "12 18"
+   },
+   {
+    "id": "d",
+    "text": "6 9 7"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "With auto& x, x is a reference to each element, so the loop changes the vector itself: 12 18 14."
+ },
+ {
+  "id": "gen-cpp2-algo-misc-a1269a18",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {6, 3, 5, 3, 6, 6};\n    cout << count(v.begin(), v.end(), 3);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "6"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "std::count walks the range and counts elements equal to 3: 2."
+ },
+ {
+  "id": "gen-cpp2-vector-ops-b4fd33b1",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {10, 29, 5};\n    v.insert(v.begin() + 1, 27);\n    v.erase(v.begin() + 3);\n    v.push_back(16);\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "10 27 29"
+   },
+   {
+    "id": "b",
+    "text": "10 27 29 16"
+   },
+   {
+    "id": "c",
+    "text": "10 29 27 16"
+   },
+   {
+    "id": "d",
+    "text": "16 29 27 10"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "push_back and pop_back work at the end. insert(v.begin() + i, x) puts x at index i, shifting the rest right, and erase(v.begin() + i) removes index i. The vector ends as 10 27 29 16."
+ },
+ {
+  "id": "gen-cpp2-char-arith-bf11fce9",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    cout << 'a' + 4;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "100"
+   },
+   {
+    "id": "b",
+    "text": "e"
+   },
+   {
+    "id": "c",
+    "text": "101"
+   },
+   {
+    "id": "d",
+    "text": "a4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "'a' + 4 is computed as an int (char values are promoted to int in arithmetic), so cout prints the number 101, not a letter. Cast with (char) to print 'e'."
+ },
+ {
+  "id": "gen-cpp2-bool-print-146ed21e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 14, b = 4;\n    cout << boolalpha << (a < b) << \" \" << (a == b);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 0"
+   },
+   {
+    "id": "b",
+    "text": "false false"
+   },
+   {
+    "id": "c",
+    "text": "true true"
+   },
+   {
+    "id": "d",
+    "text": "1 1"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "boolalpha makes cout print bools as true and false. a < b is false, and a == b is false."
+ },
+ {
+  "id": "gen-cpp2-string-ops-792dfcd4",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string s = \"set\";\n    s += \"er\";\n    cout << s.size() << \" \" << s.back();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "5 s"
+   },
+   {
+    "id": "b",
+    "text": "3 t"
+   },
+   {
+    "id": "c",
+    "text": "5 r"
+   },
+   {
+    "id": "d",
+    "text": "4 r"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "+= appends in place, so s is \"seter\": size 5, and back() is its last character, 'r'."
+ },
+ {
+  "id": "gen-cpp2-while-loop-d2c2e86c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 48307, total = 0;\n    while (n > 0) {\n        total += n % 10;\n        n /= 10;\n    }\n    cout << total;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "5"
+   },
+   {
+    "id": "b",
+    "text": "15"
+   },
+   {
+    "id": "c",
+    "text": "22"
+   },
+   {
+    "id": "d",
+    "text": "26"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "n % 10 is the last digit and n /= 10 drops it: 4 + 8 + 3 + 0 + 7 = 22."
+ },
+ {
+  "id": "gen-cpp2-array-sizeof-668a2373",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a[] = {23, 1, 30, 25, 13};\n    int n = sizeof(a) / sizeof(a[0]);\n    int best = a[0], at = 0;\n    for (int i = 1; i < n; i++)\n        if (a[i] > best) { best = a[i]; at = i; }\n    cout << best << \" \" << at;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "30 3"
+   },
+   {
+    "id": "b",
+    "text": "30 4"
+   },
+   {
+    "id": "c",
+    "text": "1 1"
+   },
+   {
+    "id": "d",
+    "text": "30 2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The loop keeps the largest value so far and its index: 30 at index 2."
+ },
+ {
+  "id": "gen-cpp2-sort-algo-4703ce1c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {22, 43, 29, 17, 18};\n    sort(v.begin(), v.begin() + 2);\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "22 43 17 18 29"
+   },
+   {
+    "id": "b",
+    "text": "17 18 22 29 43"
+   },
+   {
+    "id": "c",
+    "text": "17 18 22 43 29"
+   },
+   {
+    "id": "d",
+    "text": "22 43 29 17 18"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "sort works on the range [begin, begin + 2), so only the first 2 elements are sorted; the rest stay where they were: 22 43 29 17 18."
+ },
+ {
+  "id": "gen-cpp2-precedence-68768052",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 20, b = 7;\n    cout << a / b * b << \" \" << a / b * b + a % b;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "14 14"
+   },
+   {
+    "id": "b",
+    "text": "20 26"
+   },
+   {
+    "id": "c",
+    "text": "14 20"
+   },
+   {
+    "id": "d",
+    "text": "20 20"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "a / b is int division (2), so a / b * b rounds a down to a multiple of b: 14. Adding back a % b (6) always restores a = 20."
+ },
+ {
+  "id": "gen-cpp2-set-basic-dc7401af",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    set<int> s = {10, 8, 3, 15, 13, 3, 8};\n    for (int x : s) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "10 8 3 15 13 3 8"
+   },
+   {
+    "id": "b",
+    "text": "3 8 10 13 15"
+   },
+   {
+    "id": "c",
+    "text": "15 13 10 8 3"
+   },
+   {
+    "id": "d",
+    "text": "10 8 3 15 13"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "std::set is ordered (a balanced tree), so iterating gives the distinct values in ascending order, whatever the insertion order: 3 8 10 13 15."
+ },
+ {
+  "id": "gen-cpp2-range-for-1942d571",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {5, 7, 8, 6, 4};\n    for (int& x : v) x = 0;\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 0 0 0 0"
+   },
+   {
+    "id": "b",
+    "text": "5 7 8 6 4"
+   },
+   {
+    "id": "c",
+    "text": "0 7 8 6 4"
+   },
+   {
+    "id": "d",
+    "text": "0 0 0 0"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "With int& x, x is a reference to each element, so the loop changes the vector itself: 0 0 0 0 0."
+ },
+ {
+  "id": "gen-cpp2-algo-misc-fad16970",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {8, 4, 8, 1, 2, 7};\n    auto it = max_element(v.begin(), v.end());\n    cout << *it << \" \" << it - v.begin();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 3"
+   },
+   {
+    "id": "b",
+    "text": "8 1"
+   },
+   {
+    "id": "c",
+    "text": "8 2"
+   },
+   {
+    "id": "d",
+    "text": "8 0"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "max_element returns an iterator to the first largest element. *it is the value (8); subtracting v.begin() gives its index (0)."
+ },
+ {
+  "id": "gen-cpp2-vector-ops-8ba7fea3",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {14, 9, 16};\n    v.pop_back();\n    v.push_back(21);\n    v.pop_back();\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "14 9 21"
+   },
+   {
+    "id": "b",
+    "text": "14 9 16"
+   },
+   {
+    "id": "c",
+    "text": "14 9"
+   },
+   {
+    "id": "d",
+    "text": "9 14"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "push_back and pop_back work at the end. insert(v.begin() + i, x) puts x at index i, shifting the rest right, and erase(v.begin() + i) removes index i. The vector ends as 14 9."
+ },
+ {
+  "id": "gen-cpp2-char-arith-e815236f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    cout << 'a' + 13;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "110"
+   },
+   {
+    "id": "b",
+    "text": "109"
+   },
+   {
+    "id": "c",
+    "text": "n"
+   },
+   {
+    "id": "d",
+    "text": "a13"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "'a' + 13 is computed as an int (char values are promoted to int in arithmetic), so cout prints the number 110, not a letter. Cast with (char) to print 'n'."
+ },
+ {
+  "id": "gen-cpp2-bool-print-bafdf079",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 12, b = 18;\n    cout << (a >= b) << \" \" << (a <= b);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 0"
+   },
+   {
+    "id": "b",
+    "text": "false true"
+   },
+   {
+    "id": "c",
+    "text": "true false"
+   },
+   {
+    "id": "d",
+    "text": "0 1"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "By default cout prints a bool as 1 or 0, not true or false. a >= b is 0, and a <= b is 1."
+ },
+ {
+  "id": "gen-cpp2-string-ops-26fe793e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string s = \"graph\";\n    s += \"ed\";\n    cout << s.size() << \" \" << s.back();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 d"
+   },
+   {
+    "id": "b",
+    "text": "5 h"
+   },
+   {
+    "id": "c",
+    "text": "7 g"
+   },
+   {
+    "id": "d",
+    "text": "7 d"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "+= appends in place, so s is \"graphed\": size 7, and back() is its last character, 'd'."
+ },
+ {
+  "id": "gen-cpp2-while-loop-09573786",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 87334, total = 0;\n    while (n > 0) {\n        total += n % 10;\n        n /= 10;\n    }\n    cout << total;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "25"
+   },
+   {
+    "id": "b",
+    "text": "21"
+   },
+   {
+    "id": "c",
+    "text": "5"
+   },
+   {
+    "id": "d",
+    "text": "33"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "n % 10 is the last digit and n /= 10 drops it: 8 + 7 + 3 + 3 + 4 = 25."
+ },
+ {
+  "id": "gen-cpp2-array-sizeof-90e437f6",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a[] = {12, 21, 17, 4, 1};\n    int n = sizeof(a) / sizeof(a[0]);\n    int s = 0;\n    for (int i = 1; i < n; i += 2) s += a[i];\n    cout << s;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "25"
+   },
+   {
+    "id": "b",
+    "text": "30"
+   },
+   {
+    "id": "c",
+    "text": "55"
+   },
+   {
+    "id": "d",
+    "text": "39"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "i takes the odd indices 1, 3, 5, …, so it adds 21 + 4 = 25."
+ },
+ {
+  "id": "gen-cpp2-sort-algo-1e0135d3",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {4, 7, 17, 31, 10};\n    sort(v.begin(), v.end());\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "31 17 10 7 4"
+   },
+   {
+    "id": "b",
+    "text": "4 7 17 31 10"
+   },
+   {
+    "id": "c",
+    "text": "4 7 10 17 31"
+   },
+   {
+    "id": "d",
+    "text": "10 31 17 7 4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "sort(begin, end) sorts ascending; with greater<int>() it sorts descending. Result: 4 7 10 17 31. std::sort is O(n log n) and not stable."
+ },
+ {
+  "id": "gen-cpp2-set-basic-a5190f7b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    set<int> s = {14, 6, 10, 17, 20, 20, 2};\n    for (int x : s) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "14 6 10 17 20 20 2"
+   },
+   {
+    "id": "b",
+    "text": "14 6 10 17 20 2"
+   },
+   {
+    "id": "c",
+    "text": "20 17 14 10 6 2"
+   },
+   {
+    "id": "d",
+    "text": "2 6 10 14 17 20"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "std::set is ordered (a balanced tree), so iterating gives the distinct values in ascending order, whatever the insertion order: 2 6 10 14 17 20."
+ },
+ {
+  "id": "gen-cpp2-range-for-2130993c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {6, 9, 3, 8};\n    for (auto& x : v) x *= 2;\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 9 3 8"
+   },
+   {
+    "id": "b",
+    "text": "12 18 6 16"
+   },
+   {
+    "id": "c",
+    "text": "16 6 18 12"
+   },
+   {
+    "id": "d",
+    "text": "12 18 6"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "With auto& x, x is a reference to each element, so the loop changes the vector itself: 12 18 6 16."
+ },
+ {
+  "id": "gen-cpp2-algo-misc-e2918913",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {5, 9, 8, 7, 6, 6};\n    cout << count(v.begin(), v.end(), 8);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3"
+   },
+   {
+    "id": "b",
+    "text": "2"
+   },
+   {
+    "id": "c",
+    "text": "6"
+   },
+   {
+    "id": "d",
+    "text": "1"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "std::count walks the range and counts elements equal to 8: 1."
+ },
+ {
+  "id": "gen-cpp2-int-types-af2f51ca",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 93183;\n    long long b = (long long)a * a;\n    cout << b;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2147483647"
+   },
+   {
+    "id": "b",
+    "text": "186366"
+   },
+   {
+    "id": "c",
+    "text": "8683071489"
+   },
+   {
+    "id": "d",
+    "text": "93136897"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "93183 × 93183 = 8683071489 is bigger than INT_MAX (2147483647). Casting one operand to long long first makes the multiplication 64-bit, so the result is exact. Writing long long b = a * a would multiply as int first and overflow."
+ },
+ {
+  "id": "gen-cpp2-vector-ops-d0b00100",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {28, 16, 23};\n    v.pop_back();\n    v.pop_back();\n    v.push_back(13);\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "28"
+   },
+   {
+    "id": "b",
+    "text": "13 28"
+   },
+   {
+    "id": "c",
+    "text": "28 13"
+   },
+   {
+    "id": "d",
+    "text": "28 16 23"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "push_back and pop_back work at the end. insert(v.begin() + i, x) puts x at index i, shifting the rest right, and erase(v.begin() + i) removes index i. The vector ends as 28 13."
+ },
+ {
+  "id": "gen-cpp2-char-arith-11b2fac6",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "types",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    char c = 'a' + 15;\n    cout << c;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "112"
+   },
+   {
+    "id": "b",
+    "text": "q"
+   },
+   {
+    "id": "c",
+    "text": "a"
+   },
+   {
+    "id": "d",
+    "text": "p"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A char is a small integer: 'a' is 97, so 'a' + 15 is 112. Stored in a char variable, cout prints it as the character 'p'."
+ },
+ {
+  "id": "gen-cpp2-bool-print-af58351f",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 20, b = 20;\n    cout << boolalpha << (a >= b) << \" \" << (a < b);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 1"
+   },
+   {
+    "id": "b",
+    "text": "false true"
+   },
+   {
+    "id": "c",
+    "text": "1 0"
+   },
+   {
+    "id": "d",
+    "text": "true false"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "boolalpha makes cout print bools as true and false. a >= b is true, and a < b is false."
+ },
+ {
+  "id": "gen-cpp2-string-ops-40591284",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 33;\n    cout << to_string(n) + \"4\";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "33 4"
+   },
+   {
+    "id": "b",
+    "text": "433"
+   },
+   {
+    "id": "c",
+    "text": "37"
+   },
+   {
+    "id": "d",
+    "text": "334"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "to_string turns 33 into the string \"33\", and + on two strings concatenates them: \"334\"."
+ },
+ {
+  "id": "gen-cpp2-while-loop-b7e984fb",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 41191, total = 0;\n    while (n > 0) {\n        total += n % 10;\n        n /= 10;\n    }\n    cout << total;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "15"
+   },
+   {
+    "id": "b",
+    "text": "5"
+   },
+   {
+    "id": "c",
+    "text": "16"
+   },
+   {
+    "id": "d",
+    "text": "20"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "n % 10 is the last digit and n /= 10 drops it: 4 + 1 + 1 + 9 + 1 = 16."
+ },
+ {
+  "id": "gen-cpp2-array-sizeof-fd7b3cba",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a[] = {28, 29, 27, 25, 4, 10, 9};\n    int n = sizeof(a) / sizeof(a[0]);\n    int s = 0;\n    for (int i = 1; i < n; i += 2) s += a[i];\n    cout << s;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "68"
+   },
+   {
+    "id": "b",
+    "text": "90"
+   },
+   {
+    "id": "c",
+    "text": "64"
+   },
+   {
+    "id": "d",
+    "text": "132"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "i takes the odd indices 1, 3, 5, …, so it adds 29 + 25 + 10 = 64."
+ },
+ {
+  "id": "gen-cpp2-sort-algo-31fbacb4",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {38, 49, 4, 22, 14};\n    sort(v.begin(), v.end());\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 14 22 38 49"
+   },
+   {
+    "id": "b",
+    "text": "14 22 4 49 38"
+   },
+   {
+    "id": "c",
+    "text": "38 49 4 22 14"
+   },
+   {
+    "id": "d",
+    "text": "49 38 22 14 4"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "sort(begin, end) sorts ascending; with greater<int>() it sorts descending. Result: 4 14 22 38 49. std::sort is O(n log n) and not stable."
+ },
+ {
+  "id": "gen-cpp2-set-basic-3df2a9e1",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    set<int> s = {1, 3, 6, 10, 5, 6, 20};\n    for (int x : s) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 3 6 10 5 20"
+   },
+   {
+    "id": "b",
+    "text": "1 3 5 6 10 20"
+   },
+   {
+    "id": "c",
+    "text": "20 10 6 5 3 1"
+   },
+   {
+    "id": "d",
+    "text": "1 3 6 10 5 6 20"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "std::set is ordered (a balanced tree), so iterating gives the distinct values in ascending order, whatever the insertion order: 1 3 5 6 10 20."
+ },
+ {
+  "id": "gen-cpp2-range-for-6f39040b",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {8, 4, 9, 1, 2};\n    for (int x : v) x += 10;\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "8 4 9 1 2"
+   },
+   {
+    "id": "b",
+    "text": "8 4 9 1"
+   },
+   {
+    "id": "c",
+    "text": "18 14 19 11 12"
+   },
+   {
+    "id": "d",
+    "text": "2 1 9 4 8"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "int x is a copy of each element. Changing the copy leaves v as it was: 8 4 9 1 2. Write int x& to modify in place."
+ },
+ {
+  "id": "gen-cpp2-algo-misc-f28b4f17",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {4, 5, 7, 3, 8, 5};\n    cout << accumulate(v.begin(), v.end(), 0);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0"
+   },
+   {
+    "id": "b",
+    "text": "28"
+   },
+   {
+    "id": "c",
+    "text": "32"
+   },
+   {
+    "id": "d",
+    "text": "36"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "accumulate adds every element to the starting value 0: 0 + 4 + 5 + 7 + 3 + 8 + 5 = 32."
+ },
+ {
+  "id": "gen-cpp2-int-types-f2df3c13",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    unsigned int x = 0;\n    x = x - 2;\n    cout << x;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "-2"
+   },
+   {
+    "id": "b",
+    "text": "2147483646"
+   },
+   {
+    "id": "c",
+    "text": "4294967294"
+   },
+   {
+    "id": "d",
+    "text": "0"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Unsigned arithmetic wraps around modulo 2^32, so 0 − 2 becomes 4294967296 − 2 = 4294967294. That is why size() − 1 on an empty vector is a huge number, not −1."
+ },
+ {
+  "id": "gen-cpp2-vector-ops-02932514",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {12, 2, 23};\n    v.push_back(13);\n    v.insert(v.begin() + 1, 22);\n    v.pop_back();\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "23 2 22 12"
+   },
+   {
+    "id": "b",
+    "text": "12 22 2 23"
+   },
+   {
+    "id": "c",
+    "text": "12 22 2 23 13"
+   },
+   {
+    "id": "d",
+    "text": "12 2 22 23"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "push_back and pop_back work at the end. insert(v.begin() + i, x) puts x at index i, shifting the rest right, and erase(v.begin() + i) removes index i. The vector ends as 12 22 2 23."
+ },
+ {
+  "id": "gen-cpp2-bool-print-42cc2a08",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 12, b = 3;\n    cout << (a > b) << \" \" << (a != b);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "true true"
+   },
+   {
+    "id": "b",
+    "text": "false false"
+   },
+   {
+    "id": "c",
+    "text": "0 0"
+   },
+   {
+    "id": "d",
+    "text": "1 1"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "By default cout prints a bool as 1 or 0, not true or false. a > b is 1, and a != b is 1."
+ },
+ {
+  "id": "gen-cpp2-string-ops-b26a1521",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string s = \"trie\";\n    cout << s.substr(2);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "tr"
+   },
+   {
+    "id": "b",
+    "text": "ie"
+   },
+   {
+    "id": "c",
+    "text": "i"
+   },
+   {
+    "id": "d",
+    "text": "e"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "With one argument, substr(2) takes everything from index 2 to the end: \"ie\"."
+ },
+ {
+  "id": "gen-cpp2-while-loop-6bb781cb",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 30902, total = 0;\n    while (n > 0) {\n        total += n % 10;\n        n /= 10;\n    }\n    cout << total;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "14"
+   },
+   {
+    "id": "b",
+    "text": "17"
+   },
+   {
+    "id": "c",
+    "text": "12"
+   },
+   {
+    "id": "d",
+    "text": "5"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "n % 10 is the last digit and n /= 10 drops it: 3 + 0 + 9 + 0 + 2 = 14."
+ },
+ {
+  "id": "gen-cpp2-array-sizeof-cfae8a77",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a[] = {9, 26, 24, 18, 11, 19, 6};\n    int n = sizeof(a) / sizeof(a[0]);\n    int best = a[0], at = 0;\n    for (int i = 1; i < n; i++)\n        if (a[i] > best) { best = a[i]; at = i; }\n    cout << best << \" \" << at;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "26 2"
+   },
+   {
+    "id": "b",
+    "text": "26 6"
+   },
+   {
+    "id": "c",
+    "text": "26 1"
+   },
+   {
+    "id": "d",
+    "text": "6 6"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The loop keeps the largest value so far and its index: 26 at index 1."
+ },
+ {
+  "id": "gen-cpp2-sort-algo-19d8f6c7",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {19, 30, 7, 15, 8, 3};\n    sort(v.begin(), v.begin() + 2);\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 7 19 30 15 8"
+   },
+   {
+    "id": "b",
+    "text": "3 7 8 15 19 30"
+   },
+   {
+    "id": "c",
+    "text": "19 30 3 7 8 15"
+   },
+   {
+    "id": "d",
+    "text": "19 30 7 15 8 3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "sort works on the range [begin, begin + 2), so only the first 2 elements are sorted; the rest stay where they were: 19 30 7 15 8 3."
+ },
+ {
+  "id": "gen-cpp2-precedence-dd720271",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    cout << 9 + 5 * 7 << \" \" << (9 + 5) * 7;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "44 44"
+   },
+   {
+    "id": "b",
+    "text": "44 98"
+   },
+   {
+    "id": "c",
+    "text": "98 44"
+   },
+   {
+    "id": "d",
+    "text": "98 98"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "* binds tighter than +, so 9 + 5 * 7 = 44; the parentheses force the addition first: 98."
+ },
+ {
+  "id": "gen-cpp2-set-basic-6978b28d",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    set<int> s = {6, 6, 11, 11, 1, 20, 5};\n    cout << s.count(5) << \" \" << s.count(13);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 0"
+   },
+   {
+    "id": "b",
+    "text": "true false"
+   },
+   {
+    "id": "c",
+    "text": "0 1"
+   },
+   {
+    "id": "d",
+    "text": "1 -1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A set holds each value at most once, so count() is always 0 or 1: 5 is there, 13 is not. (A multiset would count duplicates.)"
+ },
+ {
+  "id": "gen-cpp2-range-for-2fd2baa6",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "references",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {8, 5, 3, 7};\n    for (auto& x : v) x = 0;\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 0 0"
+   },
+   {
+    "id": "b",
+    "text": "0 5 3 7"
+   },
+   {
+    "id": "c",
+    "text": "0 0 0 0"
+   },
+   {
+    "id": "d",
+    "text": "8 5 3 7"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "With auto& x, x is a reference to each element, so the loop changes the vector itself: 0 0 0 0."
+ },
+ {
+  "id": "gen-cpp2-algo-misc-855b9393",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {2, 4, 7, 5, 7, 1};\n    auto it = max_element(v.begin(), v.end());\n    cout << *it << \" \" << it - v.begin();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 4"
+   },
+   {
+    "id": "b",
+    "text": "1 5"
+   },
+   {
+    "id": "c",
+    "text": "7 2"
+   },
+   {
+    "id": "d",
+    "text": "7 3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "max_element returns an iterator to the first largest element. *it is the value (7); subtracting v.begin() gives its index (2)."
+ },
+ {
+  "id": "gen-cpp2-vector-ops-c0717f22",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {27, 4, 29};\n    v.pop_back();\n    v.erase(v.begin() + 0);\n    v.push_back(17);\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "17 4"
+   },
+   {
+    "id": "b",
+    "text": "4"
+   },
+   {
+    "id": "c",
+    "text": "27 17"
+   },
+   {
+    "id": "d",
+    "text": "4 17"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "push_back and pop_back work at the end. insert(v.begin() + i, x) puts x at index i, shifting the rest right, and erase(v.begin() + i) removes index i. The vector ends as 4 17."
+ },
+ {
+  "id": "gen-cpp2-bool-print-8fb8e30c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 10, b = 4;\n    cout << (a >= b) << \" \" << (a == b);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "true false"
+   },
+   {
+    "id": "b",
+    "text": "0 1"
+   },
+   {
+    "id": "c",
+    "text": "1 0"
+   },
+   {
+    "id": "d",
+    "text": "false true"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "By default cout prints a bool as 1 or 0, not true or false. a >= b is 1, and a == b is 0."
+ },
+ {
+  "id": "gen-cpp2-string-ops-5e1a513c",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "strings",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    string s = \"stack\";\n    s += \"er\";\n    cout << s.size() << \" \" << s.back();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 r"
+   },
+   {
+    "id": "b",
+    "text": "6 r"
+   },
+   {
+    "id": "c",
+    "text": "7 s"
+   },
+   {
+    "id": "d",
+    "text": "5 k"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "+= appends in place, so s is \"stacker\": size 7, and back() is its last character, 'r'."
+ },
+ {
+  "id": "gen-cpp2-while-loop-c6ce30c8",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "loops",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int n = 14, steps = 0;\n    while (n != 1) {\n        n = (n % 2 == 0) ? n / 2 : 3 * n + 1;\n        steps++;\n    }\n    cout << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "18"
+   },
+   {
+    "id": "b",
+    "text": "17"
+   },
+   {
+    "id": "c",
+    "text": "3"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Halve even numbers and send odd n to 3n + 1, counting steps until n reaches 1. From 14 that takes 17 steps."
+ },
+ {
+  "id": "gen-cpp2-array-sizeof-43920611",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arrays",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a[] = {23, 15, 13, 18, 25, 3, 30};\n    int n = sizeof(a) / sizeof(a[0]);\n    int c = 0;\n    for (int i = 0; i < n; i++)\n        if (a[i] % 2 == 0) c++;\n    cout << n << \" \" << c;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 2"
+   },
+   {
+    "id": "b",
+    "text": "7 5"
+   },
+   {
+    "id": "c",
+    "text": "7 2"
+   },
+   {
+    "id": "d",
+    "text": "28 2"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "sizeof(a) is the whole array's size in bytes and sizeof(a[0]) one element's, so their ratio is the length, 7. (This only works on a real array, not a pointer.) 2 of the values are even."
+ },
+ {
+  "id": "gen-cpp2-sort-algo-13902f04",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {34, 24, 49, 25, 21, 6};\n    sort(v.begin(), v.begin() + 4);\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "24 25 34 49 21 6"
+   },
+   {
+    "id": "b",
+    "text": "34 24 49 25 21 6"
+   },
+   {
+    "id": "c",
+    "text": "6 21 24 25 34 49"
+   },
+   {
+    "id": "d",
+    "text": "34 24 49 25 6 21"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "sort works on the range [begin, begin + 4), so only the first 4 elements are sorted; the rest stay where they were: 24 25 34 49 21 6."
+ },
+ {
+  "id": "gen-cpp2-precedence-e4bcbfa2",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "operators",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    cout << 6 + 4 * 6 << \" \" << (6 + 4) * 6;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "30 60"
+   },
+   {
+    "id": "b",
+    "text": "60 30"
+   },
+   {
+    "id": "c",
+    "text": "30 30"
+   },
+   {
+    "id": "d",
+    "text": "60 60"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "* binds tighter than +, so 6 + 4 * 6 = 30; the parentheses force the addition first: 60."
+ },
+ {
+  "id": "gen-cpp2-set-basic-c56b289e",
+  "arena": "dsa",
+  "difficulty": "easy",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    set<int> s = {6, 7, 3, 15, 7, 13, 20};\n    cout << s.count(20) << \" \" << s.count(12);\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 -1"
+   },
+   {
+    "id": "b",
+    "text": "1 0"
+   },
+   {
+    "id": "c",
+    "text": "0 1"
+   },
+   {
+    "id": "d",
+    "text": "true false"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A set holds each value at most once, so count() is always 0 or 1: 20 is there, 12 is not. (A multiset would count duplicates.)"
+ },
+ {
+  "id": "gen-cpp2-map-order-356a39e1",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<string> words = {\"heap\", \"heap\", \"tree\", \"queue\", \"heap\"};\n    map<string, int> m;\n    for (auto& w : words) m[w]++;\n    for (auto& p : m) cout << p.first << p.second << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "tree1 queue1 heap3"
+   },
+   {
+    "id": "b",
+    "text": "heap1 queue1 tree1"
+   },
+   {
+    "id": "c",
+    "text": "heap3 tree1 queue1"
+   },
+   {
+    "id": "d",
+    "text": "heap3 queue1 tree1"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "m[w]++ starts a missing key at 0 and adds 1. std::map keeps its keys sorted, so iteration is alphabetical, not in insertion order: heap3 queue1 tree1."
+ },
+ {
+  "id": "gen-cpp2-priority-queue-a4a4e432",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    priority_queue<int> pq;\n    for (int x : {12, 33, 19, 25, 7}) pq.push(x);\n    cout << pq.top() << \" \";\n    pq.pop();\n    pq.pop();\n    cout << pq.top() << \" \" << pq.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 19 3"
+   },
+   {
+    "id": "b",
+    "text": "33 25 3"
+   },
+   {
+    "id": "c",
+    "text": "33 19 3"
+   },
+   {
+    "id": "d",
+    "text": "12 19 3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "priority_queue<int> is a max-heap by default: top() is the largest (33). After two pops the top is the third largest, 19, with 3 left."
+ },
+ {
+  "id": "gen-cpp2-deque-8413a5cb",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    deque<int> d;\n    d.push_front(6);\n    d.push_front(33);\n    d.pop_front();\n    d.push_back(5);\n    d.pop_front();\n    d.push_back(2);\n    cout << d.front() << \" \" << d.back() << \" \" << d.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 5 2"
+   },
+   {
+    "id": "b",
+    "text": "5 2 3"
+   },
+   {
+    "id": "c",
+    "text": "6 2 2"
+   },
+   {
+    "id": "d",
+    "text": "5 2 2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A deque supports O(1) pushes and pops at both ends. After the operations it holds (front to back) 5 2."
+ },
+ {
+  "id": "gen-cpp2-bounds-e79dec7b",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {4, 4, 5, 6, 9, 11, 12, 17};\n    cout << lower_bound(v.begin(), v.end(), 17) - v.begin() << \" \"\n         << upper_bound(v.begin(), v.end(), 17) - v.begin();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "8 9"
+   },
+   {
+    "id": "b",
+    "text": "7 7"
+   },
+   {
+    "id": "c",
+    "text": "8 7"
+   },
+   {
+    "id": "d",
+    "text": "7 8"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "lower_bound points at the first element ≥ 17 (index 7); upper_bound at the first element > 17 (index 8). Their difference, 1, counts the copies of 17. Both are binary searches on a sorted range."
+ },
+ {
+  "id": "gen-cpp2-string-sort-3247737f",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<string> v = {\"Mango\", \"apple\", \"Zed\", \"Apple\"};\n    sort(v.begin(), v.end());\n    for (auto& s : v) cout << s << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "apple Zed Mango Apple"
+   },
+   {
+    "id": "b",
+    "text": "Mango apple Zed Apple"
+   },
+   {
+    "id": "c",
+    "text": "Apple Mango Zed apple"
+   },
+   {
+    "id": "d",
+    "text": "Apple apple Mango Zed"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Strings compare by character codes, and every uppercase letter (A = 65 … Z = 90) comes before every lowercase one (a = 97), so Apple Mango Zed apple."
+ },
+ {
+  "id": "gen-cpp2-unique-8ca54851",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {3, 1, 5, 1, 5, 4, 5};\n    v.erase(unique(v.begin(), v.end()), v.end());\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 1 5 4"
+   },
+   {
+    "id": "b",
+    "text": "1 3 4 5"
+   },
+   {
+    "id": "c",
+    "text": "3 1 5 1 5 4 5"
+   },
+   {
+    "id": "d",
+    "text": "1 1 3 4 5 5 5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "unique only removes neighbouring duplicates; it doesn't sort. Without sort first, repeated values that aren't adjacent stay: 3 1 5 1 5 4 5."
+ },
+ {
+  "id": "gen-cpp2-prefix-e1debefe",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "prefix-sums",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {3, 4, 2, 8, 1, 3, 6};\n    vector<int> p(a.size() + 1, 0);\n    for (size_t i = 0; i < a.size(); i++) p[i + 1] = p[i] + a[i];\n    cout << p[5] - p[2] << \" \" << p.back();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "10 27"
+   },
+   {
+    "id": "b",
+    "text": "11 27"
+   },
+   {
+    "id": "c",
+    "text": "9 27"
+   },
+   {
+    "id": "d",
+    "text": "11 21"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "p[i] holds the sum of the first i elements (p[0] = 0), so p[5] − p[2] is the sum of a[2..4]: 2 + 8 + 1 = 11. p.back() is the total, 27."
+ },
+ {
+  "id": "gen-cpp2-pair-sort-ab3a047d",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<pair<int, int>> v = {{2, 7}, {2, 3}, {3, 3}, {2, 2}};\n    sort(v.begin(), v.end());\n    for (auto& p : v) cout << \"(\" << p.first << \",\" << p.second << \") \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "(2,2) (2,3) (3,3) (2,7)"
+   },
+   {
+    "id": "b",
+    "text": "(2,2) (2,3) (2,7) (3,3)"
+   },
+   {
+    "id": "c",
+    "text": "(2,7) (2,3) (3,3) (2,2)"
+   },
+   {
+    "id": "d",
+    "text": "(2,7) (2,3) (2,2) (3,3)"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Pairs compare lexicographically: by first, and when the firsts are equal, by second. So ties on first are ordered by second: (2,2) (2,3) (2,7) (3,3)."
+ },
+ {
+  "id": "gen-cpp2-two-pointer-d5f6e4f9",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {2, 3, 5, 10, 17, 18, 20};\n    int i = 0, j = a.size() - 1, steps = 0, t = 13;\n    while (i < j) {\n        steps++;\n        int s = a[i] + a[j];\n        if (s == t) break;\n        if (s < t) i++;\n        else j--;\n    }\n    if (i < j) cout << i << \" \" << j << \" \" << steps;\n    else cout << \"-1 -1 \" << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 3 6"
+   },
+   {
+    "id": "b",
+    "text": "3 1 5"
+   },
+   {
+    "id": "c",
+    "text": "1 3 5"
+   },
+   {
+    "id": "d",
+    "text": "-1 -1 5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "On sorted data, a sum that is too small moves i right and one that is too big moves j left. After 5 checks a[1] + a[3] = 13."
+ },
+ {
+  "id": "gen-cpp2-map-order-7b9c5e84",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<string> words = {\"array\", \"stack\", \"stack\", \"heap\", \"queue\"};\n    map<string, int> m;\n    for (auto& w : words) m[w]++;\n    int z = m[\"loop\"];\n    cout << z << \" \" << m.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "-1 4"
+   },
+   {
+    "id": "b",
+    "text": "0 6"
+   },
+   {
+    "id": "c",
+    "text": "0 4"
+   },
+   {
+    "id": "d",
+    "text": "0 5"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "operator[] inserts a key it doesn't find, with value 0, so just reading m[\"loop\"] into z adds a key: the size grows from 4 to 5. Use m.count() or m.find() to check without inserting."
+ },
+ {
+  "id": "gen-cpp2-priority-queue-36861fcf",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    priority_queue<int, vector<int>, greater<int>> pq;\n    for (int x : {38, 2, 13, 7, 24, 43}) pq.push(x);\n    cout << pq.top() << \" \";\n    pq.pop();\n    pq.pop();\n    cout << pq.top() << \" \" << pq.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 13 4"
+   },
+   {
+    "id": "b",
+    "text": "43 24 4"
+   },
+   {
+    "id": "c",
+    "text": "2 7 4"
+   },
+   {
+    "id": "d",
+    "text": "38 13 4"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "With greater<int>, the priority_queue is a min-heap: top() is the smallest (2). After two pops the top is the third smallest, 13, with 4 left."
+ },
+ {
+  "id": "gen-cpp2-deque-7868ce5e",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    deque<int> d;\n    d.push_front(7);\n    d.push_back(34);\n    d.push_back(4);\n    d.push_back(39);\n    d.push_back(30);\n    d.push_back(5);\n    cout << d.front() << \" \" << d.back() << \" \" << d.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 5 6"
+   },
+   {
+    "id": "b",
+    "text": "5 7 6"
+   },
+   {
+    "id": "c",
+    "text": "7 5 7"
+   },
+   {
+    "id": "d",
+    "text": "34 5 6"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A deque supports O(1) pushes and pops at both ends. After the operations it holds (front to back) 7 34 4 39 30 5."
+ },
+ {
+  "id": "gen-cpp2-bounds-6ac14120",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {1, 3, 3, 6, 8, 10, 11, 18};\n    cout << lower_bound(v.begin(), v.end(), 8) - v.begin() << \" \"\n         << upper_bound(v.begin(), v.end(), 8) - v.begin();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "5 4"
+   },
+   {
+    "id": "b",
+    "text": "4 4"
+   },
+   {
+    "id": "c",
+    "text": "5 6"
+   },
+   {
+    "id": "d",
+    "text": "4 5"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "lower_bound points at the first element ≥ 8 (index 4); upper_bound at the first element > 8 (index 5). Their difference, 1, counts the copies of 8. Both are binary searches on a sorted range."
+ },
+ {
+  "id": "gen-cpp2-string-sort-1e6767dc",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<string> v = {\"apple\", \"Mango\", \"Apple\", \"banana\"};\n    sort(v.begin(), v.end());\n    for (auto& s : v) cout << s << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "apple Mango Apple banana"
+   },
+   {
+    "id": "b",
+    "text": "Apple apple banana Mango"
+   },
+   {
+    "id": "c",
+    "text": "banana apple Mango Apple"
+   },
+   {
+    "id": "d",
+    "text": "Apple Mango apple banana"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Strings compare by character codes, and every uppercase letter (A = 65 … Z = 90) comes before every lowercase one (a = 97), so Apple Mango apple banana."
+ },
+ {
+  "id": "gen-cpp2-prefix-5d22819d",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "prefix-sums",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {6, 4, 8, 2, 9, 1, 9};\n    vector<int> p(a.size() + 1, 0);\n    for (size_t i = 0; i < a.size(); i++) p[i + 1] = p[i] + a[i];\n    cout << p[4] - p[2] << \" \" << p.back();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "10 30"
+   },
+   {
+    "id": "b",
+    "text": "10 39"
+   },
+   {
+    "id": "c",
+    "text": "8 39"
+   },
+   {
+    "id": "d",
+    "text": "2 39"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "p[i] holds the sum of the first i elements (p[0] = 0), so p[4] − p[2] is the sum of a[2..3]: 8 + 2 = 10. p.back() is the total, 39."
+ },
+ {
+  "id": "gen-cpp2-pair-sort-7f213c3d",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<pair<int, int>> v = {{2, 2}, {2, 9}, {3, 3}, {2, 6}};\n    sort(v.begin(), v.end());\n    for (auto& p : v) cout << \"(\" << p.first << \",\" << p.second << \") \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "(2,2) (2,6) (2,9) (3,3)"
+   },
+   {
+    "id": "b",
+    "text": "(2,2) (3,3) (2,6) (2,9)"
+   },
+   {
+    "id": "c",
+    "text": "(2,2) (2,9) (2,6) (3,3)"
+   },
+   {
+    "id": "d",
+    "text": "(2,2) (2,9) (3,3) (2,6)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Pairs compare lexicographically: by first, and when the firsts are equal, by second. So ties on first are ordered by second: (2,2) (2,6) (2,9) (3,3)."
+ },
+ {
+  "id": "gen-cpp2-two-pointer-0a06a588",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {3, 7, 8, 12, 13, 14, 16};\n    int i = 0, j = a.size() - 1, steps = 0, t = 24;\n    while (i < j) {\n        steps++;\n        int s = a[i] + a[j];\n        if (s == t) break;\n        if (s < t) i++;\n        else j--;\n    }\n    if (i < j) cout << i << \" \" << j << \" \" << steps;\n    else cout << \"-1 -1 \" << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "-1 -1 3"
+   },
+   {
+    "id": "b",
+    "text": "2 6 4"
+   },
+   {
+    "id": "c",
+    "text": "2 6 3"
+   },
+   {
+    "id": "d",
+    "text": "6 2 3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "On sorted data, a sum that is too small moves i right and one that is too big moves j left. After 3 checks a[2] + a[6] = 24."
+ },
+ {
+  "id": "gen-cpp2-map-order-ae7b68b7",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<string> words = {\"array\", \"tree\", \"heap\", \"heap\", \"tree\"};\n    map<string, int> m;\n    for (auto& w : words) m[w]++;\n    int z = m[\"set\"];\n    cout << z << \" \" << m.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 4"
+   },
+   {
+    "id": "b",
+    "text": "-1 3"
+   },
+   {
+    "id": "c",
+    "text": "0 6"
+   },
+   {
+    "id": "d",
+    "text": "0 3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "operator[] inserts a key it doesn't find, with value 0, so just reading m[\"set\"] into z adds a key: the size grows from 3 to 4. Use m.count() or m.find() to check without inserting."
+ },
+ {
+  "id": "gen-cpp2-priority-queue-0511242e",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    priority_queue<int> pq;\n    for (int x : {11, 6, 26, 36, 43, 3}) pq.push(x);\n    cout << pq.top() << \" \";\n    pq.pop();\n    pq.pop();\n    cout << pq.top() << \" \" << pq.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "43 26 4"
+   },
+   {
+    "id": "b",
+    "text": "43 36 4"
+   },
+   {
+    "id": "c",
+    "text": "11 26 4"
+   },
+   {
+    "id": "d",
+    "text": "3 11 4"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "priority_queue<int> is a max-heap by default: top() is the largest (43). After two pops the top is the third largest, 26, with 4 left."
+ },
+ {
+  "id": "gen-cpp2-deque-54bc94ec",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    deque<int> d;\n    d.push_front(40);\n    d.push_front(7);\n    d.push_back(25);\n    d.push_front(37);\n    d.push_front(16);\n    d.push_front(11);\n    cout << d.front() << \" \" << d.back() << \" \" << d.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "25 11 6"
+   },
+   {
+    "id": "b",
+    "text": "11 25 6"
+   },
+   {
+    "id": "c",
+    "text": "40 25 6"
+   },
+   {
+    "id": "d",
+    "text": "11 25 7"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A deque supports O(1) pushes and pops at both ends. After the operations it holds (front to back) 11 16 37 7 40 25."
+ },
+ {
+  "id": "gen-cpp2-bounds-b71a9e4d",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {1, 1, 3, 5, 5, 8, 13};\n    cout << lower_bound(v.begin(), v.end(), 13) - v.begin() << \" \"\n         << upper_bound(v.begin(), v.end(), 13) - v.begin();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 8"
+   },
+   {
+    "id": "b",
+    "text": "6 6"
+   },
+   {
+    "id": "c",
+    "text": "7 6"
+   },
+   {
+    "id": "d",
+    "text": "6 7"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "lower_bound points at the first element ≥ 13 (index 6); upper_bound at the first element > 13 (index 7). Their difference, 1, counts the copies of 13. Both are binary searches on a sorted range."
+ },
+ {
+  "id": "gen-cpp2-string-sort-422e4318",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<string> v = {\"100\", \"3\", \"25\", \"9\"};\n    sort(v.begin(), v.end());\n    for (auto& s : v) cout << s << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "100 25 3 9"
+   },
+   {
+    "id": "b",
+    "text": "100 3 25 9"
+   },
+   {
+    "id": "c",
+    "text": "3 9 25 100"
+   },
+   {
+    "id": "d",
+    "text": "9 3 25 100"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Strings compare character by character, so \"100\" < \"2\" because '1' < '2'. Sorting text that holds numbers gives 100 25 3 9, not numeric order."
+ },
+ {
+  "id": "gen-cpp2-unique-8c4dfc0d",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {1, 4, 3, 4, 3, 1};\n    v.erase(unique(v.begin(), v.end()), v.end());\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 1 3 3 4 4"
+   },
+   {
+    "id": "b",
+    "text": "1 4 3"
+   },
+   {
+    "id": "c",
+    "text": "1 4 3 4 3 1"
+   },
+   {
+    "id": "d",
+    "text": "1 3 4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "unique only removes neighbouring duplicates; it doesn't sort. Without sort first, repeated values that aren't adjacent stay: 1 4 3 4 3 1."
+ },
+ {
+  "id": "gen-cpp2-prefix-3aca4bf3",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "prefix-sums",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {1, 6, 2, 2, 5, 6};\n    vector<int> p(a.size() + 1, 0);\n    for (size_t i = 0; i < a.size(); i++) p[i + 1] = p[i] + a[i];\n    cout << p[6] - p[3] << \" \" << p.back();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "13 16"
+   },
+   {
+    "id": "b",
+    "text": "7 22"
+   },
+   {
+    "id": "c",
+    "text": "11 22"
+   },
+   {
+    "id": "d",
+    "text": "13 22"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "p[i] holds the sum of the first i elements (p[0] = 0), so p[6] − p[3] is the sum of a[3..5]: 2 + 5 + 6 = 13. p.back() is the total, 22."
+ },
+ {
+  "id": "gen-cpp2-pair-sort-fe6f37d3",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<pair<int, int>> v = {{3, 3}, {2, 7}, {1, 1}, {2, 3}};\n    sort(v.begin(), v.end());\n    for (auto& p : v) cout << \"(\" << p.first << \",\" << p.second << \") \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "(1,1) (2,3) (2,7) (3,3)"
+   },
+   {
+    "id": "b",
+    "text": "(1,1) (2,7) (2,3) (3,3)"
+   },
+   {
+    "id": "c",
+    "text": "(3,3) (2,7) (1,1) (2,3)"
+   },
+   {
+    "id": "d",
+    "text": "(1,1) (2,3) (3,3) (2,7)"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Pairs compare lexicographically: by first, and when the firsts are equal, by second. So ties on first are ordered by second: (1,1) (2,3) (2,7) (3,3)."
+ },
+ {
+  "id": "gen-cpp2-two-pointer-8d9bd15c",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {2, 5, 6, 7, 14, 15, 18};\n    int i = 0, j = a.size() - 1, steps = 0, t = 33;\n    while (i < j) {\n        steps++;\n        int s = a[i] + a[j];\n        if (s == t) break;\n        if (s < t) i++;\n        else j--;\n    }\n    if (i < j) cout << i << \" \" << j << \" \" << steps;\n    else cout << \"-1 -1 \" << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "-1 -1 6"
+   },
+   {
+    "id": "b",
+    "text": "5 6 7"
+   },
+   {
+    "id": "c",
+    "text": "6 5 6"
+   },
+   {
+    "id": "d",
+    "text": "5 6 6"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "On sorted data, a sum that is too small moves i right and one that is too big moves j left. After 6 checks a[5] + a[6] = 33."
+ },
+ {
+  "id": "gen-cpp2-map-order-d993e6dd",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<string> words = {\"heap\", \"array\", \"heap\", \"array\", \"graph\"};\n    map<string, int> m;\n    for (auto& w : words) m[w]++;\n    for (auto& p : m) cout << p.first << p.second << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "array2 graph1 heap2"
+   },
+   {
+    "id": "b",
+    "text": "heap2 array2 graph1"
+   },
+   {
+    "id": "c",
+    "text": "array1 graph1 heap1"
+   },
+   {
+    "id": "d",
+    "text": "heap2 graph1 array2"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "m[w]++ starts a missing key at 0 and adds 1. std::map keeps its keys sorted, so iteration is alphabetical, not in insertion order: array2 graph1 heap2."
+ },
+ {
+  "id": "gen-cpp2-priority-queue-995b0b93",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    priority_queue<int, vector<int>, greater<int>> pq;\n    for (int x : {44, 33, 29, 47, 49}) pq.push(x);\n    cout << pq.top() << \" \";\n    pq.pop();\n    pq.pop();\n    cout << pq.top() << \" \" << pq.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "29 33 3"
+   },
+   {
+    "id": "b",
+    "text": "44 29 3"
+   },
+   {
+    "id": "c",
+    "text": "29 44 3"
+   },
+   {
+    "id": "d",
+    "text": "49 44 3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "With greater<int>, the priority_queue is a min-heap: top() is the smallest (29). After two pops the top is the third smallest, 44, with 3 left."
+ },
+ {
+  "id": "gen-cpp2-deque-7a19fd81",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    deque<int> d;\n    d.push_back(2);\n    d.push_front(34);\n    d.push_front(8);\n    d.pop_front();\n    d.push_front(33);\n    d.pop_front();\n    cout << d.front() << \" \" << d.back() << \" \" << d.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 2 2"
+   },
+   {
+    "id": "b",
+    "text": "34 2 3"
+   },
+   {
+    "id": "c",
+    "text": "2 34 2"
+   },
+   {
+    "id": "d",
+    "text": "34 2 2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A deque supports O(1) pushes and pops at both ends. After the operations it holds (front to back) 34 2."
+ },
+ {
+  "id": "gen-cpp2-bounds-1b180457",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {1, 2, 7, 9, 10, 12, 20};\n    cout << lower_bound(v.begin(), v.end(), 5) - v.begin() << \" \"\n         << upper_bound(v.begin(), v.end(), 5) - v.begin();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 1"
+   },
+   {
+    "id": "b",
+    "text": "2 3"
+   },
+   {
+    "id": "c",
+    "text": "3 3"
+   },
+   {
+    "id": "d",
+    "text": "2 2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "lower_bound points at the first element ≥ 5 (index 2); upper_bound at the first element > 5 (index 2). Their difference, 0, counts the copies of 5. Both are binary searches on a sorted range."
+ },
+ {
+  "id": "gen-cpp2-string-sort-80e2bf17",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<string> v = {\"banana\", \"Mango\", \"cherry\", \"Apple\"};\n    sort(v.begin(), v.end());\n    for (auto& s : v) cout << s << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "Apple Mango banana cherry"
+   },
+   {
+    "id": "b",
+    "text": "banana Mango cherry Apple"
+   },
+   {
+    "id": "c",
+    "text": "Apple banana cherry Mango"
+   },
+   {
+    "id": "d",
+    "text": "cherry banana Mango Apple"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Strings compare by character codes, and every uppercase letter (A = 65 … Z = 90) comes before every lowercase one (a = 97), so Apple Mango banana cherry."
+ },
+ {
+  "id": "gen-cpp2-unique-d7b20573",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {5, 1, 5, 5, 1, 3};\n    v.erase(unique(v.begin(), v.end()), v.end());\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "5 1 5 1 3"
+   },
+   {
+    "id": "b",
+    "text": "1 3 5"
+   },
+   {
+    "id": "c",
+    "text": "5 1 5 5 1 3"
+   },
+   {
+    "id": "d",
+    "text": "5 1 3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "unique only removes neighbouring duplicates; it doesn't sort. Without sort first, repeated values that aren't adjacent stay: 5 1 5 1 3."
+ },
+ {
+  "id": "gen-cpp2-prefix-01264fd5",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "prefix-sums",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {8, 9, 4, 9, 1, 4, 8};\n    vector<int> p(a.size() + 1, 0);\n    for (size_t i = 0; i < a.size(); i++) p[i + 1] = p[i] + a[i];\n    cout << p[7] - p[4] << \" \" << p.back();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "5 43"
+   },
+   {
+    "id": "b",
+    "text": "12 43"
+   },
+   {
+    "id": "c",
+    "text": "13 35"
+   },
+   {
+    "id": "d",
+    "text": "13 43"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "p[i] holds the sum of the first i elements (p[0] = 0), so p[7] − p[4] is the sum of a[4..6]: 1 + 4 + 8 = 13. p.back() is the total, 43."
+ },
+ {
+  "id": "gen-cpp2-pair-sort-82abd079",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<pair<int, int>> v = {{3, 3}, {3, 5}, {1, 5}, {3, 2}};\n    sort(v.begin(), v.end());\n    for (auto& p : v) cout << \"(\" << p.first << \",\" << p.second << \") \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "(3,3) (3,5) (1,5) (3,2)"
+   },
+   {
+    "id": "b",
+    "text": "(1,5) (3,2) (3,3) (3,5)"
+   },
+   {
+    "id": "c",
+    "text": "(1,5) (3,3) (3,5) (3,2)"
+   },
+   {
+    "id": "d",
+    "text": "(3,2) (3,3) (1,5) (3,5)"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Pairs compare lexicographically: by first, and when the firsts are equal, by second. So ties on first are ordered by second: (1,5) (3,2) (3,3) (3,5)."
+ },
+ {
+  "id": "gen-cpp2-two-pointer-bacebdad",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {2, 3, 9, 14, 16, 20};\n    int i = 0, j = a.size() - 1, steps = 0, t = 12;\n    while (i < j) {\n        steps++;\n        int s = a[i] + a[j];\n        if (s == t) break;\n        if (s < t) i++;\n        else j--;\n    }\n    if (i < j) cout << i << \" \" << j << \" \" << steps;\n    else cout << \"-1 -1 \" << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 1 5"
+   },
+   {
+    "id": "b",
+    "text": "1 2 5"
+   },
+   {
+    "id": "c",
+    "text": "-1 -1 5"
+   },
+   {
+    "id": "d",
+    "text": "1 2 6"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "On sorted data, a sum that is too small moves i right and one that is too big moves j left. After 5 checks a[1] + a[2] = 12."
+ },
+ {
+  "id": "gen-cpp2-map-order-db121d6f",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<string> words = {\"graph\", \"array\", \"queue\", \"array\", \"queue\", \"tree\"};\n    map<string, int> m;\n    for (auto& w : words) m[w]++;\n    int z = m[\"node\"];\n    cout << z << \" \" << m.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 7"
+   },
+   {
+    "id": "b",
+    "text": "0 4"
+   },
+   {
+    "id": "c",
+    "text": "-1 4"
+   },
+   {
+    "id": "d",
+    "text": "0 5"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "operator[] inserts a key it doesn't find, with value 0, so just reading m[\"node\"] into z adds a key: the size grows from 4 to 5. Use m.count() or m.find() to check without inserting."
+ },
+ {
+  "id": "gen-cpp2-priority-queue-ae4e2ad8",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    priority_queue<int> pq;\n    for (int x : {48, 3, 29, 31, 28, 2}) pq.push(x);\n    cout << pq.top() << \" \";\n    pq.pop();\n    pq.pop();\n    cout << pq.top() << \" \" << pq.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "48 29 6"
+   },
+   {
+    "id": "b",
+    "text": "48 29 4"
+   },
+   {
+    "id": "c",
+    "text": "48 31 4"
+   },
+   {
+    "id": "d",
+    "text": "2 28 4"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "priority_queue<int> is a max-heap by default: top() is the largest (48). After two pops the top is the third largest, 29, with 4 left."
+ },
+ {
+  "id": "gen-cpp2-deque-18500281",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    deque<int> d;\n    d.push_back(3);\n    d.push_back(11);\n    d.pop_front();\n    d.push_front(17);\n    d.pop_front();\n    d.push_front(36);\n    cout << d.front() << \" \" << d.back() << \" \" << d.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "36 11 2"
+   },
+   {
+    "id": "b",
+    "text": "3 11 2"
+   },
+   {
+    "id": "c",
+    "text": "11 36 2"
+   },
+   {
+    "id": "d",
+    "text": "36 11 3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A deque supports O(1) pushes and pops at both ends. After the operations it holds (front to back) 36 11."
+ },
+ {
+  "id": "gen-cpp2-bounds-bfe6afd6",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {1, 2, 2, 4, 10, 12, 12, 20};\n    cout << lower_bound(v.begin(), v.end(), 2) - v.begin() << \" \"\n         << upper_bound(v.begin(), v.end(), 2) - v.begin();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 4"
+   },
+   {
+    "id": "b",
+    "text": "1 3"
+   },
+   {
+    "id": "c",
+    "text": "3 1"
+   },
+   {
+    "id": "d",
+    "text": "1 2"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "lower_bound points at the first element ≥ 2 (index 1); upper_bound at the first element > 2 (index 3). Their difference, 2, counts the copies of 2. Both are binary searches on a sorted range."
+ },
+ {
+  "id": "gen-cpp2-string-sort-d620ca8d",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<string> v = {\"cherry\", \"banana\", \"Banana\", \"Mango\"};\n    sort(v.begin(), v.end());\n    for (auto& s : v) cout << s << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "Banana Mango banana cherry"
+   },
+   {
+    "id": "b",
+    "text": "cherry banana Banana Mango"
+   },
+   {
+    "id": "c",
+    "text": "Banana banana cherry Mango"
+   },
+   {
+    "id": "d",
+    "text": "cherry banana Mango Banana"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Strings compare by character codes, and every uppercase letter (A = 65 … Z = 90) comes before every lowercase one (a = 97), so Banana Mango banana cherry."
+ },
+ {
+  "id": "gen-cpp2-unique-9f8557bf",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {2, 1, 5, 5, 3, 2, 5};\n    sort(v.begin(), v.end());\n    v.erase(unique(v.begin(), v.end()), v.end());\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 2 3 5"
+   },
+   {
+    "id": "b",
+    "text": "1 2 2 3 5 5 5"
+   },
+   {
+    "id": "c",
+    "text": "2 1 5 3 2 5"
+   },
+   {
+    "id": "d",
+    "text": "2 1 5 3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "After sorting, equal values sit next to each other, so unique + erase leaves each value once: 1 2 3 5."
+ },
+ {
+  "id": "gen-cpp2-prefix-774b9087",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "prefix-sums",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {6, 6, 3, 3, 7, 4, 5};\n    vector<int> p(a.size() + 1, 0);\n    for (size_t i = 0; i < a.size(); i++) p[i + 1] = p[i] + a[i];\n    cout << p[5] - p[1] << \" \" << p.back();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "19 29"
+   },
+   {
+    "id": "b",
+    "text": "13 34"
+   },
+   {
+    "id": "c",
+    "text": "12 34"
+   },
+   {
+    "id": "d",
+    "text": "19 34"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "p[i] holds the sum of the first i elements (p[0] = 0), so p[5] − p[1] is the sum of a[1..4]: 6 + 3 + 3 + 7 = 19. p.back() is the total, 34."
+ },
+ {
+  "id": "gen-cpp2-pair-sort-c78af3bb",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<pair<int, int>> v = {{2, 1}, {1, 6}, {1, 3}, {3, 5}};\n    sort(v.begin(), v.end());\n    for (auto& p : v) cout << \"(\" << p.first << \",\" << p.second << \") \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "(1,6) (1,3) (2,1) (3,5)"
+   },
+   {
+    "id": "b",
+    "text": "(1,3) (1,6) (2,1) (3,5)"
+   },
+   {
+    "id": "c",
+    "text": "(2,1) (1,3) (3,5) (1,6)"
+   },
+   {
+    "id": "d",
+    "text": "(2,1) (1,6) (1,3) (3,5)"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Pairs compare lexicographically: by first, and when the firsts are equal, by second. So ties on first are ordered by second: (1,3) (1,6) (2,1) (3,5)."
+ },
+ {
+  "id": "gen-cpp2-two-pointer-b282bd67",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {4, 6, 12, 13, 15, 19, 20};\n    int i = 0, j = a.size() - 1, steps = 0, t = 35;\n    while (i < j) {\n        steps++;\n        int s = a[i] + a[j];\n        if (s == t) break;\n        if (s < t) i++;\n        else j--;\n    }\n    if (i < j) cout << i << \" \" << j << \" \" << steps;\n    else cout << \"-1 -1 \" << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "6 4 5"
+   },
+   {
+    "id": "b",
+    "text": "4 6 5"
+   },
+   {
+    "id": "c",
+    "text": "4 6 6"
+   },
+   {
+    "id": "d",
+    "text": "-1 -1 5"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "On sorted data, a sum that is too small moves i right and one that is too big moves j left. After 5 checks a[4] + a[6] = 35."
+ },
+ {
+  "id": "gen-cpp2-map-order-bb85ab65",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<string> words = {\"queue\", \"graph\", \"queue\", \"stack\", \"queue\", \"stack\"};\n    map<string, int> m;\n    for (auto& w : words) m[w]++;\n    for (auto& p : m) cout << p.first << p.second << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "graph1 queue3 stack2"
+   },
+   {
+    "id": "b",
+    "text": "stack2 queue3 graph1"
+   },
+   {
+    "id": "c",
+    "text": "queue3 graph1 stack2"
+   },
+   {
+    "id": "d",
+    "text": "graph1 queue1 stack1"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "m[w]++ starts a missing key at 0 and adds 1. std::map keeps its keys sorted, so iteration is alphabetical, not in insertion order: graph1 queue3 stack2."
+ },
+ {
+  "id": "gen-cpp2-priority-queue-0c8a258e",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    priority_queue<int, vector<int>, greater<int>> pq;\n    for (int x : {28, 18, 38, 1, 41}) pq.push(x);\n    cout << pq.top() << \" \";\n    pq.pop();\n    pq.pop();\n    cout << pq.top() << \" \" << pq.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "28 38 3"
+   },
+   {
+    "id": "b",
+    "text": "1 18 3"
+   },
+   {
+    "id": "c",
+    "text": "1 28 3"
+   },
+   {
+    "id": "d",
+    "text": "41 28 3"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "With greater<int>, the priority_queue is a min-heap: top() is the smallest (1). After two pops the top is the third smallest, 28, with 3 left."
+ },
+ {
+  "id": "gen-cpp2-deque-55a9eea7",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    deque<int> d;\n    d.push_front(32);\n    d.push_back(18);\n    d.push_back(21);\n    d.push_back(38);\n    d.pop_back();\n    d.push_front(12);\n    cout << d.front() << \" \" << d.back() << \" \" << d.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "32 21 4"
+   },
+   {
+    "id": "b",
+    "text": "21 12 4"
+   },
+   {
+    "id": "c",
+    "text": "12 21 4"
+   },
+   {
+    "id": "d",
+    "text": "12 21 5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A deque supports O(1) pushes and pops at both ends. After the operations it holds (front to back) 12 32 18 21."
+ },
+ {
+  "id": "gen-cpp2-bounds-58e8ea88",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {2, 4, 6, 10, 13, 16, 19};\n    cout << lower_bound(v.begin(), v.end(), 7) - v.begin() << \" \"\n         << upper_bound(v.begin(), v.end(), 7) - v.begin();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 4"
+   },
+   {
+    "id": "b",
+    "text": "3 4"
+   },
+   {
+    "id": "c",
+    "text": "3 2"
+   },
+   {
+    "id": "d",
+    "text": "3 3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "lower_bound points at the first element ≥ 7 (index 3); upper_bound at the first element > 7 (index 3). Their difference, 0, counts the copies of 7. Both are binary searches on a sorted range."
+ },
+ {
+  "id": "gen-cpp2-string-sort-0ae0841b",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<string> v = {\"2\", \"10\", \"25\", \"3\"};\n    sort(v.begin(), v.end());\n    for (auto& s : v) cout << s << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "10 2 25 3"
+   },
+   {
+    "id": "b",
+    "text": "2 10 25 3"
+   },
+   {
+    "id": "c",
+    "text": "3 25 2 10"
+   },
+   {
+    "id": "d",
+    "text": "2 3 10 25"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Strings compare character by character, so \"100\" < \"2\" because '1' < '2'. Sorting text that holds numbers gives 10 2 25 3, not numeric order."
+ },
+ {
+  "id": "gen-cpp2-unique-78e39056",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {1, 4, 4, 4, 3, 4, 5};\n    sort(v.begin(), v.end());\n    v.erase(unique(v.begin(), v.end()), v.end());\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 3 4 5"
+   },
+   {
+    "id": "b",
+    "text": "1 4 3 5"
+   },
+   {
+    "id": "c",
+    "text": "1 4 3 4 5"
+   },
+   {
+    "id": "d",
+    "text": "1 3 4 4 4 4 5"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "After sorting, equal values sit next to each other, so unique + erase leaves each value once: 1 3 4 5."
+ },
+ {
+  "id": "gen-cpp2-prefix-1af67968",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "prefix-sums",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {1, 5, 8, 7, 1, 7, 2};\n    vector<int> p(a.size() + 1, 0);\n    for (size_t i = 0; i < a.size(); i++) p[i + 1] = p[i] + a[i];\n    cout << p[7] - p[4] << \" \" << p.back();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "10 31"
+   },
+   {
+    "id": "b",
+    "text": "8 31"
+   },
+   {
+    "id": "c",
+    "text": "10 29"
+   },
+   {
+    "id": "d",
+    "text": "9 31"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "p[i] holds the sum of the first i elements (p[0] = 0), so p[7] − p[4] is the sum of a[4..6]: 1 + 7 + 2 = 10. p.back() is the total, 31."
+ },
+ {
+  "id": "gen-cpp2-pair-sort-50fc8920",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<pair<int, int>> v = {{3, 1}, {3, 6}, {1, 6}, {1, 2}};\n    sort(v.begin(), v.end());\n    for (auto& p : v) cout << \"(\" << p.first << \",\" << p.second << \") \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "(3,1) (3,6) (1,6) (1,2)"
+   },
+   {
+    "id": "b",
+    "text": "(1,2) (1,6) (3,1) (3,6)"
+   },
+   {
+    "id": "c",
+    "text": "(1,6) (1,2) (3,1) (3,6)"
+   },
+   {
+    "id": "d",
+    "text": "(3,1) (1,2) (1,6) (3,6)"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Pairs compare lexicographically: by first, and when the firsts are equal, by second. So ties on first are ordered by second: (1,2) (1,6) (3,1) (3,6)."
+ },
+ {
+  "id": "gen-cpp2-two-pointer-1f310da1",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {2, 7, 9, 11, 12, 14, 18};\n    int i = 0, j = a.size() - 1, steps = 0, t = 10;\n    while (i < j) {\n        steps++;\n        int s = a[i] + a[j];\n        if (s == t) break;\n        if (s < t) i++;\n        else j--;\n    }\n    if (i < j) cout << i << \" \" << j << \" \" << steps;\n    else cout << \"-1 -1 \" << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "-1 -1 6"
+   },
+   {
+    "id": "b",
+    "text": "0 1 6"
+   },
+   {
+    "id": "c",
+    "text": "-1 -1 7"
+   },
+   {
+    "id": "d",
+    "text": "0 6 6"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The pointers move inward until they meet without any pair summing to 10, after 6 checks. Each step discards one candidate, so it is O(n)."
+ },
+ {
+  "id": "gen-cpp2-map-order-cce2693d",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<string> words = {\"array\", \"graph\", \"queue\", \"graph\", \"tree\", \"heap\"};\n    map<string, int> m;\n    for (auto& w : words) m[w]++;\n    int z = m[\"hash\"];\n    cout << z << \" \" << m.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 7"
+   },
+   {
+    "id": "b",
+    "text": "0 5"
+   },
+   {
+    "id": "c",
+    "text": "0 6"
+   },
+   {
+    "id": "d",
+    "text": "-1 5"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "operator[] inserts a key it doesn't find, with value 0, so just reading m[\"hash\"] into z adds a key: the size grows from 5 to 6. Use m.count() or m.find() to check without inserting."
+ },
+ {
+  "id": "gen-cpp2-priority-queue-0033a04b",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    priority_queue<int> pq;\n    for (int x : {2, 28, 50, 20, 5, 29}) pq.push(x);\n    cout << pq.top() << \" \";\n    pq.pop();\n    pq.pop();\n    cout << pq.top() << \" \" << pq.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "50 28 4"
+   },
+   {
+    "id": "b",
+    "text": "2 20 4"
+   },
+   {
+    "id": "c",
+    "text": "2 50 4"
+   },
+   {
+    "id": "d",
+    "text": "50 29 4"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "priority_queue<int> is a max-heap by default: top() is the largest (50). After two pops the top is the third largest, 28, with 4 left."
+ },
+ {
+  "id": "gen-cpp2-deque-bdcf83b4",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    deque<int> d;\n    d.push_front(31);\n    d.push_back(35);\n    d.pop_front();\n    d.push_back(22);\n    d.push_front(3);\n    d.push_back(28);\n    cout << d.front() << \" \" << d.back() << \" \" << d.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 28 5"
+   },
+   {
+    "id": "b",
+    "text": "3 28 4"
+   },
+   {
+    "id": "c",
+    "text": "28 3 4"
+   },
+   {
+    "id": "d",
+    "text": "31 28 4"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A deque supports O(1) pushes and pops at both ends. After the operations it holds (front to back) 3 35 22 28."
+ },
+ {
+  "id": "gen-cpp2-bounds-501059b6",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {1, 1, 9, 9, 10, 11, 12, 17};\n    cout << lower_bound(v.begin(), v.end(), 9) - v.begin() << \" \"\n         << upper_bound(v.begin(), v.end(), 9) - v.begin();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 5"
+   },
+   {
+    "id": "b",
+    "text": "2 4"
+   },
+   {
+    "id": "c",
+    "text": "4 2"
+   },
+   {
+    "id": "d",
+    "text": "2 3"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "lower_bound points at the first element ≥ 9 (index 2); upper_bound at the first element > 9 (index 4). Their difference, 2, counts the copies of 9. Both are binary searches on a sorted range."
+ },
+ {
+  "id": "gen-cpp2-string-sort-d5205add",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<string> v = {\"kiwi\", \"Zed\", \"banana\", \"cherry\"};\n    sort(v.begin(), v.end());\n    for (auto& s : v) cout << s << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "kiwi Zed banana cherry"
+   },
+   {
+    "id": "b",
+    "text": "Zed banana cherry kiwi"
+   },
+   {
+    "id": "c",
+    "text": "kiwi cherry banana Zed"
+   },
+   {
+    "id": "d",
+    "text": "banana cherry kiwi Zed"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Strings compare by character codes, and every uppercase letter (A = 65 … Z = 90) comes before every lowercase one (a = 97), so Zed banana cherry kiwi."
+ },
+ {
+  "id": "gen-cpp2-unique-6ef93e76",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {3, 3, 5, 3, 3, 1};\n    v.erase(unique(v.begin(), v.end()), v.end());\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 3 5 3 3 1"
+   },
+   {
+    "id": "b",
+    "text": "1 3 5"
+   },
+   {
+    "id": "c",
+    "text": "3 5 1"
+   },
+   {
+    "id": "d",
+    "text": "3 5 3 1"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "unique only removes neighbouring duplicates; it doesn't sort. Without sort first, repeated values that aren't adjacent stay: 3 5 3 1."
+ },
+ {
+  "id": "gen-cpp2-prefix-9cce2fbb",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "prefix-sums",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {4, 1, 2, 2, 5, 1, 5};\n    vector<int> p(a.size() + 1, 0);\n    for (size_t i = 0; i < a.size(); i++) p[i + 1] = p[i] + a[i];\n    cout << p[5] - p[2] << \" \" << p.back();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "7 20"
+   },
+   {
+    "id": "b",
+    "text": "9 15"
+   },
+   {
+    "id": "c",
+    "text": "9 20"
+   },
+   {
+    "id": "d",
+    "text": "4 20"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "p[i] holds the sum of the first i elements (p[0] = 0), so p[5] − p[2] is the sum of a[2..4]: 2 + 2 + 5 = 9. p.back() is the total, 20."
+ },
+ {
+  "id": "gen-cpp2-pair-sort-6a2e0172",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<pair<int, int>> v = {{2, 9}, {3, 8}, {1, 7}, {1, 6}};\n    sort(v.begin(), v.end());\n    for (auto& p : v) cout << \"(\" << p.first << \",\" << p.second << \") \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "(1,6) (1,7) (3,8) (2,9)"
+   },
+   {
+    "id": "b",
+    "text": "(2,9) (3,8) (1,7) (1,6)"
+   },
+   {
+    "id": "c",
+    "text": "(1,6) (1,7) (2,9) (3,8)"
+   },
+   {
+    "id": "d",
+    "text": "(1,7) (1,6) (2,9) (3,8)"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Pairs compare lexicographically: by first, and when the firsts are equal, by second. So ties on first are ordered by second: (1,6) (1,7) (2,9) (3,8)."
+ },
+ {
+  "id": "gen-cpp2-two-pointer-3f79b551",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "two-pointers",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> a = {1, 3, 7, 13, 17, 18};\n    int i = 0, j = a.size() - 1, steps = 0, t = 31;\n    while (i < j) {\n        steps++;\n        int s = a[i] + a[j];\n        if (s == t) break;\n        if (s < t) i++;\n        else j--;\n    }\n    if (i < j) cout << i << \" \" << j << \" \" << steps;\n    else cout << \"-1 -1 \" << steps;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "-1 -1 4"
+   },
+   {
+    "id": "b",
+    "text": "3 5 5"
+   },
+   {
+    "id": "c",
+    "text": "5 3 4"
+   },
+   {
+    "id": "d",
+    "text": "3 5 4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "On sorted data, a sum that is too small moves i right and one that is too big moves j left. After 4 checks a[3] + a[5] = 31."
+ },
+ {
+  "id": "gen-cpp2-map-order-02bf7dbf",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "hashing",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<string> words = {\"array\", \"heap\", \"queue\", \"tree\", \"stack\", \"tree\"};\n    map<string, int> m;\n    for (auto& w : words) m[w]++;\n    int z = m[\"edge\"];\n    cout << z << \" \" << m.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "-1 5"
+   },
+   {
+    "id": "b",
+    "text": "0 5"
+   },
+   {
+    "id": "c",
+    "text": "0 6"
+   },
+   {
+    "id": "d",
+    "text": "0 7"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "operator[] inserts a key it doesn't find, with value 0, so just reading m[\"edge\"] into z adds a key: the size grows from 5 to 6. Use m.count() or m.find() to check without inserting."
+ },
+ {
+  "id": "gen-cpp2-priority-queue-dae2912d",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "heaps",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    priority_queue<int> pq;\n    for (int x : {50, 44, 4, 26, 30, 10}) pq.push(x);\n    cout << pq.top() << \" \";\n    pq.pop();\n    pq.pop();\n    cout << pq.top() << \" \" << pq.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "50 4 4"
+   },
+   {
+    "id": "b",
+    "text": "50 30 4"
+   },
+   {
+    "id": "c",
+    "text": "4 26 4"
+   },
+   {
+    "id": "d",
+    "text": "50 44 4"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "priority_queue<int> is a max-heap by default: top() is the largest (50). After two pops the top is the third largest, 30, with 4 left."
+ },
+ {
+  "id": "gen-cpp2-deque-6bdc495e",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "deque",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    deque<int> d;\n    d.push_back(16);\n    d.push_back(8);\n    d.push_front(11);\n    d.pop_back();\n    d.push_back(28);\n    d.push_back(12);\n    cout << d.front() << \" \" << d.back() << \" \" << d.size();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "12 11 4"
+   },
+   {
+    "id": "b",
+    "text": "16 12 4"
+   },
+   {
+    "id": "c",
+    "text": "11 12 5"
+   },
+   {
+    "id": "d",
+    "text": "11 12 4"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A deque supports O(1) pushes and pops at both ends. After the operations it holds (front to back) 11 16 28 12."
+ },
+ {
+  "id": "gen-cpp2-bounds-4657b1c2",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "searching",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {2, 7, 9, 16, 16, 18, 20};\n    cout << lower_bound(v.begin(), v.end(), 9) - v.begin() << \" \"\n         << upper_bound(v.begin(), v.end(), 9) - v.begin();\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 3"
+   },
+   {
+    "id": "b",
+    "text": "3 2"
+   },
+   {
+    "id": "c",
+    "text": "3 4"
+   },
+   {
+    "id": "d",
+    "text": "2 2"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "lower_bound points at the first element ≥ 9 (index 2); upper_bound at the first element > 9 (index 3). Their difference, 1, counts the copies of 9. Both are binary searches on a sorted range."
+ },
+ {
+  "id": "gen-cpp2-string-sort-e35d741b",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<string> v = {\"2\", \"3\", \"30\", \"10\"};\n    sort(v.begin(), v.end());\n    for (auto& s : v) cout << s << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "30 3 2 10"
+   },
+   {
+    "id": "b",
+    "text": "2 3 10 30"
+   },
+   {
+    "id": "c",
+    "text": "10 2 3 30"
+   },
+   {
+    "id": "d",
+    "text": "2 3 30 10"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Strings compare character by character, so \"100\" < \"2\" because '1' < '2'. Sorting text that holds numbers gives 10 2 3 30, not numeric order."
+ },
+ {
+  "id": "gen-cpp2-unique-7b8870ea",
+  "arena": "dsa",
+  "difficulty": "medium",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "sorting",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<int> v = {2, 1, 3, 5, 1, 2, 4};\n    v.erase(unique(v.begin(), v.end()), v.end());\n    for (int x : v) cout << x << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 2 3 4 5"
+   },
+   {
+    "id": "b",
+    "text": "1 1 2 2 3 4 5"
+   },
+   {
+    "id": "c",
+    "text": "2 1 3 5 1 2 4"
+   },
+   {
+    "id": "d",
+    "text": "2 1 3 5 4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "unique only removes neighbouring duplicates; it doesn't sort. Without sort first, repeated values that aren't adjacent stay: 2 1 3 5 1 2 4."
+ },
+ {
+  "id": "gen-cpp2-memo-calls-d55a253a",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "long long memo[100];\nint calls = 0;\n\nlong long f(int n) {\n    calls++;\n    if (n < 2) return n;\n    if (memo[n]) return memo[n];\n    return memo[n] = f(n - 1) + f(n - 2);\n}\n\nint main() {\n    long long v = f(52);\n    cout << v << \" \" << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "32951280099 103"
+   },
+   {
+    "id": "b",
+    "text": "32951280099 104"
+   },
+   {
+    "id": "c",
+    "text": "32951280099 53"
+   },
+   {
+    "id": "d",
+    "text": "3295128009 103"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A global array starts zeroed, and fib(n) > 0 for n ≥ 2, so memo[n] != 0 means \"already computed\". calls++ happens before the check, so cache hits count too: 103 calls. (f is called on its own line first: in C++14, cout << f(n) << calls may read calls before f runs.) long long matters: f(52) = 32951280099 would overflow an int."
+ },
+ {
+  "id": "gen-cpp2-knapsack-202ddb5a",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int w[] = {1, 5, 4}, val[] = {4, 4, 8};\n    int W = 8;\n    vector<int> dp(W + 1, 0);\n    for (int i = 0; i < 3; i++)\n        for (int c = w[i]; c <= W; c++)\n            dp[c] = max(dp[c], dp[c - w[i]] + val[i]);\n    cout << dp[W];\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "33"
+   },
+   {
+    "id": "b",
+    "text": "12"
+   },
+   {
+    "id": "c",
+    "text": "32"
+   },
+   {
+    "id": "d",
+    "text": "16"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Going up from w[i] means dp[c − w[i]] may already include item i, so items can be reused (unbounded knapsack): 32. Loop downwards for 0/1 knapsack."
+ },
+ {
+  "id": "gen-cpp2-bfs-order-ebf703b9",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<pair<int, int>> edges = {{5, 3}, {1, 5}, {2, 3}, {2, 4}, {0, 2}, {2, 5}, {2, 1}};\n    vector<vector<int>> adj(6);\n    for (auto& e : edges) {\n        adj[e.first].push_back(e.second);\n        adj[e.second].push_back(e.first);\n    }\n    vector<bool> seen(6, false);\n    queue<int> q;\n    q.push(0);\n    seen[0] = true;\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        cout << u << \" \";\n        for (int v : adj[u])\n            if (!seen[v]) { seen[v] = true; q.push(v); }\n    }\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 2 1 3 4 5"
+   },
+   {
+    "id": "b",
+    "text": "0 1 2 3 4 5"
+   },
+   {
+    "id": "c",
+    "text": "0 2 3 5 1 4"
+   },
+   {
+    "id": "d",
+    "text": "0 2 3 4 5 1"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Neighbours are visited in the order they were added to adj, which follows the edge list, not numeric order. Marking a node as seen when it is queued (not when it is popped) keeps it from being queued twice. Order: 0 2 3 4 5 1."
+ },
+ {
+  "id": "gen-cpp2-mixed-arith-28b424a3",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    unsigned int u = 1u << 29;\n    cout << u << \" \" << u * 2;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "268435456 536870912"
+   },
+   {
+    "id": "b",
+    "text": "536870912 1073741824"
+   },
+   {
+    "id": "c",
+    "text": "-536870912 0"
+   },
+   {
+    "id": "d",
+    "text": "536870912 -536870912"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "1u << 29 is 2^29 = 536870912. unsigned int has 32 bits, so u * 2 wraps around modulo 2^32: 1073741824."
+ },
+ {
+  "id": "gen-cpp2-subset-count-c7019e9f",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int a[] = {5, 3, 7, 10};\nint n = 4, target = 20, cnt = 0, calls = 0;\n\nvoid go(int i, int s) {\n    calls++;\n    if (i == n) {\n        if (s == target) cnt++;\n        return;\n    }\n    go(i + 1, s + a[i]);\n    go(i + 1, s);\n}\n\nint main() {\n    go(0, 0);\n    cout << cnt << \" \" << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 16"
+   },
+   {
+    "id": "b",
+    "text": "2 31"
+   },
+   {
+    "id": "c",
+    "text": "1 31"
+   },
+   {
+    "id": "d",
+    "text": "1 30"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Each call branches into \"take a[i]\" and \"skip a[i]\", making a full binary tree with 2^4 leaves and 2^5 − 1 = 31 calls. 1 leaf/leaves hit the target 20. Pruning when s > target would cut the work."
+ },
+ {
+  "id": "gen-cpp2-dijkstra-62df0dad",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "shortest-paths",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<vector<pair<int, int>>> adj(5);\n    int E[][3] = {{0, 1, 9}, {1, 2, 9}, {0, 3, 5}, {1, 4, 4}, {4, 1, 9}, {2, 4, 2}, {3, 2, 2}, {4, 2, 3}};\n    for (auto& e : E) adj[e[0]].push_back({e[1], e[2]});\n    vector<int> dist(5, INT_MAX);\n    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;\n    dist[0] = 0;\n    pq.push({0, 0});\n    while (!pq.empty()) {\n        int d = pq.top().first, u = pq.top().second;\n        pq.pop();\n        if (d > dist[u]) continue;\n        for (auto& e : adj[u]) {\n            int v = e.first, w = e.second;\n            if (d + w < dist[v]) { dist[v] = d + w; pq.push({dist[v], v}); }\n        }\n    }\n    for (int d : dist) cout << d << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 9 7 5 9"
+   },
+   {
+    "id": "b",
+    "text": "0 10 8 6 10"
+   },
+   {
+    "id": "c",
+    "text": "0 9 18 5 13"
+   },
+   {
+    "id": "d",
+    "text": "0 9 9 5 4"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The priority queue (a min-heap on distance) always settles the closest unsettled node next, and stale entries are skipped with d > dist[u]. Edges are directed (from, to, weight). Shortest distances from 0: 0 9 7 5 9."
+ },
+ {
+  "id": "gen-cpp2-memo-calls-5181ba19",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "long long memo[100];\nint calls = 0;\n\nlong long f(int n) {\n    calls++;\n    if (n < 2) return n;\n    if (memo[n]) return memo[n];\n    return memo[n] = f(n - 1) + f(n - 2);\n}\n\nint main() {\n    long long v = f(21);\n    cout << v << \" \" << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "10946 42"
+   },
+   {
+    "id": "b",
+    "text": "1094 41"
+   },
+   {
+    "id": "c",
+    "text": "10946 41"
+   },
+   {
+    "id": "d",
+    "text": "10946 22"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A global array starts zeroed, and fib(n) > 0 for n ≥ 2, so memo[n] != 0 means \"already computed\". calls++ happens before the check, so cache hits count too: 41 calls. (f is called on its own line first: in C++14, cout << f(n) << calls may read calls before f runs.) long long matters: f(21) = 10946."
+ },
+ {
+  "id": "gen-cpp2-knapsack-4a33258d",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int w[] = {5, 1, 4}, val[] = {12, 11, 7};\n    int W = 7;\n    vector<int> dp(W + 1, 0);\n    for (int i = 0; i < 3; i++)\n        for (int c = W; c >= w[i]; c--)\n            dp[c] = max(dp[c], dp[c - w[i]] + val[i]);\n    cout << dp[W];\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "23"
+   },
+   {
+    "id": "b",
+    "text": "77"
+   },
+   {
+    "id": "c",
+    "text": "24"
+   },
+   {
+    "id": "d",
+    "text": "30"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Going down from W means dp[c − w[i]] still holds the value from before item i, so each item is used at most once (0/1 knapsack): 23."
+ },
+ {
+  "id": "gen-cpp2-bfs-order-938ee446",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<pair<int, int>> edges = {{0, 5}, {5, 2}, {1, 4}, {3, 4}, {2, 3}, {5, 4}, {5, 1}};\n    vector<vector<int>> adj(6);\n    for (auto& e : edges) {\n        adj[e.first].push_back(e.second);\n        adj[e.second].push_back(e.first);\n    }\n    vector<bool> seen(6, false);\n    queue<int> q;\n    q.push(0);\n    seen[0] = true;\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        cout << u << \" \";\n        for (int v : adj[u])\n            if (!seen[v]) { seen[v] = true; q.push(v); }\n    }\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 5 2 4 1 3"
+   },
+   {
+    "id": "b",
+    "text": "0 1 2 3 4 5"
+   },
+   {
+    "id": "c",
+    "text": "0 5 2 3 4 1"
+   },
+   {
+    "id": "d",
+    "text": "0 5 1 2 4 3"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Neighbours are visited in the order they were added to adj, which follows the edge list, not numeric order. Marking a node as seen when it is queued (not when it is popped) keeps it from being queued twice. Order: 0 5 2 4 1 3."
+ },
+ {
+  "id": "gen-cpp2-mixed-arith-4ff5cedc",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    unsigned int u = 1u << 31;\n    cout << u << \" \" << u * 2;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2147483648 0"
+   },
+   {
+    "id": "b",
+    "text": "2147483648 4294967296"
+   },
+   {
+    "id": "c",
+    "text": "2147483648 -2147483648"
+   },
+   {
+    "id": "d",
+    "text": "1073741824 2147483648"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "1u << 31 is 2^31 = 2147483648. unsigned int has 32 bits, so u * 2 wraps around modulo 2^32: 0."
+ },
+ {
+  "id": "gen-cpp2-subset-count-8df191b0",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int a[] = {3, 6, 7, 9, 4, 5};\nint n = 6, target = 25, cnt = 0, calls = 0;\n\nvoid go(int i, int s) {\n    calls++;\n    if (i == n) {\n        if (s == target) cnt++;\n        return;\n    }\n    go(i + 1, s + a[i]);\n    go(i + 1, s);\n}\n\nint main() {\n    go(0, 0);\n    cout << cnt << \" \" << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 126"
+   },
+   {
+    "id": "b",
+    "text": "3 127"
+   },
+   {
+    "id": "c",
+    "text": "3 64"
+   },
+   {
+    "id": "d",
+    "text": "4 127"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each call branches into \"take a[i]\" and \"skip a[i]\", making a full binary tree with 2^6 leaves and 2^7 − 1 = 127 calls. 3 leaf/leaves hit the target 25. Pruning when s > target would cut the work."
+ },
+ {
+  "id": "gen-cpp2-dijkstra-8239a7a4",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "shortest-paths",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<vector<pair<int, int>>> adj(5);\n    int E[][3] = {{0, 1, 1}, {0, 2, 8}, {1, 3, 4}, {0, 4, 9}, {1, 2, 3}, {2, 4, 6}, {0, 3, 5}, {4, 2, 1}};\n    for (auto& e : E) adj[e[0]].push_back({e[1], e[2]});\n    vector<int> dist(5, INT_MAX);\n    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;\n    dist[0] = 0;\n    pq.push({0, 0});\n    while (!pq.empty()) {\n        int d = pq.top().first, u = pq.top().second;\n        pq.pop();\n        if (d > dist[u]) continue;\n        for (auto& e : adj[u]) {\n            int v = e.first, w = e.second;\n            if (d + w < dist[v]) { dist[v] = d + w; pq.push({dist[v], v}); }\n        }\n    }\n    for (int d : dist) cout << d << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 1 8 4 9"
+   },
+   {
+    "id": "b",
+    "text": "0 2 5 6 10"
+   },
+   {
+    "id": "c",
+    "text": "0 1 8 5 9"
+   },
+   {
+    "id": "d",
+    "text": "0 1 4 5 9"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The priority queue (a min-heap on distance) always settles the closest unsettled node next, and stale entries are skipped with d > dist[u]. Edges are directed (from, to, weight). Shortest distances from 0: 0 1 4 5 9."
+ },
+ {
+  "id": "gen-cpp2-memo-calls-cee028b3",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "long long memo[100];\nint calls = 0;\n\nlong long f(int n) {\n    calls++;\n    if (n < 2) return n;\n    if (memo[n]) return memo[n];\n    return memo[n] = f(n - 1) + f(n - 2);\n}\n\nint main() {\n    long long v = f(72);\n    cout << v << \" \" << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "49845401187926 143"
+   },
+   {
+    "id": "b",
+    "text": "498454011879264 73"
+   },
+   {
+    "id": "c",
+    "text": "498454011879264 144"
+   },
+   {
+    "id": "d",
+    "text": "498454011879264 143"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A global array starts zeroed, and fib(n) > 0 for n ≥ 2, so memo[n] != 0 means \"already computed\". calls++ happens before the check, so cache hits count too: 143 calls. (f is called on its own line first: in C++14, cout << f(n) << calls may read calls before f runs.) long long matters: f(72) = 498454011879264 would overflow an int."
+ },
+ {
+  "id": "gen-cpp2-knapsack-c3a84a21",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int w[] = {3, 4, 1}, val[] = {5, 5, 6};\n    int W = 7;\n    vector<int> dp(W + 1, 0);\n    for (int i = 0; i < 3; i++)\n        for (int c = w[i]; c <= W; c++)\n            dp[c] = max(dp[c], dp[c - w[i]] + val[i]);\n    cout << dp[W];\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "42"
+   },
+   {
+    "id": "b",
+    "text": "43"
+   },
+   {
+    "id": "c",
+    "text": "16"
+   },
+   {
+    "id": "d",
+    "text": "11"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Going up from w[i] means dp[c − w[i]] may already include item i, so items can be reused (unbounded knapsack): 42. Loop downwards for 0/1 knapsack."
+ },
+ {
+  "id": "gen-cpp2-bfs-order-5fa6d960",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<pair<int, int>> edges = {{3, 4}, {2, 3}, {5, 1}, {0, 5}, {3, 1}, {0, 2}, {1, 2}};\n    vector<vector<int>> adj(6);\n    for (auto& e : edges) {\n        adj[e.first].push_back(e.second);\n        adj[e.second].push_back(e.first);\n    }\n    vector<bool> seen(6, false);\n    queue<int> q;\n    q.push(0);\n    seen[0] = true;\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        cout << u << \" \";\n        for (int v : adj[u])\n            if (!seen[v]) { seen[v] = true; q.push(v); }\n    }\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 5 1 3 4 2"
+   },
+   {
+    "id": "b",
+    "text": "0 1 2 3 4 5"
+   },
+   {
+    "id": "c",
+    "text": "0 5 2 1 3 4"
+   },
+   {
+    "id": "d",
+    "text": "0 2 5 1 3 4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Neighbours are visited in the order they were added to adj, which follows the edge list, not numeric order. Marking a node as seen when it is queued (not when it is popped) keeps it from being queued twice. Order: 0 5 2 1 3 4."
+ },
+ {
+  "id": "gen-cpp2-mixed-arith-0ff35eeb",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int a = 20, b = 3;\n    double avg = (a + b) / 2;\n    double ok = (a + b) / 2.0;\n    cout << avg << \" \" << ok;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "11.5 11.5"
+   },
+   {
+    "id": "b",
+    "text": "11 11.5"
+   },
+   {
+    "id": "c",
+    "text": "12 11.5"
+   },
+   {
+    "id": "d",
+    "text": "11 11"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "(a + b) / 2 is computed in int before it is stored in the double, so the .5 is already gone: 11. Dividing by 2.0 makes it a floating-point division: 11.5."
+ },
+ {
+  "id": "gen-cpp2-subset-count-04d69c01",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int a[] = {2, 3, 1, 9};\nint n = 4, target = 12, cnt = 0, calls = 0;\n\nvoid go(int i, int s) {\n    calls++;\n    if (i == n) {\n        if (s == target) cnt++;\n        return;\n    }\n    go(i + 1, s + a[i]);\n    go(i + 1, s);\n}\n\nint main() {\n    go(0, 0);\n    cout << cnt << \" \" << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "3 31"
+   },
+   {
+    "id": "b",
+    "text": "2 30"
+   },
+   {
+    "id": "c",
+    "text": "2 31"
+   },
+   {
+    "id": "d",
+    "text": "2 16"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Each call branches into \"take a[i]\" and \"skip a[i]\", making a full binary tree with 2^4 leaves and 2^5 − 1 = 31 calls. 2 leaf/leaves hit the target 12. Pruning when s > target would cut the work."
+ },
+ {
+  "id": "gen-cpp2-dijkstra-1938b8f3",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "shortest-paths",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<vector<pair<int, int>>> adj(5);\n    int E[][3] = {{0, 1, 8}, {1, 2, 9}, {0, 3, 2}, {3, 4, 1}, {4, 2, 5}, {1, 3, 4}, {4, 3, 8}, {0, 4, 5}};\n    for (auto& e : E) adj[e[0]].push_back({e[1], e[2]});\n    vector<int> dist(5, INT_MAX);\n    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;\n    dist[0] = 0;\n    pq.push({0, 0});\n    while (!pq.empty()) {\n        int d = pq.top().first, u = pq.top().second;\n        pq.pop();\n        if (d > dist[u]) continue;\n        for (auto& e : adj[u]) {\n            int v = e.first, w = e.second;\n            if (d + w < dist[v]) { dist[v] = d + w; pq.push({dist[v], v}); }\n        }\n    }\n    for (int d : dist) cout << d << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 8 9 2 1"
+   },
+   {
+    "id": "b",
+    "text": "0 9 9 3 4"
+   },
+   {
+    "id": "c",
+    "text": "0 8 17 2 3"
+   },
+   {
+    "id": "d",
+    "text": "0 8 8 2 3"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The priority queue (a min-heap on distance) always settles the closest unsettled node next, and stale entries are skipped with d > dist[u]. Edges are directed (from, to, weight). Shortest distances from 0: 0 8 8 2 3."
+ },
+ {
+  "id": "gen-cpp2-memo-calls-b9615efd",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "long long memo[100];\nint calls = 0;\n\nlong long f(int n) {\n    calls++;\n    if (n < 2) return n;\n    if (memo[n]) return memo[n];\n    return memo[n] = f(n - 1) + f(n - 2);\n}\n\nint main() {\n    long long v = f(46);\n    cout << v << \" \" << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1836311903 47"
+   },
+   {
+    "id": "b",
+    "text": "1836311903 92"
+   },
+   {
+    "id": "c",
+    "text": "183631190 91"
+   },
+   {
+    "id": "d",
+    "text": "1836311903 91"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A global array starts zeroed, and fib(n) > 0 for n ≥ 2, so memo[n] != 0 means \"already computed\". calls++ happens before the check, so cache hits count too: 91 calls. (f is called on its own line first: in C++14, cout << f(n) << calls may read calls before f runs.) long long matters: f(46) = 1836311903."
+ },
+ {
+  "id": "gen-cpp2-knapsack-91eef631",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int w[] = {5, 2, 2}, val[] = {5, 5, 2};\n    int W = 5;\n    vector<int> dp(W + 1, 0);\n    for (int i = 0; i < 3; i++)\n        for (int c = W; c >= w[i]; c--)\n            dp[c] = max(dp[c], dp[c - w[i]] + val[i]);\n    cout << dp[W];\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "12"
+   },
+   {
+    "id": "b",
+    "text": "7"
+   },
+   {
+    "id": "c",
+    "text": "10"
+   },
+   {
+    "id": "d",
+    "text": "8"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Going down from W means dp[c − w[i]] still holds the value from before item i, so each item is used at most once (0/1 knapsack): 7."
+ },
+ {
+  "id": "gen-cpp2-bfs-order-ff4a90b3",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<pair<int, int>> edges = {{0, 4}, {2, 5}, {0, 1}, {4, 2}, {0, 5}, {3, 4}, {1, 3}};\n    vector<vector<int>> adj(6);\n    for (auto& e : edges) {\n        adj[e.first].push_back(e.second);\n        adj[e.second].push_back(e.first);\n    }\n    vector<bool> seen(6, false);\n    queue<int> q;\n    q.push(0);\n    seen[0] = true;\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        cout << u << \" \";\n        for (int v : adj[u])\n            if (!seen[v]) { seen[v] = true; q.push(v); }\n    }\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 1 4 5 3 2"
+   },
+   {
+    "id": "b",
+    "text": "0 4 1 5 2 3"
+   },
+   {
+    "id": "c",
+    "text": "0 1 2 3 4 5"
+   },
+   {
+    "id": "d",
+    "text": "0 4 2 5 3 1"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Neighbours are visited in the order they were added to adj, which follows the edge list, not numeric order. Marking a node as seen when it is queued (not when it is popped) keeps it from being queued twice. Order: 0 4 1 5 2 3."
+ },
+ {
+  "id": "gen-cpp2-mixed-arith-149bd797",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int x = 25 / 3 * 2.0;\n    double y = 25 / 3;\n    double z = 25 / 3.0;\n    cout << x << \" \" << y << \" \" << z;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "16.6667 8.33333 8.33333"
+   },
+   {
+    "id": "b",
+    "text": "16 8 8.33333"
+   },
+   {
+    "id": "c",
+    "text": "16 8 8"
+   },
+   {
+    "id": "d",
+    "text": "16 8.33333 8.33333"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "25 / 3 is int division (8) because both are ints, and that happens before anything meets a double. So x = 8 × 2.0 = 16, and y is 8 even though y is a double. Only 25 / 3.0 divides in floating point: 8.33333."
+ },
+ {
+  "id": "gen-cpp2-subset-count-b797b11a",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int a[] = {8, 3, 1, 9};\nint n = 4, target = 12, cnt = 0, calls = 0;\n\nvoid go(int i, int s) {\n    calls++;\n    if (i == n) {\n        if (s == target) cnt++;\n        return;\n    }\n    go(i + 1, s + a[i]);\n    go(i + 1, s);\n}\n\nint main() {\n    go(0, 0);\n    cout << cnt << \" \" << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2 30"
+   },
+   {
+    "id": "b",
+    "text": "3 31"
+   },
+   {
+    "id": "c",
+    "text": "2 16"
+   },
+   {
+    "id": "d",
+    "text": "2 31"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Each call branches into \"take a[i]\" and \"skip a[i]\", making a full binary tree with 2^4 leaves and 2^5 − 1 = 31 calls. 2 leaf/leaves hit the target 12. Pruning when s > target would cut the work."
+ },
+ {
+  "id": "gen-cpp2-dijkstra-504fc47a",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "shortest-paths",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<vector<pair<int, int>>> adj(5);\n    int E[][3] = {{0, 1, 5}, {1, 2, 8}, {0, 3, 2}, {0, 4, 3}, {1, 3, 9}, {0, 2, 9}, {2, 4, 1}, {2, 3, 4}};\n    for (auto& e : E) adj[e[0]].push_back({e[1], e[2]});\n    vector<int> dist(5, INT_MAX);\n    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;\n    dist[0] = 0;\n    pq.push({0, 0});\n    while (!pq.empty()) {\n        int d = pq.top().first, u = pq.top().second;\n        pq.pop();\n        if (d > dist[u]) continue;\n        for (auto& e : adj[u]) {\n            int v = e.first, w = e.second;\n            if (d + w < dist[v]) { dist[v] = d + w; pq.push({dist[v], v}); }\n        }\n    }\n    for (int d : dist) cout << d << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 5 13 2 3"
+   },
+   {
+    "id": "b",
+    "text": "0 5 8 2 3"
+   },
+   {
+    "id": "c",
+    "text": "0 5 9 2 3"
+   },
+   {
+    "id": "d",
+    "text": "0 6 10 3 4"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The priority queue (a min-heap on distance) always settles the closest unsettled node next, and stale entries are skipped with d > dist[u]. Edges are directed (from, to, weight). Shortest distances from 0: 0 5 9 2 3."
+ },
+ {
+  "id": "gen-cpp2-memo-calls-e4e953d7",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "long long memo[100];\nint calls = 0;\n\nlong long f(int n) {\n    calls++;\n    if (n < 2) return n;\n    if (memo[n]) return memo[n];\n    return memo[n] = f(n - 1) + f(n - 2);\n}\n\nint main() {\n    long long v = f(43);\n    cout << v << \" \" << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "433494437 44"
+   },
+   {
+    "id": "b",
+    "text": "43349443 85"
+   },
+   {
+    "id": "c",
+    "text": "433494437 86"
+   },
+   {
+    "id": "d",
+    "text": "433494437 85"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A global array starts zeroed, and fib(n) > 0 for n ≥ 2, so memo[n] != 0 means \"already computed\". calls++ happens before the check, so cache hits count too: 85 calls. (f is called on its own line first: in C++14, cout << f(n) << calls may read calls before f runs.) long long matters: f(43) = 433494437."
+ },
+ {
+  "id": "gen-cpp2-knapsack-75217f5b",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int w[] = {4, 3, 5}, val[] = {5, 12, 7};\n    int W = 6;\n    vector<int> dp(W + 1, 0);\n    for (int i = 0; i < 3; i++)\n        for (int c = w[i]; c <= W; c++)\n            dp[c] = max(dp[c], dp[c - w[i]] + val[i]);\n    cout << dp[W];\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "24"
+   },
+   {
+    "id": "b",
+    "text": "12"
+   },
+   {
+    "id": "c",
+    "text": "23"
+   },
+   {
+    "id": "d",
+    "text": "25"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Going up from w[i] means dp[c − w[i]] may already include item i, so items can be reused (unbounded knapsack): 24. Loop downwards for 0/1 knapsack."
+ },
+ {
+  "id": "gen-cpp2-bfs-order-b9dc4d8e",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<pair<int, int>> edges = {{0, 4}, {0, 1}, {3, 4}, {4, 2}, {0, 3}, {5, 0}, {1, 5}};\n    vector<vector<int>> adj(6);\n    for (auto& e : edges) {\n        adj[e.first].push_back(e.second);\n        adj[e.second].push_back(e.first);\n    }\n    vector<bool> seen(6, false);\n    queue<int> q;\n    q.push(0);\n    seen[0] = true;\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        cout << u << \" \";\n        for (int v : adj[u])\n            if (!seen[v]) { seen[v] = true; q.push(v); }\n    }\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 1 3 4 5 2"
+   },
+   {
+    "id": "b",
+    "text": "0 1 2 3 4 5"
+   },
+   {
+    "id": "c",
+    "text": "0 4 3 2 1 5"
+   },
+   {
+    "id": "d",
+    "text": "0 4 1 3 5 2"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Neighbours are visited in the order they were added to adj, which follows the edge list, not numeric order. Marking a node as seen when it is queued (not when it is popped) keeps it from being queued twice. Order: 0 4 1 3 5 2."
+ },
+ {
+  "id": "gen-cpp2-subset-count-f5872328",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int a[] = {9, 8, 5, 7};\nint n = 4, target = 17, cnt = 0, calls = 0;\n\nvoid go(int i, int s) {\n    calls++;\n    if (i == n) {\n        if (s == target) cnt++;\n        return;\n    }\n    go(i + 1, s + a[i]);\n    go(i + 1, s);\n}\n\nint main() {\n    go(0, 0);\n    cout << cnt << \" \" << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "1 30"
+   },
+   {
+    "id": "b",
+    "text": "2 31"
+   },
+   {
+    "id": "c",
+    "text": "1 16"
+   },
+   {
+    "id": "d",
+    "text": "1 31"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Each call branches into \"take a[i]\" and \"skip a[i]\", making a full binary tree with 2^4 leaves and 2^5 − 1 = 31 calls. 1 leaf/leaves hit the target 17. Pruning when s > target would cut the work."
+ },
+ {
+  "id": "gen-cpp2-dijkstra-1732ffb7",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "shortest-paths",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<vector<pair<int, int>>> adj(5);\n    int E[][3] = {{0, 1, 7}, {1, 2, 2}, {1, 3, 3}, {2, 4, 2}, {0, 2, 3}, {0, 3, 8}, {3, 1, 8}, {2, 1, 6}};\n    for (auto& e : E) adj[e[0]].push_back({e[1], e[2]});\n    vector<int> dist(5, INT_MAX);\n    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;\n    dist[0] = 0;\n    pq.push({0, 0});\n    while (!pq.empty()) {\n        int d = pq.top().first, u = pq.top().second;\n        pq.pop();\n        if (d > dist[u]) continue;\n        for (auto& e : adj[u]) {\n            int v = e.first, w = e.second;\n            if (d + w < dist[v]) { dist[v] = d + w; pq.push({dist[v], v}); }\n        }\n    }\n    for (int d : dist) cout << d << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 7 2 3 2"
+   },
+   {
+    "id": "b",
+    "text": "0 7 9 10 11"
+   },
+   {
+    "id": "c",
+    "text": "0 8 4 9 6"
+   },
+   {
+    "id": "d",
+    "text": "0 7 3 8 5"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The priority queue (a min-heap on distance) always settles the closest unsettled node next, and stale entries are skipped with d > dist[u]. Edges are directed (from, to, weight). Shortest distances from 0: 0 7 3 8 5."
+ },
+ {
+  "id": "gen-cpp2-memo-calls-59da50b5",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "long long memo[100];\nint calls = 0;\n\nlong long f(int n) {\n    calls++;\n    if (n < 2) return n;\n    if (memo[n]) return memo[n];\n    return memo[n] = f(n - 1) + f(n - 2);\n}\n\nint main() {\n    long long v = f(51);\n    cout << v << \" \" << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "2036501107 101"
+   },
+   {
+    "id": "b",
+    "text": "20365011074 52"
+   },
+   {
+    "id": "c",
+    "text": "20365011074 101"
+   },
+   {
+    "id": "d",
+    "text": "20365011074 102"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A global array starts zeroed, and fib(n) > 0 for n ≥ 2, so memo[n] != 0 means \"already computed\". calls++ happens before the check, so cache hits count too: 101 calls. (f is called on its own line first: in C++14, cout << f(n) << calls may read calls before f runs.) long long matters: f(51) = 20365011074 would overflow an int."
+ },
+ {
+  "id": "gen-cpp2-knapsack-af823c36",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "dynamic-programming",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int w[] = {3, 3, 5}, val[] = {8, 5, 2};\n    int W = 9;\n    vector<int> dp(W + 1, 0);\n    for (int i = 0; i < 3; i++)\n        for (int c = W; c >= w[i]; c--)\n            dp[c] = max(dp[c], dp[c - w[i]] + val[i]);\n    cout << dp[W];\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "24"
+   },
+   {
+    "id": "b",
+    "text": "15"
+   },
+   {
+    "id": "c",
+    "text": "13"
+   },
+   {
+    "id": "d",
+    "text": "14"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Going down from W means dp[c − w[i]] still holds the value from before item i, so each item is used at most once (0/1 knapsack): 13."
+ },
+ {
+  "id": "gen-cpp2-bfs-order-2306df0e",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "graphs",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<pair<int, int>> edges = {{0, 5}, {4, 2}, {0, 4}, {0, 1}, {5, 2}, {1, 3}, {1, 5}};\n    vector<vector<int>> adj(6);\n    for (auto& e : edges) {\n        adj[e.first].push_back(e.second);\n        adj[e.second].push_back(e.first);\n    }\n    vector<bool> seen(6, false);\n    queue<int> q;\n    q.push(0);\n    seen[0] = true;\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        cout << u << \" \";\n        for (int v : adj[u])\n            if (!seen[v]) { seen[v] = true; q.push(v); }\n    }\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 5 2 4 1 3"
+   },
+   {
+    "id": "b",
+    "text": "0 1 2 3 4 5"
+   },
+   {
+    "id": "c",
+    "text": "0 5 4 1 2 3"
+   },
+   {
+    "id": "d",
+    "text": "0 1 4 5 3 2"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Neighbours are visited in the order they were added to adj, which follows the edge list, not numeric order. Marking a node as seen when it is queued (not when it is popped) keeps it from being queued twice. Order: 0 5 4 1 2 3."
+ },
+ {
+  "id": "gen-cpp2-mixed-arith-38792cf6",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "arithmetic",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    int x = 15 / 2 * 3.0;\n    double y = 15 / 2;\n    double z = 15 / 2.0;\n    cout << x << \" \" << y << \" \" << z;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "22 7 7.5"
+   },
+   {
+    "id": "b",
+    "text": "22.5 7.5 7.5"
+   },
+   {
+    "id": "c",
+    "text": "21 7.5 7.5"
+   },
+   {
+    "id": "d",
+    "text": "21 7 7.5"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "15 / 2 is int division (7) because both are ints, and that happens before anything meets a double. So x = 7 × 3.0 = 21, and y is 7 even though y is a double. Only 15 / 2.0 divides in floating point: 7.5."
+ },
+ {
+  "id": "gen-cpp2-subset-count-1f38ceca",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "backtracking",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int a[] = {7, 2, 5, 10, 6, 4};\nint n = 6, target = 18, cnt = 0, calls = 0;\n\nvoid go(int i, int s) {\n    calls++;\n    if (i == n) {\n        if (s == target) cnt++;\n        return;\n    }\n    go(i + 1, s + a[i]);\n    go(i + 1, s);\n}\n\nint main() {\n    go(0, 0);\n    cout << cnt << \" \" << calls;\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "4 127"
+   },
+   {
+    "id": "b",
+    "text": "3 127"
+   },
+   {
+    "id": "c",
+    "text": "3 64"
+   },
+   {
+    "id": "d",
+    "text": "3 126"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each call branches into \"take a[i]\" and \"skip a[i]\", making a full binary tree with 2^6 leaves and 2^7 − 1 = 127 calls. 3 leaf/leaves hit the target 18. Pruning when s > target would cut the work."
+ },
+ {
+  "id": "gen-cpp2-dijkstra-9a4462b5",
+  "arena": "dsa",
+  "difficulty": "hard",
+  "format": "output-prediction",
+  "status": "live",
+  "tags": [
+   "shortest-paths",
+   "generated"
+  ],
+  "prompt": "What does this print?",
+  "language": "cpp",
+  "codeBlock": "int main() {\n    vector<vector<pair<int, int>>> adj(5);\n    int E[][3] = {{0, 1, 5}, {1, 2, 2}, {0, 3, 4}, {0, 4, 2}, {0, 2, 4}, {2, 4, 2}, {4, 3, 9}, {3, 4, 2}};\n    for (auto& e : E) adj[e[0]].push_back({e[1], e[2]});\n    vector<int> dist(5, INT_MAX);\n    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;\n    dist[0] = 0;\n    pq.push({0, 0});\n    while (!pq.empty()) {\n        int d = pq.top().first, u = pq.top().second;\n        pq.pop();\n        if (d > dist[u]) continue;\n        for (auto& e : adj[u]) {\n            int v = e.first, w = e.second;\n            if (d + w < dist[v]) { dist[v] = d + w; pq.push({dist[v], v}); }\n        }\n    }\n    for (int d : dist) cout << d << \" \";\n}",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 6 5 5 3"
+   },
+   {
+    "id": "b",
+    "text": "0 5 4 4 2"
+   },
+   {
+    "id": "c",
+    "text": "0 5 7 4 2"
+   },
+   {
+    "id": "d",
+    "text": "0 5 2 4 2"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The priority queue (a min-heap on distance) always settles the closest unsettled node next, and stale entries are skipped with d > dist[u]. Edges are directed (from, to, weight). Shortest distances from 0: 0 5 4 4 2."
  }
 ]

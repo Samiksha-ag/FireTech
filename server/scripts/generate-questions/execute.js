@@ -12,7 +12,8 @@ const CXX = process.env.CXX ?? 'g++';
 const JAVA = process.env.JAVA ?? 'java';
 
 /** C++ questions are shown without these lines; every snippet is compiled with them. */
-export const CPP_PRELUDE = '#include <iostream>\n#include <string>\n#include <vector>\n#include <map>\n#include <stack>\n#include <queue>\nusing namespace std;\n\n';
+export const CPP_PRELUDE =
+  '#include <iostream>\n#include <string>\n#include <vector>\n#include <map>\n#include <set>\n#include <stack>\n#include <queue>\n#include <deque>\n#include <algorithm>\n#include <numeric>\n#include <climits>\n#include <functional>\n#include <utility>\nusing namespace std;\n\n';
 
 // Generous: `java` compiles in memory on every run (~2 s alone), and a busy laptop
 // running eight of them beside g++ compiles can take several times that.
