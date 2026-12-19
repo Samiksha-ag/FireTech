@@ -108,6 +108,14 @@ export function createHttpApp({ auth, corsOrigins, cookie, clock, log, health, t
 
     router.post('/register', registerLimit, handle(async (req, res) => res.status(201).json(setSession(res, await auth.register(req.body)))));
     router.post('/login', handle(async (req, res) => res.json(setSession(res, await auth.login(req.body)))));
+    router.post('/forgot', handle(async (req, res) => {
+      await auth.requestPasswordReset(req.body);
+      res.status(202).json({ ok: true });
+    }));
+    router.post('/reset', handle(async (req, res) => {
+      await auth.resetPassword(req.body);
+      res.status(204).end();
+    }));
     router.post('/refresh', handle(async (req, res) => res.json(setSession(res, await auth.refresh(readCookie(req.headers.cookie, REFRESH_COOKIE))))));
     router.post('/logout', handle(async (req, res) => {
       await auth.logout(readCookie(req.headers.cookie, REFRESH_COOKIE));

@@ -60,6 +60,8 @@ const password = z.string().min(PASSWORD_MIN).max(PASSWORD_MAX);
 export const AUTH_SCHEMAS = Object.freeze({
   register: z.object({ email, username: z.string().trim().regex(USERNAME_RULE), password }).strict(),
   login: z.object({ email, password: z.string().min(1).max(PASSWORD_MAX) }).strict(),
+  forgot: z.object({ email }).strict(),
+  reset: z.object({ token: z.string().min(20).max(200), password }).strict(),
 });
 
 /** @returns {{ ok: true, data: object } | { ok: false, fields: string[] }} */

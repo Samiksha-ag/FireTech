@@ -7,6 +7,7 @@
 //   findProfile(uid): Promise<StoredProfile | null>
 //   findProfiles(uids): Promise<StoredProfile[]>        // unknown uids are skipped
 //   setCharacter(uid, characterId): Promise<void>
+//   setPasswordHash(uid, passwordHash): Promise<void>
 //   top(board, limit): Promise<StoredProfile[]>          // board 'level': by xp; 'rank': by rating, ranked players only
 //   countAbove(board, value): Promise<number>            // players strictly ahead of `value` on that board
 // }
@@ -25,6 +26,12 @@
 //   insert({ hash, uid, username, family, expiresAt }): Promise<void>
 //   markUsed(hash, now): Promise<{ status: 'fresh' | 'reused' | 'missing', token? }>
 //   revokeFamily(family): Promise<void>
+//   revokeUser(uid): Promise<void>                       // every sign-in of that player
+// }
+// interface ResetTokenRepo {                             // password-reset links; only a SHA-256 of the token is stored
+//   insert({ hash, uid, email, expiresAt }): Promise<void>
+//   consume(hash, now): Promise<{ uid, email } | null>   // atomic: unused and unexpired, then marked used
+//   removeUser(uid): Promise<void>
 // }
 import { DEFAULT_CHARACTER_ID, START_RATING } from '@firetech/shared/constants';
 
@@ -76,6 +83,11 @@ export class MemoryUserRepo {
 
   async findProfiles(uids) {
     return uids.map((uid) => this.#byUid.get(uid)).filter(Boolean).map(pick);
+  }
+
+  async setPasswordHash(uid, passwordHash) {
+    const u = this.#byUid.get(uid);
+    if (u) u.passwordHash = passwordHash;
   }
 
   async setCharacter(uid, characterId) {
@@ -201,7 +213,30 @@ export class MemoryRefreshTokenRepo {
     for (const [hash, t] of this.#tokens) if (t.family === family) this.#tokens.delete(hash);
   }
 
+  async revokeUser(uid) {
+    for (const [hash, t] of this.#tokens) if (t.uid === uid) this.#tokens.delete(hash);
+  }
+
   get size() {
     return this.#tokens.size;
+  }
+}
+
+export class MemoryResetTokenRepo {
+  #tokens = new Map();
+
+  async insert({ hash, uid, email, expiresAt }) {
+    this.#tokens.set(hash, { uid, email, expiresAt, usedAt: null });
+  }
+
+  async consume(hash, now) {
+    const t = this.#tokens.get(hash);
+    if (!t || t.usedAt || t.expiresAt <= now) return null;
+    t.usedAt = now;
+    return { uid: t.uid, email: t.email };
+  }
+
+  async removeUser(uid) {
+    for (const [hash, t] of this.#tokens) if (t.uid === uid) this.#tokens.delete(hash);
   }
 }

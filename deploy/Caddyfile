@@ -1,0 +1,31 @@
+# FireTech on one domain: the built client as static files, and /api plus
+# /socket.io (WebSockets included) passed to Node on localhost:3000.
+# Caddy gets and renews the HTTPS certificate by itself.
+# Replace your-name.duckdns.org with your domain when installing (deploy/DEPLOY.md).
+
+your-name.duckdns.org {
+	encode zstd gzip
+
+	@server path /api/* /socket.io/*
+	handle @server {
+		reverse_proxy 127.0.0.1:3000
+	}
+
+	handle {
+		root * /opt/firetech/client/dist
+		try_files {path} /index.html
+		file_server
+	}
+
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+}

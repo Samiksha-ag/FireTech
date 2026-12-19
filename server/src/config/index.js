@@ -53,6 +53,24 @@ export function loadConfig({ env = process.env, argv = process.argv, dotEnvFile 
     mongoUri = null;
   }
   if (!mongoUri && !production) warnings.push('no database: accounts and progress live in memory and vanish on restart');
+  // Password-reset email over SMTP (Gmail: smtp.gmail.com, an App Password).
+  // Without it, development prints reset links to the log and production turns reset off.
+  let smtp = null;
+  if (e.SMTP_HOST && e.SMTP_USER && e.SMTP_PASS) {
+    const port = Number(e.SMTP_PORT ?? 465);
+    smtp = Object.freeze({
+      host: e.SMTP_HOST,
+      port,
+      secure: (e.SMTP_SECURE ?? String(port === 465)) === 'true',
+      user: e.SMTP_USER,
+      pass: e.SMTP_PASS.replace(/\s+/g, ''), // Google shows App Passwords in groups of four
+      from: e.MAIL_FROM || `FireTech <${e.SMTP_USER}>`,
+    });
+  } else if (production) {
+    warnings.push('SMTP_HOST / SMTP_USER / SMTP_PASS not set: password reset is off');
+  }
+  const corsOrigins = (e.CORS_ORIGINS ?? 'http://localhost:5173').split(',').map((s) => s.trim()).filter(Boolean);
+
   if (problems.length) throw new Error(`Invalid configuration:\n- ${problems.join('\n- ')}`);
 
   const sameSite = (e.COOKIE_SAMESITE ?? 'lax').toLowerCase();
@@ -67,7 +85,10 @@ export function loadConfig({ env = process.env, argv = process.argv, dotEnvFile 
       sameSite: ['lax', 'strict', 'none'].includes(sameSite) ? sameSite : 'lax',
     }),
     trustProxy: e.TRUST_PROXY ? (e.TRUST_PROXY === 'true' ? true : Number(e.TRUST_PROXY) || e.TRUST_PROXY) : false,
-    corsOrigins: (e.CORS_ORIGINS ?? 'http://localhost:5173').split(',').map((s) => s.trim()).filter(Boolean),
+    corsOrigins,
+    smtp,
+    /** Where players open the game: the base of links in emails. */
+    appUrl: (e.APP_URL || corsOrigins[0] || 'http://localhost:5173').replace(/\/+$/, ''),
     contentDir: e.CONTENT_DIR ?? path.join(repoRoot, 'content', 'questions'),
     warnings: Object.freeze(warnings),
   });

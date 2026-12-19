@@ -43,6 +43,8 @@ function remember(data) {
 
 export const signUp = async (fields) => remember(await post('/register', fields));
 export const signIn = async (fields) => remember(await post('/login', fields));
+export const forgotPassword = async (email) => void (await post('/forgot', { email }));
+export const resetPassword = async (token, password) => void (await post('/reset', { token, password }));
 
 /** Restores a session from the cookie on page load. Resolves to null when there is none. */
 export async function resume() {

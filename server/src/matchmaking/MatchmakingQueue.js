@@ -1,8 +1,9 @@
-// One queue per (mode, arena, learning tier). Optimises for a match starting soon
-// over a perfectly balanced one: the rating window widens while a ticket waits,
-// and bots backfill once the wait gets long.
+// One queue per (mode, arena, ranked). Optimises for a match starting soon over
+// a perfectly balanced one: while a ticket waits, its rating window widens, it
+// accepts nearby learning tiers and then other languages, and bots backfill
+// once the wait gets long. Closest tier, then closest rating, comes first.
 import { MATCHMAKING } from '@firetech/shared/constants';
-import { searchWidth, mutuallyInWindow, blockedBetween } from './Ticket.js';
+import { searchWidth, mutuallyInWindow, blockedBetween, compatible, groupFormat } from './Ticket.js';
 
 export class MatchmakingQueue {
   #tickets = new Map();
@@ -61,7 +62,7 @@ export class MatchmakingQueue {
 
   /**
    * Forms every match it can right now and removes those tickets from the queue.
-   * @returns {{ tickets: object[], bots: number }[]}
+   * @returns {{ tickets: object[], bots: number, tier: number, language: string|null }[]}
    */
   tryForm(now) {
     const cfg = this.config;
@@ -84,10 +85,13 @@ export class MatchmakingQueue {
             !taken.has(c.id) &&
             c.size <= slots &&
             mutuallyInWindow(c, seed) &&
+            compatible(c, seed, now, cfg) &&
             !blockedBetween(c, seed),
         )
         .sort(
           (a, b) =>
+            Math.abs(a.tier - seed.tier) - Math.abs(b.tier - seed.tier) ||
+            (a.language === seed.language ? 0 : 1) - (b.language === seed.language ? 0 : 1) ||
             Math.abs(a.rating - seed.rating) - Math.abs(b.rating - seed.rating) ||
             sameRegionRank(a, seed) - sameRegionRank(b, seed) ||
             a.joinedAt - b.joinedAt,
@@ -97,6 +101,7 @@ export class MatchmakingQueue {
         if (slots === 0) break;
         if (c.size > slots) continue; // parties are never split
         if (group.some((g) => blockedBetween(g, c))) continue; // block lists are hard, across the whole group
+        if (!group.every((g) => compatible(g, c, now, cfg))) continue; // tier and language hold across the whole group too
         group.push(c);
         slots -= c.size;
       }
@@ -117,7 +122,7 @@ export class MatchmakingQueue {
         taken.add(t.id);
         this.remove(t.id);
       }
-      formed.push({ tickets: group, bots });
+      formed.push({ tickets: group, bots, ...groupFormat(group) });
     }
     return formed;
   }

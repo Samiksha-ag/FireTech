@@ -26,6 +26,7 @@ export async function connectMongo(uri, { log } = {}) {
     refreshTokens: new MongoRefreshTokenRepo(models),
     friends: new MongoFriendRepo(models),
     reports: new MongoReportRepo(models),
+    resetTokens: new MongoResetTokenRepo(models),
     persistence: new MongoPersistence(conn, models),
     close: () => conn.close(),
   };
@@ -55,6 +56,10 @@ export class MongoUserRepo {
 
   async findByEmail(email) {
     return this.User.findOne({ email }, '-_id uid username passwordHash').lean();
+  }
+
+  async setPasswordHash(uid, passwordHash) {
+    await this.User.updateOne({ uid }, { $set: { passwordHash } });
   }
 
   async findProfile(uid) {
@@ -166,6 +171,30 @@ export class MongoRefreshTokenRepo {
 
   async revokeFamily(family) {
     await this.RefreshToken.deleteMany({ family });
+  }
+
+  async revokeUser(uid) {
+    await this.RefreshToken.deleteMany({ uid });
+  }
+}
+
+export class MongoResetTokenRepo {
+  constructor({ PasswordReset }) {
+    this.PasswordReset = PasswordReset;
+  }
+
+  async insert({ hash, uid, email, expiresAt }) {
+    await this.PasswordReset.create({ _id: hash, uid, email, expiresAt });
+  }
+
+  /** Atomic: of two concurrent uses, only one gets the uid. */
+  async consume(hash, now) {
+    const doc = await this.PasswordReset.findOneAndUpdate({ _id: hash, usedAt: null, expiresAt: { $gt: now } }, { $set: { usedAt: now } }, { new: false }).lean();
+    return doc ? { uid: doc.uid, email: doc.email } : null;
+  }
+
+  async removeUser(uid) {
+    await this.PasswordReset.deleteMany({ uid });
   }
 }
 

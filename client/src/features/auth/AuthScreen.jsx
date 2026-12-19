@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { PASSWORD_MAX, PASSWORD_MIN, USERNAME_PROBLEM_MESSAGES, USERNAME_RULE, usernameProblem } from '@firetech/shared/constants';
 import { signIn, signUp } from '../../lib/session.js';
 import DevLogin from './DevLogin.jsx';
+import { ForgotPassword } from './PasswordReset.jsx';
+import Field from './Field.jsx';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -14,6 +16,7 @@ export default function AuthScreen({ onSignedIn, notice }) {
   const signup = mode === 'signup';
 
   if (mode === 'dev') return <DevLogin onSignIn={onSignedIn} onBack={() => setMode('signin')} />;
+  if (mode === 'forgot') return <ForgotPassword initialEmail={form.email.trim()} onBack={() => setMode('signin')} />;
 
   const problems = {
     email: form.email && !EMAIL.test(form.email.trim()) ? 'Enter a valid email.' : null,
@@ -95,6 +98,11 @@ export default function AuthScreen({ onSignedIn, notice }) {
           hint={signup ? `At least ${PASSWORD_MIN} characters.` : undefined}
           error={fieldError('password')}
         />
+        {!signup && (
+          <button type="button" onClick={() => setMode('forgot')} className="-mt-2 text-xs text-muted underline hover:text-fg">
+            Forgot password?
+          </button>
+        )}
 
         {error?.message && (
           <p role="alert" className="border-l-2 border-danger pl-2 text-sm text-danger">
@@ -110,7 +118,30 @@ export default function AuthScreen({ onSignedIn, notice }) {
           {busy ? 'Please wait…' : signup ? 'Create account' : 'Sign in'}
         </button>
         {signup && <p className="text-center text-xs text-muted">You'll get a permanent 9-digit gaming UID.</p>}
+        {signup && (
+          <p className="text-center text-[11px] text-muted">
+            By creating an account you agree to the{' '}
+            <a href="/terms" target="_blank" rel="noreferrer" className="underline hover:text-fg">
+              Terms
+            </a>{' '}
+            and the{' '}
+            <a href="/privacy" target="_blank" rel="noreferrer" className="underline hover:text-fg">
+              Privacy policy
+            </a>
+            .
+          </p>
+        )}
       </form>
+
+      <p className="mt-4 text-center text-[11px] text-muted">
+        <a href="/privacy" className="underline hover:text-fg">
+          Privacy
+        </a>{' '}
+        ·{' '}
+        <a href="/terms" className="underline hover:text-fg">
+          Terms
+        </a>
+      </p>
 
       {import.meta.env.DEV && (
         <button type="button" onClick={() => setMode('dev')} className="mt-4 text-xs text-muted underline hover:text-fg">
@@ -118,35 +149,5 @@ export default function AuthScreen({ onSignedIn, notice }) {
         </button>
       )}
     </main>
-  );
-}
-
-function Field({ id, label, hint, error, ...input }) {
-  const describedBy = error?.trim() ? `${id}-error` : hint ? `${id}-hint` : undefined;
-  return (
-    <div>
-      <label htmlFor={id} className="text-xs font-semibold uppercase tracking-wider text-muted">
-        {label}
-      </label>
-      <input
-        id={id}
-        name={id}
-        {...input}
-        aria-invalid={Boolean(error)}
-        aria-describedby={describedBy}
-        className={`mt-1.5 w-full border bg-ink px-3 py-2.5 text-[15px] outline-none placeholder:text-muted/60 focus:border-accent ${error ? 'border-danger' : 'border-line'}`}
-      />
-      {error?.trim() ? (
-        <p id={`${id}-error`} className="mt-1 text-xs text-danger">
-          {error}
-        </p>
-      ) : (
-        hint && (
-          <p id={`${id}-hint`} className="mt-1 text-xs text-muted">
-            {hint}
-          </p>
-        )
-      )}
-    </div>
   );
 }

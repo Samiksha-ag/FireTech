@@ -136,7 +136,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
                 ))}
               </div>
               <p className="mt-1.5 text-[11px] text-muted">
-                Everyone in a match gets the same questions, so you are matched with players who also chose {languageName(language)}.
+                Everyone in a match gets the same questions. You meet players who chose {languageName(language)} first; after {MATCHMAKING.LANGUAGE_MIX_AFTER_MS / 1000}s, players of any language, with language-free questions only.
               </p>
             </section>
           )}
@@ -165,6 +165,15 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
           )}
         </>
       )}
+      <p className="mt-8 text-center text-[11px] text-muted">
+        <a href="/privacy" className="underline hover:text-fg">
+          Privacy
+        </a>{' '}
+        ·{' '}
+        <a href="/terms" className="underline hover:text-fg">
+          Terms
+        </a>
+      </p>
     </main>
   );
 }
@@ -213,7 +222,8 @@ function SearchPanel({ queue, arena, tierName, language, characterId, onCancel }
         </div>
       </dl>
       <p className="mt-4 text-xs text-muted">
-        Labelled bots fill empty seats after {backfillAt}s once two players are waiting, or after {hardStartAt}s if you
+        Searching worldwide. Players at your level come first; nearby levels join after {MATCHMAKING.TIER_REACH_STEP_MS / 1000}s, with questions open to
+        everyone. Labelled bots fill empty seats after {backfillAt}s once two players are waiting, or after {hardStartAt}s if you
         are alone.
       </p>
       <button type="button" onClick={onCancel} className="clip-corner-sm mt-5 border border-line px-6 py-2 text-sm font-bold uppercase">

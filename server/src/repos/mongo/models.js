@@ -85,6 +85,19 @@ const friendshipSchema = new Schema(
 );
 friendshipSchema.index({ users: 1 }); // a player's whole list in one query
 
+// Password-reset links. Only the token's SHA-256 is stored; Atlas deletes
+// expired ones by itself, and a used one can never be used again.
+const passwordResetSchema = new Schema(
+  {
+    _id: { type: String }, // SHA-256 of the token
+    uid: { type: String, required: true, index: true },
+    email: { type: String, required: true },
+    expiresAt: { type: Date, required: true, expires: 0 },
+    usedAt: { type: Date, default: null },
+  },
+  { versionKey: false },
+);
+
 // One document per reporter, player and reason, so repeating a report changes nothing.
 const reportSchema = new Schema(
   {
@@ -109,5 +122,6 @@ export function bindModels(conn) {
     Match: conn.model('Match', matchSchema, 'matches'),
     Friendship: conn.model('Friendship', friendshipSchema, 'friendships'),
     Report: conn.model('Report', reportSchema, 'reports'),
+    PasswordReset: conn.model('PasswordReset', passwordResetSchema, 'passwordResets'),
   };
 }

@@ -243,3 +243,26 @@ describe('reports', () => {
     assert.equal(next.target, '8');
   });
 });
+
+describe('password resets', () => {
+  test('a link is consumed once, never after expiry; reset removes all sessions', async () => {
+    const now = new Date(Date.UTC(2026, 11, 19, 12));
+    const later = new Date(now.getTime() + 60_000);
+    await db.resetTokens.insert({ hash: 'h1', uid: '100000077', email: 'r@example.com', expiresAt: later });
+    await db.resetTokens.insert({ hash: 'h2', uid: '100000077', email: 'r@example.com', expiresAt: now });
+    const [a, b] = await Promise.all([db.resetTokens.consume('h1', now), db.resetTokens.consume('h1', now)]);
+    assert.deepEqual([a, b].filter(Boolean), [{ uid: '100000077', email: 'r@example.com' }], 'exactly one use wins');
+    assert.equal(await db.resetTokens.consume('h2', now), null, 'expired');
+    await db.resetTokens.removeUser('100000077');
+    assert.equal(await db.models.PasswordReset.countDocuments({ uid: '100000077' }), 0);
+
+    await db.refreshTokens.insert({ hash: 'rt1', uid: '100000077', username: 'r', family: 'f1', expiresAt: later });
+    await db.refreshTokens.insert({ hash: 'rt2', uid: '100000077', username: 'r', family: 'f2', expiresAt: later });
+    await db.refreshTokens.revokeUser('100000077');
+    assert.equal((await db.refreshTokens.markUsed('rt1', now)).status, 'missing');
+
+    await db.users.create({ uid: '100000077', email: 'r@example.com', username: 'resetter', passwordHash: 'scrypt$old' });
+    await db.users.setPasswordHash('100000077', 'scrypt$new');
+    assert.equal((await db.users.findByEmail('r@example.com')).passwordHash, 'scrypt$new');
+  });
+});

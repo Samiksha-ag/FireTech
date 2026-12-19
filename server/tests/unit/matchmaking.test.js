@@ -78,3 +78,64 @@ test('a player cannot be queued twice, and leaving removes the whole party', () 
 test('party rating sits above the average, toward the strongest member', () => {
   assert.equal(partyRating([1200, 1200, 1200, 1600]), 1300 + 0.25 * 300);
 });
+
+const at = (uid, joinedAt, { tier = 0, language = null, rating = 1200 } = {}) =>
+  createTicket({ id: uid, members: [{ uid, rating }], tier, language, joinedAt });
+const ids = (formed) => formed.tickets.map((t) => t.id).sort();
+
+test('a full lobby of one tier never waits for, or mixes with, other tiers', () => {
+  const q = new MatchmakingQueue();
+  for (let i = 0; i < 8; i++) q.enqueue(at(`a${i}`, 0, { tier: 2 }));
+  q.enqueue(at('b', 0, { tier: 3 }));
+  const [formed] = q.tryForm(0);
+  assert.equal(formed.tickets.length, 8);
+  assert.ok(formed.tickets.every((t) => t.tier === 2));
+  assert.ok(q.hasPlayer('b'));
+});
+
+test('nearby tiers meet after a short wait; the match plays the lowest tier', () => {
+  const q = new MatchmakingQueue({ config: { BACKFILL_AFTER_MS: 1_000 } });
+  q.enqueue(at('low', 0, { tier: 1 }));
+  q.enqueue(at('high', 0, { tier: 2 }));
+  q.enqueue(at('far', 0, { tier: 4 }));
+  assert.deepEqual(q.tryForm(7_999), [], 'same tier only, at first');
+  const [formed, ...rest] = q.tryForm(8_000);
+  assert.equal(rest.length, 0);
+  assert.deepEqual(ids(formed), ['high', 'low']);
+  assert.equal(formed.tier, 1, "the newer learner's tier");
+  assert.ok(q.hasPlayer('far'), 'three tiers away is too far even later');
+});
+
+test('the tier reach holds across the whole group, and ranked reaches only one tier', () => {
+  const q = new MatchmakingQueue({ config: { BACKFILL_AFTER_MS: 1_000 } });
+  q.enqueue(at('t0', 0, { tier: 0 }));
+  q.enqueue(at('t2', 0, { tier: 2 }));
+  q.enqueue(at('t4', 0, { tier: 4 }));
+  const formed = q.tryForm(16_000);
+  assert.equal(formed.length, 1, 't0–t2 or t2–t4, never all three');
+  assert.ok(formed[0].tickets.length === 2 && formed[0].tickets.some((t) => t.id === 't2'));
+
+  const ranked = new MatchmakingQueue({ config: { BACKFILL_AFTER_MS: 1_000, TIER_REACH_MAX: 1 } });
+  ranked.enqueue(at('r0', 0, { tier: 3 }));
+  ranked.enqueue(at('r2', 0, { tier: 5 }));
+  assert.deepEqual(ranked.tryForm(60_000).flatMap(ids).sort(), ['r0', 'r2'], 'each starts alone with bots instead');
+  assert.equal(ranked.size, 0);
+});
+
+test('languages mix only after LANGUAGE_MIX_AFTER_MS, and then the match has no language', () => {
+  const q = new MatchmakingQueue({ config: { BACKFILL_AFTER_MS: 1_000 } });
+  q.enqueue(at('py', 0, { language: 'python' }));
+  q.enqueue(at('java', 0, { language: 'java' }));
+  assert.deepEqual(q.tryForm(9_999), []);
+  const [formed] = q.tryForm(10_000);
+  assert.deepEqual(ids(formed), ['java', 'py']);
+  assert.equal(formed.language, null);
+  assert.equal(formed.mixedLanguages, true);
+
+  const same = new MatchmakingQueue({ config: { BACKFILL_AFTER_MS: 1_000 } });
+  same.enqueue(at('p1', 0, { language: 'python' }));
+  same.enqueue(at('p2', 0, { language: 'python' }));
+  const [together] = same.tryForm(1_000);
+  assert.equal(together.language, 'python');
+  assert.equal(together.mixedLanguages, false);
+});

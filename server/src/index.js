@@ -9,7 +9,8 @@ import { MemoryPersistence } from './services/persistence.js';
 import { devAuthenticate } from './services/devAuth.js';
 import { AuthService } from './auth/authService.js';
 import { createAccessTokens } from './auth/tokens.js';
-import { MemoryFriendRepo, MemoryRefreshTokenRepo, MemoryReportRepo, MemoryUserRepo } from './repos/memory.js';
+import { MemoryFriendRepo, MemoryRefreshTokenRepo, MemoryReportRepo, MemoryResetTokenRepo, MemoryUserRepo } from './repos/memory.js';
+import { createMailer } from './auth/mailer.js';
 
 let config;
 try {
@@ -44,6 +45,10 @@ const auth = new AuthService({
   refreshTokens: db?.refreshTokens ?? new MemoryRefreshTokenRepo(),
   accessTokens: createAccessTokens({ secret: config.jwtSecret }),
   clock: systemClock,
+  resetTokens: db?.resetTokens ?? new MemoryResetTokenRepo(),
+  mailer: createMailer({ smtp: config.smtp, production: config.production, log }),
+  appUrl: config.appUrl,
+  log,
 });
 
 /** A JWT from /api/v1/auth; with --dev-auth, a claimed dev identity is accepted too. */

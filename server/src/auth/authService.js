@@ -14,6 +14,7 @@ import { DUMMY_HASH, hashPassword, verifyPassword } from './passwords.js';
 import { hashRefreshToken, newRefreshToken, newTokenFamily } from './tokens.js';
 import { DuplicateKeyError } from '../repos/memory.js';
 import { createTokenBucket } from '../lib/rateLimit.js';
+import { NO_MAILER } from './mailer.js';
 
 export const REFRESH_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 export const REUSE_GRACE_MS = 30_000;
@@ -25,6 +26,15 @@ const UID_ATTEMPTS = 5;
  */
 export const LOGIN_FAILURE_LIMIT = Object.freeze({ capacity: 10, refillPerSec: 1 / 60 });
 const MAX_TRACKED_EMAILS = 10_000;
+/** A reset link works once, for 30 minutes. */
+export const RESET_TTL_MS = 30 * 60 * 1000;
+/**
+ * Reset emails per address: at most one every 2 minutes and 5 a day, so the
+ * form can't be used to flood someone's inbox. Extra requests are dropped
+ * quietly: the answer is the same, so it reveals nothing.
+ */
+export const RESET_MAIL_LIMIT = Object.freeze({ capacity: 5, refillPerSec: 5 / 86_400 });
+export const RESET_MAIL_GAP_MS = 2 * 60 * 1000;
 
 export class AuthError extends Error {
   constructor(code, status, fields) {
@@ -47,10 +57,16 @@ export class AuthService {
    * @param {{ now(): number }} a.clock
    */
   #loginFailures = new Map();
+  /** email → { bucket, lastAt } */
+  #resetMails = new Map();
 
-  constructor({ users, refreshTokens, accessTokens, clock, makeUid = newGamingUid }) {
+  constructor({ users, refreshTokens, accessTokens, clock, makeUid = newGamingUid, resetTokens = null, mailer = NO_MAILER, appUrl = 'http://localhost:5173', log = null }) {
     this.users = users;
     this.refreshTokens = refreshTokens;
+    this.resetTokens = resetTokens;
+    this.mailer = mailer;
+    this.appUrl = appUrl;
+    this.log = log;
     this.accessTokens = accessTokens;
     this.clock = clock;
     this.makeUid = makeUid;
@@ -117,6 +133,51 @@ export class AuthService {
     if (status !== 'missing') await this.refreshTokens.revokeFamily(token.family);
   }
 
+  /**
+   * "Forgot password": emails a one-time link if the address has an account.
+   * Always resolves the same way, so it never tells whether an email is registered,
+   * and the email is sent in the background so the timing doesn't tell either.
+   */
+  async requestPasswordReset(body) {
+    if (!this.mailer.enabled || !this.resetTokens) throw new AuthError(ERR.MAIL_UNAVAILABLE, 503);
+    const parsed = parseAuthBody('forgot', body);
+    if (!parsed.ok) throw new AuthError(ERR.INVALID_INPUT, 400, parsed.fields);
+    const { email } = parsed.data;
+    const now = this.clock.now();
+
+    if (this.#resetMails.size > MAX_TRACKED_EMAILS) this.#resetMails.clear();
+    const sent = this.#resetMails.get(email) ?? { bucket: createTokenBucket(RESET_MAIL_LIMIT, now), lastAt: -Infinity };
+    this.#resetMails.set(email, sent);
+    if (now - sent.lastAt < RESET_MAIL_GAP_MS || !sent.bucket.take(now)) return;
+    sent.lastAt = now;
+
+    const user = await this.users.findByEmail(email);
+    if (!user) return;
+    const token = newRefreshToken();
+    await this.resetTokens.insert({ hash: hashRefreshToken(token), uid: user.uid, email, expiresAt: new Date(now + RESET_TTL_MS) });
+    this.mailer.send(resetEmail({ to: email, username: user.username, link: `${this.appUrl}/reset?token=${token}` })).catch((err) => {
+      this.log?.error('password reset email failed', { err });
+    });
+  }
+
+  /** Sets a new password from a reset link, then signs the account out everywhere. */
+  async resetPassword(body) {
+    if (!this.resetTokens) throw new AuthError(ERR.RESET_LINK_INVALID, 400);
+    const parsed = parseAuthBody('reset', body);
+    if (!parsed.ok) {
+      if (parsed.fields.includes('token')) throw new AuthError(ERR.RESET_LINK_INVALID, 400);
+      throw new AuthError(ERR.INVALID_INPUT, 400, parsed.fields);
+    }
+    const { token, password } = parsed.data;
+    const passwordHash = await hashPassword(password); // before using up the link, so a slow hash can't strand it
+    const owner = await this.resetTokens.consume(hashRefreshToken(token), new Date(this.clock.now()));
+    if (!owner) throw new AuthError(ERR.RESET_LINK_INVALID, 400);
+    await this.users.setPasswordHash(owner.uid, passwordHash);
+    await this.resetTokens.removeUser(owner.uid); // any other link still in an inbox stops working
+    await this.refreshTokens.revokeUser(owner.uid); // whoever knew the old password is signed out
+    this.#loginFailures.delete(owner.email);
+  }
+
   /** For the socket handshake. */
   verifyAccessToken(token) {
     return this.accessTokens.verify(token, this.clock.now());
@@ -143,4 +204,29 @@ export class AuthService {
       refreshToken,
     };
   }
+}
+
+/** The reset email. Usernames are letters, digits and _, so they need no escaping. */
+export function resetEmail({ to, username, link }) {
+  const minutes = RESET_TTL_MS / 60_000;
+  return {
+    to,
+    subject: 'Reset your FireTech password',
+    text: [
+      `Hi ${username},`,
+      '',
+      `Someone (hopefully you) asked to reset your FireTech password. Open this link within ${minutes} minutes to choose a new one:`,
+      '',
+      link,
+      '',
+      "If you didn't ask, ignore this email. Your password stays the same.",
+      '',
+      '— FireTech',
+    ].join('\n'),
+    html: `<p>Hi ${username},</p>
+<p>Someone (hopefully you) asked to reset your FireTech password. Open this link within ${minutes} minutes to choose a new one:</p>
+<p><a href="${link}">Choose a new password</a></p>
+<p>If you didn't ask, ignore this email. Your password stays the same.</p>
+<p>— FireTech</p>`,
+  };
 }

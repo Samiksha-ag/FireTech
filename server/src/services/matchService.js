@@ -3,7 +3,7 @@
 // through the `out` port (realtime/emitters.js) and to storage only through
 // `persistence` and `profiles`.
 import { randomUUID } from 'node:crypto';
-import { MODES, RANKED_MIN_LEVEL, CHARACTERS, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked } from '@firetech/shared/constants';
+import { MODES, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked } from '@firetech/shared/constants';
 import { SERVER_EVENTS as S, INTERNAL_EVENTS as I, ERROR_CODES as ERR } from '@firetech/shared/events';
 import { Match } from '../game/Match.js';
 import { MatchRegistry } from '../game/MatchRegistry.js';
@@ -12,10 +12,12 @@ import { createBotPlayer } from '../game/bots/BotDirector.js';
 import { MatchmakingQueue } from '../matchmaking/MatchmakingQueue.js';
 import { createTicket } from '../matchmaking/Ticket.js';
 
-// Players queue with others in the same learning tier and language: everyone in a
-// match answers the same question each round, so they must share both.
-const queueKey = ({ mode, arena, tier, language, ranked }) =>
-  `${mode}:${arena}:${tier}:${language ?? 'any'}:${ranked ? 'ranked' : 'casual'}`;
+// One queue per mode, arena and ranked. Everyone in a match answers the same
+// question each round, so tier and language are matched inside the queue: the
+// same ones first, then nearby tiers and mixed languages as the wait grows
+// (MatchmakingQueue). Worldwide, with few players online, that finds humans
+// where strict queues would find only bots.
+const queueKey = ({ mode, arena, ranked }) => `${mode}:${arena}:${ranked ? 'ranked' : 'casual'}`;
 
 /** Waits between attempts of a failed database write: about a minute in total. */
 export const WRITE_RETRY_DELAYS_MS = Object.freeze([1_000, 5_000, 15_000, 40_000]);
@@ -133,14 +135,15 @@ export class MatchService {
     }
 
     const now = this.clock.now();
-    const key = queueKey({ mode, arena, tier, language, ranked });
+    const key = queueKey({ mode, arena, ranked });
     if (!this.#queues.has(key)) {
       this.#queues.set(key, {
-        queue: new MatchmakingQueue({ key, config: this.matchmakingConfig }),
+        queue: new MatchmakingQueue({
+          key,
+          config: { ...(ranked ? { TIER_REACH_MAX: MATCHMAKING.RANKED_TIER_REACH_MAX } : {}), ...this.matchmakingConfig },
+        }),
         mode,
         arena,
-        tier,
-        language,
         ranked,
       });
     }
@@ -148,6 +151,8 @@ export class MatchService {
     const ticket = createTicket({
       id: randomUUID(),
       members: members.map((m) => ({ uid: m.uid, rating: m.rating, blocked: m.blocked })),
+      tier: LEARNING_TIERS.findIndex((t) => t.id === tier),
+      language,
       joinedAt: now,
     });
     queue.enqueue(ticket);
@@ -271,14 +276,16 @@ export class MatchService {
     return this.#registry.get(current);
   }
 
-  #formMatch({ mode, arena, tier, language, ranked }, { tickets, bots }, now) {
+  #formMatch({ mode, arena, ranked }, { tickets, bots, tier: tierIndex, language, mixedLanguages = false }, now) {
+    const tier = LEARNING_TIERS[tierIndex].id;
     const humans = tickets.flatMap((t) => t.members).map(({ uid }) => this.profiles.get(uid));
     const botUids = Array.from({ length: bots }, (_, i) => `bot-${i + 1}`);
     // One question per round for everyone, so it must be open at every human's level.
     const eligible = {};
     for (const h of humans) eligible[h.uid] = (q) => topicUnlocked(arena, topicOf(q), h.level);
     const plan = buildRoundPlan({
-      pool: this.questionBank.pool(arena),
+      // Players who chose different languages share no code: concept and language-free questions only.
+      pool: mixedLanguages ? this.questionBank.pool(arena).filter((q) => q.language == null) : this.questionBank.pool(arena),
       playerIds: [...humans.map((h) => h.uid), ...botUids],
       format: matchFormatFor(tier),
       language,

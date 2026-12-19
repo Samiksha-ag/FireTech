@@ -1,0 +1,198 @@
+# Putting FireTech online (₹0)
+
+FireTech runs on one Oracle Cloud "Always Free" VM. **Caddy** serves the built
+client and passes `/api` and `/socket.io` to the Node server on the same
+machine. Everything lives on one domain, so cookies and CORS stay simple.
+Caddy gets a free HTTPS certificate on its own. The database stays on MongoDB
+Atlas (M0, free).
+
+```
+player ──https──▶ Caddy :443 ──┬─ /            → /opt/firetech/client/dist (static)
+                               └─ /api, /socket.io → Node 127.0.0.1:3000 ──▶ Atlas
+```
+
+Budget about an hour the first time. Commands marked **laptop** run in Git Bash
+on your computer; everything else runs on the VM over SSH.
+
+## 1. Accounts you need
+
+- **Oracle Cloud** (cloud.oracle.com): the free tier needs a card for
+  verification, but Always Free resources are never charged.
+- **DuckDNS** (duckdns.org): sign in with GitHub and create a subdomain, such as
+  `firetech-play`. That gives `firetech-play.duckdns.org`, which this guide
+  calls `YOUR_DOMAIN`.
+- **MongoDB Atlas**: the cluster you already use.
+
+## 2. Create the VM
+
+1. **laptop:** make an SSH key just for this VM. The private key stays on your
+   laptop and must never go into the repo.
+   ```bash
+   ssh-keygen -t ed25519 -f ~/.ssh/firetech_oracle -C firetech-vm
+   cat ~/.ssh/firetech_oracle.pub      # this public part is what Oracle gets
+   ```
+2. Oracle console → **Compute → Instances → Create instance**:
+   - Image: **Canonical Ubuntu 24.04**.
+   - Shape: **Ampere → VM.Standard.A1.Flex**, 2 OCPU and 12 GB RAM (free up to
+     4 OCPU / 24 GB). If it says "out of capacity", try another availability
+     domain or try again later.
+   - Networking: keep "Assign a public IPv4 address" on.
+   - SSH keys: **Paste public key**, using the `.pub` text from step 1.
+3. When it is Running, copy its **Public IP address**.
+4. DuckDNS: put that IP on your subdomain and click **update ip**.
+
+## 3. Open ports 80 and 443
+
+Oracle blocks traffic in two places, and both need opening.
+
+1. Console → the instance → **Subnet → Security List → Add Ingress Rules**:
+   Source `0.0.0.0/0`, TCP, destination ports `80,443`.
+2. On the VM, Oracle's Ubuntu image has its own firewall rules:
+   ```bash
+   ssh -i ~/.ssh/firetech_oracle ubuntu@PUBLIC_IP        # laptop
+   sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT
+   sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
+   sudo netfilter-persistent save
+   ```
+
+## 4. Install Node, git and Caddy
+
+```bash
+sudo apt update && sudo apt -y upgrade
+curl -fsSL https://deb.nodesource.com/setup_26.x | sudo -E bash -
+sudo apt install -y nodejs git
+node -v                                    # v26.x
+
+sudo apt install -y debian-keyring debian-archive-keyring apt-transport-https curl
+curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
+sudo apt update && sudo apt install -y caddy
+```
+
+## 5. Get the code and build it
+
+The server runs as its own user, `firetech`, which has no login and no sudo.
+
+```bash
+sudo useradd --system --create-home --home-dir /var/lib/firetech --shell /usr/sbin/nologin firetech
+sudo git clone https://github.com/YOUR_GITHUB_USER/FireTech.git /opt/firetech
+sudo chown -R firetech:firetech /opt/firetech
+cd /opt/firetech
+sudo -u firetech npm ci --no-audit --no-fund
+```
+
+If the repo is private, git asks for a password. Use a GitHub **fine-grained
+token** (Settings → Developer settings → Fine-grained tokens) with read-only
+"Contents" access to this one repo, not your GitHub password.
+
+**Contact address** for the Privacy and Terms pages: use a project address
+(for example a new Gmail made for FireTech) rather than a personal one. It goes
+into a VM-only file that git ignores:
+
+```bash
+echo 'VITE_CONTACT_EMAIL=your-project-address@example.com' | sudo -u firetech tee /opt/firetech/client/.env.production.local
+sudo -u firetech npm run build              # creates client/dist
+```
+
+## 6. Server settings
+
+```bash
+sudo mkdir -p /etc/firetech
+sudo cp /opt/firetech/deploy/firetech.env.example /etc/firetech/firetech.env
+sudo nano /etc/firetech/firetech.env
+sudo chown root:firetech /etc/firetech/firetech.env && sudo chmod 640 /etc/firetech/firetech.env
+```
+
+Fill these in:
+
+- `MONGODB_URI`: from Atlas → Connect → Drivers.
+- `JWT_SECRET`: the output of `openssl rand -hex 32`.
+- `CORS_ORIGINS=https://YOUR_DOMAIN`. Reset links in emails point here too (or set `APP_URL`).
+- `SMTP_USER` and `SMTP_PASS`: the FireTech Gmail and an **App Password**. Password-reset emails are sent from that address, about 500 a day at most. To get one:
+  1. Sign in to that Gmail, then go to Google Account → Security and turn on **2-Step Verification**.
+  2. Open myaccount.google.com/apppasswords, create one named "FireTech VM", and paste the 16 letters into `SMTP_PASS`. It works only for sending mail and can be revoked there at any time.
+  3. Never use the Gmail password itself.
+
+This file is the production `.env`. It stays on the VM only.
+
+**Atlas → Network Access:** add the VM's public IP. Once everything works,
+delete the `0.0.0.0/0` entry.
+
+## 7. Start the server
+
+```bash
+sudo cp /opt/firetech/deploy/firetech.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now firetech
+sudo systemctl status firetech --no-pager     # active (running)
+curl -s http://127.0.0.1:3000/api/v1/health   # {"ok":true,"liveMatches":0}
+journalctl -u firetech -f                     # live logs (Ctrl+C to stop)
+```
+
+The log line `firetech server listening … storage: "mongodb"` means it reached
+Atlas.
+
+## 8. Put Caddy in front
+
+```bash
+sed 's/your-name.duckdns.org/YOUR_DOMAIN/' /opt/firetech/deploy/Caddyfile | sudo tee /etc/caddy/Caddyfile
+sudo systemctl reload caddy
+journalctl -u caddy --no-pager | tail -20      # "certificate obtained successfully"
+```
+
+Open `https://YOUR_DOMAIN` on your phone (on mobile data, not Wi-Fi) and on your
+laptop. Try **Forgot password?** once to check the email arrives (and isn't in spam). Then:
+
+- create an account,
+- add each other as friends by UID,
+- make a party,
+- play a match.
+
+That is the worldwide test: anyone with the link can now play.
+
+## 9. Overnight WebSocket check
+
+Leave the game open on one device overnight. The next morning, check that it
+is still connected, and look for disconnects:
+
+```bash
+journalctl -u firetech --since "12 hours ago" | grep -i -E "disconnect|error" | tail -20
+```
+
+## 10. Capacity check
+
+This runs 100 scripted players against a second, throwaway server, so real
+accounts are never touched. Start it with dev auth and in-memory storage on
+port 3100:
+
+```bash
+cd /opt/firetech
+sudo -u firetech env ENV_FILE=none PORT=3100 node server/src/index.js --dev-auth &
+sudo -u firetech node server/scripts/bot-client.js --url http://127.0.0.1:3100 --count 100 --loop --quiet &
+top          # watch %CPU and memory for "node" for a few minutes, then q
+kill %2 %1   # stop the bots, then the test server
+```
+
+Write down the CPU and memory you saw. As a rough guide, staying under 50% CPU
+with 100 players means the VM has plenty of room.
+
+## Updating after a push
+
+```bash
+bash /opt/firetech/deploy/update.sh
+```
+
+This pulls, installs, rebuilds the client, restarts the server and prints the
+health check. Live matches are saved and picked up again after the restart, but
+players see a few seconds of "reconnecting", so update when few people are
+playing.
+
+## Moderation on the VM
+
+```bash
+cd /opt/firetech
+sudo -u firetech env ENV_FILE=/etc/firetech/firetech.env npm run reports
+sudo -u firetech env ENV_FILE=/etc/firetech/firetech.env npm run delete-account -- 123456789
+```
+
+The same commands work on your laptop, where they use `server/.env`.

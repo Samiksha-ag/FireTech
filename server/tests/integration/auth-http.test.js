@@ -191,6 +191,16 @@ describe('REST auth + socket handshake', () => {
     for (const s of [...open, again]) s.disconnect();
   });
 
+  test('forgot-password is a 503 when the server has no mailer', async () => {
+    const t = await start();
+    const res = await t.call('/api/v1/auth/forgot', { body: { email: ana.email } });
+    assert.equal(res.status, 503);
+    assert.equal(res.body.error.code, 'MAIL_UNAVAILABLE');
+    const reset = await t.call('/api/v1/auth/reset', { body: { token: 'x'.repeat(43), password: 'brand new pass' } });
+    assert.equal(reset.status, 400);
+    assert.equal(reset.body.error.code, 'RESET_LINK_INVALID');
+  });
+
   test('CORS preflight from the client origin; health and 404 stay JSON', async () => {
     const t = await start();
     const pre = await t.call('/api/v1/auth/login', { method: 'OPTIONS' });

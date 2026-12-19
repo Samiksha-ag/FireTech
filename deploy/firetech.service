@@ -1,0 +1,33 @@
+# systemd unit for the FireTech server. Install: see deploy/DEPLOY.md.
+[Unit]
+Description=FireTech game server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=firetech
+WorkingDirectory=/opt/firetech
+Environment=NODE_ENV=production
+Environment=ENV_FILE=/etc/firetech/firetech.env
+ExecStart=/usr/bin/node server/src/index.js
+Restart=always
+RestartSec=3
+# Lets live matches be saved before the process exits.
+KillSignal=SIGTERM
+TimeoutStopSec=20
+
+# Hardening: the server only needs to read its code and talk to the network.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

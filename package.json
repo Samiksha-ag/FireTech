@@ -17,7 +17,8 @@
     "test": "npm test --workspaces --if-present",
     "build": "npm run build --workspace client",
     "concepts": "npm run concepts --workspace server --",
-    "reports": "npm run reports --workspace server --"
+    "reports": "npm run reports --workspace server --",
+    "delete-account": "npm run delete-account --workspace server --"
   },
   "engines": {
     "node": ">=22.12"

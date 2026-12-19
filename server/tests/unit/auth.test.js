@@ -2,10 +2,10 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { SignJWT } from 'jose';
 import { FakeClock } from '../../src/lib/clock.js';
-import { AuthService, AuthError, REFRESH_TTL_MS, REUSE_GRACE_MS } from '../../src/auth/authService.js';
+import { AuthService, AuthError, REFRESH_TTL_MS, REUSE_GRACE_MS, RESET_TTL_MS } from '../../src/auth/authService.js';
 import { createAccessTokens } from '../../src/auth/tokens.js';
 import { hashPassword, verifyPassword } from '../../src/auth/passwords.js';
-import { MemoryRefreshTokenRepo, MemoryUserRepo } from '../../src/repos/memory.js';
+import { MemoryRefreshTokenRepo, MemoryResetTokenRepo, MemoryUserRepo } from '../../src/repos/memory.js';
 import { ProfileStore } from '../../src/services/profileStore.js';
 import { usernameProblem } from '@firetech/shared/constants';
 
@@ -199,5 +199,72 @@ describe('username filter', () => {
     for (const n of ['samiksha', 'Kshitij_99', 'class_topper', 'badminton', 'therapist', 'Nigam_dev', 'Gandhi', 'uganda', 'station', 'crisis', 'Nazir', 'Suarez', 'Dickens', 'peacock', 'Assam', 'grandiose', 'Muthu', 'mc_stan', 'supportive', 'botanist', 'robot_x', 'Sexton', 'teamwork']) {
       assert.equal(usernameProblem(n), null, n);
     }
+  });
+});
+
+describe('password reset', () => {
+  function withMail() {
+    const clock = new FakeClock(Date.UTC(2026, 11, 19));
+    const users = new MemoryUserRepo();
+    const refreshTokens = new MemoryRefreshTokenRepo();
+    const sent = [];
+    const mailer = { enabled: true, send: async (m) => void sent.push(m) };
+    const auth = new AuthService({ users, refreshTokens, accessTokens: createAccessTokens({ secret: SECRET }), clock, resetTokens: new MemoryResetTokenRepo(), mailer, appUrl: 'https://play.example' });
+    const tokenFrom = (m) => new URL(m.text.match(/https:\/\/\S+/)[0]).searchParams.get('token');
+    return { clock, refreshTokens, auth, sent, tokenFrom };
+  }
+  const settle = () => new Promise((r) => setImmediate(r));
+
+  test('a link from the email sets a new password once and signs out every session', async () => {
+    const { auth, sent, tokenFrom, refreshTokens } = withMail();
+    const session = await auth.register(ana);
+    await auth.requestPasswordReset({ email: 'ANA@example.com' });
+    await settle();
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].to, 'ana@example.com');
+    assert.match(sent[0].text, /^Hi ana_dev,/);
+    assert.match(sent[0].text, /https:\/\/play\.example\/reset\?token=/);
+    const token = tokenFrom(sent[0]);
+
+    await auth.resetPassword({ token, password: 'brand new pass' });
+    await rejects(auth.login({ email: ana.email, password: ana.password }), 'INVALID_CREDENTIALS');
+    assert.equal((await auth.login({ email: ana.email, password: 'brand new pass' })).user.username, 'ana_dev');
+    await rejects(auth.refresh(session.refreshToken), 'SESSION_EXPIRED');
+    assert.equal(refreshTokens.size, 1, 'only the new sign-in remains');
+    await rejects(auth.resetPassword({ token, password: 'another pass 1' }), 'RESET_LINK_INVALID');
+  });
+
+  test('unknown emails get the same answer and no mail; links expire', async () => {
+    const { auth, sent, tokenFrom, clock } = withMail();
+    await auth.register(ana);
+    assert.equal(await auth.requestPasswordReset({ email: 'nobody@example.com' }), undefined);
+    await auth.requestPasswordReset({ email: ana.email });
+    await settle();
+    assert.equal(sent.length, 1);
+    clock.advance(RESET_TTL_MS + 1);
+    await rejects(auth.resetPassword({ token: tokenFrom(sent[0]), password: 'brand new pass' }), 'RESET_LINK_INVALID');
+    await rejects(auth.resetPassword({ token: 'x'.repeat(43), password: 'brand new pass' }), 'RESET_LINK_INVALID');
+    await rejects(auth.resetPassword({ token: 'short', password: 'brand new pass' }), 'RESET_LINK_INVALID');
+    await assert.rejects(auth.resetPassword({ token: 'x'.repeat(43), password: 'short' }), (err) => err.code === 'INVALID_INPUT' && err.fields.includes('password'));
+  });
+
+  test('reset mail is throttled: one per 2 minutes, five a day', async () => {
+    const { auth, sent, clock } = withMail();
+    await auth.register(ana);
+    await auth.requestPasswordReset({ email: ana.email });
+    await auth.requestPasswordReset({ email: ana.email });
+    await settle();
+    assert.equal(sent.length, 1, 'the second ask within 2 minutes sends nothing');
+    for (let i = 0; i < 6; i++) {
+      clock.advance(2 * 60 * 1000);
+      await auth.requestPasswordReset({ email: ana.email });
+    }
+    await settle();
+    assert.equal(sent.length, 5, 'five a day at most');
+  });
+
+  test('without a mailer, reset says it is unavailable', async () => {
+    const { auth } = setup();
+    await rejects(auth.requestPasswordReset({ email: ana.email }), 'MAIL_UNAVAILABLE');
   });
 });
