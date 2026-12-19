@@ -7,6 +7,7 @@ import { createAccessTokens } from '../../src/auth/tokens.js';
 import { hashPassword, verifyPassword } from '../../src/auth/passwords.js';
 import { MemoryRefreshTokenRepo, MemoryUserRepo } from '../../src/repos/memory.js';
 import { ProfileStore } from '../../src/services/profileStore.js';
+import { usernameProblem } from '@firetech/shared/constants';
 
 const SECRET = 'x'.repeat(40);
 const ana = { email: 'Ana@Example.com', username: 'ana_dev', password: 'correct horse' };
@@ -55,6 +56,30 @@ describe('auth service', () => {
       return true;
     });
     await rejects(auth.register({ ...ana, email: 'c@example.com', username: 'c_user', isAdmin: true }), 'INVALID_INPUT');
+  });
+
+  test('offensive and reserved usernames are refused, and nothing is stored', async () => {
+    const { auth } = setup();
+    for (const [i, username] of ['FireTech_Official', 'admin_raj', 'Bot_42', 'sh1t_head', 'chuuutiya'].entries()) {
+      await assert.rejects(auth.register({ ...ana, email: `x${i}@example.com`, username }), (err) => {
+        assert.equal(err.code, 'USERNAME_NOT_ALLOWED');
+        assert.equal(err.status, 400);
+        assert.deepEqual(err.fields, ['username']);
+        return true;
+      });
+    }
+    assert.equal((await auth.register({ ...ana, email: 'ok@example.com', username: 'Kshitij_99' })).user.username, 'Kshitij_99');
+  });
+
+  test('wrong passwords are throttled per account; a correct sign-in clears the count', async () => {
+    const { auth, clock } = setup();
+    await auth.register(ana);
+    for (let i = 0; i < 10; i++) await rejects(auth.login({ email: ana.email, password: 'wrong guess' }), 'INVALID_CREDENTIALS');
+    await rejects(auth.login({ email: ana.email, password: ana.password }), 'LOGIN_THROTTLED');
+    clock.advance(60_000);
+    assert.equal((await auth.login({ email: ana.email, password: ana.password })).user.username, 'ana_dev');
+    for (let i = 0; i < 10; i++) await rejects(auth.login({ email: ana.email, password: 'wrong guess' }), 'INVALID_CREDENTIALS');
+    await rejects(auth.login({ email: 'someone@else.com', password: 'wrong guess' }), 'INVALID_CREDENTIALS');
   });
 
   test('a UID collision just draws another UID', async () => {
@@ -154,5 +179,25 @@ describe('profile store with a repository', () => {
     await fresh.load({ uid: '123456789', username: 'claimed', dev: true });
     assert.equal(fresh.get('123456789').characterId, 'kernel', 'a dev identity gets a blank profile, not the account');
     assert.equal(fresh.view('123456789').dev, undefined, 'internal flag stays internal');
+  });
+});
+
+describe('username filter', () => {
+  test('catches slurs through case, digit swaps, repeats and underscores', () => {
+    for (const n of ['FuUuCk', 'f_u_c_k', 'Sh1t_Head', 'bitch99', 'madarchod', 'chuuutiya', 'bsdk', 'big_ass', 'nigga', 'randi_x', 'tatti']) {
+      assert.equal(usernameProblem(n), 'offensive', n);
+    }
+  });
+
+  test('refuses names that pass for staff, the game or a bot', () => {
+    for (const n of ['admin', 'the_admin', 'Moderator1', 'FireTech', 'fire_tech', 'support_team', 'staff', 'mod', 'r00t', 'Bot_42', 'bot7', 'null', 'guest']) {
+      assert.equal(usernameProblem(n), 'reserved', n);
+    }
+  });
+
+  test('leaves real names and words that only contain a bad word alone', () => {
+    for (const n of ['samiksha', 'Kshitij_99', 'class_topper', 'badminton', 'therapist', 'Nigam_dev', 'Gandhi', 'uganda', 'station', 'crisis', 'Nazir', 'Suarez', 'Dickens', 'peacock', 'Assam', 'grandiose', 'Muthu', 'mc_stan', 'supportive', 'botanist', 'robot_x', 'Sexton', 'teamwork']) {
+      assert.equal(usernameProblem(n), null, n);
+    }
   });
 });

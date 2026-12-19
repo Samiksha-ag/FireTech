@@ -8,6 +8,8 @@ import { HANDLERS } from './handlers/index.js';
 import { userRoom, matchRoom } from './emitters.js';
 
 export const SOCKET_RATE_LIMIT = Object.freeze({ capacity: 20, refillPerSec: 8 });
+/** Open tabs per player. Each socket has its own event budget, so this also caps one player's total rate. */
+export const MAX_SOCKETS_PER_USER = 5;
 
 /**
  * @param {object} a
@@ -26,6 +28,8 @@ export function attachGateway({ io, authenticate, service, friends, parties, boa
     try {
       const identity = await authenticate(socket.handshake);
       if (!identity) return next(new Error('UNAUTHENTICATED'));
+      const open = await io.in(userRoom(identity.uid)).fetchSockets();
+      if (open.length >= MAX_SOCKETS_PER_USER) return next(new Error(ERR.TOO_MANY_TABS));
       socket.data.identity = Object.freeze({ uid: identity.uid, username: identity.username, dev: Boolean(identity.dev) });
       await service.loadPlayer(socket.data.identity); // the stored profile, before any event can need it
       next();

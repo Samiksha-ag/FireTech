@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PASSWORD_MAX, PASSWORD_MIN, USERNAME_RULE } from '@firetech/shared/constants';
+import { PASSWORD_MAX, PASSWORD_MIN, USERNAME_PROBLEM_MESSAGES, USERNAME_RULE, usernameProblem } from '@firetech/shared/constants';
 import { signIn, signUp } from '../../lib/session.js';
 import DevLogin from './DevLogin.jsx';
 
@@ -17,7 +17,7 @@ export default function AuthScreen({ onSignedIn, notice }) {
 
   const problems = {
     email: form.email && !EMAIL.test(form.email.trim()) ? 'Enter a valid email.' : null,
-    username: signup && form.username && !USERNAME_RULE.test(form.username) ? '3–20 letters, numbers or underscores.' : null,
+    username: !signup || !form.username ? null : !USERNAME_RULE.test(form.username) ? '3–20 letters, numbers or underscores.' : (USERNAME_PROBLEM_MESSAGES[usernameProblem(form.username)] ?? null),
     password: signup && form.password && form.password.length < PASSWORD_MIN ? `At least ${PASSWORD_MIN} characters.` : null,
   };
   const complete = form.email && form.password && (!signup || form.username);

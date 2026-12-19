@@ -112,6 +112,16 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 - **Battle HUD.** It shows players alive (updated in step with the staged reveal), the zone meter (this round's miss damage against `DAMAGE_CAP`), score and streak. A screen-edge flash marks a hit or a miss, a streak burst appears at ×2 and above, and an "Eliminated" overlay offers Spectate. The lineup stays up through the first countdown, because the lobby itself ends as soon as everyone has loaded.
 - **Generated questions (PRD Day 2).** 33 templates produce 120 questions per arena (40 per difficulty) for DSA, Development and AI. Every answer key is checked twice: the template computes the output itself, and the snippet is then run for real (`node`, `python -I`). Any disagreement fails the run and writes nothing. The same seed always gives the same files, so a diff shows exactly what changed. Execution happens only offline, at generation time. Ranked matches still never run code. Core CS was hand-written at first, as the PRD intends; it now also has generated questions (see the content target below).
 - **Auth design.** Sign-up is email + password (PRD), with scrypt hashing from Node's crypto (no native add-on to build on the Arm VM). The access token is a 15-minute HS256 JWT, kept only in client memory and sent in the socket handshake. The refresh token is 30 days, an httpOnly cookie scoped to `/api/v1/auth`, stored only as a SHA-256 hash, and rotated on every use. Replaying a used refresh token revokes that whole sign-in, except within 30 s, because two tabs reloading at once legitimately race. Auth routes refuse other origins and are rate-limited per IP (10, then 1 every 6 s). An unknown email and a wrong password take the same time and give the same error.
+- **Abuse limits.** Four layers, all in memory and all per process:
+  - Every auth route: 10 requests per IP, then 1 every 6 s.
+  - Sign-up: 20 accounts per IP, then 1 every 2 minutes. This is loose on purpose, because a whole college lab or hostel can share one IP.
+  - Wrong passwords: 10 per account (by email, from any IP), then 1 a minute, answered with `LOGIN_THROTTLED`. A correct sign-in clears the count, and unknown emails are counted the same way, so the limit doesn't reveal which emails exist.
+  - Sockets: 5 open tabs per player (`TOO_MANY_TABS`), each with its own budget of 20 events, then 8 a second.
+- **Username filter** (`usernameProblem` in `shared/constants/account.js`, used by the sign-up form and by the server, which answers `USERNAME_NOT_ALLOWED`):
+  - It refuses slurs and abuse in English and Hindi/Hinglish, plus names that pass for staff, the game or a bot (`admin_raj`, `FireTech_official`, `Bot_42`).
+  - Names are lower-cased, digit swaps are undone and repeated letters collapsed, so `Sh1t_Head` and `chuuutiya` are caught.
+  - Ambiguous words only count as a whole part of the name, so "Kshitij", "therapist", "Gandhi", "Nigam" and "class" are fine.
+  - It catches the obvious; a report button is the backstop. Existing accounts are not re-checked.
 - **Cookies need one site.** The refresh cookie is `SameSite=Lax`, so the client and API must be same-site in production, for example `play.example.com` and `api.example.com`. A `*.pages.dev` client calling an API on another domain would need `COOKIE_SAMESITE=none` and is blocked by browsers that refuse third-party cookies.
 - **Profiles are cached in memory, written through.** The match service reads profiles synchronously, so the socket handshake loads the player's stored profile into the cache first. A character choice is written straight away. Match rewards are written with the match document in one transaction (`matches` insert + `users` `$inc`). The insert is keyed by matchId, so a retried save never pays twice.
 - **Mongoose 8, not 9 (for now).** It was picked while the machine ran Node 20.11. Node is now 26, so Mongoose 9 is possible, but it is a major upgrade with its own breaking changes. Do it as its own change, with `npm run test:db`.
@@ -144,5 +154,6 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 1. Client polish: tuning from real play (sound levels, timings).
 2. Content: every arena has 1,000+ questions (500 / 300 / 200). DSA counts per language path, since every player picks one: Python 1,006 (502 / 302 / 202), and JavaScript, C++ and Java 1,000 each (500 / 300 / 200), each counting the language-free questions all paths share.
 3. Social next steps: block a player, a recent-players list, and team modes (squads) on top of parties.
-4. Accounts follow-ups: password reset (needs an email sender), profile/leaderboard REST endpoints, per-user saved Battle Notes.
-5. Not code: Oracle VM + overnight WebSocket check (PRD Day 1).
+4. Before a public launch: password reset (needs an email sender), a report-a-player button, privacy policy and terms pages, and a capacity check on the VM. Username filter and abuse limits are done.
+5. Accounts follow-ups: profile/leaderboard REST endpoints, per-user saved Battle Notes.
+6. Not code: Oracle VM + overnight WebSocket check (PRD Day 1).

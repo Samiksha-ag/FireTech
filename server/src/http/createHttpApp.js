@@ -13,6 +13,12 @@ export const REFRESH_COOKIE = 'ft_refresh';
 const COOKIE_PATH = '/api/v1/auth';
 /** 10 attempts, then one more every 6 s, per IP: enough for people, too slow for guessing. */
 export const AUTH_RATE_LIMIT = Object.freeze({ capacity: 10, refillPerSec: 1 / 6 });
+/**
+ * New accounts per IP: 20 at once, then one every 2 minutes. Loose on purpose,
+ * because a whole college lab or hostel can share one IP; tight enough that a
+ * script can't fill the database with throwaway accounts.
+ */
+export const REGISTER_RATE_LIMIT = Object.freeze({ capacity: 20, refillPerSec: 1 / 120 });
 const MAX_TRACKED_IPS = 10_000;
 
 const fail = (res, status, code, fields) =>
@@ -55,6 +61,7 @@ export function createHttpApp({ auth, corsOrigins, cookie, clock, log, health, t
 
   if (auth) {
     const buckets = new Map();
+    const registerBuckets = new Map();
     const router = express.Router();
 
     router.use((req, res, next) => {
@@ -91,7 +98,15 @@ export function createHttpApp({ auth, corsOrigins, cookie, clock, log, health, t
       }
     };
 
-    router.post('/register', handle(async (req, res) => res.status(201).json(setSession(res, await auth.register(req.body)))));
+    const registerLimit = (req, res, next) => {
+      if (registerBuckets.size > MAX_TRACKED_IPS) registerBuckets.clear();
+      const now = clock.now();
+      if (!registerBuckets.has(req.ip)) registerBuckets.set(req.ip, createTokenBucket(REGISTER_RATE_LIMIT, now));
+      if (!registerBuckets.get(req.ip).take(now)) return fail(res, 429, ERR.RATE_LIMITED);
+      next();
+    };
+
+    router.post('/register', registerLimit, handle(async (req, res) => res.status(201).json(setSession(res, await auth.register(req.body)))));
     router.post('/login', handle(async (req, res) => res.json(setSession(res, await auth.login(req.body)))));
     router.post('/refresh', handle(async (req, res) => res.json(setSession(res, await auth.refresh(readCookie(req.headers.cookie, REFRESH_COOKIE))))));
     router.post('/logout', handle(async (req, res) => {

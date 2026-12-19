@@ -142,6 +142,55 @@ describe('REST auth + socket handshake', () => {
     assert.equal((await t.call('/api/v1/auth/login', { body: { email: 'x@y.co', password: 'whatever1' } })).status, 401, 'refilled');
   });
 
+  test('a reserved or offensive username is a 400 naming the field', async () => {
+    const t = await start();
+    const res = await t.call('/api/v1/auth/register', { body: { ...ana, username: 'FireTech_admin' } });
+    assert.equal(res.status, 400);
+    assert.equal(res.body.error.code, 'USERNAME_NOT_ALLOWED');
+    assert.deepEqual(res.body.error.fields, ['username']);
+  });
+
+  test('sign-ups are rate-limited per IP on top of the auth limit', async () => {
+    const t = await start();
+    const statuses = [];
+    for (let i = 0; i < 24; i++) {
+      t.setCookie(null);
+      const res = await t.call('/api/v1/auth/register', { body: { email: `p${i}@example.com`, username: `player_${i}`, password: 'correct horse' } });
+      statuses.push(res.body?.error?.code ?? res.status);
+      t.clock.advance(6_000); // keeps the general auth bucket topped up
+    }
+    assert.deepEqual(statuses.slice(0, 20), Array(20).fill(201), 'twenty accounts at once');
+    assert.deepEqual(statuses.slice(-2), ['RATE_LIMITED', 'RATE_LIMITED'], 'then throttled');
+    t.clock.advance(120_000);
+    assert.equal((await t.call('/api/v1/auth/register', { body: { email: 'late@example.com', username: 'late_one', password: 'correct horse' } })).status, 201, 'refilled');
+  });
+
+  test('one player can hold at most five sockets', async () => {
+    const t = await start();
+    const { body } = await t.call('/api/v1/auth/register', { body: ana });
+    const open = [];
+    for (let i = 0; i < 5; i++) {
+      const s = t.socket(body.accessToken);
+      await new Promise((resolve, reject) => {
+        s.once('connect', resolve);
+        s.once('connect_error', reject);
+      });
+      open.push(s);
+    }
+    const sixth = t.socket(body.accessToken);
+    const err = await new Promise((resolve) => sixth.once('connect_error', resolve));
+    assert.equal(err.message, 'TOO_MANY_TABS');
+    sixth.disconnect();
+    open.pop().disconnect();
+    await new Promise((r) => setTimeout(r, 50));
+    const again = t.socket(body.accessToken);
+    await new Promise((resolve, reject) => {
+      again.once('connect', resolve);
+      again.once('connect_error', reject);
+    });
+    for (const s of [...open, again]) s.disconnect();
+  });
+
   test('CORS preflight from the client origin; health and 404 stay JSON', async () => {
     const t = await start();
     const pre = await t.call('/api/v1/auth/login', { method: 'OPTIONS' });

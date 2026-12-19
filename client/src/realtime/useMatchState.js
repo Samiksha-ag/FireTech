@@ -1,7 +1,7 @@
 // Owns the socket for the session and turns server events into reducer
 // actions. Components get `state` and a small set of actions — never the socket.
 import { useEffect, useMemo, useReducer, useRef } from 'react';
-import { CLIENT_EVENTS as C, SERVER_EVENTS as S } from '@firetech/shared/events';
+import { CLIENT_EVENTS as C, ERROR_CODES as ERR, ERROR_MESSAGES, SERVER_EVENTS as S } from '@firetech/shared/events';
 import { createSocket } from './socket.js';
 import { matchReducer, initialState } from './matchReducer.js';
 import { storedMatch } from '../lib/identity.js';
@@ -29,7 +29,8 @@ export function useMatchState(identity, { onAuthLost } = {}) {
     socket.on('connect_error', (err) => {
       // A refused handshake means the session is gone (or dev auth is off): back to sign-in.
       if (err.message === 'UNAUTHENTICATED') return authLostRef.current?.();
-      dispatch({ type: 'conn:failed', payload: { message: `Cannot reach the server (${err.message}).` } });
+      const message = err.message === ERR.TOO_MANY_TABS ? ERROR_MESSAGES.TOO_MANY_TABS : `Cannot reach the server (${err.message}).`;
+      dispatch({ type: 'conn:failed', payload: { message } });
     });
 
     for (const type of Object.values(S)) {
