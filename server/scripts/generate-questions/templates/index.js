@@ -13,10 +13,11 @@ import { dsaShared, DSA_SHARED_QUOTA } from './dsaShared.js';
 import { pythonDsa2, PY_DSA2_QUOTA } from './pythonDsa2.js';
 import { jsDsa2, JS_DSA2_QUOTA } from './jsDsa2.js';
 import { cppDsa2, CPP_DSA2_QUOTA } from './cppDsa2.js';
+import { javaDsa2, JAVA_DSA2_QUOTA } from './javaDsa2.js';
 
 // Order matters: the generator draws from one seeded stream, group by group, so
 // new sets go at the end and earlier questions stay byte-identical.
-export const TEMPLATES = Object.freeze([...pythonDsa, ...jsDev, ...pythonAi, ...jsDsa, ...cppDsa, ...javaDsa, ...coreCs, ...jsDev2, ...jsDev3, ...pythonAi2, ...pythonAi3, ...dsaShared, ...pythonDsa2, ...jsDsa2, ...cppDsa2]);
+export const TEMPLATES = Object.freeze([...pythonDsa, ...jsDev, ...pythonAi, ...jsDsa, ...cppDsa, ...javaDsa, ...coreCs, ...jsDev2, ...jsDev3, ...pythonAi2, ...pythonAi3, ...dsaShared, ...pythonDsa2, ...jsDsa2, ...cppDsa2, ...javaDsa2]);
 
 /** Questions per difficulty for a group (`arena/language`, plus `#set` for a later set); groups not listed use --per. */
 export const QUOTAS = Object.freeze({
@@ -31,4 +32,5 @@ export const QUOTAS = Object.freeze({
   'dsa/python#b2': PY_DSA2_QUOTA,
   'dsa/javascript#b2': JS_DSA2_QUOTA,
   'dsa/cpp#b2': CPP_DSA2_QUOTA,
+  'dsa/java#b2': JAVA_DSA2_QUOTA,
 });

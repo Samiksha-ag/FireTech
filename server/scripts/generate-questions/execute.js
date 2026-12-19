@@ -66,7 +66,7 @@ async function runJava(code) {
   await mkdir(dir);
   const src = path.join(dir, 'Main.java');
   await writeFile(src, javaProgram(code));
-  return run(JAVA, [src]); // source-file mode: compiles in memory and runs (JDK 11+)
+  return run(JAVA, [src]); // source-file mode: compiles in memory and runs (JDK 16+: set 2 uses records)
 }
 
 export async function cleanupRunners() {
