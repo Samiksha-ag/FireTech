@@ -10,7 +10,8 @@ import { MatchService } from './services/matchService.js';
 import { FriendService } from './services/friendService.js';
 import { PartyService } from './services/partyService.js';
 import { LeaderboardService } from './services/leaderboardService.js';
-import { MemoryFriendRepo } from './repos/memory.js';
+import { MemoryFriendRepo, MemoryReportRepo } from './repos/memory.js';
+import { ReportService } from './services/reportService.js';
 
 /** Oversized payloads are dropped at the transport, before any handler runs. */
 const MAX_PAYLOAD_BYTES = 4096;
@@ -23,6 +24,7 @@ export function createApp({
   profiles,
   persistence,
   friendRepo = new MemoryFriendRepo(),
+  reportRepo = new MemoryReportRepo(),
   authenticate,
   auth = null, // AuthService: enables /api/v1/auth
   cookie = { secure: false, sameSite: 'lax' },
@@ -65,7 +67,8 @@ export function createApp({
   });
   const parties = new PartyService({ out, clock, profiles, friends, matches: service, log });
   const boards = new LeaderboardService({ profiles, out, clock });
-  attachGateway({ io, authenticate, service, friends, parties, boards, out, clock, log });
+  const reports = new ReportService({ repo: reportRepo, profiles, out, clock });
+  attachGateway({ io, authenticate, service, friends, parties, boards, reports, out, clock, log });
 
   /** Starts the engine tick and the matchmaking tick. Returns a stop function. */
   function startLoops() {
@@ -92,5 +95,5 @@ export function createApp({
     await service.flush();
   }
 
-  return { httpServer, io, service, friends, parties, startLoops, listen, close };
+  return { httpServer, io, service, friends, parties, reports, startLoops, listen, close };
 }

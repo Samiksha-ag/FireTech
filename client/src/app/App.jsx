@@ -107,6 +107,8 @@ function Game({ identity, onSignOut, onAuthLost }) {
           notes={state.notes}
           friends={state.friends}
           friendActions={actions}
+          reported={state.reported}
+          matchId={state.match?.matchId}
           onHome={actions.goHome}
           onPlayAgain={() => {
             actions.goHome();
@@ -119,7 +121,7 @@ function Game({ identity, onSignOut, onAuthLost }) {
       {/* Friends live beside the lobby and the results, never over a round in play. */}
       {screen !== 'match' && <FriendsDock me={state.me} friends={state.friends} search={state.friendSearch} party={state.party} actions={actions} />}
       {screen !== 'match' && <PartyInvite invites={state.partyInvites} onRespond={actions.respondParty} />}
-      {screen !== 'match' && <ProfileModal view={state.profileView} me={state.me} friends={state.friends} actions={actions} />}
+      {screen !== 'match' && <ProfileModal view={state.profileView} me={state.me} friends={state.friends} reported={state.reported} actions={actions} />}
       <Toast toast={state.toast} onClear={actions.clearToast} />
     </>
   );

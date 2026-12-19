@@ -122,6 +122,10 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
   - Names are lower-cased, digit swaps are undone and repeated letters collapsed, so `Sh1t_Head` and `chuuutiya` are caught.
   - Ambiguous words only count as a whole part of the name, so "Kshitij", "therapist", "Gandhi", "Nigam" and "class" are fine.
   - It catches the obvious; a report button is the backstop. Existing accounts are not re-checked.
+- **Reports.** "Report" sits next to every human player on the result screen and in a player's profile. The reasons are an offensive name, cheating, or something else; there is no chat, so those are what can go wrong.
+  - Stored in the `reports` collection, one document per reporter, player and reason, so repeating a report changes nothing. The name is saved as the reporter saw it, plus the match id when the report came from a result screen.
+  - Each player can file 10 reports, then 10 a day (`player:report` → `report:received`). Bots, yourself and unknown UIDs are refused.
+  - Nothing happens to the reported player automatically. A moderator runs `npm run reports` (or `npm run reports -- 100`), which reads `MONGODB_URI` like the server and lists players by how many different people reported them.
 - **Cookies need one site.** The refresh cookie is `SameSite=Lax`, so the client and API must be same-site in production, for example `play.example.com` and `api.example.com`. A `*.pages.dev` client calling an API on another domain would need `COOKIE_SAMESITE=none` and is blocked by browsers that refuse third-party cookies.
 - **Profiles are cached in memory, written through.** The match service reads profiles synchronously, so the socket handshake loads the player's stored profile into the cache first. A character choice is written straight away. Match rewards are written with the match document in one transaction (`matches` insert + `users` `$inc`). The insert is keyed by matchId, so a retried save never pays twice.
 - **Mongoose 8, not 9 (for now).** It was picked while the machine ran Node 20.11. Node is now 26, so Mongoose 9 is possible, but it is a major upgrade with its own breaking changes. Do it as its own change, with `npm run test:db`.
@@ -154,6 +158,6 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 1. Client polish: tuning from real play (sound levels, timings).
 2. Content: every arena has 1,000+ questions (500 / 300 / 200). DSA counts per language path, since every player picks one: Python 1,006 (502 / 302 / 202), and JavaScript, C++ and Java 1,000 each (500 / 300 / 200), each counting the language-free questions all paths share.
 3. Social next steps: block a player, a recent-players list, and team modes (squads) on top of parties.
-4. Before a public launch: password reset (needs an email sender), a report-a-player button, privacy policy and terms pages, and a capacity check on the VM. Username filter and abuse limits are done.
+4. Before a public launch: password reset (needs an email sender), privacy policy and terms pages, and a capacity check on the VM. Username filter, abuse limits and reports are done. Later: acting on reports (renaming a player, suspending an account).
 5. Accounts follow-ups: profile/leaderboard REST endpoints, per-user saved Battle Notes.
 6. Not code: Oracle VM + overnight WebSocket check (PRD Day 1).

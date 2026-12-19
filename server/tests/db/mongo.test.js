@@ -222,3 +222,24 @@ describe('leaderboards', () => {
     assert.equal(await db.users.countAbove('rank', 1260), rank.filter((p) => p.rating > 1260).length);
   });
 });
+
+describe('reports', () => {
+  test('one report per reporter, player and reason; the summary ranks by distinct reporters', async () => {
+    const at = (m) => new Date(Date.UTC(2026, 11, 19, 12, m));
+    const r = (reporter, target, reason, m, extra = {}) => ({ reporter, target, targetUsername: `name_${target}`, reason, matchId: null, at: at(m), ...extra });
+    assert.equal(await db.reports.add(r('1', '9', 'cheating', 1, { matchId: 'm-7' })), true);
+    assert.equal(await db.reports.add(r('1', '9', 'cheating', 2)), false, 'a repeat is ignored');
+    assert.equal(await db.reports.add(r('2', '9', 'offensive-name', 3, { targetUsername: 'renamed' })), true);
+    assert.equal(await db.reports.add(r('3', '8', 'other', 4)), true);
+    const [top, next] = await db.reports.summary(10);
+    assert.deepEqual({ ...top, lastAt: top.lastAt.toISOString() }, {
+      target: '9',
+      username: 'renamed',
+      reporters: 2,
+      reasons: { cheating: 1, 'offensive-name': 1 },
+      matchIds: ['m-7'],
+      lastAt: at(3).toISOString(),
+    });
+    assert.equal(next.target, '8');
+  });
+});

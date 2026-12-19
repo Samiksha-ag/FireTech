@@ -121,6 +121,9 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       closeProfile() {
         dispatch({ type: 'local:closeProfile' });
       },
+      reportPlayer(uid, reason, matchId) {
+        emit(C.PLAYER_REPORT, { uid, reason, ...(matchId ? { matchId } : {}) });
+      },
     };
   }, []);
 

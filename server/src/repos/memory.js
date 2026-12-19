@@ -16,6 +16,11 @@
 //   accept(uid, from, now): Promise<boolean>             // false: no pending request from → uid
 //   remove(uid, other): Promise<boolean>                 // unfriend, decline or cancel
 // }
+// interface ReportRepo {                                 // one report per reporter, player and reason
+//   add({ reporter, target, targetUsername, reason, matchId, at }): Promise<boolean>  // false: already reported
+//   summary(limit): Promise<ReportSummary[]>             // most distinct reporters first
+// }
+// ReportSummary = { target, username, reporters, reasons: { [reason]: count }, matchIds, lastAt }
 // interface RefreshTokenRepo {
 //   insert({ hash, uid, username, family, expiresAt }): Promise<void>
 //   markUsed(hash, now): Promise<{ status: 'fresh' | 'reused' | 'missing', token? }>
@@ -138,6 +143,40 @@ export class MemoryFriendRepo {
 
   async remove(uid, other) {
     return this.#links.delete(pairKey(uid, other));
+  }
+}
+
+export const reportKey = ({ reporter, target, reason }) => `${reporter}:${target}:${reason}`;
+
+/** Groups reports by reported player, most distinct reporters first. Shared by both repos. */
+export function summarizeReports(reports, limit) {
+  const byTarget = new Map();
+  for (const r of reports) {
+    const s = byTarget.get(r.target) ?? { target: r.target, username: r.targetUsername, reporterSet: new Set(), reasons: {}, matchIds: new Set(), lastAt: r.at };
+    s.reporterSet.add(r.reporter);
+    s.reasons[r.reason] = (s.reasons[r.reason] ?? 0) + 1;
+    if (r.matchId) s.matchIds.add(r.matchId);
+    if (r.at >= s.lastAt) Object.assign(s, { lastAt: r.at, username: r.targetUsername });
+    byTarget.set(r.target, s);
+  }
+  return [...byTarget.values()]
+    .map(({ reporterSet, matchIds, ...s }) => ({ ...s, reporters: reporterSet.size, matchIds: [...matchIds] }))
+    .sort((a, b) => b.reporters - a.reporters || b.lastAt - a.lastAt)
+    .slice(0, limit);
+}
+
+export class MemoryReportRepo {
+  #reports = new Map();
+
+  async add(report) {
+    const key = reportKey(report);
+    if (this.#reports.has(key)) return false;
+    this.#reports.set(key, structuredClone(report));
+    return true;
+  }
+
+  async summary(limit = 50) {
+    return summarizeReports([...this.#reports.values()], limit);
   }
 }
 

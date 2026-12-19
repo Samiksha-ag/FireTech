@@ -85,6 +85,21 @@ const friendshipSchema = new Schema(
 );
 friendshipSchema.index({ users: 1 }); // a player's whole list in one query
 
+// One document per reporter, player and reason, so repeating a report changes nothing.
+const reportSchema = new Schema(
+  {
+    _id: { type: String }, // "<reporter>:<target>:<reason>"
+    reporter: { type: String, required: true },
+    target: { type: String, required: true },
+    targetUsername: { type: String, required: true }, // as the reporter saw it
+    reason: { type: String, required: true },
+    matchId: { type: String, default: null },
+    at: { type: Date, required: true },
+  },
+  { versionKey: false },
+);
+reportSchema.index({ target: 1, at: -1 });
+
 /** Models bound to one connection, so tests can run several databases side by side. */
 export function bindModels(conn) {
   return {
@@ -93,5 +108,6 @@ export function bindModels(conn) {
     MatchSnapshot: conn.model('MatchSnapshot', snapshotSchema, 'matchSnapshots'),
     Match: conn.model('Match', matchSchema, 'matches'),
     Friendship: conn.model('Friendship', friendshipSchema, 'friendships'),
+    Report: conn.model('Report', reportSchema, 'reports'),
   };
 }

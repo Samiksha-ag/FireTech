@@ -11,7 +11,8 @@
     "generate": "node scripts/generate-questions/index.js",
     "test": "node --test tests/unit tests/integration",
     "test:db": "node --test tests/db",
-    "concepts": "node scripts/build-concepts.js"
+    "concepts": "node scripts/build-concepts.js",
+    "reports": "node scripts/reports.js"
   },
   "dependencies": {
     "@firetech/shared": "*",

@@ -4,10 +4,11 @@ import { characterById, rankFor } from '@firetech/shared/constants';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 import { RelationButton } from '../friends/FriendsPanel.jsx';
+import ReportButton from '../../components/ReportButton.jsx';
 import { relationIn } from '../../realtime/matchReducer.js';
 
 /** Another player's public profile, from the leaderboard or the friends list. */
-export default function ProfileModal({ view, me, friends, actions }) {
+export default function ProfileModal({ view, me, friends, reported = [], actions }) {
   useEffect(() => {
     if (!view) return undefined;
     const onKey = (e) => e.key === 'Escape' && actions.closeProfile();
@@ -73,7 +74,8 @@ export default function ProfileModal({ view, me, friends, actions }) {
                     </div>
                   ))}
                 </dl>
-                <div className="mt-4 flex justify-end">
+                <div className="mt-4 flex items-center justify-between gap-2">
+                  {p.uid !== me.uid ? <ReportButton player={p} reported={reported.includes(p.uid)} onReport={(reason) => actions.reportPlayer(p.uid, reason)} /> : <span />}
                   <RelationButton player={{ ...p, relation: relationIn(friends, p.uid, me.uid) }} actions={actions} />
                 </div>
               </div>

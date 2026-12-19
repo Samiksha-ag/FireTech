@@ -2,7 +2,7 @@
 // services/persistence.js, backed by Mongoose.
 import mongoose from 'mongoose';
 import { bindModels } from './models.js';
-import { DuplicateKeyError, PROFILE_FIELDS, pairKey, friendView, BOARD_FIELD } from '../memory.js';
+import { DuplicateKeyError, PROFILE_FIELDS, pairKey, friendView, BOARD_FIELD, reportKey, summarizeReports } from '../memory.js';
 
 const PROFILE_PROJECTION = ['uid', 'username', ...PROFILE_FIELDS].join(' ');
 
@@ -25,6 +25,7 @@ export async function connectMongo(uri, { log } = {}) {
     users: new MongoUserRepo(models),
     refreshTokens: new MongoRefreshTokenRepo(models),
     friends: new MongoFriendRepo(models),
+    reports: new MongoReportRepo(models),
     persistence: new MongoPersistence(conn, models),
     close: () => conn.close(),
   };
@@ -84,6 +85,28 @@ export class MongoUserRepo {
     const field = BOARD_FIELD[board];
     const filter = board === 'rank' ? { rankedMatches: { $gt: 0 } } : {};
     return this.User.countDocuments({ ...filter, [field]: { $gt: value } });
+  }
+}
+
+export class MongoReportRepo {
+  constructor({ Report }) {
+    this.Report = Report;
+  }
+
+  async add(report) {
+    try {
+      await this.Report.create({ _id: reportKey(report), ...report, matchId: report.matchId ?? null });
+      return true;
+    } catch (err) {
+      if (err?.code === 11000) return false;
+      throw err;
+    }
+  }
+
+  /** Reads the most recent reports and groups them in process: a moderator tool, not a hot path. */
+  async summary(limit = 50) {
+    const recent = await this.Report.find({}, '-_id').sort({ at: -1 }).limit(5000).lean();
+    return summarizeReports(recent, limit);
   }
 }
 

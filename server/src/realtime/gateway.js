@@ -19,11 +19,12 @@ export const MAX_SOCKETS_PER_USER = 5;
  * @param {import('../services/friendService.js').FriendService} a.friends
  * @param {import('../services/partyService.js').PartyService} a.parties
  * @param {import('../services/leaderboardService.js').LeaderboardService} a.boards
+ * @param {import('../services/reportService.js').ReportService} a.reports
  * @param {ReturnType<import('./emitters.js').createEmitters>} a.out
  * @param {{ now(): number }} a.clock
  * @param {object} a.log
  */
-export function attachGateway({ io, authenticate, service, friends, parties, boards, out, clock, log, rateLimit = SOCKET_RATE_LIMIT }) {
+export function attachGateway({ io, authenticate, service, friends, parties, boards, reports, out, clock, log, rateLimit = SOCKET_RATE_LIMIT }) {
   io.use(async (socket, next) => {
     try {
       const identity = await authenticate(socket.handshake);
@@ -59,7 +60,7 @@ export function attachGateway({ io, authenticate, service, friends, parties, boa
           out.socketError(socket, ERR.INTERNAL);
         };
         try {
-          const code = handler({ uid, data: parsed.data, service, friends, parties, boards });
+          const code = handler({ uid, data: parsed.data, service, friends, parties, boards, reports });
           // Match handlers answer at once; friend handlers wait on storage.
           if (code instanceof Promise) code.then((c) => c && out.socketError(socket, c), failed);
           else if (code) out.socketError(socket, code);

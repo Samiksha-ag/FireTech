@@ -2,7 +2,7 @@
 // Strict objects: unknown keys are rejected, never silently passed through.
 import { z } from 'zod';
 import { CLIENT_EVENTS as C } from '../events.js';
-import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS } from '../constants/index.js';
+import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, REPORT_REASONS } from '../constants/index.js';
 
 const id = z.string().min(1).max(64);
 const gameUid = z.string().regex(/^\d{9}$/); // players only: bots have no UID
@@ -40,6 +40,7 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.PARTY_LEAVE]: z.object({}).strict(),
   [C.LEADERBOARD_GET]: z.object({ board: z.enum(LEADERBOARDS) }).strict(),
   [C.PROFILE_GET]: z.object({ uid: gameUid }).strict(),
+  [C.PLAYER_REPORT]: z.object({ uid: gameUid, reason: z.enum(REPORT_REASONS), matchId: id.optional() }).strict(),
 });
 
 /** @returns {{ ok: true, data: object } | { ok: false }} */

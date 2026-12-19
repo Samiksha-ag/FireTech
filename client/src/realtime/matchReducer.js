@@ -39,6 +39,7 @@ export function initialState(me) {
     partyInvites: [], // party:invited, newest last — { partyId, from, size, expiresAt (local) }
     leaderboards: {}, // board → { entries, you }
     profileView: null, // { uid, pending } while loading, then { uid, player | null }
+    reported: [], // uids you reported this session, so the button shows "Reported"
   };
 }
 
@@ -117,6 +118,13 @@ export function matchReducer(state, action) {
       return { ...state, profileView: { uid: payload.uid, pending: true } };
     case 'local:closeProfile':
       return { ...state, profileView: null };
+    case S.REPORT_RECEIVED:
+      return {
+        ...state,
+        reported: state.reported.includes(payload.uid) ? state.reported : [...state.reported, payload.uid],
+        toast: { kind: 'info', message: 'Thanks. A moderator will take a look.', at: receivedAt },
+      };
+
     case S.PROFILE_VIEW:
       if (state.profileView?.uid !== payload.uid) return state;
       return { ...state, profileView: { uid: payload.uid, player: payload.player } };

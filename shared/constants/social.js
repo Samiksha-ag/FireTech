@@ -24,3 +24,9 @@ export const LEADERBOARDS = Object.freeze(['level', 'rank']);
 export const MAX_PARTY_SIZE = 4;
 /** An unanswered party invite lapses after this long. */
 export const PARTY_INVITE_TTL_MS = 60_000;
+
+/** Why a player can be reported. There is no chat, so a name or the way they play is what can be wrong. */
+export const REPORT_REASONS = Object.freeze(['offensive-name', 'cheating', 'other']);
+export const REPORT_REASON_LABELS = Object.freeze({ 'offensive-name': 'Offensive name', cheating: 'Cheating', other: 'Something else' });
+/** Reports a player can file: 10 at once, then 10 a day, so the queue stays readable. */
+export const REPORT_LIMIT = Object.freeze({ capacity: 10, refillPerSec: 10 / 86_400 });

@@ -18,6 +18,7 @@ export const CLIENT_EVENTS = Object.freeze({
   FRIEND_REQUEST: 'friend:request', // send a request (accepts theirs if they already sent one)
   FRIEND_RESPOND: 'friend:respond', // accept or decline a request you received
   FRIEND_REMOVE: 'friend:remove', // unfriend, or cancel a request you sent
+  PLAYER_REPORT: 'player:report', // flag a player for a moderator (name, cheating, other)
 });
 
 /** Events the server sends to clients. */
@@ -44,6 +45,7 @@ export const SERVER_EVENTS = Object.freeze({
   QUEUE_CANCELLED: 'queue:cancelled', // a party member cancelled the search (or the party changed)
   LEADERBOARD: 'leaderboard', // { board, entries, you }
   PROFILE_VIEW: 'profile:view', // { uid, player | null }
+  REPORT_RECEIVED: 'report:received', // { uid }: your report was stored
   ERROR: 'error',
 });
 
@@ -87,6 +89,7 @@ export const ERROR_CODES = Object.freeze({
   PARTY_LEADER_ONLY: 'PARTY_LEADER_ONLY',
   INVITE_EXPIRED: 'INVITE_EXPIRED',
   NOT_IN_PARTY: 'NOT_IN_PARTY',
+  REPORT_SELF: 'REPORT_SELF',
   INTERNAL: 'INTERNAL',
   // REST auth
   INVALID_INPUT: 'INVALID_INPUT',
@@ -133,6 +136,7 @@ export const ERROR_MESSAGES = Object.freeze({
   PARTY_LEADER_ONLY: 'Only the party leader can do that.',
   INVITE_EXPIRED: 'That invite has expired.',
   NOT_IN_PARTY: 'You are not in a party.',
+  REPORT_SELF: 'You cannot report yourself.',
   INTERNAL: 'Something went wrong on our side.',
   INVALID_INPUT: 'Please check the highlighted fields.',
   EMAIL_TAKEN: 'An account with that email already exists.',

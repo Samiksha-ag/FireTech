@@ -5,9 +5,10 @@ import RankBadge from '../../components/RankBadge.jsx';
 import { Bar } from '../home/ProfileCard.jsx';
 import BattleNotes from './BattleNotes.jsx';
 import { RelationButton } from '../friends/FriendsPanel.jsx';
+import ReportButton from '../../components/ReportButton.jsx';
 import { relationIn } from '../../realtime/matchReducer.js';
 
-export default function ResultScreen({ me, end, characterId, profile, profileAtStart, arena, notes = [], friends = null, friendActions = null, onPlayAgain, onHome }) {
+export default function ResultScreen({ me, end, characterId, profile, profileAtStart, arena, notes = [], friends = null, friendActions = null, reported = [], matchId = null, onPlayAgain, onHome }) {
   const reduce = useReducedMotion();
 
   if (end.void) {
@@ -148,6 +149,9 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
             {/* Met someone good? Add them straight from the standings. Bots have no profile to add. */}
             {friends && friendActions && !p.isBot && p.uid !== me.uid && (
               <RelationButton player={{ uid: p.uid, username: p.username, relation: relationIn(friends, p.uid, me.uid) }} actions={friendActions} compact />
+            )}
+            {friendActions && !p.isBot && p.uid !== me.uid && (
+              <ReportButton player={p} reported={reported.includes(p.uid)} onReport={(reason) => friendActions.reportPlayer(p.uid, reason, matchId)} compact />
             )}
           </motion.li>
         ))}
