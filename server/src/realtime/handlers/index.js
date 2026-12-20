@@ -8,7 +8,7 @@ import matchReady from './matchReady.js';
 import answerSubmit from './answerSubmit.js';
 import matchRejoin from './matchRejoin.js';
 import matchLeave from './matchLeave.js';
-import { friendSearch, friendRequest, friendRespond, friendRemove } from './friends.js';
+import { friendSearch, friendRequest, friendRespond, friendRemove, recentGet } from './friends.js';
 import { partyInvite, partyRespond, partyLeave } from './party.js';
 import { leaderboardGet, profileGet } from './leaderboard.js';
 import { playerReport } from './report.js';
@@ -26,6 +26,7 @@ export const HANDLERS = Object.freeze({
   [C.FRIEND_REQUEST]: friendRequest,
   [C.FRIEND_RESPOND]: friendRespond,
   [C.FRIEND_REMOVE]: friendRemove,
+  [C.RECENT_GET]: recentGet,
   [C.PARTY_INVITE]: partyInvite,
   [C.PARTY_RESPOND]: partyRespond,
   [C.PARTY_LEAVE]: partyLeave,

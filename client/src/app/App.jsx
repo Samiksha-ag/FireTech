@@ -119,7 +119,7 @@ function Game({ identity, onSignOut, onAuthLost }) {
         />
       )}
       {/* Friends live beside the lobby and the results, never over a round in play. */}
-      {screen !== 'match' && <FriendsDock me={state.me} friends={state.friends} blocked={state.blocked} search={state.friendSearch} party={state.party} actions={actions} />}
+      {screen !== 'match' && <FriendsDock me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={actions} />}
       {screen !== 'match' && <PartyInvite invites={state.partyInvites} onRespond={actions.respondParty} />}
       {screen !== 'match' && <ProfileModal view={state.profileView} me={state.me} friends={state.friends} blocked={state.blocked} reported={state.reported} actions={actions} />}
       <Toast toast={state.toast} onClear={actions.clearToast} />

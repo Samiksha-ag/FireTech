@@ -6,7 +6,7 @@
 // online player in memory, so a status change costs no database query: it is
 // sent to each friend's user room (an empty room for an offline friend is a no-op).
 import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
-import { MAX_FRIENDS, MAX_PENDING_REQUESTS, PRESENCE, FRIEND_SEARCH_LIMIT } from '@firetech/shared/constants';
+import { MAX_FRIENDS, MAX_PENDING_REQUESTS, PRESENCE, FRIEND_SEARCH_LIMIT, RECENT_MATCHES, RECENT_PLAYERS, RECENT_LIMIT } from '@firetech/shared/constants';
 import { createTokenBucket } from '../lib/rateLimit.js';
 
 export class FriendService {
@@ -16,6 +16,8 @@ export class FriendService {
   #friendsOf = new Map();
   /** uid → token bucket for UID search */
   #searchBuckets = new Map();
+  /** uid → token bucket for the recent-players list */
+  #recentBuckets = new Map();
 
   /**
    * @param {object} a
@@ -25,9 +27,10 @@ export class FriendService {
    * @param {{ now(): number }} a.clock
    * @param {(uid: string) => boolean} a.inMatch
    * @param {object} a.log
+   * @param {{ recentOpponents?(uid: string, matches: number): Promise<object[]> }} [a.persistence]  match history, for recent players
    */
-  constructor({ repo, profiles, out, clock, inMatch, log }) {
-    Object.assign(this, { repo, profiles, out, clock, inMatch, log });
+  constructor({ repo, profiles, out, clock, inMatch, log, persistence = null }) {
+    Object.assign(this, { repo, profiles, out, clock, inMatch, log, persistence });
   }
 
   presenceOf(uid) {
@@ -61,6 +64,7 @@ export class FriendService {
     this.presenceChanged(uid);
     this.#friendsOf.delete(uid);
     this.#searchBuckets.delete(uid);
+    this.#recentBuckets.delete(uid);
   }
 
   /** Tells the player's friends where they are now. Called on connect, disconnect, match start and end. */
@@ -85,6 +89,30 @@ export class FriendService {
     else if (card && (await this.profiles.hasBlocked(uid, target))) relation = 'blocked';
     else if (card) relation = (await this.repo.list(uid)).find((l) => l.uid === target)?.status ?? 'none';
     this.out.toUser(uid, S.FRIEND_SEARCH_RESULT, { uid: target, player: card && { ...card, relation } });
+    return null;
+  }
+
+  /** The humans from your last few matches, newest first, each with how you relate to them now. */
+  async recent(uid) {
+    const now = this.clock.now();
+    if (!this.#recentBuckets.has(uid)) this.#recentBuckets.set(uid, createTokenBucket(RECENT_LIMIT, now));
+    if (!this.#recentBuckets.get(uid).take(now)) return ERR.RATE_LIMITED;
+
+    const met = this.persistence?.recentOpponents ? (await this.persistence.recentOpponents(uid, RECENT_MATCHES)).slice(0, RECENT_PLAYERS) : [];
+    const [cards, links, blocked] = await Promise.all([
+      this.profiles.cards(met.map((m) => m.uid)),
+      this.repo.list(uid),
+      this.profiles.blockedBy(uid),
+    ]);
+    const status = new Map(links.map((l) => [l.uid, l.status]));
+    const players = [];
+    for (const m of met) {
+      const card = cards.get(m.uid);
+      if (!card) continue; // a deleted account
+      const relation = blocked.includes(m.uid) ? 'blocked' : (status.get(m.uid) ?? 'none');
+      players.push({ ...card, relation, lastPlayedAt: m.lastPlayedAt, arena: m.arena });
+    }
+    this.out.toUser(uid, S.RECENT_PLAYERS, { players });
     return null;
   }
 

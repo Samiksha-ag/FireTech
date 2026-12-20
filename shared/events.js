@@ -21,6 +21,7 @@ export const CLIENT_EVENTS = Object.freeze({
   PLAYER_REPORT: 'player:report', // flag a player for a moderator (name, cheating, other)
   PLAYER_BLOCK: 'player:block', // they can't add you, and you never share a match
   PLAYER_UNBLOCK: 'player:unblock',
+  RECENT_GET: 'recent:get', // the players you met in your last few matches
 });
 
 /** Events the server sends to clients. */
@@ -49,6 +50,7 @@ export const SERVER_EVENTS = Object.freeze({
   PROFILE_VIEW: 'profile:view', // { uid, player | null }
   REPORT_RECEIVED: 'report:received', // { uid }: your report was stored
   BLOCKED_UPDATE: 'blocked:update', // { blocked: [card] }: your block list, on connect and after every change
+  RECENT_PLAYERS: 'recent:players', // { players: [card + relation, lastPlayedAt, arena] }, newest first
   ERROR: 'error',
 });
 

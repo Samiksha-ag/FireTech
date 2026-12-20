@@ -56,7 +56,7 @@ export function createApp({
   });
   const out = createEmitters(io);
   // Each needs the other: friends ask who is in a match; matches announce when presence changes.
-  const friends = new FriendService({ repo: friendRepo, profiles, out, clock, log, inMatch: (uid) => Boolean(service.matchIdFor(uid)) });
+  const friends = new FriendService({ repo: friendRepo, profiles, out, clock, log, persistence, inMatch: (uid) => Boolean(service.matchIdFor(uid)) });
   const service = new MatchService({
     clock,
     rng,

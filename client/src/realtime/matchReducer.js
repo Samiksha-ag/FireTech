@@ -41,6 +41,7 @@ export function initialState(me) {
     profileView: null, // { uid, pending } while loading, then { uid, player | null }
     reported: [], // uids you reported this session, so the button shows "Reported"
     blocked: [], // blocked:update — cards of players you blocked
+    recent: null, // { pending } while loading, then recent:players — { players: [card + lastPlayedAt, arena] }
   };
 }
 
@@ -121,6 +122,10 @@ export function matchReducer(state, action) {
       return { ...state, profileView: null };
     case S.BLOCKED_UPDATE:
       return { ...state, blocked: payload.blocked };
+    case 'local:recent':
+      return { ...state, recent: { players: state.recent?.players ?? [], pending: true } };
+    case S.RECENT_PLAYERS:
+      return { ...state, recent: { players: payload.players } };
 
     case S.REPORT_RECEIVED:
       return {
@@ -327,7 +332,8 @@ export function matchReducer(state, action) {
     case S.ERROR: {
       const toast = { code: payload.code, message: payload.message, at: receivedAt };
       // A search still waiting was refused (e.g. rate-limited): stop the spinner.
-      const base = state.friendSearch?.pending ? { ...state, friendSearch: null } : state;
+      let base = state.friendSearch?.pending ? { ...state, friendSearch: null } : state;
+      if (base.recent?.pending) base = { ...base, recent: { players: base.recent.players } }; // the recent list too: keep what we had
       if (LEAVE_MATCH_ERRORS.has(payload.code) && base.screen === 'match') {
         return { ...base, toast, screen: 'home', match: null, round: null, reveal: null };
       }

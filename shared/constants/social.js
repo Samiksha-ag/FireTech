@@ -33,3 +33,9 @@ export const REPORT_LIMIT = Object.freeze({ capacity: 10, refillPerSec: 10 / 86_
 
 /** Players one account can block. Blocked players can't add each other and never share a match. */
 export const MAX_BLOCKED = 200;
+
+/** Recent players: humans from your last RECENT_MATCHES finished matches, at most RECENT_PLAYERS of them. */
+export const RECENT_MATCHES = 10;
+export const RECENT_PLAYERS = 20;
+/** Asking for the list: a few times, then once every few seconds (each ask reads match history). */
+export const RECENT_LIMIT = Object.freeze({ capacity: 4, refillPerSec: 1 / 5 });

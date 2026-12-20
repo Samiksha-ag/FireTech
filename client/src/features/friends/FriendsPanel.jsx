@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { rankFor, PRESENCE, MAX_PARTY_SIZE } from '@firetech/shared/constants';
+import { rankFor, PRESENCE, MAX_PARTY_SIZE, ARENAS } from '@firetech/shared/constants';
+import { relationIn } from '../../realtime/matchReducer.js';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 
@@ -23,7 +24,7 @@ export function sortFriends(list) {
  * The friends section: a fixed column on the right of wide screens, and a
  * button that opens the same panel as a drawer on phones and narrow windows.
  */
-export default function FriendsDock({ me, friends, blocked = [], search, party, actions }) {
+export default function FriendsDock({ me, friends, blocked = [], recent = null, search, party, actions }) {
   const [open, setOpen] = useState(false);
   const online = friends?.friends.filter((f) => f.status !== PRESENCE.OFFLINE).length ?? 0;
   const requests = friends?.incoming.length ?? 0;
@@ -38,7 +39,7 @@ export default function FriendsDock({ me, friends, blocked = [], search, party, 
   return (
     <>
       <aside className="fixed inset-y-0 right-0 hidden w-80 border-l border-line bg-panel xl:flex xl:flex-col" aria-label="Friends">
-        <FriendsPanel me={me} friends={friends} blocked={blocked} search={search} party={party} actions={actions} />
+        <FriendsPanel me={me} friends={friends} blocked={blocked} recent={recent} search={search} party={party} actions={actions} />
       </aside>
 
       <button
@@ -69,7 +70,7 @@ export default function FriendsDock({ me, friends, blocked = [], search, party, 
               exit={{ x: '100%' }}
               transition={{ type: 'tween', duration: 0.2 }}
             >
-              <FriendsPanel me={me} friends={friends} blocked={blocked} search={search} party={party} actions={actions} onClose={() => setOpen(false)} />
+              <FriendsPanel me={me} friends={friends} blocked={blocked} recent={recent} search={search} party={party} actions={actions} onClose={() => setOpen(false)} />
             </motion.aside>
           </motion.div>
         )}
@@ -78,7 +79,7 @@ export default function FriendsDock({ me, friends, blocked = [], search, party, 
   );
 }
 
-export function FriendsPanel({ me, friends, blocked = [], search, party, actions, onClose }) {
+export function FriendsPanel({ me, friends, blocked = [], recent = null, search, party, actions, onClose }) {
   const [tab, setTab] = useState('friends');
   const underlineId = useId(); // the column and the drawer are both mounted: each needs its own underline
   const list = sortFriends(friends?.friends ?? []);
@@ -88,8 +89,14 @@ export function FriendsPanel({ me, friends, blocked = [], search, party, actions
   const tabs = [
     { id: 'friends', label: 'Friends', count: list.length },
     { id: 'requests', label: 'Requests', count: incoming.length, alert: incoming.length > 0 },
+    { id: 'recent', label: 'Recent' },
     { id: 'add', label: 'Add' },
   ];
+
+  const pick = (id) => {
+    setTab(id);
+    if (id === 'recent' && !recent?.pending) actions.getRecent(); // fresh each time: you may have just played
+  };
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -104,14 +111,14 @@ export function FriendsPanel({ me, friends, blocked = [], search, party, actions
         )}
       </header>
 
-      <div className="grid grid-cols-3 border-b border-line" role="tablist" aria-label="Friends sections">
+      <div className="grid grid-cols-4 border-b border-line" role="tablist" aria-label="Friends sections">
         {tabs.map((t) => (
           <button
             key={t.id}
             type="button"
             role="tab"
             aria-selected={tab === t.id}
-            onClick={() => setTab(t.id)}
+            onClick={() => pick(t.id)}
             className={`relative py-2.5 font-display text-xs font-bold uppercase tracking-widest ${tab === t.id ? 'text-accent' : 'text-muted hover:text-fg'}`}
           >
             {t.label}
@@ -128,6 +135,8 @@ export function FriendsPanel({ me, friends, blocked = [], search, party, actions
           <FriendList list={list} me={me} party={party} actions={actions} onAdd={() => setTab('add')} />
         ) : tab === 'requests' ? (
           <Requests incoming={incoming} outgoing={outgoing} blocked={blocked} actions={actions} />
+        ) : tab === 'recent' ? (
+          <RecentPlayers recent={recent} me={me} friends={friends} blocked={blocked} actions={actions} />
         ) : (
           <AddFriend me={me} search={search} actions={actions} />
         )}
@@ -379,6 +388,44 @@ function AddFriend({ me, search, actions }) {
         </div>
       )}
     </div>
+  );
+}
+
+const ARENA_NAMES = Object.fromEntries(ARENAS.map((a) => [a.id, a.name.replace(/ Arena$/, '')]));
+
+/** "just now", "5m ago", "3h ago", "2d ago". */
+export function timeAgo(at, now = Date.now()) {
+  const min = Math.floor((now - at) / 60_000);
+  if (min < 1) return 'just now';
+  if (min < 60) return `${min}m ago`;
+  if (min < 24 * 60) return `${Math.floor(min / 60)}h ago`;
+  return `${Math.floor(min / (24 * 60))}d ago`;
+}
+
+/** Who you met in your last few matches: open their profile, or add them. */
+function RecentPlayers({ recent, me, friends, blocked, actions }) {
+  if (!recent || (recent.pending && !recent.players.length)) return <p className="p-3 text-sm text-muted">Loading…</p>;
+  if (!recent.players.length) {
+    return <p className="p-3 text-sm text-muted">Players you meet in matches show up here, so you can add them as friends.</p>;
+  }
+  const blockedIds = new Set(blocked.map((b) => b.uid));
+  return (
+    <ul className="space-y-2">
+      {recent.players.map((p) => {
+        // Worked out from your lists now, so an Add or Accept you just did shows straight away.
+        const relation = blockedIds.has(p.uid) ? 'blocked' : relationIn(friends, p.uid, me.uid);
+        return (
+          <PlayerLine
+            key={p.uid}
+            player={p}
+            onOpen={actions.openProfile}
+            sub={<span className="truncate text-muted">· {ARENA_NAMES[p.arena] ?? p.arena} · {timeAgo(p.lastPlayedAt)}</span>}
+          >
+            <RelationButton player={{ ...p, relation }} actions={actions} compact />
+          </PlayerLine>
+        );
+      })}
+    </ul>
   );
 }
 

@@ -225,6 +225,18 @@ describe('friends', () => {
     assert.equal(s.friendSearch, null);
     assert.equal(s.toast.code, 'RATE_LIMITED');
   });
+
+  test('recent players: loading keeps the old list, the answer replaces it, a refusal stops waiting', () => {
+    let s = matchReducer(initialState(me), { type: 'local:recent' });
+    assert.deepEqual(s.recent, { players: [], pending: true });
+    s = matchReducer(s, { type: S.RECENT_PLAYERS, payload: { players: [card('100000002', { lastPlayedAt: 5, arena: 'dsa' })] } });
+    assert.deepEqual([s.recent.pending, s.recent.players.length], [undefined, 1]);
+    s = matchReducer(s, { type: 'local:recent' });
+    assert.deepEqual([s.recent.pending, s.recent.players.length], [true, 1], 'the old list stays up while reloading');
+    s = matchReducer(s, { type: S.ERROR, payload: { code: 'RATE_LIMITED', message: 'Slow down' } });
+    assert.deepEqual(s.recent, { players: s.recent.players });
+    assert.equal(s.recent.players.length, 1);
+  });
 });
 
 describe('party', () => {

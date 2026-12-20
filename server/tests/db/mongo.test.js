@@ -169,6 +169,27 @@ describe('match persistence', () => {
     assert.equal(rookie.coins, 0);
     assert.equal(rookie.rating, 1200, 'casual: rating untouched');
   });
+
+  test('recent opponents: humans from the latest non-void matches, newest first, once each', async () => {
+    await db.persistence.saveMatchSummary(
+      summary('m-recent', {
+        ranked: false,
+        rated: false,
+        arena: 'core-cs',
+        endedAt: 10,
+        players: [
+          { uid: '100000013', isBot: false, placement: 1, xp: 0, coins: 0 },
+          { uid: '100000010', isBot: false, placement: 2, xp: 0, coins: 0 },
+        ],
+      }),
+    );
+    const met = await db.persistence.recentOpponents('100000010', 10);
+    assert.deepEqual(met[0], { uid: '100000013', lastPlayedAt: 10, arena: 'core-cs' });
+    assert.deepEqual(met.map((m) => m.uid).sort(), ['100000011', '100000012', '100000013'], 'no bots, not yourself, no repeats');
+    assert.deepEqual(await db.persistence.recentOpponents('100000010', 1), [met[0]], 'only the last N matches are read');
+    const plan = await db.models.Match.find({ 'players.uid': '100000010', void: { $ne: true } }).sort({ endedAt: -1 }).explain();
+    assert.match(JSON.stringify(plan.queryPlanner.winningPlan), /IXSCAN/, 'served by the players.uid + endedAt index');
+  });
 });
 
 describe('friends', () => {

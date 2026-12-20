@@ -134,6 +134,8 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
   - Blocking ends any friendship or request between the two players, and they can't add each other again. The blocker sees `YOU_BLOCKED`; the other player gets a neutral `PLAYER_UNAVAILABLE`.
   - If both are in the same party, the blocker leaves it, and the two never share a match (`blockedBetween` in the queue).
   - Lists are stored in `users.blocked` and sent as `blocked:update`.
+- **Recent players.** Friends → Recent lists the humans from your last 10 finished matches (up to 20, newest first), with the arena and when you played. Tap one to open their profile, or add them straight from the list.
+  - Read from match history (`recent:get` → `recent:players`), which the `players.uid` + `endedAt` index on `matches` serves. Void matches and bots are left out, blocked players are marked, and asking is limited to 4, then 1 every 5 s.
 - **Moderation** (`npm run moderate -- <command> <uid>`): `rename [name]`, `suspend <days|forever> [reason]`, `unsuspend`, `reset-rank`, `dismiss` (marks their reports reviewed, so `npm run reports` shows only open ones; add `--all` for everything), and `history`.
   - Each command changes the database and logs itself in `moderationActions`. The running server polls that log every 30 s and applies new entries to players online.
   - A renamed player sees the new name at once. A suspended player's tabs are disconnected, the reconnect is refused at the handshake (`ACCOUNT_SUSPENDED`), every sign-in is revoked, and the sign-in screen says when the suspension ends.
@@ -180,7 +182,7 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 
 1. Client polish: tuning from real play (sound levels, timings).
 2. Content: every arena has 1,000+ questions (500 / 300 / 200). DSA counts per language path, since every player picks one: Python 1,006 (502 / 302 / 202), and JavaScript, C++ and Java 1,000 each (500 / 300 / 200), each counting the language-free questions all paths share.
-3. Social next steps: a recent-players list, and team modes (squads) on top of parties.
+3. Social next step: team modes (duo/squad) on top of parties. The recent-players list is done.
 4. Before a public launch: run the capacity check on the VM (deploy/DEPLOY.md §10). Username filter, abuse limits, reports, privacy/terms, password reset and deploy files are done. Acting on reports (`npm run moderate`) and blocking are done too.
 5. Accounts follow-ups: profile/leaderboard REST endpoints, per-user saved Battle Notes.
 6. Not code: create the Oracle VM and follow deploy/DEPLOY.md (includes the overnight WebSocket check, PRD Day 1).

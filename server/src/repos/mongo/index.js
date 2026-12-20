@@ -2,6 +2,7 @@
 // services/persistence.js, backed by Mongoose.
 import mongoose from 'mongoose';
 import { bindModels } from './models.js';
+import { opponentsFrom } from '../../services/persistence.js';
 import { DuplicateKeyError, PROFILE_FIELDS, pairKey, friendView, BOARD_FIELD, reportKey, summarizeReports } from '../memory.js';
 
 const PROFILE_PROJECTION = ['uid', 'username', ...PROFILE_FIELDS].join(' ');
@@ -263,6 +264,15 @@ export class MongoPersistence {
   async loadLiveSnapshots() {
     const docs = await this.MatchSnapshot.find({}, 'data').lean();
     return docs.map((d) => JSON.parse(d.data));
+  }
+
+  /** Served by the { 'players.uid': 1, endedAt: -1 } index on matches. */
+  async recentOpponents(uid, matches) {
+    const docs = await this.Match.find({ 'players.uid': uid, void: { $ne: true } }, 'endedAt arena players.uid players.isBot')
+      .sort({ endedAt: -1 })
+      .limit(matches)
+      .lean();
+    return opponentsFrom(docs, uid);
   }
 
   /** Idempotent: saving the same match twice changes nothing the second time. */
