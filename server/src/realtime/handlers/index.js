@@ -12,6 +12,7 @@ import { friendSearch, friendRequest, friendRespond, friendRemove } from './frie
 import { partyInvite, partyRespond, partyLeave } from './party.js';
 import { leaderboardGet, profileGet } from './leaderboard.js';
 import { playerReport } from './report.js';
+import { playerBlock, playerUnblock } from './block.js';
 
 /** Room events are registered when their phase lands; until then they are simply ignored. */
 export const HANDLERS = Object.freeze({
@@ -31,4 +32,6 @@ export const HANDLERS = Object.freeze({
   [C.LEADERBOARD_GET]: leaderboardGet,
   [C.PROFILE_GET]: profileGet,
   [C.PLAYER_REPORT]: playerReport,
+  [C.PLAYER_BLOCK]: playerBlock,
+  [C.PLAYER_UNBLOCK]: playerUnblock,
 });

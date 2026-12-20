@@ -13,7 +13,8 @@
     "test:db": "node --test tests/db",
     "concepts": "node scripts/build-concepts.js",
     "reports": "node scripts/reports.js",
-    "delete-account": "node scripts/delete-account.js"
+    "delete-account": "node scripts/delete-account.js",
+    "moderate": "node scripts/moderate.js"
   },
   "dependencies": {
     "@firetech/shared": "*",

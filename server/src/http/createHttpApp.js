@@ -21,8 +21,8 @@ export const AUTH_RATE_LIMIT = Object.freeze({ capacity: 10, refillPerSec: 1 / 6
 export const REGISTER_RATE_LIMIT = Object.freeze({ capacity: 20, refillPerSec: 1 / 120 });
 const MAX_TRACKED_IPS = 10_000;
 
-const fail = (res, status, code, fields) =>
-  res.status(status).json({ error: { code, message: ERROR_MESSAGES[code] ?? code, ...(fields ? { fields } : {}) } });
+const fail = (res, status, code, fields, message) =>
+  res.status(status).json({ error: { code, message: message ?? ERROR_MESSAGES[code] ?? code, ...(fields ? { fields } : {}) } });
 
 export function readCookie(header, name) {
   for (const part of String(header ?? '').split(';')) {
@@ -92,7 +92,7 @@ export function createHttpApp({ auth, corsOrigins, cookie, clock, log, health, t
       } catch (err) {
         if (err instanceof AuthError) {
           if (err.code === ERR.SESSION_EXPIRED) clearSession(res);
-          return fail(res, err.status, err.code, err.fields);
+          return fail(res, err.status, err.code, err.fields, err.publicMessage);
         }
         next(err);
       }

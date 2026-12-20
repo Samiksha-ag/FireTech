@@ -130,6 +130,14 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
   - Stored in the `reports` collection, one document per reporter, player and reason, so repeating a report changes nothing. The name is saved as the reporter saw it, plus the match id when the report came from a result screen.
   - Each player can file 10 reports, then 10 a day (`player:report` → `report:received`). Bots, yourself and unknown UIDs are refused.
   - Nothing happens to the reported player automatically. A moderator runs `npm run reports` (or `npm run reports -- 100`), which reads `MONGODB_URI` like the server and lists players by how many different people reported them.
+- **Blocking.** "Block" sits in a player's profile, and the list (with Unblock) is under Friends → Requests. Up to 200 players can be blocked.
+  - Blocking ends any friendship or request between the two players, and they can't add each other again. The blocker sees `YOU_BLOCKED`; the other player gets a neutral `PLAYER_UNAVAILABLE`.
+  - If both are in the same party, the blocker leaves it, and the two never share a match (`blockedBetween` in the queue).
+  - Lists are stored in `users.blocked` and sent as `blocked:update`.
+- **Moderation** (`npm run moderate -- <command> <uid>`): `rename [name]`, `suspend <days|forever> [reason]`, `unsuspend`, `reset-rank`, `dismiss` (marks their reports reviewed, so `npm run reports` shows only open ones; add `--all` for everything), and `history`.
+  - Each command changes the database and logs itself in `moderationActions`. The running server polls that log every 30 s and applies new entries to players online.
+  - A renamed player sees the new name at once. A suspended player's tabs are disconnected, the reconnect is refused at the handshake (`ACCOUNT_SUSPENDED`), every sign-in is revoked, and the sign-in screen says when the suspension ends.
+  - No admin endpoint is exposed on the internet: the CLI talks only to the database.
 - **Privacy policy and terms** live at `/privacy` and `/terms` (`client/src/features/legal/LegalPage.jsx`), linked from sign-up and the home screen. They describe what the code actually stores, so update them with any change to stored data.
   - The contact address comes from `VITE_CONTACT_EMAIL` at build time, so no personal address is in the repo.
   - `npm run delete-account -- <uid>` (add `--yes` to act) honours a deletion request: it removes the user, sessions, friendships and reports, and keeps finished matches.
@@ -172,7 +180,7 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 
 1. Client polish: tuning from real play (sound levels, timings).
 2. Content: every arena has 1,000+ questions (500 / 300 / 200). DSA counts per language path, since every player picks one: Python 1,006 (502 / 302 / 202), and JavaScript, C++ and Java 1,000 each (500 / 300 / 200), each counting the language-free questions all paths share.
-3. Social next steps: block a player, a recent-players list, and team modes (squads) on top of parties.
-4. Before a public launch: run the capacity check on the VM (deploy/DEPLOY.md §10). Username filter, abuse limits, reports, privacy/terms, password reset and deploy files are done. Later: acting on reports (renaming a player, suspending an account).
+3. Social next steps: a recent-players list, and team modes (squads) on top of parties.
+4. Before a public launch: run the capacity check on the VM (deploy/DEPLOY.md §10). Username filter, abuse limits, reports, privacy/terms, password reset and deploy files are done. Acting on reports (`npm run moderate`) and blocking are done too.
 5. Accounts follow-ups: profile/leaderboard REST endpoints, per-user saved Battle Notes.
 6. Not code: create the Oracle VM and follow deploy/DEPLOY.md (includes the overnight WebSocket check, PRD Day 1).

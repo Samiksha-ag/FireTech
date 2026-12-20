@@ -5,10 +5,11 @@ import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 import { RelationButton } from '../friends/FriendsPanel.jsx';
 import ReportButton from '../../components/ReportButton.jsx';
+import BlockButton from '../../components/BlockButton.jsx';
 import { relationIn } from '../../realtime/matchReducer.js';
 
 /** Another player's public profile, from the leaderboard or the friends list. */
-export default function ProfileModal({ view, me, friends, reported = [], actions }) {
+export default function ProfileModal({ view, me, friends, blocked = [], reported = [], actions }) {
   useEffect(() => {
     if (!view) return undefined;
     const onKey = (e) => e.key === 'Escape' && actions.closeProfile();
@@ -19,6 +20,7 @@ export default function ProfileModal({ view, me, friends, reported = [], actions
   const p = view?.player;
   const c = p ? characterById(p.characterId) : null;
   const winRate = p?.matchesPlayed ? Math.round((p.wins / p.matchesPlayed) * 100) : 0;
+  const isBlocked = Boolean(p && blocked.some((b) => b.uid === p.uid));
 
   return (
     <AnimatePresence>
@@ -75,8 +77,20 @@ export default function ProfileModal({ view, me, friends, reported = [], actions
                   ))}
                 </dl>
                 <div className="mt-4 flex items-center justify-between gap-2">
-                  {p.uid !== me.uid ? <ReportButton player={p} reported={reported.includes(p.uid)} onReport={(reason) => actions.reportPlayer(p.uid, reason)} /> : <span />}
-                  <RelationButton player={{ ...p, relation: relationIn(friends, p.uid, me.uid) }} actions={actions} />
+                  {p.uid !== me.uid ? (
+                    <span className="flex flex-wrap items-center gap-1">
+                      <ReportButton player={p} reported={reported.includes(p.uid)} onReport={(reason) => actions.reportPlayer(p.uid, reason)} />
+                      <BlockButton
+                        player={p}
+                        blocked={isBlocked}
+                        onBlock={() => actions.blockPlayer(p.uid)}
+                        onUnblock={() => actions.unblockPlayer(p.uid)}
+                      />
+                    </span>
+                  ) : (
+                    <span />
+                  )}
+                  <RelationButton player={{ ...p, relation: isBlocked ? 'blocked' : relationIn(friends, p.uid, me.uid) }} actions={actions} />
                 </div>
               </div>
             )}

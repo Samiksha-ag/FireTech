@@ -40,6 +40,7 @@ export function initialState(me) {
     leaderboards: {}, // board → { entries, you }
     profileView: null, // { uid, pending } while loading, then { uid, player | null }
     reported: [], // uids you reported this session, so the button shows "Reported"
+    blocked: [], // blocked:update — cards of players you blocked
   };
 }
 
@@ -118,6 +119,9 @@ export function matchReducer(state, action) {
       return { ...state, profileView: { uid: payload.uid, pending: true } };
     case 'local:closeProfile':
       return { ...state, profileView: null };
+    case S.BLOCKED_UPDATE:
+      return { ...state, blocked: payload.blocked };
+
     case S.REPORT_RECEIVED:
       return {
         ...state,

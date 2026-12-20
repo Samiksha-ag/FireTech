@@ -21,6 +21,7 @@ const userSchema = new Schema(
     wins: { type: Number, default: 0 },
     characterId: { type: String, default: DEFAULT_CHARACTER_ID },
     blocked: { type: [String], default: [] },
+    suspendedUntil: { type: Date, default: null },
   },
   { timestamps: true, versionKey: false },
 );
@@ -108,10 +109,24 @@ const reportSchema = new Schema(
     reason: { type: String, required: true },
     matchId: { type: String, default: null },
     at: { type: Date, required: true },
+    reviewedAt: { type: Date, default: null }, // a moderator has looked at it
   },
   { versionKey: false },
 );
 reportSchema.index({ target: 1, at: -1 });
+
+// Moderator actions, kept as a log. The running server polls for ones it hasn't
+// applied yet, so a rename or suspension reaches live players within seconds.
+const moderationSchema = new Schema(
+  {
+    uid: { type: String, required: true, index: true },
+    action: { type: String, required: true },
+    detail: { type: Schema.Types.Mixed, default: {} },
+    at: { type: Date, required: true },
+    appliedAt: { type: Date, default: null, index: true },
+  },
+  { versionKey: false, minimize: false },
+);
 
 /** Models bound to one connection, so tests can run several databases side by side. */
 export function bindModels(conn) {
@@ -123,5 +138,6 @@ export function bindModels(conn) {
     Friendship: conn.model('Friendship', friendshipSchema, 'friendships'),
     Report: conn.model('Report', reportSchema, 'reports'),
     PasswordReset: conn.model('PasswordReset', passwordResetSchema, 'passwordResets'),
+    ModerationAction: conn.model('ModerationAction', moderationSchema, 'moderationActions'),
   };
 }

@@ -7,7 +7,7 @@
 // (every token descended from that sign-in) is revoked — except within a short
 // grace window, because two tabs reloading at once legitimately race.
 import { randomInt } from 'node:crypto';
-import { ERROR_CODES as ERR } from '@firetech/shared/events';
+import { ERROR_CODES as ERR, ERROR_MESSAGES } from '@firetech/shared/events';
 import { parseAuthBody } from '@firetech/shared/schemas';
 import { usernameProblem } from '@firetech/shared/constants';
 import { DUMMY_HASH, hashPassword, verifyPassword } from './passwords.js';
@@ -37,12 +37,21 @@ export const RESET_MAIL_LIMIT = Object.freeze({ capacity: 5, refillPerSec: 5 / 8
 export const RESET_MAIL_GAP_MS = 2 * 60 * 1000;
 
 export class AuthError extends Error {
-  constructor(code, status, fields) {
+  constructor(code, status, fields, publicMessage) {
     super(code);
     this.code = code;
     this.status = status;
     this.fields = fields;
+    this.publicMessage = publicMessage; // overrides the standard message for this code
   }
+}
+
+/** Shown at sign-in: when a suspension ends, or that it doesn't. */
+export function suspendedMessage(until) {
+  const end = new Date(until);
+  return end.getUTCFullYear() >= 2100
+    ? `${ERROR_MESSAGES.ACCOUNT_SUSPENDED} The suspension is permanent.`
+    : `${ERROR_MESSAGES.ACCOUNT_SUSPENDED} It ends on ${end.toISOString().slice(0, 10)}.`;
 }
 
 /** The permanent 9-digit gaming UID from the PRD. Never starts with 0. */
@@ -109,6 +118,10 @@ export class AuthService {
       throw new AuthError(ERR.INVALID_CREDENTIALS, 401);
     }
     this.#loginFailures.delete(email);
+    // Only after the right password, so a suspension isn't revealed to someone guessing.
+    if (user.suspendedUntil && new Date(user.suspendedUntil).getTime() > now) {
+      throw new AuthError(ERR.ACCOUNT_SUSPENDED, 403, undefined, suspendedMessage(user.suspendedUntil));
+    }
     return this.#startSession(user);
   }
 

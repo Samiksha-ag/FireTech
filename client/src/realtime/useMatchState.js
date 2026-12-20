@@ -25,10 +25,15 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       const matchId = storedMatch.get();
       if (matchId) socket.emit(C.MATCH_REJOIN, { matchId });
     });
-    socket.on('disconnect', () => dispatch({ type: 'conn:lost' }));
+    socket.on('disconnect', (reason) => {
+      dispatch({ type: 'conn:lost' });
+      // The server cut us off (a moderator suspended the account): try again, and the handshake says why.
+      if (reason === 'io server disconnect') socket.connect();
+    });
     socket.on('connect_error', (err) => {
       // A refused handshake means the session is gone (or dev auth is off): back to sign-in.
       if (err.message === 'UNAUTHENTICATED') return authLostRef.current?.();
+      if (err.message === ERR.ACCOUNT_SUSPENDED) return authLostRef.current?.(ERROR_MESSAGES.ACCOUNT_SUSPENDED);
       const message = err.message === ERR.TOO_MANY_TABS ? ERROR_MESSAGES.TOO_MANY_TABS : `Cannot reach the server (${err.message}).`;
       dispatch({ type: 'conn:failed', payload: { message } });
     });
@@ -120,6 +125,12 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       },
       closeProfile() {
         dispatch({ type: 'local:closeProfile' });
+      },
+      blockPlayer(uid) {
+        emit(C.PLAYER_BLOCK, { uid });
+      },
+      unblockPlayer(uid) {
+        emit(C.PLAYER_UNBLOCK, { uid });
       },
       reportPlayer(uid, reason, matchId) {
         emit(C.PLAYER_REPORT, { uid, reason, ...(matchId ? { matchId } : {}) });

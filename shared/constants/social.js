@@ -30,3 +30,6 @@ export const REPORT_REASONS = Object.freeze(['offensive-name', 'cheating', 'othe
 export const REPORT_REASON_LABELS = Object.freeze({ 'offensive-name': 'Offensive name', cheating: 'Cheating', other: 'Something else' });
 /** Reports a player can file: 10 at once, then 10 a day, so the queue stays readable. */
 export const REPORT_LIMIT = Object.freeze({ capacity: 10, refillPerSec: 10 / 86_400 });
+
+/** Players one account can block. Blocked players can't add each other and never share a match. */
+export const MAX_BLOCKED = 200;

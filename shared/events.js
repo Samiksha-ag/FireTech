@@ -19,6 +19,8 @@ export const CLIENT_EVENTS = Object.freeze({
   FRIEND_RESPOND: 'friend:respond', // accept or decline a request you received
   FRIEND_REMOVE: 'friend:remove', // unfriend, or cancel a request you sent
   PLAYER_REPORT: 'player:report', // flag a player for a moderator (name, cheating, other)
+  PLAYER_BLOCK: 'player:block', // they can't add you, and you never share a match
+  PLAYER_UNBLOCK: 'player:unblock',
 });
 
 /** Events the server sends to clients. */
@@ -46,6 +48,7 @@ export const SERVER_EVENTS = Object.freeze({
   LEADERBOARD: 'leaderboard', // { board, entries, you }
   PROFILE_VIEW: 'profile:view', // { uid, player | null }
   REPORT_RECEIVED: 'report:received', // { uid }: your report was stored
+  BLOCKED_UPDATE: 'blocked:update', // { blocked: [card] }: your block list, on connect and after every change
   ERROR: 'error',
 });
 
@@ -90,6 +93,10 @@ export const ERROR_CODES = Object.freeze({
   INVITE_EXPIRED: 'INVITE_EXPIRED',
   NOT_IN_PARTY: 'NOT_IN_PARTY',
   REPORT_SELF: 'REPORT_SELF',
+  YOU_BLOCKED: 'YOU_BLOCKED',
+  PLAYER_UNAVAILABLE: 'PLAYER_UNAVAILABLE',
+  BLOCK_LIMIT: 'BLOCK_LIMIT',
+  ACCOUNT_SUSPENDED: 'ACCOUNT_SUSPENDED',
   INTERNAL: 'INTERNAL',
   // REST auth
   INVALID_INPUT: 'INVALID_INPUT',
@@ -139,6 +146,10 @@ export const ERROR_MESSAGES = Object.freeze({
   INVITE_EXPIRED: 'That invite has expired.',
   NOT_IN_PARTY: 'You are not in a party.',
   REPORT_SELF: 'You cannot report yourself.',
+  YOU_BLOCKED: 'You blocked this player. Unblock them first.',
+  PLAYER_UNAVAILABLE: "You can't add this player.",
+  BLOCK_LIMIT: 'Your block list is full (200 players). Unblock someone first.',
+  ACCOUNT_SUSPENDED: 'This account is suspended for breaking the FireTech terms.',
   INTERNAL: 'Something went wrong on our side.',
   INVALID_INPUT: 'Please check the highlighted fields.',
   EMAIL_TAKEN: 'An account with that email already exists.',

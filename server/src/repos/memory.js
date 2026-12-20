@@ -8,6 +8,7 @@
 //   findProfiles(uids): Promise<StoredProfile[]>        // unknown uids are skipped
 //   setCharacter(uid, characterId): Promise<void>
 //   setPasswordHash(uid, passwordHash): Promise<void>
+//   addBlocked(uid, target) / removeBlocked(uid, target): Promise<void>
 //   top(board, limit): Promise<StoredProfile[]>          // board 'level': by xp; 'rank': by rating, ranked players only
 //   countAbove(board, value): Promise<number>            // players strictly ahead of `value` on that board
 // }
@@ -19,7 +20,14 @@
 // }
 // interface ReportRepo {                                 // one report per reporter, player and reason
 //   add({ reporter, target, targetUsername, reason, matchId, at }): Promise<boolean>  // false: already reported
-//   summary(limit): Promise<ReportSummary[]>             // most distinct reporters first
+//   summary(limit, { all }): Promise<ReportSummary[]>    // most distinct reporters first; reviewed ones only with `all`
+//   dismiss(target, now): Promise<number>                 // marks that player's open reports reviewed
+// }
+// interface ModerationRepo {                             // what moderators did; the server applies new entries live
+//   record({ uid, action, detail, at }): Promise<void>
+//   pending(limit): Promise<{ id, uid, action, detail }[]>  // not yet applied by the running server, oldest first
+//   markApplied(ids, now): Promise<void>
+//   history(uid): Promise<{ action, detail, at }[]>
 // }
 // ReportSummary = { target, username, reporters, reasons: { [reason]: count }, matchIds, lastAt }
 // interface RefreshTokenRepo {
@@ -52,6 +60,7 @@ export const NEW_PROFILE = Object.freeze({
   wins: 0,
   characterId: DEFAULT_CHARACTER_ID,
   blocked: Object.freeze([]),
+  suspendedUntil: null, // a Date while a moderator has suspended the account
 });
 
 export const PROFILE_FIELDS = Object.keys(NEW_PROFILE);
@@ -72,7 +81,7 @@ export class MemoryUserRepo {
   }
 
   async findByEmail(email) {
-    for (const u of this.#byUid.values()) if (u.email === email) return { uid: u.uid, username: u.username, passwordHash: u.passwordHash };
+    for (const u of this.#byUid.values()) if (u.email === email) return { uid: u.uid, username: u.username, passwordHash: u.passwordHash, suspendedUntil: u.suspendedUntil ?? null };
     return null;
   }
 
@@ -83,6 +92,21 @@ export class MemoryUserRepo {
 
   async findProfiles(uids) {
     return uids.map((uid) => this.#byUid.get(uid)).filter(Boolean).map(pick);
+  }
+
+  async addBlocked(uid, target) {
+    const u = this.#byUid.get(uid);
+    if (u && !u.blocked.includes(target)) u.blocked = [...u.blocked, target];
+  }
+
+  async removeBlocked(uid, target) {
+    const u = this.#byUid.get(uid);
+    if (u) u.blocked = u.blocked.filter((b) => b !== target);
+  }
+
+  /** Test helper standing in for a moderator's database change. */
+  _set(uid, fields) {
+    Object.assign(this.#byUid.get(uid), fields);
   }
 
   async setPasswordHash(uid, passwordHash) {
@@ -183,12 +207,38 @@ export class MemoryReportRepo {
   async add(report) {
     const key = reportKey(report);
     if (this.#reports.has(key)) return false;
-    this.#reports.set(key, structuredClone(report));
+    this.#reports.set(key, { ...structuredClone(report), reviewedAt: null });
     return true;
   }
 
-  async summary(limit = 50) {
-    return summarizeReports([...this.#reports.values()], limit);
+  async summary(limit = 50, { all = false } = {}) {
+    return summarizeReports([...this.#reports.values()].filter((r) => all || !r.reviewedAt), limit);
+  }
+
+  async dismiss(target, now) {
+    let n = 0;
+    for (const r of this.#reports.values()) if (r.target === target && !r.reviewedAt) (r.reviewedAt = now), n++;
+    return n;
+  }
+}
+
+export class MemoryModerationRepo {
+  #actions = [];
+
+  async record({ uid, action, detail = {}, at }) {
+    this.#actions.push({ id: String(this.#actions.length + 1), uid, action, detail: structuredClone(detail), at, appliedAt: null });
+  }
+
+  async pending(limit = 100) {
+    return this.#actions.filter((a) => !a.appliedAt).slice(0, limit).map(({ id, uid, action, detail }) => ({ id, uid, action, detail }));
+  }
+
+  async markApplied(ids, now) {
+    for (const a of this.#actions) if (ids.includes(a.id)) a.appliedAt = now;
+  }
+
+  async history(uid) {
+    return this.#actions.filter((a) => a.uid === uid).map(({ action, detail, at }) => ({ action, detail, at }));
   }
 }
 

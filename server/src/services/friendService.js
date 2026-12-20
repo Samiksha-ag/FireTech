@@ -82,6 +82,7 @@ export class FriendService {
     const card = (await this.profiles.cards([target])).get(target) ?? null;
     let relation = 'none';
     if (target === uid) relation = 'self';
+    else if (card && (await this.profiles.hasBlocked(uid, target))) relation = 'blocked';
     else if (card) relation = (await this.repo.list(uid)).find((l) => l.uid === target)?.status ?? 'none';
     this.out.toUser(uid, S.FRIEND_SEARCH_RESULT, { uid: target, player: card && { ...card, relation } });
     return null;
@@ -91,6 +92,8 @@ export class FriendService {
     if (target === uid) return ERR.FRIEND_SELF;
     const card = (await this.profiles.cards([target])).get(target);
     if (!card) return ERR.PLAYER_NOT_FOUND;
+    if (await this.profiles.hasBlocked(uid, target)) return ERR.YOU_BLOCKED;
+    if (await this.profiles.hasBlocked(target, uid)) return ERR.PLAYER_UNAVAILABLE;
 
     const mine = await this.repo.list(uid);
     const existing = mine.find((l) => l.uid === target)?.status;

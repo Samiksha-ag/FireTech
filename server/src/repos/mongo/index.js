@@ -27,6 +27,7 @@ export async function connectMongo(uri, { log } = {}) {
     friends: new MongoFriendRepo(models),
     reports: new MongoReportRepo(models),
     resetTokens: new MongoResetTokenRepo(models),
+    moderation: new MongoModerationRepo(models),
     persistence: new MongoPersistence(conn, models),
     close: () => conn.close(),
   };
@@ -55,7 +56,15 @@ export class MongoUserRepo {
   }
 
   async findByEmail(email) {
-    return this.User.findOne({ email }, '-_id uid username passwordHash').lean();
+    return this.User.findOne({ email }, '-_id uid username passwordHash suspendedUntil').lean();
+  }
+
+  async addBlocked(uid, target) {
+    await this.User.updateOne({ uid }, { $addToSet: { blocked: target } });
+  }
+
+  async removeBlocked(uid, target) {
+    await this.User.updateOne({ uid }, { $pull: { blocked: target } });
   }
 
   async setPasswordHash(uid, passwordHash) {
@@ -109,9 +118,37 @@ export class MongoReportRepo {
   }
 
   /** Reads the most recent reports and groups them in process: a moderator tool, not a hot path. */
-  async summary(limit = 50) {
-    const recent = await this.Report.find({}, '-_id').sort({ at: -1 }).limit(5000).lean();
+  async summary(limit = 50, { all = false } = {}) {
+    const recent = await this.Report.find(all ? {} : { reviewedAt: null }, '-_id').sort({ at: -1 }).limit(5000).lean();
     return summarizeReports(recent, limit);
+  }
+
+  async dismiss(target, now) {
+    const res = await this.Report.updateMany({ target, reviewedAt: null }, { $set: { reviewedAt: now } });
+    return res.modifiedCount;
+  }
+}
+
+export class MongoModerationRepo {
+  constructor({ ModerationAction }) {
+    this.ModerationAction = ModerationAction;
+  }
+
+  async record({ uid, action, detail = {}, at }) {
+    await this.ModerationAction.create({ uid, action, detail, at });
+  }
+
+  async pending(limit = 100) {
+    const docs = await this.ModerationAction.find({ appliedAt: null }).sort({ _id: 1 }).limit(limit).lean();
+    return docs.map((d) => ({ id: String(d._id), uid: d.uid, action: d.action, detail: d.detail ?? {} }));
+  }
+
+  async markApplied(ids, now) {
+    if (ids.length) await this.ModerationAction.updateMany({ _id: { $in: ids } }, { $set: { appliedAt: now } });
+  }
+
+  async history(uid) {
+    return this.ModerationAction.find({ uid }, '-_id action detail at').sort({ _id: 1 }).lean();
   }
 }
 

@@ -48,7 +48,7 @@ export default function App() {
       />
     );
   }
-  return <Game key={identity.uid} identity={identity} onSignOut={() => leave()} onAuthLost={() => leave(SESSION_ENDED)} />;
+  return <Game key={identity.uid} identity={identity} onSignOut={() => leave()} onAuthLost={(message) => leave(message ? { message } : SESSION_ENDED)} />;
 }
 
 function Splash() {
@@ -119,9 +119,9 @@ function Game({ identity, onSignOut, onAuthLost }) {
         />
       )}
       {/* Friends live beside the lobby and the results, never over a round in play. */}
-      {screen !== 'match' && <FriendsDock me={state.me} friends={state.friends} search={state.friendSearch} party={state.party} actions={actions} />}
+      {screen !== 'match' && <FriendsDock me={state.me} friends={state.friends} blocked={state.blocked} search={state.friendSearch} party={state.party} actions={actions} />}
       {screen !== 'match' && <PartyInvite invites={state.partyInvites} onRespond={actions.respondParty} />}
-      {screen !== 'match' && <ProfileModal view={state.profileView} me={state.me} friends={state.friends} reported={state.reported} actions={actions} />}
+      {screen !== 'match' && <ProfileModal view={state.profileView} me={state.me} friends={state.friends} blocked={state.blocked} reported={state.reported} actions={actions} />}
       <Toast toast={state.toast} onClear={actions.clearToast} />
     </>
   );

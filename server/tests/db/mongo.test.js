@@ -28,7 +28,7 @@ const user = (n) => ({ uid: String(100000000 + n), email: `p${n}@example.com`, u
 describe('users', () => {
   test('create, find, profile defaults, character', async () => {
     await db.users.create(user(1));
-    assert.deepEqual(await db.users.findByEmail('p1@example.com'), { uid: '100000001', username: 'player_1', passwordHash: 'scrypt$x' });
+    assert.deepEqual(await db.users.findByEmail('p1@example.com'), { uid: '100000001', username: 'player_1', passwordHash: 'scrypt$x', suspendedUntil: null });
     const p = await db.users.findProfile('100000001');
     assert.equal(p.xp, 0);
     assert.equal(p.rating, 1200);
@@ -264,5 +264,31 @@ describe('password resets', () => {
     await db.users.create({ uid: '100000077', email: 'r@example.com', username: 'resetter', passwordHash: 'scrypt$old' });
     await db.users.setPasswordHash('100000077', 'scrypt$new');
     assert.equal((await db.users.findByEmail('r@example.com')).passwordHash, 'scrypt$new');
+  });
+});
+
+describe('moderation and blocking', () => {
+  test('actions are pending until applied; block lists add and remove once; dismiss hides reports', async () => {
+    const at = new Date(Date.UTC(2026, 11, 19, 13));
+    await db.moderation.record({ uid: '100000088', action: 'rename', detail: { username: 'player_000088' }, at });
+    await db.moderation.record({ uid: '100000088', action: 'suspend', detail: { until: '2027-01-01T00:00:00.000Z' }, at });
+    const pending = await db.moderation.pending();
+    assert.deepEqual(pending.map((a) => a.action), ['rename', 'suspend'], 'oldest first');
+    await db.moderation.markApplied(pending.map((a) => a.id), at);
+    assert.deepEqual(await db.moderation.pending(), []);
+    assert.equal((await db.moderation.history('100000088')).length, 2);
+
+    await db.users.create({ uid: '100000088', email: 'm@example.com', username: 'blocker', passwordHash: 'scrypt$x' });
+    await db.users.addBlocked('100000088', '100000099');
+    await db.users.addBlocked('100000088', '100000099');
+    assert.deepEqual((await db.users.findProfile('100000088')).blocked, ['100000099']);
+    await db.users.removeBlocked('100000088', '100000099');
+    assert.deepEqual((await db.users.findProfile('100000088')).blocked, []);
+
+    await db.reports.add({ reporter: '1', target: '100000088', targetUsername: 'blocker', reason: 'other', matchId: null, at });
+    assert.ok((await db.reports.summary(50)).some((r) => r.target === '100000088'));
+    assert.equal(await db.reports.dismiss('100000088', at), 1);
+    assert.ok(!(await db.reports.summary(50)).some((r) => r.target === '100000088'), 'reviewed reports are hidden');
+    assert.ok((await db.reports.summary(50, { all: true })).some((r) => r.target === '100000088'));
   });
 });

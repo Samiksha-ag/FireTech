@@ -5,7 +5,7 @@
 //   - match results: applied here for the live view, and persisted by
 //     MatchPersistence.saveMatchSummary in the same transaction as the match.
 // One process owns all live state (PRD), so the cache can't go stale.
-import { DEFAULT_CHARACTER_ID, rankProgress, levelProgress } from '@firetech/shared/constants';
+import { DEFAULT_CHARACTER_ID, START_RATING, rankProgress, levelProgress } from '@firetech/shared/constants';
 import { levelForXp } from '../game/rating.js';
 import { NEW_PROFILE, BOARD_FIELD, onBoard, byBoard } from '../repos/memory.js';
 
@@ -122,6 +122,56 @@ export class ProfileStore {
       matchesPlayed: p.matchesPlayed,
       wins: p.wins,
     };
+  }
+
+  // ------------------------------------------------------------ blocking
+
+  /** Who `uid` has blocked: from the cache when online, else from the repository. */
+  async blockedBy(uid) {
+    const p = this.#profiles.get(uid);
+    if (p) return [...(p.blocked ?? [])];
+    const stored = this.#repo ? await this.#repo.findProfile(uid) : null;
+    return [...(stored?.blocked ?? [])];
+  }
+
+  async hasBlocked(uid, target) {
+    return (await this.blockedBy(uid)).includes(target);
+  }
+
+  /** Online players only (the one doing it is). Written through to the repository. */
+  async block(uid, target) {
+    const p = this.#profiles.get(uid);
+    if (!p || p.blocked.includes(target)) return;
+    p.blocked = [...p.blocked, target];
+    if (this.#repo && !p.dev) await this.#repo.addBlocked(uid, target);
+  }
+
+  async unblock(uid, target) {
+    const p = this.#profiles.get(uid);
+    if (!p || !p.blocked.includes(target)) return;
+    p.blocked = p.blocked.filter((b) => b !== target);
+    if (this.#repo && !p.dev) await this.#repo.removeBlocked(uid, target);
+  }
+
+  // ---------------------------------------------------------- moderation
+
+  isSuspended(uid, now) {
+    const until = this.#profiles.get(uid)?.suspendedUntil;
+    return Boolean(until && new Date(until).getTime() > now);
+  }
+
+  /**
+   * A moderator's change, already in the database (scripts/moderate.js), applied
+   * to the cached profile of a player who is online. Returns whether they were.
+   */
+  applyModeration({ uid, action, detail }) {
+    const p = this.#profiles.get(uid);
+    if (!p) return false;
+    if (action === 'rename') p.username = detail.username;
+    else if (action === 'suspend') p.suspendedUntil = new Date(detail.until);
+    else if (action === 'unsuspend') p.suspendedUntil = null;
+    else if (action === 'reset-rank') Object.assign(p, { rating: START_RATING, rankedMatches: 0 });
+    return true;
   }
 
   /** One aggregated update per player per match — never per answer. */

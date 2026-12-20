@@ -20,11 +20,13 @@ export const MAX_SOCKETS_PER_USER = 5;
  * @param {import('../services/partyService.js').PartyService} a.parties
  * @param {import('../services/leaderboardService.js').LeaderboardService} a.boards
  * @param {import('../services/reportService.js').ReportService} a.reports
+ * @param {import('../services/blockService.js').BlockService} a.blocks
+ * @param {(uid: string) => boolean} a.isSuspended  checked at every handshake, so a suspension holds across reconnects
  * @param {ReturnType<import('./emitters.js').createEmitters>} a.out
  * @param {{ now(): number }} a.clock
  * @param {object} a.log
  */
-export function attachGateway({ io, authenticate, service, friends, parties, boards, reports, out, clock, log, rateLimit = SOCKET_RATE_LIMIT }) {
+export function attachGateway({ io, authenticate, service, friends, parties, boards, reports, blocks, isSuspended = () => false, out, clock, log, rateLimit = SOCKET_RATE_LIMIT }) {
   io.use(async (socket, next) => {
     try {
       const identity = await authenticate(socket.handshake);
@@ -33,6 +35,7 @@ export function attachGateway({ io, authenticate, service, friends, parties, boa
       if (open.length >= MAX_SOCKETS_PER_USER) return next(new Error(ERR.TOO_MANY_TABS));
       socket.data.identity = Object.freeze({ uid: identity.uid, username: identity.username, dev: Boolean(identity.dev) });
       await service.loadPlayer(socket.data.identity); // the stored profile, before any event can need it
+      if (isSuspended(identity.uid)) return next(new Error(ERR.ACCOUNT_SUSPENDED));
       next();
     } catch (err) {
       log.warn('handshake failed', { err });
@@ -47,6 +50,7 @@ export function attachGateway({ io, authenticate, service, friends, parties, boa
     if (liveMatchId) socket.join(matchRoom(liveMatchId)); // the client still sends match:rejoin for state
     friends.connected(uid).catch((err) => log.error('could not load friends', { uid, err }));
     parties.connected(uid);
+    blocks.connected(uid).catch((err) => log.error('could not send block list', { uid, err }));
 
     const bucket = createTokenBucket(rateLimit, clock.now());
 
@@ -60,7 +64,7 @@ export function attachGateway({ io, authenticate, service, friends, parties, boa
           out.socketError(socket, ERR.INTERNAL);
         };
         try {
-          const code = handler({ uid, data: parsed.data, service, friends, parties, boards, reports });
+          const code = handler({ uid, data: parsed.data, service, friends, parties, boards, reports, blocks });
           // Match handlers answer at once; friend handlers wait on storage.
           if (code instanceof Promise) code.then((c) => c && out.socketError(socket, c), failed);
           else if (code) out.socketError(socket, code);

@@ -193,6 +193,7 @@ playing.
 cd /opt/firetech
 sudo -u firetech env ENV_FILE=/etc/firetech/firetech.env npm run reports
 sudo -u firetech env ENV_FILE=/etc/firetech/firetech.env npm run delete-account -- 123456789
+sudo -u firetech env ENV_FILE=/etc/firetech/firetech.env npm run moderate -- suspend 123456789 7 offensive name
 ```
 
 The same commands work on your laptop, where they use `server/.env`.

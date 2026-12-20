@@ -4,7 +4,8 @@ import http from 'node:http';
 import { Server } from 'socket.io';
 import { createHttpApp } from './http/createHttpApp.js';
 import { ENGINE_TICK_MS, MATCHMAKING } from '@firetech/shared/constants';
-import { createEmitters } from './realtime/emitters.js';
+import { SERVER_EVENTS as S } from '@firetech/shared/events';
+import { createEmitters, userRoom } from './realtime/emitters.js';
 import { attachGateway } from './realtime/gateway.js';
 import { MatchService } from './services/matchService.js';
 import { FriendService } from './services/friendService.js';
@@ -12,9 +13,12 @@ import { PartyService } from './services/partyService.js';
 import { LeaderboardService } from './services/leaderboardService.js';
 import { MemoryFriendRepo, MemoryReportRepo } from './repos/memory.js';
 import { ReportService } from './services/reportService.js';
+import { BlockService } from './services/blockService.js';
 
 /** Oversized payloads are dropped at the transport, before any handler runs. */
 const MAX_PAYLOAD_BYTES = 4096;
+/** How often the server picks up moderator actions (a find on an indexed field: nothing for Atlas). */
+export const MODERATION_POLL_MS = 30_000;
 
 export function createApp({
   clock,
@@ -25,6 +29,7 @@ export function createApp({
   persistence,
   friendRepo = new MemoryFriendRepo(),
   reportRepo = new MemoryReportRepo(),
+  moderationRepo = null, // ModerationRepo: when set, moderator actions are applied to live players
   authenticate,
   auth = null, // AuthService: enables /api/v1/auth
   cookie = { secure: false, sameSite: 'lax' },
@@ -68,7 +73,27 @@ export function createApp({
   const parties = new PartyService({ out, clock, profiles, friends, matches: service, log });
   const boards = new LeaderboardService({ profiles, out, clock });
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock });
-  attachGateway({ io, authenticate, service, friends, parties, boards, reports, out, clock, log });
+  const blocks = new BlockService({ profiles, friends, parties, out });
+  const isSuspended = (uid) => profiles.isSuspended(uid, clock.now());
+  attachGateway({ io, authenticate, service, friends, parties, boards, reports, blocks, isSuspended, out, clock, log });
+
+  /**
+   * Applies moderator actions written by scripts/moderate.js to players online
+   * now. A suspended player's tabs are cut off; their reconnect is refused at the
+   * handshake. Everyone else just gets their new profile.
+   */
+  async function applyModeration() {
+    if (!moderationRepo) return 0;
+    const pending = await moderationRepo.pending(100);
+    for (const action of pending) {
+      if (!profiles.applyModeration(action)) continue;
+      if (action.action === 'suspend') io.in(userRoom(action.uid)).disconnectSockets(true);
+      else out.toUser(action.uid, S.PROFILE_UPDATE, profiles.view(action.uid));
+    }
+    await moderationRepo.markApplied(pending.map((a) => a.id), new Date(clock.now()));
+    if (pending.length) log.info('moderation applied', { count: pending.length });
+    return pending.length;
+  }
 
   /** Starts the engine tick and the matchmaking tick. Returns a stop function. */
   function startLoops() {
@@ -83,6 +108,11 @@ export function createApp({
       setInterval(guarded('match tick', () => service.tickMatches()), ENGINE_TICK_MS),
       setInterval(guarded('queue tick', () => service.tickQueues()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
     ];
+    if (moderationRepo) {
+      const poll = () => applyModeration().catch((err) => log.error('moderation poll failed', { err }));
+      poll();
+      timers.push(setInterval(poll, MODERATION_POLL_MS));
+    }
     return () => timers.forEach(clearInterval);
   }
 
@@ -95,5 +125,5 @@ export function createApp({
     await service.flush();
   }
 
-  return { httpServer, io, service, friends, parties, reports, startLoops, listen, close };
+  return { httpServer, io, service, friends, parties, reports, blocks, applyModeration, startLoops, listen, close };
 }

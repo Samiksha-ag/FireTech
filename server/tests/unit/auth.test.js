@@ -82,6 +82,23 @@ describe('auth service', () => {
     await rejects(auth.login({ email: 'someone@else.com', password: 'wrong guess' }), 'INVALID_CREDENTIALS');
   });
 
+  test('a suspended account is refused at sign-in, but only after the right password', async () => {
+    const { auth, users } = setup();
+    const { user } = await auth.register(ana);
+    users._set(user.uid, { suspendedUntil: new Date(Date.UTC(2026, 11, 20)) });
+    await rejects(auth.login({ email: ana.email, password: 'wrong guess' }), 'INVALID_CREDENTIALS');
+    await assert.rejects(auth.login({ email: ana.email, password: ana.password }), (err) => {
+      assert.equal(err.code, 'ACCOUNT_SUSPENDED');
+      assert.equal(err.status, 403);
+      assert.match(err.publicMessage, /ends on 2026-12-20/);
+      return true;
+    });
+    users._set(user.uid, { suspendedUntil: new Date(Date.UTC(2100, 0, 1)) });
+    await assert.rejects(auth.login({ email: ana.email, password: ana.password }), (err) => /permanent/.test(err.publicMessage));
+    users._set(user.uid, { suspendedUntil: new Date(Date.UTC(2026, 11, 1)) }); // already over
+    assert.equal((await auth.login({ email: ana.email, password: ana.password })).user.username, 'ana_dev');
+  });
+
   test('a UID collision just draws another UID', async () => {
     const uids = ['111111111', '111111111', '222222222'];
     const { auth } = setup({ makeUid: () => uids.shift() });

@@ -23,7 +23,7 @@ export function sortFriends(list) {
  * The friends section: a fixed column on the right of wide screens, and a
  * button that opens the same panel as a drawer on phones and narrow windows.
  */
-export default function FriendsDock({ me, friends, search, party, actions }) {
+export default function FriendsDock({ me, friends, blocked = [], search, party, actions }) {
   const [open, setOpen] = useState(false);
   const online = friends?.friends.filter((f) => f.status !== PRESENCE.OFFLINE).length ?? 0;
   const requests = friends?.incoming.length ?? 0;
@@ -38,7 +38,7 @@ export default function FriendsDock({ me, friends, search, party, actions }) {
   return (
     <>
       <aside className="fixed inset-y-0 right-0 hidden w-80 border-l border-line bg-panel xl:flex xl:flex-col" aria-label="Friends">
-        <FriendsPanel me={me} friends={friends} search={search} party={party} actions={actions} />
+        <FriendsPanel me={me} friends={friends} blocked={blocked} search={search} party={party} actions={actions} />
       </aside>
 
       <button
@@ -69,7 +69,7 @@ export default function FriendsDock({ me, friends, search, party, actions }) {
               exit={{ x: '100%' }}
               transition={{ type: 'tween', duration: 0.2 }}
             >
-              <FriendsPanel me={me} friends={friends} search={search} party={party} actions={actions} onClose={() => setOpen(false)} />
+              <FriendsPanel me={me} friends={friends} blocked={blocked} search={search} party={party} actions={actions} onClose={() => setOpen(false)} />
             </motion.aside>
           </motion.div>
         )}
@@ -78,7 +78,7 @@ export default function FriendsDock({ me, friends, search, party, actions }) {
   );
 }
 
-export function FriendsPanel({ me, friends, search, party, actions, onClose }) {
+export function FriendsPanel({ me, friends, blocked = [], search, party, actions, onClose }) {
   const [tab, setTab] = useState('friends');
   const underlineId = useId(); // the column and the drawer are both mounted: each needs its own underline
   const list = sortFriends(friends?.friends ?? []);
@@ -127,7 +127,7 @@ export function FriendsPanel({ me, friends, search, party, actions, onClose }) {
         ) : tab === 'friends' ? (
           <FriendList list={list} me={me} party={party} actions={actions} onAdd={() => setTab('add')} />
         ) : tab === 'requests' ? (
-          <Requests incoming={incoming} outgoing={outgoing} actions={actions} />
+          <Requests incoming={incoming} outgoing={outgoing} blocked={blocked} actions={actions} />
         ) : (
           <AddFriend me={me} search={search} actions={actions} />
         )}
@@ -246,10 +246,10 @@ function FriendList({ list, me, party, actions, onAdd }) {
   );
 }
 
-function Requests({ incoming, outgoing, actions }) {
-  if (!incoming.length && !outgoing.length) return <p className="p-3 text-sm text-muted">No requests right now.</p>;
+function Requests({ incoming, outgoing, blocked, actions }) {
   return (
     <div className="space-y-4">
+      {!incoming.length && !outgoing.length && <p className="p-3 text-sm text-muted">No requests right now.</p>}
       {incoming.length > 0 && (
         <section>
           <h3 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-muted">Received</h3>
@@ -281,6 +281,20 @@ function Requests({ incoming, outgoing, actions }) {
               <PlayerLine key={p.uid} player={p} sub={<span className="ml-auto text-muted">Waiting</span>}>
                 <button type="button" onClick={() => actions.removeFriend(p.uid)} className="px-2 py-0.5 text-[11px] text-muted hover:text-danger">
                   Cancel
+                </button>
+              </PlayerLine>
+            ))}
+          </ul>
+        </section>
+      )}
+      {blocked.length > 0 && (
+        <section>
+          <h3 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-muted">Blocked</h3>
+          <ul className="space-y-2">
+            {blocked.map((p) => (
+              <PlayerLine key={p.uid} player={p}>
+                <button type="button" onClick={() => actions.unblockPlayer(p.uid)} className="px-2 py-0.5 text-[11px] text-muted hover:text-fg">
+                  Unblock
                 </button>
               </PlayerLine>
             ))}
@@ -376,6 +390,8 @@ export function RelationButton({ player, actions, compact = false }) {
       return <span className={`${pad} text-muted`}>You</span>;
     case 'friends':
       return <span className={`${pad} text-success`}>✓ Friends</span>;
+    case 'blocked':
+      return <span className={`${pad} text-muted`}>Blocked</span>;
     case 'outgoing':
       return <span className={`${pad} text-muted`}>Request sent</span>;
     case 'incoming':

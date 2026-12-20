@@ -44,7 +44,8 @@ function Privacy() {
             <b>Matches:</b> who played, placements, scores, and which option each player chose each round, so results and rewards can be checked.
           </li>
           <li>
-            <b>Friends and reports:</b> your friends list and requests, and reports you file about other players (who, why and when).
+            <b>Friends, blocks and reports:</b> your friends list and requests, the players you blocked, reports you file about other players (who,
+            why and when), and any action a moderator takes on your account (a rename or a suspension) with its reason.
           </li>
           <li>
             <b>Sign-in sessions:</b> a sign-in token kept in a secure, httpOnly cookie for 30 days. The server stores only a hash of it.

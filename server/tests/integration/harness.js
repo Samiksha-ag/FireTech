@@ -60,7 +60,7 @@ export class Inbox {
   }
 }
 
-export async function startHarness({ matchmakingConfig, persistence = new MemoryPersistence(), log = silentLogger, writeRetryDelaysMs } = {}) {
+export async function startHarness({ matchmakingConfig, persistence = new MemoryPersistence(), log = silentLogger, writeRetryDelaysMs, moderationRepo = null } = {}) {
   const clock = new FakeClock(1_000_000);
   const profiles = new ProfileStore();
   const app = createApp({
@@ -73,6 +73,7 @@ export async function startHarness({ matchmakingConfig, persistence = new Memory
     authenticate: devAuthenticate,
     matchmakingConfig,
     writeRetryDelaysMs,
+    moderationRepo,
   });
   const port = await app.listen(0);
   const url = `http://localhost:${port}`;
