@@ -1,5 +1,15 @@
 export const MODES = Object.freeze({ SOLO: 'solo', DUO: 'duo', SQUAD: 'squad' });
 
+/**
+ * Players per team. Solo is every player for themselves (a party there still
+ * plays as rivals); in Duo and Squad the 8-player lobby is split into teams,
+ * a party always stays together, and solo players get random teammates.
+ */
+export const TEAM_SIZES = Object.freeze({ [MODES.SOLO]: 1, [MODES.DUO]: 2, [MODES.SQUAD]: 4 });
+export const teamSizeFor = (mode) => TEAM_SIZES[mode] ?? null;
+/** Ranked play is solo only: a team's result says little about one player's rating. */
+export const RANKED_MODES = Object.freeze([MODES.SOLO]);
+
 export const DIFFICULTIES = Object.freeze(['easy', 'medium', 'hard']);
 
 /** `phase` is the roadmap phase in which the arena opens. */

@@ -25,7 +25,7 @@ export function makePool(perDifficulty = 30) {
 }
 
 /** @param {{ humans?: string[], bots?: {uid: string, performances: object[]}[], ranked?: boolean, ratings?: object, seed?: number }} [opts] */
-export function makeMatch({ humans = ['a', 'b', 'c', 'd'], bots = [], ranked = true, ratings = {}, seed = 7 } = {}) {
+export function makeMatch({ humans = ['a', 'b', 'c', 'd'], bots = [], ranked = true, ratings = {}, seed = 7, mode = 'solo', teams = {} } = {}) {
   const playerIds = [...humans, ...bots.map((b) => b.uid)];
   const plan = buildRoundPlan({
     pool: makePool(),
@@ -34,10 +34,10 @@ export function makeMatch({ humans = ['a', 'b', 'c', 'd'], bots = [], ranked = t
     rng: mulberry32(seed),
   });
   const players = [
-    ...humans.map((uid) => ({ uid, rating: ratings[uid] ?? 1200, rankedMatches: 20 })),
-    ...bots.map((b) => ({ uid: b.uid, isBot: true, bot: { performances: b.performances } })),
+    ...humans.map((uid) => ({ uid, rating: ratings[uid] ?? 1200, rankedMatches: 20, team: teams[uid] ?? null })),
+    ...bots.map((b) => ({ uid: b.uid, isBot: true, bot: { performances: b.performances }, team: teams[b.uid] ?? null })),
   ];
-  return new Match({ id: 'm1', arena: 'dsa', difficulty: 'medium', ranked, players, plan });
+  return new Match({ id: 'm1', mode, arena: 'dsa', difficulty: 'medium', ranked, players, plan });
 }
 
 /** Opens the lobby, readies every human and runs the countdown. Returns the round-start events. */

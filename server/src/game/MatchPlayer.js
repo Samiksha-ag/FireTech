@@ -12,6 +12,7 @@ export function createMatchPlayer({
   isBot = false,
   bot = null,
   characterId = DEFAULT_CHARACTER_ID,
+  team = null, // Duo/Squad: "team-1"…; null in Solo, where every player is their own side
 }) {
   if (!uid) throw new TypeError('A match player needs a uid');
   return {
@@ -22,6 +23,7 @@ export function createMatchPlayer({
     isBot,
     bot,
     characterId,
+    team,
     hp: START_HP,
     score: 0,
     streak: 0,
@@ -45,6 +47,7 @@ export function publicPlayer(p, answered = false) {
     username: p.username,
     isBot: p.isBot,
     characterId: p.characterId,
+    team: p.team ?? null,
     rating: p.rating,
     hp: p.hp,
     score: p.score,
@@ -55,6 +58,9 @@ export function publicPlayer(p, answered = false) {
     answered,
   };
 }
+
+/** The side a player is on: their team, or themselves in Solo. */
+export const sideOf = (p) => p.team ?? p.uid;
 
 /** Better standing first: higher score, then more HP, then uid for determinism. */
 export function byStanding(a, b) {

@@ -4,6 +4,7 @@
 // once the wait gets long. Closest tier, then closest rating, comes first.
 import { MATCHMAKING } from '@firetech/shared/constants';
 import { searchWidth, mutuallyInWindow, blockedBetween, compatible, groupFormat } from './Ticket.js';
+import { packTeams } from './teams.js';
 
 export class MatchmakingQueue {
   #tickets = new Map();
@@ -13,10 +14,17 @@ export class MatchmakingQueue {
    * @param {object} [a]
    * @param {string} [a.key] e.g. "solo:dsa:medium"
    * @param {object} [a.config] overrides for MATCHMAKING constants
+   * @param {number} [a.teamSize] 1 for solo; 2 or 4 for Duo and Squad, whose lobbies are always full teams
    */
-  constructor({ key = 'default', config = {} } = {}) {
+  constructor({ key = 'default', config = {}, teamSize = 1 } = {}) {
     this.key = key;
     this.config = { ...MATCHMAKING, ...config };
+    this.teamSize = teamSize;
+  }
+
+  /** Team modes: can these tickets still be split into whole teams of the lobby? */
+  #packs(group) {
+    return this.teamSize === 1 || packTeams(group.map((t) => t.size), this.teamSize, this.config.TARGET_PLAYERS / this.teamSize) !== null;
   }
 
   get size() {
@@ -26,6 +34,9 @@ export class MatchmakingQueue {
   enqueue(ticket) {
     if (ticket.size > this.config.TARGET_PLAYERS) {
       throw new RangeError(`A party of ${ticket.size} cannot fit a ${this.config.TARGET_PLAYERS}-player match`);
+    }
+    if (this.teamSize > 1 && ticket.size > this.teamSize) {
+      throw new RangeError(`A party of ${ticket.size} cannot fit a team of ${this.teamSize}`);
     }
     for (const m of ticket.members) {
       if (this.#ticketByPlayer.has(m.uid)) throw new Error(`Player ${m.uid} is already queued`);
@@ -102,6 +113,7 @@ export class MatchmakingQueue {
         if (c.size > slots) continue; // parties are never split
         if (group.some((g) => blockedBetween(g, c))) continue; // block lists are hard, across the whole group
         if (!group.every((g) => compatible(g, c, now, cfg))) continue; // tier and language hold across the whole group too
+        if (!this.#packs([...group, c])) continue; // Duo/Squad: parties must still split into whole teams
         group.push(c);
         slots -= c.size;
       }
@@ -109,12 +121,14 @@ export class MatchmakingQueue {
       const headcount = cfg.TARGET_PLAYERS - slots;
       const waited = now - seed.joinedAt;
       let bots = null;
+      // Team modes always play full teams, so bots take every empty seat.
+      const fill = (n) => (this.teamSize > 1 ? cfg.TARGET_PLAYERS - headcount : n);
       if (headcount === cfg.TARGET_PLAYERS) {
         bots = 0;
       } else if (waited >= cfg.BACKFILL_AFTER_MS && headcount >= 2) {
-        bots = Math.max(cfg.MIN_PLAYERS, headcount + 1) - headcount;
+        bots = fill(Math.max(cfg.MIN_PLAYERS, headcount + 1) - headcount);
       } else if (waited >= cfg.HARD_START_MS) {
-        bots = Math.max(0, cfg.MIN_PLAYERS - headcount);
+        bots = fill(Math.max(0, cfg.MIN_PLAYERS - headcount));
       }
       if (bots === null) continue;
 

@@ -8,6 +8,11 @@ import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events'
 
 /** What leaving cost, in one sentence for the toast. */
 export function leftMessage({ placement, penalty }) {
+  if (placement == null) {
+    // Duo/Squad, with the team still in: you share its result when it ends.
+    const loss = penalty ? ` You lose ${penalty.xp} XP when it ends.` : '';
+    return `You left the match. Your team plays on.${loss}`;
+  }
   if (!penalty) return `You left the match. Your #${placement} finish still counts.`;
   const loss = [`${penalty.xp} XP`, penalty.rating ? `${penalty.rating} rating` : null].filter(Boolean).join(' and ');
   return `You left the match and were placed #${placement}. You lose ${loss} when it ends.`;

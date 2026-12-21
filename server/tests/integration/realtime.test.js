@@ -146,7 +146,7 @@ describe('the gateway rejects what it should', () => {
     await expectError(C.QUEUE_JOIN, { mode: 'solo' }, 'INVALID_PAYLOAD'); // no arena
     await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', uid: '1' }, 'INVALID_PAYLOAD');
     await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'hard' }, 'INVALID_PAYLOAD'); // the level decides, not the client
-    await expectError(C.QUEUE_JOIN, { mode: 'duo', arena: 'dsa' }, 'MODE_UNAVAILABLE');
+    await expectError(C.QUEUE_JOIN, { mode: 'duo', arena: 'dsa', ranked: true }, 'RANKED_SOLO_ONLY');
     await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'cybersecurity' }, 'ARENA_UNAVAILABLE');
     await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', ranked: true }, 'LEVEL_TOO_LOW');
     await expectError(C.QUEUE_LEAVE, {}, 'NOT_QUEUED');

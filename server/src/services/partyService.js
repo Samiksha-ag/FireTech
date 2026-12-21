@@ -1,5 +1,5 @@
 // Parties: up to four friends who queue together and land in the same match
-// (still every player for themselves: it is a battle royale lobby, not a team).
+// (rivals in Solo; one team in Duo and Squad, which a party must fit).
 // Parties live only in memory. They are lost on restart, like a queue would be,
 // and a player whose last tab closes leaves their party.
 //

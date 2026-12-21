@@ -26,6 +26,9 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
   const c = characterById(characterId);
   const { you, placements } = end;
   const won = you.placement === 1;
+  // Duo/Squad: placements are per team, and the standings group each team.
+  const myTeam = placements.find((p) => p.uid === me.uid)?.team ?? null;
+  const teams = myTeam ? new Set(placements.map((p) => p.team)).size : null;
   const ratingDelta = you.ratingAfter - you.ratingBefore;
   const levelBefore = profileAtStart?.level.level ?? null;
   const levelNow = profile?.level.level ?? null;
@@ -54,7 +57,7 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
         </motion.div>
         <div className="relative -mt-6 bg-gradient-to-t from-ink via-ink/90 to-transparent pb-3 pt-6">
           <p className="text-[11px] font-bold uppercase tracking-[0.3em]" style={{ color: won ? c.primary : 'var(--color-muted)' }}>
-            {won ? 'Last one standing' : 'Match over'}
+            {won ? (myTeam ? 'Last team standing' : 'Last one standing') : 'Match over'}
           </p>
           <motion.h1
             initial={reduce ? false : { scale: 1.8, opacity: 0 }}
@@ -66,7 +69,7 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
             {won ? 'Champion' : `#${you.placement}`}
           </motion.h1>
           <p className="text-xs text-muted">
-            {me.username} · {c.name} · placed {you.placement} of {placements.length}
+            {me.username} · {c.name} · {myTeam ? `your team placed ${you.placement} of ${teams}` : `placed ${you.placement} of ${placements.length}`}
           </p>
         </div>
       </section>
@@ -137,13 +140,14 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.4 + i * 0.06 }}
             className={`clip-corner-sm flex items-center gap-3 border px-3 py-1.5 text-sm ${
-              p.uid === me.uid ? 'border-accent bg-accent/10' : 'border-line bg-panel'
-            }`}
+              p.uid === me.uid ? 'border-accent bg-accent/10' : myTeam && p.team === myTeam ? 'border-success/60 bg-panel' : 'border-line bg-panel'
+            } ${myTeam && i > 0 && placements[i - 1].team !== p.team ? 'mt-3' : ''}`}
           >
             <span className="w-7 font-mono font-bold tabular-nums">#{p.placement}</span>
             <span className="flex-1 truncate font-semibold">
               {p.username}
               {p.isBot && <span className="ml-2 border border-line px-1 text-[10px] uppercase text-muted">bot</span>}
+              {myTeam && p.team === myTeam && p.uid !== me.uid && <span className="ml-2 bg-success px-1 text-[10px] uppercase text-ink">ally</span>}
             </span>
             <span className="font-mono tabular-nums text-muted">{p.score} pts</span>
             {/* Met someone good? Add them straight from the standings. Bots have no profile to add. */}

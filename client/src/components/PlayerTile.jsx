@@ -4,14 +4,14 @@ import RankBadge from './RankBadge.jsx';
 import HPBar from './HPBar.jsx';
 
 /** Presence: character, rank, HP, and whether they've answered — never what they answered. */
-export default function PlayerTile({ player, isMe, revealDelay = 0 }) {
+export default function PlayerTile({ player, isMe, ally = false, revealDelay = 0 }) {
   const out = !player.alive;
   return (
     <motion.div
       layout
       animate={{ opacity: out ? 0.4 : 1, filter: out ? 'grayscale(1)' : 'grayscale(0)' }}
       transition={{ duration: 0.4, delay: out ? revealDelay + 0.6 : 0 }}
-      className={`clip-corner-sm min-w-0 border bg-panel py-1 pl-1 pr-2 ${isMe ? 'border-accent/70' : 'border-line'}`}
+      className={`clip-corner-sm min-w-0 border bg-panel py-1 pl-1 pr-2 ${isMe ? 'border-accent/70' : ally ? 'border-success/70' : 'border-line'}`}
     >
       <div className="flex items-center gap-1.5">
         <CharacterAvatar characterId={player.characterId} size={30} className="shrink-0" />
@@ -21,6 +21,7 @@ export default function PlayerTile({ player, isMe, revealDelay = 0 }) {
               {player.username}
               {isMe && <span className="text-accent"> (you)</span>}
             </span>
+            {ally && <span className="bg-success px-1 text-[9px] font-bold uppercase text-ink">ally</span>}
             {player.isBot && <span className="border border-line px-1 text-[9px] font-bold uppercase text-muted">bot</span>}
             {!player.connected && !out && (
               <span className="text-[11px] text-warn" title="Reconnecting">
@@ -32,7 +33,7 @@ export default function PlayerTile({ player, isMe, revealDelay = 0 }) {
                 ●<span className="sr-only">answered</span>
               </span>
             )}
-            {out && <span className="font-mono text-[10px] font-bold text-muted">#{player.placement}</span>}
+            {out && player.placement != null && <span className="font-mono text-[10px] font-bold text-muted">#{player.placement}</span>}
           </div>
           <div className="mt-1 flex items-center gap-1">
             {player.rating != null && <RankBadge rating={player.rating} size={14} />}

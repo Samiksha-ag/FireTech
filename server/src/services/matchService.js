@@ -3,7 +3,7 @@
 // through the `out` port (realtime/emitters.js) and to storage only through
 // `persistence` and `profiles`.
 import { randomUUID } from 'node:crypto';
-import { MODES, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked } from '@firetech/shared/constants';
+import { RANKED_MODES, teamSizeFor, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked } from '@firetech/shared/constants';
 import { SERVER_EVENTS as S, INTERNAL_EVENTS as I, ERROR_CODES as ERR } from '@firetech/shared/events';
 import { Match } from '../game/Match.js';
 import { MatchRegistry } from '../game/MatchRegistry.js';
@@ -12,6 +12,7 @@ import { cheatSignals } from '../game/cheatSignals.js';
 import { createBotPlayer } from '../game/bots/BotDirector.js';
 import { MatchmakingQueue } from '../matchmaking/MatchmakingQueue.js';
 import { createTicket } from '../matchmaking/Ticket.js';
+import { assignTeams } from '../matchmaking/teams.js';
 
 // One queue per mode, arena and ranked. Everyone in a match answers the same
 // question each round, so tier and language are matched inside the queue: the
@@ -117,10 +118,13 @@ export class MatchService {
 
   /** Queues the player, or their whole party if they lead one (one indivisible ticket). */
   joinQueue(uid, { mode, arena, ranked, characterId, language = null }) {
-    if (mode !== MODES.SOLO) return ERR.MODE_UNAVAILABLE;
+    const teamSize = teamSizeFor(mode);
+    if (!teamSize) return ERR.MODE_UNAVAILABLE;
+    if (ranked && !RANKED_MODES.includes(mode)) return ERR.RANKED_SOLO_ONLY;
     const party = this.partyOf(uid);
     if (party && party.leader !== uid) return ERR.PARTY_LEADER_ONLY;
     const members = (party?.members ?? [uid]).map((m) => this.profiles.get(m)).filter(Boolean);
+    if (teamSize > 1 && members.length > teamSize) return ERR.PARTY_TOO_BIG; // a party is one team, never split
     const profile = this.profiles.get(uid);
     // The level decides the questions, not a menu. In a party the newest player
     // sets the tier, so nobody meets questions beyond their own path.
@@ -144,6 +148,7 @@ export class MatchService {
         queue: new MatchmakingQueue({
           key,
           config: { ...(ranked ? { TIER_REACH_MAX: MATCHMAKING.RANKED_TIER_REACH_MAX } : {}), ...this.matchmakingConfig },
+          teamSize,
         }),
         mode,
         arena,
@@ -296,6 +301,8 @@ export class MatchService {
       rng: this.rng,
     });
     const botRating = Math.round(humans.reduce((sum, h) => sum + h.rating, 0) / humans.length);
+    const teamSize = teamSizeFor(mode);
+    const teamOf = teamSize > 1 ? assignTeams(tickets, botUids, teamSize) : null;
     const players = [
       ...humans.map((h) => ({
         uid: h.uid,
@@ -303,11 +310,13 @@ export class MatchService {
         rating: h.rating,
         rankedMatches: h.rankedMatches,
         characterId: h.characterId,
+        team: teamOf?.get(h.uid) ?? null,
       })),
       ...botUids.map((uid, i) => ({
         ...createBotPlayer({ uid, plan, rng: this.rng, rating: botRating }),
         username: `Bot ${i + 1}`,
         characterId: CHARACTERS[Math.floor(this.rng() * CHARACTERS.length)].id,
+        team: teamOf?.get(uid) ?? null,
       })),
     ];
     // `difficulty` on a match is the format key: here the learning tier id.
@@ -322,6 +331,7 @@ export class MatchService {
       isBot: Boolean(p.isBot),
       characterId: p.characterId,
       rating: p.rating,
+      team: p.team,
     }));
     for (const h of humans) {
       this.#queued.delete(h.uid);

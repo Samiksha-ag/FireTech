@@ -167,6 +167,11 @@ describe('match reducer', () => {
 });
 
 describe('leaving a match', () => {
+  test('Duo/Squad: leaving while your team plays on has no placement yet', () => {
+    assert.equal(leftMessage({ placement: null, penalty: { xp: 50, rating: 0 } }), 'You left the match. Your team plays on. You lose 50 XP when it ends.');
+    assert.equal(leftMessage({ placement: null, penalty: null }), 'You left the match. Your team plays on.');
+  });
+
   test('match:left takes you home with a toast that says what it cost', () => {
     const s = run(initialState(me), found, ev('match:left', { matchId: 'm1', placement: 8, totalPlayers: 8, penalty: { xp: 50, rating: 20 } }));
     assert.equal(s.screen, 'home');

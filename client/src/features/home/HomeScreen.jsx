@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ARENAS, MATCHMAKING, DEFAULT_CHARACTER_ID, languageName, tierForLevel } from '@firetech/shared/constants';
+import { ARENAS, MATCHMAKING, DEFAULT_CHARACTER_ID, MODES, COVER_FACTOR, languageName, teamSizeFor, tierForLevel } from '@firetech/shared/constants';
 import ProfileCard from './ProfileCard.jsx';
 import CharacterPicker from './CharacterPicker.jsx';
 import LearningPath from './LearningPath.jsx';
@@ -22,11 +22,45 @@ const ARENA_INFO = {
   'mixed-tech': { icon: '✱', skills: 'A bit of everything' },
 };
 
+const MODE_INFO = [
+  { id: MODES.SOLO, name: 'Solo', blurb: 'Every player for themselves' },
+  { id: MODES.DUO, name: 'Duo', blurb: '4 teams of 2' },
+  { id: MODES.SQUAD, name: 'Squad', blurb: '2 teams of 4' },
+];
+
+function ModeRules({ mode }) {
+  const intro = <span className="font-bold text-fg">Battle royale · {MODE_INFO.find((m) => m.id === mode).name}.</span>;
+  const notes = (
+    <>
+      After the match, <span className="font-bold text-fg">Battle Notes</span> explain every question you faced.
+    </>
+  );
+  if (mode === MODES.SOLO) {
+    return (
+      <>
+        {intro} 8 players drop in with 100 HP. Every wrong or late answer costs HP, and the zone tightens each round, so the damage grows. Last one
+        standing wins. {notes} Ranked unlocks at level 5.
+      </>
+    );
+  }
+  return (
+    <>
+      {intro} 8 players in teams of {teamSizeFor(mode)}, 100 HP each. Your party is one team; solo players get teammates, and bots fill empty seats.{' '}
+      <span className="font-bold text-fg">Cover:</span> when a teammate answers right, your wrong answer costs only {Math.round(COVER_FACTOR * 100)}% of
+      the damage. A team is out when its last player falls, and the last team standing wins. {notes} Duo and Squad are casual.
+    </>
+  );
+}
+
 // Four languages don't fit one row on a small phone ("JavaScript" gets cut), so they wrap to 2 × 2 there.
 const LANGUAGE_COLUMNS = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-2 sm:grid-cols-4' };
 
 export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
+  const [chosenMode, setMode] = useState(lastQueue?.mode ?? MODES.SOLO);
+  // A party is one team: it can't play a mode whose teams are smaller.
+  const fits = (id) => id === MODES.SOLO || (party?.members.length ?? 1) <= teamSizeFor(id);
+  const mode = fits(chosenMode) ? chosenMode : MODES.SOLO;
   // The level picks the questions: the server queues you in your learning tier.
   const level = profile?.level.level ?? 0;
   const tier = tierForLevel(level);
@@ -123,6 +157,26 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
             </div>
           </section>
 
+          <section className="mt-6">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-muted">Mode</h2>
+            <div className="mt-2 grid grid-cols-3 gap-2" role="radiogroup" aria-label="Mode">
+              {MODE_INFO.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={mode === m.id}
+                  disabled={!fits(m.id)}
+                  onClick={() => setMode(m.id)}
+                  className={`clip-corner-sm border-2 px-2 py-2 text-left disabled:opacity-40 ${mode === m.id ? 'border-accent bg-accent/10' : 'border-line bg-panel'}`}
+                >
+                  <div className="font-display text-sm font-bold uppercase tracking-wider">{m.name}</div>
+                  <div className="text-[11px] leading-tight text-muted">{fits(m.id) ? m.blurb : `Party too big (max ${teamSizeFor(m.id)})`}</div>
+                </button>
+              ))}
+            </div>
+          </section>
+
           {offered.length > 1 && (
             <section className="mt-6">
               <h2 className="text-xs font-bold uppercase tracking-widest text-muted">Language</h2>
@@ -149,9 +203,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
           <LearningPath arena={arena} level={level} />
 
           <section className="clip-corner mt-6 border border-line bg-panel p-4 text-sm text-muted">
-            <span className="font-bold text-fg">Battle royale · Solo.</span> 8 players drop in with 100 HP. Every wrong or late
-            answer costs HP, and the zone tightens each round, so the damage grows. Last one standing wins. After the match,{' '}
-            <span className="font-bold text-fg">Battle Notes</span> explain every question you faced. Ranked unlocks at level 5.
+            <ModeRules mode={mode} />
           </section>
 
           {follower ? (
@@ -162,7 +214,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
             <button
               type="button"
               disabled={!canStart}
-              onClick={() => onQueue({ arena, characterId, ...(language ? { language } : {}) })}
+              onClick={() => onQueue({ mode, arena, characterId, ...(language ? { language } : {}) })}
               className="clip-corner mt-6 w-full bg-accent py-4 text-lg font-display font-bold uppercase tracking-wider text-ink active:scale-[0.99] disabled:opacity-40"
             >
               {!arenas ? 'Connecting…' : party ? `Find match · party of ${party.members.length}` : 'Find match'}

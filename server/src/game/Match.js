@@ -14,7 +14,9 @@ import {
   REVEAL_MS,
   RECONNECT_GRACE_MS,
   ANSWER_GRACE_MS,
+  COVER_FACTOR,
   MODES,
+  teamSizeFor,
   LEAVE_XP_PENALTY,
   LEAVE_RATING_PENALTY,
   topicOf,
@@ -25,7 +27,7 @@ import {
   ERROR_CODES as ERR,
   ERROR_MESSAGES,
 } from '@firetech/shared/events';
-import { createMatchPlayer, publicPlayer, byStanding } from './MatchPlayer.js';
+import { createMatchPlayer, publicPlayer, byStanding, sideOf } from './MatchPlayer.js';
 import { damageForRound, pointsForAnswer } from './scoring.js';
 import { ratingDeltas, xpForMatch, coinsForMatch } from './rating.js';
 
@@ -37,6 +39,12 @@ const event = (type, to, payload = {}) => ({ type, to, payload });
 const LIVE_PHASES = new Set([PHASES.LOBBY, PHASES.COUNTDOWN, PHASES.ROUND_ACTIVE, PHASES.ROUND_RESOLVE]);
 
 const average = (xs) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null);
+const sum = (xs) => xs.reduce((a, b) => a + b, 0);
+
+/** Sides by standing, like byStanding for one player: total score, then total HP, then id. */
+function bySideStanding([aId, a], [bId, b]) {
+  return sum(b.map((p) => p.score)) - sum(a.map((p) => p.score)) || sum(b.map((p) => p.hp)) - sum(a.map((p) => p.hp)) || (aId < bId ? -1 : aId > bId ? 1 : 0);
+}
 
 export class Match {
   /**
@@ -221,7 +229,7 @@ export class Match {
     events.push(
       event(S.MATCH_LEFT, toPlayer(uid), {
         matchId: this.id,
-        placement: p.placement,
+        placement: p.placement, // null in Duo/Squad while the team plays on: it shares the team's result
         totalPlayers: this.players.size,
         penalty: penalised ? { xp: LEAVE_XP_PENALTY, rating: this.rated ? LEAVE_RATING_PENALTY : 0 } : null,
       }),
@@ -372,10 +380,17 @@ export class Match {
     return this.#alive().every((p) => this.round.answers[p.uid]);
   }
 
-  /** One survivor left, or no humans left to play for. */
+  /** Players by side (team, or the player alone in Solo). */
+  #sides() {
+    const sides = new Map();
+    for (const p of this.players.values()) sides.set(sideOf(p), [...(sides.get(sideOf(p)) ?? []), p]);
+    return sides;
+  }
+
+  /** One side left standing, or no humans left to play for. */
   #isDecided() {
     const alive = this.#alive();
-    if (alive.length <= 1) return true;
+    if (new Set(alive.map(sideOf)).size <= 1) return true;
     return this.#humans().length > 0 && alive.every((p) => p.isBot);
   }
 
@@ -483,10 +498,15 @@ export class Match {
     const outcomes = new Map();
     const answers = [];
 
+    // Cover: who on each side got it right this round (in Solo a side is one player).
+    const isCorrect = (p) => round.answers[p.uid]?.optionId === this.questionFor(p.uid).correctOptionId;
+    const rightBySide = new Set(this.#alive().filter(isCorrect).map(sideOf));
+
     for (const p of this.#alive()) {
       const q = this.questionFor(p.uid);
       const a = round.answers[p.uid];
-      const correct = Boolean(a) && a.optionId === q.correctOptionId;
+      const correct = isCorrect(p);
+      const covered = !correct && rightBySide.has(sideOf(p)); // a teammate answered right
       const latencyMs = a ? a.receivedAt - round.dispatchedAt : null;
       let points = 0;
       let damageTaken = 0;
@@ -500,12 +520,12 @@ export class Match {
         p.streak += 1;
         p.correctCount += 1;
       } else {
-        damageTaken = Math.min(p.hp, damage);
+        damageTaken = Math.min(p.hp, covered ? Math.round(damage * COVER_FACTOR) : damage);
         p.hp -= damageTaken;
         p.streak = 0;
       }
       if (a) p.latencies.push(latencyMs);
-      outcomes.set(p.uid, { correct, points, damage: damageTaken, hp: p.hp });
+      outcomes.set(p.uid, { correct, points, damage: damageTaken, hp: p.hp, ...(covered ? { covered: true } : {}) });
       const clientLagMs = a?.clientSentAt != null ? a.receivedAt - a.clientSentAt : null; // see game/cheatSignals.js
       answers.push({ uid: p.uid, isBot: p.isBot, questionId: q.id, optionId: a?.optionId ?? null, correct, latencyMs, ...(p.isBot ? {} : { clientLagMs }) });
     }
@@ -536,18 +556,30 @@ export class Match {
     return events;
   }
 
-  /** Players knocked out together are placed among themselves by standing. */
+  /**
+   * Knocks players out. A side is placed when its last player falls; sides
+   * that fall together are placed among themselves by standing. In Duo and
+   * Squad a fallen player whose team plays on has no placement yet: the whole
+   * team shares one when it is decided.
+   */
   #eliminate(list, reason) {
     if (!list.length) return [];
     const ordered = [...list].sort(byStanding);
-    const aliveAfter = this.#alive().length - ordered.length;
-    ordered.forEach((p, i) => {
+    for (const p of ordered) {
       p.alive = false;
-      p.placement = aliveAfter + i + 1;
       p.eliminatedRound = this.roundIndex;
       p.eliminatedReason = reason;
+    }
+    const sides = this.#sides();
+    const fallen = [...new Set(ordered.map(sideOf))]
+      .map((id) => [id, sides.get(id)])
+      .filter(([, members]) => members.every((m) => !m.alive))
+      .sort(bySideStanding);
+    const sidesLeft = new Set(this.#alive().map(sideOf)).size;
+    fallen.forEach(([, members], i) => {
+      for (const m of members) m.placement = sidesLeft + i + 1;
     });
-    return ordered.map((p) => event(S.PLAYER_ELIMINATED, ROOM, { uid: p.uid, placement: p.placement, reason }));
+    return ordered.map((p) => event(S.PLAYER_ELIMINATED, ROOM, { uid: p.uid, placement: p.placement, reason, ...(p.team ? { team: p.team } : {}) }));
   }
 
   #expireDisconnected(now) {
@@ -563,11 +595,18 @@ export class Match {
     this.phaseEndsAt = null;
     this.round = null;
 
-    this.#alive()
-      .sort(byStanding)
-      .forEach((p, i) => {
-        p.placement = i + 1;
+    // The sides still standing, best first; every member shares the side's placement.
+    const sides = this.#sides();
+    [...new Set(this.#alive().map(sideOf))]
+      .map((id) => [id, sides.get(id)])
+      .sort(bySideStanding)
+      .forEach(([, members], i) => {
+        for (const m of members) m.placement = i + 1;
       });
+    // XP and coins read a team placement as the best seat that team covers, so
+    // 2nd of 4 duos earns like 3rd of 8 in Solo.
+    const teamSize = teamSizeFor(this.mode) ?? 1;
+    const seat = (placement) => (placement - 1) * teamSize + 1;
 
     const all = [...this.players.values()];
     const rated = this.rated;
@@ -584,7 +623,7 @@ export class Match {
             ? -LEAVE_XP_PENALTY
             : xpForMatch({
                 correct: p.correctCount,
-                placement: p.placement,
+                placement: seat(p.placement),
                 vsBots: this.hasBots,
                 inMatchWindow: this.inMatchWindow,
               });
@@ -592,6 +631,7 @@ export class Match {
         return {
           uid: p.uid,
           isBot: p.isBot,
+          team: p.team ?? null,
           placement: p.placement,
           score: p.score,
           hpLeft: p.hp,
@@ -600,7 +640,7 @@ export class Match {
           ratingBefore: p.rating,
           ratingAfter: p.rating + ratingDelta,
           xp,
-          coins: p.isBot || quit ? 0 : coinsForMatch({ xp, placement: p.placement }),
+          coins: p.isBot || quit ? 0 : coinsForMatch({ xp, placement: seat(p.placement) }),
           left: p.left,
         };
       })
@@ -610,6 +650,7 @@ export class Match {
       uid: r.uid,
       username: this.players.get(r.uid).username,
       isBot: r.isBot,
+      team: r.team,
       placement: r.placement,
       score: r.score,
       hp: r.hpLeft,

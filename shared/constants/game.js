@@ -30,6 +30,10 @@ export const DAMAGE_BASE = 12;
 export const DAMAGE_RAMP = 0.25;
 export const DAMAGE_CAP = 40;
 
+// Cover: a wrong answer costs half the damage if a teammate still in the
+// match answered their question right in the same round (Duo and Squad).
+export const COVER_FACTOR = 0.5;
+
 // Points: (100 + 120 * remaining / window) * (1 + 0.1 * min(streak, 5))
 export const POINTS_BASE = 100;
 export const POINTS_SPEED_BONUS = 120;

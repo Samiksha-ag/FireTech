@@ -19,7 +19,11 @@ const STAGE = { outcome: 0.3, hp: 0.6, eliminations: 0.9 };
 export default function ArenaScreen({ state, actions }) {
   const { me, match, players, round, reveal, feed, connection } = state;
   const mine = players.find((p) => p.uid === me.uid);
-  const ordered = [...players].sort((a, b) => (a.uid === me.uid ? -1 : b.uid === me.uid ? 1 : 0));
+  // Duo/Squad: you, then your team, then the other teams together.
+  const team = mine?.team ?? null;
+  const rank = (p) => (p.uid === me.uid ? 0 : team && p.team === team ? 1 : 2);
+  const ordered = [...players].sort((a, b) => rank(a) - rank(b) || String(a.team ?? '').localeCompare(String(b.team ?? '')));
+  const teamPlaysOn = Boolean(team) && players.some((p) => p.team === team && p.alive);
   const resolving = match.phase === 'ROUND_RESOLVE';
   const spectating = mine && !mine.alive;
   const inRounds = match.phase !== 'LOBBY' && !(match.phase === 'COUNTDOWN' && !round);
@@ -45,6 +49,7 @@ export default function ArenaScreen({ state, actions }) {
         <LeaveDialog
           spectating={spectating}
           placement={players.filter((p) => p.alive).length}
+          teamPlaysOn={Boolean(team) && players.some((p) => p.team === team && p.alive && p.uid !== me.uid)}
           rated={match.ranked && !players.some((p) => p.isBot)}
           onStay={() => setConfirmLeave(false)}
           onLeave={() => {
@@ -60,24 +65,34 @@ export default function ArenaScreen({ state, actions }) {
         </div>
       )}
 
-      {inRounds && <BattleHud players={players} mine={mine} round={round} resolving={resolving} />}
+      {inRounds && <BattleHud players={players} mine={mine} round={round} resolving={resolving} teams={Boolean(team)} />}
       {resolving && reveal?.you && <HitFlash key={reveal.roundIndex} correct={reveal.you.correct} />}
       <AnimatePresence>
         {resolving && reveal?.you?.correct && mine?.streak >= 2 && <StreakBurst key={`s${reveal.roundIndex}`} streak={mine.streak} />}
       </AnimatePresence>
-      {spectating && <EliminatedBanner key={mine.placement} placement={mine.placement} total={players.length} notes={state.notes} onLeave={actions.leaveMatch} />}
+      {spectating && (
+        <EliminatedBanner
+          key={mine.placement ?? 'team'}
+          placement={mine.placement}
+          total={team ? new Set(players.map((p) => p.team)).size : players.length}
+          teamPlaysOn={teamPlaysOn}
+          notes={state.notes}
+          onLeave={actions.leaveMatch}
+        />
+      )}
 
       {inRounds && <section aria-label="Players" className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0">
         {ordered.map((p) => (
           <div key={p.uid} className="w-36 shrink-0 sm:w-auto">
-            <PlayerTile player={p} isMe={p.uid === me.uid} revealDelay={resolving ? STAGE.hp : 0} />
+            <PlayerTile player={p} isMe={p.uid === me.uid} ally={Boolean(team) && p.team === team && p.uid !== me.uid} revealDelay={resolving ? STAGE.hp : 0} />
           </div>
         ))}
       </section>}
 
       {spectating && (
         <div className="clip-corner-sm mt-3 border border-line bg-panel-2 px-3 py-2 text-center text-sm">
-          <span className="font-bold text-danger">Eliminated</span> — you placed #{mine.placement}. Spectating until the end.
+          <span className="font-bold text-danger">Eliminated</span>
+          {teamPlaysOn ? ' — your team plays on, and you share its result. Cheer them on!' : ` — ${team ? 'your team' : 'you'} placed #${mine.placement}. Spectating until the end.`}
         </div>
       )}
 
@@ -111,7 +126,7 @@ export default function ArenaScreen({ state, actions }) {
                     <b>{players.find((p) => p.uid === e.uid)?.username ?? e.uid}</b>{' '}
                     {e.reason === 'disconnect' ? 'dropped out (disconnected)' : e.reason === 'left' ? 'left the match' : 'knocked out by the zone'}
                   </span>
-                  <span className="font-mono font-bold">#{e.placement}</span>
+                  {e.placement != null && <span className="font-mono font-bold">#{e.placement}</span>}
                 </li>
               ))}
           </motion.ul>
@@ -137,6 +152,7 @@ function Lobby({ match, players, me, startsAt }) {
           const c = characterById(p.characterId);
           const isMe = p.uid === me.uid;
           const partner = !isMe && match.party?.includes(p.uid);
+          const mate = !isMe && !partner && p.team && p.team === players.find((x) => x.uid === me.uid)?.team;
           return (
             <motion.div
               key={p.uid}
@@ -149,6 +165,9 @@ function Lobby({ match, players, me, startsAt }) {
               <CharacterAvatar characterId={p.characterId} size={160} className="block h-auto w-full" />
               {partner && (
                 <span className="absolute left-1.5 top-1.5 bg-success px-1 font-display text-[10px] font-bold uppercase tracking-wider text-ink">Party</span>
+              )}
+              {mate && (
+                <span className="absolute left-1.5 top-1.5 bg-success px-1 font-display text-[10px] font-bold uppercase tracking-wider text-ink">Teammate</span>
               )}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/85 to-transparent px-2 pb-1.5 pt-6 text-left">
                 <div className="truncate text-sm font-display font-bold uppercase">
@@ -320,6 +339,7 @@ function Outcome({ reveal, answered }) {
           </span>
         </p>
       )}
+      {you?.covered && <p className="mt-1 text-xs text-success">🛡 Covered: a teammate got theirs right, so you took half damage.</p>}
       {reveal.explanation && (
         <div className="mt-2 border-l-2 border-accent pl-2.5 text-sm">
           <div className="text-[10px] font-display font-bold uppercase tracking-widest text-accent">
@@ -347,11 +367,10 @@ function useDelayed(value, ms) {
 }
 
 /** Battle-royale strip: survivors, the zone (this round's miss damage), your score and streak. */
-function BattleHud({ players, mine, round, resolving }) {
-  const alive = useDelayed(
-    players.filter((p) => p.alive).length,
-    resolving ? STAGE.eliminations * 1000 : 0,
-  );
+function BattleHud({ players, mine, round, resolving, teams = false }) {
+  // In Duo and Squad the count that matters is teams still in.
+  const standing = players.filter((p) => p.alive);
+  const alive = useDelayed(teams ? new Set(standing.map((p) => p.team)).size : standing.length, resolving ? STAGE.eliminations * 1000 : 0);
   const damage = round?.damage ?? 0;
   const zone = Math.min(1, damage / DAMAGE_CAP);
   return (
@@ -360,7 +379,7 @@ function BattleHud({ players, mine, round, resolving }) {
         <motion.div key={alive} initial={{ scale: 1.5, color: '#f43f5e' }} animate={{ scale: 1, color: '#e6edf3' }} className="font-mono text-xl font-black tabular-nums">
           {alive}
         </motion.div>
-        <div className="mt-0.5 text-[9px] font-bold uppercase tracking-widest text-muted">Alive</div>
+        <div className="mt-0.5 text-[9px] font-bold uppercase tracking-widest text-muted">{teams ? 'Teams' : 'Alive'}</div>
       </div>
       <div className="min-w-0">
         <div className="flex items-baseline justify-between text-[10px] font-bold uppercase tracking-widest">
@@ -424,7 +443,7 @@ function StreakBurst({ streak }) {
  * Confirms the Exit button. Leaving while alive is a forfeit with a real cost;
  * once you are knocked out it is free, you only stop watching.
  */
-function LeaveDialog({ spectating, placement, rated, onStay, onLeave }) {
+function LeaveDialog({ spectating, placement, teamPlaysOn = false, rated, onStay, onLeave }) {
   const stayRef = useRef(null);
   useEffect(() => {
     stayRef.current?.focus();
@@ -446,7 +465,13 @@ function LeaveDialog({ spectating, placement, rated, onStay, onLeave }) {
             <p className="mt-2 text-sm text-muted">The others keep playing. If you quit now:</p>
             <ul className="mt-2 space-y-1 text-sm">
               <li>
-                ⚠ You are knocked out and placed <b>#{placement}</b>, last of the players still in.
+                {teamPlaysOn ? (
+                  <>⚠ You are knocked out. Your team plays on without you, one player short.</>
+                ) : (
+                  <>
+                    ⚠ You are knocked out and placed <b>#{placement}</b>, last of the players still in.
+                  </>
+                )}
               </li>
               <li>
                 ⚠ You lose <b className="text-danger">{LEAVE_XP_PENALTY} XP</b> and earn no coins for this match.
@@ -473,7 +498,7 @@ function LeaveDialog({ spectating, placement, rated, onStay, onLeave }) {
 }
 
 /** Shown once when you're knocked out; dismissing leaves you spectating. */
-function EliminatedBanner({ placement, total, notes, onLeave }) {
+function EliminatedBanner({ placement, total, teamPlaysOn = false, notes, onLeave }) {
   const [open, setOpen] = useState(true);
   const reduce = useReducedMotion();
   const right = notes.filter((n) => n.correct).length;
@@ -497,10 +522,14 @@ function EliminatedBanner({ placement, total, notes, onLeave }) {
             >
               Eliminated
             </motion.p>
-            <p className="mt-2 font-mono text-5xl font-black">
-              #{placement}
-              <span className="text-lg text-muted"> / {total}</span>
-            </p>
+            {teamPlaysOn ? (
+              <p className="mt-2 text-lg font-bold text-success">Your team is still in. You share its result.</p>
+            ) : (
+              <p className="mt-2 font-mono text-5xl font-black">
+                #{placement}
+                <span className="text-lg text-muted"> / {total}</span>
+              </p>
+            )}
             <p className="mt-3 text-sm text-muted">
               {right} of {notes.length} answered right. Every question is waiting in your <b className="text-fg">Battle Notes</b> at the
               end, with the answer and why.

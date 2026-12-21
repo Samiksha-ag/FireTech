@@ -158,3 +158,38 @@ describe('parties', () => {
     await b.inbox.waitFor(S.QUEUE_STATUS); // straight back in, together
   });
 });
+
+describe('team modes', () => {
+  test('a party queues Duo as one team; bots fill the other seats in pairs; a trio is too big', async () => {
+    const a = await online('100000491', 'duo_lead');
+    const b = await online('100000492', 'duo_mate');
+    const c = await online('100000493', 'third_wheel');
+    await befriend(a, b);
+    await befriend(a, c);
+    await party(a, b);
+
+    a.socket.emit(C.QUEUE_JOIN, { mode: 'duo', arena: 'dsa' });
+    await Promise.all([a, b].map((p) => p.inbox.waitFor(S.QUEUE_STATUS)));
+    h.clock.advance(20_000);
+    h.app.service.tickQueues();
+    const [found] = await Promise.all([a, b].map((p) => p.inbox.waitFor(S.MATCH_FOUND)));
+    assert.equal(found.mode, 'duo');
+    assert.equal(found.players.length, 8);
+    const teamOf = Object.fromEntries(found.players.map((p) => [p.uid, p.team]));
+    assert.equal(teamOf[a.uid], teamOf[b.uid], 'the party is one team');
+    const sizes = Object.values(Object.groupBy(found.players, (p) => p.team)).map((t) => t.length);
+    assert.deepEqual(sizes, [2, 2, 2, 2]);
+    a.socket.emit(C.MATCH_LEAVE, { matchId: found.matchId });
+    b.socket.emit(C.MATCH_LEAVE, { matchId: found.matchId });
+    await Promise.all([a, b].map((p) => p.inbox.waitFor(S.MATCH_LEFT)));
+
+    a.socket.emit(C.PARTY_INVITE, { uid: c.uid });
+    const invite = await c.inbox.waitFor(S.PARTY_INVITED);
+    c.socket.emit(C.PARTY_RESPOND, { partyId: invite.partyId, accept: true });
+    await a.inbox.waitFor(S.PARTY_UPDATE, (v) => v.party?.members.length === 3);
+    a.socket.emit(C.QUEUE_JOIN, { mode: 'duo', arena: 'dsa' });
+    assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'PARTY_TOO_BIG');
+    a.socket.emit(C.QUEUE_JOIN, { mode: 'squad', arena: 'dsa' });
+    await a.inbox.waitFor(S.QUEUE_STATUS);
+  });
+});

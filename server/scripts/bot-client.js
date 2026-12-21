@@ -5,6 +5,7 @@
 //
 //   node scripts/bot-client.js --count 3 --accuracy 0.6
 //   node scripts/bot-client.js --count 100 --loop --quiet      (load)
+//   node scripts/bot-client.js --count 3 --mode duo            (Duo; or squad)
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +18,7 @@ const { values: opt } = parseArgs({
     url: { type: 'string', default: 'http://localhost:3000' },
     count: { type: 'string', default: '1' },
     arena: { type: 'string', default: 'dsa' },
+    mode: { type: 'string', default: 'solo' },
     accuracy: { type: 'string', default: '0.7' },
     'min-latency': { type: 'string', default: '2000' },
     'max-latency': { type: 'string', default: '9000' },
@@ -41,7 +43,7 @@ function runPlayer(n) {
   const socket = io(opt.url, { auth: { devUid: randomUid(), username }, transports: ['websocket'] });
   let matchId = null;
   const queue = () =>
-    socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: opt.arena, ranked: opt.ranked });
+    socket.emit(C.QUEUE_JOIN, { mode: opt.mode, arena: opt.arena, ranked: opt.ranked });
 
   socket.on('connect', () => {
     say(username, 'connected, queueing');
@@ -71,7 +73,7 @@ function runPlayer(n) {
     if (you) say(username, `round ${roundIndex + 1}: ${you.correct ? 'correct' : 'wrong'}  +${you.points} pts  hp ${you.hp}`);
   });
 
-  socket.on(S.PLAYER_ELIMINATED, ({ uid, placement, reason }) => say(username, `${uid} eliminated (#${placement}, ${reason})`));
+  socket.on(S.PLAYER_ELIMINATED, ({ uid, placement, reason }) => say(username, `${uid} eliminated (${placement == null ? "team plays on" : `#${placement}`}, ${reason})`));
 
   socket.on(S.MATCH_END, (end) => {
     stats.matches += 1;
@@ -91,7 +93,7 @@ function runPlayer(n) {
 }
 
 const sockets = Array.from({ length: count }, (_, i) => runPlayer(i + 1));
-console.log(`${count} simulated player(s) → ${opt.url}  arena=${opt.arena} accuracy=${accuracy}`);
+console.log(`${count} simulated player(s) → ${opt.url}  mode=${opt.mode} arena=${opt.arena} accuracy=${accuracy}`);
 
 process.on('SIGINT', () => {
   console.log(`\nmatches ${stats.matches}, wins ${stats.wins}, errors ${stats.errors}`);
