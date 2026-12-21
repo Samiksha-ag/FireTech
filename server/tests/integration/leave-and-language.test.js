@@ -60,6 +60,7 @@ describe('choosing a language', () => {
     assert.deepEqual(byId.dsa, ['python', 'javascript', 'cpp', 'java']);
     assert.deepEqual(byId.development, ['javascript']);
     assert.deepEqual(byId.ai, ['python']);
+    assert.deepEqual(byId.debugging, ['python']);
   });
 
   test('a C++ player gets C++ code (and language-free concept questions) only', async () => {

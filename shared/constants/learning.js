@@ -96,6 +96,28 @@ export const CURRICULUM = Object.freeze({
     { level: 80, title: 'Responsible AI', topics: ['responsible-ai'] },
     { level: 90, title: 'Frontiers', topics: ['frontiers'] },
   ],
+  debugging: [
+    // Reading what went wrong first, then the bugs everyone writes, then the
+    // tools and habits that find them, and finally bugs that only show up live.
+    { level: 0, title: 'Reading error messages', topics: ['error-messages', 'off-by-one'] },
+    { level: 2, title: 'Wrong conditions', topics: ['logic-errors'] },
+    { level: 4, title: 'Types and conversions', topics: ['type-errors'] },
+    { level: 6, title: 'Debugging habits', topics: ['debugging-process'] },
+    { level: 9, title: 'Empty and missing values', topics: ['edge-cases'] },
+    { level: 12, title: 'Shared and mutable state', topics: ['mutation'] },
+    { level: 16, title: 'Scope and names', topics: ['scope'] },
+    { level: 20, title: 'Handling exceptions', topics: ['exceptions'] },
+    { level: 25, title: 'Numbers and text', topics: ['floats', 'string-bugs'] },
+    { level: 30, title: 'Debuggers and breakpoints', topics: ['debugger'] },
+    { level: 35, title: 'Tests that catch bugs', topics: ['testing'] },
+    { level: 40, title: 'Recursion bugs', topics: ['recursion'] },
+    { level: 45, title: 'Version control forensics', topics: ['git-debugging'] },
+    { level: 50, title: 'Async and timing bugs', topics: ['async-bugs'] },
+    { level: 60, title: 'Performance bugs', topics: ['performance'] },
+    { level: 70, title: 'Debugging in production', topics: ['logging', 'observability'] },
+    { level: 80, title: 'Concurrency and memory', topics: ['concurrency', 'memory-leaks'] },
+    { level: 90, title: 'Root cause analysis', topics: ['root-cause'] },
+  ],
   'core-cs': [
     // A beginner-to-developer road: how a computer works first, then the three
     // placement pillars (networks, DBMS, OS) once in breadth and again in depth.

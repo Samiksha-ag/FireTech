@@ -1,0 +1,3138 @@
+[
+ {
+  "id": "c-dbg-52d5f42b82",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugging-process",
+   "concept"
+  ],
+  "prompt": "What is the first thing to do when you get a bug report?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Upgrade every dependency"
+   },
+   {
+    "id": "b",
+    "text": "Add try/except around the whole program"
+   },
+   {
+    "id": "c",
+    "text": "Reproduce the bug reliably"
+   },
+   {
+    "id": "d",
+    "text": "Rewrite the function that seems related"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "If you can't make it happen on demand, you can't tell whether a change fixed it. A reliable repro comes first."
+ },
+ {
+  "id": "c-dbg-9cb57350b8",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugging-process",
+   "concept"
+  ],
+  "prompt": "An error message has a long stack trace. Where does the error actually happen in your code?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In whichever file was edited last"
+   },
+   {
+    "id": "b",
+    "text": "Always on the first line of the trace"
+   },
+   {
+    "id": "c",
+    "text": "Usually in the frame nearest the error line, the deepest call from your own code"
+   },
+   {
+    "id": "d",
+    "text": "In the main function"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A traceback lists the calls that led to the error. Read it from the error message back up to the first line that is your code, not the library's."
+ },
+ {
+  "id": "c-dbg-4af0f35643",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugging-process",
+   "concept"
+  ],
+  "prompt": "What is \"rubber duck debugging\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Debugging with a special duck-themed IDE plugin"
+   },
+   {
+    "id": "b",
+    "text": "Asking someone else to fix it"
+   },
+   {
+    "id": "c",
+    "text": "Explaining the code line by line, out loud, to find where your belief and the code differ"
+   },
+   {
+    "id": "d",
+    "text": "Deleting code until the bug goes away"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Saying what each line should do forces you to check it. The mismatch often appears before you finish."
+ },
+ {
+  "id": "c-dbg-aa0c750439",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugging-process",
+   "concept"
+  ],
+  "prompt": "A bug appeared after 40 lines changed. What is the fastest way to find the line responsible?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Add a print after every line of the whole program"
+   },
+   {
+    "id": "b",
+    "text": "Rewrite the 40 lines from scratch"
+   },
+   {
+    "id": "c",
+    "text": "Undo half the change, test, and keep halving"
+   },
+   {
+    "id": "d",
+    "text": "Read all 40 lines again carefully"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Halving finds one bad change in 40 within about 6 tries. It works on lines, commits and input data alike."
+ },
+ {
+  "id": "c-dbg-dfc551ef8c",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugging-process",
+   "concept"
+  ],
+  "prompt": "Why make a minimal reproducible example before asking for help?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Shorter code always runs faster"
+   },
+   {
+    "id": "b",
+    "text": "Cutting the code down to the smallest failing case often reveals the bug, and makes it easy for others to run"
+   },
+   {
+    "id": "c",
+    "text": "It is required by Python"
+   },
+   {
+    "id": "d",
+    "text": "It hides your project's code from others"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Removing everything unrelated shows which part matters. If the bug vanishes when something is removed, that part is involved."
+ },
+ {
+  "id": "c-dbg-51b6c220dc",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugging-process",
+   "concept"
+  ],
+  "prompt": "You add print statements to find a bug. What should you print?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nothing; prints never help"
+   },
+   {
+    "id": "b",
+    "text": "Only the word \"here\""
+   },
+   {
+    "id": "c",
+    "text": "The values you believe are true at that point, with a label"
+   },
+   {
+    "id": "d",
+    "text": "Every variable in the program"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "\"total before loop: 0\" tests one belief. Unlabelled values or a bare \"here\" tell you little once there are several."
+ },
+ {
+  "id": "c-dbg-14bdd6d487",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugging-process",
+   "concept"
+  ],
+  "prompt": "What does \"it works on my machine\" usually point to?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The code is correct and needs no change"
+   },
+   {
+    "id": "b",
+    "text": "A difference in environment: versions, configuration, data or operating system"
+   },
+   {
+    "id": "c",
+    "text": "The other machine is broken"
+   },
+   {
+    "id": "d",
+    "text": "A compiler bug"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Code that behaves differently in two places depends on something that differs between them. Compare versions, env vars and inputs."
+ },
+ {
+  "id": "c-dbg-32aa3d6226",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugging-process",
+   "concept"
+  ],
+  "prompt": "A fix makes the error disappear, but you don't understand why. What should you do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Find out why before shipping it, or the real cause may still be there"
+   },
+   {
+    "id": "b",
+    "text": "Add more try/except to be safe"
+   },
+   {
+    "id": "c",
+    "text": "Ship it: the error is gone"
+   },
+   {
+    "id": "d",
+    "text": "Revert every other change"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A fix you can't explain may only hide a symptom. The bug can come back in a different form."
+ },
+ {
+  "id": "c-dbg-5dab8385bf",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugging-process",
+   "concept"
+  ],
+  "prompt": "Which error message tells you the most?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A screenshot of the whole screen with no error visible"
+   },
+   {
+    "id": "b",
+    "text": "\"Something is wrong with the login\""
+   },
+   {
+    "id": "c",
+    "text": "\"It doesn't work\""
+   },
+   {
+    "id": "d",
+    "text": "The exact text, including the exception type and the line number"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The type, the message and the line point straight at a place to look. Copy them exactly when reporting a bug."
+ },
+ {
+  "id": "c-dbg-965d25aedf",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugging-process",
+   "concept"
+  ],
+  "prompt": "What is a regression?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Something that used to work and broke after a change"
+   },
+   {
+    "id": "b",
+    "text": "A statistics technique for debugging"
+   },
+   {
+    "id": "c",
+    "text": "A bug that was always there"
+   },
+   {
+    "id": "d",
+    "text": "Rolling back a deployment"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Regressions are the reason to keep tests: a test that once passed and now fails points at the change that broke it."
+ },
+ {
+  "id": "c-dbg-a3dee55b32",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugging-process",
+   "concept"
+  ],
+  "prompt": "You changed three things at once and the bug is gone. What's the problem?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nothing, three changes are faster than one"
+   },
+   {
+    "id": "b",
+    "text": "The bug will definitely come back"
+   },
+   {
+    "id": "c",
+    "text": "Changing three things is not allowed by git"
+   },
+   {
+    "id": "d",
+    "text": "You don't know which change fixed it, or whether the other two broke something else"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Change one thing at a time and re-test, so each result tells you something."
+ },
+ {
+  "id": "c-dbg-f97d572799",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugging-process",
+   "concept"
+  ],
+  "prompt": "What is an assertion in code?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A way to skip a function"
+   },
+   {
+    "id": "b",
+    "text": "A type of loop"
+   },
+   {
+    "id": "c",
+    "text": "A check that stops the program if something you believe must be true is false"
+   },
+   {
+    "id": "d",
+    "text": "A comment describing the code"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "assert total >= 0 turns a silent wrong value into an immediate, located failure."
+ },
+ {
+  "id": "c-dbg-174b21db1f",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugging-process",
+   "concept"
+  ],
+  "prompt": "Why should you read the error message before searching online?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It usually says what went wrong and where, which is faster than any search"
+   },
+   {
+    "id": "b",
+    "text": "Searching is not allowed during debugging"
+   },
+   {
+    "id": "c",
+    "text": "Search engines can't read error messages"
+   },
+   {
+    "id": "d",
+    "text": "Error messages are always wrong"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Many errors (KeyError: 'name', IndexError at line 12) explain themselves. Search with the exact message when they don't."
+ },
+ {
+  "id": "c-dbg-7d08bcbc6d",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugging-process",
+   "concept"
+  ],
+  "prompt": "A program fails only for one user's data. What is a good next step?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Ask the user to try again later"
+   },
+   {
+    "id": "b",
+    "text": "Assume the user made a typo"
+   },
+   {
+    "id": "c",
+    "text": "Delete the user's data"
+   },
+   {
+    "id": "d",
+    "text": "Get a copy of that input and reproduce the failure with it"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Bugs that depend on data need that data. Often it's an edge case: an empty field, a long name, a special character."
+ },
+ {
+  "id": "c-dbg-1017120779",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugger",
+   "concept"
+  ],
+  "prompt": "What is a breakpoint?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The point where a loop ends"
+   },
+   {
+    "id": "b",
+    "text": "A line that crashes the program on purpose"
+   },
+   {
+    "id": "c",
+    "text": "A marker that pauses the program at a line so you can inspect it"
+   },
+   {
+    "id": "d",
+    "text": "A comment the compiler ignores"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "When execution stops at a breakpoint you can read every variable, step forward and watch the values change."
+ },
+ {
+  "id": "c-dbg-6c3da55f8e",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugger",
+   "concept"
+  ],
+  "prompt": "In a debugger, what does \"step over\" do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Goes inside the function called on this line"
+   },
+   {
+    "id": "b",
+    "text": "Skips the current line without running it"
+   },
+   {
+    "id": "c",
+    "text": "Runs the current line, including any function it calls, and stops at the next line"
+   },
+   {
+    "id": "d",
+    "text": "Runs until the program ends"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Step over treats a function call as one step. Use step into when the bug might be inside that function."
+ },
+ {
+  "id": "c-dbg-9b4a1619e0",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugger",
+   "concept"
+  ],
+  "prompt": "In a debugger, what does \"step into\" do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Skips to the next breakpoint"
+   },
+   {
+    "id": "b",
+    "text": "Runs the rest of the function and returns"
+   },
+   {
+    "id": "c",
+    "text": "Restarts the program"
+   },
+   {
+    "id": "d",
+    "text": "Moves inside the function called on the current line"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Step into follows the call so you can watch the function work line by line."
+ },
+ {
+  "id": "c-dbg-590e05c4b0",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugger",
+   "concept"
+  ],
+  "prompt": "What does \"step out\" do in a debugger?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Goes into the next function call"
+   },
+   {
+    "id": "b",
+    "text": "Deletes the breakpoint"
+   },
+   {
+    "id": "c",
+    "text": "Exits the debugger"
+   },
+   {
+    "id": "d",
+    "text": "Finishes the current function and stops back in its caller"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Use it when you stepped into a function you don't need to watch any further."
+ },
+ {
+  "id": "c-dbg-196b449131",
+  "arena": "debugging",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugger",
+   "concept"
+  ],
+  "prompt": "What does the call stack panel in a debugger show?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The lines that have breakpoints"
+   },
+   {
+    "id": "b",
+    "text": "Every variable in the program"
+   },
+   {
+    "id": "c",
+    "text": "The program's memory usage"
+   },
+   {
+    "id": "d",
+    "text": "The chain of function calls that led to the current line"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Clicking a frame in the call stack shows that caller's variables, which helps when a bad value was passed in."
+ },
+ {
+  "id": "c-dbg-fa2fe82338",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugger",
+   "concept"
+  ],
+  "prompt": "What is a conditional breakpoint?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A breakpoint that runs code instead of pausing"
+   },
+   {
+    "id": "b",
+    "text": "A breakpoint that only works in if statements"
+   },
+   {
+    "id": "c",
+    "text": "A breakpoint that pauses only when an expression is true, such as i == 999"
+   },
+   {
+    "id": "d",
+    "text": "A breakpoint that pauses on every line"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Pausing 1,000 times to reach the iteration that fails is slow. A condition stops right at the interesting one."
+ },
+ {
+  "id": "c-dbg-1c5ee9c119",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugger",
+   "concept"
+  ],
+  "prompt": "What does a watch expression in a debugger do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Shows the value of an expression every time the program pauses"
+   },
+   {
+    "id": "b",
+    "text": "Pauses whenever any variable changes"
+   },
+   {
+    "id": "c",
+    "text": "Times how long a line takes"
+   },
+   {
+    "id": "d",
+    "text": "Records the program's output"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Watching len(queue) or user.id saves retyping it at every pause."
+ },
+ {
+  "id": "c-dbg-271d52c39f",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugger",
+   "concept"
+  ],
+  "prompt": "Python stops at breakpoint() in your code. Which module does it start by default?",
+  "options": [
+   {
+    "id": "a",
+    "text": "logging"
+   },
+   {
+    "id": "b",
+    "text": "timeit"
+   },
+   {
+    "id": "c",
+    "text": "unittest"
+   },
+   {
+    "id": "d",
+    "text": "pdb, the Python debugger"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "breakpoint() (Python 3.7+) calls pdb.set_trace() unless PYTHONBREAKPOINT says otherwise. Type n to step, s to step in, p x to print x."
+ },
+ {
+  "id": "c-dbg-ef98f7a9e3",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugger",
+   "concept"
+  ],
+  "prompt": "What is a logpoint (tracepoint) in an editor's debugger?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A breakpoint that prints a message instead of pausing"
+   },
+   {
+    "id": "b",
+    "text": "A breakpoint that writes to the git log"
+   },
+   {
+    "id": "c",
+    "text": "A line that is always skipped"
+   },
+   {
+    "id": "d",
+    "text": "A breakpoint that only works in production"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Logpoints give print-debugging without editing the code, so nothing has to be cleaned up later."
+ },
+ {
+  "id": "c-dbg-a5a50feabb",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "debugger",
+   "concept"
+  ],
+  "prompt": "Why can stepping through code with a debugger hide a timing bug?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Debuggers always fix race conditions"
+   },
+   {
+    "id": "b",
+    "text": "Pausing changes the timing, so a race that needs things to happen close together may stop happening"
+   },
+   {
+    "id": "c",
+    "text": "Breakpoints change the values of variables"
+   },
+   {
+    "id": "d",
+    "text": "Debuggers can't run code with threads"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Bugs that vanish when observed (\"heisenbugs\") are often timing-dependent. Use logs with timestamps instead."
+ },
+ {
+  "id": "c-dbg-007fe4d687",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "testing",
+   "concept"
+  ],
+  "prompt": "A bug is reported. What is a good first step before changing the code?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Change the code and test it manually once"
+   },
+   {
+    "id": "b",
+    "text": "Delete the tests that might be affected"
+   },
+   {
+    "id": "c",
+    "text": "Skip testing for this fix"
+   },
+   {
+    "id": "d",
+    "text": "Write a test that fails because of the bug"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The failing test proves the bug exists, shows when it is fixed, and stops it from coming back."
+ },
+ {
+  "id": "c-dbg-05cfa81f8c",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "testing",
+   "concept"
+  ],
+  "prompt": "What is a unit test?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A test that measures speed"
+   },
+   {
+    "id": "b",
+    "text": "A test of the whole system with real users"
+   },
+   {
+    "id": "c",
+    "text": "A test of one small piece, such as one function, on its own"
+   },
+   {
+    "id": "d",
+    "text": "A test that only runs in production"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Unit tests are fast and point straight at the broken piece. Integration tests check that pieces work together."
+ },
+ {
+  "id": "c-dbg-6d1ea4b444",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "testing",
+   "concept"
+  ],
+  "prompt": "A test passes on its own but fails when the whole suite runs. What is a likely cause?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The test framework is broken"
+   },
+   {
+    "id": "b",
+    "text": "The test is too short"
+   },
+   {
+    "id": "c",
+    "text": "The computer is too slow"
+   },
+   {
+    "id": "d",
+    "text": "Tests share state: an earlier test leaves data or settings that this one doesn't expect"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Each test should set up and clean up its own state. Order-dependent tests hide real bugs and create fake ones."
+ },
+ {
+  "id": "c-dbg-29c482d1a6",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "testing",
+   "concept"
+  ],
+  "prompt": "What is a flaky test?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A test with no assertions"
+   },
+   {
+    "id": "b",
+    "text": "A test that always fails"
+   },
+   {
+    "id": "c",
+    "text": "A test that sometimes passes and sometimes fails on the same code"
+   },
+   {
+    "id": "d",
+    "text": "A test that takes a long time"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Flakiness usually comes from timing, randomness, shared state or the network. Fix it; a test that cries wolf gets ignored."
+ },
+ {
+  "id": "c-dbg-d962192959",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "testing",
+   "concept"
+  ],
+  "prompt": "Which inputs are most likely to expose a bug in a function that takes a list?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only a typical list of five numbers"
+   },
+   {
+    "id": "b",
+    "text": "Edge cases: an empty list, one item, duplicates, and very large lists"
+   },
+   {
+    "id": "c",
+    "text": "The same list every time"
+   },
+   {
+    "id": "d",
+    "text": "Lists that are already sorted only"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Bugs live at the edges: loops that never run, first and last items, ties."
+ },
+ {
+  "id": "c-dbg-c3ffea0218",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "testing",
+   "concept"
+  ],
+  "prompt": "A function should reject ages below 0 and above 150. Which test values check the boundaries?",
+  "options": [
+   {
+    "id": "a",
+    "text": "25 and 30"
+   },
+   {
+    "id": "b",
+    "text": "-1, 0, 150 and 151"
+   },
+   {
+    "id": "c",
+    "text": "1000 and 2000"
+   },
+   {
+    "id": "d",
+    "text": "75 only"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Off-by-one errors live at boundaries, so test right at each limit and just past it."
+ },
+ {
+  "id": "c-dbg-ea038858cd",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "testing",
+   "concept"
+  ],
+  "prompt": "What does a mock (test double) do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Copies the production database"
+   },
+   {
+    "id": "b",
+    "text": "Stands in for a real dependency, like a database or API, so a test can control it"
+   },
+   {
+    "id": "c",
+    "text": "Makes fun of bad code"
+   },
+   {
+    "id": "d",
+    "text": "Runs the test twice"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A mock lets you test how your code handles a timeout or an error response without a real service."
+ },
+ {
+  "id": "c-dbg-d86e18630d",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "testing",
+   "concept"
+  ],
+  "prompt": "100% line coverage means:",
+  "options": [
+   {
+    "id": "a",
+    "text": "Every line ran at least once during the tests, not that every case is correct"
+   },
+   {
+    "id": "b",
+    "text": "The tests are fast"
+   },
+   {
+    "id": "c",
+    "text": "Every possible input was tested"
+   },
+   {
+    "id": "d",
+    "text": "The code has no bugs"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Coverage shows what was never run. A line can run with values that never trigger its bug."
+ },
+ {
+  "id": "c-dbg-d74ddb92a5",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "testing",
+   "concept"
+  ],
+  "prompt": "What is property-based testing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Writing one test per class property"
+   },
+   {
+    "id": "b",
+    "text": "Testing only object properties"
+   },
+   {
+    "id": "c",
+    "text": "Generating many random inputs and checking a rule that must always hold, such as sorted(x) having the same length as x"
+   },
+   {
+    "id": "d",
+    "text": "Testing the properties panel of a UI"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Tools like Hypothesis find inputs you would never think to write by hand, then shrink them to a minimal failing case."
+ },
+ {
+  "id": "c-dbg-ad04ea308a",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "testing",
+   "concept"
+  ],
+  "prompt": "A test checks that a function \"doesn't crash\" but has no assertion. What's the problem?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nothing, that is a complete test"
+   },
+   {
+    "id": "b",
+    "text": "It will run too slowly"
+   },
+   {
+    "id": "c",
+    "text": "Tests must always crash"
+   },
+   {
+    "id": "d",
+    "text": "It passes even when the function returns a wrong answer"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A test needs to compare the result with an expected value; otherwise wrong output looks like success."
+ },
+ {
+  "id": "c-dbg-d6ee22b046",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "testing",
+   "concept"
+  ],
+  "prompt": "What does \"red, green, refactor\" describe?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Write a failing test, make it pass, then clean up the code with the test as a safety net"
+   },
+   {
+    "id": "b",
+    "text": "A git branching strategy"
+   },
+   {
+    "id": "c",
+    "text": "Three levels of bug severity"
+   },
+   {
+    "id": "d",
+    "text": "The colours of a stack trace"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "That cycle is test-driven development. The test written first defines what \"fixed\" means."
+ },
+ {
+  "id": "c-dbg-b9274b67c3",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "testing",
+   "concept"
+  ],
+  "prompt": "Why should a test for a bug use the smallest input that shows it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It makes the code faster"
+   },
+   {
+    "id": "b",
+    "text": "Big inputs can't fail"
+   },
+   {
+    "id": "c",
+    "text": "When it fails later, a small input makes the cause obvious"
+   },
+   {
+    "id": "d",
+    "text": "Small inputs are required by test frameworks"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A failing test on a 3-item list is far easier to debug than one on a 10,000-row file."
+ },
+ {
+  "id": "c-dbg-af5ba5e8f3",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "git-debugging",
+   "concept"
+  ],
+  "prompt": "What does git bisect do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Binary-searches the commit history to find the first commit where a bug appears"
+   },
+   {
+    "id": "b",
+    "text": "Merges two branches"
+   },
+   {
+    "id": "c",
+    "text": "Deletes half of the branches"
+   },
+   {
+    "id": "d",
+    "text": "Splits a commit into two"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "You mark one good and one bad commit; git checks out the middle one, you test it, and repeat. 1,000 commits take about 10 steps."
+ },
+ {
+  "id": "c-dbg-1f6fa54677",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "git-debugging",
+   "concept"
+  ],
+  "prompt": "After running git bisect start, which two commands mark the search range?",
+  "options": [
+   {
+    "id": "a",
+    "text": "git bisect bad (a broken commit) and git bisect good <commit> (a working one)"
+   },
+   {
+    "id": "b",
+    "text": "git bisect old and git bisect older"
+   },
+   {
+    "id": "c",
+    "text": "git bisect on and git bisect off"
+   },
+   {
+    "id": "d",
+    "text": "git bisect left and git bisect right"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Then git checks out commits in between, and you answer good or bad each time until it names the culprit."
+ },
+ {
+  "id": "c-dbg-4313296fb3",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "git-debugging",
+   "concept"
+  ],
+  "prompt": "How can git bisect run without you answering each step?",
+  "options": [
+   {
+    "id": "a",
+    "text": "git bisect run <script>, where the script exits 0 for good and non-zero for bad"
+   },
+   {
+    "id": "b",
+    "text": "git bisect --fast"
+   },
+   {
+    "id": "c",
+    "text": "git bisect auto"
+   },
+   {
+    "id": "d",
+    "text": "It can't; every step must be answered by hand"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A test that reproduces the bug turns the whole search into one command."
+ },
+ {
+  "id": "c-dbg-4e6c9ca2a7",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "git-debugging",
+   "concept"
+  ],
+  "prompt": "What does git blame show?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Which commit and author last changed each line of a file"
+   },
+   {
+    "id": "b",
+    "text": "Which developer caused the most bugs"
+   },
+   {
+    "id": "c",
+    "text": "Deleted files"
+   },
+   {
+    "id": "d",
+    "text": "The lines with errors"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "It finds the commit that introduced a line, and its message often explains why the line is there."
+ },
+ {
+  "id": "c-dbg-4ced40630b",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "git-debugging",
+   "concept"
+  ],
+  "prompt": "Which command shows exactly what changed in your working files compared to the last commit?",
+  "options": [
+   {
+    "id": "a",
+    "text": "git status"
+   },
+   {
+    "id": "b",
+    "text": "git branch"
+   },
+   {
+    "id": "c",
+    "text": "git diff"
+   },
+   {
+    "id": "d",
+    "text": "git log"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "When \"it worked an hour ago\", git diff shows everything you changed since."
+ },
+ {
+  "id": "c-dbg-9dbac8531f",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "git-debugging",
+   "concept"
+  ],
+  "prompt": "You want to set your uncommitted changes aside to test whether the bug exists without them. Which command?",
+  "options": [
+   {
+    "id": "a",
+    "text": "git stash"
+   },
+   {
+    "id": "b",
+    "text": "git reset --hard"
+   },
+   {
+    "id": "c",
+    "text": "git commit --amend"
+   },
+   {
+    "id": "d",
+    "text": "git rebase"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "git stash saves the changes and cleans the tree; git stash pop brings them back. reset --hard would throw them away."
+ },
+ {
+  "id": "c-dbg-9ac236dcc2",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "git-debugging",
+   "concept"
+  ],
+  "prompt": "Which command searches every commit's changes for when a line containing \"max_retries\" was added or removed?",
+  "options": [
+   {
+    "id": "a",
+    "text": "git log -S max_retries"
+   },
+   {
+    "id": "b",
+    "text": "git grep max_retries"
+   },
+   {
+    "id": "c",
+    "text": "git find max_retries"
+   },
+   {
+    "id": "d",
+    "text": "git blame max_retries"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The -S \"pickaxe\" finds commits that changed how often the text appears. git grep only searches current files."
+ },
+ {
+  "id": "c-dbg-1994dd8388",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "git-debugging",
+   "concept"
+  ],
+  "prompt": "Why are small, focused commits helpful when debugging later?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Big commits are rejected by git"
+   },
+   {
+    "id": "b",
+    "text": "Git runs faster with small commits"
+   },
+   {
+    "id": "c",
+    "text": "bisect and blame then point at a small change that is easy to understand"
+   },
+   {
+    "id": "d",
+    "text": "Small commits can't contain bugs"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A bisect that lands on a 2,000-line \"misc changes\" commit has not narrowed things down much."
+ },
+ {
+  "id": "c-dbg-f3aed19241",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "git-debugging",
+   "concept"
+  ],
+  "prompt": "What does git revert <commit> do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Moves the branch back to that commit"
+   },
+   {
+    "id": "b",
+    "text": "Creates a new commit that undoes that commit's changes"
+   },
+   {
+    "id": "c",
+    "text": "Deletes the commit from history"
+   },
+   {
+    "id": "d",
+    "text": "Restores a deleted branch"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "revert is the safe way to undo a bad change that others already pulled, because history is kept."
+ },
+ {
+  "id": "c-dbg-b1bc539cec",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "git-debugging",
+   "concept"
+  ],
+  "prompt": "You need to see what the code looked like in a commit from last week. Which command?",
+  "options": [
+   {
+    "id": "a",
+    "text": "git checkout <commit> (or git switch --detach <commit>)"
+   },
+   {
+    "id": "b",
+    "text": "git blame <commit>"
+   },
+   {
+    "id": "c",
+    "text": "git log --last-week"
+   },
+   {
+    "id": "d",
+    "text": "git revert <commit>"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "You can run the old version, check whether the bug exists, then go back with git switch -."
+ },
+ {
+  "id": "c-dbg-296aefe8d8",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "async-bugs",
+   "concept"
+  ],
+  "prompt": "In JavaScript, a function calls fetch() but forgets await. What does the variable hold?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An error"
+   },
+   {
+    "id": "b",
+    "text": "A Promise, not the response"
+   },
+   {
+    "id": "c",
+    "text": "undefined"
+   },
+   {
+    "id": "d",
+    "text": "The response data"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Without await you get the pending Promise. A common symptom: \"[object Promise]\" shown on a page, or .json is not a function."
+ },
+ {
+  "id": "c-dbg-7f519890b5",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "async-bugs",
+   "concept"
+  ],
+  "prompt": "An async function throws, and nobody awaits or catches its Promise. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The error is ignored silently and safely"
+   },
+   {
+    "id": "b",
+    "text": "The error becomes an unhandled promise rejection, and the code that should handle it never sees it"
+   },
+   {
+    "id": "c",
+    "text": "The browser retries the function"
+   },
+   {
+    "id": "d",
+    "text": "The function returns null"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Always await or .catch() a Promise. Node crashes on unhandled rejections by default."
+ },
+ {
+  "id": "c-dbg-0f048c2486",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "async-bugs",
+   "concept"
+  ],
+  "prompt": "Why does this pattern often give wrong results: two requests start, and whichever finishes last overwrites the screen?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The second request always fails"
+   },
+   {
+    "id": "b",
+    "text": "Requests always finish in order"
+   },
+   {
+    "id": "c",
+    "text": "JavaScript can only make one request at a time"
+   },
+   {
+    "id": "d",
+    "text": "Responses can arrive in a different order from the requests, so an old answer can replace a newer one"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Typing \"ab\" then \"abc\" in a search box can end with results for \"ab\". Ignore stale responses or cancel them."
+ },
+ {
+  "id": "c-dbg-61c776c0b4",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "async-bugs",
+   "concept"
+  ],
+  "prompt": "Two async tasks run one after another with await, but they don't depend on each other. How can they finish sooner?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Add more await keywords"
+   },
+   {
+    "id": "b",
+    "text": "Use setTimeout between them"
+   },
+   {
+    "id": "c",
+    "text": "Start both and await them together with Promise.all"
+   },
+   {
+    "id": "d",
+    "text": "Put them in a for loop"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "await a(); await b(); waits for a before starting b. Promise.all([a(), b()]) runs them at the same time."
+ },
+ {
+  "id": "c-dbg-787f6d0c4a",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "async-bugs",
+   "concept"
+  ],
+  "prompt": "Inside array.forEach(async (x) => { await save(x); }), when does the code after forEach run?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Never"
+   },
+   {
+    "id": "b",
+    "text": "Immediately, before the saves finish, because forEach doesn't wait for async callbacks"
+   },
+   {
+    "id": "c",
+    "text": "After every save finishes"
+   },
+   {
+    "id": "d",
+    "text": "After the first save finishes"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "forEach ignores the Promises it gets back. Use for...of with await, or Promise.all(items.map(save))."
+ },
+ {
+  "id": "c-dbg-e5940cd90c",
+  "arena": "debugging",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "async-bugs",
+   "concept"
+  ],
+  "prompt": "A test passes sometimes and fails sometimes because it checks a value before an async update finishes. What is the fix?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Run the test twice"
+   },
+   {
+    "id": "b",
+    "text": "Make the test check nothing"
+   },
+   {
+    "id": "c",
+    "text": "Wait for the update (await it, or wait for the event) instead of sleeping for a fixed time"
+   },
+   {
+    "id": "d",
+    "text": "Add sleep(1000) before the check"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A fixed sleep is either too short on a slow machine or wastes time on a fast one. Wait for the actual condition."
+ },
+ {
+  "id": "c-dbg-224936f442",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "async-bugs",
+   "concept"
+  ],
+  "prompt": "A UI shows a spinner forever after a request fails. What is the most likely bug?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The request was too fast"
+   },
+   {
+    "id": "b",
+    "text": "The loading flag is only cleared on success; the error path never resets it"
+   },
+   {
+    "id": "c",
+    "text": "The browser cache is full"
+   },
+   {
+    "id": "d",
+    "text": "The spinner animation is broken"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Reset state in a finally block, so success and failure both end the loading state."
+ },
+ {
+  "id": "c-dbg-ce15dc32f7",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "async-bugs",
+   "concept"
+  ],
+  "prompt": "What is a race condition?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A bug that only occurs in fast programs"
+   },
+   {
+    "id": "b",
+    "text": "A bug where the result depends on the timing or order of events that are not controlled"
+   },
+   {
+    "id": "c",
+    "text": "A competition between developers"
+   },
+   {
+    "id": "d",
+    "text": "A loop that runs too many times"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Two tasks reading and writing the same value can interleave differently each run, so the bug appears only sometimes."
+ },
+ {
+  "id": "c-dbg-d3c85510c6",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "async-bugs",
+   "concept"
+  ],
+  "prompt": "setTimeout(fn, 0) in JavaScript runs fn:",
+  "options": [
+   {
+    "id": "a",
+    "text": "Exactly 0 milliseconds later, interrupting the current code"
+   },
+   {
+    "id": "b",
+    "text": "Never"
+   },
+   {
+    "id": "c",
+    "text": "Immediately, before the next line"
+   },
+   {
+    "id": "d",
+    "text": "After the current code and all queued microtasks (like resolved promises) finish"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A timer callback waits for the call stack to empty and for the microtask queue to drain."
+ },
+ {
+  "id": "c-dbg-8968f22890",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "async-bugs",
+   "concept"
+  ],
+  "prompt": "A Node server becomes slow for everyone when one user uploads a large file to be parsed. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Large files always crash Node"
+   },
+   {
+    "id": "b",
+    "text": "The network is saturated by one file"
+   },
+   {
+    "id": "c",
+    "text": "The parsing is synchronous and blocks the single event loop thread, so no other request is handled"
+   },
+   {
+    "id": "d",
+    "text": "Node can only handle one user at a time"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "CPU-heavy work on the event loop stops all other callbacks. Stream it, split it up, or move it to a worker thread."
+ },
+ {
+  "id": "c-dbg-9888494d85",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "performance",
+   "concept"
+  ],
+  "prompt": "What should you do before optimising slow code?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Switch to a faster language"
+   },
+   {
+    "id": "b",
+    "text": "Add caching everywhere"
+   },
+   {
+    "id": "c",
+    "text": "Rewrite the slowest-looking function"
+   },
+   {
+    "id": "d",
+    "text": "Measure with a profiler to find where the time actually goes"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Guesses about hot spots are often wrong. A profiler shows the few functions that take most of the time."
+ },
+ {
+  "id": "c-dbg-9a53119631",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "performance",
+   "concept"
+  ],
+  "prompt": "A page loads 100 posts, then runs one database query per post to fetch its author. What is this called?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The N+1 query problem"
+   },
+   {
+    "id": "b",
+    "text": "A memory leak"
+   },
+   {
+    "id": "c",
+    "text": "A race condition"
+   },
+   {
+    "id": "d",
+    "text": "A deadlock"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "1 query plus N more. Fetch all the authors in one query (a join, or WHERE id IN ...) instead."
+ },
+ {
+  "id": "c-dbg-35edf31ec8",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "performance",
+   "concept"
+  ],
+  "prompt": "Code checks `if item in seen` inside a loop, where seen is a list with 100,000 items. Why is it slow?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The list is sorted"
+   },
+   {
+    "id": "b",
+    "text": "Loops are always slow in Python"
+   },
+   {
+    "id": "c",
+    "text": "`in` is slow for every type"
+   },
+   {
+    "id": "d",
+    "text": "Searching a list is O(n), so the loop does O(n^2) work; a set makes each check about O(1)"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Membership tests on a list scan it; a hash set jumps straight to the answer."
+ },
+ {
+  "id": "c-dbg-dfc1256d13",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "performance",
+   "concept"
+  ],
+  "prompt": "Building a long string with s = s + piece in a loop can be slow because:",
+  "options": [
+   {
+    "id": "a",
+    "text": "The loop runs twice"
+   },
+   {
+    "id": "b",
+    "text": "+ only works on numbers"
+   },
+   {
+    "id": "c",
+    "text": "Strings can't be longer than 1,000 characters"
+   },
+   {
+    "id": "d",
+    "text": "Each + may copy the whole string so far, so the total work grows quadratically"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Collect pieces in a list and join them once: ''.join(pieces)."
+ },
+ {
+  "id": "c-dbg-1f32b4fd7f",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "performance",
+   "concept"
+  ],
+  "prompt": "What does a flame graph show?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Errors in red"
+   },
+   {
+    "id": "b",
+    "text": "Network requests in order"
+   },
+   {
+    "id": "c",
+    "text": "Memory leaks over time"
+   },
+   {
+    "id": "d",
+    "text": "Which functions use the most time, as stacked bars sized by time"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The widest bars are where time goes. Look for wide frames in your own code."
+ },
+ {
+  "id": "c-dbg-48d7470a35",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "performance",
+   "concept"
+  ],
+  "prompt": "A query is fast with 100 rows but very slow with 1,000,000. What is the usual fix?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Use more SELECT * queries"
+   },
+   {
+    "id": "b",
+    "text": "Fetch all rows and filter in code"
+   },
+   {
+    "id": "c",
+    "text": "Add an index on the columns the query filters or sorts on"
+   },
+   {
+    "id": "d",
+    "text": "Restart the database"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Without an index the database scans every row. EXPLAIN shows whether an index is used."
+ },
+ {
+  "id": "c-dbg-a76dd1d176",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "performance",
+   "concept"
+  ],
+  "prompt": "Why can a benchmark run only once give misleading numbers?",
+  "options": [
+   {
+    "id": "a",
+    "text": "One run is always exact"
+   },
+   {
+    "id": "b",
+    "text": "Benchmarks must run in production"
+   },
+   {
+    "id": "c",
+    "text": "The first run includes warm-up costs (caches, JIT, loading), and timing noise varies run to run"
+   },
+   {
+    "id": "d",
+    "text": "Computers get slower each run"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Repeat several times, discard warm-up, and compare medians."
+ },
+ {
+  "id": "c-dbg-2be09e0bcf",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "performance",
+   "concept"
+  ],
+  "prompt": "A function is called 10,000 times with the same few arguments and always returns the same result for each. What helps?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Running it with a debugger"
+   },
+   {
+    "id": "b",
+    "text": "Adding more parameters"
+   },
+   {
+    "id": "c",
+    "text": "Memoization: cache results by argument"
+   },
+   {
+    "id": "d",
+    "text": "Calling it in a new thread"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "functools.lru_cache does this in Python, as long as the function has no side effects."
+ },
+ {
+  "id": "c-dbg-bb575245ed",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "performance",
+   "concept"
+  ],
+  "prompt": "What is the difference between latency and throughput?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They are the same thing"
+   },
+   {
+    "id": "b",
+    "text": "Throughput is only for databases"
+   },
+   {
+    "id": "c",
+    "text": "Latency is how long one request takes; throughput is how many requests are handled per second"
+   },
+   {
+    "id": "d",
+    "text": "Latency is about memory; throughput is about CPU"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Batching can raise throughput while making each request wait longer, so measure the one that matters."
+ },
+ {
+  "id": "c-dbg-66bfaca590",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "performance",
+   "concept"
+  ],
+  "prompt": "A loop calls an API once per item, and each call takes 200 ms. Which change helps most for 500 items?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Make the loop variable shorter"
+   },
+   {
+    "id": "b",
+    "text": "Batch the items into a few calls, or make the calls concurrently"
+   },
+   {
+    "id": "c",
+    "text": "Print less inside the loop"
+   },
+   {
+    "id": "d",
+    "text": "Use a while loop instead of for"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "500 calls one after another is 100 s of waiting. The waiting, not the loop, is the cost."
+ },
+ {
+  "id": "c-dbg-1ca459aa4b",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "logging",
+   "concept"
+  ],
+  "prompt": "Which log line is most useful for debugging later?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A message with a timestamp, level, request id and the relevant values"
+   },
+   {
+    "id": "b",
+    "text": "\"error\""
+   },
+   {
+    "id": "c",
+    "text": "\"something went wrong!!!\""
+   },
+   {
+    "id": "d",
+    "text": "\"here 2\""
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "\"2026-12-21T10:01:03Z ERROR req=8f2 payment failed: card_declined user=314\" can be searched and tied to one request."
+ },
+ {
+  "id": "c-dbg-bb4fe30b62",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "logging",
+   "concept"
+  ],
+  "prompt": "What is the purpose of log levels such as DEBUG, INFO, WARNING and ERROR?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To sort logs alphabetically"
+   },
+   {
+    "id": "b",
+    "text": "To make logs smaller on disk only"
+   },
+   {
+    "id": "c",
+    "text": "To encrypt the logs"
+   },
+   {
+    "id": "d",
+    "text": "To filter how much detail is recorded and to make serious events easy to find"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Production often records INFO and above; DEBUG can be switched on while chasing a problem."
+ },
+ {
+  "id": "c-dbg-a2d1cd6e9b",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "logging",
+   "concept"
+  ],
+  "prompt": "Why shouldn't you log passwords, tokens or full card numbers?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It makes the logs slower to write"
+   },
+   {
+    "id": "b",
+    "text": "Logs are copied, stored and read widely, so secrets in them leak"
+   },
+   {
+    "id": "c",
+    "text": "It is fine as long as the log level is DEBUG"
+   },
+   {
+    "id": "d",
+    "text": "Logs can't store long strings"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Treat logs as semi-public. Mask or drop sensitive fields before logging."
+ },
+ {
+  "id": "c-dbg-46f4f55e58",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "logging",
+   "concept"
+  ],
+  "prompt": "What is structured logging?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Writing log entries as fields (for example JSON) instead of free text, so they can be searched and filtered"
+   },
+   {
+    "id": "b",
+    "text": "Writing logs in alphabetical order"
+   },
+   {
+    "id": "c",
+    "text": "Using one log file per class"
+   },
+   {
+    "id": "d",
+    "text": "Logging only at the start of each function"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "{\"level\":\"error\",\"user\":314,\"event\":\"login_failed\"} lets you query every failed login for user 314."
+ },
+ {
+  "id": "c-dbg-d21469254c",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "logging",
+   "concept"
+  ],
+  "prompt": "A request passes through five services. How do you find all of its log lines?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It can't be done"
+   },
+   {
+    "id": "b",
+    "text": "Log everything to the same file"
+   },
+   {
+    "id": "c",
+    "text": "Search each service's logs by time only"
+   },
+   {
+    "id": "d",
+    "text": "Give it a correlation (request) id and include that id in every log line in every service"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The id ties the story together across processes and machines."
+ },
+ {
+  "id": "c-dbg-4312ae53cb",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "logging",
+   "concept"
+  ],
+  "prompt": "Code catches an exception and logs only \"failed\". What important information is lost?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The current time"
+   },
+   {
+    "id": "b",
+    "text": "The exception type, message and stack trace that show where and why"
+   },
+   {
+    "id": "c",
+    "text": "Nothing, \"failed\" is enough"
+   },
+   {
+    "id": "d",
+    "text": "The log level"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Log the exception itself (logger.exception(...) in Python) so the trace is kept."
+ },
+ {
+  "id": "c-dbg-1cfd3b2bec",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "logging",
+   "concept"
+  ],
+  "prompt": "What is wrong with `except Exception: pass` in production code?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is a syntax error"
+   },
+   {
+    "id": "b",
+    "text": "It makes the program slower"
+   },
+   {
+    "id": "c",
+    "text": "It catches too few errors"
+   },
+   {
+    "id": "d",
+    "text": "Errors vanish without a trace, so the bug shows up later as wrong data with no clue to its cause"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "If you catch, log or handle it. Silently swallowing errors turns a crash with a stack trace into a mystery."
+ },
+ {
+  "id": "c-dbg-4a66a8ff1b",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "observability",
+   "concept"
+  ],
+  "prompt": "What are the three classic pillars of observability?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Errors, warnings and info"
+   },
+   {
+    "id": "b",
+    "text": "Logs, metrics and traces"
+   },
+   {
+    "id": "c",
+    "text": "Tests, builds and deploys"
+   },
+   {
+    "id": "d",
+    "text": "CPU, memory and disk"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Metrics show that something is wrong, traces show where in a request, and logs show the details."
+ },
+ {
+  "id": "c-dbg-4e1d6b1263",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "observability",
+   "concept"
+  ],
+  "prompt": "What does a distributed trace show?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The average CPU usage of a server"
+   },
+   {
+    "id": "b",
+    "text": "All errors in the last hour"
+   },
+   {
+    "id": "c",
+    "text": "The path and timing of one request across services, as nested spans"
+   },
+   {
+    "id": "d",
+    "text": "The code changes in a release"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A trace shows that a slow checkout spent 1.8 s waiting on the inventory service, for example."
+ },
+ {
+  "id": "c-dbg-2ec80b4c18",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "observability",
+   "concept"
+  ],
+  "prompt": "Why alert on the error rate rather than on every single error?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Error rates are cheaper to store"
+   },
+   {
+    "id": "b",
+    "text": "Single errors are normal noise; a rising rate shows a real problem without paging people constantly"
+   },
+   {
+    "id": "c",
+    "text": "Alerts can only use percentages"
+   },
+   {
+    "id": "d",
+    "text": "Single errors can't be detected"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Alerts that fire all the time get ignored. Alert on symptoms users feel: error rate, latency."
+ },
+ {
+  "id": "c-dbg-6c322fc850",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "observability",
+   "concept"
+  ],
+  "prompt": "Average response time is 100 ms, but users complain about slowness. Which metric should you check?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The number of servers"
+   },
+   {
+    "id": "b",
+    "text": "The average again over a longer window"
+   },
+   {
+    "id": "c",
+    "text": "High percentiles such as p95 or p99 latency"
+   },
+   {
+    "id": "d",
+    "text": "The minimum response time"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "An average hides the slow tail. If p99 is 4 s, one request in a hundred is very slow."
+ },
+ {
+  "id": "c-dbg-bad738653e",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "observability",
+   "concept"
+  ],
+  "prompt": "What is a health check endpoint for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Testing the code before release"
+   },
+   {
+    "id": "b",
+    "text": "Showing the logs in a browser"
+   },
+   {
+    "id": "c",
+    "text": "Letting a load balancer or monitor ask whether the service is up and ready, so broken instances can be removed"
+   },
+   {
+    "id": "d",
+    "text": "Measuring user satisfaction"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A /health route that checks critical dependencies lets the platform restart or route around a bad instance."
+ },
+ {
+  "id": "c-dbg-0f7d3df287",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "observability",
+   "concept"
+  ],
+  "prompt": "A new release went out and the error rate jumped. What is usually the fastest safe response?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Wait to see whether it goes away"
+   },
+   {
+    "id": "b",
+    "text": "Roll back to the previous release, then investigate"
+   },
+   {
+    "id": "c",
+    "text": "Delete the error logs"
+   },
+   {
+    "id": "d",
+    "text": "Debug live in production until it's fixed"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Restoring service comes first. The bad version can be studied safely afterwards."
+ },
+ {
+  "id": "c-dbg-74ad03798f",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "concurrency",
+   "concept"
+  ],
+  "prompt": "Two threads each run counter += 1 a million times on a shared counter. The total is less than two million. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Threads can't add numbers"
+   },
+   {
+    "id": "b",
+    "text": "The counter overflowed"
+   },
+   {
+    "id": "c",
+    "text": "One thread never ran"
+   },
+   {
+    "id": "d",
+    "text": "+= is read, add, write; the threads interleave and overwrite each other's updates"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Two threads read 5, both write 6, and one increment is lost. Protect it with a lock or use an atomic counter."
+ },
+ {
+  "id": "c-dbg-743c22ff5c",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "concurrency",
+   "concept"
+  ],
+  "prompt": "What is a deadlock?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Two or more tasks each wait for a lock the other holds, so none can continue"
+   },
+   {
+    "id": "b",
+    "text": "A loop that never ends"
+   },
+   {
+    "id": "c",
+    "text": "A lock that is never used"
+   },
+   {
+    "id": "d",
+    "text": "A program that crashes at startup"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Thread A holds lock 1 and wants lock 2; thread B holds lock 2 and wants lock 1. Always take locks in the same order."
+ },
+ {
+  "id": "c-dbg-40db8a8ce1",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "concurrency",
+   "concept"
+  ],
+  "prompt": "Why are concurrency bugs hard to reproduce?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They depend on the exact timing of threads, which changes from run to run"
+   },
+   {
+    "id": "b",
+    "text": "They only happen on weekends"
+   },
+   {
+    "id": "c",
+    "text": "Debuggers can't run threaded code"
+   },
+   {
+    "id": "d",
+    "text": "They always crash the computer"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Stress tests, many repeated runs and tools like thread sanitizers make the rare interleaving more likely."
+ },
+ {
+  "id": "c-dbg-ed40a0de28",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "concurrency",
+   "concept"
+  ],
+  "prompt": "What does a mutex (lock) guarantee?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The code runs faster"
+   },
+   {
+    "id": "b",
+    "text": "Only one thread at a time runs the code it protects"
+   },
+   {
+    "id": "c",
+    "text": "No exception can happen inside"
+   },
+   {
+    "id": "d",
+    "text": "Threads run in the order they started"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Wrapping the read-modify-write in a lock makes it behave as one indivisible step."
+ },
+ {
+  "id": "c-dbg-15bfa76c13",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "concurrency",
+   "concept"
+  ],
+  "prompt": "Two users buy the last ticket at the same moment, and both purchases succeed. What kind of bug is this?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A race condition between checking availability and recording the sale"
+   },
+   {
+    "id": "b",
+    "text": "A memory leak"
+   },
+   {
+    "id": "c",
+    "text": "A syntax error"
+   },
+   {
+    "id": "d",
+    "text": "An off-by-one error in a loop"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "\"Check, then act\" must be atomic: a database transaction with a lock, or an UPDATE ... WHERE stock > 0."
+ },
+ {
+  "id": "c-dbg-87f39ad388",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "concurrency",
+   "concept"
+  ],
+  "prompt": "Why can retrying a failed request create a bug?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Retries slow down the network permanently"
+   },
+   {
+    "id": "b",
+    "text": "If the first attempt actually succeeded, a retry can do the action twice, such as charging a card twice"
+   },
+   {
+    "id": "c",
+    "text": "Retries are never allowed"
+   },
+   {
+    "id": "d",
+    "text": "Retries always fail"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Make operations idempotent, for example with an idempotency key, so a repeat has no extra effect."
+ },
+ {
+  "id": "c-dbg-71499ed58a",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "memory-leaks",
+   "concept"
+  ],
+  "prompt": "What is a memory leak in a garbage-collected language like Python or JavaScript?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Objects that are no longer needed but are still referenced, so they can't be freed"
+   },
+   {
+    "id": "b",
+    "text": "Data written to the disk"
+   },
+   {
+    "id": "c",
+    "text": "A program that uses any memory at all"
+   },
+   {
+    "id": "d",
+    "text": "Memory that the garbage collector frees too early"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A cache or list that only grows, or listeners that are never removed, keep objects alive forever."
+ },
+ {
+  "id": "c-dbg-cee0ec48bc",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "memory-leaks",
+   "concept"
+  ],
+  "prompt": "A server's memory grows steadily for days until it crashes. Which is a likely cause?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A global cache or list that gets new entries on every request and never drops old ones"
+   },
+   {
+    "id": "b",
+    "text": "Using integers instead of floats"
+   },
+   {
+    "id": "c",
+    "text": "Too many comments in the code"
+   },
+   {
+    "id": "d",
+    "text": "A function with too many parameters"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Give caches a size limit or an expiry time (an LRU cache)."
+ },
+ {
+  "id": "c-dbg-357fd66f88",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "memory-leaks",
+   "concept"
+  ],
+  "prompt": "In a web page, a component adds an event listener every time it is shown but never removes it. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The browser removes them automatically every time"
+   },
+   {
+    "id": "b",
+    "text": "Nothing, listeners use no memory"
+   },
+   {
+    "id": "c",
+    "text": "Listeners pile up, keeping old objects alive and running the handler many times"
+   },
+   {
+    "id": "d",
+    "text": "Only the first listener runs"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Remove listeners (and clear timers) on cleanup, such as React's useEffect cleanup function."
+ },
+ {
+  "id": "c-dbg-5da811e100",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "memory-leaks",
+   "concept"
+  ],
+  "prompt": "How do you find what is leaking memory?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Restart the program every hour"
+   },
+   {
+    "id": "b",
+    "text": "Delete all global variables"
+   },
+   {
+    "id": "c",
+    "text": "Take heap snapshots at two points and compare which objects keep growing"
+   },
+   {
+    "id": "d",
+    "text": "Add more RAM"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The difference between snapshots shows which object type grows and what still references it."
+ },
+ {
+  "id": "c-dbg-87e4a6eebf",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "memory-leaks",
+   "concept"
+  ],
+  "prompt": "Why can a setInterval timer that is never cleared cause a leak?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Timers delete variables"
+   },
+   {
+    "id": "b",
+    "text": "Timers use the disk"
+   },
+   {
+    "id": "c",
+    "text": "The timer keeps its callback, and everything the callback references, alive for as long as the page runs"
+   },
+   {
+    "id": "d",
+    "text": "setInterval runs only once"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Call clearInterval when the timer is no longer needed."
+ },
+ {
+  "id": "c-dbg-66378dc76a",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "root-cause",
+   "concept"
+  ],
+  "prompt": "What is the difference between a symptom and a root cause?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A root cause is always a typo"
+   },
+   {
+    "id": "b",
+    "text": "They mean the same thing"
+   },
+   {
+    "id": "c",
+    "text": "A symptom is what you observe; the root cause is the underlying reason it happens"
+   },
+   {
+    "id": "d",
+    "text": "A symptom is in the code, a root cause is in the hardware"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "\"The page shows 500\" is a symptom; \"the database pool runs out because connections are never closed\" is a cause."
+ },
+ {
+  "id": "c-dbg-3189570fe5",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "root-cause",
+   "concept"
+  ],
+  "prompt": "What is the \"5 whys\" technique?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Fixing five bugs at once"
+   },
+   {
+    "id": "b",
+    "text": "Asking \"why?\" repeatedly about a failure until you reach a cause you can fix"
+   },
+   {
+    "id": "c",
+    "text": "Five people review each bug"
+   },
+   {
+    "id": "d",
+    "text": "Waiting five days before fixing"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each answer becomes the next question, moving from the visible failure towards the process or design that allowed it."
+ },
+ {
+  "id": "c-dbg-e39d42841b",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "root-cause",
+   "concept"
+  ],
+  "prompt": "What is a blameless postmortem?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Deleting logs after an incident"
+   },
+   {
+    "id": "b",
+    "text": "A test run after deployment"
+   },
+   {
+    "id": "c",
+    "text": "A meeting to decide who caused the outage"
+   },
+   {
+    "id": "d",
+    "text": "A written review of an incident that focuses on causes and fixes, not on punishing people"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "People share what really happened only when they won't be blamed, and that is what prevents the next incident."
+ },
+ {
+  "id": "c-dbg-37cb489d48",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "root-cause",
+   "concept"
+  ],
+  "prompt": "An outage was caused by a bad config value typed by hand. Which fix addresses the root cause best?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Fire the person who typed it"
+   },
+   {
+    "id": "b",
+    "text": "Tell everyone to be more careful"
+   },
+   {
+    "id": "c",
+    "text": "Restart the servers"
+   },
+   {
+    "id": "d",
+    "text": "Validate configuration automatically before it can be deployed"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Humans make typos. A check that rejects bad values stops the whole class of mistakes."
+ },
+ {
+  "id": "c-dbg-47d3a9eb7d",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "root-cause",
+   "concept"
+  ],
+  "prompt": "After fixing a production bug, what helps most to keep it from coming back?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Restarting the servers every day"
+   },
+   {
+    "id": "b",
+    "text": "Removing the feature"
+   },
+   {
+    "id": "c",
+    "text": "A regression test for it, plus a fix to whatever let it reach production"
+   },
+   {
+    "id": "d",
+    "text": "A comment saying \"fixed\""
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The test guards the code; the process fix (a review step, a validation) guards against similar bugs."
+ },
+ {
+  "id": "c-dbg-4915f2e634",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "root-cause",
+   "concept"
+  ],
+  "prompt": "Two changes were deployed together and the error rate rose. How do you find which one caused it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Roll back or disable them one at a time, or check which code path the errors come from"
+   },
+   {
+    "id": "b",
+    "text": "Assume it was the larger change"
+   },
+   {
+    "id": "c",
+    "text": "Deploy a third change"
+   },
+   {
+    "id": "d",
+    "text": "Wait for more errors"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Isolate one variable at a time, the same halving idea as git bisect."
+ },
+ {
+  "id": "c-dbg-c9ef1676e3",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "root-cause",
+   "concept"
+  ],
+  "prompt": "A bug was \"fixed\" three times but keeps coming back in new forms. What does that suggest?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The programming language is broken"
+   },
+   {
+    "id": "b",
+    "text": "The tests are too strict"
+   },
+   {
+    "id": "c",
+    "text": "The bug is impossible to fix"
+   },
+   {
+    "id": "d",
+    "text": "The fixes treated symptoms; the underlying design problem is still there"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "When the same kind of bug recurs, look for what makes it easy to write: shared mutable state, an unclear API, missing validation."
+ },
+ {
+  "id": "c-dbg-fba0fb107b",
+  "arena": "debugging",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "root-cause",
+   "concept"
+  ],
+  "prompt": "What does a timeline in an incident review help with?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Writing the code faster"
+   },
+   {
+    "id": "b",
+    "text": "Seeing the order of events, from cause to detection to fix, to find where things could have been caught sooner"
+   },
+   {
+    "id": "c",
+    "text": "Choosing a release date"
+   },
+   {
+    "id": "d",
+    "text": "Billing customers for downtime"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Gaps in the timeline, such as 40 minutes before anyone noticed, point to monitoring or alerting fixes."
+ }
+]

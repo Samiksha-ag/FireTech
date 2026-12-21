@@ -1,0 +1,727 @@
+# Debugging arena, shared concepts (no language): the habits, tools and
+# production practice that the generated Python questions can't ask about.
+# Chapters: habits (6), debuggers (30), tests (35), git (45), async (50),
+# performance (60), production (70), concurrency and memory (80), root cause (90).
+
+@topic debugging-process
+@difficulty easy
+
+? What is the first thing to do when you get a bug report?
+= Reproduce the bug reliably
+- Rewrite the function that seems related
+- Add try/except around the whole program
+- Upgrade every dependency
+: If you can't make it happen on demand, you can't tell whether a change fixed it. A reliable repro comes first.
+
+? An error message has a long stack trace. Where does the error actually happen in your code?
+= Usually in the frame nearest the error line, the deepest call from your own code
+- Always on the first line of the trace
+- In the main function
+- In whichever file was edited last
+: A traceback lists the calls that led to the error. Read it from the error message back up to the first line that is your code, not the library's.
+
+? What is "rubber duck debugging"?
+= Explaining the code line by line, out loud, to find where your belief and the code differ
+- Debugging with a special duck-themed IDE plugin
+- Deleting code until the bug goes away
+- Asking someone else to fix it
+: Saying what each line should do forces you to check it. The mismatch often appears before you finish.
+
+? A bug appeared after 40 lines changed. What is the fastest way to find the line responsible?
+= Undo half the change, test, and keep halving
+- Read all 40 lines again carefully
+- Add a print after every line of the whole program
+- Rewrite the 40 lines from scratch
+: Halving finds one bad change in 40 within about 6 tries. It works on lines, commits and input data alike.
+
+? Why make a minimal reproducible example before asking for help?
+= Cutting the code down to the smallest failing case often reveals the bug, and makes it easy for others to run
+- It is required by Python
+- Shorter code always runs faster
+- It hides your project's code from others
+: Removing everything unrelated shows which part matters. If the bug vanishes when something is removed, that part is involved.
+
+? You add print statements to find a bug. What should you print?
+= The values you believe are true at that point, with a label
+- Only the word "here"
+- Every variable in the program
+- Nothing; prints never help
+: "total before loop: 0" tests one belief. Unlabelled values or a bare "here" tell you little once there are several.
+
+? What does "it works on my machine" usually point to?
+= A difference in environment: versions, configuration, data or operating system
+- The other machine is broken
+- The code is correct and needs no change
+- A compiler bug
+: Code that behaves differently in two places depends on something that differs between them. Compare versions, env vars and inputs.
+
+? A fix makes the error disappear, but you don't understand why. What should you do?
+= Find out why before shipping it, or the real cause may still be there
+- Ship it: the error is gone
+- Revert every other change
+- Add more try/except to be safe
+: A fix you can't explain may only hide a symptom. The bug can come back in a different form.
+
+? Which error message tells you the most?
+= The exact text, including the exception type and the line number
+- "It doesn't work"
+- "Something is wrong with the login"
+- A screenshot of the whole screen with no error visible
+: The type, the message and the line point straight at a place to look. Copy them exactly when reporting a bug.
+
+? What is a regression?
+= Something that used to work and broke after a change
+- A bug that was always there
+- A statistics technique for debugging
+- Rolling back a deployment
+: Regressions are the reason to keep tests: a test that once passed and now fails points at the change that broke it.
+
+? You changed three things at once and the bug is gone. What's the problem?
+= You don't know which change fixed it, or whether the other two broke something else
+- Nothing, three changes are faster than one
+- The bug will definitely come back
+- Changing three things is not allowed by git
+: Change one thing at a time and re-test, so each result tells you something.
+
+? What is an assertion in code?
+= A check that stops the program if something you believe must be true is false
+- A comment describing the code
+- A way to skip a function
+- A type of loop
+: assert total >= 0 turns a silent wrong value into an immediate, located failure.
+
+? Why should you read the error message before searching online?
+= It usually says what went wrong and where, which is faster than any search
+- Search engines can't read error messages
+- Error messages are always wrong
+- Searching is not allowed during debugging
+: Many errors (KeyError: 'name', IndexError at line 12) explain themselves. Search with the exact message when they don't.
+
+? A program fails only for one user's data. What is a good next step?
+= Get a copy of that input and reproduce the failure with it
+- Ask the user to try again later
+- Delete the user's data
+- Assume the user made a typo
+: Bugs that depend on data need that data. Often it's an edge case: an empty field, a long name, a special character.
+
+@topic debugger
+@difficulty easy
+
+? What is a breakpoint?
+= A marker that pauses the program at a line so you can inspect it
+- A line that crashes the program on purpose
+- The point where a loop ends
+- A comment the compiler ignores
+: When execution stops at a breakpoint you can read every variable, step forward and watch the values change.
+
+? In a debugger, what does "step over" do?
+= Runs the current line, including any function it calls, and stops at the next line
+- Skips the current line without running it
+- Goes inside the function called on this line
+- Runs until the program ends
+: Step over treats a function call as one step. Use step into when the bug might be inside that function.
+
+? In a debugger, what does "step into" do?
+= Moves inside the function called on the current line
+- Runs the rest of the function and returns
+- Skips to the next breakpoint
+- Restarts the program
+: Step into follows the call so you can watch the function work line by line.
+
+? What does "step out" do in a debugger?
+= Finishes the current function and stops back in its caller
+- Exits the debugger
+- Goes into the next function call
+- Deletes the breakpoint
+: Use it when you stepped into a function you don't need to watch any further.
+
+? What does the call stack panel in a debugger show?
+= The chain of function calls that led to the current line
+- Every variable in the program
+- The lines that have breakpoints
+- The program's memory usage
+: Clicking a frame in the call stack shows that caller's variables, which helps when a bad value was passed in.
+
+@difficulty medium
+
+? What is a conditional breakpoint?
+= A breakpoint that pauses only when an expression is true, such as i == 999
+- A breakpoint that only works in if statements
+- A breakpoint that pauses on every line
+- A breakpoint that runs code instead of pausing
+: Pausing 1,000 times to reach the iteration that fails is slow. A condition stops right at the interesting one.
+
+? What does a watch expression in a debugger do?
+= Shows the value of an expression every time the program pauses
+- Pauses whenever any variable changes
+- Records the program's output
+- Times how long a line takes
+: Watching len(queue) or user.id saves retyping it at every pause.
+
+? Python stops at breakpoint() in your code. Which module does it start by default?
+= pdb, the Python debugger
+- logging
+- unittest
+- timeit
+: breakpoint() (Python 3.7+) calls pdb.set_trace() unless PYTHONBREAKPOINT says otherwise. Type n to step, s to step in, p x to print x.
+
+? What is a logpoint (tracepoint) in an editor's debugger?
+= A breakpoint that prints a message instead of pausing
+- A breakpoint that writes to the git log
+- A line that is always skipped
+- A breakpoint that only works in production
+: Logpoints give print-debugging without editing the code, so nothing has to be cleaned up later.
+
+? Why can stepping through code with a debugger hide a timing bug?
+= Pausing changes the timing, so a race that needs things to happen close together may stop happening
+- Debuggers can't run code with threads
+- Debuggers always fix race conditions
+- Breakpoints change the values of variables
+: Bugs that vanish when observed ("heisenbugs") are often timing-dependent. Use logs with timestamps instead.
+
+@topic testing
+@difficulty medium
+
+? A bug is reported. What is a good first step before changing the code?
+= Write a test that fails because of the bug
+- Delete the tests that might be affected
+- Change the code and test it manually once
+- Skip testing for this fix
+: The failing test proves the bug exists, shows when it is fixed, and stops it from coming back.
+
+? What is a unit test?
+= A test of one small piece, such as one function, on its own
+- A test of the whole system with real users
+- A test that measures speed
+- A test that only runs in production
+: Unit tests are fast and point straight at the broken piece. Integration tests check that pieces work together.
+
+? A test passes on its own but fails when the whole suite runs. What is a likely cause?
+= Tests share state: an earlier test leaves data or settings that this one doesn't expect
+- The test framework is broken
+- The test is too short
+- The computer is too slow
+: Each test should set up and clean up its own state. Order-dependent tests hide real bugs and create fake ones.
+
+? What is a flaky test?
+= A test that sometimes passes and sometimes fails on the same code
+- A test that always fails
+- A test with no assertions
+- A test that takes a long time
+: Flakiness usually comes from timing, randomness, shared state or the network. Fix it; a test that cries wolf gets ignored.
+
+? Which inputs are most likely to expose a bug in a function that takes a list?
+= Edge cases: an empty list, one item, duplicates, and very large lists
+- Only a typical list of five numbers
+- Lists that are already sorted only
+- The same list every time
+: Bugs live at the edges: loops that never run, first and last items, ties.
+
+? A function should reject ages below 0 and above 150. Which test values check the boundaries?
+= -1, 0, 150 and 151
+- 25 and 30
+- 75 only
+- 1000 and 2000
+: Off-by-one errors live at boundaries, so test right at each limit and just past it.
+
+? What does a mock (test double) do?
+= Stands in for a real dependency, like a database or API, so a test can control it
+- Makes fun of bad code
+- Copies the production database
+- Runs the test twice
+: A mock lets you test how your code handles a timeout or an error response without a real service.
+
+? 100% line coverage means:
+= Every line ran at least once during the tests, not that every case is correct
+- The code has no bugs
+- Every possible input was tested
+- The tests are fast
+: Coverage shows what was never run. A line can run with values that never trigger its bug.
+
+? What is property-based testing?
+= Generating many random inputs and checking a rule that must always hold, such as sorted(x) having the same length as x
+- Testing the properties panel of a UI
+- Testing only object properties
+- Writing one test per class property
+: Tools like Hypothesis find inputs you would never think to write by hand, then shrink them to a minimal failing case.
+
+? A test checks that a function "doesn't crash" but has no assertion. What's the problem?
+= It passes even when the function returns a wrong answer
+- Tests must always crash
+- It will run too slowly
+- Nothing, that is a complete test
+: A test needs to compare the result with an expected value; otherwise wrong output looks like success.
+
+? What does "red, green, refactor" describe?
+= Write a failing test, make it pass, then clean up the code with the test as a safety net
+- The colours of a stack trace
+- Three levels of bug severity
+- A git branching strategy
+: That cycle is test-driven development. The test written first defines what "fixed" means.
+
+? Why should a test for a bug use the smallest input that shows it?
+= When it fails later, a small input makes the cause obvious
+- Small inputs are required by test frameworks
+- Big inputs can't fail
+- It makes the code faster
+: A failing test on a 3-item list is far easier to debug than one on a 10,000-row file.
+
+@topic git-debugging
+@difficulty medium
+
+? What does git bisect do?
+= Binary-searches the commit history to find the first commit where a bug appears
+- Splits a commit into two
+- Deletes half of the branches
+- Merges two branches
+: You mark one good and one bad commit; git checks out the middle one, you test it, and repeat. 1,000 commits take about 10 steps.
+
+? After running git bisect start, which two commands mark the search range?
+= git bisect bad (a broken commit) and git bisect good <commit> (a working one)
+- git bisect left and git bisect right
+- git bisect old and git bisect older
+- git bisect on and git bisect off
+: Then git checks out commits in between, and you answer good or bad each time until it names the culprit.
+
+? How can git bisect run without you answering each step?
+= git bisect run <script>, where the script exits 0 for good and non-zero for bad
+- git bisect auto
+- git bisect --fast
+- It can't; every step must be answered by hand
+: A test that reproduces the bug turns the whole search into one command.
+
+? What does git blame show?
+= Which commit and author last changed each line of a file
+- Which developer caused the most bugs
+- The lines with errors
+- Deleted files
+: It finds the commit that introduced a line, and its message often explains why the line is there.
+
+? Which command shows exactly what changed in your working files compared to the last commit?
+= git diff
+- git log
+- git status
+- git branch
+: When "it worked an hour ago", git diff shows everything you changed since.
+
+? You want to set your uncommitted changes aside to test whether the bug exists without them. Which command?
+= git stash
+- git reset --hard
+- git commit --amend
+- git rebase
+: git stash saves the changes and cleans the tree; git stash pop brings them back. reset --hard would throw them away.
+
+? Which command searches every commit's changes for when a line containing "max_retries" was added or removed?
+= git log -S max_retries
+- git grep max_retries
+- git blame max_retries
+- git find max_retries
+: The -S "pickaxe" finds commits that changed how often the text appears. git grep only searches current files.
+
+? Why are small, focused commits helpful when debugging later?
+= bisect and blame then point at a small change that is easy to understand
+- Git runs faster with small commits
+- Big commits are rejected by git
+- Small commits can't contain bugs
+: A bisect that lands on a 2,000-line "misc changes" commit has not narrowed things down much.
+
+? What does git revert <commit> do?
+= Creates a new commit that undoes that commit's changes
+- Deletes the commit from history
+- Moves the branch back to that commit
+- Restores a deleted branch
+: revert is the safe way to undo a bad change that others already pulled, because history is kept.
+
+? You need to see what the code looked like in a commit from last week. Which command?
+= git checkout <commit> (or git switch --detach <commit>)
+- git log --last-week
+- git revert <commit>
+- git blame <commit>
+: You can run the old version, check whether the bug exists, then go back with git switch -.
+
+@topic async-bugs
+@difficulty medium
+
+? In JavaScript, a function calls fetch() but forgets await. What does the variable hold?
+= A Promise, not the response
+- The response data
+- undefined
+- An error
+: Without await you get the pending Promise. A common symptom: "[object Promise]" shown on a page, or .json is not a function.
+
+? An async function throws, and nobody awaits or catches its Promise. What happens?
+= The error becomes an unhandled promise rejection, and the code that should handle it never sees it
+- The error is ignored silently and safely
+- The browser retries the function
+- The function returns null
+: Always await or .catch() a Promise. Node crashes on unhandled rejections by default.
+
+? Why does this pattern often give wrong results: two requests start, and whichever finishes last overwrites the screen?
+= Responses can arrive in a different order from the requests, so an old answer can replace a newer one
+- Requests always finish in order
+- JavaScript can only make one request at a time
+- The second request always fails
+: Typing "ab" then "abc" in a search box can end with results for "ab". Ignore stale responses or cancel them.
+
+? Two async tasks run one after another with await, but they don't depend on each other. How can they finish sooner?
+= Start both and await them together with Promise.all
+- Add more await keywords
+- Use setTimeout between them
+- Put them in a for loop
+: await a(); await b(); waits for a before starting b. Promise.all([a(), b()]) runs them at the same time.
+
+? Inside array.forEach(async (x) => { await save(x); }), when does the code after forEach run?
+= Immediately, before the saves finish, because forEach doesn't wait for async callbacks
+- After every save finishes
+- After the first save finishes
+- Never
+: forEach ignores the Promises it gets back. Use for...of with await, or Promise.all(items.map(save)).
+
+? A test passes sometimes and fails sometimes because it checks a value before an async update finishes. What is the fix?
+= Wait for the update (await it, or wait for the event) instead of sleeping for a fixed time
+- Add sleep(1000) before the check
+- Run the test twice
+- Make the test check nothing
+: A fixed sleep is either too short on a slow machine or wastes time on a fast one. Wait for the actual condition.
+
+@difficulty hard
+
+? A UI shows a spinner forever after a request fails. What is the most likely bug?
+= The loading flag is only cleared on success; the error path never resets it
+- The request was too fast
+- The spinner animation is broken
+- The browser cache is full
+: Reset state in a finally block, so success and failure both end the loading state.
+
+? What is a race condition?
+= A bug where the result depends on the timing or order of events that are not controlled
+- A bug that only occurs in fast programs
+- A loop that runs too many times
+- A competition between developers
+: Two tasks reading and writing the same value can interleave differently each run, so the bug appears only sometimes.
+
+? setTimeout(fn, 0) in JavaScript runs fn:
+= After the current code and all queued microtasks (like resolved promises) finish
+- Immediately, before the next line
+- Exactly 0 milliseconds later, interrupting the current code
+- Never
+: A timer callback waits for the call stack to empty and for the microtask queue to drain.
+
+? A Node server becomes slow for everyone when one user uploads a large file to be parsed. Why?
+= The parsing is synchronous and blocks the single event loop thread, so no other request is handled
+- Node can only handle one user at a time
+- Large files always crash Node
+- The network is saturated by one file
+: CPU-heavy work on the event loop stops all other callbacks. Stream it, split it up, or move it to a worker thread.
+
+@topic performance
+@difficulty hard
+
+? What should you do before optimising slow code?
+= Measure with a profiler to find where the time actually goes
+- Rewrite the slowest-looking function
+- Switch to a faster language
+- Add caching everywhere
+: Guesses about hot spots are often wrong. A profiler shows the few functions that take most of the time.
+
+? A page loads 100 posts, then runs one database query per post to fetch its author. What is this called?
+= The N+1 query problem
+- A deadlock
+- A memory leak
+- A race condition
+: 1 query plus N more. Fetch all the authors in one query (a join, or WHERE id IN ...) instead.
+
+? Code checks `if item in seen` inside a loop, where seen is a list with 100,000 items. Why is it slow?
+= Searching a list is O(n), so the loop does O(n^2) work; a set makes each check about O(1)
+- `in` is slow for every type
+- Loops are always slow in Python
+- The list is sorted
+: Membership tests on a list scan it; a hash set jumps straight to the answer.
+
+? Building a long string with s = s + piece in a loop can be slow because:
+= Each + may copy the whole string so far, so the total work grows quadratically
+- Strings can't be longer than 1,000 characters
+- + only works on numbers
+- The loop runs twice
+: Collect pieces in a list and join them once: ''.join(pieces).
+
+? What does a flame graph show?
+= Which functions use the most time, as stacked bars sized by time
+- Errors in red
+- Memory leaks over time
+- Network requests in order
+: The widest bars are where time goes. Look for wide frames in your own code.
+
+? A query is fast with 100 rows but very slow with 1,000,000. What is the usual fix?
+= Add an index on the columns the query filters or sorts on
+- Restart the database
+- Fetch all rows and filter in code
+- Use more SELECT * queries
+: Without an index the database scans every row. EXPLAIN shows whether an index is used.
+
+? Why can a benchmark run only once give misleading numbers?
+= The first run includes warm-up costs (caches, JIT, loading), and timing noise varies run to run
+- Benchmarks must run in production
+- Computers get slower each run
+- One run is always exact
+: Repeat several times, discard warm-up, and compare medians.
+
+? A function is called 10,000 times with the same few arguments and always returns the same result for each. What helps?
+= Memoization: cache results by argument
+- Calling it in a new thread
+- Adding more parameters
+- Running it with a debugger
+: functools.lru_cache does this in Python, as long as the function has no side effects.
+
+? What is the difference between latency and throughput?
+= Latency is how long one request takes; throughput is how many requests are handled per second
+- They are the same thing
+- Latency is about memory; throughput is about CPU
+- Throughput is only for databases
+: Batching can raise throughput while making each request wait longer, so measure the one that matters.
+
+? A loop calls an API once per item, and each call takes 200 ms. Which change helps most for 500 items?
+= Batch the items into a few calls, or make the calls concurrently
+- Make the loop variable shorter
+- Print less inside the loop
+- Use a while loop instead of for
+: 500 calls one after another is 100 s of waiting. The waiting, not the loop, is the cost.
+
+@topic logging
+@difficulty hard
+
+? Which log line is most useful for debugging later?
+= A message with a timestamp, level, request id and the relevant values
+- "error"
+- "here 2"
+- "something went wrong!!!"
+: "2026-12-21T10:01:03Z ERROR req=8f2 payment failed: card_declined user=314" can be searched and tied to one request.
+
+? What is the purpose of log levels such as DEBUG, INFO, WARNING and ERROR?
+= To filter how much detail is recorded and to make serious events easy to find
+- To encrypt the logs
+- To sort logs alphabetically
+- To make logs smaller on disk only
+: Production often records INFO and above; DEBUG can be switched on while chasing a problem.
+
+? Why shouldn't you log passwords, tokens or full card numbers?
+= Logs are copied, stored and read widely, so secrets in them leak
+- Logs can't store long strings
+- It makes the logs slower to write
+- It is fine as long as the log level is DEBUG
+: Treat logs as semi-public. Mask or drop sensitive fields before logging.
+
+? What is structured logging?
+= Writing log entries as fields (for example JSON) instead of free text, so they can be searched and filtered
+- Logging only at the start of each function
+- Writing logs in alphabetical order
+- Using one log file per class
+: {"level":"error","user":314,"event":"login_failed"} lets you query every failed login for user 314.
+
+? A request passes through five services. How do you find all of its log lines?
+= Give it a correlation (request) id and include that id in every log line in every service
+- Search each service's logs by time only
+- Log everything to the same file
+- It can't be done
+: The id ties the story together across processes and machines.
+
+? Code catches an exception and logs only "failed". What important information is lost?
+= The exception type, message and stack trace that show where and why
+- Nothing, "failed" is enough
+- The log level
+- The current time
+: Log the exception itself (logger.exception(...) in Python) so the trace is kept.
+
+? What is wrong with `except Exception: pass` in production code?
+= Errors vanish without a trace, so the bug shows up later as wrong data with no clue to its cause
+- It is a syntax error
+- It makes the program slower
+- It catches too few errors
+: If you catch, log or handle it. Silently swallowing errors turns a crash with a stack trace into a mystery.
+
+@topic observability
+@difficulty hard
+
+? What are the three classic pillars of observability?
+= Logs, metrics and traces
+- Tests, builds and deploys
+- CPU, memory and disk
+- Errors, warnings and info
+: Metrics show that something is wrong, traces show where in a request, and logs show the details.
+
+? What does a distributed trace show?
+= The path and timing of one request across services, as nested spans
+- The average CPU usage of a server
+- All errors in the last hour
+- The code changes in a release
+: A trace shows that a slow checkout spent 1.8 s waiting on the inventory service, for example.
+
+? Why alert on the error rate rather than on every single error?
+= Single errors are normal noise; a rising rate shows a real problem without paging people constantly
+- Single errors can't be detected
+- Error rates are cheaper to store
+- Alerts can only use percentages
+: Alerts that fire all the time get ignored. Alert on symptoms users feel: error rate, latency.
+
+? Average response time is 100 ms, but users complain about slowness. Which metric should you check?
+= High percentiles such as p95 or p99 latency
+- The minimum response time
+- The number of servers
+- The average again over a longer window
+: An average hides the slow tail. If p99 is 4 s, one request in a hundred is very slow.
+
+? What is a health check endpoint for?
+= Letting a load balancer or monitor ask whether the service is up and ready, so broken instances can be removed
+- Testing the code before release
+- Showing the logs in a browser
+- Measuring user satisfaction
+: A /health route that checks critical dependencies lets the platform restart or route around a bad instance.
+
+? A new release went out and the error rate jumped. What is usually the fastest safe response?
+= Roll back to the previous release, then investigate
+- Debug live in production until it's fixed
+- Wait to see whether it goes away
+- Delete the error logs
+: Restoring service comes first. The bad version can be studied safely afterwards.
+
+@topic concurrency
+@difficulty hard
+
+? Two threads each run counter += 1 a million times on a shared counter. The total is less than two million. Why?
+= += is read, add, write; the threads interleave and overwrite each other's updates
+- Threads can't add numbers
+- The counter overflowed
+- One thread never ran
+: Two threads read 5, both write 6, and one increment is lost. Protect it with a lock or use an atomic counter.
+
+? What is a deadlock?
+= Two or more tasks each wait for a lock the other holds, so none can continue
+- A loop that never ends
+- A program that crashes at startup
+- A lock that is never used
+: Thread A holds lock 1 and wants lock 2; thread B holds lock 2 and wants lock 1. Always take locks in the same order.
+
+? Why are concurrency bugs hard to reproduce?
+= They depend on the exact timing of threads, which changes from run to run
+- They only happen on weekends
+- Debuggers can't run threaded code
+- They always crash the computer
+: Stress tests, many repeated runs and tools like thread sanitizers make the rare interleaving more likely.
+
+? What does a mutex (lock) guarantee?
+= Only one thread at a time runs the code it protects
+- The code runs faster
+- Threads run in the order they started
+- No exception can happen inside
+: Wrapping the read-modify-write in a lock makes it behave as one indivisible step.
+
+? Two users buy the last ticket at the same moment, and both purchases succeed. What kind of bug is this?
+= A race condition between checking availability and recording the sale
+- A memory leak
+- An off-by-one error in a loop
+- A syntax error
+: "Check, then act" must be atomic: a database transaction with a lock, or an UPDATE ... WHERE stock > 0.
+
+? Why can retrying a failed request create a bug?
+= If the first attempt actually succeeded, a retry can do the action twice, such as charging a card twice
+- Retries are never allowed
+- Retries always fail
+- Retries slow down the network permanently
+: Make operations idempotent, for example with an idempotency key, so a repeat has no extra effect.
+
+@topic memory-leaks
+@difficulty hard
+
+? What is a memory leak in a garbage-collected language like Python or JavaScript?
+= Objects that are no longer needed but are still referenced, so they can't be freed
+- Memory that the garbage collector frees too early
+- A program that uses any memory at all
+- Data written to the disk
+: A cache or list that only grows, or listeners that are never removed, keep objects alive forever.
+
+? A server's memory grows steadily for days until it crashes. Which is a likely cause?
+= A global cache or list that gets new entries on every request and never drops old ones
+- Too many comments in the code
+- A function with too many parameters
+- Using integers instead of floats
+: Give caches a size limit or an expiry time (an LRU cache).
+
+? In a web page, a component adds an event listener every time it is shown but never removes it. What happens?
+= Listeners pile up, keeping old objects alive and running the handler many times
+- The browser removes them automatically every time
+- Only the first listener runs
+- Nothing, listeners use no memory
+: Remove listeners (and clear timers) on cleanup, such as React's useEffect cleanup function.
+
+? How do you find what is leaking memory?
+= Take heap snapshots at two points and compare which objects keep growing
+- Restart the program every hour
+- Add more RAM
+- Delete all global variables
+: The difference between snapshots shows which object type grows and what still references it.
+
+? Why can a setInterval timer that is never cleared cause a leak?
+= The timer keeps its callback, and everything the callback references, alive for as long as the page runs
+- Timers delete variables
+- setInterval runs only once
+- Timers use the disk
+: Call clearInterval when the timer is no longer needed.
+
+@topic root-cause
+@difficulty hard
+
+? What is the difference between a symptom and a root cause?
+= A symptom is what you observe; the root cause is the underlying reason it happens
+- They mean the same thing
+- A symptom is in the code, a root cause is in the hardware
+- A root cause is always a typo
+: "The page shows 500" is a symptom; "the database pool runs out because connections are never closed" is a cause.
+
+? What is the "5 whys" technique?
+= Asking "why?" repeatedly about a failure until you reach a cause you can fix
+- Five people review each bug
+- Fixing five bugs at once
+- Waiting five days before fixing
+: Each answer becomes the next question, moving from the visible failure towards the process or design that allowed it.
+
+? What is a blameless postmortem?
+= A written review of an incident that focuses on causes and fixes, not on punishing people
+- A meeting to decide who caused the outage
+- A test run after deployment
+- Deleting logs after an incident
+: People share what really happened only when they won't be blamed, and that is what prevents the next incident.
+
+? An outage was caused by a bad config value typed by hand. Which fix addresses the root cause best?
+= Validate configuration automatically before it can be deployed
+- Tell everyone to be more careful
+- Fire the person who typed it
+- Restart the servers
+: Humans make typos. A check that rejects bad values stops the whole class of mistakes.
+
+? After fixing a production bug, what helps most to keep it from coming back?
+= A regression test for it, plus a fix to whatever let it reach production
+- A comment saying "fixed"
+- Restarting the servers every day
+- Removing the feature
+: The test guards the code; the process fix (a review step, a validation) guards against similar bugs.
+
+? Two changes were deployed together and the error rate rose. How do you find which one caused it?
+= Roll back or disable them one at a time, or check which code path the errors come from
+- Assume it was the larger change
+- Deploy a third change
+- Wait for more errors
+: Isolate one variable at a time, the same halving idea as git bisect.
+
+? A bug was "fixed" three times but keeps coming back in new forms. What does that suggest?
+= The fixes treated symptoms; the underlying design problem is still there
+- The tests are too strict
+- The bug is impossible to fix
+- The programming language is broken
+: When the same kind of bug recurs, look for what makes it easy to write: shared mutable state, an unclear API, missing validation.
+
+? What does a timeline in an incident review help with?
+= Seeing the order of events, from cause to detection to fix, to find where things could have been caught sooner
+- Billing customers for downtime
+- Choosing a release date
+- Writing the code faster
+: Gaps in the timeline, such as 40 minutes before anyone noticed, point to monitoring or alerting fixes.

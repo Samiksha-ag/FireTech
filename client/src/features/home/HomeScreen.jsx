@@ -15,7 +15,7 @@ const ARENA_INFO = {
   dsa: { icon: '⟨/⟩', skills: 'Arrays · stacks · sorting · graphs · DP' },
   'core-cs': { icon: '⚙', skills: 'OS · DBMS · networks · OOP' },
   development: { icon: '⌘', skills: 'HTML/CSS · JavaScript · Git · React · Node · Docker', fresh: true },
-  debugging: { icon: '🐞', skills: 'Find the bug, fix the line' },
+  debugging: { icon: '🐞', skills: 'Error messages · off-by-one · mutation · exceptions', fresh: true },
   ai: { icon: '✦', skills: 'Python data · stats · ML · LLMs · RAG · agents', fresh: true },
   'system-design': { icon: '⛁', skills: 'Caching · queues · scaling' },
   cybersecurity: { icon: '⛨', skills: 'OWASP · auth · crypto basics' },

@@ -232,11 +232,13 @@ function Countdown({ endsAt, resuming }) {
   );
 }
 
+const FORMAT_HINT = { 'output-prediction': 'Predict the output', debugging: 'Find the bug' };
+
 function Round({ round, reveal, spectating, actions }) {
   const reduce = useReducedMotion();
   const { question } = round;
   const locked = Boolean(round.submitted) || Boolean(reveal) || spectating;
-  const isCode = question.format === 'output-prediction';
+  const isCode = question.format === 'output-prediction' || question.format === 'debugging';
 
   useEffect(() => {
     if (locked) return undefined;
@@ -276,7 +278,7 @@ function Round({ round, reveal, spectating, actions }) {
             {round.totalRounds ? ` / ${round.totalRounds}` : ''}
             {round.difficulty && <span className="ml-2 capitalize text-fg">{round.difficulty}</span>}
           </div>
-          <div className="truncate text-sm text-muted">{question.format === 'output-prediction' ? 'Predict the output' : 'Pick one answer'}</div>
+          <div className="truncate text-sm text-muted">{FORMAT_HINT[question.format] ?? 'Pick one answer'}</div>
         </div>
       </header>
 
@@ -288,7 +290,9 @@ function Round({ round, reveal, spectating, actions }) {
         className="clip-corner mt-3 border border-line bg-panel p-4"
       >
         <p className="text-[15px] font-semibold leading-snug">{question.prompt}</p>
-        {question.codeBlock && <CodeBlock code={question.codeBlock} language={question.language} label={question.codeLabel} className="mt-3" />}
+        {question.codeBlock && (
+          <CodeBlock code={question.codeBlock} language={question.language} label={question.codeLabel} numbered={question.format === 'debugging'} className="mt-3" />
+        )}
       </motion.div>
 
       <div className="mt-3 space-y-2">

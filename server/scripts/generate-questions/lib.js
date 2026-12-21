@@ -75,6 +75,7 @@ export function pickDistractors(expected, candidates, count = 3) {
  */
 export function buildQuestion(template, r) {
   const v = template.make(r);
+  if (!v) return null;
   const distractors = pickDistractors(v.expected, v.distractors);
   if (distractors.length < 3) return null;
   const texts = r.shuffle([v.expected, ...distractors]);
@@ -85,7 +86,7 @@ export function buildQuestion(template, r) {
     id: `gen-${template.id}-${hash}`,
     arena: template.arena,
     difficulty: template.difficulty,
-    format: v.code ? 'output-prediction' : 'mcq',
+    format: v.format ?? (v.code ? 'output-prediction' : 'mcq'),
     status: 'live',
     tags: [v.topic ?? template.topic, 'generated'],
     prompt: v.prompt ?? (template.multiline ? 'What does this print? (Lines are shown separated by spaces.)' : 'What does this print?'),
