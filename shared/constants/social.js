@@ -53,3 +53,7 @@ export const CUP_ROUND_GAP_MS = 20_000;
 export const CUP_KEEP_MS = 10 * 60_000;
 /** A cup nobody started is closed after this long. */
 export const CUP_OPEN_MAX_MS = 60 * 60_000;
+
+/** Saved Battle Notes: matches per page, and how often a page can be asked for. */
+export const NOTES_PAGE_MATCHES = 5;
+export const NOTES_LIMIT = Object.freeze({ capacity: 6, refillPerSec: 1 / 3 });

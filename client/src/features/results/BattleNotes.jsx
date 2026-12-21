@@ -5,7 +5,7 @@ import CodeBlock from '../../components/CodeBlock.jsx';
  * The learning half of the game: every question you faced, what you picked,
  * the right answer and why. Misses open by default; hits stay folded.
  */
-export default function BattleNotes({ notes }) {
+export default function BattleNotes({ notes, title = '📘 Battle Notes', summary = true }) {
   const reduce = useReducedMotion();
   if (!notes.length) return null;
 
@@ -17,14 +17,14 @@ export default function BattleNotes({ notes }) {
     <section className="mt-6" aria-labelledby="notes-title">
       <div className="flex items-baseline justify-between">
         <h2 id="notes-title" className="text-sm font-display font-bold uppercase tracking-widest">
-          📘 Battle Notes
+          {title}
         </h2>
         <span className="font-mono text-sm tabular-nums text-muted">
           <span className="text-success">{right}</span> / {notes.length} right
         </span>
       </div>
 
-      {(revise.length > 0 || strong.length > 0) && (
+      {summary && (revise.length > 0 || strong.length > 0) && (
         <div className="clip-corner-sm mt-2 space-y-1.5 border border-line bg-panel p-3 text-xs">
           {revise.length > 0 && (
             <TopicRow label="Revise" tone="text-danger border-danger/50 bg-danger/10" topics={revise} />

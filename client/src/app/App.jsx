@@ -9,6 +9,7 @@ import FriendsDock from '../features/friends/FriendsPanel.jsx';
 import PartyInvite from '../features/party/PartyInvite.jsx';
 import CupInvite from '../features/cup/CupInvite.jsx';
 import CupScreen from '../features/cup/CupScreen.jsx';
+import NotesScreen from '../features/notes/NotesScreen.jsx';
 import LeaderboardScreen from '../features/leaderboard/LeaderboardScreen.jsx';
 import ProfileModal from '../features/leaderboard/ProfileModal.jsx';
 import { useMatchState } from '../realtime/useMatchState.js';
@@ -97,6 +98,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onBack={() => setPage('home')}
         />
       )}
+      {onPage && page === 'notes' && <NotesScreen saved={state.savedNotes} onLoad={actions.getNotes} onBack={() => setPage('home')} />}
       {onPage && page === 'cup' && (
         <CupScreen
           me={state.me}
@@ -123,6 +125,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onOpenLeaderboard={() => setPage('leaderboard')}
           cup={state.cup}
           onOpenCup={() => setPage('cup')}
+          onOpenNotes={() => setPage('notes')}
           onQueue={actions.joinQueue}
           onLeaveQueue={actions.leaveQueue}
           onSignOut={onSignOut}

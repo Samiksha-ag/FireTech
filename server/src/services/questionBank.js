@@ -29,6 +29,8 @@ export function validateQuestion(q, where = 'question') {
 
 export class QuestionBank {
   #byArena = new Map();
+  /** Every question, retired ones too, so Battle Notes from old matches still resolve. */
+  #byId = new Map();
 
   /** @param {object[]} questions */
   constructor(questions) {
@@ -37,10 +39,16 @@ export class QuestionBank {
       validateQuestion(q);
       if (seen.has(q.id)) throw new TypeError(`Duplicate question id ${q.id}`);
       seen.add(q.id);
+      const frozen = Object.freeze(structuredClone(q));
+      this.#byId.set(q.id, frozen);
       if ((q.status ?? 'live') !== 'live') continue;
       if (!this.#byArena.has(q.arena)) this.#byArena.set(q.arena, []);
-      this.#byArena.get(q.arena).push(Object.freeze(structuredClone(q)));
+      this.#byArena.get(q.arena).push(frozen);
     }
+  }
+
+  byId(id) {
+    return this.#byId.get(id) ?? null;
   }
 
   pool(arena) {

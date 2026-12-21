@@ -46,6 +46,7 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.LEADERBOARD_GET]: z.object({ board: z.enum(LEADERBOARDS) }).strict(),
   [C.PROFILE_GET]: z.object({ uid: gameUid }).strict(),
   [C.RECENT_GET]: z.object({}).strict(),
+  [C.NOTES_GET]: z.object({ before: z.number().int().positive().optional() }).strict(), // endedAt of the oldest match shown
   [C.PLAYER_BLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_UNBLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_REPORT]: z.object({ uid: gameUid, reason: z.enum(REPORT_REASONS), matchId: id.optional() }).strict(),

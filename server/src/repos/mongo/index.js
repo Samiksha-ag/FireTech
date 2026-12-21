@@ -2,7 +2,7 @@
 // services/persistence.js, backed by Mongoose.
 import mongoose from 'mongoose';
 import { bindModels } from './models.js';
-import { opponentsFrom } from '../../services/persistence.js';
+import { opponentsFrom, answersFrom } from '../../services/persistence.js';
 import { summarizeCheatFlags } from '../../game/cheatSignals.js';
 import { DuplicateKeyError, PROFILE_FIELDS, pairKey, friendView, BOARD_FIELD, reportKey, summarizeReports } from '../memory.js';
 
@@ -322,6 +322,13 @@ export class MongoPersistence {
   async loadLiveSnapshots() {
     const docs = await this.MatchSnapshot.find({}, 'data').lean();
     return docs.map((d) => JSON.parse(d.data));
+  }
+
+  /** Battle Notes: the same index, a page at a time. Only `rounds` is big, and only a few matches are read. */
+  async answersOf(uid, { before = Infinity, limit = 5 } = {}) {
+    const filter = { 'players.uid': uid, void: { $ne: true }, ...(Number.isFinite(before) ? { endedAt: { $lt: before } } : {}) };
+    const docs = await this.Match.find(filter, 'arena mode endedAt rounds').sort({ endedAt: -1 }).limit(limit).lean();
+    return answersFrom(docs, uid);
   }
 
   /** Served by the { 'players.uid': 1, endedAt: -1 } index on matches. */

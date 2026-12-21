@@ -95,6 +95,10 @@ export function useMatchState(identity, { onAuthLost } = {}) {
         dispatch({ type: 'local:friendSearch', payload: { uid } });
         emit(C.FRIEND_SEARCH, { uid });
       },
+      getNotes(before = null) {
+        dispatch({ type: 'local:notes', payload: { before } });
+        emit(C.NOTES_GET, before ? { before } : {});
+      },
       getRecent() {
         dispatch({ type: 'local:recent' });
         emit(C.RECENT_GET, {});

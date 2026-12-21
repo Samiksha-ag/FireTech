@@ -11,6 +11,7 @@ import { MatchService } from './services/matchService.js';
 import { FriendService } from './services/friendService.js';
 import { PartyService } from './services/partyService.js';
 import { CupService } from './services/cupService.js';
+import { NotesService } from './services/notesService.js';
 import { LeaderboardService } from './services/leaderboardService.js';
 import { MemoryFriendRepo, MemoryReportRepo } from './repos/memory.js';
 import { ReportService } from './services/reportService.js';
@@ -81,11 +82,12 @@ export function createApp({
   });
   const parties = new PartyService({ out, clock, profiles, friends, matches: service, log });
   const cups = new CupService({ out, clock, profiles, friends, matches: service, questionBank, log });
+  const notes = new NotesService({ persistence, questionBank, out, clock });
   const boards = new LeaderboardService({ profiles, out, clock });
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock });
   const blocks = new BlockService({ profiles, friends, parties, out });
   const isSuspended = (uid) => profiles.isSuspended(uid, clock.now());
-  attachGateway({ io, authenticate, service, friends, parties, cups, boards, reports, blocks, isSuspended, out, clock, log });
+  attachGateway({ io, authenticate, service, friends, parties, cups, notes, boards, reports, blocks, isSuspended, out, clock, log });
 
   /**
    * Applies moderator actions written by scripts/moderate.js to players online

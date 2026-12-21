@@ -190,6 +190,29 @@ describe('match persistence', () => {
     const plan = await db.models.Match.find({ 'players.uid': '100000010', void: { $ne: true } }).sort({ endedAt: -1 }).explain();
     assert.match(JSON.stringify(plan.queryPlanner.winningPlan), /IXSCAN/, 'served by the players.uid + endedAt index');
   });
+
+  test('answersOf: one player\'s answers per match, newest first, paged by endedAt', async () => {
+    const withAnswers = (matchId, endedAt) =>
+      summary(matchId, {
+        ranked: false,
+        rated: false,
+        endedAt,
+        players: [{ uid: '100000014', isBot: false, placement: 1, xp: 0, coins: 0 }],
+        rounds: [
+          { roundIndex: 0, difficulty: 'easy', answers: [{ uid: '100000014', questionId: 'q-a', optionId: 'b', correct: false }, { uid: 'bot-1', questionId: 'q-a', optionId: 'a', correct: true }] },
+          { roundIndex: 1, difficulty: 'easy', answers: [{ uid: '100000014', questionId: 'q-b', optionId: 'c', correct: true }] },
+        ],
+      });
+    await db.persistence.saveMatchSummary(withAnswers('n-1', 100));
+    await db.persistence.saveMatchSummary(withAnswers('n-2', 200));
+    const [newest, older] = await db.persistence.answersOf('100000014', { limit: 5 });
+    assert.deepEqual([newest.matchId, older.matchId], ['n-2', 'n-1']);
+    assert.deepEqual(newest.answers, [
+      { roundIndex: 0, difficulty: 'easy', questionId: 'q-a', optionId: 'b', correct: false },
+      { roundIndex: 1, difficulty: 'easy', questionId: 'q-b', optionId: 'c', correct: true },
+    ]);
+    assert.deepEqual((await db.persistence.answersOf('100000014', { before: 200, limit: 5 })).map((m) => m.matchId), ['n-1']);
+  });
 });
 
 describe('friends', () => {

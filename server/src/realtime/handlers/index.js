@@ -15,6 +15,8 @@ import { playerReport } from './report.js';
 import { playerBlock, playerUnblock } from './block.js';
 import { cupCreate, cupInvite, cupRespond, cupStart, cupLeave } from './cup.js';
 
+const notesGet = ({ uid, data, notes }) => notes.page(uid, data);
+
 /** Room events are registered when their phase lands; until then they are simply ignored. */
 export const HANDLERS = Object.freeze({
   [C.QUEUE_JOIN]: queueJoin,
@@ -28,6 +30,7 @@ export const HANDLERS = Object.freeze({
   [C.FRIEND_RESPOND]: friendRespond,
   [C.FRIEND_REMOVE]: friendRemove,
   [C.RECENT_GET]: recentGet,
+  [C.NOTES_GET]: notesGet,
   [C.PARTY_INVITE]: partyInvite,
   [C.PARTY_RESPOND]: partyRespond,
   [C.PARTY_LEAVE]: partyLeave,

@@ -27,6 +27,7 @@ export const CLIENT_EVENTS = Object.freeze({
   PLAYER_BLOCK: 'player:block', // they can't add you, and you never share a match
   PLAYER_UNBLOCK: 'player:unblock',
   RECENT_GET: 'recent:get', // the players you met in your last few matches
+  NOTES_GET: 'notes:get', // a page of your saved Battle Notes, newest matches first
 });
 
 /** Events the server sends to clients. */
@@ -57,6 +58,7 @@ export const SERVER_EVENTS = Object.freeze({
   PROFILE_VIEW: 'profile:view', // { uid, player | null }
   REPORT_RECEIVED: 'report:received', // { uid }: your report was stored
   BLOCKED_UPDATE: 'blocked:update', // { blocked: [card] }: your block list, on connect and after every change
+  NOTES: 'notes:page', // { matches: [{ matchId, arena, mode, endedAt, notes }], from, next }: next is the cursor for older ones, or null
   RECENT_PLAYERS: 'recent:players', // { players: [card + relation, lastPlayedAt, arena] }, newest first
   ERROR: 'error',
 });

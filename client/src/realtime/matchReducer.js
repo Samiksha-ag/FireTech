@@ -42,6 +42,7 @@ export function initialState(me) {
     friendSearch: null, // { uid, pending } while searching, then { uid, player | null }
     party: null, // party:update — { id, leader, members: [{ uid, username, characterId, level }], invited: [uid] }
     partyInvites: [], // party:invited, newest last — { partyId, from, size, expiresAt (local) }
+    savedNotes: null, // notes:page — { matches, next, pending }: Battle Notes from past matches, newest first
     cup: null, // cup:update — your Friends Cup (entrants, bracket); nextRoundAt is local time
     cupInvites: [], // cup:invited, newest last — { cupId, from, arena, size, expiresAt (local) }
     leaderboards: {}, // board → { entries, you }
@@ -152,6 +153,14 @@ export function matchReducer(state, action) {
       const { expiresInMs, ...rest } = payload;
       const invite = { ...rest, expiresAt: receivedAt + expiresInMs };
       return { ...state, partyInvites: [...state.partyInvites.filter((i) => i.partyId !== payload.partyId), invite] };
+    }
+    case 'local:notes':
+      // The old pages stay up while loading; the answer decides whether they are replaced.
+      return { ...state, savedNotes: { matches: state.savedNotes?.matches ?? [], next: state.savedNotes?.next ?? null, pending: true } };
+    case S.NOTES: {
+      // The first page replaces what we had (you may have played since); older pages append.
+      const kept = payload.from ? (state.savedNotes?.matches ?? []) : [];
+      return { ...state, savedNotes: { matches: [...kept, ...payload.matches], next: payload.next } };
     }
     case S.CUP_UPDATE: {
       const cup = payload.cup && { ...payload.cup, nextRoundAt: payload.cup.nextRoundInMs == null ? null : receivedAt + payload.cup.nextRoundInMs };
@@ -351,6 +360,7 @@ export function matchReducer(state, action) {
       // A search still waiting was refused (e.g. rate-limited): stop the spinner.
       let base = state.friendSearch?.pending ? { ...state, friendSearch: null } : state;
       if (base.recent?.pending) base = { ...base, recent: { players: base.recent.players } }; // the recent list too: keep what we had
+      if (base.savedNotes?.pending) base = { ...base, savedNotes: { matches: base.savedNotes.matches, next: base.savedNotes.next } };
       if (LEAVE_MATCH_ERRORS.has(payload.code) && base.screen === 'match') {
         return { ...base, toast, screen: 'home', match: null, round: null, reveal: null };
       }

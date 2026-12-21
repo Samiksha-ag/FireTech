@@ -242,6 +242,27 @@ describe('friends', () => {
     assert.deepEqual(s.recent, { players: s.recent.players });
     assert.equal(s.recent.players.length, 1);
   });
+
+  test('saved notes: the newest page replaces, older pages append, a refusal stops waiting', () => {
+    const page = (ids) => ids.map((id) => ({ matchId: id, arena: 'dsa', mode: 'solo', endedAt: 1, notes: [] }));
+    let s = matchReducer(initialState(me), { type: 'local:notes', payload: {} });
+    assert.deepEqual(s.savedNotes, { matches: [], next: null, pending: true });
+    s = matchReducer(s, { type: S.NOTES, payload: { matches: page(['m3', 'm2']), from: null, next: 2000 } });
+    assert.deepEqual(s.savedNotes, { matches: page(['m3', 'm2']), next: 2000 });
+    s = matchReducer(s, { type: 'local:notes', payload: { before: 2000 } });
+    assert.equal(s.savedNotes.pending, true);
+    s = matchReducer(s, { type: S.NOTES, payload: { matches: page(['m1']), from: 2000, next: null } });
+    assert.deepEqual(s.savedNotes.matches.map((m) => m.matchId), ['m3', 'm2', 'm1']);
+    assert.equal(s.savedNotes.next, null);
+    s = matchReducer(s, { type: 'local:notes', payload: {} });
+    assert.equal(s.savedNotes.matches.length, 3, 'the old pages stay up while reloading');
+    s = matchReducer(s, { type: S.NOTES, payload: { matches: page(['m4']), from: null, next: null } });
+    assert.deepEqual(s.savedNotes.matches.map((m) => m.matchId), ['m4'], 'a fresh first page replaces');
+    s = matchReducer(s, { type: 'local:notes', payload: {} });
+    s = matchReducer(s, { type: S.ERROR, payload: { code: 'RATE_LIMITED', message: 'Slow down' } });
+    assert.equal(s.savedNotes.pending, undefined);
+    assert.equal(s.savedNotes.matches.length, 1);
+  });
 });
 
 describe('party', () => {

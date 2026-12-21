@@ -8,6 +8,7 @@
 //   saveMatchSummary(summary): Promise<void>            // exactly once per match
 //   loadLiveSnapshots(): Promise<object[]>              // on boot, to rehydrate
 //   recentOpponents(uid, matches): Promise<{ uid, lastPlayedAt, arena }[]>  // humans from uid's last finished matches, newest first
+//   answersOf(uid, { before, limit }): Promise<{ matchId, arena, mode, endedAt, answers }[]>  // uid's own answers per finished match, newest first, ended before `before`
 // }
 
 export class MemoryPersistence {
@@ -30,10 +31,29 @@ export class MemoryPersistence {
     return [...this.snapshots.values()];
   }
 
+  async answersOf(uid, { before = Infinity, limit = 5 } = {}) {
+    const mine = this.summaries.filter((s) => !s.void && s.endedAt < before && s.players.some((p) => p.uid === uid));
+    return answersFrom(mine.sort((a, b) => b.endedAt - a.endedAt).slice(0, limit), uid);
+  }
+
   async recentOpponents(uid, matches) {
     const mine = this.summaries.filter((s) => !s.void && s.players.some((p) => p.uid === uid));
     return opponentsFrom(mine.sort((a, b) => b.endedAt - a.endedAt).slice(0, matches), uid);
   }
+}
+
+/** One player's answers in each match, round by round (see answersOf). */
+export function answersFrom(matches, uid) {
+  return matches.map((m) => ({
+    matchId: m.matchId ?? m._id,
+    arena: m.arena,
+    mode: m.mode ?? 'solo',
+    endedAt: Number(m.endedAt),
+    answers: (m.rounds ?? []).flatMap((r) => {
+      const a = r.answers.find((x) => x.uid === uid);
+      return a ? [{ roundIndex: r.roundIndex, difficulty: r.difficulty, questionId: a.questionId, optionId: a.optionId, correct: a.correct }] : [];
+    }),
+  }));
 }
 
 /** The other human players in these matches (newest first), once each, with when you last met. */

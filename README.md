@@ -190,6 +190,10 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
   - Entrants still in it can't use the queue (`IN_CUP`); knocked-out players can. `cup:leave` drops out before the start, forfeits during it (leaving a live duel hands it over), and closes the view afterwards.
   - Duels give the usual XP and coins and nothing extra, so a cup can't farm rewards. Cups live in memory like parties; a finished one stays up for 10 minutes and an unstarted one closes after an hour.
   - Official scheduled cups with a prize (`COINS_TOURNAMENT_WIN`) would need the bracket and jobs stored in Mongo; that's not built yet.
+- **Saved Battle Notes** ("📘 Notes" on Home; `services/notesService.js`). Every question from your past matches, with the option you picked, the right one and the explanation.
+  - Nothing extra is stored: notes are rebuilt from match history (the question ids and picks in `matches.rounds`) and the question bank, which keeps retired questions by id for this. A question gone from the bank entirely is skipped.
+  - `notes:get { before? }` → `notes:page { matches, from, next }`: 5 matches a page (`NOTES_PAGE_MATCHES`), newest first, void matches left out. `next` is the `before` for the next page, or `null` at the end. Rate-limited (`NOTES_LIMIT`), and served by the `{ 'players.uid': 1, endedAt: -1 }` index.
+  - The page has a "Mistakes only" filter, and a Revise row of the topics you missed most across every match loaded.
 - **Duo and Squad** (`queue:join` with `mode: 'duo' | 'squad'`). The 8-player lobby becomes 4 teams of 2 or 2 teams of 4.
   - A party is always one team (bigger than the mode's team: `PARTY_TOO_BIG`). Solo players get random teammates, and bots fill every empty seat, so team lobbies are always full.
   - **Cover:** a wrong or late answer costs half the damage (`COVER_FACTOR`) when a teammate still in the match got theirs right that round.
@@ -200,7 +204,6 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 - **Sounds** are synthesised with Web Audio (`client/src/lib/sound.js`): no audio files to download or license. Round start, the last five seconds while you haven't answered, lock-in, correct, wrong, a knockout, your own elimination, victory, match end, and a ping for friend and party notices. A speaker button on Home and in the match mutes them, remembered in this browser.
 - **Leaderboards and profiles.** Two boards (`leaderboard:get`): Level (total XP, everyone) and Rank (rating, players with at least one ranked match). Each shows the top 50 plus your own position when you are lower down. A computed board is reused for 30 s, so a crowd opening the screen costs one Atlas query per board; your position is always fresh (one count query). Ties go to whoever played fewer matches. `profile:get` returns a public profile: name, UID, character, level, rating, matches, wins and XP, never email or block lists. Open it from a leaderboard row or a friend's name. Indexes: `users.xp` and `users.rating`.
 - **`ENV_FILE`** picks another env file, and `ENV_FILE=none` reads none. Useful on a server, and for test runs that must not touch a developer's `server/.env`.
-- **`clientSentAt` is validated but not stored yet.** It's for the cheat-detection log, which doesn't exist yet.
 
 ## Next
 
@@ -208,5 +211,5 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 2. Content: every arena has 1,000+ questions (500 / 300 / 200). DSA counts per language path, since every player picks one: Python 1,006 (502 / 302 / 202), and JavaScript, C++ and Java 1,000 each (500 / 300 / 200), each counting the language-free questions all paths share.
 3. Social: recent players, Duo/Squad and the Friends Cup are done. Next could be official scheduled cups (persisted brackets, a prize) and ranked team play.
 4. Before a public launch: run the capacity check on the VM (deploy/DEPLOY.md §10). Username filter, abuse limits, reports, privacy/terms, password reset and deploy files are done. Acting on reports (`npm run moderate`) and blocking are done too.
-5. Accounts follow-ups: profile/leaderboard REST endpoints, per-user saved Battle Notes.
+5. Accounts follow-ups: profile/leaderboard REST endpoints.
 6. Not code: create the Oracle VM and follow deploy/DEPLOY.md (includes the overnight WebSocket check, PRD Day 1).

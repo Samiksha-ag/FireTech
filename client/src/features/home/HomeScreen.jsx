@@ -55,7 +55,7 @@ function ModeRules({ mode }) {
 // Four languages don't fit one row on a small phone ("JavaScript" gets cut), so they wrap to 2 × 2 there.
 const LANGUAGE_COLUMNS = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-2 sm:grid-cols-4' };
 
-export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
   const [chosenMode, setMode] = useState(lastQueue?.mode ?? MODES.SOLO);
   // A party is one team: it can't play a mode whose teams are smaller.
@@ -97,6 +97,15 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
           >
             🏆 Leaderboard
           </button>
+          {onOpenNotes && (
+            <button
+              type="button"
+              onClick={onOpenNotes}
+              className="clip-corner-sm border border-line px-2.5 py-1 font-display text-xs font-bold uppercase tracking-wider text-fg hover:bg-panel"
+            >
+              📘 Notes
+            </button>
+          )}
           {onOpenCup && (
             <button
               type="button"
