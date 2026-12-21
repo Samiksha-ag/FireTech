@@ -9,6 +9,8 @@
 //   setCharacter(uid, characterId): Promise<void>
 //   setPlacement(uid, arena, { level, at }): Promise<void>
 //   setFixed(uid, questionIds): Promise<void>            // replaces the list
+//   addChapter(uid, key): Promise<void>                  // 'arena:level', once
+//   setTrack(uid, trackId | null): Promise<void>
 //   setPasswordHash(uid, passwordHash): Promise<void>
 //   addBlocked(uid, target) / removeBlocked(uid, target): Promise<void>
 //   top(board, limit): Promise<StoredProfile[]>          // board 'level': by xp; 'rank': by rating, ranked players only
@@ -66,6 +68,8 @@ export const NEW_PROFILE = Object.freeze({
   suspendedUntil: null, // a Date while a moderator has suspended the account
   placements: Object.freeze({}), // arena → { level, at }: placement test results
   fixed: Object.freeze([]), // question ids missed in a match, then got right in practice (newest last, capped)
+  chapters: Object.freeze([]), // chapters passed in practice, as 'arena:level' (learning tracks)
+  track: null, // the learning track followed, or null
 });
 
 export const PROFILE_FIELDS = Object.keys(NEW_PROFILE);
@@ -139,6 +143,16 @@ export class MemoryUserRepo {
   async setFixed(uid, ids) {
     const u = this.#byUid.get(uid);
     if (u) u.fixed = [...ids];
+  }
+
+  async addChapter(uid, key) {
+    const u = this.#byUid.get(uid);
+    if (u && !u.chapters.includes(key)) u.chapters = [...u.chapters, key];
+  }
+
+  async setTrack(uid, track) {
+    const u = this.#byUid.get(uid);
+    if (u) u.track = track;
   }
 
   async setPlacement(uid, arena, placement) {

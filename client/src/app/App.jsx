@@ -13,6 +13,7 @@ import NotesScreen from '../features/notes/NotesScreen.jsx';
 import PlacementScreen from '../features/placement/PlacementScreen.jsx';
 import SkillsScreen from '../features/skills/SkillsScreen.jsx';
 import PracticeScreen from '../features/practice/PracticeScreen.jsx';
+import TracksScreen from '../features/tracks/TracksScreen.jsx';
 import LeaderboardScreen from '../features/leaderboard/LeaderboardScreen.jsx';
 import ProfileModal from '../features/leaderboard/ProfileModal.jsx';
 import { useMatchState } from '../realtime/useMatchState.js';
@@ -129,6 +130,16 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onPractise={actions.startPractice}
         />
       )}
+      {onPage && page === 'tracks' && (
+        <TracksScreen
+          profile={state.profile}
+          arenas={state.arenas}
+          onChoose={actions.chooseTrack}
+          onPractise={state.party ? null : actions.startPractice}
+          onPlacement={state.party ? null : actions.startPlacement}
+          onBack={() => setPage('home')}
+        />
+      )}
       {onPage && page === 'practice' && <PracticeScreen practice={state.practice} actions={actions} onClose={() => setPage(practiceFrom)} />}
       {onPage && page === 'placement' && <PlacementScreen placement={state.placement} actions={actions} onClose={() => setPage('home')} />}
       {onPage && page === 'cup' && (
@@ -160,6 +171,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onOpenCup={() => setPage('cup')}
           onOpenNotes={() => setPage('notes')}
           onOpenSkills={() => setPage('skills')}
+          onOpenTracks={() => setPage('tracks')}
           onPlacement={actions.startPlacement}
           onPractise={actions.startPractice}
           onQueue={actions.joinQueue}

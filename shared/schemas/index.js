@@ -2,7 +2,7 @@
 // Strict objects: unknown keys are rejected, never silently passed through.
 import { z } from 'zod';
 import { CLIENT_EVENTS as C } from '../events.js';
-import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, REPORT_REASONS } from '../constants/index.js';
+import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, REPORT_REASONS, TRACK_IDS } from '../constants/index.js';
 
 const id = z.string().min(1).max(64);
 const gameUid = z.string().regex(/^\d{9}$/); // players only: bots have no UID
@@ -59,6 +59,7 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.PRACTICE_ANSWER]: z.object({ step: z.number().int().min(0).max(50), optionId: z.string().max(8).nullable() }).strict(),
   [C.PRACTICE_NEXT]: z.object({}).strict(),
   [C.PRACTICE_QUIT]: z.object({}).strict(),
+  [C.TRACK_CHOOSE]: z.object({ track: z.enum(TRACK_IDS).nullable() }).strict(),
   [C.PLAYER_BLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_UNBLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_REPORT]: z.object({ uid: gameUid, reason: z.enum(REPORT_REASONS), matchId: id.optional() }).strict(),

@@ -5,9 +5,11 @@
 //               right since ("Retry my mistakes").
 // No timer, no XP, coins or rank. Each answer is revealed with its explanation
 // before the next question. A question answered right here leaves the mistakes
-// list (ProfileStore.addFixed). The answer key stays on the server.
+// list (ProfileStore.addFixed). Finishing a chapter session with at least
+// PRACTICE.PASS_RATIO right passes the chapter, which is what learning tracks
+// count (ProfileStore.addChapter). The answer key stays on the server.
 import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
-import { PRACTICE, PRACTICE_LIMIT, SKILLS_MATCHES, CURRICULUM, learningLevel, tierForLevel, topicOf } from '@firetech/shared/constants';
+import { PRACTICE, PRACTICE_LIMIT, SKILLS_MATCHES, CURRICULUM, learningLevel, tierForLevel, topicOf, chapterKey } from '@firetech/shared/constants';
 import { pendingMistakes } from './persistence.js';
 import { createTokenBucket } from '../lib/rateLimit.js';
 import { shuffle } from '../game/random.js';
@@ -61,7 +63,7 @@ export class PracticeService {
         .slice(0, PRACTICE.SIZE)
         .sort((a, b) => ORDER[a.difficulty] - ORDER[b.difficulty]);
       if (!picked.length) return ERR.NOTHING_TO_PRACTISE;
-      session = { kind: 'chapter', arena: data.arena, title: chapter.title, questions: picked };
+      session = { kind: 'chapter', arena: data.arena, chapter: chapter.level, title: chapter.title, questions: picked };
     } else {
       const rows = this.persistence.answersOf ? await this.persistence.answersOf(uid, { before: Infinity, limit: SKILLS_MATCHES }) : [];
       if (this.#sessions.has(uid)) return ERR.IN_PRACTICE; // another tab started one while history loaded
@@ -119,6 +121,14 @@ export class PracticeService {
     this.#sessions.delete(uid);
   }
 
+  /** Follow a learning track, or none. Saved to the account, so every device shows it. */
+  chooseTrack(uid, track) {
+    if (!this.profiles.get(uid)) return ERR.INTERNAL;
+    this.profiles.setTrack(uid, track);
+    this.out.toUser(uid, S.PROFILE_UPDATE, this.profiles.view(uid));
+    return null;
+  }
+
   /** Idle sessions close; a session never runs beside a match. */
   tick() {
     const now = this.clock.now();
@@ -162,6 +172,9 @@ export class PracticeService {
     const s = this.#sessions.get(uid);
     this.#sessions.delete(uid);
     const answered = s.state === 'reveal' ? s.index + 1 : s.index;
-    this.out.toUser(uid, S.PRACTICE_DONE, { kind: s.kind, arena: s.arena, title: s.title, right: s.right, total: answered, missed: [...new Set(s.missed)] });
+    // Only a whole session counts: quitting after three right answers passes nothing.
+    const passed = s.kind === 'chapter' && answered === s.questions.length && s.right >= Math.ceil(PRACTICE.PASS_RATIO * answered);
+    this.out.toUser(uid, S.PRACTICE_DONE, { kind: s.kind, arena: s.arena, title: s.title, chapter: s.chapter ?? null, right: s.right, total: answered, missed: [...new Set(s.missed)], passed });
+    if (passed && this.profiles.addChapter(uid, chapterKey(s.arena, s.chapter))) this.out.toUser(uid, S.PROFILE_UPDATE, this.profiles.view(uid));
   }
 }

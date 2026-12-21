@@ -66,6 +66,23 @@ export class ProfileStore {
     if (this.#repo && !p.dev) this.#repo.setFixed(uid, p.fixed).catch((err) => this.#log?.error('could not save practice progress', { uid, err }));
   }
 
+  /** A chapter passed in practice (learning tracks). Written through. @returns {boolean} true when it is new */
+  addChapter(uid, key) {
+    const p = this.#profiles.get(uid);
+    if (!p || p.chapters?.includes(key)) return false;
+    p.chapters = [...(p.chapters ?? []), key];
+    if (this.#repo && !p.dev) this.#repo.addChapter(uid, key).catch((err) => this.#log?.error('could not save chapter', { uid, key, err }));
+    return true;
+  }
+
+  /** The learning track the player follows, or null. Written through. */
+  setTrack(uid, track) {
+    const p = this.#profiles.get(uid);
+    if (!p || p.track === track) return;
+    p.track = track;
+    if (this.#repo && !p.dev) this.#repo.setTrack(uid, track).catch((err) => this.#log?.error('could not save track', { uid, err }));
+  }
+
   /** A placement test result, written through like the character. Placements only ever rise. */
   setPlacement(uid, arena, placement) {
     const p = this.#profiles.get(uid);
@@ -148,6 +165,8 @@ export class ProfileStore {
       matchesPlayed: p.matchesPlayed,
       wins: p.wins,
       placements: structuredClone(p.placements ?? {}),
+      chapters: [...(p.chapters ?? [])],
+      track: p.track ?? null,
     };
   }
 

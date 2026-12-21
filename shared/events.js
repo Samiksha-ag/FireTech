@@ -37,6 +37,7 @@ export const CLIENT_EVENTS = Object.freeze({
   PRACTICE_ANSWER: 'practice:answer',
   PRACTICE_NEXT: 'practice:next',
   PRACTICE_QUIT: 'practice:quit',
+  TRACK_CHOOSE: 'track:choose', // { track: id | null }: follow a learning track (saved to the account), or none
 });
 
 /** Events the server sends to clients. */
@@ -75,7 +76,7 @@ export const SERVER_EVENTS = Object.freeze({
   PLACEMENT_DONE: 'placement:done', // { arena, level, previous, chapter, retakeInMs }
   PRACTICE_STEP: 'practice:step', // { kind, arena, title, step, steps, question, right }
   PRACTICE_REVEAL: 'practice:reveal', // { step, picked, correct, correctOptionId, explanation, topic, right, done }
-  PRACTICE_DONE: 'practice:done', // { kind, arena, title, right, total, missed: [topic] }
+  PRACTICE_DONE: 'practice:done', // { kind, arena, title, chapter, right, total, missed: [topic], passed }: passed = this chapter now counts as done
   ONLINE: 'online', // { online, inMatch, searching }: real players only, never bots; on connect and when it changes
   ERROR: 'error',
 });

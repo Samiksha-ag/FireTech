@@ -123,6 +123,10 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       closePlacement() {
         dispatch({ type: 'local:placementClose' });
       },
+      /** Follow a learning track (saved to the account), or null for none. */
+      chooseTrack(track) {
+        emit(C.TRACK_CHOOSE, { track });
+      },
       /** { kind: 'chapter', arena, chapter (its level), language } or { kind: 'mistakes', arena? } */
       startPractice(request) {
         dispatch({ type: 'local:practiceStart', payload: request });

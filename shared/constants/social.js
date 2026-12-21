@@ -66,9 +66,10 @@ export const SKILLS_MIN_ANSWERS = 3;
 /**
  * Practice: a chapter's questions, or your own past mistakes, with no timer,
  * no XP and no rank. A question you get right in practice leaves your mistakes
- * list; the last FIXED_KEEP of those are remembered.
+ * list; the last FIXED_KEEP of those are remembered. Finishing a chapter
+ * session with at least PASS_RATIO right passes the chapter (learning tracks).
  */
-export const PRACTICE = Object.freeze({ SIZE: 10, FIXED_KEEP: 300, IDLE_MS: 30 * 60_000 });
+export const PRACTICE = Object.freeze({ SIZE: 10, FIXED_KEEP: 300, IDLE_MS: 30 * 60_000, PASS_RATIO: 0.7 });
 /** How often everyone is told how many players are online (only when it changed). */
 export const ONLINE_BROADCAST_MS = 15_000;
 

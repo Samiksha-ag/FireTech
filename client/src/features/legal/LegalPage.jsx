@@ -4,7 +4,7 @@
 // time, so no personal address lives in the repo.
 
 const CONTACT = import.meta.env.VITE_CONTACT_EMAIL || null;
-const UPDATED = '21 December 2026';
+const UPDATED = '22 December 2026';
 
 function Contact() {
   return CONTACT ? (
@@ -38,7 +38,7 @@ function Privacy() {
             stored or logged.
           </li>
           <li>
-            <b>Your progress:</b> XP, level, coins, rating, matches played, wins, your chosen character, your placement test results (the level reached in each arena, and when), and which missed questions you have since got right in practice.
+            <b>Your progress:</b> XP, level, coins, rating, matches played, wins, your chosen character, your placement test results (the level reached in each arena, and when), which missed questions you have since got right in practice, the chapters you passed in practice, and the learning track you follow.
           </li>
           <li>
             <b>Matches:</b> who played, placements, scores, which option each player chose each round and how long each answer took, so results and

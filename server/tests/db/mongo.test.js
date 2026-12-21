@@ -46,6 +46,13 @@ describe('users', () => {
     assert.deepEqual((await db.users.findProfile('100000001')).fixed, []);
     await db.users.setFixed('100000001', ['q1', 'q2']);
     assert.deepEqual((await db.users.findProfile('100000001')).fixed, ['q1', 'q2']);
+    assert.deepEqual([(await db.users.findProfile('100000001')).chapters, (await db.users.findProfile('100000001')).track], [[], null]);
+    await db.users.addChapter('100000001', 'dsa:0');
+    await db.users.addChapter('100000001', 'dsa:0');
+    await db.users.addChapter('100000001', 'core-cs:2');
+    await db.users.setTrack('100000001', 'placements');
+    const withTrack = await db.users.findProfile('100000001');
+    assert.deepEqual([withTrack.chapters, withTrack.track], [['dsa:0', 'core-cs:2'], 'placements']);
   });
 
   test('duplicates are reported by field: email, username (any case), uid', async () => {

@@ -25,6 +25,8 @@ const userSchema = new Schema(
     // arena → { level, at }. Mixed: a handful of small keys, written one path at a time.
     placements: { type: Schema.Types.Mixed, default: () => ({}) },
     fixed: { type: [String], default: [] }, // practice: missed questions since answered right (capped, ~300)
+    chapters: { type: [String], default: [] }, // learning tracks: chapters passed in practice, 'arena:level'
+    track: { type: String, default: null }, // learning track followed
   },
   { timestamps: true, versionKey: false },
 );

@@ -1,6 +1,6 @@
 import { test, describe, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { PRACTICE, CURRICULUM, topicOf } from '@firetech/shared/constants';
+import { PRACTICE, CURRICULUM, topicOf, trackProgress, trackById } from '@firetech/shared/constants';
 import { CLIENT_EVENTS as C, SERVER_EVENTS as S } from '@firetech/shared/events';
 import { startHarness } from './harness.js';
 
@@ -132,3 +132,62 @@ describe('practice', () => {
     assert.equal(h.app.practice.inPractice(p.uid), false);
   });
 });
+
+describe('learning tracks', () => {
+  /** Plays one whole chapter session, answering right while `right(i)` says so. */
+  async function session(p, chapter, right) {
+    h.clock.advance(5_000); // practice starts are rate-limited
+    p.socket.emit(C.PRACTICE_START, { kind: 'chapter', arena: 'dsa', chapter, language: 'python' });
+    let step = await p.inbox.waitFor(S.PRACTICE_STEP);
+    for (let i = 0; ; i++) {
+      const reveal = await answer(p, step, right(i, step.steps));
+      if (reveal.done) break;
+      p.socket.emit(C.PRACTICE_NEXT, {});
+      step = await p.inbox.waitFor(S.PRACTICE_STEP);
+    }
+    return p.inbox.waitFor(S.PRACTICE_DONE);
+  }
+
+  test('a whole chapter session with 70% right passes the chapter; less, or quitting, does not', async () => {
+    const p = await h.player('100000451', 'tracker');
+    await p.inbox.waitFor(S.ARENAS_STATUS);
+    await p.inbox.waitFor(S.PROFILE_UPDATE);
+
+    const low = await session(p, 0, (i, n) => i < Math.ceil(PRACTICE.PASS_RATIO * n) - 1);
+    assert.equal(low.passed, false, `${low.right}/${low.total} is not enough`);
+    assert.equal(low.chapter, 0);
+
+    h.clock.advance(5_000);
+    p.socket.emit(C.PRACTICE_START, { kind: 'chapter', arena: 'dsa', chapter: 0, language: 'python' });
+    const first = await p.inbox.waitFor(S.PRACTICE_STEP);
+    await answer(p, first, true);
+    p.socket.emit(C.PRACTICE_QUIT, {});
+    assert.equal((await p.inbox.waitFor(S.PRACTICE_DONE)).passed, false, 'a session stopped early passes nothing');
+    assert.deepEqual(h.profiles.get(p.uid).chapters, []);
+
+    const good = await session(p, 0, (i, n) => i < Math.ceil(PRACTICE.PASS_RATIO * n));
+    assert.equal(good.passed, true);
+    assert.deepEqual((await p.inbox.waitFor(S.PROFILE_UPDATE)).chapters, ['dsa:0']);
+    const progress = trackProgress(trackById('placements'), h.profiles.view(p.uid));
+    assert.deepEqual([progress.done, progress.steps[0].by, progress.next.title], [1, 'practice', CURRICULUM.dsa[1].title]);
+
+    const again = await session(p, 0, () => true);
+    assert.equal(again.passed, true);
+    assert.ok(await p.inbox.none(S.PROFILE_UPDATE), 'passing it again changes nothing');
+    assert.deepEqual(h.profiles.get(p.uid).chapters, ['dsa:0']);
+  });
+
+  test('choosing a track is saved to the profile; an unknown track is refused', async () => {
+    const p = await h.player('100000452', 'chooser');
+    await p.inbox.waitFor(S.PROFILE_UPDATE);
+    p.socket.emit(C.TRACK_CHOOSE, { track: 'web-dev' });
+    assert.equal((await p.inbox.waitFor(S.PROFILE_UPDATE)).track, 'web-dev');
+    h.clock.advance(1_000);
+    p.socket.emit(C.TRACK_CHOOSE, { track: 'hacking-nasa' });
+    assert.equal((await p.inbox.waitFor(S.ERROR)).code, 'INVALID_PAYLOAD');
+    h.clock.advance(1_000);
+    p.socket.emit(C.TRACK_CHOOSE, { track: null });
+    assert.equal((await p.inbox.waitFor(S.PROFILE_UPDATE)).track, null);
+  });
+});
+

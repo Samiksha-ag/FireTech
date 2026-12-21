@@ -1,6 +1,6 @@
 // Practice: no timer, no XP, no rank. Answer, read why, move on. A question
 // you get right here leaves your "Retry my mistakes" list.
-import { ARENAS } from '@firetech/shared/constants';
+import { ARENAS, PRACTICE } from '@firetech/shared/constants';
 import QuizQuestion from '../../components/QuizQuestion.jsx';
 
 const arenaName = (id) => ARENAS.find((a) => a.id === id)?.name.replace(' Arena', '') ?? id;
@@ -33,6 +33,11 @@ function Summary({ p, actions, onClose }) {
                 ? 'The ones you got right are off your list. The rest will be waiting next time.'
                 : 'Right answers here also clear them from your mistakes list.'}
         </p>
+        {done.kind === 'chapter' && done.total > 0 && (
+          <p className={`mt-2 text-sm font-bold ${done.passed ? 'text-success' : 'text-muted'}`} role="status">
+            {done.passed ? '✓ Chapter passed: it counts on your learning track.' : `Get ${Math.round(PRACTICE.PASS_RATIO * 100)}% of a whole session right to pass this chapter.`}
+          </p>
+        )}
         {done.missed.length > 0 && (
           <p className="mt-2 text-xs text-muted">
             Revise: {done.missed.map((t) => <span key={t} className="mr-1 font-mono text-danger">#{pretty(t)}</span>)}
