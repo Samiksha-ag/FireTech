@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import AuthScreen from '../features/auth/AuthScreen.jsx';
 import HomeScreen from '../features/home/HomeScreen.jsx';
+import AccountSettings from '../features/account/AccountSettings.jsx';
 import ArenaScreen from '../features/arena/ArenaScreen.jsx';
 import ResultScreen from '../features/results/ResultScreen.jsx';
 import FriendsDock from '../features/friends/FriendsPanel.jsx';
@@ -13,6 +14,7 @@ import { loadIdentity, clearIdentity } from '../lib/identity.js';
 import { resume, signOut } from '../lib/session.js';
 
 const SESSION_ENDED = { message: 'Your session has ended. Please sign in again.' };
+const ACCOUNT_DELETED = { message: 'Your account was deleted. Thanks for playing FireTech.' };
 
 export default function App() {
   // undefined while checking the session cookie; null when signed out.
@@ -48,7 +50,15 @@ export default function App() {
       />
     );
   }
-  return <Game key={identity.uid} identity={identity} onSignOut={() => leave()} onAuthLost={(message) => leave(message ? { message } : SESSION_ENDED)} />;
+  return (
+    <Game
+      key={identity.uid}
+      identity={identity}
+      onSignOut={() => leave()}
+      onDeleted={() => leave(ACCOUNT_DELETED)}
+      onAuthLost={(message) => leave(message ? { message } : SESSION_ENDED)}
+    />
+  );
 }
 
 function Splash() {
@@ -61,12 +71,13 @@ function Splash() {
   );
 }
 
-function Game({ identity, onSignOut, onAuthLost }) {
+function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
   const { state, actions } = useMatchState(identity, { onAuthLost });
   const { screen } = state;
   // Pages beside the main flow. A search or a match always takes over.
   const [page, setPage] = useState('home');
   const onPage = page !== 'home' && screen === 'home';
+  const [accountOpen, setAccountOpen] = useState(false);
 
   return (
     <>
@@ -93,6 +104,7 @@ function Game({ identity, onSignOut, onAuthLost }) {
           onQueue={actions.joinQueue}
           onLeaveQueue={actions.leaveQueue}
           onSignOut={onSignOut}
+          onOpenAccount={identity.kind === 'account' ? () => setAccountOpen(true) : null}
         />
       )}
       {screen === 'match' && state.match && <ArenaScreen state={state} actions={actions} />}
@@ -122,6 +134,7 @@ function Game({ identity, onSignOut, onAuthLost }) {
       {screen !== 'match' && <FriendsDock me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={actions} />}
       {screen !== 'match' && <PartyInvite invites={state.partyInvites} onRespond={actions.respondParty} />}
       {screen !== 'match' && <ProfileModal view={state.profileView} me={state.me} friends={state.friends} blocked={state.blocked} reported={state.reported} actions={actions} />}
+      <AccountSettings open={accountOpen && screen !== 'match'} me={state.me} onClose={() => setAccountOpen(false)} onDeleted={onDeleted} />
       <Toast toast={state.toast} onClear={actions.clearToast} />
     </>
   );

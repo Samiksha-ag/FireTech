@@ -103,8 +103,9 @@ export class MatchService {
   // Each returns an error code for the caller to send back, or null.
 
   /** Async half of connecting: fills the profile cache from the database. */
+  /** Resolves to false when the account is gone. */
   async loadPlayer(identity) {
-    await this.profiles.load?.(identity);
+    return (await this.profiles.load?.(identity)) !== false;
   }
 
   connected(identity) {

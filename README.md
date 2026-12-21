@@ -148,7 +148,11 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
   - No admin endpoint is exposed on the internet: the CLI talks only to the database.
 - **Privacy policy and terms** live at `/privacy` and `/terms` (`client/src/features/legal/LegalPage.jsx`), linked from sign-up and the home screen. They describe what the code actually stores, so update them with any change to stored data.
   - The contact address comes from `VITE_CONTACT_EMAIL` at build time, so no personal address is in the repo.
-  - `npm run delete-account -- <uid>` (add `--yes` to act) honours a deletion request: it removes the user, sessions, friendships and reports, and keeps finished matches.
+  - `npm run delete-account -- <uid>` (add `--yes` to act) honours a deletion request sent by email: it removes the user, sessions, friendships, reports, cheat flags and reset links, takes the uid off other players' block lists, and keeps finished matches.
+- **Account settings** ("Account" on the home screen, real accounts only). Both actions need the current password, checked with the same per-account throttle as sign-in (`WRONG_PASSWORD`, then `LOGIN_THROTTLED`). The caller comes from the access token (`Authorization: Bearer`), never from the body.
+  - `POST /api/v1/auth/password` `{ currentPassword, password }`: signs out every other device and returns a fresh session for this one.
+  - `POST /api/v1/auth/delete` `{ password }` (the client also asks you to type DELETE). Refused with `FINISH_MATCH_FIRST` during a match. It removes the same data as `npm run delete-account`, cuts off open tabs and updates former friends' lists live.
+  - A token outlives its account by up to 15 minutes, so the socket handshake refuses accounts that no longer load (`ACCOUNT_DELETED`).
 - **Password reset.** "Forgot password?" on sign-in → `POST /api/v1/auth/forgot` → an email with a link to `/reset?token=…` → `POST /api/v1/auth/reset`.
   - The link works once, for 30 minutes. Only its SHA-256 is stored (`passwordResets`, TTL-deleted), and the page removes it from the address bar at once.
   - A new password signs the account out everywhere and cancels any other link still in the inbox.

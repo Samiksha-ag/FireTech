@@ -338,3 +338,29 @@ describe('cheat flags', () => {
     assert.equal(ttl?.expireAfterSeconds, 180 * 24 * 60 * 60, 'Atlas deletes flags after 180 days');
   });
 });
+
+describe('account deletion', () => {
+  test('findAuth, then removing a player everywhere: account, block lists, friends, reports, flags', async () => {
+    await db.users.create(user(70));
+    await db.users.create(user(71));
+    const [gone, stays] = ['100000070', '100000071'];
+    assert.deepEqual(Object.keys(await db.users.findAuth(gone)).sort(), ['email', 'passwordHash', 'uid', 'username']);
+    await db.users.addBlocked(stays, gone);
+    await db.friends.request(gone, stays, 1);
+    const at = new Date();
+    await db.reports.add({ reporter: gone, target: stays, targetUsername: 'x', reason: 'other', matchId: null, at });
+    await db.reports.add({ reporter: stays, target: gone, targetUsername: 'y', reason: 'other', matchId: null, at });
+    await db.cheatFlags.add([{ uid: gone, matchId: 'd-1', at, signals: [], stats: {} }]);
+
+    assert.deepEqual(await db.friends.removeUser(gone), [stays], 'resolves to the other players');
+    await db.reports.removeUser(gone);
+    await db.cheatFlags.removeUser(gone);
+    await db.users.remove(gone);
+
+    assert.equal(await db.users.findAuth(gone), null);
+    assert.deepEqual((await db.users.findProfile(stays)).blocked, []);
+    assert.deepEqual(await db.friends.list(stays), []);
+    assert.equal(await db.models.Report.countDocuments({ $or: [{ reporter: gone }, { target: gone }] }), 0);
+    assert.equal(await db.models.CheatFlag.countDocuments({ uid: gone }), 0);
+  });
+});

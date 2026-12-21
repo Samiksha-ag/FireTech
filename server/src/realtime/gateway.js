@@ -34,7 +34,8 @@ export function attachGateway({ io, authenticate, service, friends, parties, boa
       const open = await io.in(userRoom(identity.uid)).fetchSockets();
       if (open.length >= MAX_SOCKETS_PER_USER) return next(new Error(ERR.TOO_MANY_TABS));
       socket.data.identity = Object.freeze({ uid: identity.uid, username: identity.username, dev: Boolean(identity.dev) });
-      await service.loadPlayer(socket.data.identity); // the stored profile, before any event can need it
+      // The stored profile, before any event can need it. A token can outlive its account by up to 15 minutes.
+      if (!(await service.loadPlayer(socket.data.identity))) return next(new Error(ERR.ACCOUNT_DELETED));
       if (isSuspended(identity.uid)) return next(new Error(ERR.ACCOUNT_SUSPENDED));
       next();
     } catch (err) {

@@ -67,6 +67,15 @@ export class FriendService {
     this.#recentBuckets.delete(uid);
   }
 
+  /** An account was deleted: its former friends get their lists again, without it. */
+  async forget(uid, formerFriends) {
+    this.#friendsOf.delete(uid);
+    for (const f of formerFriends) {
+      this.#friendsOf.get(f)?.delete(uid);
+      await this.#sendList(f);
+    }
+  }
+
   /** Tells the player's friends where they are now. Called on connect, disconnect, match start and end. */
   presenceChanged(uid) {
     const friends = this.#friendsOf.get(uid);

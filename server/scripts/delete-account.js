@@ -21,7 +21,7 @@ if (!config.mongoUri) {
 const { connectMongo } = await import('../src/repos/mongo/index.js');
 const db = await connectMongo(config.mongoUri);
 try {
-  const { User, RefreshToken, Friendship, Report, CheatFlag } = db.models;
+  const { User, RefreshToken, Friendship, Report, CheatFlag, PasswordReset } = db.models;
   const user = await User.findOne({ uid }, '-_id uid username').lean();
   if (!user) {
     console.log(`No account has UID ${uid}.`);
@@ -31,6 +31,7 @@ try {
       [Friendship, { users: uid }, 'friend links'],
       [Report, { $or: [{ reporter: uid }, { target: uid }] }, 'reports by or about them'],
       [CheatFlag, { uid }, 'cheat flags'],
+      [PasswordReset, { uid }, 'reset links'],
     ];
     const counts = await Promise.all(filters.map(([m, f]) => m.countDocuments(f)));
     console.log(`Account ${user.username} (UID ${uid}): ${filters.map(([, , label], i) => `${counts[i]} ${label}`).join(', ')}.`);
@@ -38,7 +39,7 @@ try {
       console.log('Nothing deleted. Run again with --yes to delete.');
     } else {
       for (const [m, f] of filters) await m.deleteMany(f);
-      await User.deleteOne({ uid });
+      await db.users.remove(uid); // also takes them off other players' block lists
       console.log('Deleted. Their sessions are gone; a tab they still have open stops working when it reconnects or the server restarts.');
     }
   }

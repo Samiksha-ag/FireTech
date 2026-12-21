@@ -65,6 +65,9 @@ export const AUTH_SCHEMAS = Object.freeze({
   login: z.object({ email, password: z.string().min(1).max(PASSWORD_MAX) }).strict(),
   forgot: z.object({ email }).strict(),
   reset: z.object({ token: z.string().min(20).max(200), password }).strict(),
+  // Account settings: the current password proves it's really you, even on a shared computer.
+  changePassword: z.object({ currentPassword: z.string().min(1).max(PASSWORD_MAX), password }).strict(),
+  deleteAccount: z.object({ password: z.string().min(1).max(PASSWORD_MAX) }).strict(),
 });
 
 /** @returns {{ ok: true, data: object } | { ok: false, fields: string[] }} */

@@ -91,6 +91,18 @@ export class MemoryUserRepo {
     return u ? pick(u) : null;
   }
 
+  /** What account settings need to check a password. */
+  async findAuth(uid) {
+    const u = this.#byUid.get(uid);
+    return u ? { uid: u.uid, email: u.email, username: u.username, passwordHash: u.passwordHash } : null;
+  }
+
+  /** Deletes the account, and its uid from everyone's block list. */
+  async remove(uid) {
+    this.#byUid.delete(uid);
+    for (const u of this.#byUid.values()) if (u.blocked.includes(uid)) u.blocked = u.blocked.filter((b) => b !== uid);
+  }
+
   async findProfiles(uids) {
     return uids.map((uid) => this.#byUid.get(uid)).filter(Boolean).map(pick);
   }
@@ -181,6 +193,17 @@ export class MemoryFriendRepo {
   async remove(uid, other) {
     return this.#links.delete(pairKey(uid, other));
   }
+
+  /** Every link the player is in, for a deleted account. Resolves to the other players. */
+  async removeUser(uid) {
+    const others = [];
+    for (const [key, link] of this.#links) {
+      if (!link.users.includes(uid)) continue;
+      others.push(link.users.find((u) => u !== uid));
+      this.#links.delete(key);
+    }
+    return others;
+  }
 }
 
 export const reportKey = ({ reporter, target, reason }) => `${reporter}:${target}:${reason}`;
@@ -221,6 +244,11 @@ export class MemoryReportRepo {
     for (const r of this.#reports.values()) if (r.target === target && !r.reviewedAt) (r.reviewedAt = now), n++;
     return n;
   }
+
+  /** Reports by or about a deleted account. */
+  async removeUser(uid) {
+    for (const [key, r] of this.#reports) if (r.reporter === uid || r.target === uid) this.#reports.delete(key);
+  }
 }
 
 /** Saved cheat signals (game/cheatSignals.js), one per match and player, so a retried write changes nothing. */
@@ -246,6 +274,10 @@ export class MemoryCheatFlagRepo {
     let n = 0;
     for (const f of this.#flags.values()) if (f.uid === uid && !f.reviewedAt) (f.reviewedAt = now), n++;
     return n;
+  }
+
+  async removeUser(uid) {
+    for (const [key, f] of this.#flags) if (f.uid === uid) this.#flags.delete(key);
   }
 }
 

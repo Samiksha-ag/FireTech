@@ -11,7 +11,7 @@ import { ProfileStore } from '../../src/services/profileStore.js';
 import { MemoryPersistence } from '../../src/services/persistence.js';
 import { AuthService } from '../../src/auth/authService.js';
 import { createAccessTokens } from '../../src/auth/tokens.js';
-import { MemoryRefreshTokenRepo, MemoryUserRepo } from '../../src/repos/memory.js';
+import { MemoryFriendRepo, MemoryRefreshTokenRepo, MemoryUserRepo } from '../../src/repos/memory.js';
 import { CONTENT_DIR } from './harness.js';
 
 const ORIGIN = 'http://localhost:5173';
@@ -21,6 +21,7 @@ after(async () => Promise.all(apps.map((a) => a.close())));
 async function start() {
   const clock = new FakeClock(Date.UTC(2026, 11, 13));
   const users = new MemoryUserRepo();
+  const friendRepo = new MemoryFriendRepo();
   const auth = new AuthService({ users, refreshTokens: new MemoryRefreshTokenRepo(), accessTokens: createAccessTokens({ secret: 's'.repeat(40) }), clock });
   const app = createApp({
     clock,
@@ -31,6 +32,7 @@ async function start() {
     persistence: new MemoryPersistence(),
     authenticate: async (h) => (typeof h?.auth?.token === 'string' ? auth.verifyAccessToken(h.auth.token) : null),
     auth,
+    friendRepo,
     corsOrigins: [ORIGIN],
   });
   const port = await app.listen(0);
@@ -38,13 +40,14 @@ async function start() {
   const base = `http://localhost:${port}`;
 
   let cookie = null; // a tiny cookie jar for ft_refresh
-  async function call(path, { body, origin = ORIGIN, raw, method = 'POST', withCookie = true } = {}) {
+  async function call(path, { body, origin = ORIGIN, raw, method = 'POST', withCookie = true, token } = {}) {
     const res = await fetch(base + path, {
       method,
       headers: {
         ...(origin ? { origin } : {}),
         ...(body !== undefined || raw !== undefined ? { 'content-type': 'application/json' } : {}),
         ...(withCookie && cookie ? { cookie } : {}),
+        ...(token ? { authorization: `Bearer ${token}` } : {}),
       },
       body: raw ?? (body !== undefined ? JSON.stringify(body) : undefined),
     });
@@ -58,7 +61,7 @@ async function start() {
     const s = connectClient(base, { auth: token === undefined ? {} : { token }, transports: ['websocket'], forceNew: true, reconnection: false });
     return s;
   }
-  return { app, clock, users, call, socket, getCookie: () => cookie, setCookie: (c) => (cookie = c) };
+  return { app, clock, users, friendRepo, call, socket, getCookie: () => cookie, setCookie: (c) => (cookie = c) };
 }
 
 const ana = { email: 'ana@example.com', username: 'ana_dev', password: 'correct horse' };
@@ -211,5 +214,96 @@ describe('REST auth + socket handshake', () => {
     const missing = await t.call('/api/v1/nope', { method: 'GET' });
     assert.equal(missing.status, 404);
     assert.equal(missing.body.error.code, 'NOT_FOUND');
+  });
+});
+
+describe('account settings', () => {
+  const connected = (s) =>
+    new Promise((resolve, reject) => {
+      s.once('connect', resolve);
+      s.once('connect_error', reject);
+    });
+
+  test('change password: needs the current one; other sign-ins end, this one carries on', async () => {
+    const t = await start();
+    const first = await t.call('/api/v1/auth/register', { body: ana });
+    const cookieA = t.getCookie();
+    await t.call('/api/v1/auth/login', { body: { email: ana.email, password: ana.password } });
+    const cookieB = t.getCookie(); // a second device
+    t.setCookie(cookieA);
+    const url = '/api/v1/auth/password';
+
+    const anon = await t.call(url, { body: { currentPassword: ana.password, password: 'brand new pass' } });
+    assert.equal(anon.status, 401, 'no access token, no settings');
+    const wrong = await t.call(url, { token: first.body.accessToken, body: { currentPassword: 'not it at all', password: 'brand new pass' } });
+    assert.deepEqual([wrong.status, wrong.body.error.code, wrong.body.error.fields], [403, 'WRONG_PASSWORD', ['currentPassword']]);
+    const same = await t.call(url, { token: first.body.accessToken, body: { currentPassword: ana.password, password: ana.password } });
+    assert.equal(same.body.error.code, 'SAME_PASSWORD');
+    const short = await t.call(url, { token: first.body.accessToken, body: { currentPassword: ana.password, password: 'short' } });
+    assert.deepEqual([short.status, short.body.error.fields], [400, ['password']]);
+
+    t.clock.advance(60_000); // the per-IP auth limit refills: 10 calls so far
+    const ok = await t.call(url, { token: first.body.accessToken, body: { currentPassword: ana.password, password: 'brand new pass' } });
+    assert.equal(ok.status, 200);
+    assert.ok(ok.body.accessToken);
+    assert.notEqual(t.getCookie(), cookieA, 'a fresh session cookie');
+    assert.equal((await t.call('/api/v1/auth/refresh')).status, 200, 'this device stays signed in');
+    t.setCookie(cookieB);
+    assert.equal((await t.call('/api/v1/auth/refresh')).status, 401, 'the other device is signed out');
+    assert.equal((await t.call('/api/v1/auth/login', { body: { email: ana.email, password: ana.password } })).status, 401);
+    assert.equal((await t.call('/api/v1/auth/login', { body: { email: ana.email, password: 'brand new pass' } })).status, 200);
+  });
+
+  test('wrong current passwords are throttled like sign-in', async () => {
+    const t = await start();
+    const { body } = await t.call('/api/v1/auth/register', { body: ana });
+    // 6 s apart keeps the per-IP limit happy; the per-account one (10, then 1 a minute) is what stops this.
+    const codes = [];
+    for (let i = 0; i < 13; i++) {
+      t.clock.advance(6_000);
+      codes.push((await t.call('/api/v1/auth/delete', { token: body.accessToken, body: { password: `wrong guess ${i}` } })).body.error.code);
+    }
+    assert.deepEqual(codes.slice(0, 10), Array(10).fill('WRONG_PASSWORD'));
+    assert.equal(codes.at(-1), 'LOGIN_THROTTLED');
+    assert.ok(await t.users.findAuth(body.user.uid), 'still there');
+  });
+
+  test('delete account: password, not during a match; data, friends and open tabs go; the email is free again', async () => {
+    const t = await start();
+    const a = await t.call('/api/v1/auth/register', { body: ana });
+    const b = await t.call('/api/v1/auth/register', { body: { email: 'ben@example.com', username: 'ben_dev', password: 'another horse' } });
+    const [anaUid, benUid] = [a.body.user.uid, b.body.user.uid];
+    await t.friendRepo.request(anaUid, benUid, 1);
+    await t.friendRepo.accept(benUid, anaUid, 2);
+    const tab = t.socket(a.body.accessToken);
+    await connected(tab);
+    const benTab = t.socket(b.body.accessToken);
+    await connected(benTab);
+    t.setCookie(null);
+    await t.call('/api/v1/auth/login', { body: { email: ana.email, password: ana.password } }); // ana's cookie
+
+    const url = '/api/v1/auth/delete';
+    const wrong = await t.call(url, { token: a.body.accessToken, body: { password: 'not it at all' } });
+    assert.equal(wrong.body.error.code, 'WRONG_PASSWORD');
+    t.app.service.matchIdFor = () => 'm-live';
+    const busy = await t.call(url, { token: a.body.accessToken, body: { password: ana.password } });
+    assert.deepEqual([busy.status, busy.body.error.code], [409, 'FINISH_MATCH_FIRST']);
+    delete t.app.service.matchIdFor;
+
+    const cut = new Promise((resolve) => tab.once('disconnect', resolve));
+    const benList = new Promise((resolve) => benTab.on(S.FRIENDS_UPDATE, (v) => v.friends.length === 0 && resolve(v)));
+    const done = await t.call(url, { token: a.body.accessToken, body: { password: ana.password } });
+    assert.equal(done.status, 204);
+    assert.match(done.setCookie, /ft_refresh=;/, 'the cookie is cleared');
+    assert.equal(await cut, 'io server disconnect', 'open tabs are cut off');
+    await benList; // ben's list updates live
+
+    const again = t.socket(a.body.accessToken); // the access token is still within its 15 minutes
+    await assert.rejects(connected(again), /ACCOUNT_DELETED/);
+    assert.equal(await t.users.findAuth(anaUid), null);
+    assert.deepEqual(await t.friendRepo.list(benUid), []);
+    assert.equal((await t.call('/api/v1/auth/login', { body: { email: ana.email, password: ana.password } })).status, 401);
+    assert.equal((await t.call('/api/v1/auth/register', { body: ana })).status, 201, 'the email and name can be used again');
+    for (const s of [tab, benTab, again]) s.disconnect();
   });
 });

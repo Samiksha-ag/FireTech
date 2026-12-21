@@ -47,6 +47,10 @@ export function createApp({
     log,
     trustProxy,
     health: () => ({ liveMatches: service.liveMatches }),
+    accounts: {
+      busy: (uid) => Boolean(service.matchIdFor(uid)),
+      remove: (uid) => removeAccount(uid),
+    },
   });
   const httpServer = http.createServer(httpApp);
 
@@ -95,6 +99,23 @@ export function createApp({
     await moderationRepo.markApplied(pending.map((a) => a.id), new Date(clock.now()));
     if (pending.length) log.info('moderation applied', { count: pending.length });
     return pending.length;
+  }
+
+  /**
+   * After the account itself is gone (AuthService.removeAccount): its social
+   * data, and its live state. Open tabs are cut off, and their reconnect is
+   * refused because the profile no longer loads. Match results stay, as the
+   * privacy page says: other players' history includes them.
+   */
+  async function removeAccount(uid) {
+    if (service.isQueued(uid)) service.leaveQueue(uid);
+    if (parties.of(uid)) parties.leave(uid);
+    const formerFriends = await friendRepo.removeUser(uid);
+    await reportRepo.removeUser(uid);
+    await cheatFlagRepo?.removeUser(uid);
+    profiles.forget(uid);
+    io.in(userRoom(uid)).disconnectSockets(true);
+    await friends.forget(uid, formerFriends);
   }
 
   /** Starts the engine tick and the matchmaking tick. Returns a stop function. */

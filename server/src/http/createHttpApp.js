@@ -32,6 +32,9 @@ export function readCookie(header, name) {
   return null;
 }
 
+/** Without a game server (tests of the HTTP app alone), nothing else holds account data. */
+const NO_ACCOUNTS = Object.freeze({ busy: () => false, remove: async () => {} });
+
 /**
  * @param {object} a
  * @param {import('../auth/authService.js').AuthService | null} a.auth
@@ -39,7 +42,7 @@ export function readCookie(header, name) {
  * @param {{ secure: boolean, sameSite: 'lax' | 'strict' | 'none' }} a.cookie
  * @param {() => object} a.health
  */
-export function createHttpApp({ auth, corsOrigins, cookie, clock, log, health, trustProxy = false }) {
+export function createHttpApp({ auth, corsOrigins, cookie, clock, log, health, trustProxy = false, accounts = NO_ACCOUNTS }) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', trustProxy); // behind Caddy, req.ip must come from X-Forwarded-For
@@ -50,7 +53,7 @@ export function createHttpApp({ auth, corsOrigins, cookie, clock, log, health, t
     if (origin && allowed.has(origin)) {
       res.set({ 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Credentials': 'true', Vary: 'Origin' });
       if (req.method === 'OPTIONS') {
-        res.set({ 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '600' });
+        res.set({ 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Content-Type, Authorization', 'Access-Control-Max-Age': '600' });
         return res.status(204).end();
       }
     }
@@ -114,6 +117,23 @@ export function createHttpApp({ auth, corsOrigins, cookie, clock, log, health, t
     }));
     router.post('/reset', handle(async (req, res) => {
       await auth.resetPassword(req.body);
+      res.status(204).end();
+    }));
+    /** Account settings: the caller is whoever the access token says, never a field in the body. */
+    const signedIn = (fn) => handle(async (req, res) => {
+      const [scheme, token] = (req.headers.authorization ?? '').split(' ');
+      const who = scheme === 'Bearer' ? await auth.verifyAccessToken(token) : null;
+      if (!who) return fail(res, 401, ERR.SESSION_EXPIRED);
+      await fn(req, res, who);
+    });
+    router.post('/password', signedIn(async (req, res, who) => res.json(setSession(res, await auth.changePassword(who.uid, req.body)))));
+    router.post('/delete', signedIn(async (req, res, who) => {
+      await auth.confirmDelete(who.uid, req.body);
+      if (accounts.busy(who.uid)) return fail(res, 409, ERR.FINISH_MATCH_FIRST);
+      await accounts.remove(who.uid); // friends, reports, live tabs
+      await auth.removeAccount(who.uid); // sessions and the account itself
+      log.info('account deleted by its owner', { uid: who.uid });
+      clearSession(res);
       res.status(204).end();
     }));
     router.post('/refresh', handle(async (req, res) => res.json(setSession(res, await auth.refresh(readCookie(req.headers.cookie, REFRESH_COOKIE))))));

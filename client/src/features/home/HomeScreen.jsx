@@ -25,7 +25,7 @@ const ARENA_INFO = {
 // Four languages don't fit one row on a small phone ("JavaScript" gets cut), so they wrap to 2 × 2 there.
 const LANGUAGE_COLUMNS = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-2 sm:grid-cols-4' };
 
-export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
   // The level picks the questions: the server queues you in your learning tier.
   const level = profile?.level.level ?? 0;
@@ -64,6 +64,11 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
             🏆 Leaderboard
           </button>
           <SoundToggle />
+          {onOpenAccount && (
+            <button type="button" onClick={onOpenAccount} className="text-xs text-muted underline hover:text-fg">
+              Account
+            </button>
+          )}
           <button type="button" onClick={onSignOut} className="text-xs text-muted underline hover:text-fg">
             Sign out
           </button>

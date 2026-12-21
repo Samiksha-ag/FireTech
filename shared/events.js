@@ -99,6 +99,7 @@ export const ERROR_CODES = Object.freeze({
   PLAYER_UNAVAILABLE: 'PLAYER_UNAVAILABLE',
   BLOCK_LIMIT: 'BLOCK_LIMIT',
   ACCOUNT_SUSPENDED: 'ACCOUNT_SUSPENDED',
+  ACCOUNT_DELETED: 'ACCOUNT_DELETED',
   INTERNAL: 'INTERNAL',
   // REST auth
   INVALID_INPUT: 'INVALID_INPUT',
@@ -110,6 +111,9 @@ export const ERROR_CODES = Object.freeze({
   RESET_LINK_INVALID: 'RESET_LINK_INVALID',
   MAIL_UNAVAILABLE: 'MAIL_UNAVAILABLE',
   SESSION_EXPIRED: 'SESSION_EXPIRED',
+  WRONG_PASSWORD: 'WRONG_PASSWORD',
+  SAME_PASSWORD: 'SAME_PASSWORD',
+  FINISH_MATCH_FIRST: 'FINISH_MATCH_FIRST',
   FORBIDDEN_ORIGIN: 'FORBIDDEN_ORIGIN',
   NOT_FOUND: 'NOT_FOUND',
 });
@@ -153,6 +157,7 @@ export const ERROR_MESSAGES = Object.freeze({
   BLOCK_LIMIT: 'Your block list is full (200 players). Unblock someone first.',
   ACCOUNT_SUSPENDED: 'This account is suspended for breaking the FireTech terms.',
   INTERNAL: 'Something went wrong on our side.',
+  ACCOUNT_DELETED: 'This account was deleted.',
   INVALID_INPUT: 'Please check the highlighted fields.',
   EMAIL_TAKEN: 'An account with that email already exists.',
   USERNAME_TAKEN: 'That username is taken.',
@@ -162,6 +167,9 @@ export const ERROR_MESSAGES = Object.freeze({
   RESET_LINK_INVALID: 'That reset link has expired or was already used. Ask for a new one.',
   MAIL_UNAVAILABLE: "Password reset isn't available yet. Please try again later.",
   SESSION_EXPIRED: 'Your session has ended. Please sign in again.',
+  WRONG_PASSWORD: "That isn't your current password.",
+  SAME_PASSWORD: 'The new password must be different from the current one.',
+  FINISH_MATCH_FIRST: 'Finish or leave your match first.',
   FORBIDDEN_ORIGIN: 'Requests from this site are not allowed.',
   NOT_FOUND: 'Not found.',
 });

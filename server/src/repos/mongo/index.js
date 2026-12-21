@@ -74,6 +74,16 @@ export class MongoUserRepo {
     await this.User.updateOne({ uid }, { $set: { passwordHash } });
   }
 
+  async findAuth(uid) {
+    return this.User.findOne({ uid }, '-_id uid email username passwordHash').lean();
+  }
+
+  /** Deletes the account, and its uid from everyone's block list (rare: a scan is fine). */
+  async remove(uid) {
+    await this.User.deleteOne({ uid });
+    await this.User.updateMany({ blocked: uid }, { $pull: { blocked: uid } });
+  }
+
   async findProfile(uid) {
     const doc = await this.User.findOne({ uid }, PROFILE_PROJECTION).lean();
     if (!doc) return null;
@@ -130,6 +140,10 @@ export class MongoReportRepo {
     const res = await this.Report.updateMany({ target, reviewedAt: null }, { $set: { reviewedAt: now } });
     return res.modifiedCount;
   }
+
+  async removeUser(uid) {
+    await this.Report.deleteMany({ $or: [{ reporter: uid }, { target: uid }] });
+  }
 }
 
 export class MongoCheatFlagRepo {
@@ -161,6 +175,10 @@ export class MongoCheatFlagRepo {
   async dismiss(uid, now) {
     const res = await this.CheatFlag.updateMany({ uid, reviewedAt: null }, { $set: { reviewedAt: now } });
     return res.modifiedCount;
+  }
+
+  async removeUser(uid) {
+    await this.CheatFlag.deleteMany({ uid });
   }
 }
 
@@ -221,6 +239,12 @@ export class MongoFriendRepo {
   async remove(uid, other) {
     const res = await this.Friendship.deleteOne({ _id: pairKey(uid, other) });
     return res.deletedCount === 1;
+  }
+
+  async removeUser(uid) {
+    const links = await this.Friendship.find({ users: uid }, 'users').lean();
+    await this.Friendship.deleteMany({ users: uid });
+    return links.map((l) => l.users.find((u) => u !== uid));
   }
 }
 

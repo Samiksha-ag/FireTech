@@ -18,13 +18,13 @@ export class ApiError extends Error {
   }
 }
 
-async function post(path, body) {
+async function post(path, body, token = null) {
   let res;
   try {
     res = await fetch(`${AUTH}${path}`, {
       method: 'POST',
       credentials: 'include',
-      headers: body ? { 'content-type': 'application/json' } : {},
+      headers: { ...(body ? { 'content-type': 'application/json' } : {}), ...(token ? { authorization: `Bearer ${token}` } : {}) },
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
@@ -68,6 +68,13 @@ export async function accessToken() {
   if (access && access.expiresAt - Date.now() > EARLY_REFRESH_MS) return access.token;
   remember(await refreshOnce());
   return access.token;
+}
+
+/** Account settings. Both need the current password; the server reads who you are from the access token. */
+export const changePassword = async (currentPassword, password) => remember(await post('/password', { currentPassword, password }, await accessToken()));
+export async function deleteAccount(password) {
+  await post('/delete', { password }, await accessToken());
+  access = null;
 }
 
 export async function signOut() {

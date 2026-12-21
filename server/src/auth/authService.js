@@ -191,6 +191,53 @@ export class AuthService {
     this.#loginFailures.delete(owner.email);
   }
 
+  // ------------------------------------------------------ account settings
+  // Both need a signed-in caller (the uid comes from the access token) and the
+  // current password, checked with the same per-account throttle as sign-in.
+
+  async #checkPassword(uid, password) {
+    const now = this.clock.now();
+    const user = await this.users.findAuth(uid);
+    if (!user) throw new AuthError(ERR.SESSION_EXPIRED, 401);
+    if (this.#loginFailures.size > MAX_TRACKED_EMAILS) this.#loginFailures.clear();
+    const failures = this.#loginFailures.get(user.email);
+    if (failures && !failures.peek(now)) throw new AuthError(ERR.LOGIN_THROTTLED, 429);
+    if (!(await verifyPassword(password, user.passwordHash))) {
+      if (!failures) this.#loginFailures.set(user.email, createTokenBucket(LOGIN_FAILURE_LIMIT, now));
+      this.#loginFailures.get(user.email).take(now);
+      throw new AuthError(ERR.WRONG_PASSWORD, 403, ['currentPassword']);
+    }
+    this.#loginFailures.delete(user.email);
+    return user;
+  }
+
+  /** New password; every other sign-in ends, and this one gets a fresh session. */
+  async changePassword(uid, body) {
+    const parsed = parseAuthBody('changePassword', body);
+    if (!parsed.ok) throw new AuthError(ERR.INVALID_INPUT, 400, parsed.fields);
+    const { currentPassword, password } = parsed.data;
+    if (currentPassword === password) throw new AuthError(ERR.SAME_PASSWORD, 400, ['password']);
+    const user = await this.#checkPassword(uid, currentPassword);
+    await this.users.setPasswordHash(uid, await hashPassword(password));
+    await this.refreshTokens.revokeUser(uid);
+    await this.resetTokens?.removeUser(uid);
+    return this.#startSession(user);
+  }
+
+  /** Checks the password for "delete my account". The caller then removes the data (see removeAccount). */
+  async confirmDelete(uid, body) {
+    const parsed = parseAuthBody('deleteAccount', body);
+    if (!parsed.ok) throw new AuthError(ERR.INVALID_INPUT, 400, parsed.fields);
+    return this.#checkPassword(uid, parsed.data.password);
+  }
+
+  /** Last step of a deletion: sessions, reset links and the account itself. */
+  async removeAccount(uid) {
+    await this.refreshTokens.revokeUser(uid);
+    await this.resetTokens?.removeUser(uid);
+    await this.users.remove(uid);
+  }
+
   /** For the socket handshake. */
   verifyAccessToken(token) {
     return this.accessTokens.verify(token, this.clock.now());

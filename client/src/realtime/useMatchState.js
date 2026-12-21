@@ -34,6 +34,7 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       // A refused handshake means the session is gone (or dev auth is off): back to sign-in.
       if (err.message === 'UNAUTHENTICATED') return authLostRef.current?.();
       if (err.message === ERR.ACCOUNT_SUSPENDED) return authLostRef.current?.(ERROR_MESSAGES.ACCOUNT_SUSPENDED);
+      if (err.message === ERR.ACCOUNT_DELETED) return authLostRef.current?.(ERROR_MESSAGES.ACCOUNT_DELETED); // from another tab
       const message = err.message === ERR.TOO_MANY_TABS ? ERROR_MESSAGES.TOO_MANY_TABS : `Cannot reach the server (${err.message}).`;
       dispatch({ type: 'conn:failed', payload: { message } });
     });

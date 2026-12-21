@@ -74,8 +74,9 @@ function Privacy() {
         The game server runs on Oracle Cloud and the database on MongoDB Atlas. Data may be stored outside your country.
       </Section>
       <Section title="Your choices">
-        You can ask for a copy of your data or for your account to be deleted by writing to <Contact />. We answer within 30 days. Deleting an
-        account removes your email, password hash, profile, friends and sessions. Results of matches other players took part in are kept, so their
+        You can change your password or delete your account yourself under Account on the home screen. For a copy of your data, or if you can&apos;t
+        sign in, write to <Contact />; we answer within 30 days. Deleting an account removes your email, password hash, profile, friends, blocks,
+        reports and sessions. Results of matches other players took part in are kept, so their
         history stays correct.
       </Section>
       <Section title="Age">

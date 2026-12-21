@@ -24,11 +24,18 @@ export class ProfileStore {
    * Loads a player's stored profile into the cache. Registered players come from
    * the repository; dev players (and anyone the repo doesn't know) start fresh.
    */
+  /** Resolves to false for an account that no longer exists (deleted while a token was still valid). */
   async load(identity) {
-    if (this.#profiles.has(identity.uid)) return;
+    if (this.#profiles.has(identity.uid)) return true;
     const stored = this.#repo && !identity.dev ? await this.#repo.findProfile(identity.uid) : null;
-    if (this.#profiles.has(identity.uid)) return; // another tab loaded it meanwhile
-    this.#profiles.set(identity.uid, fromStored(identity, stored));
+    if (this.#repo && !identity.dev && !stored) return false;
+    if (!this.#profiles.has(identity.uid)) this.#profiles.set(identity.uid, fromStored(identity, stored)); // another tab may have loaded it meanwhile
+    return true;
+  }
+
+  /** Drops a deleted account from the cache, so the next handshake asks the repository. */
+  forget(uid) {
+    this.#profiles.delete(uid);
   }
 
   ensure(identity) {
