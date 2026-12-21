@@ -3,9 +3,8 @@
 // this screen only shows what it is told.
 import { useState } from 'react';
 import { ARENAS, PLACEMENT } from '@firetech/shared/constants';
-import CodeBlock from '../../components/CodeBlock.jsx';
 import CountdownRing from '../../components/CountdownRing.jsx';
-import OptionCard from '../../components/OptionCard.jsx';
+import QuizQuestion from '../../components/QuizQuestion.jsx';
 
 const arenaName = (id) => ARENAS.find((a) => a.id === id)?.name ?? id;
 const DIFF_STYLE = { easy: 'text-success', medium: 'text-warn', hard: 'text-danger' };
@@ -84,15 +83,6 @@ export default function PlacementScreen({ placement, actions, onClose }) {
 
   const { question, reveal } = p;
   const locked = Boolean(p.picked) || Boolean(reveal);
-  const isCode = question.format === 'output-prediction' || question.format === 'debugging';
-  const optionState = (id) => {
-    if (reveal) {
-      if (id === reveal.correctOptionId) return 'correct';
-      if (id === reveal.picked) return 'wrong';
-      return 'dim';
-    }
-    return id === p.picked ? 'locked' : 'idle';
-  };
 
   return (
     <main className="mx-auto max-w-xl px-4 pb-24 pt-5 xl:pb-10">
@@ -127,18 +117,7 @@ export default function PlacementScreen({ placement, actions, onClose }) {
         ))}
       </ol>
 
-      <div className="clip-corner mt-3 border border-line bg-panel p-4">
-        <p className="text-[15px] font-semibold leading-snug">{question.prompt}</p>
-        {question.codeBlock && (
-          <CodeBlock code={question.codeBlock} language={question.language} label={question.codeLabel} numbered={question.format === 'debugging'} className="mt-3" />
-        )}
-      </div>
-
-      <div className="mt-3 space-y-2">
-        {question.options.map((o, i) => (
-          <OptionCard key={o.id} index={i} option={o} code={isCode} state={optionState(o.id)} disabled={locked} onPick={actions.answerPlacement} />
-        ))}
-      </div>
+      <QuizQuestion question={question} picked={p.picked} reveal={reveal} onPick={actions.answerPlacement} />
 
       <div className="mt-3 min-h-14" aria-live="polite">
         {!reveal && p.picked && <p className="text-center text-sm text-muted">Checking…</p>}

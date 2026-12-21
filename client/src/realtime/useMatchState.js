@@ -123,6 +123,29 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       closePlacement() {
         dispatch({ type: 'local:placementClose' });
       },
+      /** { kind: 'chapter', arena, chapter (its level), language } or { kind: 'mistakes', arena? } */
+      startPractice(request) {
+        dispatch({ type: 'local:practiceStart', payload: request });
+        emit(C.PRACTICE_START, Object.fromEntries(Object.entries(request).filter(([, v]) => v != null)));
+      },
+      answerPractice(optionId) {
+        const p = stateRef.current.practice;
+        if (!p?.question || p.picked || p.reveal) return;
+        dispatch({ type: 'local:practicePick', payload: { optionId } });
+        emit(C.PRACTICE_ANSWER, { step: p.step, optionId });
+      },
+      nextPractice() {
+        emit(C.PRACTICE_NEXT, {});
+      },
+      quitPractice() {
+        emit(C.PRACTICE_QUIT, {});
+      },
+      showPracticeSummary() {
+        dispatch({ type: 'local:practiceSummary' });
+      },
+      closePractice() {
+        dispatch({ type: 'local:practiceClose' });
+      },
       getRecent() {
         dispatch({ type: 'local:recent' });
         emit(C.RECENT_GET, {});

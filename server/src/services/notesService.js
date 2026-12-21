@@ -5,6 +5,7 @@
 import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
 import { NOTES_PAGE_MATCHES, NOTES_LIMIT, SKILLS_MATCHES, topicOf } from '@firetech/shared/constants';
 import { createTokenBucket } from '../lib/rateLimit.js';
+import { pendingMistakes } from './persistence.js';
 
 const MAX_TRACKED = 10_000;
 
@@ -12,8 +13,8 @@ export class NotesService {
   /** uid → token bucket */
   #buckets = new Map();
 
-  constructor({ persistence, questionBank, out, clock }) {
-    Object.assign(this, { persistence, questionBank, out, clock });
+  constructor({ persistence, questionBank, out, clock, profiles = null }) {
+    Object.assign(this, { persistence, questionBank, out, clock, profiles });
   }
 
   /** One page, newest first. `before` is the endedAt of the oldest match the client already has. */
@@ -54,7 +55,10 @@ export class NotesService {
         topics.set(topic, t);
       }
     }
-    const arenas = [...byArena].map(([arena, topics]) => ({ arena, topics: [...topics.values()] }));
+    // Open mistakes per arena, for the "Retry my mistakes" buttons.
+    const mistakes = {};
+    for (const m of pendingMistakes(rows, this.profiles?.get(uid)?.fixed)) if (this.questionBank.byId(m.questionId)) mistakes[m.arena] = (mistakes[m.arena] ?? 0) + 1;
+    const arenas = [...byArena].map(([arena, topics]) => ({ arena, topics: [...topics.values()], mistakes: mistakes[arena] ?? 0 }));
     this.out.toUser(uid, S.SKILLS, { matches: rows.length, arenas });
     return null;
   }

@@ -53,7 +53,10 @@ export function initialState(me) {
     // A placement test: { arena, pending } until the first step, then the step
     // (deadlineAt local), the reveal of the answer, and finally `done`.
     placement: null,
-    skills: null, // skills:map — { matches, arenas: [{ arena, topics }], pending }
+    skills: null, // skills:map — { matches, arenas: [{ arena, topics, mistakes }], pending }
+    // A practice session: { request, pending } until the first step, then the
+    // step, its reveal, and `done`. `request` is what was asked, for "Again".
+    practice: null,
   };
 }
 
@@ -175,6 +178,20 @@ export function matchReducer(state, action) {
       return { ...state, placement: { ...(state.placement ?? {}), arena: payload.arena, done: payload } };
     case 'local:placementClose':
       return { ...state, placement: null };
+    case 'local:practiceStart':
+      return { ...state, practice: { request: payload, pending: true } };
+    case S.PRACTICE_STEP:
+      return { ...state, practice: { request: state.practice?.request ?? null, ...payload, picked: null, reveal: null, done: null } };
+    case 'local:practicePick':
+      return state.practice && !state.practice.picked ? { ...state, practice: { ...state.practice, picked: payload.optionId } } : state;
+    case S.PRACTICE_REVEAL:
+      return state.practice ? { ...state, practice: { ...state.practice, reveal: payload } } : state;
+    case S.PRACTICE_DONE:
+      return { ...state, practice: { ...(state.practice ?? {}), done: payload } };
+    case 'local:practiceSummary':
+      return state.practice ? { ...state, practice: { ...state.practice, showSummary: true } } : state;
+    case 'local:practiceClose':
+      return { ...state, practice: null };
     case 'local:skills':
       return { ...state, skills: { ...(state.skills ?? { matches: 0, arenas: [] }), pending: true } };
     case S.SKILLS:
@@ -384,6 +401,7 @@ export function matchReducer(state, action) {
       if (base.recent?.pending) base = { ...base, recent: { players: base.recent.players } }; // the recent list too: keep what we had
       if (base.savedNotes?.pending) base = { ...base, savedNotes: { matches: base.savedNotes.matches, next: base.savedNotes.next } };
       if (base.placement?.pending) base = { ...base, placement: null }; // the test was refused (cooldown, busy)
+      if (base.practice?.pending) base = { ...base, practice: null }; // nothing to practise, or busy
       if (base.skills?.pending) base = { ...base, skills: { matches: base.skills.matches, arenas: base.skills.arenas } };
       if (LEAVE_MATCH_ERRORS.has(payload.code) && base.screen === 'match') {
         return { ...base, toast, screen: 'home', match: null, round: null, reveal: null };

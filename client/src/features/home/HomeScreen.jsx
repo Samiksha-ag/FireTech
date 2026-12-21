@@ -55,7 +55,7 @@ function ModeRules({ mode }) {
 // Four languages don't fit one row on a small phone ("JavaScript" gets cut), so they wrap to 2 × 2 there.
 const LANGUAGE_COLUMNS = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-2 sm:grid-cols-4' };
 
-export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null, onPractise = null }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
   const [chosenMode, setMode] = useState(lastQueue?.mode ?? MODES.SOLO);
   // A party is one team: it can't play a mode whose teams are smaller.
@@ -239,6 +239,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
             placement={profile?.placements?.[arena] ?? null}
             onPlacement={onPlacement && isOpen(arena) && !party ? () => onPlacement({ arena, language }) : null}
             onOpenSkills={onOpenSkills}
+            onPractise={onPractise && !party ? (chapter) => onPractise({ kind: 'chapter', arena, chapter, language }) : null}
           />
 
           <section className="clip-corner mt-6 border border-line bg-panel p-4 text-sm text-muted">

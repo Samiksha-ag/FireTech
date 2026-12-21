@@ -32,7 +32,7 @@ function TopicBar({ t }) {
   );
 }
 
-function ArenaMap({ arena, topics, level }) {
+function ArenaMap({ arena, topics, mistakes = 0, level, onPractise }) {
   const byTopic = new Map(topics.map((t) => [t.topic, t]));
   const total = topics.reduce((n, t) => n + t.total, 0);
   const right = topics.reduce((n, t) => n + t.right, 0);
@@ -45,11 +45,27 @@ function ArenaMap({ arena, topics, level }) {
           {total ? Math.round((100 * right) / total) : 0}% · {total} answers
         </span>
       </div>
+      {onPractise && mistakes > 0 && (
+        <button
+          type="button"
+          onClick={() => onPractise({ kind: 'mistakes', arena })}
+          className="clip-corner-sm mt-2 w-full border border-danger/50 bg-danger/10 py-1.5 text-xs font-bold uppercase tracking-wider text-danger"
+        >
+          🔁 Retry my mistakes ({mistakes})
+        </button>
+      )}
       <ol className="mt-2 space-y-2">
         {chapters.map((c) => (
           <li key={c.title}>
-            <div className="text-[11px] font-bold uppercase tracking-widest text-muted">
-              {c.title} {c.level > level && <span className="normal-case tracking-normal">· opens at LV {c.level}</span>}
+            <div className="flex items-baseline justify-between gap-2 text-[11px] font-bold uppercase tracking-widest text-muted">
+              <span>
+                {c.title} {c.level > level && <span className="normal-case tracking-normal">· opens at LV {c.level}</span>}
+              </span>
+              {onPractise && c.level <= level && (
+                <button type="button" onClick={() => onPractise({ kind: 'chapter', arena, chapter: c.level })} className="normal-case tracking-normal text-accent underline">
+                  Practise
+                </button>
+              )}
             </div>
             <ul className="mt-1 space-y-1">
               {c.topics
@@ -65,7 +81,7 @@ function ArenaMap({ arena, topics, level }) {
   );
 }
 
-export default function SkillsScreen({ skills, profile, onLoad, onBack, onOpenNotes }) {
+export default function SkillsScreen({ skills, profile, onLoad, onBack, onOpenNotes, onPractise = null }) {
   useEffect(() => {
     onLoad();
   }, [onLoad]);
@@ -114,7 +130,7 @@ export default function SkillsScreen({ skills, profile, onLoad, onBack, onOpenNo
             )}
           </section>
           {arenas.map((a) => (
-            <ArenaMap key={a.arena} arena={a.arena} topics={a.topics} level={learningLevel(level, profile?.placements, a.arena)} />
+            <ArenaMap key={a.arena} arena={a.arena} topics={a.topics} mistakes={a.mistakes} level={learningLevel(level, profile?.placements, a.arena)} onPractise={onPractise} />
           ))}
         </>
       )}

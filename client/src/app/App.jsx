@@ -12,6 +12,7 @@ import CupScreen from '../features/cup/CupScreen.jsx';
 import NotesScreen from '../features/notes/NotesScreen.jsx';
 import PlacementScreen from '../features/placement/PlacementScreen.jsx';
 import SkillsScreen from '../features/skills/SkillsScreen.jsx';
+import PracticeScreen from '../features/practice/PracticeScreen.jsx';
 import LeaderboardScreen from '../features/leaderboard/LeaderboardScreen.jsx';
 import ProfileModal from '../features/leaderboard/ProfileModal.jsx';
 import { useMatchState } from '../realtime/useMatchState.js';
@@ -94,6 +95,15 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
     if (placing) setPage('placement');
     else setPage((current) => (current === 'placement' ? 'home' : current)); // refused or closed
   }, [placing]);
+  // Practice too; when it ends, back to the page it was started from.
+  const practising = Boolean(state.practice);
+  const [practiceFrom, setPracticeFrom] = useState('home');
+  useEffect(() => {
+    if (practising && page !== 'practice') {
+      setPracticeFrom(page);
+      setPage('practice');
+    } else if (!practising && page === 'practice') setPage(practiceFrom); // refused or closed
+  }, [practising]); // eslint-disable-line react-hooks/exhaustive-deps -- only a session starting or ending moves the page
 
   return (
     <>
@@ -106,10 +116,20 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onBack={() => setPage('home')}
         />
       )}
-      {onPage && page === 'notes' && <NotesScreen saved={state.savedNotes} onLoad={actions.getNotes} onBack={() => setPage('home')} />}
-      {onPage && page === 'skills' && (
-        <SkillsScreen skills={state.skills} profile={state.profile} onLoad={actions.getSkills} onBack={() => setPage('home')} onOpenNotes={() => setPage('notes')} />
+      {onPage && page === 'notes' && (
+        <NotesScreen saved={state.savedNotes} onLoad={actions.getNotes} onBack={() => setPage('home')} onRetry={() => actions.startPractice({ kind: 'mistakes' })} />
       )}
+      {onPage && page === 'skills' && (
+        <SkillsScreen
+          skills={state.skills}
+          profile={state.profile}
+          onLoad={actions.getSkills}
+          onBack={() => setPage('home')}
+          onOpenNotes={() => setPage('notes')}
+          onPractise={actions.startPractice}
+        />
+      )}
+      {onPage && page === 'practice' && <PracticeScreen practice={state.practice} actions={actions} onClose={() => setPage(practiceFrom)} />}
       {onPage && page === 'placement' && <PlacementScreen placement={state.placement} actions={actions} onClose={() => setPage('home')} />}
       {onPage && page === 'cup' && (
         <CupScreen
@@ -140,6 +160,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onOpenNotes={() => setPage('notes')}
           onOpenSkills={() => setPage('skills')}
           onPlacement={actions.startPlacement}
+          onPractise={actions.startPractice}
           onQueue={actions.joinQueue}
           onLeaveQueue={actions.leaveQueue}
           onSignOut={onSignOut}

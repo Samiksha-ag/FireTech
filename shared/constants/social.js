@@ -62,3 +62,12 @@ export const NOTES_LIMIT = Object.freeze({ capacity: 6, refillPerSec: 1 / 3 });
 export const SKILLS_MATCHES = 40;
 /** A topic needs this many answers before it is called weak or strong. */
 export const SKILLS_MIN_ANSWERS = 3;
+
+/**
+ * Practice: a chapter's questions, or your own past mistakes, with no timer,
+ * no XP and no rank. A question you get right in practice leaves your mistakes
+ * list; the last FIXED_KEEP of those are remembered.
+ */
+export const PRACTICE = Object.freeze({ SIZE: 10, FIXED_KEEP: 300, IDLE_MS: 30 * 60_000 });
+/** Starting a session reads match history: a few, then one every few seconds. */
+export const PRACTICE_LIMIT = Object.freeze({ capacity: 4, refillPerSec: 1 / 5 });

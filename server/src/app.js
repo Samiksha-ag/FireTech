@@ -4,7 +4,7 @@ import http from 'node:http';
 import { Server } from 'socket.io';
 import { createHttpApp } from './http/createHttpApp.js';
 import { ENGINE_TICK_MS, MATCHMAKING } from '@firetech/shared/constants';
-import { SERVER_EVENTS as S } from '@firetech/shared/events';
+import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
 import { createEmitters, userRoom } from './realtime/emitters.js';
 import { attachGateway } from './realtime/gateway.js';
 import { MatchService } from './services/matchService.js';
@@ -13,6 +13,7 @@ import { PartyService } from './services/partyService.js';
 import { CupService } from './services/cupService.js';
 import { NotesService } from './services/notesService.js';
 import { PlacementService } from './services/placementService.js';
+import { PracticeService } from './services/practiceService.js';
 import { LeaderboardService } from './services/leaderboardService.js';
 import { MemoryFriendRepo, MemoryReportRepo } from './repos/memory.js';
 import { ReportService } from './services/reportService.js';
@@ -79,18 +80,30 @@ export function createApp({
     partyOf: (uid) => parties.of(uid),
     inCup: (uid) => cups.inCup(uid),
     inPlacement: (uid) => placement.inPlacement(uid),
+    inPractice: (uid) => practice.inPractice(uid),
     onMatchFinished: (summary) => cups.matchFinished(summary),
     cheatFlags: cheatFlagRepo,
   });
   const parties = new PartyService({ out, clock, profiles, friends, matches: service, log });
   const cups = new CupService({ out, clock, profiles, friends, matches: service, questionBank, log });
-  const notes = new NotesService({ persistence, questionBank, out, clock });
-  const placement = new PlacementService({ questionBank, profiles, matches: service, out, clock, rng, inCup: (uid) => cups.inCup(uid), log });
+  const notes = new NotesService({ persistence, questionBank, out, clock, profiles });
+  const placement = new PlacementService({ questionBank, profiles, matches: service, out, clock, rng, inCup: (uid) => cups.inCup(uid), inPractice: (uid) => practice.inPractice(uid), log });
+  const practice = new PracticeService({
+    questionBank,
+    profiles,
+    persistence,
+    matches: service,
+    out,
+    clock,
+    rng,
+    busy: (uid) => (placement.inPlacement(uid) ? ERR.IN_PLACEMENT : cups.inCup(uid) ? ERR.IN_CUP : null),
+    log,
+  });
   const boards = new LeaderboardService({ profiles, out, clock });
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock });
   const blocks = new BlockService({ profiles, friends, parties, out });
   const isSuspended = (uid) => profiles.isSuspended(uid, clock.now());
-  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, boards, reports, blocks, isSuspended, out, clock, log });
+  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, boards, reports, blocks, isSuspended, out, clock, log });
 
   /**
    * Applies moderator actions written by scripts/moderate.js to players online
@@ -121,6 +134,7 @@ export function createApp({
     if (parties.of(uid)) parties.leave(uid);
     cups.leave(uid); // no-op (NOT_IN_CUP) when they have none
     placement.quit(uid); // no-op (NOT_IN_PLACEMENT) when there is no test
+    practice.quit(uid);
     const formerFriends = await friendRepo.removeUser(uid);
     await reportRepo.removeUser(uid);
     await cheatFlagRepo?.removeUser(uid);
@@ -143,6 +157,7 @@ export function createApp({
       setInterval(guarded('queue tick', () => service.tickQueues()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
       setInterval(guarded('cup tick', () => cups.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
       setInterval(guarded('placement tick', () => placement.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
+      setInterval(guarded('practice tick', () => practice.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
     ];
     if (moderationRepo) {
       const poll = () => applyModeration().catch((err) => log.error('moderation poll failed', { err }));
@@ -161,5 +176,5 @@ export function createApp({
     await service.flush();
   }
 
-  return { httpServer, io, service, friends, parties, cups, placement, reports, blocks, applyModeration, startLoops, listen, close };
+  return { httpServer, io, service, friends, parties, cups, placement, practice, reports, blocks, applyModeration, startLoops, listen, close };
 }

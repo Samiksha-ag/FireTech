@@ -52,6 +52,13 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.PLACEMENT_ANSWER]: z.object({ step: z.number().int().min(0).max(50), optionId: z.string().max(8).nullable() }).strict(),
   [C.PLACEMENT_NEXT]: z.object({}).strict(),
   [C.PLACEMENT_QUIT]: z.object({}).strict(),
+  [C.PRACTICE_START]: z.discriminatedUnion('kind', [
+    z.object({ kind: z.literal('chapter'), arena: z.enum(ARENAS.map((a) => a.id)), chapter: z.number().int().min(0).max(100), language: z.enum(LANGUAGES.map((l) => l.id)).optional() }).strict(),
+    z.object({ kind: z.literal('mistakes'), arena: z.enum(ARENAS.map((a) => a.id)).optional() }).strict(),
+  ]),
+  [C.PRACTICE_ANSWER]: z.object({ step: z.number().int().min(0).max(50), optionId: z.string().max(8).nullable() }).strict(),
+  [C.PRACTICE_NEXT]: z.object({}).strict(),
+  [C.PRACTICE_QUIT]: z.object({}).strict(),
   [C.PLAYER_BLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_UNBLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_REPORT]: z.object({ uid: gameUid, reason: z.enum(REPORT_REASONS), matchId: id.optional() }).strict(),

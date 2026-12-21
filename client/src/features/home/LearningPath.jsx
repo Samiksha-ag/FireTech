@@ -9,7 +9,7 @@ const pretty = (topic) => topic.replace(/-/g, ' ');
  * Nothing to choose here: levelling up opens chapters, and a placement test
  * lets a student who already knows the basics skip ahead in this arena.
  */
-export default function LearningPath({ arena, level, realLevel = level, placement = null, onPlacement = null, onOpenSkills = null }) {
+export default function LearningPath({ arena, level, realLevel = level, placement = null, onPlacement = null, onOpenSkills = null, onPractise = null }) {
   const retakeAt = placement ? placement.at + PLACEMENT.RETAKE_MS : 0;
   const waitDays = Math.ceil((retakeAt - Date.now()) / (24 * 3600_000));
   const canPlace = level < PLACEMENT.MAX_LEVEL && waitDays <= 0;
@@ -91,10 +91,15 @@ export default function LearningPath({ arena, level, realLevel = level, placemen
                 <span aria-hidden className="text-success">
                   ✓
                 </span>
-                <span>
+                <span className="min-w-0 flex-1">
                   <b className="font-semibold">{c.title}</b>
                   <span className="text-xs text-muted"> · {c.topics.map(pretty).join(', ')}</span>
                 </span>
+                {onPractise && (
+                  <button type="button" onClick={() => onPractise(c.level)} className="shrink-0 self-start text-[11px] text-accent underline" aria-label={`Practise ${c.title}`}>
+                    Practise
+                  </button>
+                )}
               </li>
             ))}
             {nextChapter && (

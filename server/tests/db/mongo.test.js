@@ -43,6 +43,9 @@ describe('users', () => {
     await db.users.setPlacement('100000001', 'core-cs', { level: 8, at: 2000 });
     await db.users.setPlacement('100000001', 'dsa', { level: 35, at: 3000 });
     assert.deepEqual((await db.users.findProfile('100000001')).placements, { dsa: { level: 35, at: 3000 }, 'core-cs': { level: 8, at: 2000 } });
+    assert.deepEqual((await db.users.findProfile('100000001')).fixed, []);
+    await db.users.setFixed('100000001', ['q1', 'q2']);
+    assert.deepEqual((await db.users.findProfile('100000001')).fixed, ['q1', 'q2']);
   });
 
   test('duplicates are reported by field: email, username (any case), uid', async () => {

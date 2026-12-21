@@ -33,6 +33,10 @@ export const CLIENT_EVENTS = Object.freeze({
   PLACEMENT_ANSWER: 'placement:answer', // answer the current step (null: no answer)
   PLACEMENT_NEXT: 'placement:next', // after a reveal: the next step
   PLACEMENT_QUIT: 'placement:quit', // stop now; chapters already passed are kept
+  PRACTICE_START: 'practice:start', // { kind: 'chapter', arena, chapter } or { kind: 'mistakes', arena? }
+  PRACTICE_ANSWER: 'practice:answer',
+  PRACTICE_NEXT: 'practice:next',
+  PRACTICE_QUIT: 'practice:quit',
 });
 
 /** Events the server sends to clients. */
@@ -69,6 +73,9 @@ export const SERVER_EVENTS = Object.freeze({
   PLACEMENT_STEP: 'placement:step', // { arena, step, steps, chapter, question, answerInMs, strikes, passedLevel }
   PLACEMENT_REVEAL: 'placement:reveal', // { step, picked, correct, correctOptionId, explanation, strikes, passedLevel, done }
   PLACEMENT_DONE: 'placement:done', // { arena, level, previous, chapter, retakeInMs }
+  PRACTICE_STEP: 'practice:step', // { kind, arena, title, step, steps, question, right }
+  PRACTICE_REVEAL: 'practice:reveal', // { step, picked, correct, correctOptionId, explanation, topic, right, done }
+  PRACTICE_DONE: 'practice:done', // { kind, arena, title, right, total, missed: [topic] }
   ERROR: 'error',
 });
 
@@ -120,6 +127,11 @@ export const ERROR_CODES = Object.freeze({
   NOT_IN_PLACEMENT: 'NOT_IN_PLACEMENT',
   PLACEMENT_COOLDOWN: 'PLACEMENT_COOLDOWN',
   NOTHING_TO_PLACE: 'NOTHING_TO_PLACE',
+  IN_PRACTICE: 'IN_PRACTICE',
+  NOT_IN_PRACTICE: 'NOT_IN_PRACTICE',
+  CHAPTER_LOCKED: 'CHAPTER_LOCKED',
+  NO_MISTAKES: 'NO_MISTAKES',
+  NOTHING_TO_PRACTISE: 'NOTHING_TO_PRACTISE',
   CUP_HOST_ONLY: 'CUP_HOST_ONLY',
   CUP_FULL: 'CUP_FULL',
   CUP_STARTED: 'CUP_STARTED',
@@ -189,6 +201,11 @@ export const ERROR_MESSAGES = Object.freeze({
   NOT_IN_PLACEMENT: 'You are not taking a placement test.',
   PLACEMENT_COOLDOWN: 'You took this placement test recently. You can retake it a week after the last one.',
   NOTHING_TO_PLACE: 'Your level already opens every chapter a placement test can.',
+  IN_PRACTICE: 'Finish or stop your practice first.',
+  NOT_IN_PRACTICE: 'You are not practising right now.',
+  CHAPTER_LOCKED: 'That chapter is not open at your level yet.',
+  NO_MISTAKES: 'No mistakes to retry right now. Questions you miss in matches wait here until you get them right.',
+  NOTHING_TO_PRACTISE: 'There are no questions for that chapter in your language yet.',
   CUP_HOST_ONLY: 'Only the cup host can do that.',
   CUP_FULL: 'The cup is full (8 players).',
   CUP_STARTED: 'That cup has already started.',

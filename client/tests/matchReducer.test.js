@@ -301,6 +301,35 @@ describe('placement test and skill map', () => {
   });
 });
 
+describe('practice', () => {
+  const step = (n) => ({ kind: 'chapter', arena: 'dsa', title: 'Basics', step: n, steps: 2, right: 0, question: { prompt: 'q', options: [{ id: 'a', text: '1' }] } });
+
+  test('keeps the request for "Again"; one pick per step; summary after the last reveal', () => {
+    const request = { kind: 'chapter', arena: 'dsa', chapter: 0 };
+    let s = matchReducer(initialState(me), { type: 'local:practiceStart', payload: request });
+    assert.deepEqual(s.practice, { request, pending: true });
+    s = matchReducer(s, ev(S.PRACTICE_STEP, step(0)));
+    assert.deepEqual([s.practice.request, s.practice.pending, s.practice.picked], [request, undefined, null]);
+    s = matchReducer(s, { type: 'local:practicePick', payload: { optionId: 'a' } });
+    s = matchReducer(s, { type: 'local:practicePick', payload: { optionId: 'b' } });
+    assert.equal(s.practice.picked, 'a');
+    s = matchReducer(s, ev(S.PRACTICE_REVEAL, { step: 0, picked: 'a', correct: true, correctOptionId: 'a', right: 1, done: true }));
+    s = matchReducer(s, ev(S.PRACTICE_DONE, { kind: 'chapter', arena: 'dsa', title: 'Basics', right: 1, total: 1, missed: [] }));
+    assert.equal(s.practice.done.right, 1);
+    assert.equal(s.practice.showSummary, undefined, 'the last explanation stays up until it is read');
+    s = matchReducer(s, { type: 'local:practiceSummary' });
+    assert.equal(s.practice.showSummary, true);
+    s = matchReducer(s, { type: 'local:practiceClose' });
+    assert.equal(s.practice, null);
+  });
+
+  test('a refused start (no mistakes) clears it', () => {
+    let s = matchReducer(initialState(me), { type: 'local:practiceStart', payload: { kind: 'mistakes' } });
+    s = matchReducer(s, { type: S.ERROR, payload: { code: 'NO_MISTAKES', message: 'none' } });
+    assert.equal(s.practice, null);
+  });
+});
+
 describe('party', () => {
   const me = { uid: '100000001', username: 'me' };
   const view = { id: 'p1', leader: '100000002', members: [{ uid: '100000002', username: 'lead' }, { uid: '100000001', username: 'me' }], invited: [] };

@@ -56,6 +56,25 @@ export function answersFrom(matches, uid) {
   }));
 }
 
+/**
+ * Your open mistakes: questions whose latest answer in these matches (newest
+ * first, from answersFrom) was wrong, minus those you have since got right in
+ * practice (`fixed`). Newest first, once each.
+ */
+export function pendingMistakes(rows, fixed = []) {
+  const done = new Set(fixed);
+  const seen = new Set();
+  const out = [];
+  for (const m of rows) {
+    for (const a of m.answers) {
+      if (seen.has(a.questionId)) continue; // a newer answer already decided it
+      seen.add(a.questionId);
+      if (!a.correct && !done.has(a.questionId)) out.push({ questionId: a.questionId, arena: m.arena });
+    }
+  }
+  return out;
+}
+
 /** The other human players in these matches (newest first), once each, with when you last met. */
 export function opponentsFrom(matches, uid) {
   const seen = new Map();

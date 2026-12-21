@@ -38,7 +38,7 @@ function Privacy() {
             stored or logged.
           </li>
           <li>
-            <b>Your progress:</b> XP, level, coins, rating, matches played, wins, your chosen character, and your placement test results (the level reached in each arena, and when).
+            <b>Your progress:</b> XP, level, coins, rating, matches played, wins, your chosen character, your placement test results (the level reached in each arena, and when), and which missed questions you have since got right in practice.
           </li>
           <li>
             <b>Matches:</b> who played, placements, scores, which option each player chose each round and how long each answer took, so results and

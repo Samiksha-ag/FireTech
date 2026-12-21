@@ -15,8 +15,8 @@ export class PlacementService {
   /** uid → test */
   #tests = new Map();
 
-  constructor({ questionBank, profiles, matches, out, clock, rng, inCup = () => false, log = null }) {
-    Object.assign(this, { questionBank, profiles, matches, out, clock, rng, inCup, log });
+  constructor({ questionBank, profiles, matches, out, clock, rng, inCup = () => false, inPractice = () => false, log = null }) {
+    Object.assign(this, { questionBank, profiles, matches, out, clock, rng, inCup, inPractice, log });
   }
 
   inPlacement(uid) {
@@ -39,6 +39,7 @@ export class PlacementService {
     if (this.matches.matchIdFor(uid)) return ERR.ALREADY_IN_MATCH;
     if (this.matches.isQueued(uid)) return ERR.ALREADY_QUEUED;
     if (this.inCup(uid)) return ERR.IN_CUP;
+    if (this.inPractice(uid)) return ERR.IN_PRACTICE;
     if (language && !this.questionBank.languages(arena).includes(language)) return ERR.LANGUAGE_UNAVAILABLE;
     const last = profile.placements?.[arena];
     if (last && now - last.at < PLACEMENT.RETAKE_MS) return ERR.PLACEMENT_COOLDOWN;

@@ -63,10 +63,11 @@ export class MatchService {
     partyOf = () => null,
     inCup = () => false, // a player entered in a Friends Cup plays its duels, not the queue
     inPlacement = () => false, // a placement test is running: finish or quit it first
+    inPractice = () => false, // a practice session is running: finish or stop it first
     onMatchFinished = () => {}, // after the summary is applied (cups read the winner here)
     cheatFlags = null, // CheatFlagRepo: when set, suspicious answer patterns are saved for `npm run cheat-log`
   }) {
-    Object.assign(this, { clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig, writeRetryDelaysMs, sleep, onPresence, partyOf, cheatFlags, inCup, inPlacement, onMatchFinished });
+    Object.assign(this, { clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig, writeRetryDelaysMs, sleep, onPresence, partyOf, cheatFlags, inCup, inPlacement, inPractice, onMatchFinished });
   }
 
   // ------------------------------------------------------------ lifecycle
@@ -137,6 +138,7 @@ export class MatchService {
     for (const m of members) {
       if (this.inCup(m.uid)) return m.uid === uid ? ERR.IN_CUP : ERR.PLAYER_BUSY;
       if (this.inPlacement(m.uid)) return m.uid === uid ? ERR.IN_PLACEMENT : ERR.PLAYER_BUSY;
+      if (this.inPractice(m.uid)) return m.uid === uid ? ERR.IN_PRACTICE : ERR.PLAYER_BUSY;
       if (this.matchIdFor(m.uid)) return m.uid === uid ? ERR.ALREADY_IN_MATCH : ERR.PLAYER_BUSY;
       if (this.#queued.has(m.uid)) return m.uid === uid ? ERR.ALREADY_QUEUED : ERR.PLAYER_BUSY;
     }

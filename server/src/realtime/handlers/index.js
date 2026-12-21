@@ -21,6 +21,10 @@ const placementStart = ({ uid, data, placement }) => placement.start(uid, data);
 const placementAnswer = ({ uid, data, placement }) => placement.answer(uid, data);
 const placementNext = ({ uid, placement }) => placement.next(uid);
 const placementQuit = ({ uid, placement }) => placement.quit(uid);
+const practiceStart = ({ uid, data, practice }) => practice.start(uid, data);
+const practiceAnswer = ({ uid, data, practice }) => practice.answer(uid, data);
+const practiceNext = ({ uid, practice }) => practice.next(uid);
+const practiceQuit = ({ uid, practice }) => practice.quit(uid);
 
 /** Room events are registered when their phase lands; until then they are simply ignored. */
 export const HANDLERS = Object.freeze({
@@ -41,6 +45,10 @@ export const HANDLERS = Object.freeze({
   [C.PLACEMENT_ANSWER]: placementAnswer,
   [C.PLACEMENT_NEXT]: placementNext,
   [C.PLACEMENT_QUIT]: placementQuit,
+  [C.PRACTICE_START]: practiceStart,
+  [C.PRACTICE_ANSWER]: practiceAnswer,
+  [C.PRACTICE_NEXT]: practiceNext,
+  [C.PRACTICE_QUIT]: practiceQuit,
   [C.PARTY_INVITE]: partyInvite,
   [C.PARTY_RESPOND]: partyRespond,
   [C.PARTY_LEAVE]: partyLeave,

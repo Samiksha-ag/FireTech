@@ -57,6 +57,15 @@ export class ProfileStore {
     }
   }
 
+  /** Questions got right in practice join the fixed list (newest last, capped), written through. */
+  addFixed(uid, ids, keep) {
+    const p = this.#profiles.get(uid);
+    if (!p || !ids.length) return;
+    const fresh = new Set(ids);
+    p.fixed = [...(p.fixed ?? []).filter((id) => !fresh.has(id)), ...fresh].slice(-keep);
+    if (this.#repo && !p.dev) this.#repo.setFixed(uid, p.fixed).catch((err) => this.#log?.error('could not save practice progress', { uid, err }));
+  }
+
   /** A placement test result, written through like the character. Placements only ever rise. */
   setPlacement(uid, arena, placement) {
     const p = this.#profiles.get(uid);

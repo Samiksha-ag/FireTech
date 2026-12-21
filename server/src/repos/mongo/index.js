@@ -8,7 +8,7 @@ import { DuplicateKeyError, PROFILE_FIELDS, pairKey, friendView, BOARD_FIELD, re
 
 const PROFILE_PROJECTION = ['uid', 'username', ...PROFILE_FIELDS].join(' ');
 /** Mongoose drops empty objects on save (minimize), so a user who never took a placement test has no field. */
-const withDefaults = (doc) => ({ ...doc, placements: doc.placements ?? {} });
+const withDefaults = (doc) => ({ ...doc, placements: doc.placements ?? {}, fixed: doc.fixed ?? [] });
 
 /** Opens a dedicated connection and makes sure the indexes exist. */
 export async function connectMongo(uri, { log } = {}) {
@@ -97,6 +97,10 @@ export class MongoUserRepo {
     if (!uids.length) return [];
     const docs = await this.User.find({ uid: { $in: uids } }, PROFILE_PROJECTION).lean();
     return docs.map(({ _id, ...doc }) => withDefaults(doc));
+  }
+
+  async setFixed(uid, ids) {
+    await this.User.updateOne({ uid }, { $set: { fixed: ids } });
   }
 
   async setPlacement(uid, arena, { level, at }) {

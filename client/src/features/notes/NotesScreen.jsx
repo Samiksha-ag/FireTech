@@ -15,7 +15,7 @@ export function weakTopics(matches, limit = 8) {
   return [...missed.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, limit);
 }
 
-export default function NotesScreen({ saved, onLoad, onBack }) {
+export default function NotesScreen({ saved, onLoad, onBack, onRetry = null }) {
   const [mistakesOnly, setMistakesOnly] = useState(false);
   useEffect(() => {
     onLoad(null); // the newest page, every time: you may have just played
@@ -63,6 +63,11 @@ export default function NotesScreen({ saved, onLoad, onBack }) {
                   </span>
                 ))}
               </div>
+            )}
+            {onRetry && (
+              <button type="button" onClick={onRetry} className="clip-corner-sm mt-3 w-full border border-danger/50 bg-danger/10 py-1.5 text-xs font-bold uppercase tracking-wider text-danger">
+                🔁 Retry my mistakes (no timer, no XP)
+              </button>
             )}
             <label className="mt-3 flex cursor-pointer items-center gap-2 text-xs">
               <input type="checkbox" checked={mistakesOnly} onChange={(e) => setMistakesOnly(e.target.checked)} className="accent-[var(--color-accent)]" />
