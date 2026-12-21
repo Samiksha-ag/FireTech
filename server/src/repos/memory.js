@@ -41,6 +41,7 @@
 //   consume(hash, now): Promise<{ uid, email } | null>   // atomic: unused and unexpired, then marked used
 //   removeUser(uid): Promise<void>
 // }
+import { summarizeCheatFlags } from '../game/cheatSignals.js';
 import { DEFAULT_CHARACTER_ID, START_RATING } from '@firetech/shared/constants';
 
 export class DuplicateKeyError extends Error {
@@ -218,6 +219,32 @@ export class MemoryReportRepo {
   async dismiss(target, now) {
     let n = 0;
     for (const r of this.#reports.values()) if (r.target === target && !r.reviewedAt) (r.reviewedAt = now), n++;
+    return n;
+  }
+}
+
+/** Saved cheat signals (game/cheatSignals.js), one per match and player, so a retried write changes nothing. */
+export class MemoryCheatFlagRepo {
+  #flags = new Map();
+
+  async add(flags) {
+    for (const f of flags) {
+      const key = `${f.matchId}:${f.uid}`;
+      if (!this.#flags.has(key)) this.#flags.set(key, { ...structuredClone(f), reviewedAt: null });
+    }
+  }
+
+  async summary(limit = 50, { all = false } = {}) {
+    return summarizeCheatFlags([...this.#flags.values()].filter((f) => all || !f.reviewedAt), limit);
+  }
+
+  async forPlayer(uid, limit = 20) {
+    return [...this.#flags.values()].filter((f) => f.uid === uid).sort((a, b) => b.at - a.at).slice(0, limit);
+  }
+
+  async dismiss(uid, now) {
+    let n = 0;
+    for (const f of this.#flags.values()) if (f.uid === uid && !f.reviewedAt) (f.reviewedAt = now), n++;
     return n;
   }
 }

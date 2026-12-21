@@ -21,7 +21,7 @@ if (!config.mongoUri) {
 const { connectMongo } = await import('../src/repos/mongo/index.js');
 const db = await connectMongo(config.mongoUri);
 try {
-  const { User, RefreshToken, Friendship, Report } = db.models;
+  const { User, RefreshToken, Friendship, Report, CheatFlag } = db.models;
   const user = await User.findOne({ uid }, '-_id uid username').lean();
   if (!user) {
     console.log(`No account has UID ${uid}.`);
@@ -30,6 +30,7 @@ try {
       [RefreshToken, { uid }, 'sign-in sessions'],
       [Friendship, { users: uid }, 'friend links'],
       [Report, { $or: [{ reporter: uid }, { target: uid }] }, 'reports by or about them'],
+      [CheatFlag, { uid }, 'cheat flags'],
     ];
     const counts = await Promise.all(filters.map(([m, f]) => m.countDocuments(f)));
     console.log(`Account ${user.username} (UID ${uid}): ${filters.map(([, , label], i) => `${counts[i]} ${label}`).join(', ')}.`);

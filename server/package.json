@@ -14,7 +14,8 @@
     "concepts": "node scripts/build-concepts.js",
     "reports": "node scripts/reports.js",
     "delete-account": "node scripts/delete-account.js",
-    "moderate": "node scripts/moderate.js"
+    "moderate": "node scripts/moderate.js",
+    "cheat-log": "node scripts/cheat-log.js"
   },
   "dependencies": {
     "@firetech/shared": "*",

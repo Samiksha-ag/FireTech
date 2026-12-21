@@ -8,7 +8,7 @@
 //   npm run moderate -- suspend <uid> <days|forever> [reason…]
 //   npm run moderate -- unsuspend <uid>
 //   npm run moderate -- reset-rank <uid>
-//   npm run moderate -- dismiss <uid>                marks their reports reviewed
+//   npm run moderate -- dismiss <uid>                marks their reports and cheat flags reviewed
 //   npm run moderate -- history <uid>
 import { loadConfig } from '../src/config/index.js';
 import { START_RATING, USERNAME_RULE, usernameProblem } from '@firetech/shared/constants';
@@ -81,8 +81,9 @@ try {
     }
     case 'dismiss': {
       const n = await db.reports.dismiss(uid, now);
-      await log('dismiss', { reports: n });
-      console.log(`Marked ${n} report(s) about ${who} as reviewed. \`npm run reports -- --all\` still shows them.`);
+      const flags = await db.cheatFlags.dismiss(uid, now);
+      await log('dismiss', { reports: n, cheatFlags: flags });
+      console.log(`Marked ${n} report(s) and ${flags} cheat flag(s) about ${who} as reviewed. \`--all\` on \`npm run reports\` or \`npm run cheat-log\` still shows them.`);
       break;
     }
     case 'history': {

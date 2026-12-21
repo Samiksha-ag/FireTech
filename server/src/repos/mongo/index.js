@@ -3,6 +3,7 @@
 import mongoose from 'mongoose';
 import { bindModels } from './models.js';
 import { opponentsFrom } from '../../services/persistence.js';
+import { summarizeCheatFlags } from '../../game/cheatSignals.js';
 import { DuplicateKeyError, PROFILE_FIELDS, pairKey, friendView, BOARD_FIELD, reportKey, summarizeReports } from '../memory.js';
 
 const PROFILE_PROJECTION = ['uid', 'username', ...PROFILE_FIELDS].join(' ');
@@ -29,6 +30,7 @@ export async function connectMongo(uri, { log } = {}) {
     reports: new MongoReportRepo(models),
     resetTokens: new MongoResetTokenRepo(models),
     moderation: new MongoModerationRepo(models),
+    cheatFlags: new MongoCheatFlagRepo(models),
     persistence: new MongoPersistence(conn, models),
     close: () => conn.close(),
   };
@@ -126,6 +128,38 @@ export class MongoReportRepo {
 
   async dismiss(target, now) {
     const res = await this.Report.updateMany({ target, reviewedAt: null }, { $set: { reviewedAt: now } });
+    return res.modifiedCount;
+  }
+}
+
+export class MongoCheatFlagRepo {
+  constructor({ CheatFlag }) {
+    this.CheatFlag = CheatFlag;
+  }
+
+  /** Upserts keyed by match and player, so a retried write changes nothing. */
+  async add(flags) {
+    if (!flags.length) return;
+    await this.CheatFlag.bulkWrite(
+      flags.map((f) => ({
+        updateOne: { filter: { _id: `${f.matchId}:${f.uid}` }, update: { $setOnInsert: { ...f, reviewedAt: null } }, upsert: true },
+      })),
+      { ordered: false },
+    );
+  }
+
+  /** A moderator tool, not a hot path: grouped in process like reports. */
+  async summary(limit = 50, { all = false } = {}) {
+    const recent = await this.CheatFlag.find(all ? {} : { reviewedAt: null }, '-_id').sort({ at: -1 }).limit(5000).lean();
+    return summarizeCheatFlags(recent, limit);
+  }
+
+  async forPlayer(uid, limit = 20) {
+    return this.CheatFlag.find({ uid }, '-_id').sort({ at: -1 }).limit(limit).lean();
+  }
+
+  async dismiss(uid, now) {
+    const res = await this.CheatFlag.updateMany({ uid, reviewedAt: null }, { $set: { reviewedAt: now } });
     return res.modifiedCount;
   }
 }

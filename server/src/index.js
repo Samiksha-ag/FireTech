@@ -68,6 +68,7 @@ const app = createApp({
   friendRepo: db?.friends ?? new MemoryFriendRepo(),
   reportRepo: db?.reports ?? new MemoryReportRepo(),
   moderationRepo: db?.moderation ?? null,
+  cheatFlagRepo: db?.cheatFlags ?? null,
   authenticate,
   auth,
   cookie: config.cookie,

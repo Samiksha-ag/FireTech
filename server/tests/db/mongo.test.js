@@ -313,3 +313,28 @@ describe('moderation and blocking', () => {
     assert.ok((await db.reports.summary(50, { all: true })).some((r) => r.target === '100000088'));
   });
 });
+
+describe('cheat flags', () => {
+  test('one per match and player even if written twice; grouped by player; dismiss and TTL', async () => {
+    const at = new Date(Date.UTC(2026, 11, 20));
+    const flag = (matchId, uid, kind) => ({ uid, matchId, arena: 'dsa', ranked: matchId === 'c-2', at, signals: [{ kind, count: 3 }], stats: { answers: 5 } });
+    await db.cheatFlags.add([flag('c-1', '100000090', 'fast-correct'), flag('c-1', '100000091', 'no-client-time')]);
+    await db.cheatFlags.add([flag('c-1', '100000090', 'fast-correct')]); // a retried write
+    await db.cheatFlags.add([flag('c-2', '100000090', 'perfect-fast')]);
+
+    const [top, next] = await db.cheatFlags.summary(10);
+    assert.deepEqual(
+      { uid: top.uid, matches: top.matches, ranked: top.ranked, signals: top.signals, ids: top.matchIds.sort() },
+      { uid: '100000090', matches: 2, ranked: 1, signals: { 'fast-correct': 1, 'perfect-fast': 1 }, ids: ['c-1', 'c-2'] },
+    );
+    assert.equal(next.uid, '100000091');
+    assert.deepEqual((await db.cheatFlags.forPlayer('100000090')).map((f) => [f.matchId, f.stats.answers]).sort(), [['c-1', 5], ['c-2', 5]]);
+
+    assert.equal(await db.cheatFlags.dismiss('100000090', at), 2);
+    assert.deepEqual((await db.cheatFlags.summary(10)).map((r) => r.uid), ['100000091']);
+    assert.equal((await db.cheatFlags.summary(10, { all: true })).length, 2);
+
+    const ttl = (await db.models.CheatFlag.collection.indexes()).find((i) => i.key.at === 1 && i.expireAfterSeconds);
+    assert.equal(ttl?.expireAfterSeconds, 180 * 24 * 60 * 60, 'Atlas deletes flags after 180 days');
+  });
+});

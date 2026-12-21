@@ -150,7 +150,7 @@ export class Match {
   }
 
   /** Records an answer. Grading waits until the round closes for everyone. */
-  submitAnswer(uid, { roundIndex, optionId }, now) {
+  submitAnswer(uid, { roundIndex, optionId, clientSentAt }, now) {
     const p = this.players.get(uid);
     if (!p || p.isBot) return [this.#error(uid, ERR.NOT_A_PARTICIPANT)];
     if (this.phase !== PHASES.ROUND_ACTIVE) {
@@ -164,7 +164,8 @@ export class Match {
       return [this.#error(uid, ERR.INVALID_OPTION)];
     }
 
-    this.round.answers[uid] = { optionId, receivedAt: now };
+    // clientSentAt is the client's own clock: never used for scoring, only kept for cheat review.
+    this.round.answers[uid] = { optionId, receivedAt: now, clientSentAt: Number.isFinite(clientSentAt) ? clientSentAt : null };
     const events = [
       event(S.ANSWER_ACK, toPlayer(uid), { roundIndex, received: true }),
       event(S.PLAYER_ANSWERED, ROOM, { uid, roundIndex }),
@@ -505,7 +506,8 @@ export class Match {
       }
       if (a) p.latencies.push(latencyMs);
       outcomes.set(p.uid, { correct, points, damage: damageTaken, hp: p.hp });
-      answers.push({ uid: p.uid, isBot: p.isBot, questionId: q.id, optionId: a?.optionId ?? null, correct, latencyMs });
+      const clientLagMs = a?.clientSentAt != null ? a.receivedAt - a.clientSentAt : null; // see game/cheatSignals.js
+      answers.push({ uid: p.uid, isBot: p.isBot, questionId: q.id, optionId: a?.optionId ?? null, correct, latencyMs, ...(p.isBot ? {} : { clientLagMs }) });
     }
     this.history.push({ roundIndex: this.roundIndex, difficulty: plan.difficulty, answers });
 

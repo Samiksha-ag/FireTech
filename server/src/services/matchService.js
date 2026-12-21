@@ -8,6 +8,7 @@ import { SERVER_EVENTS as S, INTERNAL_EVENTS as I, ERROR_CODES as ERR } from '@f
 import { Match } from '../game/Match.js';
 import { MatchRegistry } from '../game/MatchRegistry.js';
 import { buildRoundPlan } from '../game/RoundPlanner.js';
+import { cheatSignals } from '../game/cheatSignals.js';
 import { createBotPlayer } from '../game/bots/BotDirector.js';
 import { MatchmakingQueue } from '../matchmaking/MatchmakingQueue.js';
 import { createTicket } from '../matchmaking/Ticket.js';
@@ -59,8 +60,9 @@ export class MatchService {
     sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
     onPresence = () => {},
     partyOf = () => null,
+    cheatFlags = null, // CheatFlagRepo: when set, suspicious answer patterns are saved for `npm run cheat-log`
   }) {
-    Object.assign(this, { clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig, writeRetryDelaysMs, sleep, onPresence, partyOf });
+    Object.assign(this, { clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig, writeRetryDelaysMs, sleep, onPresence, partyOf, cheatFlags });
   }
 
   // ------------------------------------------------------------ lifecycle
@@ -194,10 +196,10 @@ export class MatchService {
     return null;
   }
 
-  submitAnswer(uid, { matchId, roundIndex, optionId }) {
+  submitAnswer(uid, { matchId, roundIndex, optionId, clientSentAt }) {
     const match = this.#ownMatch(uid, matchId);
     if (typeof match === 'string') return match;
-    this.#dispatch(match.id, match.submitAnswer(uid, { roundIndex, optionId }, this.clock.now()));
+    this.#dispatch(match.id, match.submitAnswer(uid, { roundIndex, optionId, clientSentAt }, this.clock.now()));
     return null;
   }
 
@@ -350,6 +352,7 @@ export class MatchService {
         this.profiles.applyMatchSummary(summary);
         for (const p of summary.players) if (!p.isBot) this.#sendProfile(p.uid);
         this.#write(matchId, () => this.persistence.saveMatchSummary(summary));
+        this.#flagCheating(summary);
         this.#write(matchId, () => this.persistence.deleteSnapshot(matchId), { last: true });
         this.out.closeMatch(matchId);
         this.#registry.remove(matchId); // now, not on the next tick, so friends see "online" straight away
@@ -357,6 +360,17 @@ export class MatchService {
         this.log.info('match ended', { matchId, void: summary.void, rated: summary.rated });
       }
     }
+  }
+
+  /** Saves who answered faster than a person can; a moderator decides what it means. */
+  #flagCheating(summary) {
+    const flagged = cheatSignals(summary);
+    if (!flagged.length) return;
+    for (const f of flagged) this.log.warn('answer pattern flagged', { matchId: summary.matchId, uid: f.uid, signals: f.signals.map((s) => s.kind) });
+    if (!this.cheatFlags) return;
+    const at = new Date(summary.endedAt);
+    const docs = flagged.map((f) => ({ ...f, matchId: summary.matchId, arena: summary.arena, ranked: Boolean(summary.ranked), at }));
+    this.#write(summary.matchId, () => this.cheatFlags.add(docs));
   }
 
   /** Writes for one match run in order; a failed write is logged, never thrown into the game loop. */

@@ -115,6 +115,24 @@ const reportSchema = new Schema(
 );
 reportSchema.index({ target: 1, at: -1 });
 
+// Answer patterns no person produces (game/cheatSignals.js), one per match and
+// player. Kept 180 days: long enough to see a pattern, short enough for M0's 512 MB.
+const cheatFlagSchema = new Schema(
+  {
+    _id: { type: String }, // "<matchId>:<uid>"
+    uid: { type: String, required: true },
+    matchId: { type: String, required: true },
+    arena: { type: String },
+    ranked: { type: Boolean, default: false },
+    signals: { type: [Schema.Types.Mixed], default: [] },
+    stats: { type: Schema.Types.Mixed, default: {} },
+    at: { type: Date, required: true, expires: 60 * 60 * 24 * 180 },
+    reviewedAt: { type: Date, default: null },
+  },
+  { versionKey: false, minimize: false },
+);
+cheatFlagSchema.index({ uid: 1, at: -1 });
+
 // Moderator actions, kept as a log. The running server polls for ones it hasn't
 // applied yet, so a rename or suspension reaches live players within seconds.
 const moderationSchema = new Schema(
@@ -139,5 +157,6 @@ export function bindModels(conn) {
     Report: conn.model('Report', reportSchema, 'reports'),
     PasswordReset: conn.model('PasswordReset', passwordResetSchema, 'passwordResets'),
     ModerationAction: conn.model('ModerationAction', moderationSchema, 'moderationActions'),
+    CheatFlag: conn.model('CheatFlag', cheatFlagSchema, 'cheatFlags'),
   };
 }

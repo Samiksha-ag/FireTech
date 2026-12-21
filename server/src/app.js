@@ -29,6 +29,7 @@ export function createApp({
   persistence,
   friendRepo = new MemoryFriendRepo(),
   reportRepo = new MemoryReportRepo(),
+  cheatFlagRepo = null, // CheatFlagRepo: where flagged answer patterns go (always logged either way)
   moderationRepo = null, // ModerationRepo: when set, moderator actions are applied to live players
   authenticate,
   auth = null, // AuthService: enables /api/v1/auth
@@ -69,6 +70,7 @@ export function createApp({
     writeRetryDelaysMs,
     onPresence: (uid) => friends.presenceChanged(uid),
     partyOf: (uid) => parties.of(uid),
+    cheatFlags: cheatFlagRepo,
   });
   const parties = new PartyService({ out, clock, profiles, friends, matches: service, log });
   const boards = new LeaderboardService({ profiles, out, clock });

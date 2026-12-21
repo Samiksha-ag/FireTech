@@ -134,6 +134,12 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
   - Blocking ends any friendship or request between the two players, and they can't add each other again. The blocker sees `YOU_BLOCKED`; the other player gets a neutral `PLAYER_UNAVAILABLE`.
   - If both are in the same party, the blocker leaves it, and the two never share a match (`blockedBetween` in the queue).
   - Lists are stored in `users.blocked` and sent as `blocked:update`.
+- **Cheat log** (`npm run cheat-log [-- N] [--all]`, or `npm run cheat-log -- <uid>` for one player's matches). After every non-void match, `game/cheatSignals.js` checks each human's answers using the server's own timings:
+  - `fast-correct`: 3+ right answers under 800 ms after the question was sent, which is faster than reading it.
+  - `perfect-fast`: every answer right with a median under 2 s, over 8+ answers.
+  - `no-client-time`: answers without `clientSentAt`, which the FireTech app always sends, so a hand-made client sent them.
+  - `clock-jumps`: arrival time minus `clientSentAt` moved by more than 8 s within one match.
+  - Flags are logged and saved in `cheatFlags` (one per match and player, deleted after 180 days). Nothing happens to the player automatically. `npm run moderate -- dismiss <uid>` marks them reviewed, and `delete-account` removes them.
 - **Recent players.** Friends → Recent lists the humans from your last 10 finished matches (up to 20, newest first), with the arena and when you played. Tap one to open their profile, or add them straight from the list.
   - Read from match history (`recent:get` → `recent:players`), which the `players.uid` + `endedAt` index on `matches` serves. Void matches and bots are left out, blocked players are marked, and asking is limited to 4, then 1 every 5 s.
 - **Moderation** (`npm run moderate -- <command> <uid>`): `rename [name]`, `suspend <days|forever> [reason]`, `unsuspend`, `reset-rank`, `dismiss` (marks their reports reviewed, so `npm run reports` shows only open ones; add `--all` for everything), and `history`.

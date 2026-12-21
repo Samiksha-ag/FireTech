@@ -41,7 +41,9 @@ function Privacy() {
             <b>Your progress:</b> XP, level, coins, rating, matches played, wins and your chosen character.
           </li>
           <li>
-            <b>Matches:</b> who played, placements, scores, and which option each player chose each round, so results and rewards can be checked.
+            <b>Matches:</b> who played, placements, scores, which option each player chose each round and how long each answer took, so results and
+            rewards can be checked. Answer timings are checked automatically for patterns no person can produce (kept 180 days); a match that
+            looks wrong is shown to a moderator, and nothing happens to your account without one.
           </li>
           <li>
             <b>Friends, blocks and reports:</b> your friends list and requests, the players you blocked, reports you file about other players (who,
