@@ -10,6 +10,7 @@ import { attachGateway } from './realtime/gateway.js';
 import { MatchService } from './services/matchService.js';
 import { FriendService } from './services/friendService.js';
 import { PartyService } from './services/partyService.js';
+import { CupService } from './services/cupService.js';
 import { LeaderboardService } from './services/leaderboardService.js';
 import { MemoryFriendRepo, MemoryReportRepo } from './repos/memory.js';
 import { ReportService } from './services/reportService.js';
@@ -74,14 +75,17 @@ export function createApp({
     writeRetryDelaysMs,
     onPresence: (uid) => friends.presenceChanged(uid),
     partyOf: (uid) => parties.of(uid),
+    inCup: (uid) => cups.inCup(uid),
+    onMatchFinished: (summary) => cups.matchFinished(summary),
     cheatFlags: cheatFlagRepo,
   });
   const parties = new PartyService({ out, clock, profiles, friends, matches: service, log });
+  const cups = new CupService({ out, clock, profiles, friends, matches: service, questionBank, log });
   const boards = new LeaderboardService({ profiles, out, clock });
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock });
   const blocks = new BlockService({ profiles, friends, parties, out });
   const isSuspended = (uid) => profiles.isSuspended(uid, clock.now());
-  attachGateway({ io, authenticate, service, friends, parties, boards, reports, blocks, isSuspended, out, clock, log });
+  attachGateway({ io, authenticate, service, friends, parties, cups, boards, reports, blocks, isSuspended, out, clock, log });
 
   /**
    * Applies moderator actions written by scripts/moderate.js to players online
@@ -110,6 +114,7 @@ export function createApp({
   async function removeAccount(uid) {
     if (service.isQueued(uid)) service.leaveQueue(uid);
     if (parties.of(uid)) parties.leave(uid);
+    cups.leave(uid); // no-op (NOT_IN_CUP) when they have none
     const formerFriends = await friendRepo.removeUser(uid);
     await reportRepo.removeUser(uid);
     await cheatFlagRepo?.removeUser(uid);
@@ -130,6 +135,7 @@ export function createApp({
     const timers = [
       setInterval(guarded('match tick', () => service.tickMatches()), ENGINE_TICK_MS),
       setInterval(guarded('queue tick', () => service.tickQueues()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
+      setInterval(guarded('cup tick', () => cups.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
     ];
     if (moderationRepo) {
       const poll = () => applyModeration().catch((err) => log.error('moderation poll failed', { err }));
@@ -148,5 +154,5 @@ export function createApp({
     await service.flush();
   }
 
-  return { httpServer, io, service, friends, parties, reports, blocks, applyModeration, startLoops, listen, close };
+  return { httpServer, io, service, friends, parties, cups, reports, blocks, applyModeration, startLoops, listen, close };
 }

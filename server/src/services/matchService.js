@@ -3,7 +3,7 @@
 // through the `out` port (realtime/emitters.js) and to storage only through
 // `persistence` and `profiles`.
 import { randomUUID } from 'node:crypto';
-import { RANKED_MODES, teamSizeFor, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked } from '@firetech/shared/constants';
+import { MODES, RANKED_MODES, teamSizeFor, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked } from '@firetech/shared/constants';
 import { SERVER_EVENTS as S, INTERNAL_EVENTS as I, ERROR_CODES as ERR } from '@firetech/shared/events';
 import { Match } from '../game/Match.js';
 import { MatchRegistry } from '../game/MatchRegistry.js';
@@ -61,9 +61,11 @@ export class MatchService {
     sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
     onPresence = () => {},
     partyOf = () => null,
+    inCup = () => false, // a player entered in a Friends Cup plays its duels, not the queue
+    onMatchFinished = () => {}, // after the summary is applied (cups read the winner here)
     cheatFlags = null, // CheatFlagRepo: when set, suspicious answer patterns are saved for `npm run cheat-log`
   }) {
-    Object.assign(this, { clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig, writeRetryDelaysMs, sleep, onPresence, partyOf, cheatFlags });
+    Object.assign(this, { clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig, writeRetryDelaysMs, sleep, onPresence, partyOf, cheatFlags, inCup, onMatchFinished });
   }
 
   // ------------------------------------------------------------ lifecycle
@@ -132,6 +134,7 @@ export class MatchService {
     if (!this.questionBank.supports(arena, tier)) return ERR.ARENA_UNAVAILABLE;
     if (language && !this.questionBank.languages(arena).includes(language)) return ERR.LANGUAGE_UNAVAILABLE;
     for (const m of members) {
+      if (this.inCup(m.uid)) return m.uid === uid ? ERR.IN_CUP : ERR.PLAYER_BUSY;
       if (this.matchIdFor(m.uid)) return m.uid === uid ? ERR.ALREADY_IN_MATCH : ERR.PLAYER_BUSY;
       if (this.#queued.has(m.uid)) return m.uid === uid ? ERR.ALREADY_QUEUED : ERR.PLAYER_BUSY;
     }
@@ -284,7 +287,25 @@ export class MatchService {
     return this.#registry.get(current);
   }
 
-  #formMatch({ mode, arena, ranked }, { tickets, bots, tier: tierIndex, language, mixedLanguages = false }, now) {
+  /**
+   * A Friends Cup duel: these players, no queue, no bots, casual. The newer
+   * player's level sets the tier, as in a party. Resolves to the match id, or
+   * null if someone is already in another match.
+   */
+  startCupMatch({ uids, arena, language = null, cup }) {
+    const now = this.clock.now();
+    const players = uids.map((u) => this.profiles.get(u));
+    if (players.some((p) => !p || this.matchIdFor(p.uid))) return null;
+    for (const p of players) if (this.#queued.has(p.uid)) this.leaveQueue(p.uid);
+    let tierIndex = LEARNING_TIERS.findIndex((t) => t.id === tierForLevel(Math.min(...players.map((p) => p.level))).id);
+    while (tierIndex > 0 && !this.questionBank.supports(arena, LEARNING_TIERS[tierIndex].id)) tierIndex--;
+    const lang = language && this.questionBank.languages(arena).includes(language) ? language : null;
+    const tickets = players.map((p) => ({ members: [{ uid: p.uid }], size: 1 }));
+    const match = this.#formMatch({ mode: MODES.SOLO, arena, ranked: false }, { tickets, bots: 0, tier: tierIndex, language: lang, cup }, now);
+    return match.id;
+  }
+
+  #formMatch({ mode, arena, ranked }, { tickets, bots, tier: tierIndex, language, mixedLanguages = false, cup = null }, now) {
     const tier = LEARNING_TIERS[tierIndex].id;
     const humans = tickets.flatMap((t) => t.members).map(({ uid }) => this.profiles.get(uid));
     const botUids = Array.from({ length: bots }, (_, i) => `bot-${i + 1}`);
@@ -344,6 +365,7 @@ export class MatchService {
         ranked,
         language,
         party: partyOf[h.uid] ?? [],
+        ...(cup ? { cup } : {}), // { id, roundIndex }: a Friends Cup duel
         players: roster,
         botFlags: roster.map((p) => p.isBot),
       });
@@ -351,6 +373,7 @@ export class MatchService {
     this.log.info('match formed', { matchId: match.id, humans: humans.length, bots });
     for (const h of humans) this.onPresence(h.uid);
     this.#dispatch(match.id, match.open(now));
+    return match;
   }
 
   #dispatch(matchId, events) {
@@ -368,6 +391,7 @@ export class MatchService {
         this.out.closeMatch(matchId);
         this.#registry.remove(matchId); // now, not on the next tick, so friends see "online" straight away
         for (const p of summary.players) if (!p.isBot) this.onPresence(p.uid);
+        this.onMatchFinished(summary);
         this.log.info('match ended', { matchId, void: summary.void, rated: summary.rated });
       }
     }

@@ -39,3 +39,17 @@ export const RECENT_MATCHES = 10;
 export const RECENT_PLAYERS = 20;
 /** Asking for the list: a few times, then once every few seconds (each ask reads match history). */
 export const RECENT_LIMIT = Object.freeze({ capacity: 4, refillPerSec: 1 / 5 });
+
+/**
+ * Friends Cup: a 1v1 knockout the host starts among friends (2 to 8 players,
+ * byes for the top seeds). Duels are casual, with normal XP and coins and no
+ * extra prize, so a cup can't be used to farm. Cups live in memory, like parties.
+ */
+export const CUP_MAX_PLAYERS = 8;
+export const CUP_INVITE_TTL_MS = 60_000;
+/** Between rounds, so everyone sees the bracket before the next duel. */
+export const CUP_ROUND_GAP_MS = 20_000;
+/** A finished cup stays up this long for the bracket, then closes. */
+export const CUP_KEEP_MS = 10 * 60_000;
+/** A cup nobody started is closed after this long. */
+export const CUP_OPEN_MAX_MS = 60 * 60_000;

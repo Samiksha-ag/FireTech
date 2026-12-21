@@ -296,3 +296,16 @@ describe('leaderboards and profiles', () => {
     assert.equal(s.profileView.player.username, 'z');
   });
 });
+
+describe('Friends Cup', () => {
+  const me = { uid: '100000001', username: 'me' };
+  test('cup:update turns the gap into local time; joining removes that cup invite', () => {
+    let s = matchReducer(initialState(me), { type: S.CUP_INVITED, payload: { cupId: 'c1', from: { uid: '2' }, arena: 'dsa', size: 1, expiresInMs: 60_000 }, receivedAt: 1_000 });
+    assert.equal(s.cupInvites[0].expiresAt, 61_000);
+    s = matchReducer(s, { type: S.CUP_UPDATE, payload: { cup: { id: 'c1', status: 'running', nextRoundInMs: 20_000 } }, receivedAt: 5_000 });
+    assert.equal(s.cup.nextRoundAt, 25_000);
+    assert.deepEqual(s.cupInvites, []);
+    s = matchReducer(s, { type: S.CUP_UPDATE, payload: { cup: null }, receivedAt: 6_000 });
+    assert.equal(s.cup, null);
+  });
+});

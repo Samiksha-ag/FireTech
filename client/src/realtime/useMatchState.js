@@ -118,6 +118,22 @@ export function useMatchState(identity, { onAuthLost } = {}) {
         dispatch({ type: 'local:partyAnswered', payload: { partyId } });
         emit(C.PARTY_RESPOND, { partyId, accept });
       },
+      createCup({ arena, language }) {
+        emit(C.CUP_CREATE, { arena, ...(language ? { language } : {}) });
+      },
+      inviteToCup(uid) {
+        emit(C.CUP_INVITE, { uid });
+      },
+      respondCup(cupId, accept) {
+        dispatch({ type: 'local:cupAnswered', payload: { cupId } });
+        emit(C.CUP_RESPOND, { cupId, accept });
+      },
+      startCup() {
+        emit(C.CUP_START, {});
+      },
+      leaveCup() {
+        emit(C.CUP_LEAVE, {});
+      },
       leaveParty() {
         emit(C.PARTY_LEAVE, {});
       },

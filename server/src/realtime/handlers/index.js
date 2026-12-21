@@ -13,6 +13,7 @@ import { partyInvite, partyRespond, partyLeave } from './party.js';
 import { leaderboardGet, profileGet } from './leaderboard.js';
 import { playerReport } from './report.js';
 import { playerBlock, playerUnblock } from './block.js';
+import { cupCreate, cupInvite, cupRespond, cupStart, cupLeave } from './cup.js';
 
 /** Room events are registered when their phase lands; until then they are simply ignored. */
 export const HANDLERS = Object.freeze({
@@ -35,4 +36,9 @@ export const HANDLERS = Object.freeze({
   [C.PLAYER_REPORT]: playerReport,
   [C.PLAYER_BLOCK]: playerBlock,
   [C.PLAYER_UNBLOCK]: playerUnblock,
+  [C.CUP_CREATE]: cupCreate,
+  [C.CUP_INVITE]: cupInvite,
+  [C.CUP_RESPOND]: cupRespond,
+  [C.CUP_START]: cupStart,
+  [C.CUP_LEAVE]: cupLeave,
 });

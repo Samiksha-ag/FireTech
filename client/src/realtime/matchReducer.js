@@ -42,6 +42,8 @@ export function initialState(me) {
     friendSearch: null, // { uid, pending } while searching, then { uid, player | null }
     party: null, // party:update — { id, leader, members: [{ uid, username, characterId, level }], invited: [uid] }
     partyInvites: [], // party:invited, newest last — { partyId, from, size, expiresAt (local) }
+    cup: null, // cup:update — your Friends Cup (entrants, bracket); nextRoundAt is local time
+    cupInvites: [], // cup:invited, newest last — { cupId, from, arena, size, expiresAt (local) }
     leaderboards: {}, // board → { entries, you }
     profileView: null, // { uid, pending } while loading, then { uid, player | null }
     reported: [], // uids you reported this session, so the button shows "Reported"
@@ -151,6 +153,16 @@ export function matchReducer(state, action) {
       const invite = { ...rest, expiresAt: receivedAt + expiresInMs };
       return { ...state, partyInvites: [...state.partyInvites.filter((i) => i.partyId !== payload.partyId), invite] };
     }
+    case S.CUP_UPDATE: {
+      const cup = payload.cup && { ...payload.cup, nextRoundAt: payload.cup.nextRoundInMs == null ? null : receivedAt + payload.cup.nextRoundInMs };
+      return { ...state, cup, cupInvites: cup ? state.cupInvites.filter((i) => i.cupId !== cup.id) : state.cupInvites };
+    }
+    case S.CUP_INVITED: {
+      const { expiresInMs, ...rest } = payload;
+      return { ...state, cupInvites: [...state.cupInvites.filter((i) => i.cupId !== payload.cupId), { ...rest, expiresAt: receivedAt + expiresInMs }] };
+    }
+    case 'local:cupAnswered':
+      return { ...state, cupInvites: state.cupInvites.filter((i) => i.cupId !== payload.cupId) };
     case 'local:partyAnswered':
       return { ...state, partyInvites: state.partyInvites.filter((i) => i.partyId !== payload.partyId) };
     case S.QUEUE_CANCELLED: {

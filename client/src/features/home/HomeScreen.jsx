@@ -55,7 +55,7 @@ function ModeRules({ mode }) {
 // Four languages don't fit one row on a small phone ("JavaScript" gets cut), so they wrap to 2 × 2 there.
 const LANGUAGE_COLUMNS = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-2 sm:grid-cols-4' };
 
-export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
   const [chosenMode, setMode] = useState(lastQueue?.mode ?? MODES.SOLO);
   // A party is one team: it can't play a mode whose teams are smaller.
@@ -97,6 +97,15 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
           >
             🏆 Leaderboard
           </button>
+          {onOpenCup && (
+            <button
+              type="button"
+              onClick={onOpenCup}
+              className="clip-corner-sm border border-accent/60 px-2.5 py-1 font-display text-xs font-bold uppercase tracking-wider text-accent hover:bg-accent/10"
+            >
+              ⚔ Cup
+            </button>
+          )}
           <SoundToggle />
           {onOpenAccount && (
             <button type="button" onClick={onOpenAccount} className="text-xs text-muted underline hover:text-fg">
@@ -114,6 +123,18 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
       </div>
 
       {party && <PartyBar party={party} me={me} onLeave={onLeaveParty} />}
+      {cup && onOpenCup && (
+        <button
+          type="button"
+          onClick={onOpenCup}
+          className="clip-corner-sm mt-3 flex w-full items-center justify-between border border-warn/60 bg-warn/10 px-3 py-2 text-left text-sm"
+        >
+          <span>
+            ⚔ <b>Friends Cup</b> · {cup.status === 'open' ? `${cup.entrants.length} in, waiting to start` : cup.status === 'running' ? 'in progress' : 'finished'}
+          </span>
+          <span className="font-display text-xs font-bold uppercase text-warn">Open →</span>
+        </button>
+      )}
 
       {searching ? (
         <SearchPanel queue={queue} arena={arena} tierName={tier.name} language={language} characterId={characterId} onCancel={onLeaveQueue} />

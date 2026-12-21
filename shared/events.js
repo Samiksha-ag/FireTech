@@ -7,6 +7,11 @@ export const CLIENT_EVENTS = Object.freeze({
   PARTY_INVITE: 'party:invite', // invite an online friend to your party (you lead it)
   PARTY_RESPOND: 'party:respond', // accept or decline a party invite
   PARTY_LEAVE: 'party:leave',
+  CUP_CREATE: 'cup:create', // host a Friends Cup: a 1v1 knockout among friends
+  CUP_INVITE: 'cup:invite', // the host invites an online friend
+  CUP_RESPOND: 'cup:respond', // accept or decline a cup invite
+  CUP_START: 'cup:start', // the host starts the bracket
+  CUP_LEAVE: 'cup:leave', // before the start: drop out; during it: forfeit; after: close the cup
   LEADERBOARD_GET: 'leaderboard:get', // top players by level (XP) or by rank (rating)
   PROFILE_GET: 'profile:get', // another player's public profile
   MATCH_READY: 'match:ready',
@@ -45,6 +50,8 @@ export const SERVER_EVENTS = Object.freeze({
   FRIEND_SEARCH_RESULT: 'friend:search:result', // the player behind a UID, or null
   PARTY_UPDATE: 'party:update', // your party (leader, members, pending invites), or null when you have none
   PARTY_INVITED: 'party:invited', // a friend invited you to their party
+  CUP_UPDATE: 'cup:update', // your Friends Cup (entrants, invites, bracket), or null when you have none
+  CUP_INVITED: 'cup:invited', // a friend invited you to their cup
   QUEUE_CANCELLED: 'queue:cancelled', // a party member cancelled the search (or the party changed)
   LEADERBOARD: 'leaderboard', // { board, entries, you }
   PROFILE_VIEW: 'profile:view', // { uid, player | null }
@@ -96,6 +103,12 @@ export const ERROR_CODES = Object.freeze({
   PARTY_LEADER_ONLY: 'PARTY_LEADER_ONLY',
   INVITE_EXPIRED: 'INVITE_EXPIRED',
   NOT_IN_PARTY: 'NOT_IN_PARTY',
+  IN_CUP: 'IN_CUP',
+  NOT_IN_CUP: 'NOT_IN_CUP',
+  CUP_HOST_ONLY: 'CUP_HOST_ONLY',
+  CUP_FULL: 'CUP_FULL',
+  CUP_STARTED: 'CUP_STARTED',
+  CUP_TOO_SMALL: 'CUP_TOO_SMALL',
   REPORT_SELF: 'REPORT_SELF',
   YOU_BLOCKED: 'YOU_BLOCKED',
   PLAYER_UNAVAILABLE: 'PLAYER_UNAVAILABLE',
@@ -155,6 +168,12 @@ export const ERROR_MESSAGES = Object.freeze({
   PARTY_LEADER_ONLY: 'Only the party leader can do that.',
   INVITE_EXPIRED: 'That invite has expired.',
   NOT_IN_PARTY: 'You are not in a party.',
+  IN_CUP: "You're in a Friends Cup: your matches start from the cup. Leave it to play normal matches.",
+  NOT_IN_CUP: 'You are not in a cup.',
+  CUP_HOST_ONLY: 'Only the cup host can do that.',
+  CUP_FULL: 'The cup is full (8 players).',
+  CUP_STARTED: 'That cup has already started.',
+  CUP_TOO_SMALL: 'A cup needs at least 2 players. Invite a friend first.',
   REPORT_SELF: 'You cannot report yourself.',
   YOU_BLOCKED: 'You blocked this player. Unblock them first.',
   PLAYER_UNAVAILABLE: "You can't add this player.",

@@ -7,6 +7,8 @@ import ArenaScreen from '../features/arena/ArenaScreen.jsx';
 import ResultScreen from '../features/results/ResultScreen.jsx';
 import FriendsDock from '../features/friends/FriendsPanel.jsx';
 import PartyInvite from '../features/party/PartyInvite.jsx';
+import CupInvite from '../features/cup/CupInvite.jsx';
+import CupScreen from '../features/cup/CupScreen.jsx';
 import LeaderboardScreen from '../features/leaderboard/LeaderboardScreen.jsx';
 import ProfileModal from '../features/leaderboard/ProfileModal.jsx';
 import { useMatchState } from '../realtime/useMatchState.js';
@@ -78,6 +80,11 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
   const [page, setPage] = useState('home');
   const onPage = page !== 'home' && screen === 'home';
   const [accountOpen, setAccountOpen] = useState(false);
+  // A cup you just made or joined opens its page.
+  const cupId = state.cup?.id ?? null;
+  useEffect(() => {
+    if (cupId) setPage('cup');
+  }, [cupId]);
 
   return (
     <>
@@ -87,6 +94,19 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           leaderboards={state.leaderboards}
           onLoad={actions.getLeaderboard}
           onOpenProfile={actions.openProfile}
+          onBack={() => setPage('home')}
+        />
+      )}
+      {onPage && page === 'cup' && (
+        <CupScreen
+          me={state.me}
+          cup={state.cup}
+          friends={state.friends}
+          arenas={state.arenas}
+          profile={state.profile}
+          defaultArena={state.lastQueue?.arena}
+          defaultLanguage={state.lastQueue?.language}
+          actions={actions}
           onBack={() => setPage('home')}
         />
       )}
@@ -101,6 +121,8 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           party={state.party}
           onLeaveParty={actions.leaveParty}
           onOpenLeaderboard={() => setPage('leaderboard')}
+          cup={state.cup}
+          onOpenCup={() => setPage('cup')}
           onQueue={actions.joinQueue}
           onLeaveQueue={actions.leaveQueue}
           onSignOut={onSignOut}
@@ -122,8 +144,10 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           reported={state.reported}
           matchId={state.match?.matchId}
           onHome={actions.goHome}
+          playAgainLabel={state.cup && state.cup.status !== 'complete' ? 'Back to cup' : null}
           onPlayAgain={() => {
             actions.goHome();
+            if (state.cup && state.cup.status !== 'complete') return setPage('cup'); // the next duel opens by itself
             // In a party only the leader starts the search; the others follow automatically.
             const follower = state.party && state.party.leader !== state.me.uid;
             if (state.lastQueue && !follower) actions.joinQueue(state.lastQueue);
@@ -133,6 +157,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
       {/* Friends live beside the lobby and the results, never over a round in play. */}
       {screen !== 'match' && <FriendsDock me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={actions} />}
       {screen !== 'match' && <PartyInvite invites={state.partyInvites} onRespond={actions.respondParty} />}
+      {screen !== 'match' && <CupInvite invites={state.cupInvites} onRespond={actions.respondCup} />}
       {screen !== 'match' && <ProfileModal view={state.profileView} me={state.me} friends={state.friends} blocked={state.blocked} reported={state.reported} actions={actions} />}
       <AccountSettings open={accountOpen && screen !== 'match'} me={state.me} onClose={() => setAccountOpen(false)} onDeleted={onDeleted} />
       <Toast toast={state.toast} onClear={actions.clearToast} />

@@ -58,7 +58,7 @@ server/src/
     scoring.js  rating.js    points, damage, Elo, tiers, XP, levels, coins
     bots/BotDirector.js      replay bots, falling back to question stats
   matchmaking/               widening-window queue, indivisible parties, backfill
-  tournaments/               seeding and byes, idempotent runner, dueAt sweeper
+  tournaments/               seeding and byes, idempotent runner, dueAt sweeper (used by the Friends Cup)
   lib/clock.js               the only place real time enters
 server/tests/unit/           all eleven PRD test scenarios, plus maths and anti-leak checks
 server/tests/integration/    full match, rejections, rate limit, rejoin, multi-tab, over real sockets
@@ -183,6 +183,13 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 - **Fonts.** Inter for text and Rajdhani for headings and buttons, both self-hosted through `@fontsource` (OFL), so there are no third-party font requests. Code keeps the system monospace font with ligatures off, so `<<` never renders as `≪`.
 - **Friends.** Add a player by their 9-digit UID (search shows name, level, rank and character, never private fields) or straight from the standings on the result screen. Requests can be accepted, declined or cancelled; asking someone who already asked you accepts theirs. A friend shows as Online, In match or Offline, and changes are pushed live (`friend:presence`). Only the last tab closing counts as offline. Limits: 100 friends and 50 waiting requests each way (`shared/constants/social.js`). UID search is rate-limited (6, then one every 3 s) so UIDs can't be scraped. Storage is one `friendships` document per pair, keyed by both UIDs in sorted order, so a pair can never hold two links and two players asking each other at once end up friends, not duplicated. Events: `friend:search|request|respond|remove` in, `friends:update` (the whole list, small by design), `friend:presence` and `friend:search:result` out. The panel is a right-hand column on wide screens and a Friends button with a drawer on phones; it is hidden during a round.
 - **Parties.** Invite online friends (up to 4 players) and land in the same match: rivals in Solo, one team in Duo and Squad. The inviter leads, and only the leader can start a search (`PARTY_LEADER_ONLY` otherwise). The whole party queues as one indivisible ticket, and the party's newest player sets the learning tier, so nobody meets questions beyond their own path. Any change to a party that is searching (someone joins, leaves or cancels) stops the search for everyone (`queue:cancelled`). Invites lapse after 60 s and carry a duration, not a time, because the client's clock may differ. Parties live in memory only. A player whose last tab closes leaves, and a party of one with nobody invited disbands. The lobby marks party members. Events: `party:invite|respond|leave` in, `party:update`, `party:invited` and `queue:cancelled` out. `queue:join` no longer takes a `partyId`, because the server knows your party.
+- **Friends Cup** ("⚔ Cup" on Home; `services/cupService.js` on top of the pure engine in `tournaments/`). A 1v1 knockout for 2 to 8 friends.
+  - The host creates a cup (arena, and a language where the arena has one), invites online friends (`cup:invite` → `cup:invited`, 60 s), and starts it. Top seeds by rating get byes.
+  - Every duel is an ordinary casual 2-player match with no bots, opened by itself when its pairing is ready (`match:found` carries `cup: { id, roundIndex }`). The two players' lower level sets the tier, as in a party. A no-show loses, because the lobby starts without them and their reconnect grace runs out. A void duel goes to the higher seed.
+  - There are 20 s between rounds (`CUP_ROUND_GAP_MS`, via the engine's dueAt jobs swept on the matchmaking tick), so everyone sees the bracket.
+  - Entrants still in it can't use the queue (`IN_CUP`); knocked-out players can. `cup:leave` drops out before the start, forfeits during it (leaving a live duel hands it over), and closes the view afterwards.
+  - Duels give the usual XP and coins and nothing extra, so a cup can't farm rewards. Cups live in memory like parties; a finished one stays up for 10 minutes and an unstarted one closes after an hour.
+  - Official scheduled cups with a prize (`COINS_TOURNAMENT_WIN`) would need the bracket and jobs stored in Mongo; that's not built yet.
 - **Duo and Squad** (`queue:join` with `mode: 'duo' | 'squad'`). The 8-player lobby becomes 4 teams of 2 or 2 teams of 4.
   - A party is always one team (bigger than the mode's team: `PARTY_TOO_BIG`). Solo players get random teammates, and bots fill every empty seat, so team lobbies are always full.
   - **Cover:** a wrong or late answer costs half the damage (`COVER_FACTOR`) when a teammate still in the match got theirs right that round.
@@ -199,7 +206,7 @@ Engine events have the shape `{ type, to, payload }`. `to` is `{ room: 'match' }
 
 1. Client polish: tuning from real play (sound levels, timings).
 2. Content: every arena has 1,000+ questions (500 / 300 / 200). DSA counts per language path, since every player picks one: Python 1,006 (502 / 302 / 202), and JavaScript, C++ and Java 1,000 each (500 / 300 / 200), each counting the language-free questions all paths share.
-3. Social: recent players and Duo/Squad are done. Next could be ranked team play, which needs a team rating design.
+3. Social: recent players, Duo/Squad and the Friends Cup are done. Next could be official scheduled cups (persisted brackets, a prize) and ranked team play.
 4. Before a public launch: run the capacity check on the VM (deploy/DEPLOY.md §10). Username filter, abuse limits, reports, privacy/terms, password reset and deploy files are done. Acting on reports (`npm run moderate`) and blocking are done too.
 5. Accounts follow-ups: profile/leaderboard REST endpoints, per-user saved Battle Notes.
 6. Not code: create the Oracle VM and follow deploy/DEPLOY.md (includes the overnight WebSocket check, PRD Day 1).

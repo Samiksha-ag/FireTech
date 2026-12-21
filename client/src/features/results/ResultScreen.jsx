@@ -8,7 +8,7 @@ import { RelationButton } from '../friends/FriendsPanel.jsx';
 import ReportButton from '../../components/ReportButton.jsx';
 import { relationIn } from '../../realtime/matchReducer.js';
 
-export default function ResultScreen({ me, end, characterId, profile, profileAtStart, arena, notes = [], friends = null, friendActions = null, reported = [], matchId = null, onPlayAgain, onHome }) {
+export default function ResultScreen({ me, end, characterId, profile, profileAtStart, arena, notes = [], friends = null, friendActions = null, reported = [], matchId = null, playAgainLabel = null, onPlayAgain, onHome }) {
   const reduce = useReducedMotion();
 
   if (end.void) {
@@ -168,7 +168,7 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
           Home
         </button>
         <button type="button" onClick={onPlayAgain} className="clip-corner-sm bg-accent py-3 font-display font-bold uppercase text-ink">
-          Play again
+          {playAgainLabel ?? 'Play again'}
         </button>
       </div>
     </main>
