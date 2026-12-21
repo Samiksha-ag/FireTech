@@ -47,6 +47,11 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.PROFILE_GET]: z.object({ uid: gameUid }).strict(),
   [C.RECENT_GET]: z.object({}).strict(),
   [C.NOTES_GET]: z.object({ before: z.number().int().positive().optional() }).strict(), // endedAt of the oldest match shown
+  [C.SKILLS_GET]: z.object({}).strict(),
+  [C.PLACEMENT_START]: z.object({ arena: z.enum(ARENAS.map((a) => a.id)), language: z.enum(LANGUAGES.map((l) => l.id)).optional() }).strict(),
+  [C.PLACEMENT_ANSWER]: z.object({ step: z.number().int().min(0).max(50), optionId: z.string().max(8).nullable() }).strict(),
+  [C.PLACEMENT_NEXT]: z.object({}).strict(),
+  [C.PLACEMENT_QUIT]: z.object({}).strict(),
   [C.PLAYER_BLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_UNBLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_REPORT]: z.object({ uid: gameUid, reason: z.enum(REPORT_REASONS), matchId: id.optional() }).strict(),

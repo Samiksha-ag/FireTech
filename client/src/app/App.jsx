@@ -10,6 +10,8 @@ import PartyInvite from '../features/party/PartyInvite.jsx';
 import CupInvite from '../features/cup/CupInvite.jsx';
 import CupScreen from '../features/cup/CupScreen.jsx';
 import NotesScreen from '../features/notes/NotesScreen.jsx';
+import PlacementScreen from '../features/placement/PlacementScreen.jsx';
+import SkillsScreen from '../features/skills/SkillsScreen.jsx';
 import LeaderboardScreen from '../features/leaderboard/LeaderboardScreen.jsx';
 import ProfileModal from '../features/leaderboard/ProfileModal.jsx';
 import { useMatchState } from '../realtime/useMatchState.js';
@@ -86,6 +88,12 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
   useEffect(() => {
     if (cupId) setPage('cup');
   }, [cupId]);
+  // A placement test, started here or still running in another tab, takes the page.
+  const placing = Boolean(state.placement);
+  useEffect(() => {
+    if (placing) setPage('placement');
+    else setPage((current) => (current === 'placement' ? 'home' : current)); // refused or closed
+  }, [placing]);
 
   return (
     <>
@@ -99,6 +107,10 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
         />
       )}
       {onPage && page === 'notes' && <NotesScreen saved={state.savedNotes} onLoad={actions.getNotes} onBack={() => setPage('home')} />}
+      {onPage && page === 'skills' && (
+        <SkillsScreen skills={state.skills} profile={state.profile} onLoad={actions.getSkills} onBack={() => setPage('home')} onOpenNotes={() => setPage('notes')} />
+      )}
+      {onPage && page === 'placement' && <PlacementScreen placement={state.placement} actions={actions} onClose={() => setPage('home')} />}
       {onPage && page === 'cup' && (
         <CupScreen
           me={state.me}
@@ -126,6 +138,8 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           cup={state.cup}
           onOpenCup={() => setPage('cup')}
           onOpenNotes={() => setPage('notes')}
+          onOpenSkills={() => setPage('skills')}
+          onPlacement={actions.startPlacement}
           onQueue={actions.joinQueue}
           onLeaveQueue={actions.leaveQueue}
           onSignOut={onSignOut}

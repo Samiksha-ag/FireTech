@@ -57,3 +57,8 @@ export const CUP_OPEN_MAX_MS = 60 * 60_000;
 /** Saved Battle Notes: matches per page, and how often a page can be asked for. */
 export const NOTES_PAGE_MATCHES = 5;
 export const NOTES_LIMIT = Object.freeze({ capacity: 6, refillPerSec: 1 / 3 });
+
+/** Skill map: accuracy per topic over this many recent matches. */
+export const SKILLS_MATCHES = 40;
+/** A topic needs this many answers before it is called weak or strong. */
+export const SKILLS_MIN_ANSWERS = 3;

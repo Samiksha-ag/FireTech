@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ARENAS, MATCHMAKING, DEFAULT_CHARACTER_ID, MODES, COVER_FACTOR, languageName, teamSizeFor, tierForLevel } from '@firetech/shared/constants';
+import { ARENAS, MATCHMAKING, DEFAULT_CHARACTER_ID, MODES, COVER_FACTOR, languageName, teamSizeFor, tierForLevel, learningLevel } from '@firetech/shared/constants';
 import ProfileCard from './ProfileCard.jsx';
 import CharacterPicker from './CharacterPicker.jsx';
 import LearningPath from './LearningPath.jsx';
@@ -55,17 +55,19 @@ function ModeRules({ mode }) {
 // Four languages don't fit one row on a small phone ("JavaScript" gets cut), so they wrap to 2 × 2 there.
 const LANGUAGE_COLUMNS = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-2 sm:grid-cols-4' };
 
-export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
   const [chosenMode, setMode] = useState(lastQueue?.mode ?? MODES.SOLO);
   // A party is one team: it can't play a mode whose teams are smaller.
   const fits = (id) => id === MODES.SOLO || (party?.members.length ?? 1) <= teamSizeFor(id);
   const mode = fits(chosenMode) ? chosenMode : MODES.SOLO;
   // The level picks the questions: the server queues you in your learning tier.
+  // A placement test can raise it in one arena; characters and ranked use the real level.
   const level = profile?.level.level ?? 0;
-  const tier = tierForLevel(level);
+  const levelIn = (id) => learningLevel(level, profile?.placements, id);
+  const tier = tierForLevel(levelIn(arena));
   // The server says which arenas its question bank can run; until it does, nothing is playable.
-  const isOpen = (id) => Boolean(arenas?.find((a) => a.id === id)?.tiers.includes(tier.id));
+  const isOpen = (id) => Boolean(arenas?.find((a) => a.id === id)?.tiers.includes(tierForLevel(levelIn(id)).id));
   const canStart = Boolean(profile) && isOpen(arena);
   // Languages the server has enough questions in for this arena. A picker appears only when there is a choice.
   const [languageByArena, setLanguageByArena] = useState(loadLanguages);
@@ -230,7 +232,14 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
             </section>
           )}
 
-          <LearningPath arena={arena} level={level} />
+          <LearningPath
+            arena={arena}
+            level={levelIn(arena)}
+            realLevel={level}
+            placement={profile?.placements?.[arena] ?? null}
+            onPlacement={onPlacement && isOpen(arena) && !party ? () => onPlacement({ arena, language }) : null}
+            onOpenSkills={onOpenSkills}
+          />
 
           <section className="clip-corner mt-6 border border-line bg-panel p-4 text-sm text-muted">
             <ModeRules mode={mode} />

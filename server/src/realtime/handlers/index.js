@@ -16,6 +16,11 @@ import { playerBlock, playerUnblock } from './block.js';
 import { cupCreate, cupInvite, cupRespond, cupStart, cupLeave } from './cup.js';
 
 const notesGet = ({ uid, data, notes }) => notes.page(uid, data);
+const skillsGet = ({ uid, notes }) => notes.skills(uid);
+const placementStart = ({ uid, data, placement }) => placement.start(uid, data);
+const placementAnswer = ({ uid, data, placement }) => placement.answer(uid, data);
+const placementNext = ({ uid, placement }) => placement.next(uid);
+const placementQuit = ({ uid, placement }) => placement.quit(uid);
 
 /** Room events are registered when their phase lands; until then they are simply ignored. */
 export const HANDLERS = Object.freeze({
@@ -31,6 +36,11 @@ export const HANDLERS = Object.freeze({
   [C.FRIEND_REMOVE]: friendRemove,
   [C.RECENT_GET]: recentGet,
   [C.NOTES_GET]: notesGet,
+  [C.SKILLS_GET]: skillsGet,
+  [C.PLACEMENT_START]: placementStart,
+  [C.PLACEMENT_ANSWER]: placementAnswer,
+  [C.PLACEMENT_NEXT]: placementNext,
+  [C.PLACEMENT_QUIT]: placementQuit,
   [C.PARTY_INVITE]: partyInvite,
   [C.PARTY_RESPOND]: partyRespond,
   [C.PARTY_LEAVE]: partyLeave,

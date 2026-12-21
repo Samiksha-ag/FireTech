@@ -26,7 +26,7 @@ export const MAX_SOCKETS_PER_USER = 5;
  * @param {{ now(): number }} a.clock
  * @param {object} a.log
  */
-export function attachGateway({ io, authenticate, service, friends, parties, cups, notes, boards, reports, blocks, isSuspended = () => false, out, clock, log, rateLimit = SOCKET_RATE_LIMIT }) {
+export function attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, boards, reports, blocks, isSuspended = () => false, out, clock, log, rateLimit = SOCKET_RATE_LIMIT }) {
   io.use(async (socket, next) => {
     try {
       const identity = await authenticate(socket.handshake);
@@ -52,6 +52,7 @@ export function attachGateway({ io, authenticate, service, friends, parties, cup
     friends.connected(uid).catch((err) => log.error('could not load friends', { uid, err }));
     parties.connected(uid);
     cups.connected(uid);
+    placement?.connected(uid);
     blocks.connected(uid).catch((err) => log.error('could not send block list', { uid, err }));
 
     const bucket = createTokenBucket(rateLimit, clock.now());
@@ -66,7 +67,7 @@ export function attachGateway({ io, authenticate, service, friends, parties, cup
           out.socketError(socket, ERR.INTERNAL);
         };
         try {
-          const code = handler({ uid, data: parsed.data, service, friends, parties, cups, notes, boards, reports, blocks });
+          const code = handler({ uid, data: parsed.data, service, friends, parties, cups, notes, placement, boards, reports, blocks });
           // Match handlers answer at once; friend handlers wait on storage.
           if (code instanceof Promise) code.then((c) => c && out.socketError(socket, c), failed);
           else if (code) out.socketError(socket, code);
@@ -84,6 +85,7 @@ export function attachGateway({ io, authenticate, service, friends, parties, cup
         if (remaining.length === 0) {
           service.disconnected(uid);
           parties.disconnected(uid);
+          placement?.disconnected(uid);
         }
       } catch (err) {
         log.error('disconnect handling failed', { uid, err });

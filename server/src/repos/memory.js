@@ -7,6 +7,7 @@
 //   findProfile(uid): Promise<StoredProfile | null>
 //   findProfiles(uids): Promise<StoredProfile[]>        // unknown uids are skipped
 //   setCharacter(uid, characterId): Promise<void>
+//   setPlacement(uid, arena, { level, at }): Promise<void>
 //   setPasswordHash(uid, passwordHash): Promise<void>
 //   addBlocked(uid, target) / removeBlocked(uid, target): Promise<void>
 //   top(board, limit): Promise<StoredProfile[]>          // board 'level': by xp; 'rank': by rating, ranked players only
@@ -62,6 +63,7 @@ export const NEW_PROFILE = Object.freeze({
   characterId: DEFAULT_CHARACTER_ID,
   blocked: Object.freeze([]),
   suspendedUntil: null, // a Date while a moderator has suspended the account
+  placements: Object.freeze({}), // arena → { level, at }: placement test results
 });
 
 export const PROFILE_FIELDS = Object.keys(NEW_PROFILE);
@@ -130,6 +132,11 @@ export class MemoryUserRepo {
   async setCharacter(uid, characterId) {
     const u = this.#byUid.get(uid);
     if (u) u.characterId = characterId;
+  }
+
+  async setPlacement(uid, arena, placement) {
+    const u = this.#byUid.get(uid);
+    if (u) u.placements = { ...u.placements, [arena]: { ...placement } };
   }
 
   async top(board, limit) {

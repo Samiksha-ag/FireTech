@@ -99,6 +99,30 @@ export function useMatchState(identity, { onAuthLost } = {}) {
         dispatch({ type: 'local:notes', payload: { before } });
         emit(C.NOTES_GET, before ? { before } : {});
       },
+      getSkills() {
+        dispatch({ type: 'local:skills' });
+        emit(C.SKILLS_GET, {});
+      },
+      startPlacement({ arena, language }) {
+        dispatch({ type: 'local:placementStart', payload: { arena } });
+        emit(C.PLACEMENT_START, { arena, ...(language ? { language } : {}) });
+      },
+      answerPlacement(optionId) {
+        const p = stateRef.current.placement;
+        if (!p?.question || p.picked || p.reveal) return;
+        dispatch({ type: 'local:placementPick', payload: { optionId } });
+        play('lockIn');
+        emit(C.PLACEMENT_ANSWER, { step: p.step, optionId });
+      },
+      nextPlacement() {
+        emit(C.PLACEMENT_NEXT, {});
+      },
+      quitPlacement() {
+        emit(C.PLACEMENT_QUIT, {});
+      },
+      closePlacement() {
+        dispatch({ type: 'local:placementClose' });
+      },
       getRecent() {
         dispatch({ type: 'local:recent' });
         emit(C.RECENT_GET, {});

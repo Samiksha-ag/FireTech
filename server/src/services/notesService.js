@@ -3,7 +3,7 @@
 // player's answer per round, and the question bank has the text, options and
 // explanation, so a page is rebuilt on request.
 import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
-import { NOTES_PAGE_MATCHES, NOTES_LIMIT, topicOf } from '@firetech/shared/constants';
+import { NOTES_PAGE_MATCHES, NOTES_LIMIT, SKILLS_MATCHES, topicOf } from '@firetech/shared/constants';
 import { createTokenBucket } from '../lib/rateLimit.js';
 
 const MAX_TRACKED = 10_000;
@@ -18,10 +18,7 @@ export class NotesService {
 
   /** One page, newest first. `before` is the endedAt of the oldest match the client already has. */
   async page(uid, { before } = {}) {
-    const now = this.clock.now();
-    if (this.#buckets.size > MAX_TRACKED) this.#buckets.clear();
-    if (!this.#buckets.has(uid)) this.#buckets.set(uid, createTokenBucket(NOTES_LIMIT, now));
-    if (!this.#buckets.get(uid).take(now)) return ERR.RATE_LIMITED;
+    if (!this.#take(uid)) return ERR.RATE_LIMITED;
 
     const rows = this.persistence.answersOf ? await this.persistence.answersOf(uid, { before: before ?? Infinity, limit: NOTES_PAGE_MATCHES + 1 }) : [];
     const more = rows.length > NOTES_PAGE_MATCHES;
@@ -33,6 +30,40 @@ export class NotesService {
     // `from` echoes the request (null: the first page), `next` is the cursor for the older page, if any.
     this.out.toUser(uid, S.NOTES, { matches, from: before ?? null, next: more ? oldest : null });
     return null;
+  }
+
+  /**
+   * The skill map: right and total answers per topic, per arena, over the last
+   * SKILLS_MATCHES matches. Same source as the notes, so nothing extra is stored.
+   * Shares the notes rate limit: both read match history.
+   */
+  async skills(uid) {
+    if (!this.#take(uid)) return ERR.RATE_LIMITED;
+    const rows = this.persistence.answersOf ? await this.persistence.answersOf(uid, { before: Infinity, limit: SKILLS_MATCHES }) : [];
+    const byArena = new Map();
+    for (const m of rows) {
+      for (const a of m.answers) {
+        const q = this.questionBank.byId(a.questionId);
+        const topic = q && topicOf(q);
+        if (!topic) continue;
+        if (!byArena.has(m.arena)) byArena.set(m.arena, new Map());
+        const topics = byArena.get(m.arena);
+        const t = topics.get(topic) ?? { topic, right: 0, total: 0 };
+        t.total += 1;
+        if (a.correct) t.right += 1;
+        topics.set(topic, t);
+      }
+    }
+    const arenas = [...byArena].map(([arena, topics]) => ({ arena, topics: [...topics.values()] }));
+    this.out.toUser(uid, S.SKILLS, { matches: rows.length, arenas });
+    return null;
+  }
+
+  #take(uid) {
+    const now = this.clock.now();
+    if (this.#buckets.size > MAX_TRACKED) this.#buckets.clear();
+    if (!this.#buckets.has(uid)) this.#buckets.set(uid, createTokenBucket(NOTES_LIMIT, now));
+    return this.#buckets.get(uid).take(now);
   }
 
   /** The same shape the result screen builds live, so one component shows both. */

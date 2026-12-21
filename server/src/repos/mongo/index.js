@@ -7,6 +7,8 @@ import { summarizeCheatFlags } from '../../game/cheatSignals.js';
 import { DuplicateKeyError, PROFILE_FIELDS, pairKey, friendView, BOARD_FIELD, reportKey, summarizeReports } from '../memory.js';
 
 const PROFILE_PROJECTION = ['uid', 'username', ...PROFILE_FIELDS].join(' ');
+/** Mongoose drops empty objects on save (minimize), so a user who never took a placement test has no field. */
+const withDefaults = (doc) => ({ ...doc, placements: doc.placements ?? {} });
 
 /** Opens a dedicated connection and makes sure the indexes exist. */
 export async function connectMongo(uri, { log } = {}) {
@@ -88,13 +90,17 @@ export class MongoUserRepo {
     const doc = await this.User.findOne({ uid }, PROFILE_PROJECTION).lean();
     if (!doc) return null;
     delete doc._id;
-    return doc;
+    return withDefaults(doc);
   }
 
   async findProfiles(uids) {
     if (!uids.length) return [];
     const docs = await this.User.find({ uid: { $in: uids } }, PROFILE_PROJECTION).lean();
-    return docs.map(({ _id, ...doc }) => doc);
+    return docs.map(({ _id, ...doc }) => withDefaults(doc));
+  }
+
+  async setPlacement(uid, arena, { level, at }) {
+    await this.User.updateOne({ uid }, { $set: { [`placements.${arena}`]: { level, at } } });
   }
 
   async setCharacter(uid, characterId) {

@@ -3,7 +3,7 @@
 // through the `out` port (realtime/emitters.js) and to storage only through
 // `persistence` and `profiles`.
 import { randomUUID } from 'node:crypto';
-import { MODES, RANKED_MODES, teamSizeFor, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked } from '@firetech/shared/constants';
+import { MODES, RANKED_MODES, teamSizeFor, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked, learningLevel } from '@firetech/shared/constants';
 import { SERVER_EVENTS as S, INTERNAL_EVENTS as I, ERROR_CODES as ERR } from '@firetech/shared/events';
 import { Match } from '../game/Match.js';
 import { MatchRegistry } from '../game/MatchRegistry.js';
@@ -62,10 +62,11 @@ export class MatchService {
     onPresence = () => {},
     partyOf = () => null,
     inCup = () => false, // a player entered in a Friends Cup plays its duels, not the queue
+    inPlacement = () => false, // a placement test is running: finish or quit it first
     onMatchFinished = () => {}, // after the summary is applied (cups read the winner here)
     cheatFlags = null, // CheatFlagRepo: when set, suspicious answer patterns are saved for `npm run cheat-log`
   }) {
-    Object.assign(this, { clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig, writeRetryDelaysMs, sleep, onPresence, partyOf, cheatFlags, inCup, onMatchFinished });
+    Object.assign(this, { clock, rng, questionBank, profiles, persistence, out, log, matchmakingConfig, writeRetryDelaysMs, sleep, onPresence, partyOf, cheatFlags, inCup, inPlacement, onMatchFinished });
   }
 
   // ------------------------------------------------------------ lifecycle
@@ -130,11 +131,12 @@ export class MatchService {
     const profile = this.profiles.get(uid);
     // The level decides the questions, not a menu. In a party the newest player
     // sets the tier, so nobody meets questions beyond their own path.
-    const tier = tierForLevel(Math.min(...members.map((m) => m.level))).id;
+    const tier = tierForLevel(Math.min(...members.map((m) => learningLevel(m.level, m.placements, arena)))).id;
     if (!this.questionBank.supports(arena, tier)) return ERR.ARENA_UNAVAILABLE;
     if (language && !this.questionBank.languages(arena).includes(language)) return ERR.LANGUAGE_UNAVAILABLE;
     for (const m of members) {
       if (this.inCup(m.uid)) return m.uid === uid ? ERR.IN_CUP : ERR.PLAYER_BUSY;
+      if (this.inPlacement(m.uid)) return m.uid === uid ? ERR.IN_PLACEMENT : ERR.PLAYER_BUSY;
       if (this.matchIdFor(m.uid)) return m.uid === uid ? ERR.ALREADY_IN_MATCH : ERR.PLAYER_BUSY;
       if (this.#queued.has(m.uid)) return m.uid === uid ? ERR.ALREADY_QUEUED : ERR.PLAYER_BUSY;
     }
@@ -297,7 +299,7 @@ export class MatchService {
     const players = uids.map((u) => this.profiles.get(u));
     if (players.some((p) => !p || this.matchIdFor(p.uid))) return null;
     for (const p of players) if (this.#queued.has(p.uid)) this.leaveQueue(p.uid);
-    let tierIndex = LEARNING_TIERS.findIndex((t) => t.id === tierForLevel(Math.min(...players.map((p) => p.level))).id);
+    let tierIndex = LEARNING_TIERS.findIndex((t) => t.id === tierForLevel(Math.min(...players.map((p) => learningLevel(p.level, p.placements, arena)))).id);
     while (tierIndex > 0 && !this.questionBank.supports(arena, LEARNING_TIERS[tierIndex].id)) tierIndex--;
     const lang = language && this.questionBank.languages(arena).includes(language) ? language : null;
     const tickets = players.map((p) => ({ members: [{ uid: p.uid }], size: 1 }));
@@ -311,7 +313,10 @@ export class MatchService {
     const botUids = Array.from({ length: bots }, (_, i) => `bot-${i + 1}`);
     // One question per round for everyone, so it must be open at every human's level.
     const eligible = {};
-    for (const h of humans) eligible[h.uid] = (q) => topicUnlocked(arena, topicOf(q), h.level);
+    for (const h of humans) {
+      const level = learningLevel(h.level, h.placements, arena);
+      eligible[h.uid] = (q) => topicUnlocked(arena, topicOf(q), level);
+    }
     const plan = buildRoundPlan({
       // Players who chose different languages share no code: concept and language-free questions only.
       pool: mixedLanguages ? this.questionBank.pool(arena).filter((q) => q.language == null) : this.questionBank.pool(arena),

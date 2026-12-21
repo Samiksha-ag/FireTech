@@ -28,6 +28,11 @@ export const CLIENT_EVENTS = Object.freeze({
   PLAYER_UNBLOCK: 'player:unblock',
   RECENT_GET: 'recent:get', // the players you met in your last few matches
   NOTES_GET: 'notes:get', // a page of your saved Battle Notes, newest matches first
+  SKILLS_GET: 'skills:get', // your accuracy per topic, from recent matches
+  PLACEMENT_START: 'placement:start', // take an arena's placement test
+  PLACEMENT_ANSWER: 'placement:answer', // answer the current step (null: no answer)
+  PLACEMENT_NEXT: 'placement:next', // after a reveal: the next step
+  PLACEMENT_QUIT: 'placement:quit', // stop now; chapters already passed are kept
 });
 
 /** Events the server sends to clients. */
@@ -60,6 +65,10 @@ export const SERVER_EVENTS = Object.freeze({
   BLOCKED_UPDATE: 'blocked:update', // { blocked: [card] }: your block list, on connect and after every change
   NOTES: 'notes:page', // { matches: [{ matchId, arena, mode, endedAt, notes }], from, next }: next is the cursor for older ones, or null
   RECENT_PLAYERS: 'recent:players', // { players: [card + relation, lastPlayedAt, arena] }, newest first
+  SKILLS: 'skills:map', // { matches, arenas: [{ arena, topics: [{ topic, right, total }] }] }
+  PLACEMENT_STEP: 'placement:step', // { arena, step, steps, chapter, question, answerInMs, strikes, passedLevel }
+  PLACEMENT_REVEAL: 'placement:reveal', // { step, picked, correct, correctOptionId, explanation, strikes, passedLevel, done }
+  PLACEMENT_DONE: 'placement:done', // { arena, level, previous, chapter, retakeInMs }
   ERROR: 'error',
 });
 
@@ -107,6 +116,10 @@ export const ERROR_CODES = Object.freeze({
   NOT_IN_PARTY: 'NOT_IN_PARTY',
   IN_CUP: 'IN_CUP',
   NOT_IN_CUP: 'NOT_IN_CUP',
+  IN_PLACEMENT: 'IN_PLACEMENT',
+  NOT_IN_PLACEMENT: 'NOT_IN_PLACEMENT',
+  PLACEMENT_COOLDOWN: 'PLACEMENT_COOLDOWN',
+  NOTHING_TO_PLACE: 'NOTHING_TO_PLACE',
   CUP_HOST_ONLY: 'CUP_HOST_ONLY',
   CUP_FULL: 'CUP_FULL',
   CUP_STARTED: 'CUP_STARTED',
@@ -172,6 +185,10 @@ export const ERROR_MESSAGES = Object.freeze({
   NOT_IN_PARTY: 'You are not in a party.',
   IN_CUP: "You're in a Friends Cup: your matches start from the cup. Leave it to play normal matches.",
   NOT_IN_CUP: 'You are not in a cup.',
+  IN_PLACEMENT: 'Finish or quit your placement test first.',
+  NOT_IN_PLACEMENT: 'You are not taking a placement test.',
+  PLACEMENT_COOLDOWN: 'You took this placement test recently. You can retake it a week after the last one.',
+  NOTHING_TO_PLACE: 'Your level already opens every chapter a placement test can.',
   CUP_HOST_ONLY: 'Only the cup host can do that.',
   CUP_FULL: 'The cup is full (8 players).',
   CUP_STARTED: 'That cup has already started.',

@@ -22,6 +22,8 @@ const userSchema = new Schema(
     characterId: { type: String, default: DEFAULT_CHARACTER_ID },
     blocked: { type: [String], default: [] },
     suspendedUntil: { type: Date, default: null },
+    // arena → { level, at }. Mixed: a handful of small keys, written one path at a time.
+    placements: { type: Schema.Types.Mixed, default: () => ({}) },
   },
   { timestamps: true, versionKey: false },
 );

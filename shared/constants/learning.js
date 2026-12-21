@@ -154,6 +154,41 @@ export function topicUnlocked(arena, topic, level) {
   return topicUnlockLevel(arena, topic) <= level;
 }
 
+/**
+ * Placement test: a student who already knows the basics proves it instead of
+ * grinding. Each correct answer climbs one chapter of the arena's curriculum,
+ * with a question as hard as that chapter's tier plays; two misses end it. The
+ * highest chapter passed becomes that arena's placement. It never gives XP,
+ * coins or rank, and it opens chapters only up to MAX_LEVEL: beyond that, the
+ * only way up is playing.
+ */
+export const PLACEMENT = Object.freeze({
+  MAX_LEVEL: 40,
+  STRIKES: 2,
+  ANSWER_MS: 30_000,
+  /** Answers this late (network delay) still count. */
+  GRACE_MS: 1_500,
+  /** A test left on a reveal this long is closed (progress kept). */
+  IDLE_MS: 10 * 60_000,
+  RETAKE_MS: 7 * 24 * 3600_000,
+});
+
+/** The chapters a placement test climbs: everything above level 0, up to the cap. */
+export function placementLadder(arena) {
+  return (CURRICULUM[arena] ?? []).filter((c) => c.level > 0 && c.level <= PLACEMENT.MAX_LEVEL);
+}
+
+/**
+ * The level an arena's questions come from: the profile level, or the player's
+ * placement in that arena when it is higher. Ranked play, characters and the
+ * leaderboards keep using the real level.
+ * @param {number} level
+ * @param {Object<string, { level: number }> | undefined} placements
+ */
+export function learningLevel(level, placements, arena) {
+  return Math.max(level ?? 0, placements?.[arena]?.level ?? 0);
+}
+
 /** Chapters split into open ones and the next one to open, for the home screen. */
 export function learningPath(arena, level) {
   const chapters = CURRICULUM[arena] ?? [];

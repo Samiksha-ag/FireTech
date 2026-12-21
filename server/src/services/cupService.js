@@ -17,6 +17,7 @@ import {
   CUP_OPEN_MAX_MS,
   PRESENCE,
   tierForLevel,
+  learningLevel,
 } from '@firetech/shared/constants';
 import { buildKnockout } from '../tournaments/bracket.js';
 import { TournamentRunner, TOURNAMENT_STATUS } from '../tournaments/TournamentRunner.js';
@@ -66,7 +67,8 @@ export class CupService {
     if (current && current.status !== CUP_STATUS.COMPLETE) return ERR.IN_CUP;
     if (this.matches.matchIdFor(uid)) return ERR.ALREADY_IN_MATCH;
     if (this.matches.isQueued(uid)) return ERR.ALREADY_QUEUED;
-    const level = this.profiles.get(uid)?.level ?? 0;
+    const p = this.profiles.get(uid);
+    const level = learningLevel(p?.level ?? 0, p?.placements, arena);
     if (!this.questionBank.supports(arena, tierForLevel(level).id)) return ERR.ARENA_UNAVAILABLE;
     if (current) this.#close(current, uid); // a finished cup makes way for the new one
 

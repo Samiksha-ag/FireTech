@@ -57,6 +57,16 @@ export class ProfileStore {
     }
   }
 
+  /** A placement test result, written through like the character. Placements only ever rise. */
+  setPlacement(uid, arena, placement) {
+    const p = this.#profiles.get(uid);
+    if (!p) return;
+    p.placements = { ...p.placements, [arena]: { ...placement } };
+    if (this.#repo && !p.dev) {
+      this.#repo.setPlacement(uid, arena, placement).catch((err) => this.#log?.error('could not save placement', { uid, arena, err }));
+    }
+  }
+
   /**
    * Public cards for other players (friends lists, UID search): name, look, level
    * and rating only. Cached players answer from memory; the rest come from the
@@ -128,6 +138,7 @@ export class ProfileStore {
       rank: rankProgress(p.rating),
       matchesPlayed: p.matchesPlayed,
       wins: p.wins,
+      placements: structuredClone(p.placements ?? {}),
     };
   }
 

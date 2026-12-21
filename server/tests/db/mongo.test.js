@@ -38,6 +38,11 @@ describe('users', () => {
     await db.users.setCharacter('100000001', 'glitch');
     assert.equal((await db.users.findProfile('100000001')).characterId, 'glitch');
     assert.equal(await db.users.findProfile('999999999'), null);
+    assert.deepEqual((await db.users.findProfile('100000001')).placements, {}, 'no placements until a test is taken');
+    await db.users.setPlacement('100000001', 'dsa', { level: 25, at: 1000 });
+    await db.users.setPlacement('100000001', 'core-cs', { level: 8, at: 2000 });
+    await db.users.setPlacement('100000001', 'dsa', { level: 35, at: 3000 });
+    assert.deepEqual((await db.users.findProfile('100000001')).placements, { dsa: { level: 35, at: 3000 }, 'core-cs': { level: 8, at: 2000 } });
   });
 
   test('duplicates are reported by field: email, username (any case), uid', async () => {

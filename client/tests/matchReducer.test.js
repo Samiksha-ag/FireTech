@@ -265,6 +265,42 @@ describe('friends', () => {
   });
 });
 
+describe('placement test and skill map', () => {
+  const step = (n, extra = {}) => ({ arena: 'dsa', step: n, steps: 10, chapter: { title: 'Linked lists', level: 4 }, question: { prompt: 'q', options: [{ id: 'a', text: '1' }] }, answerInMs: 30_000, strikes: 0, passedLevel: null, ...extra });
+
+  test('start, step, pick once, reveal, done, close', () => {
+    let s = matchReducer(initialState(me), { type: 'local:placementStart', payload: { arena: 'dsa' } });
+    assert.deepEqual(s.placement, { arena: 'dsa', pending: true });
+    s = matchReducer(s, ev(S.PLACEMENT_STEP, step(0), 5_000));
+    assert.equal(s.placement.deadlineAt, 35_000, 'the deadline is local time');
+    assert.equal(s.placement.pending, undefined);
+    s = matchReducer(s, { type: 'local:placementPick', payload: { optionId: 'a' } });
+    s = matchReducer(s, { type: 'local:placementPick', payload: { optionId: 'b' } });
+    assert.equal(s.placement.picked, 'a', 'one answer per step');
+    s = matchReducer(s, ev(S.PLACEMENT_REVEAL, { step: 0, picked: 'a', correct: true, correctOptionId: 'a', strikes: 0, passedLevel: 4, done: false }));
+    assert.equal(s.placement.reveal.passedLevel, 4);
+    s = matchReducer(s, ev(S.PLACEMENT_STEP, step(1, { passedLevel: 4 })));
+    assert.deepEqual([s.placement.step, s.placement.picked, s.placement.reveal], [1, null, null]);
+    s = matchReducer(s, ev(S.PLACEMENT_DONE, { arena: 'dsa', level: 4, previous: 0, chapter: 'Linked lists', retakeInMs: 1 }));
+    assert.equal(s.placement.done.level, 4);
+    assert.equal(s.placement.step, 1, 'the last step stays for its reveal');
+    s = matchReducer(s, { type: 'local:placementClose' });
+    assert.equal(s.placement, null);
+  });
+
+  test('a refused start clears the test; a refused skill load keeps the old map', () => {
+    let s = matchReducer(initialState(me), { type: 'local:placementStart', payload: { arena: 'dsa' } });
+    s = matchReducer(s, { type: S.ERROR, payload: { code: 'PLACEMENT_COOLDOWN', message: 'later' } });
+    assert.equal(s.placement, null);
+    s = matchReducer(s, ev(S.SKILLS, { matches: 2, arenas: [{ arena: 'dsa', topics: [{ topic: 'loops', right: 1, total: 2 }] }] }));
+    s = matchReducer(s, { type: 'local:skills' });
+    assert.equal(s.skills.pending, true);
+    assert.equal(s.skills.arenas.length, 1, 'the old map stays up while reloading');
+    s = matchReducer(s, { type: S.ERROR, payload: { code: 'RATE_LIMITED', message: 'Slow down' } });
+    assert.deepEqual(s.skills, { matches: 2, arenas: [{ arena: 'dsa', topics: [{ topic: 'loops', right: 1, total: 2 }] }] });
+  });
+});
+
 describe('party', () => {
   const me = { uid: '100000001', username: 'me' };
   const view = { id: 'p1', leader: '100000002', members: [{ uid: '100000002', username: 'lead' }, { uid: '100000001', username: 'me' }], invited: [] };

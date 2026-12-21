@@ -50,6 +50,10 @@ export function initialState(me) {
     reported: [], // uids you reported this session, so the button shows "Reported"
     blocked: [], // blocked:update — cards of players you blocked
     recent: null, // { pending } while loading, then recent:players — { players: [card + lastPlayedAt, arena] }
+    // A placement test: { arena, pending } until the first step, then the step
+    // (deadlineAt local), the reveal of the answer, and finally `done`.
+    placement: null,
+    skills: null, // skills:map — { matches, arenas: [{ arena, topics }], pending }
   };
 }
 
@@ -157,6 +161,24 @@ export function matchReducer(state, action) {
     case 'local:notes':
       // The old pages stay up while loading; the answer decides whether they are replaced.
       return { ...state, savedNotes: { matches: state.savedNotes?.matches ?? [], next: state.savedNotes?.next ?? null, pending: true } };
+    case 'local:placementStart':
+      return { ...state, placement: { arena: payload.arena, pending: true } };
+    case S.PLACEMENT_STEP: {
+      const { answerInMs, ...step } = payload;
+      return { ...state, placement: { ...step, deadlineAt: receivedAt + answerInMs, picked: null, reveal: null, done: null } };
+    }
+    case 'local:placementPick':
+      return state.placement && !state.placement.picked ? { ...state, placement: { ...state.placement, picked: payload.optionId } } : state;
+    case S.PLACEMENT_REVEAL:
+      return state.placement ? { ...state, placement: { ...state.placement, reveal: payload } } : state;
+    case S.PLACEMENT_DONE:
+      return { ...state, placement: { ...(state.placement ?? {}), arena: payload.arena, done: payload } };
+    case 'local:placementClose':
+      return { ...state, placement: null };
+    case 'local:skills':
+      return { ...state, skills: { ...(state.skills ?? { matches: 0, arenas: [] }), pending: true } };
+    case S.SKILLS:
+      return { ...state, skills: payload };
     case S.NOTES: {
       // The first page replaces what we had (you may have played since); older pages append.
       const kept = payload.from ? (state.savedNotes?.matches ?? []) : [];
@@ -361,6 +383,8 @@ export function matchReducer(state, action) {
       let base = state.friendSearch?.pending ? { ...state, friendSearch: null } : state;
       if (base.recent?.pending) base = { ...base, recent: { players: base.recent.players } }; // the recent list too: keep what we had
       if (base.savedNotes?.pending) base = { ...base, savedNotes: { matches: base.savedNotes.matches, next: base.savedNotes.next } };
+      if (base.placement?.pending) base = { ...base, placement: null }; // the test was refused (cooldown, busy)
+      if (base.skills?.pending) base = { ...base, skills: { matches: base.skills.matches, arenas: base.skills.arenas } };
       if (LEAVE_MATCH_ERRORS.has(payload.code) && base.screen === 'match') {
         return { ...base, toast, screen: 'home', match: null, round: null, reveal: null };
       }

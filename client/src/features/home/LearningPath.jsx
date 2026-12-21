@@ -1,4 +1,4 @@
-import { LEARNING_TIERS, tierForLevel, nextTier, learningPath } from '@firetech/shared/constants';
+import { LEARNING_TIERS, PLACEMENT, tierForLevel, nextTier, learningPath } from '@firetech/shared/constants';
 
 const DIFF_STYLE = { easy: 'text-success', medium: 'text-warn', hard: 'text-danger' };
 const pretty = (topic) => topic.replace(/-/g, ' ');
@@ -6,9 +6,13 @@ const pretty = (topic) => topic.replace(/-/g, ' ');
 /**
  * Where the player is on the learning path: their tier (which sets how hard
  * the rounds get), and which chapters of this arena their level has opened.
- * Nothing to choose here. Levelling up is the only way forward.
+ * Nothing to choose here: levelling up opens chapters, and a placement test
+ * lets a student who already knows the basics skip ahead in this arena.
  */
-export default function LearningPath({ arena, level }) {
+export default function LearningPath({ arena, level, realLevel = level, placement = null, onPlacement = null, onOpenSkills = null }) {
+  const retakeAt = placement ? placement.at + PLACEMENT.RETAKE_MS : 0;
+  const waitDays = Math.ceil((retakeAt - Date.now()) / (24 * 3600_000));
+  const canPlace = level < PLACEMENT.MAX_LEVEL && waitDays <= 0;
   const tier = tierForLevel(level);
   const next = nextTier(level);
   const { open, next: nextChapter } = learningPath(arena, level);
@@ -26,6 +30,7 @@ export default function LearningPath({ arena, level }) {
           </div>
           <div className="shrink-0 text-right text-[11px] leading-snug text-muted">
             <div className="font-mono text-fg">LV {level}</div>
+            {level > realLevel && <div className="text-accent">placed</div>}
             {next ? (
               <div>
                 {next.name} at LV {next.minLevel}
@@ -59,6 +64,25 @@ export default function LearningPath({ arena, level }) {
             </div>
           ))}
         </dl>
+
+        {(onPlacement || onOpenSkills) && (
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+            {onPlacement && canPlace && (
+              <button type="button" onClick={onPlacement} className="clip-corner-sm border border-accent/60 px-2.5 py-1 font-bold uppercase tracking-wider text-accent hover:bg-accent/10">
+                🎯 Placement test
+              </button>
+            )}
+            {onPlacement && level < PLACEMENT.MAX_LEVEL && !canPlace && <span className="text-muted">Placement retake in {waitDays} day{waitDays === 1 ? '' : 's'}</span>}
+            {onOpenSkills && (
+              <button type="button" onClick={onOpenSkills} className="clip-corner-sm border border-line px-2.5 py-1 font-bold uppercase tracking-wider hover:bg-ink">
+                📈 Skill map
+              </button>
+            )}
+          </div>
+        )}
+        {onPlacement && canPlace && level < 8 && (
+          <p className="mt-1.5 text-[11px] text-muted">Already know the basics? The placement test climbs one chapter per right answer (two misses end it), up to LV {PLACEMENT.MAX_LEVEL}. No XP is at stake.</p>
+        )}
 
         {open.length > 0 && (
           <ul className="mt-3 space-y-1.5 text-sm" aria-label="Chapters">
