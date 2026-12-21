@@ -38,6 +38,16 @@ export function createEmitters(io) {
       io.to(userRoom(uid)).emit(type, payload);
     },
 
+    /** Public site-wide numbers (the online counter). Never anything about one player. */
+    toEveryone(type, payload) {
+      io.emit(type, payload);
+    },
+
+    /** One tab only (it just connected and needs what everyone else already has). */
+    toSocket(socket, type, payload) {
+      socket.emit(type, payload);
+    },
+
     /** A rejected client event: answered on the socket that sent it. */
     socketError(socket, code) {
       socket.emit(S.ERROR, { code, message: ERROR_MESSAGES[code] ?? ERROR_MESSAGES.INTERNAL });

@@ -104,6 +104,16 @@ export class MatchService {
     return this.#registry.size;
   }
 
+  /** Players searching right now (party members included). */
+  get searching() {
+    return this.#queued.size;
+  }
+
+  /** Humans in a live match right now. */
+  get inMatch() {
+    return this.#registry.players;
+  }
+
   // ------------------------------------------------------------- commands
   // Each returns an error code for the caller to send back, or null.
 

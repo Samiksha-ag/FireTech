@@ -395,3 +395,10 @@ describe('Friends Cup', () => {
     assert.equal(s.cup, null);
   });
 });
+
+describe('online counter', () => {
+  test('the latest numbers from the server replace the old ones', () => {
+    const s = run(initialState(me), ev(S.ONLINE, { online: 3, inMatch: 2, searching: 0 }), ev(S.ONLINE, { online: 4, inMatch: 2, searching: 1 }));
+    assert.deepEqual(s.online, { online: 4, inMatch: 2, searching: 1 });
+  });
+});

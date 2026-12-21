@@ -76,6 +76,7 @@ export const SERVER_EVENTS = Object.freeze({
   PRACTICE_STEP: 'practice:step', // { kind, arena, title, step, steps, question, right }
   PRACTICE_REVEAL: 'practice:reveal', // { step, picked, correct, correctOptionId, explanation, topic, right, done }
   PRACTICE_DONE: 'practice:done', // { kind, arena, title, right, total, missed: [topic] }
+  ONLINE: 'online', // { online, inMatch, searching }: real players only, never bots; on connect and when it changes
   ERROR: 'error',
 });
 

@@ -15,7 +15,8 @@
     "reports": "node scripts/reports.js",
     "delete-account": "node scripts/delete-account.js",
     "moderate": "node scripts/moderate.js",
-    "cheat-log": "node scripts/cheat-log.js"
+    "cheat-log": "node scripts/cheat-log.js",
+    "stats": "node scripts/stats.js"
   },
   "dependencies": {
     "@firetech/shared": "*",

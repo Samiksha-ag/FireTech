@@ -20,7 +20,8 @@
     "reports": "npm run reports --workspace server --",
     "delete-account": "npm run delete-account --workspace server --",
     "moderate": "npm run moderate --workspace server --",
-    "cheat-log": "npm run cheat-log --workspace server --"
+    "cheat-log": "npm run cheat-log --workspace server --",
+    "stats": "npm run stats --workspace server --"
   },
   "engines": {
     "node": ">=22.12"

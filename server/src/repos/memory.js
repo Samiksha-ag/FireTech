@@ -266,6 +266,25 @@ export class MemoryReportRepo {
 }
 
 /** Saved cheat signals (game/cheatSignals.js), one per match and player, so a retried write changes nothing. */
+/** Site statistics per UTC day (services/siteStats.js). */
+export class MemoryDailyStatsRepo {
+  #days = new Map();
+
+  /** @param {Map<string, Object<string, number>>} batch day → counter → amount */
+  async inc(batch) {
+    for (const [day, counts] of batch) {
+      const row = this.#days.get(day) ?? { day, views: 0, visitors: 0, players: 0, signups: 0, matches: 0 };
+      for (const [k, n] of Object.entries(counts)) row[k] = (row[k] ?? 0) + n;
+      this.#days.set(day, row);
+    }
+  }
+
+  /** The latest `days` days that have any counts, newest first. */
+  async recent(days) {
+    return [...this.#days.values()].sort((a, b) => b.day.localeCompare(a.day)).slice(0, days).map((r) => ({ ...r }));
+  }
+}
+
 export class MemoryCheatFlagRepo {
   #flags = new Map();
 

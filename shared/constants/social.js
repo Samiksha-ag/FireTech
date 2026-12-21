@@ -69,5 +69,8 @@ export const SKILLS_MIN_ANSWERS = 3;
  * list; the last FIXED_KEEP of those are remembered.
  */
 export const PRACTICE = Object.freeze({ SIZE: 10, FIXED_KEEP: 300, IDLE_MS: 30 * 60_000 });
+/** How often everyone is told how many players are online (only when it changed). */
+export const ONLINE_BROADCAST_MS = 15_000;
+
 /** Starting a session reads match history: a few, then one every few seconds. */
 export const PRACTICE_LIMIT = Object.freeze({ capacity: 4, refillPerSec: 1 / 5 });

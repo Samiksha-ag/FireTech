@@ -33,6 +33,7 @@ export async function connectMongo(uri, { log } = {}) {
     resetTokens: new MongoResetTokenRepo(models),
     moderation: new MongoModerationRepo(models),
     cheatFlags: new MongoCheatFlagRepo(models),
+    dailyStats: new MongoDailyStatsRepo(models),
     persistence: new MongoPersistence(conn, models),
     close: () => conn.close(),
   };
@@ -153,6 +154,22 @@ export class MongoReportRepo {
 
   async removeUser(uid) {
     await this.Report.deleteMany({ $or: [{ reporter: uid }, { target: uid }] });
+  }
+}
+
+export class MongoDailyStatsRepo {
+  constructor({ DailyStat }) {
+    this.DailyStat = DailyStat;
+  }
+
+  async inc(batch) {
+    if (!batch.size) return;
+    await this.DailyStat.bulkWrite([...batch].map(([day, counts]) => ({ updateOne: { filter: { _id: day }, update: { $inc: counts }, upsert: true } })), { ordered: false });
+  }
+
+  async recent(days) {
+    const rows = await this.DailyStat.find({}).sort({ _id: -1 }).limit(days).lean();
+    return rows.map(({ _id, __v, ...r }) => ({ day: _id, views: 0, visitors: 0, players: 0, signups: 0, matches: 0, ...r }));
   }
 }
 

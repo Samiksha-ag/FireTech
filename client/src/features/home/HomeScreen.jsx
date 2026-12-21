@@ -55,7 +55,24 @@ function ModeRules({ mode }) {
 // Four languages don't fit one row on a small phone ("JavaScript" gets cut), so they wrap to 2 × 2 there.
 const LANGUAGE_COLUMNS = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-2 sm:grid-cols-4' };
 
-export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null, onPractise = null }) {
+/** Real people only, straight from the server: never padded, bots never counted. */
+export function onlineText({ online, inMatch, searching }) {
+  const parts = [`${online} ${online === 1 ? 'player' : 'players'} online`];
+  if (inMatch) parts.push(`${inMatch} in a match`);
+  if (searching) parts.push(`${searching} searching`);
+  return parts.join(' · ');
+}
+
+function OnlineNow(counts) {
+  return (
+    <p className="mt-2 flex items-center gap-2 text-xs text-muted" aria-live="polite">
+      <span className="inline-block h-2 w-2 rounded-full bg-success shadow-[0_0_6px] shadow-success" aria-hidden="true" />
+      {onlineText(counts)}
+    </p>
+  );
+}
+
+export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null, onPractise = null, online = null }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
   const [chosenMode, setMode] = useState(lastQueue?.mode ?? MODES.SOLO);
   // A party is one team: it can't play a mode whose teams are smaller.
@@ -128,6 +145,8 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
           </button>
         </div>
       </header>
+
+      {online && <OnlineNow {...online} />}
 
       <div className="mt-4">
         <ProfileCard me={me} profile={profile} characterId={characterId} />

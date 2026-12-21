@@ -19,6 +19,8 @@ export const AUTH_RATE_LIMIT = Object.freeze({ capacity: 10, refillPerSec: 1 / 6
  * script can't fill the database with throwaway accounts.
  */
 export const REGISTER_RATE_LIMIT = Object.freeze({ capacity: 20, refillPerSec: 1 / 120 });
+/** Page-view beacons per IP: plenty for a lab full of students, useless for inflating the numbers. */
+export const HIT_RATE_LIMIT = Object.freeze({ capacity: 30, refillPerSec: 1 / 10 });
 const MAX_TRACKED_IPS = 10_000;
 
 const fail = (res, status, code, fields, message) =>
@@ -41,8 +43,9 @@ const NO_ACCOUNTS = Object.freeze({ busy: () => false, remove: async () => {} })
  * @param {string[]} a.corsOrigins
  * @param {{ secure: boolean, sameSite: 'lax' | 'strict' | 'none' }} a.cookie
  * @param {() => object} a.health
+ * @param {import('../services/siteStats.js').SiteStats | null} [a.stats] counts page views and sign-ups
  */
-export function createHttpApp({ auth, corsOrigins, cookie, clock, log, health, trustProxy = false, accounts = NO_ACCOUNTS }) {
+export function createHttpApp({ auth, corsOrigins, cookie, clock, log, health, trustProxy = false, accounts = NO_ACCOUNTS, stats = null }) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', trustProxy); // behind Caddy, req.ip must come from X-Forwarded-For
@@ -61,6 +64,23 @@ export function createHttpApp({ auth, corsOrigins, cookie, clock, log, health, t
   });
 
   app.get('/api/v1/health', (req, res) => res.json({ ok: true, ...health() }));
+
+  /**
+   * One page view, sent by the client as a beacon on load. No body, no cookie,
+   * nothing stored about the visitor (see SiteStats). Always 204, so a refused
+   * hit tells a script nothing.
+   */
+  const hitBuckets = new Map();
+  app.post('/api/v1/hit', (req, res) => {
+    const origin = req.headers.origin;
+    if (stats && (!origin || allowed.has(origin))) {
+      if (hitBuckets.size > MAX_TRACKED_IPS) hitBuckets.clear();
+      const now = clock.now();
+      if (!hitBuckets.has(req.ip)) hitBuckets.set(req.ip, createTokenBucket(HIT_RATE_LIMIT, now));
+      if (hitBuckets.get(req.ip).take(now)) stats.visit({ ip: req.ip, userAgent: req.headers['user-agent'] });
+    }
+    res.status(204).end();
+  });
 
   if (auth) {
     const buckets = new Map();
@@ -109,7 +129,11 @@ export function createHttpApp({ auth, corsOrigins, cookie, clock, log, health, t
       next();
     };
 
-    router.post('/register', registerLimit, handle(async (req, res) => res.status(201).json(setSession(res, await auth.register(req.body)))));
+    router.post('/register', registerLimit, handle(async (req, res) => {
+      const session = await auth.register(req.body);
+      stats?.signup();
+      res.status(201).json(setSession(res, session));
+    }));
     router.post('/login', handle(async (req, res) => res.json(setSession(res, await auth.login(req.body)))));
     router.post('/forgot', handle(async (req, res) => {
       await auth.requestPasswordReset(req.body);

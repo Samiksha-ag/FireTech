@@ -1,6 +1,6 @@
 import { test, describe, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { ANSWER_GRACE_MS, REVEAL_MS } from '@firetech/shared/constants';
+import { ANSWER_GRACE_MS, REVEAL_MS, MATCHMAKING } from '@firetech/shared/constants';
 import { CLIENT_EVENTS as C, SERVER_EVENTS as S, INTERNAL_EVENTS } from '@firetech/shared/events';
 import { startHarness } from './harness.js';
 
@@ -82,6 +82,10 @@ describe('a full match over real sockets', () => {
     assert.equal(benProfile.wins, 1);
     assert.ok(benProfile.xp > 0);
     assert.equal(h.app.service.liveMatches, 0);
+
+    await h.app.siteStats.flush();
+    const [today] = await h.app.siteStats.repo.recent(1);
+    assert.deepEqual([today.players, today.matches], [2, 1], 'daily stats: two players, one finished match');
   });
 });
 
@@ -216,3 +220,34 @@ describe('disconnection', () => {
     assert.ok(await b.inbox.none(S.PLAYER_CONNECTION), 'no disconnect shown while another tab is open');
   });
 });
+
+describe('online counter', () => {
+  test('real players and tabs: a player with two tabs is one; bots never count; sent only when it changes', async () => {
+    const ana = await h.player('100000501', 'ana');
+    assert.deepEqual(await ana.inbox.waitFor(S.ONLINE), { online: 1, inMatch: 0, searching: 0 });
+    const ben = await h.player('100000502', 'ben');
+    const benTab2 = await h.player('100000502', 'ben');
+    assert.deepEqual(await benTab2.inbox.waitFor(S.ONLINE), { online: 2, inMatch: 0, searching: 0 });
+    assert.equal(h.app.broadcastOnline(), true);
+    assert.deepEqual(await ana.inbox.waitFor(S.ONLINE), { online: 2, inMatch: 0, searching: 0 });
+    assert.equal(h.app.broadcastOnline(), false, 'nothing changed: nothing sent');
+
+    ben.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa' });
+    await ben.inbox.waitFor(S.QUEUE_STATUS);
+    h.app.broadcastOnline();
+    assert.deepEqual(await ana.inbox.waitFor(S.ONLINE), { online: 2, inMatch: 0, searching: 1 });
+    h.clock.advance(MATCHMAKING.HARD_START_MS);
+    h.app.service.tickQueues(); // alone: filled with bots
+    await ben.inbox.waitFor(S.MATCH_FOUND);
+    h.app.broadcastOnline();
+    assert.deepEqual(await ana.inbox.waitFor(S.ONLINE), { online: 2, inMatch: 1, searching: 0 });
+
+    benTab2.socket.disconnect();
+    await new Promise((r) => setTimeout(r, 50));
+    assert.equal(h.app.onlineNow().online, 2, 'ben still has a tab open');
+    ben.socket.disconnect();
+    await new Promise((r) => setTimeout(r, 50));
+    assert.equal(h.app.onlineNow().online, 1);
+  });
+});
+

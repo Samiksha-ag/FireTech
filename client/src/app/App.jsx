@@ -149,6 +149,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           me={state.me}
           profile={state.profile}
           arenas={state.arenas}
+          online={state.online}
           screen={screen}
           queue={state.queue}
           lastQueue={state.lastQueue}

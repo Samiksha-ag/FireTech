@@ -3,7 +3,7 @@
 import http from 'node:http';
 import { Server } from 'socket.io';
 import { createHttpApp } from './http/createHttpApp.js';
-import { ENGINE_TICK_MS, MATCHMAKING } from '@firetech/shared/constants';
+import { ENGINE_TICK_MS, MATCHMAKING, ONLINE_BROADCAST_MS } from '@firetech/shared/constants';
 import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
 import { createEmitters, userRoom } from './realtime/emitters.js';
 import { attachGateway } from './realtime/gateway.js';
@@ -15,7 +15,8 @@ import { NotesService } from './services/notesService.js';
 import { PlacementService } from './services/placementService.js';
 import { PracticeService } from './services/practiceService.js';
 import { LeaderboardService } from './services/leaderboardService.js';
-import { MemoryFriendRepo, MemoryReportRepo } from './repos/memory.js';
+import { MemoryFriendRepo, MemoryReportRepo, MemoryDailyStatsRepo } from './repos/memory.js';
+import { SiteStats, STATS_FLUSH_MS } from './services/siteStats.js';
 import { ReportService } from './services/reportService.js';
 import { BlockService } from './services/blockService.js';
 
@@ -35,6 +36,7 @@ export function createApp({
   reportRepo = new MemoryReportRepo(),
   cheatFlagRepo = null, // CheatFlagRepo: where flagged answer patterns go (always logged either way)
   moderationRepo = null, // ModerationRepo: when set, moderator actions are applied to live players
+  statsRepo = new MemoryDailyStatsRepo(), // daily counts: views, visitors, players, sign-ups, matches
   authenticate,
   auth = null, // AuthService: enables /api/v1/auth
   cookie = { secure: false, sameSite: 'lax' },
@@ -43,6 +45,33 @@ export function createApp({
   matchmakingConfig,
   writeRetryDelaysMs, // tests shorten the waits between failed database writes
 }) {
+  const siteStats = new SiteStats({ repo: statsRepo, clock, log });
+  /** Open tabs per connected player: a player with three tabs is one person online. */
+  const tabs = new Map();
+  const onlineNow = () => ({ online: tabs.size, inMatch: service.inMatch, searching: service.searching });
+  let lastOnline = '';
+  /** Tells everyone the new numbers, only when they changed. */
+  function broadcastOnline() {
+    const now = onlineNow();
+    const key = JSON.stringify(now);
+    if (key === lastOnline) return false;
+    lastOnline = key;
+    out.toEveryone(S.ONLINE, now);
+    return true;
+  }
+  const presence = {
+    connected(uid, socket) {
+      tabs.set(uid, (tabs.get(uid) ?? 0) + 1);
+      siteStats.player(uid);
+      out.toSocket(socket, S.ONLINE, onlineNow());
+    },
+    disconnected(uid) {
+      const n = (tabs.get(uid) ?? 1) - 1;
+      if (n > 0) tabs.set(uid, n);
+      else tabs.delete(uid);
+    },
+  };
+
   const httpApp = createHttpApp({
     auth,
     corsOrigins,
@@ -50,7 +79,8 @@ export function createApp({
     clock,
     log,
     trustProxy,
-    health: () => ({ liveMatches: service.liveMatches }),
+    health: () => ({ liveMatches: service.liveMatches, online: tabs.size }),
+    stats: siteStats,
     accounts: {
       busy: (uid) => Boolean(service.matchIdFor(uid)),
       remove: (uid) => removeAccount(uid),
@@ -81,7 +111,10 @@ export function createApp({
     inCup: (uid) => cups.inCup(uid),
     inPlacement: (uid) => placement.inPlacement(uid),
     inPractice: (uid) => practice.inPractice(uid),
-    onMatchFinished: (summary) => cups.matchFinished(summary),
+    onMatchFinished: (summary) => {
+      if (!summary.void) siteStats.match();
+      cups.matchFinished(summary);
+    },
     cheatFlags: cheatFlagRepo,
   });
   const parties = new PartyService({ out, clock, profiles, friends, matches: service, log });
@@ -103,7 +136,7 @@ export function createApp({
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock });
   const blocks = new BlockService({ profiles, friends, parties, out });
   const isSuspended = (uid) => profiles.isSuspended(uid, clock.now());
-  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, boards, reports, blocks, isSuspended, out, clock, log });
+  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, boards, reports, blocks, isSuspended, presence, out, clock, log });
 
   /**
    * Applies moderator actions written by scripts/moderate.js to players online
@@ -159,6 +192,8 @@ export function createApp({
       setInterval(guarded('placement tick', () => placement.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
       setInterval(guarded('practice tick', () => practice.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
     ];
+    timers.push(setInterval(guarded('online broadcast', broadcastOnline), ONLINE_BROADCAST_MS));
+    timers.push(setInterval(() => siteStats.flush().catch((err) => log.error('stats flush failed', { err })), STATS_FLUSH_MS));
     if (moderationRepo) {
       const poll = () => applyModeration().catch((err) => log.error('moderation poll failed', { err }));
       poll();
@@ -174,7 +209,8 @@ export function createApp({
   async function close() {
     await new Promise((resolve) => io.close(() => resolve()));
     await service.flush();
+    await siteStats.flush().catch((err) => log.error('stats flush failed', { err }));
   }
 
-  return { httpServer, io, service, friends, parties, cups, placement, practice, reports, blocks, applyModeration, startLoops, listen, close };
+  return { httpServer, io, service, friends, parties, cups, placement, practice, reports, blocks, siteStats, broadcastOnline, onlineNow, applyModeration, startLoops, listen, close };
 }

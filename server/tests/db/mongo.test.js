@@ -395,3 +395,16 @@ describe('account deletion', () => {
     assert.equal(await db.models.CheatFlag.countDocuments({ uid: gone }), 0);
   });
 });
+
+describe('daily site stats', () => {
+  test('counts add up per day with $inc; recent() is newest first with zeros filled in', async () => {
+    await db.dailyStats.inc(new Map([['2026-12-20', { views: 3, visitors: 2 }]]));
+    await db.dailyStats.inc(new Map([['2026-12-20', { views: 1 }], ['2026-12-21', { signups: 1, matches: 4 }]]));
+    await db.dailyStats.inc(new Map());
+    assert.deepEqual(await db.dailyStats.recent(7), [
+      { day: '2026-12-21', views: 0, visitors: 0, players: 0, signups: 1, matches: 4 },
+      { day: '2026-12-20', views: 4, visitors: 2, players: 0, signups: 0, matches: 0 },
+    ]);
+    assert.equal((await db.dailyStats.recent(1)).length, 1);
+  });
+});

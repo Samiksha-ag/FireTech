@@ -7,6 +7,7 @@ import BattleNotes from './BattleNotes.jsx';
 import { RelationButton } from '../friends/FriendsPanel.jsx';
 import ReportButton from '../../components/ReportButton.jsx';
 import { relationIn } from '../../realtime/matchReducer.js';
+import ShareResult from './ShareResult.jsx';
 
 export default function ResultScreen({ me, end, characterId, profile, profileAtStart, arena, notes = [], friends = null, friendActions = null, reported = [], matchId = null, playAgainLabel = null, onPlayAgain, onHome }) {
   const reduce = useReducedMotion();
@@ -131,6 +132,21 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
         </div>
       </div>
       {ratingDelta === 0 && <p className="mt-2 text-center text-xs text-muted">Casual and bot matches never change rating.</p>}
+
+      <ShareResult
+        accent={c.primary}
+        result={{
+          username: me.username,
+          placement: you.placement,
+          of: myTeam ? teams : placements.length,
+          team: Boolean(myTeam),
+          won,
+          arena,
+          right: notes.filter((n) => n.correct).length,
+          answered: notes.length,
+          level: levelNow,
+        }}
+      />
 
       <ol className="mt-4 space-y-1.5">
         {placements.map((p, i) => (

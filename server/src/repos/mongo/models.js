@@ -150,6 +150,19 @@ const moderationSchema = new Schema(
 );
 
 /** Models bound to one connection, so tests can run several databases side by side. */
+// One small document per UTC day: aggregate counts only, nothing about any person.
+const dailyStatSchema = new Schema(
+  {
+    _id: { type: String }, // YYYY-MM-DD
+    views: { type: Number, default: 0 },
+    visitors: { type: Number, default: 0 },
+    players: { type: Number, default: 0 },
+    signups: { type: Number, default: 0 },
+    matches: { type: Number, default: 0 },
+  },
+  { versionKey: false },
+);
+
 export function bindModels(conn) {
   return {
     User: conn.model('User', userSchema, 'users'),
@@ -161,5 +174,6 @@ export function bindModels(conn) {
     PasswordReset: conn.model('PasswordReset', passwordResetSchema, 'passwordResets'),
     ModerationAction: conn.model('ModerationAction', moderationSchema, 'moderationActions'),
     CheatFlag: conn.model('CheatFlag', cheatFlagSchema, 'cheatFlags'),
+    DailyStat: conn.model('DailyStat', dailyStatSchema, 'dailyStats'),
   };
 }

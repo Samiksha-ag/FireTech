@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { io as connectClient } from 'socket.io-client';
 import { SERVER_EVENTS as S } from '@firetech/shared/events';
 import { createApp } from '../../src/app.js';
+import { HIT_RATE_LIMIT } from '../../src/http/createHttpApp.js';
 import { FakeClock } from '../../src/lib/clock.js';
 import { silentLogger } from '../../src/lib/logger.js';
 import { mulberry32 } from '../../src/game/random.js';
@@ -61,7 +62,7 @@ async function start() {
     const s = connectClient(base, { auth: token === undefined ? {} : { token }, transports: ['websocket'], forceNew: true, reconnection: false });
     return s;
   }
-  return { app, clock, users, friendRepo, call, socket, getCookie: () => cookie, setCookie: (c) => (cookie = c) };
+  return { app, base, clock, users, friendRepo, call, socket, getCookie: () => cookie, setCookie: (c) => (cookie = c) };
 }
 
 const ana = { email: 'ana@example.com', username: 'ana_dev', password: 'correct horse' };
@@ -210,7 +211,7 @@ describe('REST auth + socket handshake', () => {
     assert.equal(pre.status, 204);
     assert.match(pre.headers.get('access-control-allow-headers'), /content-type/i);
     const health = await t.call('/api/v1/health', { method: 'GET' });
-    assert.deepEqual(health.body, { ok: true, liveMatches: 0 });
+    assert.deepEqual(health.body, { ok: true, liveMatches: 0, online: 0 });
     const missing = await t.call('/api/v1/nope', { method: 'GET' });
     assert.equal(missing.status, 404);
     assert.equal(missing.body.error.code, 'NOT_FOUND');
@@ -307,3 +308,21 @@ describe('account settings', () => {
     for (const s of [tab, benTab, again]) s.disconnect();
   });
 });
+
+describe('page-view beacon', () => {
+  test('/hit counts a view from our site; other sites and floods are ignored quietly; sign-ups count', async () => {
+    const t = await start();
+    const hit = (headers) => fetch(t.base + '/api/v1/hit', { method: 'POST', headers: { 'user-agent': 'Mozilla/5.0 Chrome/140', ...headers } });
+    assert.equal((await hit({ origin: ORIGIN })).status, 204);
+    assert.equal((await hit({ origin: 'https://evil.example' })).status, 204, 'refused, but it looks the same');
+    assert.equal((await hit({ origin: ORIGIN, 'user-agent': 'Googlebot/2.1' })).status, 204);
+    for (let i = 0; i < 40; i++) await hit({ origin: ORIGIN }); // over the per-IP budget
+    await t.call('/api/v1/auth/register', { body: ana });
+    await t.app.siteStats.flush();
+    const [today] = await t.app.siteStats.repo.recent(1);
+    assert.equal(today.visitors, 1);
+    assert.equal(today.views, HIT_RATE_LIMIT.capacity - 1, 'capped by the per-IP budget (the crawler used one token, the other site none)');
+    assert.equal(today.signups, 1);
+  });
+});
+

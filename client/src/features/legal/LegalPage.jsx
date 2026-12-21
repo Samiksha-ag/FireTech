@@ -56,10 +56,17 @@ function Privacy() {
       </Section>
       <Section title="What we don't do">
         <ul className="list-disc space-y-1 pl-5">
-          <li>No ads, no analytics or tracking scripts, no selling or sharing of your data.</li>
+          <li>No ads, no third-party analytics or tracking scripts, no selling or sharing of your data.</li>
+          <li>
+            We count visits only as daily totals: page views, unique visitors, players online, sign-ups and matches played. A visitor is
+            told apart for one day by a hash of their IP address and browser with a random key that is never saved and changes every day,
+            so it can&apos;t be traced back to you or linked across days. Only the totals are stored. Browsers set to &quot;Do Not
+            Track&quot; or Global Privacy Control are not counted at all.
+          </li>
           <li>Fonts and sounds are part of the app, so no third-party service sees your visit.</li>
           <li>
-            Your IP address is used only in memory to slow down abuse (too many sign-ups or wrong passwords). It is not saved to the database.
+            Your IP address is used only in memory, to slow down abuse (too many sign-ups or wrong passwords) and for the daily visitor count
+            above. It is not saved to the database.
           </li>
         </ul>
       </Section>

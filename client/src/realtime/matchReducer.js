@@ -57,6 +57,7 @@ export function initialState(me) {
     // A practice session: { request, pending } until the first step, then the
     // step, its reveal, and `done`. `request` is what was asked, for "Again".
     practice: null,
+    online: null, // online — { online, inMatch, searching }: real players right now, bots never counted
   };
 }
 
@@ -116,6 +117,8 @@ export function matchReducer(state, action) {
       return { ...state, profile: payload };
     case S.ARENAS_STATUS:
       return { ...state, arenas: payload.arenas };
+    case S.ONLINE:
+      return { ...state, online: payload };
 
     // ------------------------------------------------------------ friends
     case S.FRIENDS_UPDATE: {

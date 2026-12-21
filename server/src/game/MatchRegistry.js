@@ -9,6 +9,11 @@ export class MatchRegistry {
     return this.#matches.size;
   }
 
+  /** Humans still playing in a live match (bots are never counted). */
+  get players() {
+    return this.#matchByPlayer.size;
+  }
+
   add(match) {
     if (this.#matches.has(match.id)) throw new Error(`Match ${match.id} is already registered`);
     for (const p of match.players.values()) {
