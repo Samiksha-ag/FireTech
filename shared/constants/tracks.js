@@ -46,7 +46,7 @@ export const TRACKS = Object.freeze([
   {
     id: 'web-dev',
     name: 'Become a web developer',
-    goal: 'From HTML and JavaScript to Node, databases, auth and shipping an app people can use.',
+    goal: 'From HTML and JavaScript to Node, databases, auth, web security and shipping an app people can use.',
     steps: [
       ...steps('development', 0, 1, 2, 5),
       ...steps('core-cs', 8),
@@ -55,6 +55,7 @@ export const TRACKS = Object.freeze([
       ...steps('development', 28, 34),
       ...steps('core-cs', 12),
       ...steps('system-design', 0, 5, 8),
+      ...steps('cybersecurity', 0, 8, 16, 20),
       ...steps('development', 40, 50, 60, 70, 80),
     ],
   },

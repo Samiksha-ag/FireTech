@@ -1,0 +1,281 @@
+# Cybersecurity arena, set 3: more easy questions for the early chapters,
+# so new players have plenty to learn from before the harder material.
+
+@topic security-basics
+@difficulty easy
+
+? What is the safest place to download apps from?
+= The official app store or the developer's own website
+- A link in a random forum post
+- A file sent by a stranger on chat
+- Any site offering the paid version for free
+: "Free" paid apps from unofficial sites are a common way to spread malware.
+
+? An app asks for access to your contacts, camera and location just to show a calculator. What should you do?
+= Deny the permissions it doesn't need, or choose a different app
+- Allow everything so it works
+- Restart the phone
+- Share the app with friends
+: Apps that ask for far more than they need may be collecting your data. Grant only what makes sense.
+
+? What is spyware?
+= Malware that secretly watches what you do and sends it to someone else
+- Software used by spies to make phone calls
+- A program that speeds up the browser
+- A tool that blocks ads
+: Spyware can record keys typed, screens and locations. Install apps only from trusted sources.
+
+? Why log out of accounts on a shared or public computer?
+= The next person could otherwise use your still-open sessions
+- Logging out deletes your account
+- Public computers can't save anything
+- It makes the computer faster
+: Also avoid "remember me" and saving passwords in the browser on machines you don't own.
+
+? What is a "zero-day" vulnerability?
+= A flaw that attackers know about before the vendor has a fix
+- A bug fixed on the first day
+- A weakness that lasts zero days
+- A virus that runs at midnight
+: Until a patch exists, other layers (least privilege, monitoring, backups) have to limit the damage.
+
+? Why should you be careful with QR codes stuck on posters or parking meters?
+= A sticker can cover the real code and send you to a fake payment or login page
+- QR codes can break your camera
+- QR codes always contain viruses
+- Scanning drains the battery
+: Check the address the code opens before entering details or paying.
+
+@topic passwords
+@difficulty easy
+
+? Which of these is the strongest password?
+= correct-horse-battery-staple-river (a long passphrase of random words)
+- Pa$$w0rd!
+- Asha2005
+- qwerty123
+: Each random word adds a lot of guessing work. Short passwords with symbols are in attacker word lists.
+
+? A site you use reports a data breach. What should you do?
+= Change that password, and any other account where you used the same one
+- Nothing, if you don't use the site often
+- Delete your email account
+- Post your new password online
+: Leaked passwords are tried on other sites within hours. Check sites like haveibeenpwned.com too.
+
+? Why is writing your password in your phone's notes app a bad idea?
+= Notes are often unencrypted, synced and easy to read for anyone who gets the phone or account
+- Notes apps can't store text
+- It makes the password stronger
+- Phones delete notes daily
+: A password manager stores the same information encrypted behind your master password.
+
+? Why is your email account's password especially important?
+= Password resets for most other accounts go to your email
+- Email accounts have the most storage
+- Email passwords never change
+- Emails are always public anyway
+: Whoever controls your email can reset almost everything else. Give it a unique password and 2FA.
+
+? What are backup codes for 2FA used for?
+= Signing in if you lose the phone or key that gives your second factor
+- Making the password shorter
+- Sharing your account with friends
+- Turning 2FA off for everyone
+: Store them somewhere safe, offline or in your password manager, not on the same phone.
+
+@topic phishing
+@difficulty easy
+
+? An email says you won a prize in a contest you never entered. What is it most likely?
+= A scam trying to get your details or money
+- A real prize you should claim fast
+- A message from your bank
+- A software update
+: Unexpected prizes, refunds and lotteries are classic bait. Real organisations don't ask for fees to release prizes.
+
+? A call claims to be from your bank and asks for the OTP just sent to you. What should you do?
+= Refuse and hang up; banks never ask for OTPs
+- Read out the OTP quickly
+- Give half of the OTP
+- Ask them to call back tomorrow and then give it
+: The OTP authorises a transaction or login. Call the number on your card if you are unsure.
+
+? You receive an unexpected attachment named invoice.pdf.exe. What does the name suggest?
+= It is a program pretending to be a document; don't open it
+- It is a safe PDF
+- It is an image
+- It is a password manager
+: Double extensions hide the real file type. Programs disguised as documents are a common malware trick.
+
+? Why do scammers often ask for payment in gift cards or crypto?
+= Those payments are hard to trace and nearly impossible to reverse
+- They are cheaper for the victim
+- Banks require it
+- They are more secure for the victim
+: No real government office, company or college asks for fees in gift cards.
+
+? A message from a "college admin" asks you to log in through a link to keep your account. What is safest?
+= Open the college portal yourself from a bookmark or the known address, not the link
+- Click the link and log in quickly
+- Reply with your password
+- Forward it to all classmates
+: Going to the site yourself removes the risk of a fake page, whatever the message says.
+
+? What is "vishing"?
+= Phishing by voice call, such as fake bank or tech-support calls
+- Phishing using videos only
+- A strong encryption method
+- A type of firewall
+: Vishing pressures you live on the phone. Hang up and call back on a number you find yourself.
+
+@topic network-security
+@difficulty easy
+
+? Why change the default password on a home Wi-Fi router?
+= Default passwords are often printed online or easy to guess, letting others take control of the router
+- Routers stop working after a month otherwise
+- It makes the internet faster
+- Default passwords expire automatically
+: Also keep the router's firmware updated and use WPA2 or WPA3 encryption.
+
+? What does "http://" (without the s) mean for a login page?
+= The password would travel unencrypted, so anyone on the network path could read it
+- The page is faster and equally safe
+- The page is a government site
+- The password is hashed automatically
+: Never type passwords on plain HTTP pages. Modern browsers warn about this.
+
+? What is a "hotspot" called "Free_Airport_WiFi" set up by an attacker an example of?
+= An evil twin: a fake network that imitates a real one to watch or alter traffic
+- A firewall
+- A VPN
+- A secure network
+: Confirm the official network name with staff, and prefer your mobile data for anything sensitive.
+
+? What does WPA3 (or WPA2) protect on a Wi-Fi network?
+= The radio traffic between devices and the router, through encryption
+- Every website you visit, end to end
+- Your phone from all malware
+- The router from power cuts
+: Wi-Fi encryption stops nearby people from reading the traffic in the air; HTTPS protects it the rest of the way.
+
+? Why turn off Bluetooth and file sharing when you don't need them in public?
+= Every open service is another way in for nearby attackers
+- They use all the phone's storage
+- They make calls fail
+- It is required by law
+: Turning off what you don't use shrinks your attack surface.
+
+@topic authentication
+@difficulty easy
+
+? What is a one-time password (OTP)?
+= A code that works only once, or only for a short time, to prove it is really you
+- A password you choose only once in your life
+- A password shared with your friends
+- The first password you ever made
+: Because it changes, a stolen old OTP is useless. That is why sharing a current one is dangerous.
+
+? Which login method is generally strongest?
+= A passkey or a password plus a hardware security key
+- A 4-digit PIN alone
+- Your date of birth
+- A password written on the screen
+: Phishing-resistant methods check the real website themselves, which typed codes can't do.
+
+? Why do apps send you an alert when someone signs in from a new device?
+= So you can spot and stop a login that wasn't you
+- To advertise new phones
+- To slow down your login
+- Because the law requires daily emails
+: If you didn't sign in, change your password and sign out other sessions at once.
+
+? What does "Sign in with Google" (single sign-on) mean for your password?
+= The other site never sees your Google password; Google confirms who you are
+- The site receives your Google password
+- You no longer need any password anywhere
+- Your Google account becomes public
+: Single sign-on reduces the number of passwords, but your main account must then be well protected.
+
+@topic access-control
+@difficulty easy
+
+? Why shouldn't everyone in a small team use the same admin login?
+= You can't tell who did what, and you can't remove one person's access without changing it for all
+- Shared logins are faster
+- Admin accounts can only be used once
+- It saves money on servers
+: Personal accounts with only the access each person needs make actions traceable and access easy to revoke.
+
+? A shared Google Doc is set to "anyone with the link can edit". What is the risk?
+= Anyone who gets the link, even by forwarding, can read and change it
+- The document becomes read-only
+- Only the owner can see it
+- It deletes itself after a day
+: Share with specific people where possible, and use view-only access when editing isn't needed.
+
+? What is an "admin" account, and why use it sparingly?
+= An account with full control; using it for everyday work makes any mistake or malware far more damaging
+- An account for adding friends
+- A guest account with few rights
+- An account that can't change settings
+: Do daily work with a normal account, and switch to admin only for tasks that need it.
+
+@topic injection
+@difficulty easy
+
+? Why should a website treat everything users type as untrusted?
+= Input can contain text crafted to change how the site's code or queries behave
+- Users always type wrong answers
+- Typed text is too long to store
+- Browsers change everything users type
+: Validating and safely handling input stops injection attacks, the bugs where data turns into commands.
+
+? Which is the safe way to put a user's search term into a database query?
+= Pass it as a query parameter, separate from the SQL text
+- Glue it into the SQL string with +
+- Put it in the table's name
+- Remove all vowels from it first
+: Parameters keep data as data. String-building queries is how SQL injection happens.
+
+@topic xss
+@difficulty easy
+
+? A comment that contains <script> shows up and runs on everyone's screen. What kind of bug is this?
+= Cross-site scripting (XSS)
+- A slow database
+- A broken password reset
+- A network outage
+: The site displayed user text as code. Encoding output, which modern frameworks do by default, fixes it.
+
+? Why do modern frameworks like React make XSS rarer?
+= They escape text before putting it in the page, so it shows as text instead of running
+- They block all JavaScript
+- They encrypt the whole page
+- They remove comments from websites
+: Escaping is automatic for normal rendering. Raw-HTML features are where developers must be careful.
+
+@topic secrets
+@difficulty easy
+
+? What is an API key?
+= A secret string that identifies and authorises a program using a service
+- A key on the keyboard for apps
+- A password for your phone's lock screen
+- A type of encryption algorithm
+: Treat API keys like passwords: keep them private, out of code, and rotate them if exposed.
+
+? Why is a screenshot of your code that shows a password risky to share?
+= The secret is now readable by everyone who sees the image, and images spread
+- Screenshots make code slower
+- Images can't contain text
+- It only matters for long passwords
+: Blur or remove secrets before sharing, and rotate any that were exposed.
+
+? A friend asks for your cloud account password to "quickly fix your project". What is the safer option?
+= Give them their own limited access instead of sharing your password
+- Send the password on chat
+- Post it in the group
+- Write it on their hand
+: Separate access can be limited and removed later; a shared password gives everything, forever.

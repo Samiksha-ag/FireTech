@@ -1,0 +1,566 @@
+# Cybersecurity arena, set 2: building apps that resist attack, and running
+# security for real. Chapters: injection (16), cross-site attacks (20),
+# cryptography (25), sessions (30), secrets (35), headers and CORS (40),
+# threat modelling (50), supply chain and cloud (60), incident response (70),
+# privacy (80).
+
+@topic injection
+@difficulty medium
+
+? What is SQL injection?
+= User input changing the meaning of a database query because it was pasted into the query text
+- A database running out of memory
+- Too many queries at once
+- A query that returns no rows
+: When input becomes part of the SQL itself, a crafted value can read or change data it never should.
+
+? What is the main defence against SQL injection?
+= Parameterised queries (prepared statements) that send data separately from the SQL
+- Removing quote marks from input by hand
+- Hiding the database's name
+- Using a longer password for the database
+: With parameters, input is always treated as a value, never as SQL, whatever characters it contains.
+
+? Why is "escaping quotes" a weak fix for injection?
+= It is easy to miss a case or context, while parameterised queries remove the problem entirely
+- Quotes can't be escaped
+- It makes queries too fast
+- Databases ignore escapes
+: Hand-rolled filtering has a long history of bypasses. Let the database driver keep data and code apart.
+
+? An app runs a shell command built from a file name the user typed. What is the risk?
+= Command injection: special characters in the name can run extra commands on the server
+- The file becomes larger
+- The command runs more slowly
+- Nothing, file names are always safe
+: Avoid the shell; call programs with an argument list, and validate names against a strict allow list.
+
+? What does "never trust user input" mean in practice?
+= Validate type, length and format on the server, and keep input as data wherever it goes
+- Ignore everything users type
+- Store input only in cookies
+- Only accept numbers
+: Input reaches queries, HTML, file paths and logs. Each destination needs the right handling.
+
+? Why can an ORM still be vulnerable to injection?
+= Raw query features or string-built filters can still mix input into query text
+- ORMs never send queries
+- ORMs encrypt everything
+- ORMs only work offline
+: ORMs parameterise their normal methods. Danger returns when code builds raw SQL or query objects from user input.
+
+@difficulty hard
+
+? A NoSQL login accepts {"password": {"$ne": ""}} and lets anyone in. What went wrong?
+= The query used the input object directly, so an operator replaced the expected string (operator injection)
+- The password was too short
+- NoSQL databases have no passwords
+- The server's clock was wrong
+: Check that inputs are the type you expect (a string, not an object) before they reach the query.
+
+? What is path traversal?
+= Using sequences like ../ in a file name to reach files outside the intended folder
+- Moving a website to a new path
+- A slow file download
+- Renaming files in bulk
+: Resolve the final path and check it is inside the allowed folder, or map IDs to files instead of using names.
+
+? What is server-side request forgery (SSRF)?
+= Tricking a server into fetching a URL the attacker chose, often an internal address
+- A forged email from a server
+- A fake website that looks real
+- A server that sends too many requests
+: Features like "fetch this image URL" can reach internal services or cloud metadata. Allow-list destinations.
+
+@topic xss
+@difficulty medium
+
+? What is cross-site scripting (XSS)?
+= Getting a site to show attacker-supplied script to other users, so it runs in their browsers
+- Two websites sharing a server
+- A script that crashes the server
+- Copying another site's design
+: Injected script runs with the victim's session on that site: it can read the page and act as them.
+
+? What is the main defence against XSS?
+= Encode output for its context (HTML, attributes, URLs), which modern frameworks do by default
+- Ban all JavaScript on the internet
+- Use longer passwords
+- Store data only in cookies
+: React and similar frameworks escape text automatically. Danger comes from bypasses like dangerouslySetInnerHTML.
+
+? A comment box allows <b>bold</b>. How should the app allow some HTML safely?
+= Run the input through a well-tested HTML sanitiser with an allow list of tags
+- Trust users to be nice
+- Remove only <script> tags with a regex
+- Allow every tag but ask users to be careful
+: Script can hide in attributes like onerror or in links. Use a proven sanitiser, not a home-made filter.
+
+? Why does an XSS bug matter even when the site has no passwords stored in the page?
+= The script acts as the logged-in user: it can change settings, post, or send their data away
+- It only changes colours
+- XSS can't run in modern browsers
+- It only affects the attacker
+: Anything the user can do on that site, injected script can do for them.
+
+@difficulty hard
+
+? What does a Content Security Policy (CSP) do against XSS?
+= Tells the browser which script sources are allowed, so injected inline scripts don't run
+- Encrypts the page
+- Blocks all images
+- Speeds up script loading
+: A strict CSP is a strong second layer: even if output encoding fails somewhere, the injected script is refused.
+
+? Why are httpOnly cookies useful against XSS?
+= Page scripts can't read them, so injected script can't steal the session cookie
+- They make cookies larger
+- They expire faster
+- They only work on HTTP, not HTTPS
+: XSS can still act within the page, but it can't take the session token away for later use.
+
+@topic csrf
+@difficulty medium
+
+? What is cross-site request forgery (CSRF)?
+= A malicious site making the victim's browser send a request to another site where they are logged in
+- A fake website copying a real one
+- Two users editing the same form
+- A request sent twice by mistake
+: The browser attaches the victim's cookies automatically, so the target site thinks the victim made the request.
+
+? Which cookie setting is a strong default defence against CSRF?
+= SameSite=Lax or Strict, so cookies aren't sent on most cross-site requests
+- Expires=never
+- Domain=*
+- Secure=false
+: SameSite stops the browser attaching the session cookie when another site triggers the request.
+
+? Why should state-changing actions never use GET requests?
+= GET can be triggered by images and links, and is cached and logged; changes belong in POST, PUT or DELETE
+- GET is slower than POST
+- GET can't carry any data
+- Servers can't receive GET requests
+: A "delete" link that uses GET can be fired by an <img> tag on any page.
+
+@difficulty hard
+
+? What does a CSRF token do?
+= Adds a secret value to forms that another site can't know, so forged requests are rejected
+- Encrypts the whole page
+- Logs the user out after each request
+- Replaces the password
+: The server checks that each state-changing request carries the right token for that session.
+
+? An API uses only an Authorization: Bearer header (no cookies). Why is classic CSRF less of a concern?
+= Browsers don't attach that header automatically to cross-site requests
+- Bearer tokens are encrypted twice
+- APIs can't be called from browsers
+- Headers are always secret
+: CSRF abuses automatic credentials like cookies. Tokens the page must add itself aren't sent by a forged request.
+
+@topic cryptography
+@difficulty medium
+
+? What is the difference between encryption and hashing?
+= Encryption can be reversed with the key; hashing is one-way
+- Hashing can be reversed; encryption can't
+- They are the same thing
+- Encryption only works on numbers
+: Encrypt data you need to read back later; hash things you only need to compare, such as passwords.
+
+? In public-key cryptography, what can anyone do with your public key?
+= Encrypt messages only you can read, and check signatures you made
+- Read all your encrypted messages
+- Sign messages as you
+- Reset your password
+: The private key decrypts and signs. It must stay secret; the public key can be shared with anyone.
+
+? What does a digital signature prove?
+= The data came from the holder of the private key and wasn't changed afterwards
+- The data is secret
+- The data is small
+- The sender is a good person
+: Signatures give integrity and authenticity. Encryption is what gives secrecy.
+
+? Why should you never invent your own encryption algorithm?
+= Cryptography is extremely easy to get subtly wrong; well-reviewed standards have survived years of attack
+- It is illegal everywhere
+- Computers only run old algorithms
+- New algorithms are always too slow
+: Use standard algorithms through well-known libraries (for example AES-GCM via libsodium or the platform's crypto).
+
+? What does TLS use certificates for?
+= To prove that the server really owns the domain name you connected to
+- To make pages load faster
+- To store cookies
+- To compress images
+: A certificate authority vouches that a public key belongs to a domain. Without that check, encryption could be with an impostor.
+
+@difficulty hard
+
+? Why is MD5 or SHA-1 no longer acceptable for signatures and certificates?
+= Practical collision attacks exist: different inputs with the same hash can be crafted
+- They are too slow
+- They produce hashes that are too long
+- They only work on text
+: Use SHA-256 or stronger for integrity, and dedicated slow hashes for passwords.
+
+? What is a nonce in encryption, and why must it not repeat with the same key?
+= A number used once; reusing it with the same key can leak the plaintext or allow forgery
+- A secret password; repeating it is fine
+- A file name; repeating it overwrites files
+- A user ID; it must repeat for every message
+: Modes like AES-GCM break badly on nonce reuse. Libraries generate fresh random nonces for you.
+
+? Why is "encryption at rest" not enough on its own?
+= It protects stolen disks, but the running app (and anyone who breaks into it) still sees the data decrypted
+- Encrypted disks can't be read at all
+- It slows the database to a stop
+- It deletes data after a day
+: Access control, least privilege and monitoring still matter. Encryption protects against specific threats only.
+
+? What is "forward secrecy" in TLS?
+= Each session uses temporary keys, so a later stolen server key can't decrypt recorded old traffic
+- Messages are sent before they are typed
+- Keys never change
+- Encryption happens only on the client
+: With ephemeral key exchange, yesterday's sessions stay private even if today's long-term key leaks.
+
+@topic sessions
+@difficulty medium
+
+? Why must session IDs be long and random?
+= So nobody can guess another user's session and take it over
+- So they look nicer in URLs
+- To make cookies smaller
+- Because short IDs are slower
+: A guessable session ID is as good as a known password. Use the framework's secure random generator.
+
+? Why should a new session ID be issued after login?
+= So a session ID an attacker set or saw before login can't become a logged-in session (session fixation)
+- To make the cookie shorter
+- Because the old one expired
+- To log out other users
+: Rotate the session on every privilege change: login, logout and switching to admin.
+
+? What does the Secure flag on a cookie do?
+= The browser sends it only over HTTPS, never over plain HTTP
+- Encrypts the cookie's value
+- Makes the cookie last forever
+- Hides the cookie from the server
+: Without it, one plain HTTP request on a hostile network can expose the session cookie.
+
+@difficulty hard
+
+? What is a JWT's main drawback as a login session?
+= It is valid until it expires, so revoking it early needs extra machinery
+- It can't hold any data
+- Browsers can't store it
+- It must be sent by email
+: Keep access tokens short-lived and pair them with refresh tokens that can be revoked on the server.
+
+? Why must a server verify a JWT's signature and allowed algorithm before trusting it?
+= Anyone can write a token; only a valid signature with the expected algorithm proves the server issued it
+- JWTs are always encrypted
+- The signature only sets the expiry
+- Clients can't change tokens
+: Libraries that accept "alg: none" or any algorithm the token claims have caused real breaches.
+
+? Why rotate refresh tokens and detect reuse?
+= If a stolen refresh token is used after the real client already used it, the reuse reveals the theft
+- Refresh tokens are too long
+- It makes login faster
+- Tokens can only be used once by design anyway
+: On reuse, revoke the whole token family, forcing the real user (and the thief) to sign in again.
+
+@topic secrets
+@difficulty medium
+
+? Where should an app's database password and API keys be kept?
+= In environment variables or a secrets manager, never in the source code repository
+- In the code, so it is always available
+- In the README for the team
+- In the client app, so it can connect directly
+: Anything committed to Git stays in its history and spreads with every clone and fork.
+
+? You accidentally pushed an API key to a public GitHub repository. What must you do first?
+= Revoke (rotate) the key immediately, then remove it from the code and history
+- Delete the commit and hope nobody saw it
+- Make the repository private and keep the key
+- Rename the file
+: Bots scan public repositories within minutes. Once exposed, a key must be treated as stolen.
+
+? Why should a .env file be listed in .gitignore?
+= It holds secrets that must never be committed
+- Git can't read .env files
+- It makes the repository smaller
+- .env files are always empty
+: Commit a .env.example with placeholder values instead, so others know which variables to set.
+
+? Why shouldn't secret keys be shipped inside a mobile app or frontend code?
+= Anyone can unpack the app or read the page source and extract them
+- Apps can't store text
+- It makes the app slower
+- Frontends never need data
+: Keep secrets on the server. The client gets short-lived, limited tokens instead.
+
+@difficulty hard
+
+? Why give each service its own credentials instead of one shared admin key?
+= A leak affects only that service's limited access, and each key can be rotated independently
+- Shared keys are faster
+- Services can't share text
+- It uses less memory
+: Narrow, separate credentials limit blast radius and make audit logs say which service acted.
+
+? What does secret scanning in CI or Git hosting do?
+= Detects keys and passwords in commits so they can be blocked or rotated quickly
+- Encrypts all secrets in the repo
+- Deletes the repository
+- Makes commits faster
+: Push protection that blocks a commit containing a key is far cheaper than a leaked key.
+
+@topic web-headers
+@difficulty medium
+
+? What does CORS control?
+= Which other websites' scripts may read responses from your API in a browser
+- Who can log in to your server
+- How fast pages load
+- Which countries can visit the site
+: CORS relaxes the browser's same-origin rule for chosen origins. It doesn't stop non-browser clients at all.
+
+? Why is Access-Control-Allow-Origin: * combined with credentials dangerous (and refused by browsers)?
+= It would let any website read logged-in users' private data from your API
+- It makes the API too fast
+- It blocks all requests
+- Browsers can't parse the asterisk
+: For credentialed requests, list the exact trusted origins instead of a wildcard.
+
+? What does the X-Frame-Options or frame-ancestors setting prevent?
+= Other sites embedding your page in a frame to trick users into clicking (clickjacking)
+- Images from loading
+- Users from scrolling
+- Cookies from being set
+: An invisible frame over a fake button can make users click "delete account" without knowing.
+
+@difficulty hard
+
+? What does the same-origin policy do in a browser?
+= Stops scripts from one origin reading data from another origin
+- Blocks all cross-site links
+- Stops users from opening two tabs
+- Encrypts traffic between sites
+: An origin is scheme + host + port. Without this rule, any site you visit could read your email in another tab.
+
+? Why set Referrer-Policy on pages with private URLs?
+= To stop full URLs, which may contain tokens, from being sent to other sites in the Referer header
+- To make links faster
+- To hide the page's title
+- To block search engines
+: strict-origin-when-cross-origin sends only the origin to other sites, keeping paths and query strings private.
+
+? A CORS policy reflects whatever Origin the request sends, with credentials allowed. What is the problem?
+= Every website is effectively trusted, so any site can read users' data through their browsers
+- Requests become slower
+- Only one origin can ever connect
+- Browsers will block all requests
+: Compare the Origin against an exact allow list; never echo it back unchecked.
+
+@topic threat-modeling
+@difficulty hard
+
+? What is threat modelling?
+= Systematically asking what could go wrong with a design, who might attack it, and how to defend it
+- Building a 3D model of hackers
+- Running antivirus scans
+- Predicting stock prices
+: Done early, it is cheap: changing a diagram costs less than changing deployed code.
+
+? What does the STRIDE model list?
+= Spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege
+- Six steps to deploy code
+- Six types of database
+- Six programming languages
+: Walking through each category for every component helps find threats that would otherwise be missed.
+
+? What is an "attack surface"?
+= Every point where an attacker can try to enter or extract data: endpoints, inputs, ports, dependencies
+- The screen of a laptop
+- A firewall's power supply
+- The number of employees
+: Removing unused features, ports and endpoints shrinks it, and fewer doors means fewer to guard.
+
+? What is a "trust boundary" in a design diagram?
+= A line where data passes between parts with different levels of trust, such as from the internet to your server
+- A wall in the office
+- The edge of the screen
+- A line between two databases of the same team
+: Every crossing needs checks: authentication, validation and authorisation happen at trust boundaries.
+
+? Why consider insiders and mistakes, not only outside hackers, in a threat model?
+= Many incidents come from staff errors, misconfigurations and misused access
+- Insiders are always malicious
+- Hackers never attack from outside
+- Mistakes can't cause security problems
+: Least privilege, reviews and audit logs reduce harm from honest mistakes as well as bad actors.
+
+@topic supply-chain
+@difficulty hard
+
+? What is a software supply-chain attack?
+= Compromising a dependency, build tool or update so that malicious code reaches everyone who uses it
+- Stealing delivery trucks
+- Attacking only one user's laptop
+- Spamming an online shop
+: One poisoned package can reach thousands of apps. Pin versions, review changes and use lockfiles.
+
+? What is typosquatting in package registries?
+= Publishing a malicious package with a name close to a popular one, hoping for typos
+- Writing code with many typos
+- Squatting in an empty office
+- Renaming your own package
+: "reqeusts" instead of "requests". Check names carefully and prefer well-known, maintained packages.
+
+? Why commit a lockfile (package-lock.json, poetry.lock)?
+= Every install gets exactly the same, reviewed dependency versions instead of whatever is newest
+- It makes the repository smaller
+- It encrypts the dependencies
+- It replaces the need for tests
+: Without it, a new malicious or broken release can slip into a build that nobody changed.
+
+? What do tools like npm audit or Dependabot help with?
+= Finding dependencies with known vulnerabilities and suggesting fixed versions
+- Writing new features
+- Deleting unused files
+- Speeding up the build
+: Most apps are mostly dependencies. Knowing when one has a published vulnerability is essential.
+
+? Why can install scripts in packages be risky?
+= They run arbitrary code on your machine during install, before you have used the package at all
+- They make packages smaller
+- They only run on servers
+- They can't access files
+: Some package managers now ask before running them. Allow them only for packages that need it.
+
+@topic cloud-security
+@difficulty hard
+
+? A cloud storage bucket holding user uploads is set to public. What is the risk?
+= Anyone who finds or guesses the address can read every file in it
+- Uploads become slower
+- The bucket gets deleted
+- Only images can be stored
+: Misconfigured public buckets are a leading cause of data leaks. Keep them private and share files with short-lived signed URLs.
+
+? Why turn on multi-factor authentication for the cloud console's root or admin account?
+= That account controls everything; a stolen password alone must not be enough to take it over
+- It makes the console faster
+- It is needed to create servers
+- It lowers the bill
+: Use the root account rarely, protect it with strong MFA, and do daily work with limited roles.
+
+? Why should a cloud server allow SSH only from known addresses, or not at all?
+= Open SSH ports are attacked by automated password-guessing around the clock
+- SSH is slow
+- SSH can't be encrypted
+- It saves electricity
+: Use key-based login, restrict the source addresses, or use the provider's session manager instead.
+
+? What is the shared responsibility model in cloud computing?
+= The provider secures the underlying infrastructure; you secure your configuration, data and access
+- The provider is responsible for everything
+- You must secure the provider's data centres
+- Security is nobody's responsibility
+: Most cloud breaches come from the customer's side: open buckets, leaked keys and over-broad permissions.
+
+@topic incident-response
+@difficulty hard
+
+? What is the first priority when a security incident is confirmed?
+= Contain it to stop further damage, while preserving evidence
+- Delete all the logs
+- Announce it publicly before checking anything
+- Reinstall every computer immediately without notes
+: Isolate affected systems, revoke stolen credentials, and keep logs so you can learn what happened.
+
+? Why are logs and audit trails important for security?
+= They show what happened, when and by whom, which is needed to detect and investigate attacks
+- They make the app faster
+- They replace passwords
+- They are only for performance tuning
+: Log sign-ins, permission changes and admin actions, and protect the logs from being changed.
+
+? After an attacker stole a database of password hashes, what should the company do?
+= Force password resets, tell affected users promptly, and fix how the attacker got in
+- Say nothing, since the passwords were hashed
+- Only change the database's name
+- Ask users to stop using the internet
+: Users may have reused those passwords elsewhere. Honest, fast notification lets them protect themselves.
+
+? What is a responsible disclosure (or bug bounty) programme?
+= A clear way for researchers to report vulnerabilities safely so they can be fixed
+- A way to sell user data
+- A list of bugs published for attackers
+- A competition to hack customers
+: A security.txt file and a reporting process turn well-meaning finders into allies.
+
+? Why rehearse incident response with tabletop exercises?
+= Roles, contacts and steps get tested calmly, so a real incident doesn't start with confusion
+- To impress customers
+- Because incidents never happen
+- To replace monitoring
+: Who decides, who talks to users, where the runbooks are: answers found in practice save hours in a crisis.
+
+? What does an intrusion detection system look for?
+= Patterns of suspicious activity in network traffic or system events
+- Typos in source code
+- Slow web pages
+- Unused files
+: Detection matters because prevention eventually fails somewhere. The sooner an intrusion is seen, the less it costs.
+
+@topic privacy
+@difficulty hard
+
+? What is data minimisation?
+= Collecting and keeping only the personal data you actually need
+- Compressing data to save space
+- Deleting all data every day
+- Storing data in fewer tables
+: Data you don't hold can't leak. It also makes privacy laws easier to follow.
+
+? Why should personal data have a retention period?
+= Keeping it forever increases the harm of any breach, and many laws require deleting it when no longer needed
+- Databases can only store data for a year
+- Old data is always wrong
+- It makes backups faster
+: Decide how long each kind of data is needed, then delete or anonymise it automatically.
+
+? What is the difference between anonymised and pseudonymised data?
+= Anonymised data can't be linked back to a person; pseudonymised data can be, with extra information
+- They are the same
+- Pseudonymised data has no names at all, ever
+- Anonymised data is always encrypted
+: Replacing names with IDs is pseudonymisation. Rare combinations (age, pin code, college) can still identify people.
+
+? Why should logs avoid personal data such as full names, emails and phone numbers where possible?
+= Logs are copied widely and kept long, so personal data in them spreads beyond its controls
+- Logs can't store text
+- It makes logs harder to search
+- Personal data is always fake
+: Log IDs instead of personal details, and mask what must appear.
+
+? Which law sets data-protection rules for personal data of people in India?
+= The Digital Personal Data Protection Act, 2023
+- The Information Technology Act only covers hardware
+- There are no such rules in India
+- The Indian Contract Act, 1872
+: The DPDP Act sets duties for organisations handling personal data, such as consent, purpose limits and breach notification. The EU's equivalent is the GDPR.
+
+? A user asks an app to delete their account. What should deletion cover?
+= Their personal data across the app's stores, backups on their normal cycle, and third parties it was shared with
+- Only hiding their profile picture
+- Nothing: data can never be deleted
+- Only their username
+: Plan deletion from the start: know where each user's data lives so it can all be removed.

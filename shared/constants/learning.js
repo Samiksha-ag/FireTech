@@ -137,6 +137,25 @@ export const CURRICULUM = Object.freeze({
     { level: 70, title: 'Classic designs', topics: ['case-studies'] },
     { level: 80, title: 'Trade-offs at scale', topics: ['tradeoffs'] },
   ],
+  cybersecurity: [
+    // Defence first: staying safe as a user, then how attacks on apps work
+    // and how to build so they fail, then running security for real.
+    { level: 0, title: 'Staying safe online', topics: ['security-basics', 'passwords'] },
+    { level: 2, title: 'Phishing and social engineering', topics: ['phishing'] },
+    { level: 5, title: 'Networks and HTTPS', topics: ['network-security'] },
+    { level: 8, title: 'Authentication', topics: ['authentication'] },
+    { level: 12, title: 'Authorisation and access', topics: ['access-control'] },
+    { level: 16, title: 'Injection', topics: ['injection'] },
+    { level: 20, title: 'Cross-site attacks', topics: ['xss', 'csrf'] },
+    { level: 25, title: 'Cryptography basics', topics: ['cryptography'] },
+    { level: 30, title: 'Sessions and tokens', topics: ['sessions'] },
+    { level: 35, title: 'Secrets and configuration', topics: ['secrets'] },
+    { level: 40, title: 'Security headers and CORS', topics: ['web-headers'] },
+    { level: 50, title: 'Threat modelling', topics: ['threat-modeling'] },
+    { level: 60, title: 'Supply chain and cloud', topics: ['supply-chain', 'cloud-security'] },
+    { level: 70, title: 'Detection and incident response', topics: ['incident-response'] },
+    { level: 80, title: 'Privacy and compliance', topics: ['privacy'] },
+  ],
   'core-cs': [
     // A beginner-to-developer road: how a computer works first, then the three
     // placement pillars (networks, DBMS, OS) once in breadth and again in depth.

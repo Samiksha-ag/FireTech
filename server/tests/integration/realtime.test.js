@@ -103,7 +103,7 @@ describe('characters, ranks and profiles', () => {
     const { arenas } = await p.inbox.waitFor(S.ARENAS_STATUS);
     assert.deepEqual(
       arenas.map((a) => a.id),
-      ['dsa', 'core-cs', 'development', 'debugging', 'ai', 'system-design', 'mixed-tech'],
+      ['dsa', 'core-cs', 'development', 'debugging', 'ai', 'system-design', 'cybersecurity', 'mixed-tech'],
       'an arena opens once the bank can run it',
     );
     for (const a of arenas) assert.ok(a.tiers.includes('starter'), `${a.id} runs the Starter tier`);
@@ -151,7 +151,7 @@ describe('the gateway rejects what it should', () => {
     await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', uid: '1' }, 'INVALID_PAYLOAD');
     await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', difficulty: 'hard' }, 'INVALID_PAYLOAD'); // the level decides, not the client
     await expectError(C.QUEUE_JOIN, { mode: 'duo', arena: 'dsa', ranked: true }, 'RANKED_SOLO_ONLY');
-    await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'cybersecurity' }, 'ARENA_UNAVAILABLE');
+    // ARENA_UNAVAILABLE: every arena is open now; the guard is covered in cup-service.test.js
     await expectError(C.QUEUE_JOIN, { mode: 'solo', arena: 'dsa', ranked: true }, 'LEVEL_TOO_LOW');
     await expectError(C.QUEUE_LEAVE, {}, 'NOT_QUEUED');
     await expectError(C.ANSWER_SUBMIT, { matchId: 'm', roundIndex: 0, optionId: 'a' }, 'MATCH_OVER');

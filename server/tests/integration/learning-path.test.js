@@ -90,6 +90,20 @@ describe('the level picks the questions (learning path)', () => {
     assert.deepEqual([...new Set(questions.map(topicOf))].filter((t) => !['client-server', 'http'].includes(t)), []);
   });
 
+  test('Cybersecurity: a new player gets 12 easy rounds, all from Staying safe online', async () => {
+    const p = await h.player('100000097', 'defender');
+    p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'cybersecurity' });
+    await p.inbox.waitFor(S.QUEUE_STATUS);
+    h.clock.advance(46_000);
+    h.app.service.tickQueues();
+    const found = await p.inbox.waitFor(S.MATCH_FOUND);
+    await h.app.service.flush();
+    const questions = Object.values(h.persistence.snapshots.get(found.matchId).plan.questions);
+    assert.equal(questions.length, 12, 'no question repeats');
+    assert.ok(questions.every((q) => q.arena === 'cybersecurity' && q.difficulty === 'easy'));
+    assert.deepEqual([...new Set(questions.map(topicOf))].filter((t) => !['security-basics', 'passwords'].includes(t)), []);
+  });
+
   test('a level 15 player gets the Builder tier: the full ramp up to hard', async () => {
     const p = await h.player('100000092', 'builder');
     raiseTo(p.uid, 15);

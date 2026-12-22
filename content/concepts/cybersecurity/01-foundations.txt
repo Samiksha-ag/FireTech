@@ -1,0 +1,449 @@
+# Cybersecurity arena, set 1: defence first. Staying safe as a user (0),
+# phishing (2), networks and HTTPS (5), authentication (8), authorisation (12).
+# Attacks are explained only as far as needed to understand the defence.
+
+@topic security-basics
+@difficulty easy
+
+? What are the three goals in the "CIA triad" of security?
+= Confidentiality, integrity and availability
+- Code, internet and access
+- Control, inspection and audit
+- Cookies, identity and authentication
+: Keep data secret from the wrong people, keep it correct and unaltered, and keep the service working for the right people.
+
+? Why should you install software updates promptly?
+= Updates often fix security holes that attackers already know about
+- Updates make the screen brighter
+- Old software stops working after a week
+- Updates delete viruses from other computers
+: Once a fix is published, attackers study it to attack unpatched machines. Updating closes the hole.
+
+? What is malware?
+= Software designed to harm a device or its user, such as viruses, ransomware and spyware
+- Any software with a bug
+- A program that runs slowly
+- A broken keyboard driver
+: Malware steals data, locks files for ransom, spies, or uses your device to attack others.
+
+? What does ransomware do?
+= Encrypts a victim's files and demands payment to unlock them
+- Speeds up the computer for a fee
+- Sends random emails to friends
+- Deletes only temporary files
+: Offline backups are the best defence: you can restore instead of paying, and paying funds more attacks.
+
+? Why is public Wi-Fi in a café riskier than your home network?
+= Others on the same network may watch or tamper with unencrypted traffic, or run a fake hotspot
+- Public Wi-Fi is always slower
+- Cafés record all your passwords by law
+- Public networks can't load web pages
+: Stick to HTTPS sites, avoid sensitive tasks on unknown networks, and check the network name is the real one.
+
+? What is the "principle of least privilege"?
+= Give each person or program only the access it needs, and no more
+- Give everyone admin access to save time
+- Use the cheapest servers possible
+- Let users pick their own permissions
+: If an account with little access is compromised, the damage stays small.
+
+? Why keep backups following the "3-2-1" rule?
+= Three copies, on two kinds of storage, one kept off-site, so no single disaster or attack wipes everything
+- Back up three times a day for two years
+- Use three passwords for two accounts
+- Keep one backup on the same disk as the data
+: A backup on the same disk, or always connected, can be destroyed by the same failure or ransomware.
+
+? What is a "vulnerability"?
+= A weakness that an attacker could use to cause harm
+- A virus already installed on a device
+- A strong password
+- A firewall rule
+: A vulnerability is the hole; an exploit is the method of using it; a patch closes it.
+
+? What does antivirus (endpoint protection) software do?
+= Detects and blocks known malicious software and suspicious behaviour on a device
+- Makes the device immune to all attacks
+- Speeds up the internet
+- Replaces the need for updates
+: It is one layer of defence, not a guarantee. Updates, backups and careful habits still matter.
+
+? Why lock your phone and laptop with a PIN, password or biometric?
+= So someone who picks it up can't read your messages or use your logged-in accounts
+- To make the battery last longer
+- Because apps won't run otherwise
+- To speed up the screen
+: An unlocked device gives access to email, which can reset passwords for everything else.
+
+? What does "defence in depth" mean?
+= Several independent layers of protection, so one failing doesn't expose everything
+- One very strong firewall
+- Hiding the server in a deep basement
+- Encrypting data twice with the same key
+: Updates, firewalls, strong authentication, least privilege and monitoring each catch what the others miss.
+
+? You find a USB stick in the car park labelled "Salaries 2026". What should you do?
+= Hand it to IT or security without plugging it in
+- Plug it in to find the owner
+- Plug it into a friend's computer instead
+- Keep it and use it for your own files
+: Dropped USB sticks are a known trick to get malware run inside an organisation.
+
+@topic passwords
+@difficulty easy
+
+? What makes a password strong?
+= Length and unpredictability, such as a long passphrase of random words
+- Replacing letters with symbols, like P@ssw0rd
+- Using your birth year
+- Using the same one everywhere so you remember it
+: Length beats complexity. Common substitutions are in every attacker's word list.
+
+? Why should you never reuse one password on several sites?
+= When one site is breached, attackers try that password on every other site
+- Sites share passwords with each other
+- Reused passwords expire faster
+- It makes logging in slower
+: "Credential stuffing" uses leaked email-password pairs at scale. Unique passwords stop one leak spreading.
+
+? What does a password manager do?
+= Creates and remembers a unique strong password for every site, behind one master password
+- Shares your passwords with friends
+- Makes all your passwords the same
+- Removes the need for any password
+: You only need to remember one strong master password. The manager also refuses to fill passwords on fake sites.
+
+? What is two-factor authentication (2FA)?
+= Signing in with your password plus a second proof, such as a code from an app or a security key
+- Typing your password twice
+- Having two passwords for one account
+- Logging in on two devices at once
+: A stolen password alone is then not enough. App codes and security keys are stronger than SMS codes.
+
+? A website emails you your actual password when you click "forgot password". What does it reveal?
+= The site stores passwords in a readable form instead of hashing them
+- The site is very secure
+- Your email is hacked
+- The password is too short
+: Proper sites can't know your password; they send a reset link instead. Use a unique password there.
+
+? Which is the safest place to note down a new password?
+= A password manager
+- A sticky note on the monitor
+- A text file named passwords.txt on the desktop
+- An email to yourself
+: Notes and plain files are easy to find. A manager encrypts everything behind your master password.
+
+? What is a "passkey"?
+= A login based on a cryptographic key stored on your device, with nothing for phishing sites to steal
+- A very long password
+- A key that opens server rooms
+- A password shared by a whole team
+: Passkeys only work for the real site's domain, so a fake login page can't capture them.
+
+? How do attackers usually break weak passwords from a leaked database?
+= By trying huge lists of common and leaked passwords against the stolen hashes
+- By asking the website politely
+- By guessing one password a day
+- By reading the source code of the website
+: Offline guessing runs billions of tries per second against fast hashes. Long, unique passwords and slow hashing defeat it.
+
+? Why are security questions like "mother's maiden name" weak?
+= The answers are often public or easy to find on social media
+- They are too hard to remember
+- They need special software
+- They only work on phones
+: Treat them as extra passwords: give random answers and store them in your password manager.
+
+? Should you share a one-time login code that someone "from support" asks for on the phone?
+= Never: the code lets them sign in as you
+- Yes, support staff always need it
+- Only if they know your name
+- Only for small accounts
+: Real support never asks for your codes. Anyone asking is trying to take over your account.
+
+@topic phishing
+@difficulty easy
+
+? What is phishing?
+= A fake message that tricks people into giving away passwords, money or access
+- Catching fish with a computer
+- A type of firewall
+- Testing a website's speed
+: Phishing imitates banks, delivery companies, colleges or friends, often with urgency to stop you thinking.
+
+? Which sign suggests an email is phishing?
+= Urgent pressure to act now, with a link to a slightly misspelt website
+- It was sent on a weekday
+- It uses your college's colours
+- It has a polite greeting
+: Look at the real link address and sender domain. "paypa1.com" and "support-amazon.help" are not the real sites.
+
+? You get an SMS: "Your parcel is held, pay ₹25 here" with a link. What is the safest action?
+= Don't tap the link; check the delivery on the courier's official app or website
+- Pay quickly so the parcel isn't returned
+- Reply asking if it is real
+- Forward it to friends to warn them first
+: Small payments are bait to capture card details. Go to the service yourself, not through the message.
+
+? A friend's account messages you asking to borrow money urgently. What should you do?
+= Confirm with the friend through another channel, such as a phone call
+- Send the money at once
+- Send your bank password so they can take it
+- Ignore all friends forever
+: Hacked accounts are used to ask contacts for money. A quick call reveals the scam.
+
+? What is "social engineering"?
+= Manipulating people, not computers, into breaking security, for example by pretending to be IT support
+- Building social media sites
+- Designing user interfaces
+- A branch of civil engineering
+: Attackers exploit trust, fear and helpfulness. Verifying identity through known channels defeats most attempts.
+
+? Why do phishing messages so often create a sense of urgency?
+= Panic makes people act before checking whether the message is real
+- Urgent emails are delivered faster
+- Spam filters only block calm emails
+- Urgency is required by email rules
+: "Your account closes in 1 hour" is designed to stop you thinking. Slow down and verify.
+
+? What should you do if you think you typed your password into a phishing page?
+= Change that password at once (and anywhere it was reused), and turn on 2FA
+- Wait and see if anything happens
+- Delete the email and forget about it
+- Change your phone's wallpaper
+: Speed matters: attackers use captured logins within minutes. Also report it to the real service or your IT team.
+
+? How can you check where a link really goes before clicking?
+= Hover over it (or long-press on a phone) to see the actual address
+- Read the link's text, which always matches
+- Count the words in the email
+- Check the email's font
+: The visible text can say anything; the real target address is what matters.
+
+@difficulty medium
+
+? What is "spear phishing"?
+= A phishing message tailored to one person or group, using details about them
+- Phishing sent to millions at random
+- Phishing over the phone only
+- A fishing competition
+: Mentioning your real manager, course or project makes it convincing. Verification through known channels still works.
+
+? An email from the "CEO" asks finance to make an urgent, secret transfer. What is the right response?
+= Verify with the CEO directly through a known number before doing anything
+- Transfer quickly, since the CEO asked
+- Reply to the email asking for confirmation
+- Forward the email to customers
+: Business email compromise relies on authority and secrecy. A process that always requires a call-back stops it.
+
+? What do SPF, DKIM and DMARC help with?
+= Letting mail servers check that an email really comes from the domain it claims
+- Encrypting every email body
+- Making emails arrive faster
+- Blocking all attachments
+: They make it harder to spoof a company's domain, so fake "from" addresses fail or land in spam.
+
+@topic network-security
+@difficulty easy
+
+? What does the padlock (HTTPS) in a browser's address bar guarantee?
+= The connection to that site is encrypted and the site's name matches its certificate
+- The website is honest and safe to trust
+- The site has no viruses
+- The website belongs to the government
+: Phishing sites can have HTTPS too. The padlock protects the connection, not the intentions of the site.
+
+? What does a firewall do?
+= Allows or blocks network traffic according to rules
+- Stops computers from overheating
+- Speeds up downloads
+- Removes viruses from files
+: A firewall closes ports that should never be reachable from outside, shrinking what an attacker can even try.
+
+? What does a VPN do?
+= Encrypts your traffic to the VPN server, hiding it from the local network
+- Makes you completely anonymous everywhere
+- Removes all malware
+- Gives you a faster processor
+: A VPN moves trust from the café's network to the VPN provider. It doesn't protect against phishing or malware.
+
+@difficulty medium
+
+? Why should a database server not be reachable from the whole internet?
+= Only the app servers need it; exposing it invites constant scanning and guessing attacks
+- Databases can't use the internet
+- It would make the database slower
+- Internet access deletes data
+: Put databases on a private network, allow only the app's addresses, and require strong credentials anyway.
+
+? What is a man-in-the-middle attack?
+= An attacker secretly relays and possibly changes traffic between two parties
+- An attack on the middle server of three
+- A virus in the middle of a file
+- Two users sharing a laptop
+: TLS with certificate checks defeats it: the attacker can't prove to be the real site.
+
+? Why do browsers warn about an invalid certificate?
+= The site can't prove its identity, which may mean someone is intercepting the connection
+- The site's design is old
+- The site is too popular
+- The certificate is too long
+: Clicking past the warning can hand your traffic to an attacker. Certificate errors on banking or login pages are a red flag.
+
+? What is a DDoS attack?
+= Flooding a service with traffic from many machines so real users can't reach it
+- Stealing a database
+- Guessing one user's password
+- Sending a single phishing email
+: Defences include CDNs and scrubbing services with huge capacity, rate limits, and caching.
+
+? What does HSTS make a browser do?
+= Always use HTTPS for that site, refusing plain HTTP even if a link asks for it
+- Store passwords in plain text
+- Disable cookies
+- Load pages faster from cache
+: HSTS stops downgrade tricks on hostile networks that try to keep the first request unencrypted.
+
+? What is port scanning?
+= Checking which network ports on a machine accept connections, to learn what services run there
+- Scanning documents into a computer
+- Measuring network speed
+- Updating router software
+: Attackers scan the whole internet constantly. Close every port that doesn't need to be open.
+
+@topic authentication
+@difficulty medium
+
+? What is the difference between authentication and authorisation?
+= Authentication checks who you are; authorisation decides what you are allowed to do
+- They are the same thing
+- Authentication is for admins; authorisation is for users
+- Authorisation happens before authentication
+: Logging in is authentication. Being allowed to delete a post is authorisation, checked on every action.
+
+? How should a server store passwords?
+= Hashed with a slow, salted password hash such as bcrypt, scrypt or Argon2
+- Encrypted with a key kept next to them
+- In plain text, so support can read them
+- Hashed with plain MD5
+: Slow, salted hashing makes leaked hashes very expensive to crack. Fast hashes like MD5 or SHA-256 alone are not enough.
+
+? What is a salt in password hashing?
+= A random value stored with each hash, so identical passwords get different hashes
+- A secret key shared by all users
+- A way to make passwords shorter
+- A type of encryption algorithm
+: Salts stop precomputed tables and reveal nothing when two users pick the same password.
+
+? Why should a login error say "wrong email or password" rather than "this email is not registered"?
+= It doesn't tell attackers which emails have accounts
+- It is shorter
+- Users prefer vague messages
+- Servers can't tell the difference
+: Revealing which emails exist helps targeted attacks. The same applies to password-reset pages.
+
+? Why limit how many login attempts can be made?
+= To make guessing passwords one by one far too slow to succeed
+- To save electricity
+- Because users only have three passwords
+- To keep the database small
+: Rate limits per account and per IP, with growing delays, stop online guessing without locking real users out forever.
+
+? Why must a password reset link expire and work only once?
+= A leaked or old link must not let someone else take over the account later
+- Links can only be clicked once by email rules
+- To make users remember their password
+- Because links are expensive
+: Reset tokens are as powerful as passwords. Short life, single use and a random, unguessable value are essential.
+
+? Which second factor is hardest to phish?
+= A hardware security key or passkey, which only answers the real site's domain
+- An SMS code
+- A code read out over the phone
+- A security question
+: Codes can be typed into a fake site and relayed. Keys and passkeys check the domain themselves.
+
+@difficulty hard
+
+? Why is SMS a weaker second factor than an authenticator app?
+= Phone numbers can be hijacked by SIM swap, and SMS codes can be phished and relayed
+- SMS messages are always delayed
+- SMS can't contain numbers
+- Apps don't need a phone
+: SMS is still much better than nothing, but app codes, security keys and passkeys are stronger.
+
+? What is "credential stuffing", and which defence works best against it?
+= Trying leaked username-password pairs on other sites; unique passwords and 2FA stop it
+- Filling a form with long text; input limits stop it
+- Guessing one password slowly; longer passwords stop it
+- Stealing cookies; HTTPS stops it
+: Breach lists contain billions of pairs. Checking new passwords against known-breached ones also helps.
+
+? Why compare secret tokens with a constant-time comparison?
+= A normal comparison stops at the first mismatch, and the timing difference can leak the secret byte by byte
+- Constant-time comparison is faster
+- Normal comparison can't handle long strings
+- It encrypts the token
+: Timing side channels are subtle but real. Use crypto.timingSafeEqual or hmac.compare_digest.
+
+@topic access-control
+@difficulty medium
+
+? A user changes the URL from /invoices/1001 to /invoices/1002 and sees someone else's invoice. What went wrong?
+= The server didn't check that the invoice belongs to the logged-in user (broken access control)
+- The URL was too short
+- The database is slow
+- The browser cache is broken
+: Every request for a record must check ownership or permission on the server. Hard-to-guess IDs alone are not protection.
+
+? Why must permission checks happen on the server, not just by hiding buttons in the UI?
+= Anyone can send requests directly, bypassing the interface entirely
+- Buttons can't be hidden
+- Servers are faster at drawing buttons
+- Users never look at buttons
+: Hiding the "delete" button is a nicety. The server must refuse the delete request from anyone not allowed.
+
+? What is role-based access control (RBAC)?
+= Permissions are given to roles (such as admin or editor), and users get roles
+- Every user writes their own rules
+- Access depends on the time of day only
+- Everyone has the same access
+: Roles keep permissions manageable: change what "editor" can do once, not for every user.
+
+? Why should staff accounts be removed promptly when someone leaves?
+= Old accounts are easy targets and may keep access nobody is watching
+- They use too much disk space
+- Former staff always attack
+- Accounts expire on their own anyway
+: Joiner-mover-leaver processes make sure access matches what each person needs today.
+
+? Why give an app's database user only the permissions the app needs?
+= If the app is compromised, the attacker can't drop tables or read unrelated data
+- Database users can't have permissions
+- It makes queries faster
+- It is required for SQL to work
+: A reporting service needs read access to a few tables, not ownership of the whole database.
+
+? What is privilege escalation?
+= Gaining more access than you were given, for example a normal user becoming admin
+- Moving to a higher floor of the office
+- Upgrading an app to a new version
+- Logging in faster
+: Mass assignment (a request setting "role": "admin") and missing server checks are common causes.
+
+@difficulty hard
+
+? A sign-up form sends {"name": "Asha", "isAdmin": true} and the server saves every field. What is this flaw called?
+= Mass assignment: the server lets the client set fields it should never control
+- Cross-site scripting
+- A denial of service
+- A timing attack
+: Accept only an explicit list of fields from each request, never the whole body as-is.
+
+? Why is "deny by default" a safer design for permissions?
+= Anything not explicitly allowed is refused, so a forgotten rule fails safe
+- It allows everything unless blocked
+- It makes the app faster
+- It is easier to write no rules
+: With allow-by-default, every new endpoint is open until someone remembers to protect it.

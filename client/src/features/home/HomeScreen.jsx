@@ -19,7 +19,7 @@ const ARENA_INFO = {
   debugging: { icon: '🐞', skills: 'Error messages · off-by-one · mutation · exceptions', fresh: true },
   ai: { icon: '✦', skills: 'Python data · stats · ML · LLMs · RAG · agents', fresh: true },
   'system-design': { icon: '⛁', skills: 'HTTP · caching · queues · scaling · sharding', fresh: true },
-  cybersecurity: { icon: '⛨', skills: 'OWASP · auth · crypto basics' },
+  cybersecurity: { icon: '⛨', skills: 'phishing · auth · injection · XSS · crypto', fresh: true },
   'mixed-tech': { icon: '✱', skills: 'Concepts from every arena, no code language needed', fresh: true },
 };
 

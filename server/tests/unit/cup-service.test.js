@@ -6,7 +6,7 @@ import { FakeClock } from '../../src/lib/clock.js';
 import { silentLogger } from '../../src/lib/logger.js';
 
 /** A cup of `uids` (all friends, all online), started by the first, with fake matches. */
-function setup(uids, { ratings = {}, busy = new Set() } = {}) {
+function setup(uids, { ratings = {}, busy = new Set(), bank = { supports: () => true } } = {}) {
   const clock = new FakeClock(0);
   const sent = [];
   const started = [];
@@ -25,10 +25,11 @@ function setup(uids, { ratings = {}, busy = new Set() } = {}) {
     profiles: { get: (u) => ({ uid: u, username: u, level: 3, rating: ratings[u] ?? 1200 }) },
     friends: { areFriends: () => true, presenceOf: () => 'online' },
     matches,
-    questionBank: { supports: () => true },
+    questionBank: bank,
     log: silentLogger,
   });
   const [host, ...guests] = uids;
+  if (!uids.length) return { cups, sent };
   assert.equal(cups.create(host, { arena: 'dsa' }), null);
   for (const g of guests) {
     cups.invite(host, g);
@@ -84,4 +85,10 @@ test('forfeiting a live duel leaves its match and the opponent goes through', ()
   assert.equal(view().championId, 'a');
   cups.matchFinished({ matchId: 'm1', void: false, players: [{ uid: 'b', isBot: false, placement: 1 }] });
   assert.equal(view().championId, 'a', 'the abandoned match finishing later changes nothing');
+});
+
+test('an arena with no questions for the player\'s tier cannot host a cup', () => {
+  const { cups } = setup([], { bank: { supports: (arena) => arena !== 'empty-arena' } });
+  assert.equal(cups.create('a', { arena: 'empty-arena' }), 'ARENA_UNAVAILABLE');
+  assert.equal(cups.create('a', { arena: 'dsa' }), null);
 });
