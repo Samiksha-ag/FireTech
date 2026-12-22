@@ -1,0 +1,518 @@
+# Debugging arena, shared concepts set 2 (no language): the bugs beginners
+# meet first, explained once for every language path. Chapters: error
+# messages and off-by-one (0), logic (2), types (4), habits (6), edge cases
+# (9), mutation (12), scope (16), exceptions (20), numbers and text (25).
+
+@topic error-messages
+@difficulty easy
+
+? What is the difference between a syntax error and a runtime error?
+= A syntax error stops the code from running at all; a runtime error happens while it runs
+- A syntax error only happens in Python; a runtime error only in JavaScript
+- A runtime error is always the computer's fault, not the code's
+- They are two names for the same thing
+: The interpreter checks the grammar first. Code with a syntax error never starts; code with a runtime error starts and fails at one particular line.
+
+? An error message says "line 42", but line 42 looks fine. Where else should you look first?
+= The line just before it, for a missing bracket, quote or colon
+- The last line of the file
+- A different file chosen at random
+- Nowhere: the interpreter must be wrong
+: An unclosed bracket or string is only noticed when the next line doesn't make sense, so the real mistake is often a line or two above the one reported.
+
+? What does an error's type (such as TypeError or IndexError) tell you?
+= What kind of thing went wrong, which narrows down where to look
+- Which line of the file to delete
+- How long the program ran before failing
+- Which programmer wrote the broken code
+: The type names the category: a wrong kind of value, a missing key, an index past the end. Read it together with the message and the line number.
+
+? An error says "undefined is not a function" (or "'NoneType' object is not callable"). What happened?
+= The code tried to call something that holds no function, often because of a typo or a missing return
+- The computer ran out of memory
+- The function was called with too many arguments
+- The file was saved in the wrong encoding
+: The value being called is empty. Check how that name got its value: a misspelt method, a function that returned nothing, or an import that failed.
+
+? You see 30 errors after one change. Which one should you fix first?
+= The first one: later errors are often caused by it
+- The last one, because it is the most recent
+- The shortest one
+- Any of them, the order never matters
+: One early failure (a missing import, an unclosed bracket) can make everything after it fail too. Fix the first, run again, and many others often vanish.
+
+? What is a warning, compared to an error?
+= A sign of something probably wrong that doesn't stop the program yet
+- A message that can always be ignored
+- An error that has already been fixed
+- A message that appears only on slow computers
+: Warnings point at likely bugs (an unused variable, a deprecated call). The program still runs, but today's warning is often tomorrow's bug.
+
+? An error message is long and full of words you don't know. What is a good way to start?
+= Find the error type and the first line that points into your own code
+- Copy the whole thing into the code as a comment
+- Restart the computer
+- Reinstall the language
+: Most of a long trace is library code. The type, the message and the first line of your own code are what you need first.
+
+? An exception is raised deep inside a library you didn't write. What is the most likely cause?
+= Your code passed it a value it didn't expect
+- The library is broken and must be replaced
+- The operating system is out of date
+- The error message is lying
+: Popular libraries are well tested. Walk up the trace to the last line of your code and check the arguments you passed.
+
+? What does "file not found" usually mean when the file clearly exists?
+= The program is looking in a different folder than you think (the working directory)
+- The file is too large to open
+- The file's name is too long for the language
+- The disk is broken
+: Relative paths are resolved from where the program was started, not where the source file is. Print the current working directory, or build the path from the script's location.
+
+? An import fails with "module not found", but you installed the package. What is a common cause?
+= It was installed for a different Python or Node environment than the one running the code
+- The package name must be in capital letters
+- Packages only work after a restart of the computer
+- The code file is too short
+: Several interpreters or virtual environments can live on one machine. Install with the same one that runs the program (for example python -m pip install ...).
+
+@topic off-by-one
+@difficulty easy
+
+? What is an off-by-one error?
+= A loop or index that goes one step too far or stops one step too early
+- A bug that appears once in every hundred runs
+- An error in the first line of a program
+- A crash caused by a single missing file
+: Boundaries are easy to get wrong: < versus <=, starting at 0 or 1, length versus length - 1.
+
+? A list has 10 items. What are its valid indexes in most languages?
+= 0 to 9
+- 1 to 10
+- 0 to 10
+- 1 to 9
+: Indexes start at 0, so the last one is length - 1. Index 10 is one past the end.
+
+? A fence is 10 metres long with a post every metre, at both ends. How many posts are there?
+= 11
+- 10
+- 9
+- 12
+: The "fencepost" problem: 10 gaps need 11 posts. The same thinking applies to counting items between two indexes, inclusive.
+
+? How many numbers are there from 3 to 8, counting both ends?
+= 6
+- 5
+- 8
+- 11
+: Inclusive counts are end - start + 1: 8 - 3 + 1 = 6. Forgetting the + 1 is a classic off-by-one.
+
+? A loop should run for each of the n items. Which pair of bounds is right for 0-based indexes?
+= Start at 0 and stop while i < n
+- Start at 1 and stop while i < n
+- Start at 0 and stop while i <= n
+- Start at 1 and stop while i <= n - 1
+: 0 to n - 1 is n steps. i <= n runs one extra time, and starting at 1 skips the first item.
+
+? Which values should you always test for a function that handles a range from min to max?
+= min, max, and the values just outside them
+- Only a value in the middle
+- Only very large random numbers
+- Only negative numbers
+: Bugs collect at the edges. Test exactly min and max, and min - 1 and max + 1, which should be rejected.
+
+@topic logic-errors
+@difficulty easy
+
+? What is a logic error?
+= The code runs without crashing but gives the wrong result
+- The code refuses to start
+- The computer's processor makes a mistake
+- An error that only the compiler can find
+: Logic errors are the hardest kind to notice, because nothing complains. Only checking the output against what you expected reveals them.
+
+? A condition reads "if age > 18 or age < 60" and lets everyone through. Why?
+= Every age is either above 18 or below 60, so the condition is always true; it needs "and"
+- The numbers must be written in quotes
+- "or" checks only the first part
+- The condition should use a loop instead
+: "or" is true when either side is. For "between 18 and 60" both must hold: age > 18 and age < 60.
+
+? A discount should apply to orders over 500 that are NOT from a test account. Which condition is right?
+= total > 500 and not is_test
+- total > 500 or not is_test
+- not (total > 500 and is_test)
+- total > 500 and is_test
+: Both requirements must hold, so "and". not (a and b) would also let small orders through.
+
+? "not (a and b)" is the same as:
+= (not a) or (not b)
+- (not a) and (not b)
+- a or b
+- not a and b
+: De Morgan's law. Getting this wrong flips conditions in subtle ways, especially in "if not" checks.
+
+? An if/else-if chain checks "score >= 50" before "score >= 90". What goes wrong?
+= A score of 95 matches the first check and never reaches the 90 branch
+- The program crashes on scores above 90
+- Nothing: the order of checks never matters
+- Scores below 50 are counted twice
+: The first matching branch wins. Put the most specific (highest) condition first.
+
+? A variable meant to count is reset to 0 inside the loop instead of before it. What happens?
+= The count only ever reflects the last pass of the loop
+- The count is doubled
+- The loop runs forever
+- The program crashes at once
+: Initialise accumulators before the loop. Inside the loop they are wiped on every pass.
+
+? What is the simplest way to check a calculation you think is wrong?
+= Work out the answer for a tiny input by hand and compare it with the program
+- Run it on the biggest input you can find
+- Rewrite it in another language
+- Add more comments
+: A small case you can do on paper gives a known right answer. Then you can see exactly where the program's steps differ from yours.
+
+@topic type-errors
+@difficulty easy
+
+? Input read from a keyboard or a form field usually arrives as which type?
+= Text (a string), even when it looks like a number
+- Always an integer
+- A boolean
+- Whatever type the user chooses
+: "5" + 1 then joins text or fails, depending on the language. Convert input to a number before doing arithmetic with it.
+
+? Why might comparing "10" and "9" as strings give a surprising answer?
+= Strings compare character by character, and "1" comes before "9"
+- Strings cannot be compared at all
+- The longer string is always larger
+- They are converted to numbers automatically in every language
+: As text, "10" < "9". Convert to numbers before comparing or sorting numeric values.
+
+? What does "null" (or None) usually mean when it appears where you expected an object?
+= Something that should have produced a value didn't: a failed lookup, a missing return or an empty field
+- The program has finished successfully
+- The object is too large to show
+- The variable is a number
+: Track back to where the value was supposed to come from. A function without a return, or a search that found nothing, are the usual sources.
+
+? Why are type checkers and linters useful for debugging?
+= They catch many wrong-type mistakes before the code ever runs
+- They make the program run faster
+- They fix every logic error automatically
+- They are only needed for very old languages
+: A warning in the editor is the cheapest moment to find a bug. Tools like TypeScript, mypy and ESLint flag misspelt names and wrong types early.
+
+@topic debugging-process
+@difficulty easy
+
+? What is the scientific approach to debugging?
+= Form a guess about the cause, test it with one experiment, and keep or drop it based on the result
+- Change random lines until it works
+- Ask a friend to rewrite the code
+- Wait for the bug to disappear by itself
+: A hypothesis you can test turns guessing into searching. Each experiment rules something in or out.
+
+? What should a good bug report contain?
+= Steps to reproduce, what you expected, what actually happened, and the environment
+- Only the words "it's broken"
+- A screenshot of the code editor
+- The name of the person who wrote the code
+: With steps, expected versus actual, and versions, someone else can reproduce it, which is the first step to fixing it.
+
+? You have spent an hour stuck on a bug. What often helps most?
+= Take a short break, or explain the problem to someone else
+- Keep staring at the same line
+- Delete the project and start again
+- Assume the computer is broken
+: A fresh look, or putting the problem into words, often reveals the assumption you have been making without noticing.
+
+? Why change only one thing at a time while debugging?
+= So you know which change had which effect
+- Because editors can only save one change
+- To make the code shorter
+- Because two changes always cancel out
+: If you change three things and the behaviour changes, you don't know which one mattered, or whether one fixed it while another broke something else.
+
+? What does "check your assumptions" mean when debugging?
+= Verify the things you are sure are true, such as a variable's value or which file runs, because one of them is usually wrong
+- Assume the computer is always wrong
+- Read the documentation of every library first
+- Never trust error messages
+: Bugs hide in what we take for granted. Printing a value you are "certain" about often shows the surprise.
+
+? You fixed a bug. What should you do before moving on?
+= Run the original failing case again, then the tests, to confirm the fix and that nothing else broke
+- Delete the test that found it
+- Close the bug report without checking
+- Start a new feature in the same commit
+: A fix isn't done until the repro passes and the rest still works. Keep the repro as a test so the bug can't return silently.
+
+? What is the value of reading code aloud line by line?
+= It forces you to say what each line really does, not what you meant it to do
+- It makes the code run faster
+- It is required before committing
+- It removes syntax errors automatically
+: Our eyes skim familiar code. Saying "this adds i, not 1" out loud catches what reading silently misses.
+
+? Why keep a short note of what you have already tried while debugging?
+= To avoid repeating experiments and to see patterns in the results
+- Because the code will not run otherwise
+- To make the bug report longer
+- So the computer can learn from it
+: A list of "tried X, result Y" saves time, and it is exactly what a helper needs if you ask for help.
+
+@topic edge-cases
+@difficulty easy
+
+? Which input is an "edge case" for a function that averages a list of numbers?
+= An empty list
+- A list of five ordinary numbers
+- A list sorted in order
+- A list of even numbers
+: Dividing by the count of an empty list fails or gives NaN. Edge cases are inputs at the limits: empty, one item, huge, negative, missing.
+
+? A function works for "Asha" but fails for a name with an apostrophe, like "D'Souza". What kind of bug is this?
+= An edge case in how text is handled (often quoting or escaping)
+- A performance problem
+- A deadlock
+- A memory leak
+: Real data includes apostrophes, accents, spaces and emoji. Test with them early; they also reveal injection bugs.
+
+? A date function works all year but fails on 29 February. What does this show?
+= Rare valid inputs need their own tests
+- Dates cannot be handled by programs
+- The function must be rewritten every year
+- February is not a real month for computers
+: Leap days, time-zone changes and the end of a month are classic rare edge cases. Use a date library and test them on purpose.
+
+@difficulty medium
+
+? What should a function do with input it can't handle, such as a negative quantity?
+= Reject it clearly and early, with a helpful error
+- Silently treat it as zero and carry on
+- Crash somewhere much later with an unrelated error
+- Return a random value
+: Failing fast at the boundary, with a message that names the bad value, makes the bug obvious at its source instead of far away.
+
+? A list function is tested with [1, 2, 3] and passes. Which extra input is most likely to reveal a bug?
+= A list with duplicate values, such as [2, 2]
+- Another list of three increasing numbers
+- The same list again
+- A list of the numbers 4, 5, 6
+: Duplicates, empty lists, single items and negative numbers break assumptions that tidy test data never touches.
+
+? A search box crashes when the user types nothing and presses Enter. What was missed?
+= The empty-input case
+- A performance limit
+- A network timeout
+- Browser compatibility
+: Empty strings and blank whitespace are some of the most common real inputs. Decide what the program should do with them.
+
+? What is the danger of testing only with "happy path" data?
+= Real users send missing, extreme and malformed data that the code has never seen
+- The tests take too long
+- The program becomes slower
+- Happy-path data is not allowed in tests
+: Most production bugs come from inputs the developer never imagined. Add the unhappy paths deliberately.
+
+? A price field accepts 1e9 and the order total overflows the display. What kind of test would have caught it?
+= A boundary test with very large values
+- A test with a typical price
+- A test of the login page
+- A visual check of the colours
+: Huge values, tiny values and zero are where limits (display width, integer size, float precision) break.
+
+@topic mutation
+@difficulty medium
+
+? Two variables point to the same list, and changing one "magically" changes the other. What is this called?
+= Aliasing: both names refer to one object
+- A race condition
+- A memory leak
+- Type coercion
+: Assignment copies the reference, not the contents. Make an explicit copy when you need an independent list.
+
+? What is a shallow copy?
+= A new outer object whose inner objects are still shared with the original
+- A copy that only keeps the first element
+- A copy saved to disk
+- A copy that can't be changed
+: Copying a list of lists shallowly gives a new outer list, but the inner lists are the same objects. A deep copy duplicates all levels.
+
+? A function changes the list passed to it, and the caller is surprised. What is the safer design?
+= Return a new list instead of changing the argument, or document clearly that it modifies it
+- Make the list global
+- Rename the function
+- Pass the list twice
+: Hidden mutation of arguments is a common source of "spooky" bugs. Functions that return new values are easier to reason about.
+
+? Why is removing items from a list while looping over it forward risky?
+= The remaining items shift, so the loop skips the one that moved into the removed slot
+- Lists can't be changed after creation
+- It always causes an infinite loop
+- The removed items come back at the end
+: Loop backwards, loop over a copy, or build a new list of the items to keep.
+
+? What makes immutable values (like strings and numbers) easier to debug?
+= Nothing can change them behind your back once they are created
+- They use less memory in every case
+- They can't have bugs
+- They are always faster to compare
+: With immutable data, a value you checked stays the value you checked. Bugs from shared, changing state can't happen.
+
+@topic scope
+@difficulty medium
+
+? A function changes a variable with the same name as a global one, but the global doesn't change. Why?
+= The function created its own local variable that hides (shadows) the global
+- Globals can never be changed
+- The function didn't run
+- The variable was deleted
+: A name assigned inside a function is local by default. Shadowing a global with a local of the same name is a common surprise.
+
+? Why do many bugs come from global variables?
+= Any part of the program can change them, so it is hard to know who changed them and when
+- Globals are slower to read
+- Globals can only hold numbers
+- Globals are deleted after each function call
+: Shared mutable state couples distant code. Passing values in and returning results keeps changes visible.
+
+? A loop variable is used after the loop ends and holds an unexpected value. What should you check?
+= How the language scopes loop variables, and what the last iteration left in it
+- Whether the computer's clock is correct
+- Whether the loop ran in parallel
+- The size of the file
+: In some languages the loop variable survives the loop with its last value; in others (let in JavaScript) it doesn't exist afterwards at all.
+
+? What is a closure?
+= A function that remembers variables from the place where it was created
+- A function that closes the program
+- A loop that never ends
+- A way to delete a variable
+: Closures are useful, but they capture variables, not values: if the variable changes later, the closure sees the new value.
+
+@topic exceptions
+@difficulty medium
+
+? Why is catching every possible exception and ignoring it a bad idea?
+= Real bugs are hidden, and the program carries on in a broken state
+- It makes the program use more memory
+- The language forbids it
+- It only works on Windows
+: A silent catch-all turns a clear crash into mysterious wrong behaviour later. Catch the specific errors you can handle, and log the rest.
+
+? Where should an error be handled?
+= At the level that knows what to do about it, such as retrying, asking the user or giving up cleanly
+- Always in the function where it happens
+- Always in the main function only
+- Nowhere: errors should always crash the program
+: Low-level code often can't decide. Let the error travel up to the code that can choose a sensible response.
+
+? What is the purpose of a "finally" block?
+= To run clean-up code (closing a file, releasing a lock) whether or not an error happened
+- To run only when the program finishes successfully
+- To catch errors that "except"/"catch" missed
+- To make the code run faster
+: finally runs on every path out of the try. Context managers (with) and try-with-resources do the same job more safely.
+
+? A function returns -1 on failure and callers forget to check. What is a common better alternative?
+= Raise or throw an exception that callers can't silently ignore
+- Return 0 instead
+- Print a message and return normally
+- Return a random number
+: Error codes are easy to overlook. An exception stops the flow unless someone handles it, so the failure can't pass unnoticed.
+
+? Why include the original error when re-raising a new one?
+= So the full chain of causes is kept for whoever debugs it later
+- To make the error message shorter
+- Because the new error would be ignored otherwise
+- To speed up the program
+: Wrapping without the cause loses the real reason. Python's "raise ... from err" and JavaScript's "new Error(msg, { cause })" keep it.
+
+? A network call sometimes fails with a timeout. What is a reasonable way to handle it?
+= Retry a few times with growing waits, then report a clear error
+- Retry instantly forever until it works
+- Ignore it and use an empty result silently
+- Crash the whole server
+: Retries with backoff ride out short glitches without hammering the service, and a limit stops an endless loop.
+
+@topic floats
+@difficulty medium
+
+? Why can money stored as floating-point numbers lead to wrong totals?
+= Many decimals, like 0.1, can't be stored exactly in binary, so tiny errors build up
+- Floats can only hold whole numbers
+- Floats are always rounded to the nearest 10
+- Computers forget the decimal point
+: Store money as whole paise or cents (integers), or use a decimal type, and round only for display.
+
+? How should two floating-point results be compared for "equal"?
+= Check that their difference is smaller than a small tolerance
+- With == like integers
+- By comparing their string forms
+- They can never be compared
+: Rounding errors make exact equality unreliable. abs(a - b) < tolerance (or math.isclose) is the safe test.
+
+? Dividing 1 by 3 and multiplying by 3 doesn't give exactly 1 on some systems. Why?
+= 1/3 is rounded when stored, and the rounding error remains after multiplying
+- Division is not allowed for floats
+- The processor is faulty
+- 3 is not a valid float
+: Every float operation may round. Usually the result prints as 1, but some operations show the leftover error.
+
+? What is NaN?
+= A special "not a number" value from an invalid calculation, such as 0 / 0
+- The largest possible number
+- A number equal to zero
+- An error that stops the program at once
+: NaN spreads silently through later arithmetic and isn't equal even to itself. Find the first calculation that produced it.
+
+@topic string-bugs
+@difficulty easy
+
+? A comparison of user input with "yes" fails although the user typed "yes". What is a likely cause?
+= Extra spaces or a newline at the end, or a different letter case
+- The word "yes" is reserved
+- Strings can't be compared
+- The keyboard is broken
+: Input often carries invisible characters. Trim whitespace and normalise case before comparing.
+
+? Why can splitting a sentence on single spaces give empty words?
+= Two spaces in a row leave an empty string between them
+- Split always removes the first word
+- Sentences can't be split
+- Split only works on commas
+: "a  b" split on " " gives ["a", "", "b"]. Split on any whitespace instead, or filter out empty parts.
+
+? Text from another system shows symbols like "Ã©" instead of "é". What went wrong?
+= The text was decoded with a different character encoding than it was written in
+- The font is too small
+- The text was too long
+- The computer's clock is wrong
+: Write and read text as UTF-8 on both sides. Mojibake like this means bytes were decoded with the wrong encoding.
+
+@topic recursion
+@difficulty medium
+
+? What are the two things every recursive function needs?
+= A base case that stops, and a recursive call that moves towards it
+- A loop and a global variable
+- Two parameters and a return of zero
+- An exception handler and a timer
+: Without a base case, or with a step that doesn't approach it, the calls never end and the stack overflows.
+
+? A recursive function works for small inputs but crashes with "maximum recursion depth" for large ones. What are the options?
+= Rewrite it as a loop, or reduce the depth (for example by splitting work), since each call uses stack space
+- Add more print statements
+- Make the input smaller by deleting data
+- Run it twice
+: Each pending call uses stack memory. Deep recursion over big input usually belongs in a loop with an explicit stack.
+
+? How can you watch what a recursive function does?
+= Print the arguments on entry and the result on return, indented by depth
+- Delete the base case
+- Run it with no arguments
+- Convert it to a string
+: Indented traces show the call tree. You can see where a call repeats or never reaches the base case.

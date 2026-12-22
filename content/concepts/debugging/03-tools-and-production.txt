@@ -1,0 +1,542 @@
+# Debugging arena, shared concepts set 3 (no language): the tools, and the
+# bugs that only show up with real users. Chapters: debuggers (30), tests
+# (35), git (45), async (50), performance (60), production (70), concurrency
+# and memory (80), root cause (90).
+
+@topic debugger
+@difficulty easy
+
+? What is the main advantage of a debugger over print statements?
+= You can pause the program and inspect every variable without editing and re-running the code
+- It makes the program run faster
+- It fixes the bug automatically
+- It works without the source code
+: A breakpoint freezes the whole state. You can look around, step forward and test ideas, all in one run.
+
+? Where should you put the first breakpoint when hunting a wrong result?
+= Just before the point where the value first becomes wrong, or at the start of the suspect function
+- On the very first line of the program, always
+- On the last line of the program
+- On a comment
+: Start near the suspect and move earlier until you find where a correct value turns wrong.
+
+@difficulty medium
+
+? What does "continue" (resume) do in a debugger?
+= Runs the program normally until it reaches the next breakpoint
+- Restarts the program from the beginning
+- Skips the current line without running it
+- Deletes all breakpoints
+: Continue lets the program run at full speed until something you marked stops it again.
+
+? In browser DevTools, what does the Network tab help you debug?
+= Requests the page made: their URLs, status codes, timing and responses
+- The CSS colours of the page
+- Your computer's Wi-Fi settings
+- The page's JavaScript syntax
+: A failed fetch, a 404, a CORS error or a slow API call all show up there with full details.
+
+? A request in the Network tab shows status 401. What does that usually mean?
+= The request was not authenticated: missing or expired credentials
+- The server crashed
+- The page was not found
+- The request was too fast
+: 401 Unauthorized means "who are you?". 403 means "I know who you are, but you may not". 404 means not found, and 5xx are server errors.
+
+? What does a "break on exception" setting do?
+= Pauses the debugger at the moment an error is thrown, before it is caught or crashes the program
+- Ignores all exceptions
+- Converts exceptions into warnings
+- Stops the debugger from starting
+: You land exactly where the error happens, with every variable still in place, instead of reading a trace afterwards.
+
+? How do you debug a Node.js program with Chrome DevTools or an editor?
+= Start it with node --inspect (or --inspect-brk) and attach the debugger
+- Rename the file to .html
+- Run it with node --fast
+- Debuggers can't be used with Node
+: --inspect opens a debugging port; --inspect-brk also pauses on the first line so you can set breakpoints before anything runs.
+
+? In a debugger, what can you do in the console (REPL) while paused?
+= Evaluate expressions using the current variables, to test ideas on the spot
+- Only read the error message
+- Change the programming language
+- Nothing until the program finishes
+: Paused at a breakpoint, you can call functions and compute values in that exact state, which tests a hypothesis in seconds.
+
+? Why can a value shown by a debugger differ from what a print statement shows later?
+= The debugger shows the value at the moment of the pause; the code may change it afterwards
+- Debuggers always show random values
+- Print statements round every value
+- The debugger runs a different program
+: Each tool shows a snapshot at a point in time. Make sure you compare the same moment.
+
+? A bug only happens after a loop has run 5,000 times. How do you stop exactly there?
+= Use a conditional breakpoint, such as i == 5000 (or a hit count)
+- Press "step over" 5,000 times
+- Add 5,000 breakpoints
+- Make the loop shorter
+: A condition or hit count makes the debugger skip the boring iterations and pause only at the interesting one.
+
+? What is "remote debugging"?
+= Attaching a debugger to a program running on another machine or device, like a phone or server
+- Debugging over the phone with a friend
+- Fixing code by email
+- Running tests in the cloud only
+: Mobile browsers, containers and servers can expose a debug port. Never leave one open to the internet in production.
+
+@topic testing
+@difficulty medium
+
+? What is a regression test?
+= A test added for a fixed bug, so that the bug can never come back unnoticed
+- A test that runs backwards
+- A test that only checks performance
+- A test written before any code exists
+: Turn every bug's repro into a test. If a later change brings the bug back, the test fails at once.
+
+? What is the difference between a unit test and an integration test?
+= A unit test checks one small piece alone; an integration test checks several pieces working together
+- Unit tests are slower than integration tests
+- Integration tests never use real code
+- They are the same thing
+: Unit tests pinpoint where a bug is. Integration tests catch bugs in how the pieces fit, such as wrong formats between modules.
+
+? A test is slow because it calls a real payment API. What is a common fix?
+= Replace the API with a fake or mock in that test
+- Delete the test
+- Run the test only once a year
+- Make the API faster
+: Tests should be fast and repeatable. Fakes stand in for slow or costly services; a few separate tests can still check the real one.
+
+? Why should tests not depend on the current date or random numbers?
+= Their results would change from run to run, making failures hard to reproduce
+- Dates are not allowed in code
+- Random numbers are too slow
+- It makes the tests too short
+: Inject a fixed clock and a seeded random generator, so every run sees the same values.
+
+? What does "arrange, act, assert" describe?
+= The shape of a clear test: set up the data, run the code, check the result
+- Three ways to deploy code
+- The steps of a code review
+- A sorting algorithm
+: Following this shape keeps each test focused on one behaviour and easy to read when it fails.
+
+? A test fails with "expected 5, got 4". What is the most useful next step?
+= Find out which is wrong, the code or the test's expectation, before changing either
+- Change the expected value to 4 so the test passes
+- Delete the test
+- Run the test again until it passes
+: Editing the expectation to match the output hides the bug. Decide what the right answer really is.
+
+? Why write the failing test before fixing a bug?
+= It proves the test can catch the bug, and shows when the fix works
+- Because the language requires it
+- To make the fix shorter
+- So the bug report can be closed
+: A test that never failed might not test anything. Seeing it go from red to green proves both the test and the fix.
+
+? What is snapshot testing, and its main risk?
+= Comparing output with a saved copy; people may accept a changed snapshot without checking it
+- Taking photos of the screen; it uses too much memory
+- Testing only at night; it misses daytime bugs
+- Testing a database backup; it is too slow
+: Snapshots catch unexpected changes cheaply, but blindly updating them turns a real regression into the new "expected".
+
+? What is continuous integration (CI) for, in terms of bugs?
+= Running the tests on every change automatically, so a break is found right after it is made
+- Writing code faster
+- Merging all code once a year
+- Replacing code reviews
+: The smaller the gap between making a bug and seeing a failing test, the easier it is to find the cause.
+
+? A test passes on your laptop but fails in CI. Which difference is a common cause?
+= Environment: time zone, file paths, installed versions or test order
+- CI computers can't run tests
+- The test is too short
+- CI only runs half of each test
+: Pin versions, avoid absolute paths and depending on local files, and make tests independent of order.
+
+@topic git-debugging
+@difficulty medium
+
+? What does git log -p show?
+= Each commit together with its full diff
+- Only the commit messages
+- The list of branches
+- The files that are not tracked
+: Reading diffs commit by commit helps when you know roughly when something changed but not which line.
+
+? What does git reflog help you with?
+= Finding commits you "lost", for example after a bad reset or rebase
+- Showing who wrote each line
+- Listing remote repositories
+- Formatting code
+: The reflog records where your branch pointed over time, so commits that no branch shows any more can still be recovered.
+
+? Which is safer on a branch others already pulled: git revert or git reset --hard to an older commit?
+= git revert, because it adds a new commit and doesn't rewrite shared history
+- git reset --hard, because it is faster
+- Both are equally safe
+- Neither can undo a change
+: Rewriting pushed history breaks everyone else's copies. revert undoes the change with a new, normal commit.
+
+? How do you see the exact change between two commits?
+= git diff <older> <newer>
+- git status <older> <newer>
+- git add <older> <newer>
+- git init <older> <newer>
+: git diff between any two commits, branches or tags shows exactly what changed, file by file.
+
+? A bug appeared somewhere in the last 200 commits. About how many builds does git bisect need to find the first bad one?
+= About 8
+- About 200
+- About 100
+- Exactly 2
+: Each step halves the range: 2^8 = 256 covers 200 commits. That is why bisect is so effective on long histories.
+
+? What does git stash pop do?
+= Puts the most recently stashed changes back into your working files and removes them from the stash
+- Deletes all stashed changes
+- Pushes the stash to the remote
+- Creates a new branch
+: stash and stash pop let you put work aside to test something clean, then bring it back.
+
+@topic async-bugs
+@difficulty medium
+
+? What is the difference between running tasks concurrently and running them one after another?
+= Concurrent tasks overlap in time, so their steps can interleave in different orders
+- Concurrent tasks always run on two computers
+- Sequential tasks are always faster
+- There is no difference
+: When steps interleave, the order of results can change from run to run, which is where async bugs come from.
+
+? A function returns before the data it fetches has arrived. What is the usual cause?
+= The asynchronous call wasn't awaited (or its callback/promise wasn't used)
+- The network is too fast
+- The data is too large
+- The function has too many lines
+: Async work finishes later. Code that needs the result must wait for it: await, .then or a callback.
+
+? What is "callback hell", and why does it lead to bugs?
+= Deeply nested callbacks that make error handling and control flow easy to get wrong
+- A callback that runs too often
+- A function that has no callbacks
+- A syntax error in JavaScript only
+: Deep nesting hides missing error checks. Promises with async/await keep the flow flat and errors in one place.
+
+@difficulty hard
+
+? A search box sends a request on every key press, and old results sometimes replace newer ones. What fixes it?
+= Ignore (or cancel) responses that belong to an outdated query
+- Send the requests more slowly
+- Make the server faster
+- Show results only on Mondays
+: Responses can arrive out of order. Track the latest request (or use AbortController) and drop stale answers.
+
+? Why is Promise.all risky when one of many requests may fail?
+= It rejects as soon as one fails, and the other results are lost unless you handle them
+- It runs the requests one at a time
+- It never finishes
+- It only works with two promises
+: Promise.allSettled waits for all of them and reports each outcome, which suits "show what worked" cases.
+
+? A timeout is added "to wait for the data", and the bug disappears on fast machines only. What is wrong?
+= Guessing a delay hides the race instead of waiting for the actual event
+- The timeout is too short to measure
+- Timeouts are not allowed in tests
+- Fast machines don't run timers
+: Waiting a fixed time is a bet on speed. Await the real completion signal instead.
+
+? What is "back-pressure" in async systems?
+= A way for a slow consumer to make a fast producer slow down, so memory doesn't fill up with waiting work
+- Pressure on developers to ship faster
+- A network cable problem
+- A type of keyboard shortcut
+: Without it, queues and buffers grow without limit and the process eventually runs out of memory.
+
+? Why can an unhandled promise rejection crash a modern Node.js process?
+= Node treats it as an error nobody handled and stops, rather than continue in an unknown state
+- Promises are not allowed in Node
+- Node restarts every minute anyway
+- Rejections are always caused by the network
+: Always attach a catch (or await inside try) to promises whose failure you care about.
+
+@topic performance
+@difficulty hard
+
+? What is a profiler?
+= A tool that measures where a program spends its time (or memory) while it runs
+- A tool that formats code
+- A list of the developers on a project
+- A tool that finds syntax errors
+: Profiling replaces guessing. The slow part is often not the one you would have bet on.
+
+? An API response is slow. Which measurement tells you the most before changing code?
+= A breakdown of where the time goes: database, network calls, and your own code
+- The size of the source code
+- The number of developers on the team
+- The colour of the response
+: Time each part. If 90% is one database query, tuning anything else can't help much.
+
+? What does a database index trade for faster reads?
+= Extra storage and slightly slower writes, since the index must be kept up to date
+- Nothing at all
+- Data accuracy
+- The ability to delete rows
+: Index the columns you filter and sort by often. Indexing everything slows every insert and update.
+
+? What is the risk of caching to fix a slow page?
+= Users may see stale data unless the cache is updated or expired correctly
+- Caches always make pages slower
+- Caching deletes the database
+- Caching only works for images
+: "There are two hard things: cache invalidation and naming things." Decide when cached data becomes wrong.
+
+? A page is fast for you but slow for users far away. What is a likely cause?
+= Network latency: each round trip to a distant server adds delay
+- Their computers are older
+- The page has too many comments in its code
+- Distance changes the code
+: Fewer round trips, a CDN for static files, and servers nearer the users reduce distance-driven delay.
+
+? A program does a sort inside a loop over the same data. Why can this be slow?
+= It repeats expensive work each pass; sorting once outside the loop does it once
+- Sorting is always instant
+- Loops can't contain sorts
+- It is slow only on Fridays
+: Move work that gives the same result every time out of the loop. Repeated O(n log n) inside O(n) adds up quickly.
+
+? Why can doing heavy work on the main (UI) thread make an app feel frozen?
+= The thread that draws the screen and reacts to taps is busy, so nothing updates until it finishes
+- The screen turns off automatically
+- Main threads can only run one line per second
+- Phones do not have threads
+: Move heavy work to a background worker, or split it into small chunks, so the UI can keep responding.
+
+? What does "premature optimisation" warn against?
+= Making code complex for speed before you know it is slow, or where
+- Optimising after the release
+- Writing tests too early
+- Using fast computers
+: Write clear code first, measure, then optimise the measured hot spots. Unmeasured "optimisations" often add bugs and no speed.
+
+@topic logging
+@difficulty hard
+
+? What makes an error log line actionable?
+= It says what failed, with which inputs or IDs, and includes the error message and stack trace
+- It is written in capital letters
+- It contains only the word "error"
+- It is as short as possible
+: Someone reading it at 3 a.m. needs context: which user or request, which operation, and why it failed.
+
+? Why should log messages avoid string-building expensive data at DEBUG level in hot code paths?
+= The work is done even when DEBUG is turned off, slowing everything down
+- DEBUG messages are always shown to users
+- Strings can't be logged
+- It makes the logs too accurate
+: Use the logger's lazy formatting or a level check, so disabled messages cost almost nothing.
+
+? A service writes gigabytes of logs per hour and the disk fills up. What is the usual fix?
+= Lower noisy log levels and rotate (and expire) old log files
+- Delete the logging code entirely
+- Buy a bigger disk every week
+- Log everything twice
+: Log rotation caps file size and age. Noise also hides the lines that matter.
+
+? Why include a timestamp with a time zone (or UTC) in log lines?
+= To line up events from different machines and users in the right order
+- Because logs can't be read without it
+- To make files smaller
+- To hide the error message
+: Mixed local times make timelines wrong. Use UTC (ISO 8601) everywhere and convert only for display.
+
+? What is the difference between logs and metrics?
+= Logs record individual events in detail; metrics are numbers counted or measured over time
+- Metrics are always more detailed than logs
+- Logs can only be read by machines
+- There is no difference
+: Metrics tell you that the error rate jumped at 14:02. Logs tell you what each failing request was doing.
+
+@topic observability
+@difficulty hard
+
+? What is an SLO (service level objective)?
+= A target for how reliable a service should be, such as 99.9% of requests succeeding
+- A type of database
+- A programming language
+- A list of server names
+: SLOs turn "is it working?" into a number, and say how much failure (the error budget) is acceptable.
+
+? Why is p99 latency often more useful than the average?
+= It shows how slow the slowest 1% of requests are, which averages hide
+- It is always lower than the average
+- It counts only the fastest requests
+- It is easier to compute than an average
+: A few very slow requests barely move the average but ruin those users' experience, and often point to a real problem.
+
+? What is "alert fatigue"?
+= So many unimportant alerts that people start ignoring them, including the real ones
+- Servers getting tired after running for a long time
+- Users complaining too often
+- An alert that fires only once
+: Alert on symptoms users feel (errors, latency), and make every alert something a person should act on.
+
+? What is a dashboard most useful for during an incident?
+= Seeing quickly what changed and when: error rates, latency, traffic and deploys
+- Writing the fix
+- Replacing the logs
+- Sending emails to users
+: Lining up graphs with deploy times often shows the cause within minutes.
+
+? What is synthetic monitoring?
+= Running scripted checks against the live service regularly, as a fake user would
+- Monitoring with fake data only
+- A monitor that never alerts
+- Testing code before writing it
+: A script that logs in and loads the main page every minute finds outages even when real traffic is quiet.
+
+? Why tag metrics and logs with the release version?
+= To see at once whether a problem started with a particular deploy
+- To make the logs shorter
+- Because version numbers are required by law
+- To slow down attackers
+: When errors appear only on the new version, the cause is almost certainly in what changed.
+
+@topic concurrency
+@difficulty hard
+
+? What is an atomic operation?
+= One that happens completely or not at all, with no other thread able to see it half done
+- An operation on very small numbers
+- An operation that runs very fast
+- An operation that can't fail
+: Read-modify-write steps like counter += 1 are not atomic by default; use atomic types, locks or database transactions.
+
+? What is the usual way to avoid deadlocks when code needs two locks?
+= Always take the locks in the same fixed order everywhere
+- Take the locks in random order
+- Never release any lock
+- Use as many locks as possible
+: A deadlock needs a cycle: A waits for B while B waits for A. A global lock order makes the cycle impossible.
+
+? What does "idempotent" mean for an operation such as a payment request?
+= Doing it twice has the same effect as doing it once
+- It can only be done once ever
+- It runs on two servers at the same time
+- It never returns an error
+: With an idempotency key, a retried payment is recognised and not charged twice.
+
+? Two users edit the same document and one user's changes silently disappear. What is this classic bug called?
+= A lost update
+- A memory leak
+- An off-by-one error
+- A syntax error
+: Each saved the version they read, overwriting the other. Version checks (optimistic locking) or merging prevent it.
+
+? What does optimistic locking do?
+= Lets everyone read freely, and rejects a write if the data changed since it was read
+- Locks every row forever
+- Assumes that conflicts never happen and ignores them
+- Locks only on weekends
+: A version number on each record lets the database refuse a stale write, so the second writer must reload and retry.
+
+? Why can adding print statements make a race condition "disappear"?
+= Printing changes the timing, so the unlucky interleaving stops happening
+- Print statements fix memory
+- Printing locks every variable
+- Races only happen in silent programs
+: Such "heisenbugs" vanish when observed. Reason about the shared state, or use tools like thread sanitisers.
+
+@topic memory-leaks
+@difficulty hard
+
+? A cache stores every result forever. What does it eventually cause?
+= Unbounded memory growth: a leak in practice, even though every object is "in use"
+- Faster startup
+- Lost data
+- A syntax error
+: Give caches a size limit or an expiry (for example LRU), so old entries are dropped.
+
+? What does comparing two heap snapshots, taken before and after an action, show?
+= Which objects were created and never freed, so you can see what is piling up
+- How fast the CPU is
+- Which lines have syntax errors
+- The network latency
+: Repeat the suspect action several times between snapshots. Objects whose count keeps growing are your leak.
+
+? Why can closures cause memory leaks?
+= A long-lived function keeps alive every variable it captured, including large ones it no longer needs
+- Closures delete variables too early
+- Closures always copy the whole program
+- Closures can't be garbage collected ever
+: A callback stored for a long time holds its whole scope. Avoid capturing big objects, and remove callbacks you don't need.
+
+? A single-page app gets slower the longer it stays open. What is a likely cause?
+= Components or listeners that are never cleaned up, piling up in memory
+- The screen getting older
+- Too few CSS files
+- The browser's history being too short
+: Remove listeners, clear timers and close subscriptions when a component unmounts.
+
+? What is the difference between a memory leak and high but stable memory use?
+= A leak keeps growing over time; stable use levels off at what the program needs
+- There is no difference
+- A leak always uses less memory
+- Stable memory use always crashes
+: Watch memory over hours. A steady upward slope that never comes back down is the sign of a leak.
+
+@topic root-cause
+@difficulty hard
+
+? What is the difference between mitigating an incident and fixing it?
+= Mitigation stops the harm quickly (for example a rollback); the fix removes the cause for good
+- They are the same thing
+- Mitigation is always permanent
+- Fixing must happen before mitigation
+: First restore service, then find and fix the root cause calmly, and finally prevent it from recurring.
+
+? A bug happens only on one server out of ten. Where should you look first?
+= At what is different about that server: config, version, hardware or data
+- At the code that all ten servers share, line by line
+- At the users' computers
+- Nowhere: it must be random
+: Comparing the odd one out with a healthy twin narrows the search to the differences.
+
+? What is a contributing factor in an incident review?
+= Something that made the incident possible or worse, even if it was not the trigger
+- The person to blame
+- The time the incident started
+- The final fix
+: Missing alerts, unclear runbooks and risky defaults rarely cause outages alone, but fixing them prevents the next one.
+
+? Why is "human error" a weak root cause?
+= It explains nothing about why the system allowed the mistake, so it will happen again
+- Humans never make mistakes
+- It is too long to write
+- It is always the right answer
+: Ask why the error was easy to make and hard to notice. Guardrails, checks and automation are the real fixes.
+
+? A system works for a month, then fails on the same day every month. What should you suspect?
+= Something date- or schedule-driven: a monthly job, a log rotation, an expiring certificate or token
+- Random hardware failure
+- A typo in the user interface
+- The weather
+: Regular patterns point to regular causes. Line the failures up with scheduled tasks and expiry dates.
+
+? Why reproduce a production bug in a safe environment before fixing it?
+= To confirm you have found the real cause, and to test the fix without risking users
+- Because production can't be read
+- To make the fix take longer
+- Because bugs disappear in production
+: A fix for a cause you only guessed may change nothing. A local repro proves both cause and fix.
+
+? An action item from a postmortem is "be more careful". Why is that weak?
+= It is not specific or checkable, so nothing actually changes
+- It is too specific
+- It takes too long to do
+- It blames the system
+: Good action items are concrete and owned: "add a check that rejects config X", "alert when Y exceeds Z".
