@@ -1,0 +1,301 @@
+# System Design arena, set 3: more first steps, so new players meet plenty of
+# easy questions in the early chapters.
+
+@topic client-server
+@difficulty easy
+
+? You type a web address and press Enter. What happens first?
+= The browser looks up the server's IP address with DNS
+- The server sends the page before being asked
+- The browser downloads every website
+- The database sends an email
+: Name lookup, then a connection to that address, then the HTTP request, then the response.
+
+? What is "the cloud", in simple terms?
+= Servers in someone else's data centre that you rent and use over the internet
+- Weather data stored online
+- A wireless network in the sky
+- Your phone's storage
+: AWS, Azure, Google Cloud and Oracle Cloud rent machines, storage and databases by the hour.
+
+? What is a data centre?
+= A building full of servers, with power, cooling and network connections
+- An office where data is typed in by hand
+- A single computer's hard disk
+- A type of database
+: Cloud providers run many data centres in different regions, so services can run close to users and survive local failures.
+
+? Why do mobile apps usually talk to a backend through an API instead of straight to a database?
+= The API checks permissions and keeps the database's credentials off users' phones
+- Phones can't use the internet
+- Databases can't answer more than one phone
+- APIs make phones charge faster
+: Anything shipped in an app can be extracted. The API is the guarded door; the database stays private.
+
+@topic http
+@difficulty easy
+
+? What is the body of an HTTP response?
+= The actual content returned, such as HTML, JSON or an image
+- The list of headers only
+- The URL that was requested
+- The server's IP address
+: Headers describe the response (type, length, caching); the body is the data itself.
+
+? What format do most modern web APIs use to send data?
+= JSON
+- Word documents
+- Screenshots
+- MP3 files
+: JSON is text, easy for people to read and for every language to parse.
+
+? What does the Cache-Control header in a response do?
+= Tells browsers and CDNs whether and how long they may reuse the response
+- Encrypts the response
+- Deletes old caches on the server
+- Controls the speed of the network
+: Cache-Control: max-age=3600 lets a copy be reused for an hour without asking the server again.
+
+? Status 429 means:
+= Too many requests: the client hit a rate limit
+- The page was not found
+- The request succeeded
+- The server is being upgraded
+: Well-behaved clients slow down and retry later, often after the time given in a Retry-After header.
+
+@topic data-storage
+@difficulty easy
+
+? What is a schema in a relational database?
+= The defined structure: which tables exist, their columns and their types
+- A backup file
+- A list of users
+- A diagram drawn by hand only
+: The schema makes data predictable. Changing it on a big live table needs a careful migration.
+
+? Why store a user's password as a hash rather than as plain text?
+= If the database leaks, the real passwords are not revealed directly
+- Hashes are shorter
+- Plain text can't be stored in databases
+- Hashes make login faster
+: Use a slow, salted password hash such as bcrypt, scrypt or Argon2, never plain text or a fast hash.
+
+? What is a foreign key?
+= A column that refers to the primary key of a row in another table
+- A key from another country
+- The database's admin password
+- A random ID for each query
+: An order's user_id points at a row in users. Foreign keys let the database keep such links valid.
+
+? What does "durable" mean for a saved write?
+= Once confirmed, it survives crashes and power cuts
+- It is stored in memory only
+- It can be changed by anyone
+- It is deleted after a day
+: Databases confirm a write after it is safely on disk (often in a write-ahead log), not just in memory.
+
+? What is an in-memory database (like Redis) best at?
+= Very fast reads and writes of small values, such as caches, sessions and counters
+- Storing years of large video files
+- Replacing every other database for all data
+- Running without any memory
+: Memory is fast but limited and more expensive than disk. Keep the main record of important data in a durable store.
+
+@topic caching
+@difficulty easy
+
+? A browser shows yesterday's version of a page. Which cache is the likely cause?
+= The browser's own cache
+- The database's index
+- The server's CPU
+- The user's keyboard
+: Browsers keep copies according to cache headers. A hard refresh, or versioned file names, bypass the stale copy.
+
+? Why is a cache usually much smaller than the database behind it?
+= It only needs the hot data that is read often, and fast memory costs more than disk
+- Caches can't hold more than 100 items
+- Databases are always tiny
+- Small caches are required by law
+: A small fraction of data often serves most reads, so a modest cache gives a big speed-up.
+
+? What does "warming" a cache mean?
+= Filling it with likely-needed data before traffic arrives, so the first users aren't slow
+- Heating the server room
+- Deleting the cache slowly
+- Making the cache use more CPU
+: A cold cache sends every request to the database at once, for example right after a deploy or restart.
+
+? What is the "hit ratio" of a cache?
+= The share of requests answered from the cache
+- How hard the cache is hit by attackers
+- The cache's size in gigabytes
+- The number of servers using it
+: A 95% hit ratio means only 1 in 20 requests reaches the slow source.
+
+@topic scaling
+@difficulty easy
+
+? What is a "bottleneck"?
+= The one part whose limit holds back the whole system
+- A part that is never used
+- A type of server rack
+- A bug that crashes the browser
+: Speeding up anything other than the bottleneck changes little. Measure to find it.
+
+? Why does a single server eventually stop being enough?
+= Its CPU, memory, disk or network reaches its limit as users grow
+- Servers get slower every day on their own
+- Servers can only run for a year
+- More users make the code longer
+: Every machine has limits. Past them, latency rises sharply and requests start failing.
+
+? Where should user sessions live so any app server can handle any user?
+= In a shared store such as Redis or the database, or in a signed token the client carries
+- In the memory of the first server the user hit
+- In a text file on one server
+- Nowhere: sessions aren't needed
+: Shared or client-carried sessions keep app servers stateless, so the load balancer can send requests anywhere.
+
+? What does it mean that a system "scales"?
+= It can handle more load by adding resources, without being redesigned
+- It gets bigger files over time
+- It weighs more after updates
+- It always runs faster for one user
+: A system that needs a rewrite at every growth step doesn't scale; one that adds servers does.
+
+@topic load-balancing
+@difficulty easy
+
+? Users see one address, such as api.example.com, but there are ten servers. What makes this work?
+= A load balancer (or DNS) answers on that address and passes requests on to the servers
+- Each user is given a different domain
+- The ten servers share one CPU
+- The browser connects to all ten at once
+: The single public entry point hides how many servers sit behind it, so servers can be added or removed freely.
+
+? During a deploy, how can servers be updated without downtime?
+= Take them out of the load balancer one or a few at a time, update, and put them back
+- Turn everything off and on again together
+- Update the code while it serves users, without restarting
+- Ask users to stop visiting during the update
+: A rolling deploy keeps enough servers serving at every moment. Health checks confirm each new one before it gets traffic.
+
+? Can a load balancer itself be a single point of failure?
+= Yes, unless it is run in a redundant pair or as a managed, replicated service
+- No, load balancers never fail
+- Only if it has no servers behind it
+- Only at night
+: Cloud load balancers are redundant by design. A self-run one needs a standby that takes over its address.
+
+@topic queues
+@difficulty easy
+
+? A website lets users export a big report. Why use a queue for it?
+= The report can take minutes; the user gets "we'll email it" now instead of a timed-out page
+- Reports can't be made without a queue
+- Queues make reports smaller
+- It is the only way to read a database
+: Long jobs go to background workers. The request returns at once with a job ID or a promise of notification.
+
+? What is a producer, in queue terms?
+= The part of the system that puts messages into the queue
+- The part that reads messages from the queue
+- The company that made the server
+- The queue's storage disk
+: Producers and consumers can be scaled, deployed and restarted independently.
+
+? Why do queues help during sudden traffic spikes?
+= They absorb the burst and let workers process it at a steady pace
+- They make the spike disappear
+- They delete extra requests
+- They slow down every user on purpose
+: A queue turns a spike into a backlog that drains over the next minutes, instead of an overload.
+
+@topic api-design
+@difficulty medium
+
+? A mobile app makes 12 API calls to draw one screen. What is a common improvement?
+= An endpoint (or GraphQL query) that returns everything the screen needs in one response
+- Make each call slower
+- Draw the screen without data
+- Add 12 more calls
+: Each call pays a network round trip. On mobile networks, fewer and larger responses are usually much faster.
+
+? Why should an API not return a user's password hash or internal fields, even to that user?
+= Responses can leak through logs, caches and browser tools; return only what the client needs
+- It would make the response too fast
+- Hashes can't be sent as JSON
+- Clients delete such fields anyway
+: Build responses from an explicit list of public fields, not by dumping the database row.
+
+? What is the difference between PUT and PATCH, typically?
+= PUT replaces the whole resource; PATCH changes only the fields sent
+- PUT deletes; PATCH creates
+- They are both for reading data
+- PATCH is only for images
+: Sending a whole object with PUT can overwrite fields another client just changed; PATCH limits the blast radius.
+
+? Why validate every request's input on the server, even if the app already checks it?
+= Requests can be sent by anything, not just your app, so the server must never trust them
+- Apps never check input
+- Validation makes the server slower on purpose
+- Servers can't read app code
+: Client checks are for a nice user experience; server checks are for correctness and security.
+
+@topic reliability
+@difficulty medium
+
+? What is a health check endpoint usually expected to report?
+= Whether the service can do its job, for example that it can reach its database
+- The CPU model of the server
+- The number of lines of code
+- The name of the developer
+: Load balancers and orchestrators route around, or restart, instances whose health checks fail.
+
+? Why keep servers in more than one availability zone?
+= A power or network failure in one data centre doesn't take the service down
+- It makes each request faster
+- Each zone has different code
+- Zones are cheaper than one data centre
+: Zones in a region are separate buildings with independent power, close enough for fast replication.
+
+? Why is a rollback plan part of every deployment?
+= A bad release can be undone quickly, before many users are hurt
+- Rollbacks make deployments faster
+- Every release is always bad
+- It is only needed for databases
+: Keep the previous version ready, and make database changes backward compatible so the old code still works.
+
+@topic cdn
+@difficulty medium
+
+? Why do CDNs cut page load time even for users near your server?
+= They hold copies of heavy files and answer from optimised edge servers, taking load off yours
+- They make files larger
+- They work only for faraway users
+- They replace the browser
+: Edge servers are tuned for serving files, often support newer protocols, and free your server for dynamic work.
+
+? Which header strongly affects how long a CDN keeps a file?
+= Cache-Control (for example max-age or s-maxage)
+- User-Agent
+- Content-Language
+- Accept-Encoding only
+: CDNs follow your caching headers. s-maxage applies to shared caches like CDNs, separately from browsers.
+
+@topic replication
+@difficulty medium
+
+? Why can't replicas alone protect you from an accidental "DELETE FROM users"?
+= The delete is copied to every replica too; only backups let you go back in time
+- Replicas ignore deletes
+- Replicas are always a day behind
+- Deletes only happen on replicas
+: Replication protects against machines failing, not against bad commands. Keep point-in-time backups.
+
+? Why are reads from replicas sometimes slightly out of date?
+= Changes take a moment to travel from the leader and be applied
+- Replicas store data in a different language
+- Replicas only update once a year
+- Reads are always out of date everywhere
+: The delay is usually milliseconds, but grows under heavy load. Design for it where freshness matters.

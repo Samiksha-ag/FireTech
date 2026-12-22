@@ -31,7 +31,7 @@ export const TRACKS = Object.freeze([
   {
     id: 'placements',
     name: 'Crack campus placements',
-    goal: 'The DSA patterns and CS fundamentals (OOP, networks, DBMS, OS) that coding rounds and interviews ask about.',
+    goal: 'The DSA patterns and CS fundamentals (OOP, networks, DBMS, OS) that coding rounds ask about, and the system design basics SDE interviews expect.',
     steps: [
       ...steps('dsa', 0, 2, 4, 6),
       ...steps('core-cs', 5),
@@ -40,6 +40,7 @@ export const TRACKS = Object.freeze([
       ...steps('dsa', 15, 18, 25),
       ...steps('core-cs', 25, 30, 35),
       ...steps('dsa', 35, 40, 45, 50),
+      ...steps('system-design', 0, 5, 8, 12),
     ],
   },
   {
@@ -53,6 +54,7 @@ export const TRACKS = Object.freeze([
       ...steps('debugging', 0, 9),
       ...steps('development', 28, 34),
       ...steps('core-cs', 12),
+      ...steps('system-design', 0, 5, 8),
       ...steps('development', 40, 50, 60, 70, 80),
     ],
   },

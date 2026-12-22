@@ -1,0 +1,496 @@
+# System Design arena, set 2: what changes at scale, and whole designs.
+# Chapters: replication (20), sharding (25), reliability (30), CDNs (35),
+# estimates (40), consistency (50), streams (60), classic designs (70),
+# trade-offs (80).
+
+@topic replication
+@difficulty medium
+
+? What is database replication?
+= Keeping copies of the same data on several machines
+- Splitting data into separate parts
+- Deleting duplicate rows
+- Compressing the database
+: Copies give read capacity and survive a machine failing. Splitting data across machines is sharding, a different idea.
+
+? In leader-follower (primary-replica) replication, where do writes go?
+= To the leader, which then sends the changes to the followers
+- To any follower at random
+- To every client directly
+- Nowhere: replicas are read-only copies of nothing
+: One writer keeps the order of changes simple. Followers apply the same changes and serve reads.
+
+? A user saves a comment, reloads, and it is missing for a second. What is a likely cause?
+= Replication lag: the read went to a replica that hadn't received the write yet
+- The comment was deleted by a moderator
+- The browser cache is too small
+- The database lost the data
+: A common fix is "read your own writes": send a user's reads to the leader for a short time after they write.
+
+? What is asynchronous replication's main risk?
+= If the leader fails, its most recent writes may not have reached any follower and are lost
+- It makes reads slower
+- It can't copy text
+- It needs a human to approve each copy
+: Synchronous replication waits for a follower to confirm each write, which is safer but slower.
+
+? What is failover?
+= Switching to a standby (such as promoting a follower to leader) when the primary fails
+- Letting the system fail on purpose
+- Moving data to cheaper disks
+- Turning off logging
+: Automatic failover cuts downtime, but must be careful never to end up with two leaders.
+
+@difficulty hard
+
+? What is "split brain" in a replicated system?
+= Two nodes both believe they are the leader and accept conflicting writes
+- A server with two CPUs
+- A database split into two shards
+- A replica that is always offline
+: Quorums and fencing tokens make sure only one leader can write, even during network splits.
+
+? In multi-leader replication, two users edit the same record in different regions at once. What must the system have?
+= A conflict-resolution rule, such as last-writer-wins or merging
+- Nothing: conflicts can't happen
+- A single global lock on every write
+- A rule that deletes both edits
+: Accepting writes in several places means conflicts will happen. Last-writer-wins is simple but silently drops one edit.
+
+? A quorum system has 5 replicas, writes wait for 3, and reads ask 3. Why does every read see the latest write?
+= Any 3 replicas and any other 3 out of 5 must overlap in at least one replica
+- Reads always go to the leader
+- Writes go to every replica
+- Replicas never fail
+: With W + R > N, the read set and write set always share a node, so at least one reply has the newest value.
+
+@topic sharding
+@difficulty medium
+
+? What is sharding?
+= Splitting a large dataset across several databases, each holding part of it
+- Making exact copies of a database
+- Encrypting each row separately
+- Deleting old data
+: Each shard holds a slice, for example users A to M and N to Z, so no single machine must hold or serve everything.
+
+? Why is choosing the shard key so important?
+= It decides how evenly data and traffic spread, and which queries stay on one shard
+- It sets the database password
+- It controls the backup schedule
+- It can be changed instantly at any time
+: A good key spreads load evenly and keeps related data together. A bad one creates hot shards and slow cross-shard queries.
+
+? A social app shards by country, and one country has most of the users. What is the problem?
+= A hot shard: one database gets most of the load while the others sit idle
+- The data becomes encrypted
+- Cross-shard joins become faster
+- Nothing: this is ideal
+: Shard keys with skewed values concentrate load. Hashing a high-cardinality key like user ID spreads it.
+
+? Why are queries that join data across shards expensive?
+= They must ask many shards and combine the results in the application
+- Shards can't be queried
+- Joins are not allowed in SQL
+- They delete data
+: Design the shard key so the most common queries need only one shard.
+
+@difficulty hard
+
+? What problem does consistent hashing solve?
+= When a node is added or removed, only a small part of the keys move instead of almost all of them
+- It encrypts the keys
+- It makes every key the same length
+- It sorts keys alphabetically
+: With plain hash(key) mod N, changing N remaps nearly every key. A hash ring with virtual nodes moves only about 1/N of them.
+
+? Why do systems using consistent hashing use many "virtual nodes" per server?
+= To spread keys more evenly, and share a failed server's load among many others
+- To make each server faster
+- To store more copies of the code
+- To reduce the number of keys
+: With few points on the ring, some servers get big arcs. Many virtual points even out the shares.
+
+? Re-sharding a live database from 4 to 8 shards is risky. What makes it safer?
+= Copy data in the background, write to both old and new places for a while, verify, then switch reads
+- Stop the whole app for a week
+- Delete half the data first
+- Move all data in one big transaction
+: Online migrations run old and new side by side until the new layout is proven, then cut over.
+
+@topic reliability
+@difficulty medium
+
+? What does "99.9% availability" allow, roughly, in downtime per month?
+= About 43 minutes
+- About 4 minutes
+- About 7 hours
+- About 3 days
+: A 30-day month has 43,200 minutes; 0.1% of that is 43.2 minutes. Each extra nine cuts it by ten.
+
+? What is redundancy?
+= Having spare copies of components so one failing doesn't stop the system
+- Writing the same code twice
+- Storing data only once
+- Removing all backups
+: Two servers behind a load balancer, replicas of a database, a second region: each removes a single point of failure.
+
+? Why add a timeout to every call to another service?
+= So a slow or hung service can't make your requests wait forever and pile up
+- To make calls faster
+- Because networks never fail
+- To save memory in the database
+: Without timeouts, one slow dependency ties up all your threads and connections, and you fail too.
+
+? What is graceful degradation?
+= Keeping the core working with reduced features when a part fails
+- Turning the whole site off during problems
+- Slowly deleting old features
+- Lowering image quality forever
+: If recommendations are down, still show the product page, just without "you may also like".
+
+@difficulty hard
+
+? What does a circuit breaker do?
+= Stops calling a failing service for a while, failing fast instead, then tries again carefully
+- Cuts the power to a server
+- Breaks a long request into parts
+- Restarts the database every hour
+: Hammering a struggling service makes recovery harder. The breaker gives it room and keeps your threads free.
+
+? Why add random jitter to retry delays?
+= So thousands of clients don't all retry at exactly the same moment
+- To make retries slower on purpose for fun
+- Because computers can't wait exact times
+- To encrypt the request
+: Synchronised retries arrive as waves that knock the service down again. Jitter spreads them out.
+
+? What is the bulkhead pattern?
+= Isolating resources (such as separate connection pools) so one overloaded part can't sink the rest
+- Building servers inside ships
+- Using one shared pool for everything
+- Retrying every request three times
+: Like a ship's compartments: if calls to one slow service use their own pool, other features keep their capacity.
+
+? What is load shedding?
+= Rejecting some requests on purpose during overload, so the rest still succeed
+- Deleting old logs
+- Moving servers to a cooler room
+- Accepting every request no matter what
+: A fast "try again later" for some is better than everyone timing out. Shed the least important traffic first.
+
+? Why practise failure on purpose, such as killing servers in a test (chaos engineering)?
+= To find weaknesses on your terms before a real outage finds them
+- To make users angry
+- Because servers last longer that way
+- To test the developers' typing speed
+: Failover that has never been tested usually doesn't work when needed. Controlled experiments prove it does.
+
+@topic cdn
+@difficulty medium
+
+? What does a CDN (content delivery network) do?
+= Serves copies of files from servers close to users around the world
+- Stores the main database
+- Writes the website's code
+- Sends emails to users
+: A user in Chennai gets images from a nearby edge server instead of one in another continent, cutting latency.
+
+? Which content benefits most from a CDN?
+= Static files like images, scripts, styles and videos
+- Each user's private bank details
+- Data that changes every millisecond for each user
+- Database transactions
+: Files that are the same for everyone cache perfectly at the edge. Personal data usually comes from the origin.
+
+? A new version of app.js is deployed, but users still get the old one from the CDN. What is the usual fix?
+= Put a version or hash in the file name (app.3f9a.js), so the new file has a new URL
+- Ask users to clear their browser
+- Turn the CDN off
+- Make the file smaller
+: Content-hashed names can be cached forever; a change simply produces a new URL.
+
+@difficulty hard
+
+? What is the "origin" in CDN terms?
+= The server that holds the original content, which the CDN fetches from on a cache miss
+- The first user to visit a page
+- The country where the CDN started
+- The user's browser
+: The CDN shields the origin. A high hit rate means the origin sees only a small share of the traffic.
+
+? Why can a CDN help absorb a DDoS attack?
+= Its huge, spread-out capacity soaks up traffic before it reaches your origin server
+- It deletes the attackers' computers
+- It makes your server invisible to everyone
+- It slows down all users equally
+: A flood that would overwhelm one server is spread across hundreds of edge locations.
+
+@topic estimation
+@difficulty medium
+
+? An app has 10 million daily users, each making 10 requests a day. About how many requests per second is that on average?
+= About 1,200
+- About 12
+- About 120,000
+- About 10 million
+: 100 million requests / 86,400 seconds ≈ 1,157. Peaks are often 2 to 5 times the average.
+
+? Which is faster: reading 1 MB from memory, or one network round trip between continents?
+= Reading 1 MB from memory (microseconds versus around 100+ milliseconds)
+- The round trip between continents
+- They take exactly the same time
+- Neither can be measured
+: Memory is fast, disks slower, and long network hops slowest of all. Designs that avoid cross-continent trips feel fast.
+
+? Users upload 1 million photos a day, 2 MB each. Roughly how much new storage is that per year?
+= About 730 TB
+- About 730 GB
+- About 73 GB
+- About 7 PB
+: 2 MB × 1 million = 2 TB a day; × 365 ≈ 730 TB. Replicas and thumbnails multiply it further.
+
+? Why do quick estimates come first in a system design?
+= They show which parts need special design (storage, bandwidth, peak load) and which are easy
+- They replace building the system
+- They must be exactly right
+- They are only for managers
+: Order-of-magnitude numbers tell you if one database is enough, or if you need sharding, caching or a CDN.
+
+@difficulty hard
+
+? A service handles 5,000 requests per second, and each takes 200 ms of server time. Roughly how many requests are in progress at once?
+= About 1,000
+- About 25
+- About 5,000
+- About 200
+: Little's law: in-flight = arrival rate × time in system = 5,000 × 0.2 s = 1,000. It sizes thread and connection pools.
+
+? A chat app has 1 million users online, each holding one WebSocket. If one server holds 50,000 connections, how many servers are needed, at minimum?
+= 20, plus spare capacity for failures and peaks
+- 2
+- 200
+- 1
+: 1,000,000 / 50,000 = 20. Real plans add headroom, since a full server can't take its share when another dies.
+
+? A video is 100 MB, and 10,000 people start watching in the same minute. Why does a CDN matter here?
+= Serving it from one origin would need about 1 TB per minute of bandwidth
+- 100 MB is too large for any server to store
+- Videos can't be sent over HTTP
+- The CDN makes the video shorter
+: 10,000 × 100 MB = 1 TB. Spread over edge servers, each carries a small share.
+
+@topic consistency
+@difficulty hard
+
+? What does the CAP theorem say?
+= During a network partition, a distributed system must choose between consistency and availability
+- Every system is always consistent, available and partition-proof
+- Caching, APIs and Performance can't coexist
+- Databases need three copies
+: When nodes can't talk, either refuse some requests (stay consistent) or answer with possibly stale data (stay available).
+
+? What is eventual consistency?
+= If writes stop, all replicas will converge to the same value after some time
+- Data is never consistent
+- Every read always sees the latest write
+- Data is consistent only on weekends
+: Like counts and feeds often accept a short delay. Bank balances usually need stronger guarantees.
+
+? Which data usually needs strong consistency?
+= Account balances and stock levels where overselling or double-spending is unacceptable
+- The number of likes on a post
+- A list of trending hashtags
+- A cached avatar image
+: Where wrong data costs money or trust, pay for coordination. Where a short delay is harmless, eventual is fine.
+
+? What does PACELC add to CAP?
+= Even without a partition, systems trade latency against consistency
+- Nothing: it is the same theorem
+- It removes the need for replicas
+- It is a database brand
+: Waiting for replicas to agree takes time on every request, not only during failures.
+
+? What is a distributed transaction, and why is it avoided when possible?
+= A transaction across several services or databases; it needs slow coordination and fails in complex ways
+- A transaction made by two users; it is illegal
+- A local database update; it is too fast
+- A backup copy; it uses too much space
+: Two-phase commit blocks if the coordinator dies. Many systems use sagas: local steps with compensating undo steps.
+
+? What is a saga?
+= A sequence of local transactions, each with a compensating action to undo it if a later step fails
+- A very long log file
+- A single global lock
+- A database index type
+: Booking a trip: reserve flight, then hotel; if the hotel fails, cancel the flight. No global lock needed.
+
+? What does a vector clock (or version vector) help detect?
+= Whether two updates happened one after the other or concurrently (a conflict)
+- The exact time of day on every server
+- The fastest server in a cluster
+- How many users are online
+: Wall clocks drift between machines. Version vectors track causality, so true conflicts can be found and resolved.
+
+@topic streaming
+@difficulty hard
+
+? How is an event log such as Kafka different from a simple task queue?
+= Events are kept for a period and many consumers can read them independently, each from its own position
+- Each message is deleted the moment one worker reads it
+- It can only hold one message at a time
+- It doesn't preserve any order
+: A log lets new consumers replay history, and analytics and search can each read the same stream at their own pace.
+
+? Why are events in a stream usually ordered only within a partition?
+= Total ordering across all partitions would need one bottleneck; per-key ordering is enough for most uses
+- Ordering is impossible in computers
+- Partitions are random every time
+- Events have no timestamps
+: Use the entity ID (such as order ID) as the partition key, so all events for one order arrive in order.
+
+? What is change data capture (CDC)?
+= Streaming every change made to a database so other systems can react or stay in sync
+- Encrypting database changes
+- Capturing screenshots of the database
+- Deleting old changes
+: Search indexes and caches can be updated from the change stream instead of the app writing to everything.
+
+? Why is "exactly once" processing hard in stream processing?
+= Failures and retries mean a message may be processed again, so it needs idempotent writes or transactions
+- Messages can't be read twice
+- Streams have no failures
+- Exactly once is the default everywhere
+: Most systems deliver at least once and make the effects idempotent, which gives "effectively once".
+
+? What is event sourcing?
+= Storing every change as an event and building the current state by replaying them
+- Saving only the latest state
+- Getting events from social media
+- Deleting old events every day
+: The full history allows audits and rebuilding views, at the cost of more complexity and storage.
+
+@topic case-studies
+@difficulty hard
+
+? Designing a URL shortener, how are short codes usually made unique?
+= Encode a unique ID (from a counter or ID generator) in base 62, or hash and check for collisions
+- Use the first 6 letters of the long URL
+- Pick random letters without checking
+- Ask the user to choose every code
+: Base62 of a 64-bit ID gives short, unique codes. Hashing is fine too, but collisions must be handled.
+
+? A URL shortener gets 100 redirects for every new link. What helps it most?
+= Caching popular codes in memory, since reads dominate
+- A bigger write database
+- Sending every redirect through a queue
+- Disabling HTTPS
+: The workload is read-heavy and small. A cache in front of the store answers almost every redirect from memory.
+
+? In a chat app, how do messages reach a user who is connected to a different server?
+= Servers share messages through a pub/sub layer, and the user's server pushes them over its WebSocket
+- The sender's phone connects to every server
+- The message is emailed
+- Users must be on the same server to chat
+: A shared bus (or a routing table of who is where) connects servers, so senders and receivers can be on any of them.
+
+? A news feed for a user who follows 300 people: why do many systems build feeds when a post is made ("fan-out on write")?
+= Reading a ready-made feed is fast, and users read far more than they post
+- It uses less storage
+- Posts are rare and reads rarer
+- It avoids all caching
+: Writing a post into each follower's feed costs more on write but makes every feed load cheap.
+
+? Why do feed systems treat celebrities with millions of followers differently?
+= Fanning out one post to millions of feeds is too slow, so their posts are merged in at read time instead
+- Celebrities can't post
+- Their followers don't have feeds
+- It is required by law
+: A hybrid: fan-out on write for normal users, fan-out on read for very popular accounts.
+
+? Designing a rate limiter shared by many API servers, where should the counters live?
+= In a fast shared store such as Redis, so every server sees the same counts
+- In each server's memory only
+- In the users' cookies
+- In the database's slowest table
+: Separate in-memory counters let a client multiply its limit by the number of servers.
+
+? In a matchmaking service for an online game, why group players by skill and region?
+= Fair matches need similar skill, and low latency needs nearby servers
+- To reduce the number of players
+- Because servers can only hold one region
+- To make matches last longer
+: A good matchmaker widens its search over time: fair and fast at first, then accepting a wider gap rather than waiting forever.
+
+? Designing file uploads for large videos, why let clients upload directly to object storage with a signed URL?
+= The app servers don't have to carry gigabytes of data; they only sign a short-lived permission
+- Object storage is the only place files can go
+- Signed URLs make videos smaller
+- It removes the need for authentication
+: Pre-signed URLs offload bandwidth safely: the URL works only for that upload, and only for a short time.
+
+? A ticket-booking system must never sell one seat twice. Which approach fits?
+= Hold the seat with a short reservation, using a transaction or conditional update so only one buyer can claim it
+- Let everyone buy and refund duplicates later
+- Cache seat availability for an hour
+- Accept bookings in any order on many leaders
+: A conditional write ("set taken only if free") makes the race safe. The hold expires if payment doesn't finish.
+
+? A leaderboard of millions of players must show ranks instantly. Which data structure fits?
+= A sorted set, such as Redis ZSET, which keeps scores ordered as they change
+- A plain list sorted on every request
+- One database row per rank recomputed nightly
+- A text file per player
+: Sorted sets update and rank in logarithmic time. Recomputing a full sort per view doesn't scale.
+
+@topic tradeoffs
+@difficulty hard
+
+? When are microservices worth their cost?
+= When separate teams need to build, deploy and scale parts independently
+- Always, even for a one-person project
+- Only when the code is very short
+- When the app has no users
+: Microservices add network calls, deployments and debugging pain. A well-structured monolith is often better early on.
+
+? What is the main trade-off of denormalising data (storing copies in several places)?
+= Faster reads, but every write must update all copies, and they can drift out of sync
+- Slower reads and faster writes always
+- Less storage and fewer bugs
+- No trade-off at all
+: Read-heavy systems often accept the extra write work. The risk is copies that disagree.
+
+? Why might a team choose a managed database service over running their own?
+= Backups, patches and failover are handled for them, at a higher price and with less control
+- Managed services are always free
+- Self-run databases can't store data
+- Managed services never go down
+: Engineering time is expensive. Paying a provider for operations is often the cheapest choice overall.
+
+? Synchronous calls between services are simple. What is their hidden cost?
+= Each call's latency and failures add up, so one slow service slows or breaks the whole chain
+- They use no network
+- They can't return data
+- They are always slower than queues
+: A request through five services is only as available as all five together. Async messaging decouples them.
+
+? Why is "it must handle 100 times our current load" a risky requirement to design for today?
+= Building for that scale now costs time and complexity you may never need; design to grow in steps
+- 100 times is too small
+- Systems can't be scaled later
+- Load never grows
+: Know what would break at 10× and 100×, and prepare, but don't build all of it before you need it.
+
+? Strong consistency, low latency, and surviving a whole region's outage: why is getting all three hard?
+= Keeping regions in agreement needs cross-region round trips on each write, which are slow
+- Regions never fail
+- Latency doesn't depend on distance
+- Consistency is free
+: Physics sets a floor: light takes tens of milliseconds between continents. Every design picks which corner to cut.
+
+? What is the trade-off of pushing work to the client (the browser or app)?
+= Less server load and faster interactions, but the client can't be trusted and devices vary in power
+- No trade-off: clients are always better
+- Servers become unnecessary
+- Clients become more secure
+: Render and validate on the client for speed, but always re-check anything important on the server.

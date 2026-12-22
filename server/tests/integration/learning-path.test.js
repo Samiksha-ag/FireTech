@@ -1,6 +1,6 @@
 import { test, describe, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { xpForLevel, topicUnlocked } from '@firetech/shared/constants';
+import { xpForLevel, topicUnlocked, topicOf } from '@firetech/shared/constants';
 import { CLIENT_EVENTS as C, SERVER_EVENTS as S } from '@firetech/shared/events';
 import { startHarness } from './harness.js';
 
@@ -58,6 +58,36 @@ describe('the level picks the questions (learning path)', () => {
     assert.ok(seen.every((r) => r.difficulty === 'easy'), 'Starter is easy all the way');
     const locked = seen.filter((r) => r.topic && !topicUnlocked('dsa', r.topic, 0));
     assert.deepEqual(locked, [], 'no recursion, hashing or other later topics yet');
+  });
+
+  test('Mixed Tech: language-free questions from several arenas, each open by its own arena\'s chapters', async () => {
+    const p = await h.player('100000095', 'mixer');
+    p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'mixed-tech' });
+    await p.inbox.waitFor(S.QUEUE_STATUS);
+    h.clock.advance(46_000);
+    h.app.service.tickQueues();
+    const found = await p.inbox.waitFor(S.MATCH_FOUND);
+    assert.deepEqual([found.arena, found.difficulty], ['mixed-tech', 'starter']);
+    await h.app.service.flush(); // the lobby snapshot carries the round plan, answer keys included
+    const questions = Object.values(h.persistence.snapshots.get(found.matchId).plan.questions);
+    assert.ok(questions.every((q) => q.language == null), 'no code tied to one language');
+    assert.ok(new Set(questions.map((q) => q.arena)).size >= 2, `arenas: ${[...new Set(questions.map((q) => q.arena))]}`);
+    assert.ok(questions.every((q) => q.difficulty === 'easy'));
+    assert.deepEqual(questions.filter((q) => !topicUnlocked(q.arena, topicOf(q), 0)).map((q) => `${q.arena}/${topicOf(q)}`), [], 'every topic is open at level 0 in its own arena');
+  });
+
+  test('System Design: a new player gets 12 easy rounds, all from How the web works', async () => {
+    const p = await h.player('100000096', 'architect');
+    p.socket.emit(C.QUEUE_JOIN, { mode: 'solo', arena: 'system-design' });
+    await p.inbox.waitFor(S.QUEUE_STATUS);
+    h.clock.advance(46_000);
+    h.app.service.tickQueues();
+    const found = await p.inbox.waitFor(S.MATCH_FOUND);
+    await h.app.service.flush();
+    const questions = Object.values(h.persistence.snapshots.get(found.matchId).plan.questions);
+    assert.equal(questions.length, 12, 'no question repeats');
+    assert.ok(questions.every((q) => q.arena === 'system-design' && q.difficulty === 'easy'));
+    assert.deepEqual([...new Set(questions.map(topicOf))].filter((t) => !['client-server', 'http'].includes(t)), []);
   });
 
   test('a level 15 player gets the Builder tier: the full ramp up to hard', async () => {

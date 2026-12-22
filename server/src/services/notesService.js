@@ -36,6 +36,8 @@ export class NotesService {
   /**
    * The skill map: right and total answers per topic, per arena, over the last
    * SKILLS_MATCHES matches. Same source as the notes, so nothing extra is stored.
+   * Answers count under the question's own arena, so a Mixed Tech match adds to
+   * DSA, Core CS and the rest.
    * Shares the notes rate limit: both read match history.
    */
   async skills(uid) {
@@ -47,8 +49,8 @@ export class NotesService {
         const q = this.questionBank.byId(a.questionId);
         const topic = q && topicOf(q);
         if (!topic) continue;
-        if (!byArena.has(m.arena)) byArena.set(m.arena, new Map());
-        const topics = byArena.get(m.arena);
+        if (!byArena.has(q.arena)) byArena.set(q.arena, new Map());
+        const topics = byArena.get(q.arena);
         const t = topics.get(topic) ?? { topic, right: 0, total: 0 };
         t.total += 1;
         if (a.correct) t.right += 1;
@@ -57,7 +59,10 @@ export class NotesService {
     }
     // Open mistakes per arena, for the "Retry my mistakes" buttons.
     const mistakes = {};
-    for (const m of pendingMistakes(rows, this.profiles?.get(uid)?.fixed)) if (this.questionBank.byId(m.questionId)) mistakes[m.arena] = (mistakes[m.arena] ?? 0) + 1;
+    for (const m of pendingMistakes(rows, this.profiles?.get(uid)?.fixed)) {
+      const q = this.questionBank.byId(m.questionId);
+      if (q) mistakes[q.arena] = (mistakes[q.arena] ?? 0) + 1;
+    }
     const arenas = [...byArena].map(([arena, topics]) => ({ arena, topics: [...topics.values()], mistakes: mistakes[arena] ?? 0 }));
     this.out.toUser(uid, S.SKILLS, { matches: rows.length, arenas });
     return null;

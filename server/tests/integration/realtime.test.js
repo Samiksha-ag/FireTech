@@ -103,7 +103,7 @@ describe('characters, ranks and profiles', () => {
     const { arenas } = await p.inbox.waitFor(S.ARENAS_STATUS);
     assert.deepEqual(
       arenas.map((a) => a.id),
-      ['dsa', 'core-cs', 'development', 'debugging', 'ai'],
+      ['dsa', 'core-cs', 'development', 'debugging', 'ai', 'system-design', 'mixed-tech'],
       'an arena opens once the bank can run it',
     );
     for (const a of arenas) assert.ok(a.tiers.includes('starter'), `${a.id} runs the Starter tier`);

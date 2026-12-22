@@ -324,11 +324,9 @@ export class MatchService {
     const humans = tickets.flatMap((t) => t.members).map(({ uid }) => this.profiles.get(uid));
     const botUids = Array.from({ length: bots }, (_, i) => `bot-${i + 1}`);
     // One question per round for everyone, so it must be open at every human's level.
+    // A question's own arena decides (Mixed Tech plays questions from all of them).
     const eligible = {};
-    for (const h of humans) {
-      const level = learningLevel(h.level, h.placements, arena);
-      eligible[h.uid] = (q) => topicUnlocked(arena, topicOf(q), level);
-    }
+    for (const h of humans) eligible[h.uid] = (q) => topicUnlocked(q.arena, topicOf(q), learningLevel(h.level, h.placements, q.arena));
     const plan = buildRoundPlan({
       // Players who chose different languages share no code: concept and language-free questions only.
       pool: mixedLanguages ? this.questionBank.pool(arena).filter((q) => q.language == null) : this.questionBank.pool(arena),

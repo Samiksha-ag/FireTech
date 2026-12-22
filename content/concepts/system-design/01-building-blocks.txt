@@ -1,0 +1,520 @@
+# System Design arena, set 1: the building blocks, from one server answering
+# one browser up to queues and APIs. Chapters: how the web works (0), storing
+# data (2), caching (5), scaling out (8), queues (12), designing APIs (16).
+
+@topic client-server
+@difficulty easy
+
+? In the client-server model, what does the client do?
+= Sends requests and shows the results, like a browser or a phone app
+- Stores every user's data permanently
+- Answers requests from many other computers
+- Decides which other servers are allowed to run
+: The client asks; the server does the work and answers. One server usually serves many clients at once.
+
+? What is a server, in system design?
+= A program (and the machine it runs on) that waits for requests and answers them
+- Any computer with a screen
+- A cable that connects two computers
+- A file that stores passwords
+: "Server" can mean the software or the machine. Either way, its job is to listen and respond.
+
+? What does DNS do?
+= Turns a name like example.com into the IP address of a server
+- Encrypts web pages
+- Stores the website's images
+- Speeds up the user's Wi-Fi
+: Computers connect to IP addresses. DNS is the internet's phone book, looked up before the first request.
+
+? What is an IP address?
+= A number that identifies a machine on a network, so data can be sent to it
+- The password of a website
+- The name of a web page
+- A type of database
+: IPv4 addresses look like 203.0.113.7; IPv6 addresses are longer. DNS maps friendly names to them.
+
+? What is a port, as in port 443?
+= A number that picks which program on a machine receives the connection
+- A physical socket on the back of the computer
+- The speed of the network in megabits
+- The number of users online
+: One machine can run many services. The IP address finds the machine; the port finds the service. 443 is HTTPS, 80 is HTTP.
+
+? Why do most apps keep the "truth" on the server rather than on the client?
+= Clients can be changed by users, so the server must check and decide anything that matters
+- Clients have no memory
+- Servers are always faster than phones
+- Browsers cannot store data
+: A user can edit anything running on their own device. Scores, payments and permissions must be decided server-side.
+
+? What is the difference between a frontend and a backend?
+= The frontend is what users see and interact with; the backend runs on servers and handles data and logic
+- The frontend is the database; the backend is the website
+- They are two names for the same code
+- The backend runs only at night
+: The frontend (web page, app screen) talks to the backend over APIs. The backend talks to databases and other services.
+
+? What is "latency"?
+= The time a single request takes to get an answer
+- How many users a system has
+- The size of a database
+- The number of servers
+: Latency is measured per request, in milliseconds. Distance, slow databases and extra round trips all add to it.
+
+? What is "throughput"?
+= How much work a system finishes per unit of time, such as requests per second
+- How long one request takes
+- How much a server costs
+- How many bugs a system has
+: Throughput is volume; latency is speed of one item. A system can have high throughput and still feel slow to each user.
+
+? A website goes down whenever its single server reboots. What is this weakness called?
+= A single point of failure
+- A memory leak
+- A race condition
+- An off-by-one error
+: If one part failing takes everything down, it is a single point of failure. Redundancy (a second server) removes it.
+
+? Why can a server answer many users at the same time?
+= It handles requests concurrently, using threads, processes or an event loop
+- Each user gets their own physical server
+- Users take turns in a strict queue of one
+- The internet sends all requests as one
+: Most requests spend time waiting on disks or networks. Handling them concurrently keeps the CPU busy meanwhile.
+
+@topic http
+@difficulty easy
+
+? Which HTTP method is normally used to fetch data without changing anything?
+= GET
+- POST
+- DELETE
+- PATCH
+: GET should be safe: calling it never changes data. That is what lets browsers and caches repeat it freely.
+
+? Which HTTP method usually creates a new resource, such as a new post?
+= POST
+- GET
+- HEAD
+- OPTIONS
+: POST sends data for the server to process, typically creating something. PUT and PATCH usually update.
+
+? What does an HTTP status code in the 500s mean?
+= The server failed while handling a valid-looking request
+- The request succeeded
+- The client sent a bad request
+- The page moved to a new address
+: 2xx is success, 3xx redirects, 4xx means the client's request is wrong, and 5xx means the server broke.
+
+? What does status 404 mean?
+= The requested resource was not found
+- The server crashed
+- The user is not logged in
+- The request was too large
+: 404 Not Found is a client-side error: the URL points at nothing. It is not a server crash.
+
+? What does HTTPS add to HTTP?
+= Encryption and proof of the server's identity, using TLS
+- Faster downloads
+- Bigger web pages
+- A second server
+: Without TLS, anyone on the network path can read or change the traffic. HTTPS is the default for every real site.
+
+? What is a cookie?
+= A small piece of data the server asks the browser to store and send back with later requests
+- A program that speeds up the browser
+- A backup of the website
+- A type of virus
+: Cookies let a stateless protocol remember things, such as which user is signed in.
+
+? HTTP is called "stateless". What does that mean?
+= Each request stands alone; the server does not remember earlier ones unless something (like a cookie or token) carries the state
+- Servers lose all their data on every request
+- HTTP can't send any data
+- Only one request is allowed per day
+: Statelessness is why any server in a group can answer any request, which makes scaling easier.
+
+? What is a request header?
+= Extra information sent with a request, such as the content type, cookies or an auth token
+- The first line of HTML on a page
+- The domain name
+- The server's IP address only
+: Headers carry metadata about the request; the body carries the data itself.
+
+? What does a URL's query string, such as ?page=2&sort=new, usually hold?
+= Parameters that refine the request, like which page or order to return
+- The user's password
+- The server's code
+- The HTTP method
+: Query parameters are visible in logs and history, so they should never carry secrets.
+
+? What is a redirect (status 301 or 302)?
+= The server tells the client to request a different URL instead
+- An error that crashes the browser
+- A request sent to two servers at once
+- A way to delete a page
+: 301 means moved permanently (browsers and search engines remember it); 302 means temporarily.
+
+? Why do browsers open a persistent connection (keep-alive) to a server?
+= To reuse one connection for many requests instead of paying the setup cost every time
+- To keep the user logged in forever
+- To stop other users from connecting
+- To save the page to disk
+: Setting up TCP and TLS takes round trips. Reusing connections cuts latency for every following request.
+
+@topic data-storage
+@difficulty easy
+
+? What is a database for?
+= Storing data safely so it survives restarts and can be searched and updated
+- Making web pages look nicer
+- Sending emails
+- Speeding up the CPU
+: Memory is lost when a program stops. A database writes to disk and offers queries, indexes and transactions.
+
+? What is the main difference between SQL (relational) and many NoSQL databases?
+= SQL databases use tables with a fixed schema and joins; many NoSQL ones store flexible documents or key-value pairs
+- SQL databases can't store text
+- NoSQL databases never use disks
+- SQL is only for small projects
+: Relational databases shine with structured, related data and transactions. Document and key-value stores trade some of that for flexibility and easy scaling.
+
+? What does a primary key do?
+= Uniquely identifies each row or document
+- Encrypts the whole table
+- Sorts the table alphabetically
+- Stores the password
+: Every record needs an identity that never repeats, so other data can refer to it.
+
+? What is an index in a database?
+= An extra structure that makes finding rows by a column fast, at some cost to writes and space
+- A list of the database's users
+- The first row of a table
+- A backup copy
+: Without an index, a search reads every row. With one, it jumps almost straight to the matches.
+
+? Where should large files such as videos and images usually be stored?
+= In object storage (like S3), with only their address kept in the database
+- Inside database rows as huge text fields
+- In the server's memory
+- In cookies
+: Object storage is cheap and built for big files. Keeping only a URL in the database keeps it small and fast.
+
+? What is a transaction?
+= A group of changes that all happen together or not at all
+- A payment made by card
+- A query that reads one row
+- A backup taken every night
+: Moving money takes two updates: subtract here, add there. A transaction makes sure you never end up with only one.
+
+? Why take regular database backups?
+= To restore data after deletion, corruption or a disaster
+- To make the database faster
+- Because databases delete data every week
+- To reduce the number of users
+: Replicas copy mistakes instantly; backups let you go back in time. Test restores, not just backups.
+
+? What is a key-value store?
+= A database that saves and fetches values by a unique key, like a giant dictionary
+- A spreadsheet
+- A list of passwords
+- A web browser feature
+: Lookups by key are extremely fast and simple to scale. Redis and DynamoDB are common examples.
+
+@difficulty medium
+
+? An app needs to search posts by words they contain, quickly. Which tool fits best?
+= A full-text search index, such as Elasticsearch or the database's text search
+- A LIKE '%word%' query on every request
+- Storing all posts in a cookie
+- A bigger CPU
+: LIKE with a leading wildcard scans every row. A search index is built for word lookups, ranking and typos.
+
+? Why do apps often store derived data (such as a post's like count) instead of computing it each time?
+= Counting millions of rows on every page view is too slow, so a stored number is updated as likes change
+- Databases can't count
+- Derived data is more accurate
+- It uses less storage
+: This is denormalisation: faster reads in exchange for keeping the copy in sync on every write.
+
+@topic caching
+@difficulty easy
+
+? What is a cache?
+= A fast store that keeps copies of data that is expensive to fetch or compute
+- The main database of an app
+- A list of error messages
+- A program that deletes old files
+: Reading from memory takes microseconds; a database query can take milliseconds. A cache serves repeated requests quickly.
+
+? What is a "cache hit"?
+= The requested data was found in the cache
+- The cache crashed
+- The data was not in the cache
+- The cache was cleared
+: A hit avoids the slow source. A miss means fetching from the source, and usually storing the result for next time.
+
+? What does a TTL (time to live) on a cached item do?
+= Makes it expire after a set time, so stale data doesn't live forever
+- Sets how fast the cache responds
+- Limits how many users can read it
+- Encrypts the cached item
+: TTLs are the simplest way to bound staleness: after 60 seconds, the next request fetches fresh data.
+
+? Which data is the best candidate for caching?
+= Data read often and changed rarely, such as a product catalogue
+- A user's bank balance during a transfer
+- Data read only once
+- Random numbers
+: The more reads per write, and the more tolerable slightly old data is, the more a cache helps.
+
+? Where can caching happen in a web system?
+= In the browser, at a CDN, in the application, and in front of the database
+- Only inside the database
+- Only on the user's keyboard
+- Nowhere: caches are only for games
+: Each layer saves work for the layers behind it. The browser cache is the fastest of all: no request at all.
+
+? What is the main risk of caching?
+= Serving stale data after the source has changed
+- Using too little memory
+- Making the app slower
+- Losing the database
+: Every cache needs a plan for when its copy becomes wrong: a TTL, invalidation on writes, or both.
+
+@difficulty medium
+
+? What is the cache-aside (lazy loading) pattern?
+= The app checks the cache first; on a miss it reads the database and stores the result in the cache
+- The database writes to the cache on its own
+- The cache is filled with every row at startup
+- The app never reads the database
+: Cache-aside is the most common pattern: simple, and it caches only what is actually requested.
+
+? What does an LRU eviction policy do when a cache is full?
+= Removes the least recently used item to make room
+- Removes the newest item
+- Deletes the whole cache
+- Refuses all new items forever
+: Least Recently Used keeps what is popular now. Without an eviction policy a cache grows until memory runs out.
+
+? A popular cached item expires and thousands of requests hit the database at once. What is this called?
+= A cache stampede (thundering herd)
+- A deadlock
+- A memory leak
+- Cache warming
+: Fixes include letting only one request refresh the item, refreshing it early in the background, and adding random jitter to TTLs.
+
+? After a user updates their profile, they still see the old one. Which fix is most direct?
+= Delete (invalidate) the cached profile when it is written
+- Make the TTL longer
+- Add another cache in front
+- Restart the server
+: Invalidate on write so the next read fetches fresh data. Long TTLs alone make staleness worse.
+
+@topic scaling
+@difficulty easy
+
+? What is vertical scaling?
+= Giving one server more power: more CPU, memory or a faster disk
+- Adding more servers
+- Moving the server to a taller building
+- Splitting the database into parts
+: Vertical scaling is simple but has a ceiling, and the single machine stays a single point of failure.
+
+? What is horizontal scaling?
+= Adding more servers that share the work
+- Making one server bigger
+- Turning a server sideways
+- Deleting old data
+: Many ordinary machines can grow almost without limit and survive one of them failing, but the app must be built to share work.
+
+? Why is it easier to scale stateless application servers?
+= Any server can handle any request, so you can add or remove servers freely
+- Stateless servers need no CPU
+- They never crash
+- They store all data locally
+: When session data lives in a shared store rather than one server's memory, a load balancer can send each request anywhere.
+
+? A small app has a few hundred users. What is usually the right architecture?
+= One simple server and one database, kept easy to change
+- Fifty microservices across three continents
+- A custom distributed database
+- A separate server per user
+: Design for the scale you have and the next step up. Complexity costs time and creates bugs.
+
+@difficulty medium
+
+? What is autoscaling?
+= Adding or removing servers automatically based on load, such as CPU use or queue length
+- Making servers faster by overclocking
+- Scaling the database by hand every night
+- Doubling the price automatically
+: Autoscaling saves money in quiet hours and keeps up with peaks, as long as new servers can start quickly.
+
+? Why does adding more app servers sometimes not help at all?
+= The bottleneck is elsewhere, such as the database every server shares
+- More servers always help
+- Servers slow each other down by talking
+- The load balancer only uses one server
+: Find the bottleneck first. If the database is at 100%, more app servers just send it more queries.
+
+? What is a read replica used for?
+= Serving read queries from a copy of the database, so the main one has more capacity for writes
+- Storing backups only
+- Encrypting the database
+- Replacing the main database during writes
+: Many apps read far more than they write. Replicas spread the reads, with a small replication delay.
+
+@topic load-balancing
+@difficulty easy
+
+? What does a load balancer do?
+= Spreads incoming requests across several servers
+- Stores the website's images
+- Encrypts the database
+- Writes the application's code
+: It sits in front of the servers, so users see one address while the work is shared.
+
+? How does a load balancer know a server is broken?
+= It regularly calls a health check on each server and stops sending traffic to ones that fail
+- Users email it
+- It guesses at random
+- Servers never break
+: Health checks let the system route around failures automatically.
+
+@difficulty medium
+
+? What is round-robin load balancing?
+= Sending each new request to the next server in turn
+- Always picking the fastest server
+- Sending every request to one server
+- Picking a server by the user's name
+: Simple and fair when requests cost about the same. "Least connections" works better when some requests are much slower.
+
+? What are "sticky sessions"?
+= The load balancer keeps sending one user to the same server
+- Sessions that never expire
+- Cookies that can't be deleted
+- A way to share memory between servers
+: Sticky sessions help when state lives on one server, but they unbalance load and lose sessions when that server dies.
+
+? Why do WebSocket connections make load balancing harder than plain HTTP?
+= Each connection stays open on one server for a long time, so load can't be moved per request
+- WebSockets can't pass through load balancers
+- WebSockets use no memory
+- Every WebSocket needs its own load balancer
+: Long-lived connections pin users to servers. Rebalancing means closing connections and letting clients reconnect.
+
+@topic queues
+@difficulty easy
+
+? What is a message queue?
+= A buffer where one part of a system leaves tasks for another part to process later
+- A list of users waiting to log in
+- A type of database index
+- The order of HTTP headers
+: Producers add messages; consumers take them off at their own pace. Neither has to wait for the other.
+
+? Why send a "welcome email" through a queue instead of sending it during sign-up?
+= Sign-up stays fast, and the email can be retried if the mail service is slow or down
+- Emails can't be sent from servers
+- Queues make emails shorter
+- It is required by law
+: Slow, failure-prone side work belongs in the background. The user gets an instant response.
+
+? What is a background worker?
+= A process that takes jobs from a queue and does them outside the user's request
+- A developer who works at night
+- The server's cooling fan
+- A browser extension
+: Workers handle email, image resizing, reports and anything else users shouldn't have to wait for.
+
+@difficulty medium
+
+? What is a dead-letter queue?
+= Where messages go after failing too many times, so they can be inspected instead of retried forever
+- A queue that deletes every message
+- The first queue in a system
+- A queue for urgent messages
+: A poison message that always crashes the worker shouldn't block the queue. Parking it lets the rest flow.
+
+? A queue can deliver a message more than once. How should the consumer cope?
+= Make processing idempotent, so doing it twice has the same effect as once
+- Assume duplicates never happen
+- Restart the queue on every message
+- Process every message twice on purpose
+: "At least once" delivery is common. Record processed IDs, or design updates so repeats are harmless.
+
+? The queue grows longer every hour. What does that tell you?
+= Messages arrive faster than consumers finish them; add consumers or make each job faster
+- The queue is healthy
+- The producers are broken
+- Messages are being lost
+: Queue length (and the age of the oldest message) is the key metric for background work.
+
+? What is the publish-subscribe (pub/sub) pattern?
+= A publisher sends an event once, and every subscriber interested in it receives a copy
+- One message goes to exactly one random worker
+- Clients poll the database every second
+- A user subscribes to a newsletter by email
+: Pub/sub decouples services: the order service announces "order placed", and billing, email and analytics each react on their own.
+
+@topic api-design
+@difficulty medium
+
+? What is a REST API, in short?
+= An HTTP interface where URLs name resources and methods (GET, POST, ...) say what to do with them
+- A database query language
+- A way to rest servers at night
+- A JavaScript framework
+: GET /posts/42 reads post 42; DELETE /posts/42 removes it. Predictable shapes make APIs easy to learn.
+
+? Why should a list endpoint return results in pages?
+= Returning everything at once gets slower and heavier as data grows
+- Clients can only show ten items
+- Databases can't return more than ten rows
+- Pages are required by HTTP
+: Pagination keeps every response small and fast. Cursor-based pages stay correct even while new items arrive.
+
+? Why version an API (for example /v1/ in the URL)?
+= So old clients keep working when the API changes in incompatible ways
+- To make URLs longer
+- Because HTTP requires it
+- To make the API faster
+: Apps installed on phones can't all update at once. A version lets old and new clients coexist.
+
+? What is rate limiting?
+= Capping how many requests a client may make in a period, to protect the service
+- Making the API slower for everyone
+- Charging users per request
+- Limiting the size of the database
+: Limits stop abuse and runaway scripts from taking the service down for everyone. 429 Too Many Requests is the usual answer.
+
+? What is an idempotency key in a payment API?
+= A unique ID the client sends so a retried request is recognised and not charged twice
+- The user's password
+- A key that encrypts the payment
+- The API version number
+: Networks fail after the server acts but before the client hears back. The key makes retrying safe.
+
+? When is polling (asking "anything new?" every few seconds) a poor choice?
+= When updates must arrive instantly to many users; push methods like WebSockets fit better
+- Always: polling never works
+- When the data changes rarely
+- When there are only a few users
+: Polling is simple and fine for slow-changing data. For chat or games, a persistent connection avoids constant empty requests.
+
+? What does a webhook do?
+= One service calls another's URL when an event happens, instead of being asked repeatedly
+- Hooks a browser tab to a server
+- Blocks unwanted requests
+- Stores web pages offline
+: Payment providers use webhooks to say "this payment succeeded". The receiver must verify the call really came from them.
+
+? Why return clear error codes and messages from an API?
+= So clients can tell a bad request from a server failure and react correctly
+- To make responses larger
+- Because errors are rare
+- To hide what went wrong
+: A 400 with "email is invalid" lets the app fix the form; a 503 tells it to retry later.

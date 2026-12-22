@@ -6,6 +6,12 @@ import path from 'node:path';
 import { ARENAS, DIFFICULTIES, LANGUAGES, LEARNING_TIERS, QUESTION_FORMATS, matchFormatFor } from '@firetech/shared/constants';
 
 const ARENA_IDS = new Set(ARENAS.map((a) => a.id));
+/**
+ * Mixed Tech has no questions of its own: it plays the language-free questions
+ * of every other arena (concepts, conversions, SQL), each keeping its own arena
+ * and topic, so chapters still open by that arena's curriculum.
+ */
+export const MIXED_ARENA = 'mixed-tech';
 const LANGUAGE_IDS = new Set(LANGUAGES.map((l) => l.id));
 /** An arena offers a language once it has this many questions in it at every difficulty. */
 export const LANGUAGE_MIN_PER_DIFFICULTY = 10;
@@ -45,6 +51,8 @@ export class QuestionBank {
       if (!this.#byArena.has(q.arena)) this.#byArena.set(q.arena, []);
       this.#byArena.get(q.arena).push(frozen);
     }
+    const mixed = [...this.#byArena].flatMap(([arena, qs]) => (arena === MIXED_ARENA ? qs : qs.filter((q) => q.language == null)));
+    if (mixed.length) this.#byArena.set(MIXED_ARENA, mixed);
   }
 
   byId(id) {

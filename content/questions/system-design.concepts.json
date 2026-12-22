@@ -1,0 +1,5506 @@
+[
+ {
+  "id": "c-sd-d9c3eb7208",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "In the client-server model, what does the client do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Stores every user's data permanently"
+   },
+   {
+    "id": "b",
+    "text": "Sends requests and shows the results, like a browser or a phone app"
+   },
+   {
+    "id": "c",
+    "text": "Answers requests from many other computers"
+   },
+   {
+    "id": "d",
+    "text": "Decides which other servers are allowed to run"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The client asks; the server does the work and answers. One server usually serves many clients at once."
+ },
+ {
+  "id": "c-sd-0725845df3",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "What is a server, in system design?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A program (and the machine it runs on) that waits for requests and answers them"
+   },
+   {
+    "id": "b",
+    "text": "A cable that connects two computers"
+   },
+   {
+    "id": "c",
+    "text": "A file that stores passwords"
+   },
+   {
+    "id": "d",
+    "text": "Any computer with a screen"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "\"Server\" can mean the software or the machine. Either way, its job is to listen and respond."
+ },
+ {
+  "id": "c-sd-58573e17d0",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "What does DNS do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Speeds up the user's Wi-Fi"
+   },
+   {
+    "id": "b",
+    "text": "Stores the website's images"
+   },
+   {
+    "id": "c",
+    "text": "Encrypts web pages"
+   },
+   {
+    "id": "d",
+    "text": "Turns a name like example.com into the IP address of a server"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Computers connect to IP addresses. DNS is the internet's phone book, looked up before the first request."
+ },
+ {
+  "id": "c-sd-005c5bc1db",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "What is an IP address?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A number that identifies a machine on a network, so data can be sent to it"
+   },
+   {
+    "id": "b",
+    "text": "The password of a website"
+   },
+   {
+    "id": "c",
+    "text": "A type of database"
+   },
+   {
+    "id": "d",
+    "text": "The name of a web page"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "IPv4 addresses look like 203.0.113.7; IPv6 addresses are longer. DNS maps friendly names to them."
+ },
+ {
+  "id": "c-sd-8b16b296f4",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "What is a port, as in port 443?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The number of users online"
+   },
+   {
+    "id": "b",
+    "text": "The speed of the network in megabits"
+   },
+   {
+    "id": "c",
+    "text": "A number that picks which program on a machine receives the connection"
+   },
+   {
+    "id": "d",
+    "text": "A physical socket on the back of the computer"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "One machine can run many services. The IP address finds the machine; the port finds the service. 443 is HTTPS, 80 is HTTP."
+ },
+ {
+  "id": "c-sd-d3b74fd44f",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "Why do most apps keep the \"truth\" on the server rather than on the client?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Servers are always faster than phones"
+   },
+   {
+    "id": "b",
+    "text": "Browsers cannot store data"
+   },
+   {
+    "id": "c",
+    "text": "Clients can be changed by users, so the server must check and decide anything that matters"
+   },
+   {
+    "id": "d",
+    "text": "Clients have no memory"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A user can edit anything running on their own device. Scores, payments and permissions must be decided server-side."
+ },
+ {
+  "id": "c-sd-fa4ed0e4f7",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "What is the difference between a frontend and a backend?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The backend runs only at night"
+   },
+   {
+    "id": "b",
+    "text": "They are two names for the same code"
+   },
+   {
+    "id": "c",
+    "text": "The frontend is the database; the backend is the website"
+   },
+   {
+    "id": "d",
+    "text": "The frontend is what users see and interact with; the backend runs on servers and handles data and logic"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The frontend (web page, app screen) talks to the backend over APIs. The backend talks to databases and other services."
+ },
+ {
+  "id": "c-sd-f5919eef76",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "What is \"latency\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The number of servers"
+   },
+   {
+    "id": "b",
+    "text": "The size of a database"
+   },
+   {
+    "id": "c",
+    "text": "How many users a system has"
+   },
+   {
+    "id": "d",
+    "text": "The time a single request takes to get an answer"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Latency is measured per request, in milliseconds. Distance, slow databases and extra round trips all add to it."
+ },
+ {
+  "id": "c-sd-48d53fe941",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "What is \"throughput\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "How long one request takes"
+   },
+   {
+    "id": "b",
+    "text": "How much work a system finishes per unit of time, such as requests per second"
+   },
+   {
+    "id": "c",
+    "text": "How much a server costs"
+   },
+   {
+    "id": "d",
+    "text": "How many bugs a system has"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Throughput is volume; latency is speed of one item. A system can have high throughput and still feel slow to each user."
+ },
+ {
+  "id": "c-sd-d8733d6b11",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "A website goes down whenever its single server reboots. What is this weakness called?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An off-by-one error"
+   },
+   {
+    "id": "b",
+    "text": "A memory leak"
+   },
+   {
+    "id": "c",
+    "text": "A race condition"
+   },
+   {
+    "id": "d",
+    "text": "A single point of failure"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "If one part failing takes everything down, it is a single point of failure. Redundancy (a second server) removes it."
+ },
+ {
+  "id": "c-sd-3a7ed57e93",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "Why can a server answer many users at the same time?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Each user gets their own physical server"
+   },
+   {
+    "id": "b",
+    "text": "It handles requests concurrently, using threads, processes or an event loop"
+   },
+   {
+    "id": "c",
+    "text": "The internet sends all requests as one"
+   },
+   {
+    "id": "d",
+    "text": "Users take turns in a strict queue of one"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Most requests spend time waiting on disks or networks. Handling them concurrently keeps the CPU busy meanwhile."
+ },
+ {
+  "id": "c-sd-8239cb0f25",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "Which HTTP method is normally used to fetch data without changing anything?",
+  "options": [
+   {
+    "id": "a",
+    "text": "GET"
+   },
+   {
+    "id": "b",
+    "text": "PATCH"
+   },
+   {
+    "id": "c",
+    "text": "POST"
+   },
+   {
+    "id": "d",
+    "text": "DELETE"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "GET should be safe: calling it never changes data. That is what lets browsers and caches repeat it freely."
+ },
+ {
+  "id": "c-sd-150c67d8a3",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "Which HTTP method usually creates a new resource, such as a new post?",
+  "options": [
+   {
+    "id": "a",
+    "text": "OPTIONS"
+   },
+   {
+    "id": "b",
+    "text": "HEAD"
+   },
+   {
+    "id": "c",
+    "text": "POST"
+   },
+   {
+    "id": "d",
+    "text": "GET"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "POST sends data for the server to process, typically creating something. PUT and PATCH usually update."
+ },
+ {
+  "id": "c-sd-1469458665",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "What does an HTTP status code in the 500s mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The request succeeded"
+   },
+   {
+    "id": "b",
+    "text": "The page moved to a new address"
+   },
+   {
+    "id": "c",
+    "text": "The server failed while handling a valid-looking request"
+   },
+   {
+    "id": "d",
+    "text": "The client sent a bad request"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "2xx is success, 3xx redirects, 4xx means the client's request is wrong, and 5xx means the server broke."
+ },
+ {
+  "id": "c-sd-7754407911",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "What does status 404 mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The server crashed"
+   },
+   {
+    "id": "b",
+    "text": "The request was too large"
+   },
+   {
+    "id": "c",
+    "text": "The requested resource was not found"
+   },
+   {
+    "id": "d",
+    "text": "The user is not logged in"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "404 Not Found is a client-side error: the URL points at nothing. It is not a server crash."
+ },
+ {
+  "id": "c-sd-bf3bd285bd",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "What does HTTPS add to HTTP?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Bigger web pages"
+   },
+   {
+    "id": "b",
+    "text": "Encryption and proof of the server's identity, using TLS"
+   },
+   {
+    "id": "c",
+    "text": "Faster downloads"
+   },
+   {
+    "id": "d",
+    "text": "A second server"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Without TLS, anyone on the network path can read or change the traffic. HTTPS is the default for every real site."
+ },
+ {
+  "id": "c-sd-407bb77e87",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "What is a cookie?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A program that speeds up the browser"
+   },
+   {
+    "id": "b",
+    "text": "A type of virus"
+   },
+   {
+    "id": "c",
+    "text": "A small piece of data the server asks the browser to store and send back with later requests"
+   },
+   {
+    "id": "d",
+    "text": "A backup of the website"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Cookies let a stateless protocol remember things, such as which user is signed in."
+ },
+ {
+  "id": "c-sd-0164df414e",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "HTTP is called \"stateless\". What does that mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only one request is allowed per day"
+   },
+   {
+    "id": "b",
+    "text": "HTTP can't send any data"
+   },
+   {
+    "id": "c",
+    "text": "Each request stands alone; the server does not remember earlier ones unless something (like a cookie or token) carries the state"
+   },
+   {
+    "id": "d",
+    "text": "Servers lose all their data on every request"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Statelessness is why any server in a group can answer any request, which makes scaling easier."
+ },
+ {
+  "id": "c-sd-1ba04b0939",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "What is a request header?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The server's IP address only"
+   },
+   {
+    "id": "b",
+    "text": "Extra information sent with a request, such as the content type, cookies or an auth token"
+   },
+   {
+    "id": "c",
+    "text": "The first line of HTML on a page"
+   },
+   {
+    "id": "d",
+    "text": "The domain name"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Headers carry metadata about the request; the body carries the data itself."
+ },
+ {
+  "id": "c-sd-ba1fe34e98",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "What does a URL's query string, such as ?page=2&sort=new, usually hold?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Parameters that refine the request, like which page or order to return"
+   },
+   {
+    "id": "b",
+    "text": "The user's password"
+   },
+   {
+    "id": "c",
+    "text": "The HTTP method"
+   },
+   {
+    "id": "d",
+    "text": "The server's code"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Query parameters are visible in logs and history, so they should never carry secrets."
+ },
+ {
+  "id": "c-sd-ef4ea1800b",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "What is a redirect (status 301 or 302)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A way to delete a page"
+   },
+   {
+    "id": "b",
+    "text": "The server tells the client to request a different URL instead"
+   },
+   {
+    "id": "c",
+    "text": "A request sent to two servers at once"
+   },
+   {
+    "id": "d",
+    "text": "An error that crashes the browser"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "301 means moved permanently (browsers and search engines remember it); 302 means temporarily."
+ },
+ {
+  "id": "c-sd-8a1039ce3c",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "Why do browsers open a persistent connection (keep-alive) to a server?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To save the page to disk"
+   },
+   {
+    "id": "b",
+    "text": "To stop other users from connecting"
+   },
+   {
+    "id": "c",
+    "text": "To keep the user logged in forever"
+   },
+   {
+    "id": "d",
+    "text": "To reuse one connection for many requests instead of paying the setup cost every time"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Setting up TCP and TLS takes round trips. Reusing connections cuts latency for every following request."
+ },
+ {
+  "id": "c-sd-5cbc3078b3",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "What is a database for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Making web pages look nicer"
+   },
+   {
+    "id": "b",
+    "text": "Speeding up the CPU"
+   },
+   {
+    "id": "c",
+    "text": "Sending emails"
+   },
+   {
+    "id": "d",
+    "text": "Storing data safely so it survives restarts and can be searched and updated"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Memory is lost when a program stops. A database writes to disk and offers queries, indexes and transactions."
+ },
+ {
+  "id": "c-sd-23206ab444",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "What is the main difference between SQL (relational) and many NoSQL databases?",
+  "options": [
+   {
+    "id": "a",
+    "text": "NoSQL databases never use disks"
+   },
+   {
+    "id": "b",
+    "text": "SQL is only for small projects"
+   },
+   {
+    "id": "c",
+    "text": "SQL databases use tables with a fixed schema and joins; many NoSQL ones store flexible documents or key-value pairs"
+   },
+   {
+    "id": "d",
+    "text": "SQL databases can't store text"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Relational databases shine with structured, related data and transactions. Document and key-value stores trade some of that for flexibility and easy scaling."
+ },
+ {
+  "id": "c-sd-cbbba46bd2",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "What does a primary key do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Encrypts the whole table"
+   },
+   {
+    "id": "b",
+    "text": "Uniquely identifies each row or document"
+   },
+   {
+    "id": "c",
+    "text": "Sorts the table alphabetically"
+   },
+   {
+    "id": "d",
+    "text": "Stores the password"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Every record needs an identity that never repeats, so other data can refer to it."
+ },
+ {
+  "id": "c-sd-4738b44de2",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "What is an index in a database?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A backup copy"
+   },
+   {
+    "id": "b",
+    "text": "The first row of a table"
+   },
+   {
+    "id": "c",
+    "text": "An extra structure that makes finding rows by a column fast, at some cost to writes and space"
+   },
+   {
+    "id": "d",
+    "text": "A list of the database's users"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Without an index, a search reads every row. With one, it jumps almost straight to the matches."
+ },
+ {
+  "id": "c-sd-c0e3352278",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "Where should large files such as videos and images usually be stored?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In the server's memory"
+   },
+   {
+    "id": "b",
+    "text": "Inside database rows as huge text fields"
+   },
+   {
+    "id": "c",
+    "text": "In cookies"
+   },
+   {
+    "id": "d",
+    "text": "In object storage (like S3), with only their address kept in the database"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Object storage is cheap and built for big files. Keeping only a URL in the database keeps it small and fast."
+ },
+ {
+  "id": "c-sd-b8fd38074a",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "What is a transaction?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A group of changes that all happen together or not at all"
+   },
+   {
+    "id": "b",
+    "text": "A payment made by card"
+   },
+   {
+    "id": "c",
+    "text": "A query that reads one row"
+   },
+   {
+    "id": "d",
+    "text": "A backup taken every night"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Moving money takes two updates: subtract here, add there. A transaction makes sure you never end up with only one."
+ },
+ {
+  "id": "c-sd-2abbb5c08f",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "Why take regular database backups?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Because databases delete data every week"
+   },
+   {
+    "id": "b",
+    "text": "To reduce the number of users"
+   },
+   {
+    "id": "c",
+    "text": "To make the database faster"
+   },
+   {
+    "id": "d",
+    "text": "To restore data after deletion, corruption or a disaster"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Replicas copy mistakes instantly; backups let you go back in time. Test restores, not just backups."
+ },
+ {
+  "id": "c-sd-2134275d32",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "What is a key-value store?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A web browser feature"
+   },
+   {
+    "id": "b",
+    "text": "A database that saves and fetches values by a unique key, like a giant dictionary"
+   },
+   {
+    "id": "c",
+    "text": "A spreadsheet"
+   },
+   {
+    "id": "d",
+    "text": "A list of passwords"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Lookups by key are extremely fast and simple to scale. Redis and DynamoDB are common examples."
+ },
+ {
+  "id": "c-sd-94b136db8e",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "An app needs to search posts by words they contain, quickly. Which tool fits best?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A full-text search index, such as Elasticsearch or the database's text search"
+   },
+   {
+    "id": "b",
+    "text": "A LIKE '%word%' query on every request"
+   },
+   {
+    "id": "c",
+    "text": "A bigger CPU"
+   },
+   {
+    "id": "d",
+    "text": "Storing all posts in a cookie"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "LIKE with a leading wildcard scans every row. A search index is built for word lookups, ranking and typos."
+ },
+ {
+  "id": "c-sd-995827635b",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "Why do apps often store derived data (such as a post's like count) instead of computing it each time?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Derived data is more accurate"
+   },
+   {
+    "id": "b",
+    "text": "Databases can't count"
+   },
+   {
+    "id": "c",
+    "text": "It uses less storage"
+   },
+   {
+    "id": "d",
+    "text": "Counting millions of rows on every page view is too slow, so a stored number is updated as likes change"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "This is denormalisation: faster reads in exchange for keeping the copy in sync on every write."
+ },
+ {
+  "id": "c-sd-5e76e37ba9",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "What is a cache?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The main database of an app"
+   },
+   {
+    "id": "b",
+    "text": "A fast store that keeps copies of data that is expensive to fetch or compute"
+   },
+   {
+    "id": "c",
+    "text": "A program that deletes old files"
+   },
+   {
+    "id": "d",
+    "text": "A list of error messages"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Reading from memory takes microseconds; a database query can take milliseconds. A cache serves repeated requests quickly."
+ },
+ {
+  "id": "c-sd-0a54571100",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "What is a \"cache hit\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The requested data was found in the cache"
+   },
+   {
+    "id": "b",
+    "text": "The cache was cleared"
+   },
+   {
+    "id": "c",
+    "text": "The cache crashed"
+   },
+   {
+    "id": "d",
+    "text": "The data was not in the cache"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A hit avoids the slow source. A miss means fetching from the source, and usually storing the result for next time."
+ },
+ {
+  "id": "c-sd-c073cce7b0",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "What does a TTL (time to live) on a cached item do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Makes it expire after a set time, so stale data doesn't live forever"
+   },
+   {
+    "id": "b",
+    "text": "Encrypts the cached item"
+   },
+   {
+    "id": "c",
+    "text": "Sets how fast the cache responds"
+   },
+   {
+    "id": "d",
+    "text": "Limits how many users can read it"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "TTLs are the simplest way to bound staleness: after 60 seconds, the next request fetches fresh data."
+ },
+ {
+  "id": "c-sd-2b93a0d191",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "Which data is the best candidate for caching?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Data read often and changed rarely, such as a product catalogue"
+   },
+   {
+    "id": "b",
+    "text": "Random numbers"
+   },
+   {
+    "id": "c",
+    "text": "Data read only once"
+   },
+   {
+    "id": "d",
+    "text": "A user's bank balance during a transfer"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The more reads per write, and the more tolerable slightly old data is, the more a cache helps."
+ },
+ {
+  "id": "c-sd-a3105be6dc",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "Where can caching happen in a web system?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nowhere: caches are only for games"
+   },
+   {
+    "id": "b",
+    "text": "Only inside the database"
+   },
+   {
+    "id": "c",
+    "text": "In the browser, at a CDN, in the application, and in front of the database"
+   },
+   {
+    "id": "d",
+    "text": "Only on the user's keyboard"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Each layer saves work for the layers behind it. The browser cache is the fastest of all: no request at all."
+ },
+ {
+  "id": "c-sd-b86e8e51e2",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "What is the main risk of caching?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Serving stale data after the source has changed"
+   },
+   {
+    "id": "b",
+    "text": "Using too little memory"
+   },
+   {
+    "id": "c",
+    "text": "Making the app slower"
+   },
+   {
+    "id": "d",
+    "text": "Losing the database"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Every cache needs a plan for when its copy becomes wrong: a TTL, invalidation on writes, or both."
+ },
+ {
+  "id": "c-sd-d6ba3dc6ff",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "What is the cache-aside (lazy loading) pattern?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The cache is filled with every row at startup"
+   },
+   {
+    "id": "b",
+    "text": "The app checks the cache first; on a miss it reads the database and stores the result in the cache"
+   },
+   {
+    "id": "c",
+    "text": "The database writes to the cache on its own"
+   },
+   {
+    "id": "d",
+    "text": "The app never reads the database"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Cache-aside is the most common pattern: simple, and it caches only what is actually requested."
+ },
+ {
+  "id": "c-sd-5abc17c970",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "What does an LRU eviction policy do when a cache is full?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Removes the least recently used item to make room"
+   },
+   {
+    "id": "b",
+    "text": "Removes the newest item"
+   },
+   {
+    "id": "c",
+    "text": "Deletes the whole cache"
+   },
+   {
+    "id": "d",
+    "text": "Refuses all new items forever"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Least Recently Used keeps what is popular now. Without an eviction policy a cache grows until memory runs out."
+ },
+ {
+  "id": "c-sd-a1ce2daf2f",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "A popular cached item expires and thousands of requests hit the database at once. What is this called?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A memory leak"
+   },
+   {
+    "id": "b",
+    "text": "A deadlock"
+   },
+   {
+    "id": "c",
+    "text": "A cache stampede (thundering herd)"
+   },
+   {
+    "id": "d",
+    "text": "Cache warming"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Fixes include letting only one request refresh the item, refreshing it early in the background, and adding random jitter to TTLs."
+ },
+ {
+  "id": "c-sd-7aa6de5e0e",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "After a user updates their profile, they still see the old one. Which fix is most direct?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Add another cache in front"
+   },
+   {
+    "id": "b",
+    "text": "Make the TTL longer"
+   },
+   {
+    "id": "c",
+    "text": "Delete (invalidate) the cached profile when it is written"
+   },
+   {
+    "id": "d",
+    "text": "Restart the server"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Invalidate on write so the next read fetches fresh data. Long TTLs alone make staleness worse."
+ },
+ {
+  "id": "c-sd-e045c3480d",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scaling",
+   "concept"
+  ],
+  "prompt": "What is vertical scaling?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Splitting the database into parts"
+   },
+   {
+    "id": "b",
+    "text": "Moving the server to a taller building"
+   },
+   {
+    "id": "c",
+    "text": "Adding more servers"
+   },
+   {
+    "id": "d",
+    "text": "Giving one server more power: more CPU, memory or a faster disk"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Vertical scaling is simple but has a ceiling, and the single machine stays a single point of failure."
+ },
+ {
+  "id": "c-sd-e77994ddd1",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scaling",
+   "concept"
+  ],
+  "prompt": "What is horizontal scaling?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Making one server bigger"
+   },
+   {
+    "id": "b",
+    "text": "Deleting old data"
+   },
+   {
+    "id": "c",
+    "text": "Turning a server sideways"
+   },
+   {
+    "id": "d",
+    "text": "Adding more servers that share the work"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Many ordinary machines can grow almost without limit and survive one of them failing, but the app must be built to share work."
+ },
+ {
+  "id": "c-sd-d6451dc6e7",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scaling",
+   "concept"
+  ],
+  "prompt": "Why is it easier to scale stateless application servers?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Stateless servers need no CPU"
+   },
+   {
+    "id": "b",
+    "text": "They never crash"
+   },
+   {
+    "id": "c",
+    "text": "They store all data locally"
+   },
+   {
+    "id": "d",
+    "text": "Any server can handle any request, so you can add or remove servers freely"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "When session data lives in a shared store rather than one server's memory, a load balancer can send each request anywhere."
+ },
+ {
+  "id": "c-sd-000b0b94fa",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scaling",
+   "concept"
+  ],
+  "prompt": "A small app has a few hundred users. What is usually the right architecture?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Fifty microservices across three continents"
+   },
+   {
+    "id": "b",
+    "text": "A separate server per user"
+   },
+   {
+    "id": "c",
+    "text": "One simple server and one database, kept easy to change"
+   },
+   {
+    "id": "d",
+    "text": "A custom distributed database"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Design for the scale you have and the next step up. Complexity costs time and creates bugs."
+ },
+ {
+  "id": "c-sd-1a68645286",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scaling",
+   "concept"
+  ],
+  "prompt": "What is autoscaling?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Adding or removing servers automatically based on load, such as CPU use or queue length"
+   },
+   {
+    "id": "b",
+    "text": "Making servers faster by overclocking"
+   },
+   {
+    "id": "c",
+    "text": "Scaling the database by hand every night"
+   },
+   {
+    "id": "d",
+    "text": "Doubling the price automatically"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Autoscaling saves money in quiet hours and keeps up with peaks, as long as new servers can start quickly."
+ },
+ {
+  "id": "c-sd-cefb092db0",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scaling",
+   "concept"
+  ],
+  "prompt": "Why does adding more app servers sometimes not help at all?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The bottleneck is elsewhere, such as the database every server shares"
+   },
+   {
+    "id": "b",
+    "text": "More servers always help"
+   },
+   {
+    "id": "c",
+    "text": "The load balancer only uses one server"
+   },
+   {
+    "id": "d",
+    "text": "Servers slow each other down by talking"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Find the bottleneck first. If the database is at 100%, more app servers just send it more queries."
+ },
+ {
+  "id": "c-sd-5c3dd94c8c",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scaling",
+   "concept"
+  ],
+  "prompt": "What is a read replica used for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Storing backups only"
+   },
+   {
+    "id": "b",
+    "text": "Serving read queries from a copy of the database, so the main one has more capacity for writes"
+   },
+   {
+    "id": "c",
+    "text": "Replacing the main database during writes"
+   },
+   {
+    "id": "d",
+    "text": "Encrypting the database"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Many apps read far more than they write. Replicas spread the reads, with a small replication delay."
+ },
+ {
+  "id": "c-sd-49dba01ea1",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "load-balancing",
+   "concept"
+  ],
+  "prompt": "What does a load balancer do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Encrypts the database"
+   },
+   {
+    "id": "b",
+    "text": "Spreads incoming requests across several servers"
+   },
+   {
+    "id": "c",
+    "text": "Writes the application's code"
+   },
+   {
+    "id": "d",
+    "text": "Stores the website's images"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "It sits in front of the servers, so users see one address while the work is shared."
+ },
+ {
+  "id": "c-sd-fbec3b21e9",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "load-balancing",
+   "concept"
+  ],
+  "prompt": "How does a load balancer know a server is broken?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Users email it"
+   },
+   {
+    "id": "b",
+    "text": "It guesses at random"
+   },
+   {
+    "id": "c",
+    "text": "It regularly calls a health check on each server and stops sending traffic to ones that fail"
+   },
+   {
+    "id": "d",
+    "text": "Servers never break"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Health checks let the system route around failures automatically."
+ },
+ {
+  "id": "c-sd-3a42c4717d",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "load-balancing",
+   "concept"
+  ],
+  "prompt": "What is round-robin load balancing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Picking a server by the user's name"
+   },
+   {
+    "id": "b",
+    "text": "Always picking the fastest server"
+   },
+   {
+    "id": "c",
+    "text": "Sending each new request to the next server in turn"
+   },
+   {
+    "id": "d",
+    "text": "Sending every request to one server"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Simple and fair when requests cost about the same. \"Least connections\" works better when some requests are much slower."
+ },
+ {
+  "id": "c-sd-cd237ea19a",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "load-balancing",
+   "concept"
+  ],
+  "prompt": "What are \"sticky sessions\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A way to share memory between servers"
+   },
+   {
+    "id": "b",
+    "text": "The load balancer keeps sending one user to the same server"
+   },
+   {
+    "id": "c",
+    "text": "Sessions that never expire"
+   },
+   {
+    "id": "d",
+    "text": "Cookies that can't be deleted"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Sticky sessions help when state lives on one server, but they unbalance load and lose sessions when that server dies."
+ },
+ {
+  "id": "c-sd-4a116c9814",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "load-balancing",
+   "concept"
+  ],
+  "prompt": "Why do WebSocket connections make load balancing harder than plain HTTP?",
+  "options": [
+   {
+    "id": "a",
+    "text": "WebSockets use no memory"
+   },
+   {
+    "id": "b",
+    "text": "Every WebSocket needs its own load balancer"
+   },
+   {
+    "id": "c",
+    "text": "Each connection stays open on one server for a long time, so load can't be moved per request"
+   },
+   {
+    "id": "d",
+    "text": "WebSockets can't pass through load balancers"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Long-lived connections pin users to servers. Rebalancing means closing connections and letting clients reconnect."
+ },
+ {
+  "id": "c-sd-bcfc5291d4",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queues",
+   "concept"
+  ],
+  "prompt": "What is a message queue?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A list of users waiting to log in"
+   },
+   {
+    "id": "b",
+    "text": "A buffer where one part of a system leaves tasks for another part to process later"
+   },
+   {
+    "id": "c",
+    "text": "A type of database index"
+   },
+   {
+    "id": "d",
+    "text": "The order of HTTP headers"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Producers add messages; consumers take them off at their own pace. Neither has to wait for the other."
+ },
+ {
+  "id": "c-sd-f918a7a8a3",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queues",
+   "concept"
+  ],
+  "prompt": "Why send a \"welcome email\" through a queue instead of sending it during sign-up?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is required by law"
+   },
+   {
+    "id": "b",
+    "text": "Queues make emails shorter"
+   },
+   {
+    "id": "c",
+    "text": "Emails can't be sent from servers"
+   },
+   {
+    "id": "d",
+    "text": "Sign-up stays fast, and the email can be retried if the mail service is slow or down"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Slow, failure-prone side work belongs in the background. The user gets an instant response."
+ },
+ {
+  "id": "c-sd-4de8860d9d",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queues",
+   "concept"
+  ],
+  "prompt": "What is a background worker?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A developer who works at night"
+   },
+   {
+    "id": "b",
+    "text": "A process that takes jobs from a queue and does them outside the user's request"
+   },
+   {
+    "id": "c",
+    "text": "A browser extension"
+   },
+   {
+    "id": "d",
+    "text": "The server's cooling fan"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Workers handle email, image resizing, reports and anything else users shouldn't have to wait for."
+ },
+ {
+  "id": "c-sd-63c8ce22fc",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queues",
+   "concept"
+  ],
+  "prompt": "What is a dead-letter queue?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Where messages go after failing too many times, so they can be inspected instead of retried forever"
+   },
+   {
+    "id": "b",
+    "text": "A queue for urgent messages"
+   },
+   {
+    "id": "c",
+    "text": "A queue that deletes every message"
+   },
+   {
+    "id": "d",
+    "text": "The first queue in a system"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A poison message that always crashes the worker shouldn't block the queue. Parking it lets the rest flow."
+ },
+ {
+  "id": "c-sd-3023b166c0",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queues",
+   "concept"
+  ],
+  "prompt": "A queue can deliver a message more than once. How should the consumer cope?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Assume duplicates never happen"
+   },
+   {
+    "id": "b",
+    "text": "Make processing idempotent, so doing it twice has the same effect as once"
+   },
+   {
+    "id": "c",
+    "text": "Restart the queue on every message"
+   },
+   {
+    "id": "d",
+    "text": "Process every message twice on purpose"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "\"At least once\" delivery is common. Record processed IDs, or design updates so repeats are harmless."
+ },
+ {
+  "id": "c-sd-3e2a4b6757",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queues",
+   "concept"
+  ],
+  "prompt": "The queue grows longer every hour. What does that tell you?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The producers are broken"
+   },
+   {
+    "id": "b",
+    "text": "The queue is healthy"
+   },
+   {
+    "id": "c",
+    "text": "Messages arrive faster than consumers finish them; add consumers or make each job faster"
+   },
+   {
+    "id": "d",
+    "text": "Messages are being lost"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Queue length (and the age of the oldest message) is the key metric for background work."
+ },
+ {
+  "id": "c-sd-9e201297a4",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queues",
+   "concept"
+  ],
+  "prompt": "What is the publish-subscribe (pub/sub) pattern?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Clients poll the database every second"
+   },
+   {
+    "id": "b",
+    "text": "One message goes to exactly one random worker"
+   },
+   {
+    "id": "c",
+    "text": "A publisher sends an event once, and every subscriber interested in it receives a copy"
+   },
+   {
+    "id": "d",
+    "text": "A user subscribes to a newsletter by email"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Pub/sub decouples services: the order service announces \"order placed\", and billing, email and analytics each react on their own."
+ },
+ {
+  "id": "c-sd-59e604c007",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "api-design",
+   "concept"
+  ],
+  "prompt": "What is a REST API, in short?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An HTTP interface where URLs name resources and methods (GET, POST, ...) say what to do with them"
+   },
+   {
+    "id": "b",
+    "text": "A way to rest servers at night"
+   },
+   {
+    "id": "c",
+    "text": "A database query language"
+   },
+   {
+    "id": "d",
+    "text": "A JavaScript framework"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "GET /posts/42 reads post 42; DELETE /posts/42 removes it. Predictable shapes make APIs easy to learn."
+ },
+ {
+  "id": "c-sd-f3b12d2c1d",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "api-design",
+   "concept"
+  ],
+  "prompt": "Why should a list endpoint return results in pages?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Returning everything at once gets slower and heavier as data grows"
+   },
+   {
+    "id": "b",
+    "text": "Pages are required by HTTP"
+   },
+   {
+    "id": "c",
+    "text": "Clients can only show ten items"
+   },
+   {
+    "id": "d",
+    "text": "Databases can't return more than ten rows"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Pagination keeps every response small and fast. Cursor-based pages stay correct even while new items arrive."
+ },
+ {
+  "id": "c-sd-cc1435f1c2",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "api-design",
+   "concept"
+  ],
+  "prompt": "Why version an API (for example /v1/ in the URL)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "So old clients keep working when the API changes in incompatible ways"
+   },
+   {
+    "id": "b",
+    "text": "To make URLs longer"
+   },
+   {
+    "id": "c",
+    "text": "To make the API faster"
+   },
+   {
+    "id": "d",
+    "text": "Because HTTP requires it"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Apps installed on phones can't all update at once. A version lets old and new clients coexist."
+ },
+ {
+  "id": "c-sd-45341f78fd",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "api-design",
+   "concept"
+  ],
+  "prompt": "What is rate limiting?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Limiting the size of the database"
+   },
+   {
+    "id": "b",
+    "text": "Charging users per request"
+   },
+   {
+    "id": "c",
+    "text": "Making the API slower for everyone"
+   },
+   {
+    "id": "d",
+    "text": "Capping how many requests a client may make in a period, to protect the service"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Limits stop abuse and runaway scripts from taking the service down for everyone. 429 Too Many Requests is the usual answer."
+ },
+ {
+  "id": "c-sd-6a85e1a38c",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "api-design",
+   "concept"
+  ],
+  "prompt": "What is an idempotency key in a payment API?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A unique ID the client sends so a retried request is recognised and not charged twice"
+   },
+   {
+    "id": "b",
+    "text": "The API version number"
+   },
+   {
+    "id": "c",
+    "text": "A key that encrypts the payment"
+   },
+   {
+    "id": "d",
+    "text": "The user's password"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Networks fail after the server acts but before the client hears back. The key makes retrying safe."
+ },
+ {
+  "id": "c-sd-1bbc128125",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "api-design",
+   "concept"
+  ],
+  "prompt": "When is polling (asking \"anything new?\" every few seconds) a poor choice?",
+  "options": [
+   {
+    "id": "a",
+    "text": "When the data changes rarely"
+   },
+   {
+    "id": "b",
+    "text": "When there are only a few users"
+   },
+   {
+    "id": "c",
+    "text": "Always: polling never works"
+   },
+   {
+    "id": "d",
+    "text": "When updates must arrive instantly to many users; push methods like WebSockets fit better"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Polling is simple and fine for slow-changing data. For chat or games, a persistent connection avoids constant empty requests."
+ },
+ {
+  "id": "c-sd-8d1047802c",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "api-design",
+   "concept"
+  ],
+  "prompt": "What does a webhook do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Blocks unwanted requests"
+   },
+   {
+    "id": "b",
+    "text": "Stores web pages offline"
+   },
+   {
+    "id": "c",
+    "text": "One service calls another's URL when an event happens, instead of being asked repeatedly"
+   },
+   {
+    "id": "d",
+    "text": "Hooks a browser tab to a server"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Payment providers use webhooks to say \"this payment succeeded\". The receiver must verify the call really came from them."
+ },
+ {
+  "id": "c-sd-9350a9806d",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "api-design",
+   "concept"
+  ],
+  "prompt": "Why return clear error codes and messages from an API?",
+  "options": [
+   {
+    "id": "a",
+    "text": "So clients can tell a bad request from a server failure and react correctly"
+   },
+   {
+    "id": "b",
+    "text": "To make responses larger"
+   },
+   {
+    "id": "c",
+    "text": "To hide what went wrong"
+   },
+   {
+    "id": "d",
+    "text": "Because errors are rare"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A 400 with \"email is invalid\" lets the app fix the form; a 503 tells it to retry later."
+ },
+ {
+  "id": "c-sd-4bf660aff0",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "replication",
+   "concept"
+  ],
+  "prompt": "What is database replication?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Compressing the database"
+   },
+   {
+    "id": "b",
+    "text": "Keeping copies of the same data on several machines"
+   },
+   {
+    "id": "c",
+    "text": "Splitting data into separate parts"
+   },
+   {
+    "id": "d",
+    "text": "Deleting duplicate rows"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Copies give read capacity and survive a machine failing. Splitting data across machines is sharding, a different idea."
+ },
+ {
+  "id": "c-sd-a30058b903",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "replication",
+   "concept"
+  ],
+  "prompt": "In leader-follower (primary-replica) replication, where do writes go?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nowhere: replicas are read-only copies of nothing"
+   },
+   {
+    "id": "b",
+    "text": "To the leader, which then sends the changes to the followers"
+   },
+   {
+    "id": "c",
+    "text": "To every client directly"
+   },
+   {
+    "id": "d",
+    "text": "To any follower at random"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "One writer keeps the order of changes simple. Followers apply the same changes and serve reads."
+ },
+ {
+  "id": "c-sd-b627d44a95",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "replication",
+   "concept"
+  ],
+  "prompt": "A user saves a comment, reloads, and it is missing for a second. What is a likely cause?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The database lost the data"
+   },
+   {
+    "id": "b",
+    "text": "The browser cache is too small"
+   },
+   {
+    "id": "c",
+    "text": "Replication lag: the read went to a replica that hadn't received the write yet"
+   },
+   {
+    "id": "d",
+    "text": "The comment was deleted by a moderator"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A common fix is \"read your own writes\": send a user's reads to the leader for a short time after they write."
+ },
+ {
+  "id": "c-sd-b8e4da877c",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "replication",
+   "concept"
+  ],
+  "prompt": "What is asynchronous replication's main risk?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It makes reads slower"
+   },
+   {
+    "id": "b",
+    "text": "If the leader fails, its most recent writes may not have reached any follower and are lost"
+   },
+   {
+    "id": "c",
+    "text": "It needs a human to approve each copy"
+   },
+   {
+    "id": "d",
+    "text": "It can't copy text"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Synchronous replication waits for a follower to confirm each write, which is safer but slower."
+ },
+ {
+  "id": "c-sd-4332546184",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "replication",
+   "concept"
+  ],
+  "prompt": "What is failover?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Turning off logging"
+   },
+   {
+    "id": "b",
+    "text": "Moving data to cheaper disks"
+   },
+   {
+    "id": "c",
+    "text": "Letting the system fail on purpose"
+   },
+   {
+    "id": "d",
+    "text": "Switching to a standby (such as promoting a follower to leader) when the primary fails"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Automatic failover cuts downtime, but must be careful never to end up with two leaders."
+ },
+ {
+  "id": "c-sd-dd7cb24e47",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "replication",
+   "concept"
+  ],
+  "prompt": "What is \"split brain\" in a replicated system?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A database split into two shards"
+   },
+   {
+    "id": "b",
+    "text": "A replica that is always offline"
+   },
+   {
+    "id": "c",
+    "text": "Two nodes both believe they are the leader and accept conflicting writes"
+   },
+   {
+    "id": "d",
+    "text": "A server with two CPUs"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Quorums and fencing tokens make sure only one leader can write, even during network splits."
+ },
+ {
+  "id": "c-sd-9a2f26af70",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "replication",
+   "concept"
+  ],
+  "prompt": "In multi-leader replication, two users edit the same record in different regions at once. What must the system have?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A rule that deletes both edits"
+   },
+   {
+    "id": "b",
+    "text": "A conflict-resolution rule, such as last-writer-wins or merging"
+   },
+   {
+    "id": "c",
+    "text": "Nothing: conflicts can't happen"
+   },
+   {
+    "id": "d",
+    "text": "A single global lock on every write"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Accepting writes in several places means conflicts will happen. Last-writer-wins is simple but silently drops one edit."
+ },
+ {
+  "id": "c-sd-9be340d34c",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "replication",
+   "concept"
+  ],
+  "prompt": "A quorum system has 5 replicas, writes wait for 3, and reads ask 3. Why does every read see the latest write?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Any 3 replicas and any other 3 out of 5 must overlap in at least one replica"
+   },
+   {
+    "id": "b",
+    "text": "Replicas never fail"
+   },
+   {
+    "id": "c",
+    "text": "Writes go to every replica"
+   },
+   {
+    "id": "d",
+    "text": "Reads always go to the leader"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "With W + R > N, the read set and write set always share a node, so at least one reply has the newest value."
+ },
+ {
+  "id": "c-sd-f120dcd7fc",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sharding",
+   "concept"
+  ],
+  "prompt": "What is sharding?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Deleting old data"
+   },
+   {
+    "id": "b",
+    "text": "Splitting a large dataset across several databases, each holding part of it"
+   },
+   {
+    "id": "c",
+    "text": "Encrypting each row separately"
+   },
+   {
+    "id": "d",
+    "text": "Making exact copies of a database"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Each shard holds a slice, for example users A to M and N to Z, so no single machine must hold or serve everything."
+ },
+ {
+  "id": "c-sd-3c102c5e38",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sharding",
+   "concept"
+  ],
+  "prompt": "Why is choosing the shard key so important?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It decides how evenly data and traffic spread, and which queries stay on one shard"
+   },
+   {
+    "id": "b",
+    "text": "It can be changed instantly at any time"
+   },
+   {
+    "id": "c",
+    "text": "It controls the backup schedule"
+   },
+   {
+    "id": "d",
+    "text": "It sets the database password"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A good key spreads load evenly and keeps related data together. A bad one creates hot shards and slow cross-shard queries."
+ },
+ {
+  "id": "c-sd-3eeed91703",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sharding",
+   "concept"
+  ],
+  "prompt": "A social app shards by country, and one country has most of the users. What is the problem?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Cross-shard joins become faster"
+   },
+   {
+    "id": "b",
+    "text": "Nothing: this is ideal"
+   },
+   {
+    "id": "c",
+    "text": "A hot shard: one database gets most of the load while the others sit idle"
+   },
+   {
+    "id": "d",
+    "text": "The data becomes encrypted"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Shard keys with skewed values concentrate load. Hashing a high-cardinality key like user ID spreads it."
+ },
+ {
+  "id": "c-sd-73389fc6d7",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sharding",
+   "concept"
+  ],
+  "prompt": "Why are queries that join data across shards expensive?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They must ask many shards and combine the results in the application"
+   },
+   {
+    "id": "b",
+    "text": "They delete data"
+   },
+   {
+    "id": "c",
+    "text": "Joins are not allowed in SQL"
+   },
+   {
+    "id": "d",
+    "text": "Shards can't be queried"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Design the shard key so the most common queries need only one shard."
+ },
+ {
+  "id": "c-sd-849544409d",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sharding",
+   "concept"
+  ],
+  "prompt": "What problem does consistent hashing solve?",
+  "options": [
+   {
+    "id": "a",
+    "text": "When a node is added or removed, only a small part of the keys move instead of almost all of them"
+   },
+   {
+    "id": "b",
+    "text": "It makes every key the same length"
+   },
+   {
+    "id": "c",
+    "text": "It encrypts the keys"
+   },
+   {
+    "id": "d",
+    "text": "It sorts keys alphabetically"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "With plain hash(key) mod N, changing N remaps nearly every key. A hash ring with virtual nodes moves only about 1/N of them."
+ },
+ {
+  "id": "c-sd-ce70fe5471",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sharding",
+   "concept"
+  ],
+  "prompt": "Why do systems using consistent hashing use many \"virtual nodes\" per server?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To store more copies of the code"
+   },
+   {
+    "id": "b",
+    "text": "To make each server faster"
+   },
+   {
+    "id": "c",
+    "text": "To spread keys more evenly, and share a failed server's load among many others"
+   },
+   {
+    "id": "d",
+    "text": "To reduce the number of keys"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "With few points on the ring, some servers get big arcs. Many virtual points even out the shares."
+ },
+ {
+  "id": "c-sd-9093b17ee3",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sharding",
+   "concept"
+  ],
+  "prompt": "Re-sharding a live database from 4 to 8 shards is risky. What makes it safer?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Move all data in one big transaction"
+   },
+   {
+    "id": "b",
+    "text": "Copy data in the background, write to both old and new places for a while, verify, then switch reads"
+   },
+   {
+    "id": "c",
+    "text": "Delete half the data first"
+   },
+   {
+    "id": "d",
+    "text": "Stop the whole app for a week"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Online migrations run old and new side by side until the new layout is proven, then cut over."
+ },
+ {
+  "id": "c-sd-0459952394",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "reliability",
+   "concept"
+  ],
+  "prompt": "What does \"99.9% availability\" allow, roughly, in downtime per month?",
+  "options": [
+   {
+    "id": "a",
+    "text": "About 7 hours"
+   },
+   {
+    "id": "b",
+    "text": "About 4 minutes"
+   },
+   {
+    "id": "c",
+    "text": "About 43 minutes"
+   },
+   {
+    "id": "d",
+    "text": "About 3 days"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A 30-day month has 43,200 minutes; 0.1% of that is 43.2 minutes. Each extra nine cuts it by ten."
+ },
+ {
+  "id": "c-sd-da13edcc80",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "reliability",
+   "concept"
+  ],
+  "prompt": "What is redundancy?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Removing all backups"
+   },
+   {
+    "id": "b",
+    "text": "Storing data only once"
+   },
+   {
+    "id": "c",
+    "text": "Having spare copies of components so one failing doesn't stop the system"
+   },
+   {
+    "id": "d",
+    "text": "Writing the same code twice"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Two servers behind a load balancer, replicas of a database, a second region: each removes a single point of failure."
+ },
+ {
+  "id": "c-sd-9c9fac7ec3",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "reliability",
+   "concept"
+  ],
+  "prompt": "Why add a timeout to every call to another service?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To make calls faster"
+   },
+   {
+    "id": "b",
+    "text": "Because networks never fail"
+   },
+   {
+    "id": "c",
+    "text": "To save memory in the database"
+   },
+   {
+    "id": "d",
+    "text": "So a slow or hung service can't make your requests wait forever and pile up"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Without timeouts, one slow dependency ties up all your threads and connections, and you fail too."
+ },
+ {
+  "id": "c-sd-b287340aaa",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "reliability",
+   "concept"
+  ],
+  "prompt": "What is graceful degradation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Lowering image quality forever"
+   },
+   {
+    "id": "b",
+    "text": "Slowly deleting old features"
+   },
+   {
+    "id": "c",
+    "text": "Keeping the core working with reduced features when a part fails"
+   },
+   {
+    "id": "d",
+    "text": "Turning the whole site off during problems"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "If recommendations are down, still show the product page, just without \"you may also like\"."
+ },
+ {
+  "id": "c-sd-643aa37dd5",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "reliability",
+   "concept"
+  ],
+  "prompt": "What does a circuit breaker do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Stops calling a failing service for a while, failing fast instead, then tries again carefully"
+   },
+   {
+    "id": "b",
+    "text": "Restarts the database every hour"
+   },
+   {
+    "id": "c",
+    "text": "Cuts the power to a server"
+   },
+   {
+    "id": "d",
+    "text": "Breaks a long request into parts"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Hammering a struggling service makes recovery harder. The breaker gives it room and keeps your threads free."
+ },
+ {
+  "id": "c-sd-bd6d37ab34",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "reliability",
+   "concept"
+  ],
+  "prompt": "Why add random jitter to retry delays?",
+  "options": [
+   {
+    "id": "a",
+    "text": "So thousands of clients don't all retry at exactly the same moment"
+   },
+   {
+    "id": "b",
+    "text": "To make retries slower on purpose for fun"
+   },
+   {
+    "id": "c",
+    "text": "To encrypt the request"
+   },
+   {
+    "id": "d",
+    "text": "Because computers can't wait exact times"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Synchronised retries arrive as waves that knock the service down again. Jitter spreads them out."
+ },
+ {
+  "id": "c-sd-7159e8a16b",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "reliability",
+   "concept"
+  ],
+  "prompt": "What is the bulkhead pattern?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Retrying every request three times"
+   },
+   {
+    "id": "b",
+    "text": "Building servers inside ships"
+   },
+   {
+    "id": "c",
+    "text": "Using one shared pool for everything"
+   },
+   {
+    "id": "d",
+    "text": "Isolating resources (such as separate connection pools) so one overloaded part can't sink the rest"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Like a ship's compartments: if calls to one slow service use their own pool, other features keep their capacity."
+ },
+ {
+  "id": "c-sd-68ddf35745",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "reliability",
+   "concept"
+  ],
+  "prompt": "What is load shedding?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Rejecting some requests on purpose during overload, so the rest still succeed"
+   },
+   {
+    "id": "b",
+    "text": "Accepting every request no matter what"
+   },
+   {
+    "id": "c",
+    "text": "Deleting old logs"
+   },
+   {
+    "id": "d",
+    "text": "Moving servers to a cooler room"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A fast \"try again later\" for some is better than everyone timing out. Shed the least important traffic first."
+ },
+ {
+  "id": "c-sd-f474c599b2",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "reliability",
+   "concept"
+  ],
+  "prompt": "Why practise failure on purpose, such as killing servers in a test (chaos engineering)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To find weaknesses on your terms before a real outage finds them"
+   },
+   {
+    "id": "b",
+    "text": "To test the developers' typing speed"
+   },
+   {
+    "id": "c",
+    "text": "To make users angry"
+   },
+   {
+    "id": "d",
+    "text": "Because servers last longer that way"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Failover that has never been tested usually doesn't work when needed. Controlled experiments prove it does."
+ },
+ {
+  "id": "c-sd-b7c20d4771",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "cdn",
+   "concept"
+  ],
+  "prompt": "What does a CDN (content delivery network) do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Serves copies of files from servers close to users around the world"
+   },
+   {
+    "id": "b",
+    "text": "Sends emails to users"
+   },
+   {
+    "id": "c",
+    "text": "Writes the website's code"
+   },
+   {
+    "id": "d",
+    "text": "Stores the main database"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A user in Chennai gets images from a nearby edge server instead of one in another continent, cutting latency."
+ },
+ {
+  "id": "c-sd-21cd1832c5",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "cdn",
+   "concept"
+  ],
+  "prompt": "Which content benefits most from a CDN?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Each user's private bank details"
+   },
+   {
+    "id": "b",
+    "text": "Static files like images, scripts, styles and videos"
+   },
+   {
+    "id": "c",
+    "text": "Database transactions"
+   },
+   {
+    "id": "d",
+    "text": "Data that changes every millisecond for each user"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Files that are the same for everyone cache perfectly at the edge. Personal data usually comes from the origin."
+ },
+ {
+  "id": "c-sd-c36866db18",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "cdn",
+   "concept"
+  ],
+  "prompt": "A new version of app.js is deployed, but users still get the old one from the CDN. What is the usual fix?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Make the file smaller"
+   },
+   {
+    "id": "b",
+    "text": "Put a version or hash in the file name (app.3f9a.js), so the new file has a new URL"
+   },
+   {
+    "id": "c",
+    "text": "Ask users to clear their browser"
+   },
+   {
+    "id": "d",
+    "text": "Turn the CDN off"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Content-hashed names can be cached forever; a change simply produces a new URL."
+ },
+ {
+  "id": "c-sd-9a72536622",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "cdn",
+   "concept"
+  ],
+  "prompt": "What is the \"origin\" in CDN terms?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The user's browser"
+   },
+   {
+    "id": "b",
+    "text": "The country where the CDN started"
+   },
+   {
+    "id": "c",
+    "text": "The first user to visit a page"
+   },
+   {
+    "id": "d",
+    "text": "The server that holds the original content, which the CDN fetches from on a cache miss"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The CDN shields the origin. A high hit rate means the origin sees only a small share of the traffic."
+ },
+ {
+  "id": "c-sd-aea505c95a",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "cdn",
+   "concept"
+  ],
+  "prompt": "Why can a CDN help absorb a DDoS attack?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It slows down all users equally"
+   },
+   {
+    "id": "b",
+    "text": "It makes your server invisible to everyone"
+   },
+   {
+    "id": "c",
+    "text": "It deletes the attackers' computers"
+   },
+   {
+    "id": "d",
+    "text": "Its huge, spread-out capacity soaks up traffic before it reaches your origin server"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A flood that would overwhelm one server is spread across hundreds of edge locations."
+ },
+ {
+  "id": "c-sd-8b8b131d47",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "estimation",
+   "concept"
+  ],
+  "prompt": "An app has 10 million daily users, each making 10 requests a day. About how many requests per second is that on average?",
+  "options": [
+   {
+    "id": "a",
+    "text": "About 12"
+   },
+   {
+    "id": "b",
+    "text": "About 1,200"
+   },
+   {
+    "id": "c",
+    "text": "About 10 million"
+   },
+   {
+    "id": "d",
+    "text": "About 120,000"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "100 million requests / 86,400 seconds ≈ 1,157. Peaks are often 2 to 5 times the average."
+ },
+ {
+  "id": "c-sd-7e23c23962",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "estimation",
+   "concept"
+  ],
+  "prompt": "Which is faster: reading 1 MB from memory, or one network round trip between continents?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They take exactly the same time"
+   },
+   {
+    "id": "b",
+    "text": "Neither can be measured"
+   },
+   {
+    "id": "c",
+    "text": "The round trip between continents"
+   },
+   {
+    "id": "d",
+    "text": "Reading 1 MB from memory (microseconds versus around 100+ milliseconds)"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Memory is fast, disks slower, and long network hops slowest of all. Designs that avoid cross-continent trips feel fast."
+ },
+ {
+  "id": "c-sd-4770b1584c",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "estimation",
+   "concept"
+  ],
+  "prompt": "Users upload 1 million photos a day, 2 MB each. Roughly how much new storage is that per year?",
+  "options": [
+   {
+    "id": "a",
+    "text": "About 73 GB"
+   },
+   {
+    "id": "b",
+    "text": "About 730 TB"
+   },
+   {
+    "id": "c",
+    "text": "About 730 GB"
+   },
+   {
+    "id": "d",
+    "text": "About 7 PB"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "2 MB × 1 million = 2 TB a day; × 365 ≈ 730 TB. Replicas and thumbnails multiply it further."
+ },
+ {
+  "id": "c-sd-38e3fd7c1a",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "estimation",
+   "concept"
+  ],
+  "prompt": "Why do quick estimates come first in a system design?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They show which parts need special design (storage, bandwidth, peak load) and which are easy"
+   },
+   {
+    "id": "b",
+    "text": "They are only for managers"
+   },
+   {
+    "id": "c",
+    "text": "They replace building the system"
+   },
+   {
+    "id": "d",
+    "text": "They must be exactly right"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Order-of-magnitude numbers tell you if one database is enough, or if you need sharding, caching or a CDN."
+ },
+ {
+  "id": "c-sd-94a5f2a7d0",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "estimation",
+   "concept"
+  ],
+  "prompt": "A service handles 5,000 requests per second, and each takes 200 ms of server time. Roughly how many requests are in progress at once?",
+  "options": [
+   {
+    "id": "a",
+    "text": "About 1,000"
+   },
+   {
+    "id": "b",
+    "text": "About 5,000"
+   },
+   {
+    "id": "c",
+    "text": "About 200"
+   },
+   {
+    "id": "d",
+    "text": "About 25"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Little's law: in-flight = arrival rate × time in system = 5,000 × 0.2 s = 1,000. It sizes thread and connection pools."
+ },
+ {
+  "id": "c-sd-ade0be7576",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "estimation",
+   "concept"
+  ],
+  "prompt": "A chat app has 1 million users online, each holding one WebSocket. If one server holds 50,000 connections, how many servers are needed, at minimum?",
+  "options": [
+   {
+    "id": "a",
+    "text": "200"
+   },
+   {
+    "id": "b",
+    "text": "1"
+   },
+   {
+    "id": "c",
+    "text": "2"
+   },
+   {
+    "id": "d",
+    "text": "20, plus spare capacity for failures and peaks"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "1,000,000 / 50,000 = 20. Real plans add headroom, since a full server can't take its share when another dies."
+ },
+ {
+  "id": "c-sd-7d5eaf98c2",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "estimation",
+   "concept"
+  ],
+  "prompt": "A video is 100 MB, and 10,000 people start watching in the same minute. Why does a CDN matter here?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The CDN makes the video shorter"
+   },
+   {
+    "id": "b",
+    "text": "100 MB is too large for any server to store"
+   },
+   {
+    "id": "c",
+    "text": "Serving it from one origin would need about 1 TB per minute of bandwidth"
+   },
+   {
+    "id": "d",
+    "text": "Videos can't be sent over HTTP"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "10,000 × 100 MB = 1 TB. Spread over edge servers, each carries a small share."
+ },
+ {
+  "id": "c-sd-97cfc86fbe",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "consistency",
+   "concept"
+  ],
+  "prompt": "What does the CAP theorem say?",
+  "options": [
+   {
+    "id": "a",
+    "text": "During a network partition, a distributed system must choose between consistency and availability"
+   },
+   {
+    "id": "b",
+    "text": "Databases need three copies"
+   },
+   {
+    "id": "c",
+    "text": "Every system is always consistent, available and partition-proof"
+   },
+   {
+    "id": "d",
+    "text": "Caching, APIs and Performance can't coexist"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "When nodes can't talk, either refuse some requests (stay consistent) or answer with possibly stale data (stay available)."
+ },
+ {
+  "id": "c-sd-5e12e737c8",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "consistency",
+   "concept"
+  ],
+  "prompt": "What is eventual consistency?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Every read always sees the latest write"
+   },
+   {
+    "id": "b",
+    "text": "Data is never consistent"
+   },
+   {
+    "id": "c",
+    "text": "If writes stop, all replicas will converge to the same value after some time"
+   },
+   {
+    "id": "d",
+    "text": "Data is consistent only on weekends"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Like counts and feeds often accept a short delay. Bank balances usually need stronger guarantees."
+ },
+ {
+  "id": "c-sd-515cb3a17f",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "consistency",
+   "concept"
+  ],
+  "prompt": "Which data usually needs strong consistency?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Account balances and stock levels where overselling or double-spending is unacceptable"
+   },
+   {
+    "id": "b",
+    "text": "The number of likes on a post"
+   },
+   {
+    "id": "c",
+    "text": "A list of trending hashtags"
+   },
+   {
+    "id": "d",
+    "text": "A cached avatar image"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Where wrong data costs money or trust, pay for coordination. Where a short delay is harmless, eventual is fine."
+ },
+ {
+  "id": "c-sd-30a90da468",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "consistency",
+   "concept"
+  ],
+  "prompt": "What does PACELC add to CAP?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Even without a partition, systems trade latency against consistency"
+   },
+   {
+    "id": "b",
+    "text": "Nothing: it is the same theorem"
+   },
+   {
+    "id": "c",
+    "text": "It removes the need for replicas"
+   },
+   {
+    "id": "d",
+    "text": "It is a database brand"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Waiting for replicas to agree takes time on every request, not only during failures."
+ },
+ {
+  "id": "c-sd-305530bb47",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "consistency",
+   "concept"
+  ],
+  "prompt": "What is a distributed transaction, and why is it avoided when possible?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A transaction across several services or databases; it needs slow coordination and fails in complex ways"
+   },
+   {
+    "id": "b",
+    "text": "A transaction made by two users; it is illegal"
+   },
+   {
+    "id": "c",
+    "text": "A local database update; it is too fast"
+   },
+   {
+    "id": "d",
+    "text": "A backup copy; it uses too much space"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Two-phase commit blocks if the coordinator dies. Many systems use sagas: local steps with compensating undo steps."
+ },
+ {
+  "id": "c-sd-baa51ad285",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "consistency",
+   "concept"
+  ],
+  "prompt": "What is a saga?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A very long log file"
+   },
+   {
+    "id": "b",
+    "text": "A single global lock"
+   },
+   {
+    "id": "c",
+    "text": "A database index type"
+   },
+   {
+    "id": "d",
+    "text": "A sequence of local transactions, each with a compensating action to undo it if a later step fails"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Booking a trip: reserve flight, then hotel; if the hotel fails, cancel the flight. No global lock needed."
+ },
+ {
+  "id": "c-sd-7f245ccd8d",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "consistency",
+   "concept"
+  ],
+  "prompt": "What does a vector clock (or version vector) help detect?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The exact time of day on every server"
+   },
+   {
+    "id": "b",
+    "text": "The fastest server in a cluster"
+   },
+   {
+    "id": "c",
+    "text": "How many users are online"
+   },
+   {
+    "id": "d",
+    "text": "Whether two updates happened one after the other or concurrently (a conflict)"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Wall clocks drift between machines. Version vectors track causality, so true conflicts can be found and resolved."
+ },
+ {
+  "id": "c-sd-20e121f221",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "streaming",
+   "concept"
+  ],
+  "prompt": "How is an event log such as Kafka different from a simple task queue?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Each message is deleted the moment one worker reads it"
+   },
+   {
+    "id": "b",
+    "text": "It can only hold one message at a time"
+   },
+   {
+    "id": "c",
+    "text": "Events are kept for a period and many consumers can read them independently, each from its own position"
+   },
+   {
+    "id": "d",
+    "text": "It doesn't preserve any order"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A log lets new consumers replay history, and analytics and search can each read the same stream at their own pace."
+ },
+ {
+  "id": "c-sd-5c1df217fc",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "streaming",
+   "concept"
+  ],
+  "prompt": "Why are events in a stream usually ordered only within a partition?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Events have no timestamps"
+   },
+   {
+    "id": "b",
+    "text": "Total ordering across all partitions would need one bottleneck; per-key ordering is enough for most uses"
+   },
+   {
+    "id": "c",
+    "text": "Partitions are random every time"
+   },
+   {
+    "id": "d",
+    "text": "Ordering is impossible in computers"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Use the entity ID (such as order ID) as the partition key, so all events for one order arrive in order."
+ },
+ {
+  "id": "c-sd-95f37ce34e",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "streaming",
+   "concept"
+  ],
+  "prompt": "What is change data capture (CDC)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Streaming every change made to a database so other systems can react or stay in sync"
+   },
+   {
+    "id": "b",
+    "text": "Deleting old changes"
+   },
+   {
+    "id": "c",
+    "text": "Capturing screenshots of the database"
+   },
+   {
+    "id": "d",
+    "text": "Encrypting database changes"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Search indexes and caches can be updated from the change stream instead of the app writing to everything."
+ },
+ {
+  "id": "c-sd-b59eef9830",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "streaming",
+   "concept"
+  ],
+  "prompt": "Why is \"exactly once\" processing hard in stream processing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Streams have no failures"
+   },
+   {
+    "id": "b",
+    "text": "Failures and retries mean a message may be processed again, so it needs idempotent writes or transactions"
+   },
+   {
+    "id": "c",
+    "text": "Exactly once is the default everywhere"
+   },
+   {
+    "id": "d",
+    "text": "Messages can't be read twice"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Most systems deliver at least once and make the effects idempotent, which gives \"effectively once\"."
+ },
+ {
+  "id": "c-sd-892328e3bd",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "streaming",
+   "concept"
+  ],
+  "prompt": "What is event sourcing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Storing every change as an event and building the current state by replaying them"
+   },
+   {
+    "id": "b",
+    "text": "Saving only the latest state"
+   },
+   {
+    "id": "c",
+    "text": "Deleting old events every day"
+   },
+   {
+    "id": "d",
+    "text": "Getting events from social media"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "The full history allows audits and rebuilding views, at the cost of more complexity and storage."
+ },
+ {
+  "id": "c-sd-d9c67fb04b",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "case-studies",
+   "concept"
+  ],
+  "prompt": "Designing a URL shortener, how are short codes usually made unique?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Use the first 6 letters of the long URL"
+   },
+   {
+    "id": "b",
+    "text": "Ask the user to choose every code"
+   },
+   {
+    "id": "c",
+    "text": "Pick random letters without checking"
+   },
+   {
+    "id": "d",
+    "text": "Encode a unique ID (from a counter or ID generator) in base 62, or hash and check for collisions"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Base62 of a 64-bit ID gives short, unique codes. Hashing is fine too, but collisions must be handled."
+ },
+ {
+  "id": "c-sd-eccebc27ca",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "case-studies",
+   "concept"
+  ],
+  "prompt": "A URL shortener gets 100 redirects for every new link. What helps it most?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A bigger write database"
+   },
+   {
+    "id": "b",
+    "text": "Disabling HTTPS"
+   },
+   {
+    "id": "c",
+    "text": "Caching popular codes in memory, since reads dominate"
+   },
+   {
+    "id": "d",
+    "text": "Sending every redirect through a queue"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The workload is read-heavy and small. A cache in front of the store answers almost every redirect from memory."
+ },
+ {
+  "id": "c-sd-a9561f536a",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "case-studies",
+   "concept"
+  ],
+  "prompt": "In a chat app, how do messages reach a user who is connected to a different server?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Users must be on the same server to chat"
+   },
+   {
+    "id": "b",
+    "text": "Servers share messages through a pub/sub layer, and the user's server pushes them over its WebSocket"
+   },
+   {
+    "id": "c",
+    "text": "The message is emailed"
+   },
+   {
+    "id": "d",
+    "text": "The sender's phone connects to every server"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A shared bus (or a routing table of who is where) connects servers, so senders and receivers can be on any of them."
+ },
+ {
+  "id": "c-sd-104a25dfc2",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "case-studies",
+   "concept"
+  ],
+  "prompt": "A news feed for a user who follows 300 people: why do many systems build feeds when a post is made (\"fan-out on write\")?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It uses less storage"
+   },
+   {
+    "id": "b",
+    "text": "Posts are rare and reads rarer"
+   },
+   {
+    "id": "c",
+    "text": "It avoids all caching"
+   },
+   {
+    "id": "d",
+    "text": "Reading a ready-made feed is fast, and users read far more than they post"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Writing a post into each follower's feed costs more on write but makes every feed load cheap."
+ },
+ {
+  "id": "c-sd-9af222191c",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "case-studies",
+   "concept"
+  ],
+  "prompt": "Why do feed systems treat celebrities with millions of followers differently?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Celebrities can't post"
+   },
+   {
+    "id": "b",
+    "text": "Their followers don't have feeds"
+   },
+   {
+    "id": "c",
+    "text": "It is required by law"
+   },
+   {
+    "id": "d",
+    "text": "Fanning out one post to millions of feeds is too slow, so their posts are merged in at read time instead"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A hybrid: fan-out on write for normal users, fan-out on read for very popular accounts."
+ },
+ {
+  "id": "c-sd-493f30933e",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "case-studies",
+   "concept"
+  ],
+  "prompt": "Designing a rate limiter shared by many API servers, where should the counters live?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In the database's slowest table"
+   },
+   {
+    "id": "b",
+    "text": "In each server's memory only"
+   },
+   {
+    "id": "c",
+    "text": "In a fast shared store such as Redis, so every server sees the same counts"
+   },
+   {
+    "id": "d",
+    "text": "In the users' cookies"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Separate in-memory counters let a client multiply its limit by the number of servers."
+ },
+ {
+  "id": "c-sd-3fd2b0ba10",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "case-studies",
+   "concept"
+  ],
+  "prompt": "In a matchmaking service for an online game, why group players by skill and region?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To reduce the number of players"
+   },
+   {
+    "id": "b",
+    "text": "Because servers can only hold one region"
+   },
+   {
+    "id": "c",
+    "text": "Fair matches need similar skill, and low latency needs nearby servers"
+   },
+   {
+    "id": "d",
+    "text": "To make matches last longer"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A good matchmaker widens its search over time: fair and fast at first, then accepting a wider gap rather than waiting forever."
+ },
+ {
+  "id": "c-sd-eb1c9f65a5",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "case-studies",
+   "concept"
+  ],
+  "prompt": "Designing file uploads for large videos, why let clients upload directly to object storage with a signed URL?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Signed URLs make videos smaller"
+   },
+   {
+    "id": "b",
+    "text": "The app servers don't have to carry gigabytes of data; they only sign a short-lived permission"
+   },
+   {
+    "id": "c",
+    "text": "Object storage is the only place files can go"
+   },
+   {
+    "id": "d",
+    "text": "It removes the need for authentication"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Pre-signed URLs offload bandwidth safely: the URL works only for that upload, and only for a short time."
+ },
+ {
+  "id": "c-sd-50703bac89",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "case-studies",
+   "concept"
+  ],
+  "prompt": "A ticket-booking system must never sell one seat twice. Which approach fits?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Let everyone buy and refund duplicates later"
+   },
+   {
+    "id": "b",
+    "text": "Cache seat availability for an hour"
+   },
+   {
+    "id": "c",
+    "text": "Hold the seat with a short reservation, using a transaction or conditional update so only one buyer can claim it"
+   },
+   {
+    "id": "d",
+    "text": "Accept bookings in any order on many leaders"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A conditional write (\"set taken only if free\") makes the race safe. The hold expires if payment doesn't finish."
+ },
+ {
+  "id": "c-sd-a2cc6f4386",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "case-studies",
+   "concept"
+  ],
+  "prompt": "A leaderboard of millions of players must show ranks instantly. Which data structure fits?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A text file per player"
+   },
+   {
+    "id": "b",
+    "text": "One database row per rank recomputed nightly"
+   },
+   {
+    "id": "c",
+    "text": "A sorted set, such as Redis ZSET, which keeps scores ordered as they change"
+   },
+   {
+    "id": "d",
+    "text": "A plain list sorted on every request"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Sorted sets update and rank in logarithmic time. Recomputing a full sort per view doesn't scale."
+ },
+ {
+  "id": "c-sd-abfd5b85d5",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "tradeoffs",
+   "concept"
+  ],
+  "prompt": "When are microservices worth their cost?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Always, even for a one-person project"
+   },
+   {
+    "id": "b",
+    "text": "When separate teams need to build, deploy and scale parts independently"
+   },
+   {
+    "id": "c",
+    "text": "When the app has no users"
+   },
+   {
+    "id": "d",
+    "text": "Only when the code is very short"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Microservices add network calls, deployments and debugging pain. A well-structured monolith is often better early on."
+ },
+ {
+  "id": "c-sd-ae0675a5a5",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "tradeoffs",
+   "concept"
+  ],
+  "prompt": "What is the main trade-off of denormalising data (storing copies in several places)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "No trade-off at all"
+   },
+   {
+    "id": "b",
+    "text": "Less storage and fewer bugs"
+   },
+   {
+    "id": "c",
+    "text": "Slower reads and faster writes always"
+   },
+   {
+    "id": "d",
+    "text": "Faster reads, but every write must update all copies, and they can drift out of sync"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Read-heavy systems often accept the extra write work. The risk is copies that disagree."
+ },
+ {
+  "id": "c-sd-1af9b3ad61",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "tradeoffs",
+   "concept"
+  ],
+  "prompt": "Why might a team choose a managed database service over running their own?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Managed services never go down"
+   },
+   {
+    "id": "b",
+    "text": "Self-run databases can't store data"
+   },
+   {
+    "id": "c",
+    "text": "Backups, patches and failover are handled for them, at a higher price and with less control"
+   },
+   {
+    "id": "d",
+    "text": "Managed services are always free"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Engineering time is expensive. Paying a provider for operations is often the cheapest choice overall."
+ },
+ {
+  "id": "c-sd-460815ec0d",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "tradeoffs",
+   "concept"
+  ],
+  "prompt": "Synchronous calls between services are simple. What is their hidden cost?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They use no network"
+   },
+   {
+    "id": "b",
+    "text": "They can't return data"
+   },
+   {
+    "id": "c",
+    "text": "They are always slower than queues"
+   },
+   {
+    "id": "d",
+    "text": "Each call's latency and failures add up, so one slow service slows or breaks the whole chain"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A request through five services is only as available as all five together. Async messaging decouples them."
+ },
+ {
+  "id": "c-sd-343ee53a17",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "tradeoffs",
+   "concept"
+  ],
+  "prompt": "Why is \"it must handle 100 times our current load\" a risky requirement to design for today?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Building for that scale now costs time and complexity you may never need; design to grow in steps"
+   },
+   {
+    "id": "b",
+    "text": "Systems can't be scaled later"
+   },
+   {
+    "id": "c",
+    "text": "Load never grows"
+   },
+   {
+    "id": "d",
+    "text": "100 times is too small"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Know what would break at 10× and 100×, and prepare, but don't build all of it before you need it."
+ },
+ {
+  "id": "c-sd-242025b81a",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "tradeoffs",
+   "concept"
+  ],
+  "prompt": "Strong consistency, low latency, and surviving a whole region's outage: why is getting all three hard?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Regions never fail"
+   },
+   {
+    "id": "b",
+    "text": "Keeping regions in agreement needs cross-region round trips on each write, which are slow"
+   },
+   {
+    "id": "c",
+    "text": "Latency doesn't depend on distance"
+   },
+   {
+    "id": "d",
+    "text": "Consistency is free"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Physics sets a floor: light takes tens of milliseconds between continents. Every design picks which corner to cut."
+ },
+ {
+  "id": "c-sd-5e3493899a",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "tradeoffs",
+   "concept"
+  ],
+  "prompt": "What is the trade-off of pushing work to the client (the browser or app)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "No trade-off: clients are always better"
+   },
+   {
+    "id": "b",
+    "text": "Clients become more secure"
+   },
+   {
+    "id": "c",
+    "text": "Less server load and faster interactions, but the client can't be trusted and devices vary in power"
+   },
+   {
+    "id": "d",
+    "text": "Servers become unnecessary"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Render and validate on the client for speed, but always re-check anything important on the server."
+ },
+ {
+  "id": "c-sd-559d5f92ec",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "You type a web address and press Enter. What happens first?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The browser downloads every website"
+   },
+   {
+    "id": "b",
+    "text": "The browser looks up the server's IP address with DNS"
+   },
+   {
+    "id": "c",
+    "text": "The server sends the page before being asked"
+   },
+   {
+    "id": "d",
+    "text": "The database sends an email"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Name lookup, then a connection to that address, then the HTTP request, then the response."
+ },
+ {
+  "id": "c-sd-38b8b733ed",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "What is \"the cloud\", in simple terms?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Your phone's storage"
+   },
+   {
+    "id": "b",
+    "text": "Weather data stored online"
+   },
+   {
+    "id": "c",
+    "text": "A wireless network in the sky"
+   },
+   {
+    "id": "d",
+    "text": "Servers in someone else's data centre that you rent and use over the internet"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "AWS, Azure, Google Cloud and Oracle Cloud rent machines, storage and databases by the hour."
+ },
+ {
+  "id": "c-sd-b70f45c2e7",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "What is a data centre?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A single computer's hard disk"
+   },
+   {
+    "id": "b",
+    "text": "An office where data is typed in by hand"
+   },
+   {
+    "id": "c",
+    "text": "A building full of servers, with power, cooling and network connections"
+   },
+   {
+    "id": "d",
+    "text": "A type of database"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Cloud providers run many data centres in different regions, so services can run close to users and survive local failures."
+ },
+ {
+  "id": "c-sd-ea6fa4ed0c",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "Why do mobile apps usually talk to a backend through an API instead of straight to a database?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Databases can't answer more than one phone"
+   },
+   {
+    "id": "b",
+    "text": "The API checks permissions and keeps the database's credentials off users' phones"
+   },
+   {
+    "id": "c",
+    "text": "Phones can't use the internet"
+   },
+   {
+    "id": "d",
+    "text": "APIs make phones charge faster"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Anything shipped in an app can be extracted. The API is the guarded door; the database stays private."
+ },
+ {
+  "id": "c-sd-57492424d4",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "What is the body of an HTTP response?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The list of headers only"
+   },
+   {
+    "id": "b",
+    "text": "The server's IP address"
+   },
+   {
+    "id": "c",
+    "text": "The actual content returned, such as HTML, JSON or an image"
+   },
+   {
+    "id": "d",
+    "text": "The URL that was requested"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Headers describe the response (type, length, caching); the body is the data itself."
+ },
+ {
+  "id": "c-sd-727f00d896",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "What format do most modern web APIs use to send data?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Screenshots"
+   },
+   {
+    "id": "b",
+    "text": "MP3 files"
+   },
+   {
+    "id": "c",
+    "text": "Word documents"
+   },
+   {
+    "id": "d",
+    "text": "JSON"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "JSON is text, easy for people to read and for every language to parse."
+ },
+ {
+  "id": "c-sd-46a69e2835",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "What does the Cache-Control header in a response do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Tells browsers and CDNs whether and how long they may reuse the response"
+   },
+   {
+    "id": "b",
+    "text": "Encrypts the response"
+   },
+   {
+    "id": "c",
+    "text": "Controls the speed of the network"
+   },
+   {
+    "id": "d",
+    "text": "Deletes old caches on the server"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Cache-Control: max-age=3600 lets a copy be reused for an hour without asking the server again."
+ },
+ {
+  "id": "c-sd-82d0f75804",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "Status 429 means:",
+  "options": [
+   {
+    "id": "a",
+    "text": "Too many requests: the client hit a rate limit"
+   },
+   {
+    "id": "b",
+    "text": "The request succeeded"
+   },
+   {
+    "id": "c",
+    "text": "The page was not found"
+   },
+   {
+    "id": "d",
+    "text": "The server is being upgraded"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Well-behaved clients slow down and retry later, often after the time given in a Retry-After header."
+ },
+ {
+  "id": "c-sd-ad3e58e651",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "What is a schema in a relational database?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A list of users"
+   },
+   {
+    "id": "b",
+    "text": "A diagram drawn by hand only"
+   },
+   {
+    "id": "c",
+    "text": "The defined structure: which tables exist, their columns and their types"
+   },
+   {
+    "id": "d",
+    "text": "A backup file"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The schema makes data predictable. Changing it on a big live table needs a careful migration."
+ },
+ {
+  "id": "c-sd-0d231c8727",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "Why store a user's password as a hash rather than as plain text?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Plain text can't be stored in databases"
+   },
+   {
+    "id": "b",
+    "text": "Hashes are shorter"
+   },
+   {
+    "id": "c",
+    "text": "If the database leaks, the real passwords are not revealed directly"
+   },
+   {
+    "id": "d",
+    "text": "Hashes make login faster"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Use a slow, salted password hash such as bcrypt, scrypt or Argon2, never plain text or a fast hash."
+ },
+ {
+  "id": "c-sd-fb421605e9",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "What is a foreign key?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A key from another country"
+   },
+   {
+    "id": "b",
+    "text": "A random ID for each query"
+   },
+   {
+    "id": "c",
+    "text": "A column that refers to the primary key of a row in another table"
+   },
+   {
+    "id": "d",
+    "text": "The database's admin password"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "An order's user_id points at a row in users. Foreign keys let the database keep such links valid."
+ },
+ {
+  "id": "c-sd-a123ffc16d",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "What does \"durable\" mean for a saved write?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is stored in memory only"
+   },
+   {
+    "id": "b",
+    "text": "It can be changed by anyone"
+   },
+   {
+    "id": "c",
+    "text": "Once confirmed, it survives crashes and power cuts"
+   },
+   {
+    "id": "d",
+    "text": "It is deleted after a day"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Databases confirm a write after it is safely on disk (often in a write-ahead log), not just in memory."
+ },
+ {
+  "id": "c-sd-0deb0518fa",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "What is an in-memory database (like Redis) best at?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Replacing every other database for all data"
+   },
+   {
+    "id": "b",
+    "text": "Storing years of large video files"
+   },
+   {
+    "id": "c",
+    "text": "Running without any memory"
+   },
+   {
+    "id": "d",
+    "text": "Very fast reads and writes of small values, such as caches, sessions and counters"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Memory is fast but limited and more expensive than disk. Keep the main record of important data in a durable store."
+ },
+ {
+  "id": "c-sd-cd401cd2a8",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "A browser shows yesterday's version of a page. Which cache is the likely cause?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The database's index"
+   },
+   {
+    "id": "b",
+    "text": "The browser's own cache"
+   },
+   {
+    "id": "c",
+    "text": "The server's CPU"
+   },
+   {
+    "id": "d",
+    "text": "The user's keyboard"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Browsers keep copies according to cache headers. A hard refresh, or versioned file names, bypass the stale copy."
+ },
+ {
+  "id": "c-sd-8666b44b6b",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "Why is a cache usually much smaller than the database behind it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Caches can't hold more than 100 items"
+   },
+   {
+    "id": "b",
+    "text": "Databases are always tiny"
+   },
+   {
+    "id": "c",
+    "text": "It only needs the hot data that is read often, and fast memory costs more than disk"
+   },
+   {
+    "id": "d",
+    "text": "Small caches are required by law"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A small fraction of data often serves most reads, so a modest cache gives a big speed-up."
+ },
+ {
+  "id": "c-sd-2c1a8240f9",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "What does \"warming\" a cache mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Making the cache use more CPU"
+   },
+   {
+    "id": "b",
+    "text": "Deleting the cache slowly"
+   },
+   {
+    "id": "c",
+    "text": "Filling it with likely-needed data before traffic arrives, so the first users aren't slow"
+   },
+   {
+    "id": "d",
+    "text": "Heating the server room"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "A cold cache sends every request to the database at once, for example right after a deploy or restart."
+ },
+ {
+  "id": "c-sd-babb249e1f",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "What is the \"hit ratio\" of a cache?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The cache's size in gigabytes"
+   },
+   {
+    "id": "b",
+    "text": "The share of requests answered from the cache"
+   },
+   {
+    "id": "c",
+    "text": "How hard the cache is hit by attackers"
+   },
+   {
+    "id": "d",
+    "text": "The number of servers using it"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A 95% hit ratio means only 1 in 20 requests reaches the slow source."
+ },
+ {
+  "id": "c-sd-6660a8fefd",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scaling",
+   "concept"
+  ],
+  "prompt": "What is a \"bottleneck\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The one part whose limit holds back the whole system"
+   },
+   {
+    "id": "b",
+    "text": "A type of server rack"
+   },
+   {
+    "id": "c",
+    "text": "A bug that crashes the browser"
+   },
+   {
+    "id": "d",
+    "text": "A part that is never used"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Speeding up anything other than the bottleneck changes little. Measure to find it."
+ },
+ {
+  "id": "c-sd-f3b6ee806a",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scaling",
+   "concept"
+  ],
+  "prompt": "Why does a single server eventually stop being enough?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Servers get slower every day on their own"
+   },
+   {
+    "id": "b",
+    "text": "More users make the code longer"
+   },
+   {
+    "id": "c",
+    "text": "Servers can only run for a year"
+   },
+   {
+    "id": "d",
+    "text": "Its CPU, memory, disk or network reaches its limit as users grow"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Every machine has limits. Past them, latency rises sharply and requests start failing."
+ },
+ {
+  "id": "c-sd-9bbb1a6e0f",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scaling",
+   "concept"
+  ],
+  "prompt": "Where should user sessions live so any app server can handle any user?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In a text file on one server"
+   },
+   {
+    "id": "b",
+    "text": "In a shared store such as Redis or the database, or in a signed token the client carries"
+   },
+   {
+    "id": "c",
+    "text": "Nowhere: sessions aren't needed"
+   },
+   {
+    "id": "d",
+    "text": "In the memory of the first server the user hit"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Shared or client-carried sessions keep app servers stateless, so the load balancer can send requests anywhere."
+ },
+ {
+  "id": "c-sd-70fca4f065",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scaling",
+   "concept"
+  ],
+  "prompt": "What does it mean that a system \"scales\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It always runs faster for one user"
+   },
+   {
+    "id": "b",
+    "text": "It weighs more after updates"
+   },
+   {
+    "id": "c",
+    "text": "It gets bigger files over time"
+   },
+   {
+    "id": "d",
+    "text": "It can handle more load by adding resources, without being redesigned"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A system that needs a rewrite at every growth step doesn't scale; one that adds servers does."
+ },
+ {
+  "id": "c-sd-0b28b97f59",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "load-balancing",
+   "concept"
+  ],
+  "prompt": "Users see one address, such as api.example.com, but there are ten servers. What makes this work?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The ten servers share one CPU"
+   },
+   {
+    "id": "b",
+    "text": "Each user is given a different domain"
+   },
+   {
+    "id": "c",
+    "text": "A load balancer (or DNS) answers on that address and passes requests on to the servers"
+   },
+   {
+    "id": "d",
+    "text": "The browser connects to all ten at once"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The single public entry point hides how many servers sit behind it, so servers can be added or removed freely."
+ },
+ {
+  "id": "c-sd-7a5839af80",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "load-balancing",
+   "concept"
+  ],
+  "prompt": "During a deploy, how can servers be updated without downtime?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Turn everything off and on again together"
+   },
+   {
+    "id": "b",
+    "text": "Update the code while it serves users, without restarting"
+   },
+   {
+    "id": "c",
+    "text": "Ask users to stop visiting during the update"
+   },
+   {
+    "id": "d",
+    "text": "Take them out of the load balancer one or a few at a time, update, and put them back"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A rolling deploy keeps enough servers serving at every moment. Health checks confirm each new one before it gets traffic."
+ },
+ {
+  "id": "c-sd-3f81faef37",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "load-balancing",
+   "concept"
+  ],
+  "prompt": "Can a load balancer itself be a single point of failure?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only at night"
+   },
+   {
+    "id": "b",
+    "text": "No, load balancers never fail"
+   },
+   {
+    "id": "c",
+    "text": "Yes, unless it is run in a redundant pair or as a managed, replicated service"
+   },
+   {
+    "id": "d",
+    "text": "Only if it has no servers behind it"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Cloud load balancers are redundant by design. A self-run one needs a standby that takes over its address."
+ },
+ {
+  "id": "c-sd-3ebe43f93f",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queues",
+   "concept"
+  ],
+  "prompt": "A website lets users export a big report. Why use a queue for it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The report can take minutes; the user gets \"we'll email it\" now instead of a timed-out page"
+   },
+   {
+    "id": "b",
+    "text": "Queues make reports smaller"
+   },
+   {
+    "id": "c",
+    "text": "Reports can't be made without a queue"
+   },
+   {
+    "id": "d",
+    "text": "It is the only way to read a database"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Long jobs go to background workers. The request returns at once with a job ID or a promise of notification."
+ },
+ {
+  "id": "c-sd-ef5efe724b",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queues",
+   "concept"
+  ],
+  "prompt": "What is a producer, in queue terms?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The queue's storage disk"
+   },
+   {
+    "id": "b",
+    "text": "The company that made the server"
+   },
+   {
+    "id": "c",
+    "text": "The part that reads messages from the queue"
+   },
+   {
+    "id": "d",
+    "text": "The part of the system that puts messages into the queue"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Producers and consumers can be scaled, deployed and restarted independently."
+ },
+ {
+  "id": "c-sd-2d885aaa71",
+  "arena": "system-design",
+  "difficulty": "easy",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queues",
+   "concept"
+  ],
+  "prompt": "Why do queues help during sudden traffic spikes?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They slow down every user on purpose"
+   },
+   {
+    "id": "b",
+    "text": "They absorb the burst and let workers process it at a steady pace"
+   },
+   {
+    "id": "c",
+    "text": "They make the spike disappear"
+   },
+   {
+    "id": "d",
+    "text": "They delete extra requests"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A queue turns a spike into a backlog that drains over the next minutes, instead of an overload."
+ },
+ {
+  "id": "c-sd-50f7b4d944",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "api-design",
+   "concept"
+  ],
+  "prompt": "A mobile app makes 12 API calls to draw one screen. What is a common improvement?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Add 12 more calls"
+   },
+   {
+    "id": "b",
+    "text": "Draw the screen without data"
+   },
+   {
+    "id": "c",
+    "text": "An endpoint (or GraphQL query) that returns everything the screen needs in one response"
+   },
+   {
+    "id": "d",
+    "text": "Make each call slower"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Each call pays a network round trip. On mobile networks, fewer and larger responses are usually much faster."
+ },
+ {
+  "id": "c-sd-0e3c81871a",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "api-design",
+   "concept"
+  ],
+  "prompt": "Why should an API not return a user's password hash or internal fields, even to that user?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Clients delete such fields anyway"
+   },
+   {
+    "id": "b",
+    "text": "Hashes can't be sent as JSON"
+   },
+   {
+    "id": "c",
+    "text": "Responses can leak through logs, caches and browser tools; return only what the client needs"
+   },
+   {
+    "id": "d",
+    "text": "It would make the response too fast"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Build responses from an explicit list of public fields, not by dumping the database row."
+ },
+ {
+  "id": "c-sd-a31eb1b9bc",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "api-design",
+   "concept"
+  ],
+  "prompt": "What is the difference between PUT and PATCH, typically?",
+  "options": [
+   {
+    "id": "a",
+    "text": "PUT deletes; PATCH creates"
+   },
+   {
+    "id": "b",
+    "text": "PATCH is only for images"
+   },
+   {
+    "id": "c",
+    "text": "They are both for reading data"
+   },
+   {
+    "id": "d",
+    "text": "PUT replaces the whole resource; PATCH changes only the fields sent"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Sending a whole object with PUT can overwrite fields another client just changed; PATCH limits the blast radius."
+ },
+ {
+  "id": "c-sd-2b64c58b88",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "api-design",
+   "concept"
+  ],
+  "prompt": "Why validate every request's input on the server, even if the app already checks it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Requests can be sent by anything, not just your app, so the server must never trust them"
+   },
+   {
+    "id": "b",
+    "text": "Servers can't read app code"
+   },
+   {
+    "id": "c",
+    "text": "Validation makes the server slower on purpose"
+   },
+   {
+    "id": "d",
+    "text": "Apps never check input"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Client checks are for a nice user experience; server checks are for correctness and security."
+ },
+ {
+  "id": "c-sd-f676e89d25",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "reliability",
+   "concept"
+  ],
+  "prompt": "What is a health check endpoint usually expected to report?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The CPU model of the server"
+   },
+   {
+    "id": "b",
+    "text": "Whether the service can do its job, for example that it can reach its database"
+   },
+   {
+    "id": "c",
+    "text": "The number of lines of code"
+   },
+   {
+    "id": "d",
+    "text": "The name of the developer"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Load balancers and orchestrators route around, or restart, instances whose health checks fail."
+ },
+ {
+  "id": "c-sd-026fe3d90b",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "reliability",
+   "concept"
+  ],
+  "prompt": "Why keep servers in more than one availability zone?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A power or network failure in one data centre doesn't take the service down"
+   },
+   {
+    "id": "b",
+    "text": "It makes each request faster"
+   },
+   {
+    "id": "c",
+    "text": "Zones are cheaper than one data centre"
+   },
+   {
+    "id": "d",
+    "text": "Each zone has different code"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Zones in a region are separate buildings with independent power, close enough for fast replication."
+ },
+ {
+  "id": "c-sd-8af8293575",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "reliability",
+   "concept"
+  ],
+  "prompt": "Why is a rollback plan part of every deployment?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Rollbacks make deployments faster"
+   },
+   {
+    "id": "b",
+    "text": "A bad release can be undone quickly, before many users are hurt"
+   },
+   {
+    "id": "c",
+    "text": "Every release is always bad"
+   },
+   {
+    "id": "d",
+    "text": "It is only needed for databases"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Keep the previous version ready, and make database changes backward compatible so the old code still works."
+ },
+ {
+  "id": "c-sd-87f5b5e776",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "cdn",
+   "concept"
+  ],
+  "prompt": "Why do CDNs cut page load time even for users near your server?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They work only for faraway users"
+   },
+   {
+    "id": "b",
+    "text": "They replace the browser"
+   },
+   {
+    "id": "c",
+    "text": "They hold copies of heavy files and answer from optimised edge servers, taking load off yours"
+   },
+   {
+    "id": "d",
+    "text": "They make files larger"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Edge servers are tuned for serving files, often support newer protocols, and free your server for dynamic work."
+ },
+ {
+  "id": "c-sd-42d7182087",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "cdn",
+   "concept"
+  ],
+  "prompt": "Which header strongly affects how long a CDN keeps a file?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Cache-Control (for example max-age or s-maxage)"
+   },
+   {
+    "id": "b",
+    "text": "Accept-Encoding only"
+   },
+   {
+    "id": "c",
+    "text": "User-Agent"
+   },
+   {
+    "id": "d",
+    "text": "Content-Language"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "CDNs follow your caching headers. s-maxage applies to shared caches like CDNs, separately from browsers."
+ },
+ {
+  "id": "c-sd-3a21741519",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "replication",
+   "concept"
+  ],
+  "prompt": "Why can't replicas alone protect you from an accidental \"DELETE FROM users\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The delete is copied to every replica too; only backups let you go back in time"
+   },
+   {
+    "id": "b",
+    "text": "Replicas ignore deletes"
+   },
+   {
+    "id": "c",
+    "text": "Deletes only happen on replicas"
+   },
+   {
+    "id": "d",
+    "text": "Replicas are always a day behind"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Replication protects against machines failing, not against bad commands. Keep point-in-time backups."
+ },
+ {
+  "id": "c-sd-154398a712",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "replication",
+   "concept"
+  ],
+  "prompt": "Why are reads from replicas sometimes slightly out of date?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Replicas only update once a year"
+   },
+   {
+    "id": "b",
+    "text": "Replicas store data in a different language"
+   },
+   {
+    "id": "c",
+    "text": "Reads are always out of date everywhere"
+   },
+   {
+    "id": "d",
+    "text": "Changes take a moment to travel from the leader and be applied"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The delay is usually milliseconds, but grows under heavy load. Design for it where freshness matters."
+ }
+]

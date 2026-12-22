@@ -118,6 +118,25 @@ export const CURRICULUM = Object.freeze({
     { level: 80, title: 'Concurrency and memory', topics: ['concurrency', 'memory-leaks'] },
     { level: 90, title: 'Root cause analysis', topics: ['root-cause'] },
   ],
+  'system-design': [
+    // From one server answering one browser to systems for millions: the
+    // building blocks first, then what breaks at scale, then whole designs.
+    { level: 0, title: 'How the web works', topics: ['client-server', 'http'] },
+    { level: 2, title: 'Storing data', topics: ['data-storage'] },
+    { level: 5, title: 'Caching', topics: ['caching'] },
+    { level: 8, title: 'Scaling out', topics: ['scaling', 'load-balancing'] },
+    { level: 12, title: 'Queues and background work', topics: ['queues'] },
+    { level: 16, title: 'Designing APIs', topics: ['api-design'] },
+    { level: 20, title: 'Replication', topics: ['replication'] },
+    { level: 25, title: 'Sharding', topics: ['sharding'] },
+    { level: 30, title: 'Reliability', topics: ['reliability'] },
+    { level: 35, title: 'CDNs and the edge', topics: ['cdn'] },
+    { level: 40, title: 'Back-of-the-envelope estimates', topics: ['estimation'] },
+    { level: 50, title: 'Consistency and CAP', topics: ['consistency'] },
+    { level: 60, title: 'Events and streams', topics: ['streaming'] },
+    { level: 70, title: 'Classic designs', topics: ['case-studies'] },
+    { level: 80, title: 'Trade-offs at scale', topics: ['tradeoffs'] },
+  ],
   'core-cs': [
     // A beginner-to-developer road: how a computer works first, then the three
     // placement pillars (networks, DBMS, OS) once in breadth and again in depth.

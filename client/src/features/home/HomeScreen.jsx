@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ARENAS, MATCHMAKING, DEFAULT_CHARACTER_ID, MODES, COVER_FACTOR, languageName, teamSizeFor, tierForLevel, learningLevel } from '@firetech/shared/constants';
+import { ARENAS, MATCHMAKING, DEFAULT_CHARACTER_ID, MODES, COVER_FACTOR, languageName, teamSizeFor, tierForLevel, learningLevel, CURRICULUM } from '@firetech/shared/constants';
 import ProfileCard from './ProfileCard.jsx';
 import CharacterPicker from './CharacterPicker.jsx';
 import LearningPath from './LearningPath.jsx';
@@ -18,9 +18,9 @@ const ARENA_INFO = {
   development: { icon: '⌘', skills: 'HTML/CSS · JavaScript · Git · React · Node · Docker', fresh: true },
   debugging: { icon: '🐞', skills: 'Error messages · off-by-one · mutation · exceptions', fresh: true },
   ai: { icon: '✦', skills: 'Python data · stats · ML · LLMs · RAG · agents', fresh: true },
-  'system-design': { icon: '⛁', skills: 'Caching · queues · scaling' },
+  'system-design': { icon: '⛁', skills: 'HTTP · caching · queues · scaling · sharding', fresh: true },
   cybersecurity: { icon: '⛨', skills: 'OWASP · auth · crypto basics' },
-  'mixed-tech': { icon: '✱', skills: 'A bit of everything' },
+  'mixed-tech': { icon: '✱', skills: 'Concepts from every arena, no code language needed', fresh: true },
 };
 
 const MODE_INFO = [
@@ -258,7 +258,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
             level={levelIn(arena)}
             realLevel={level}
             placement={profile?.placements?.[arena] ?? null}
-            onPlacement={onPlacement && isOpen(arena) && !party ? () => onPlacement({ arena, language }) : null}
+            onPlacement={onPlacement && isOpen(arena) && !party && CURRICULUM[arena]?.length ? () => onPlacement({ arena, language }) : null}
             onOpenSkills={onOpenSkills}
             onPractise={onPractise && !party ? (chapter) => onPractise({ kind: 'chapter', arena, chapter, language }) : null}
           />

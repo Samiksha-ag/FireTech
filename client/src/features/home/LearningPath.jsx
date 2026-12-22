@@ -1,4 +1,4 @@
-import { LEARNING_TIERS, PLACEMENT, tierForLevel, nextTier, learningPath } from '@firetech/shared/constants';
+import { LEARNING_TIERS, PLACEMENT, CURRICULUM, tierForLevel, nextTier, learningPath } from '@firetech/shared/constants';
 
 const DIFF_STYLE = { easy: 'text-success', medium: 'text-warn', hard: 'text-danger' };
 const pretty = (topic) => topic.replace(/-/g, ' ');
@@ -82,6 +82,12 @@ export default function LearningPath({ arena, level, realLevel = level, placemen
         )}
         {onPlacement && canPlace && level < 8 && (
           <p className="mt-1.5 text-[11px] text-muted">Already know the basics? The placement test climbs one chapter per right answer (two misses end it), up to LV {PLACEMENT.MAX_LEVEL}. No XP is at stake.</p>
+        )}
+
+        {!CURRICULUM[arena]?.length && (
+          <p className="mt-3 text-xs text-muted">
+            This arena mixes questions from every other arena. Each one opens with its own arena&apos;s chapters, so what you have unlocked there decides what you meet here, and your answers count on your skill map in that arena.
+          </p>
         )}
 
         {open.length > 0 && (

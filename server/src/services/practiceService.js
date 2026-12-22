@@ -68,9 +68,8 @@ export class PracticeService {
       const rows = this.persistence.answersOf ? await this.persistence.answersOf(uid, { before: Infinity, limit: SKILLS_MATCHES }) : [];
       if (this.#sessions.has(uid)) return ERR.IN_PRACTICE; // another tab started one while history loaded
       const open = pendingMistakes(rows, this.profiles.get(uid)?.fixed)
-        .filter((m) => !data.arena || m.arena === data.arena)
         .map((m) => this.questionBank.byId(m.questionId))
-        .filter((q) => q && (q.status ?? 'live') === 'live');
+        .filter((q) => q && (q.status ?? 'live') === 'live' && (!data.arena || q.arena === data.arena)); // the question's own arena
       if (!open.length) return ERR.NO_MISTAKES;
       session = { kind: 'mistakes', arena: data.arena ?? null, title: 'Retry my mistakes', questions: open.slice(0, PRACTICE.SIZE) };
     }
