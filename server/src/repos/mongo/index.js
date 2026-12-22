@@ -294,7 +294,7 @@ export class MongoRefreshTokenRepo {
 
   /** Atomic: of two concurrent uses, exactly one sees 'fresh'. */
   async markUsed(hash, now) {
-    const fresh = await this.RefreshToken.findOneAndUpdate({ _id: hash, usedAt: null }, { $set: { usedAt: now } }, { new: false }).lean();
+    const fresh = await this.RefreshToken.findOneAndUpdate({ _id: hash, usedAt: null }, { $set: { usedAt: now } }, { returnDocument: 'before' }).lean();
     if (fresh) return { status: 'fresh', token: fresh };
     const used = await this.RefreshToken.findById(hash).lean();
     return used ? { status: 'reused', token: used } : { status: 'missing' };
@@ -320,7 +320,7 @@ export class MongoResetTokenRepo {
 
   /** Atomic: of two concurrent uses, only one gets the uid. */
   async consume(hash, now) {
-    const doc = await this.PasswordReset.findOneAndUpdate({ _id: hash, usedAt: null, expiresAt: { $gt: now } }, { $set: { usedAt: now } }, { new: false }).lean();
+    const doc = await this.PasswordReset.findOneAndUpdate({ _id: hash, usedAt: null, expiresAt: { $gt: now } }, { $set: { usedAt: now } }, { returnDocument: 'before' }).lean();
     return doc ? { uid: doc.uid, email: doc.email } : null;
   }
 

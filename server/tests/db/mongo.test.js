@@ -1,6 +1,7 @@
 // Runs the Mongo repositories against a real mongod (a replica set, because
 // match summaries use transactions, as on Atlas). `npm run test:db`.
 // The first run downloads a MongoDB binary into the user cache (~100 MB).
+// The version is pinned so a new mongodb-memory-server never swaps it silently.
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
@@ -15,7 +16,7 @@ let replSet;
 let db;
 
 before(async () => {
-  replSet = await MongoMemoryReplSet.create({ replSet: { count: 1, storageEngine: 'wiredTiger' } });
+  replSet = await MongoMemoryReplSet.create({ binary: { version: '7.0.24' }, replSet: { count: 1, storageEngine: 'wiredTiger' } });
   db = await connectMongo(replSet.getUri('firetech_test'));
 });
 after(async () => {
