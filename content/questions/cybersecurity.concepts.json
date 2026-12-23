@@ -5406,5 +5406,1029 @@
   ],
   "correctOptionId": "d",
   "explanation": "Separate access can be limited and removed later; a shared password gives everything, forever."
+ },
+ {
+  "id": "c-sec-3e4f234ace",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security-basics",
+   "concept"
+  ],
+  "prompt": "What does the \"CIA triad\" in security stand for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Confidentiality, Integrity, Availability"
+   },
+   {
+    "id": "b",
+    "text": "Cookies, Identity, Accounts"
+   },
+   {
+    "id": "c",
+    "text": "Control, Inspection, Access"
+   },
+   {
+    "id": "d",
+    "text": "Code, Internet, Authentication"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Keep data secret from the wrong people, correct and untampered, and available when needed."
+ },
+ {
+  "id": "c-sec-277d64642f",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security-basics",
+   "concept"
+  ],
+  "prompt": "What is \"defence in depth\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Several independent layers of protection, so one failure doesn't expose everything"
+   },
+   {
+    "id": "b",
+    "text": "Hiding the server's address"
+   },
+   {
+    "id": "c",
+    "text": "One very strong firewall"
+   },
+   {
+    "id": "d",
+    "text": "Using only long passwords"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Patching, least privilege, MFA, backups and monitoring each catch what the others miss."
+ },
+ {
+  "id": "c-sec-484ff80b19",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security-basics",
+   "concept"
+  ],
+  "prompt": "Why is \"security through obscurity\" weak on its own?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Hidden details are eventually discovered; real protection must hold even when the design is known"
+   },
+   {
+    "id": "b",
+    "text": "It is illegal"
+   },
+   {
+    "id": "c",
+    "text": "Obscure code runs slower"
+   },
+   {
+    "id": "d",
+    "text": "Attackers never look for hidden things"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Hiding can add a small delay, but keys and checks should do the real work."
+ },
+ {
+  "id": "c-sec-47457a2681",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security-basics",
+   "concept"
+  ],
+  "prompt": "What is the 3-2-1 backup rule?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Back up 3 times a day for 2 days, then once"
+   },
+   {
+    "id": "b",
+    "text": "3 passwords, 2 users, 1 admin"
+   },
+   {
+    "id": "c",
+    "text": "Keep backups for 3 weeks, 2 months, 1 year"
+   },
+   {
+    "id": "d",
+    "text": "3 copies of data, on 2 kinds of storage, with 1 kept offsite or offline"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "An offline copy survives ransomware that encrypts everything connected."
+ },
+ {
+  "id": "c-sec-ef0b09f36d",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security-basics",
+   "concept"
+  ],
+  "prompt": "Why should backups be test-restored regularly, not just created?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is the only way to delete old files"
+   },
+   {
+    "id": "b",
+    "text": "A backup that has never been restored may be broken or incomplete, which you'd only find out during a crisis"
+   },
+   {
+    "id": "c",
+    "text": "Restoring makes backups smaller"
+   },
+   {
+    "id": "d",
+    "text": "Backups expire if never opened"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A backup you haven't restored is a hope, not a plan."
+ },
+ {
+  "id": "c-sec-d08b6ea4b1",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "passwords",
+   "concept"
+  ],
+  "prompt": "Why is a password manager safer than reusing one strong password everywhere?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It removes the need for any password"
+   },
+   {
+    "id": "b",
+    "text": "Password managers make passwords shorter"
+   },
+   {
+    "id": "c",
+    "text": "Sites can't be breached when you use one"
+   },
+   {
+    "id": "d",
+    "text": "A breach of one site no longer exposes your other accounts, because every password is different"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The manager remembers unique random passwords, so you only remember one strong master password."
+ },
+ {
+  "id": "c-sec-41e3becad5",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "passwords",
+   "concept"
+  ],
+  "prompt": "What is a dictionary attack?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Reading the dictionary on a website"
+   },
+   {
+    "id": "b",
+    "text": "Guessing a user's language"
+   },
+   {
+    "id": "c",
+    "text": "Trying common words, leaked passwords and their variations, instead of every possible combination"
+   },
+   {
+    "id": "d",
+    "text": "Encrypting a password with a dictionary"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "\"Pa$$w0rd2025\" is in attacker lists. Random passphrases are not."
+ },
+ {
+  "id": "c-sec-1163e1273b",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "passwords",
+   "concept"
+  ],
+  "prompt": "Why do modern guidelines discourage forcing users to change passwords every 30 days?",
+  "options": [
+   {
+    "id": "a",
+    "text": "People respond with predictable small changes (Password1, Password2), which makes passwords weaker"
+   },
+   {
+    "id": "b",
+    "text": "Changing passwords is illegal"
+   },
+   {
+    "id": "c",
+    "text": "Servers can't store new passwords"
+   },
+   {
+    "id": "d",
+    "text": "It makes passwords too long"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Change a password when there is a sign of compromise, and check new ones against breached-password lists."
+ },
+ {
+  "id": "c-sec-737e9771f1",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "phishing",
+   "concept"
+  ],
+  "prompt": "A login page looks perfect but the address is \"rnicrosoft-login.com\". What trick is this?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A secure government mirror"
+   },
+   {
+    "id": "b",
+    "text": "A lookalike domain (\"rn\" looks like \"m\") pretending to be the real site"
+   },
+   {
+    "id": "c",
+    "text": "A shortened link"
+   },
+   {
+    "id": "d",
+    "text": "A normal backup site"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Check the domain carefully, or better, use a password manager: it won't autofill on the wrong domain."
+ },
+ {
+  "id": "c-sec-ec4054b5af",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "phishing",
+   "concept"
+  ],
+  "prompt": "Why do attackers send phishing links from real, hacked email accounts of people you know?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It makes the link encrypted"
+   },
+   {
+    "id": "b",
+    "text": "Real accounts send email faster"
+   },
+   {
+    "id": "c",
+    "text": "Messages from known contacts are trusted more, so people click without checking"
+   },
+   {
+    "id": "d",
+    "text": "Spam filters require it"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "An unusual request from a friend (\"urgent, open this file\") deserves a quick check by phone or another channel."
+ },
+ {
+  "id": "c-sec-886dc6c123",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "phishing",
+   "concept"
+  ],
+  "prompt": "What is \"pretexting\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Testing software before release"
+   },
+   {
+    "id": "b",
+    "text": "Writing a text message before an exam"
+   },
+   {
+    "id": "c",
+    "text": "A form of encryption"
+   },
+   {
+    "id": "d",
+    "text": "Inventing a believable story (an IT support call, an auditor) to get information or access"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Verify the person through a known channel before sharing anything."
+ },
+ {
+  "id": "c-sec-e5cc3aa32b",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "network-security",
+   "concept"
+  ],
+  "prompt": "What does a VPN protect on public Wi-Fi?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It protects sites that have no HTTPS from every risk"
+   },
+   {
+    "id": "b",
+    "text": "It removes viruses from your device"
+   },
+   {
+    "id": "c",
+    "text": "It encrypts traffic between your device and the VPN server, so others on the Wi-Fi can't read or alter it"
+   },
+   {
+    "id": "d",
+    "text": "It makes you completely anonymous everywhere"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The VPN provider can still see your traffic, so it must be trustworthy. It isn't a cure-all."
+ },
+ {
+  "id": "c-sec-ecd91ce0c1",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "network-security",
+   "concept"
+  ],
+  "prompt": "What does DNS over HTTPS (DoH) add?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It encrypts the website's database"
+   },
+   {
+    "id": "b",
+    "text": "It blocks all ads"
+   },
+   {
+    "id": "c",
+    "text": "It encrypts the website names your device looks up, so the local network can't read or change them"
+   },
+   {
+    "id": "d",
+    "text": "It makes websites load without DNS"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Plain DNS lookups travel unencrypted, which lets anyone on the path see or spoof them."
+ },
+ {
+  "id": "c-sec-3bf49da936",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sessions",
+   "concept"
+  ],
+  "prompt": "Why should a session cookie be marked Secure?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It makes the cookie never expire"
+   },
+   {
+    "id": "b",
+    "text": "It lets JavaScript read it safely"
+   },
+   {
+    "id": "c",
+    "text": "It encrypts the user's password"
+   },
+   {
+    "id": "d",
+    "text": "The browser then sends it only over HTTPS, never over plain HTTP"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Without Secure, one plain-HTTP request could leak the session to anyone on the network."
+ },
+ {
+  "id": "c-sec-4459348919",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sessions",
+   "concept"
+  ],
+  "prompt": "Why should logging out end the session on the server, not just delete the cookie in the browser?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A copied session token would otherwise keep working after the user thinks they logged out"
+   },
+   {
+    "id": "b",
+    "text": "Servers can't store sessions"
+   },
+   {
+    "id": "c",
+    "text": "Browsers can't delete cookies"
+   },
+   {
+    "id": "d",
+    "text": "It makes the next login faster"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Invalidate the session server-side, and offer \"sign out of all devices\" for lost phones."
+ },
+ {
+  "id": "c-sec-5fae0b3256",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "sessions",
+   "concept"
+  ],
+  "prompt": "Why should a new session ID be issued right after login?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Old IDs are too long"
+   },
+   {
+    "id": "b",
+    "text": "It makes cookies smaller"
+   },
+   {
+    "id": "c",
+    "text": "So an ID an attacker planted before login (session fixation) becomes useless"
+   },
+   {
+    "id": "d",
+    "text": "Browsers require it"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Rotating the ID at every privilege change cuts off fixation attacks."
+ },
+ {
+  "id": "c-sec-c913c2e520",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "web-headers",
+   "concept"
+  ],
+  "prompt": "What does the X-Content-Type-Options: nosniff header prevent?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Search engines indexing the page"
+   },
+   {
+    "id": "b",
+    "text": "Browsers guessing a file's type, such as running an uploaded \"image\" as a script"
+   },
+   {
+    "id": "c",
+    "text": "Cookies being sent"
+   },
+   {
+    "id": "d",
+    "text": "Images loading slowly"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The browser trusts the declared Content-Type instead of sniffing the content."
+ },
+ {
+  "id": "c-sec-25066d12fc",
+  "arena": "cybersecurity",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "web-headers",
+   "concept"
+  ],
+  "prompt": "What do the frame-ancestors (CSP) or X-Frame-Options headers protect against?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Clickjacking: another site loading yours in a hidden frame to trick clicks"
+   },
+   {
+    "id": "b",
+    "text": "SQL injection"
+   },
+   {
+    "id": "c",
+    "text": "Slow page loads"
+   },
+   {
+    "id": "d",
+    "text": "Weak passwords"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Allow framing only from your own site, or not at all."
+ },
+ {
+  "id": "c-sec-7a17f60b5c",
+  "arena": "cybersecurity",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security-basics",
+   "concept"
+  ],
+  "prompt": "A company patches servers monthly, but a critical flaw is being exploited today. What should happen?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Turn off logging"
+   },
+   {
+    "id": "b",
+    "text": "Tell users to change their passwords only"
+   },
+   {
+    "id": "c",
+    "text": "Wait for the next monthly window"
+   },
+   {
+    "id": "d",
+    "text": "Patch that flaw out of schedule (or apply a mitigation) right away, based on risk"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Patch cycles are a default, not a rule. Actively exploited critical flaws jump the queue."
+ },
+ {
+  "id": "c-sec-393cd25db2",
+  "arena": "cybersecurity",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "security-basics",
+   "concept"
+  ],
+  "prompt": "Why do security teams keep an inventory of every device, server and app they run?",
+  "options": [
+   {
+    "id": "a",
+    "text": "You can't patch, monitor or protect systems you don't know exist"
+   },
+   {
+    "id": "b",
+    "text": "Attackers can't see inventoried devices"
+   },
+   {
+    "id": "c",
+    "text": "Inventories are required for buying hardware"
+   },
+   {
+    "id": "d",
+    "text": "It speeds up the internet"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Forgotten test servers and old subdomains are classic ways in."
+ },
+ {
+  "id": "c-sec-ad4aeb14f7",
+  "arena": "cybersecurity",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "passwords",
+   "concept"
+  ],
+  "prompt": "Why are slow hash functions (bcrypt, scrypt, Argon2) used for passwords instead of fast ones like SHA-256?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Slow hashes can be reversed by the server when needed"
+   },
+   {
+    "id": "b",
+    "text": "Fast hashes can't store long passwords"
+   },
+   {
+    "id": "c",
+    "text": "They make login faster"
+   },
+   {
+    "id": "d",
+    "text": "They make each guess expensive, so cracking stolen hashes takes far longer"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A fast hash allows billions of guesses per second on a GPU. A tuned slow hash allows only thousands."
+ },
+ {
+  "id": "c-sec-c106ab5788",
+  "arena": "cybersecurity",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "passwords",
+   "concept"
+  ],
+  "prompt": "What is a \"pepper\" in password storage?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A secret value added to all password hashes and kept outside the database, such as in a secrets manager"
+   },
+   {
+    "id": "b",
+    "text": "A type of encryption key for cookies"
+   },
+   {
+    "id": "c",
+    "text": "A second password the user types"
+   },
+   {
+    "id": "d",
+    "text": "A random value stored next to each hash"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "A stolen database alone is then not enough to start cracking. The per-user salt still matters as well."
+ },
+ {
+  "id": "c-sec-45ffb3d641",
+  "arena": "cybersecurity",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "phishing",
+   "concept"
+  ],
+  "prompt": "An attacker uses a fake login page that passes your password and OTP to the real site live. Which defence still works?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A longer password"
+   },
+   {
+    "id": "b",
+    "text": "An authenticator app code"
+   },
+   {
+    "id": "c",
+    "text": "An SMS OTP"
+   },
+   {
+    "id": "d",
+    "text": "Passkeys or hardware security keys, which check the real domain themselves"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Adversary-in-the-middle phishing relays typed codes in real time. Domain-bound authentication can't be relayed."
+ },
+ {
+  "id": "c-sec-96ba6839dc",
+  "arena": "cybersecurity",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "phishing",
+   "concept"
+  ],
+  "prompt": "Why do companies run phishing simulations for staff, and what makes them useful rather than harmful?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They catch criminals"
+   },
+   {
+    "id": "b",
+    "text": "They are only for punishing employees"
+   },
+   {
+    "id": "c",
+    "text": "They build the habit of reporting; they help when they teach and reward reporting rather than shaming clicks"
+   },
+   {
+    "id": "d",
+    "text": "They replace email filters"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Fast reporting lets the security team block a real campaign before many people fall for it."
+ },
+ {
+  "id": "c-sec-c3cccb34a1",
+  "arena": "cybersecurity",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "network-security",
+   "concept"
+  ],
+  "prompt": "What is network segmentation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Using two Wi-Fi passwords"
+   },
+   {
+    "id": "b",
+    "text": "Splitting a network into zones, so a compromised machine can't freely reach everything else"
+   },
+   {
+    "id": "c",
+    "text": "Encrypting every file on a laptop"
+   },
+   {
+    "id": "d",
+    "text": "Cutting the internet cable in half"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "For example, a payment database reachable only from the payment service, not from office laptops."
+ },
+ {
+  "id": "c-sec-850a3dea45",
+  "arena": "cybersecurity",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "network-security",
+   "concept"
+  ],
+  "prompt": "What does \"zero trust\" networking mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only the CEO can log in"
+   },
+   {
+    "id": "b",
+    "text": "Nobody is allowed to use the network"
+   },
+   {
+    "id": "c",
+    "text": "No request is trusted just because it comes from inside the network; each one is authenticated and authorised"
+   },
+   {
+    "id": "d",
+    "text": "All traffic is blocked by default forever"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Being on the office Wi-Fi or VPN no longer grants access on its own."
+ },
+ {
+  "id": "c-sec-e27dd8a094",
+  "arena": "cybersecurity",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "authentication",
+   "concept"
+  ],
+  "prompt": "Why should \"forgot password\" respond the same way whether or not the email exists?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Otherwise attackers can find which emails have accounts (account enumeration)"
+   },
+   {
+    "id": "b",
+    "text": "Emails can't be checked quickly"
+   },
+   {
+    "id": "c",
+    "text": "It is required by HTTPS"
+   },
+   {
+    "id": "d",
+    "text": "It makes the email arrive faster"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "\"If that address has an account, we've sent a link\" reveals nothing. FireTech does this."
+ },
+ {
+  "id": "c-sec-cb9db069d9",
+  "arena": "cybersecurity",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "authentication",
+   "concept"
+  ],
+  "prompt": "After a password change, why should other active sessions usually be signed out?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Browsers require it"
+   },
+   {
+    "id": "b",
+    "text": "It saves server memory"
+   },
+   {
+    "id": "c",
+    "text": "Sessions can't survive a password change technically"
+   },
+   {
+    "id": "d",
+    "text": "If the change was due to a compromise, the attacker's existing session must stop working too"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Offer the choice, but default to ending other sessions after a reset."
+ },
+ {
+  "id": "c-sec-8c860fa638",
+  "arena": "cybersecurity",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "access-control",
+   "concept"
+  ],
+  "prompt": "An API checks that the user is logged in, but not that the order ID in the URL belongs to them. What is this called?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A denial of service"
+   },
+   {
+    "id": "b",
+    "text": "Broken object-level authorisation (IDOR)"
+   },
+   {
+    "id": "c",
+    "text": "Cross-site scripting"
+   },
+   {
+    "id": "d",
+    "text": "Weak password hashing"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Every request must check ownership of the object it touches, not just that someone is logged in."
+ },
+ {
+  "id": "c-sec-8a3862d3c3",
+  "arena": "cybersecurity",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "access-control",
+   "concept"
+  ],
+  "prompt": "Why should admin features live behind separate checks (and ideally a separate interface) from normal user features?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is needed for HTTPS"
+   },
+   {
+    "id": "b",
+    "text": "A bug or missed check in the normal app then can't hand out admin powers"
+   },
+   {
+    "id": "c",
+    "text": "Admin pages load faster that way"
+   },
+   {
+    "id": "d",
+    "text": "Users can't see admin pages anyway"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "FireTech's moderation runs from server-side scripts only; there is no public admin endpoint at all."
+ },
+ {
+  "id": "c-sec-7222e09a57",
+  "arena": "cybersecurity",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "injection",
+   "concept"
+  ],
+  "prompt": "Why is a list of allowed values (allow-list) safer than a list of blocked characters (deny-list) for input like a sort column?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Attackers keep finding characters or encodings the deny-list missed; an allow-list accepts only known-good values"
+   },
+   {
+    "id": "b",
+    "text": "Allow-lists make queries slower"
+   },
+   {
+    "id": "c",
+    "text": "They are exactly as safe"
+   },
+   {
+    "id": "d",
+    "text": "Deny-lists are illegal"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "\"sort must be one of: name, date, score\" leaves nothing to sneak through."
+ },
+ {
+  "id": "c-sec-81312d25e6",
+  "arena": "cybersecurity",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "injection",
+   "concept"
+  ],
+  "prompt": "Why can't column or table names be passed as query parameters, and what should you do instead?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They can be passed freely as parameters"
+   },
+   {
+    "id": "b",
+    "text": "Let the user type the SQL"
+   },
+   {
+    "id": "c",
+    "text": "Encrypt the table name first"
+   },
+   {
+    "id": "d",
+    "text": "Parameters carry values only; map the user's choice to a fixed name from an allow-list in code"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Identifiers are part of the query structure, so they must come from your code, never directly from input."
  }
 ]

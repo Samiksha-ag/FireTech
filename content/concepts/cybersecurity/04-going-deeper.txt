@@ -1,0 +1,265 @@
+# Cybersecurity arena, set 4: medium and hard questions for the early chapters,
+# so the Beginner and Builder tiers have fresh questions. Defensive only.
+
+@topic security-basics
+@difficulty medium
+
+? What does the "CIA triad" in security stand for?
+= Confidentiality, Integrity, Availability
+- Control, Inspection, Access
+- Code, Internet, Authentication
+- Cookies, Identity, Accounts
+: Keep data secret from the wrong people, correct and untampered, and available when needed.
+
+? What is "defence in depth"?
+= Several independent layers of protection, so one failure doesn't expose everything
+- One very strong firewall
+- Hiding the server's address
+- Using only long passwords
+: Patching, least privilege, MFA, backups and monitoring each catch what the others miss.
+
+? Why is "security through obscurity" weak on its own?
+= Hidden details are eventually discovered; real protection must hold even when the design is known
+- Obscure code runs slower
+- It is illegal
+- Attackers never look for hidden things
+: Hiding can add a small delay, but keys and checks should do the real work.
+
+? What is the 3-2-1 backup rule?
+= 3 copies of data, on 2 kinds of storage, with 1 kept offsite or offline
+- Back up 3 times a day for 2 days, then once
+- 3 passwords, 2 users, 1 admin
+- Keep backups for 3 weeks, 2 months, 1 year
+: An offline copy survives ransomware that encrypts everything connected.
+
+? Why should backups be test-restored regularly, not just created?
+= A backup that has never been restored may be broken or incomplete, which you'd only find out during a crisis
+- Restoring makes backups smaller
+- Backups expire if never opened
+- It is the only way to delete old files
+: A backup you haven't restored is a hope, not a plan.
+
+@topic passwords
+@difficulty medium
+
+? Why is a password manager safer than reusing one strong password everywhere?
+= A breach of one site no longer exposes your other accounts, because every password is different
+- Password managers make passwords shorter
+- It removes the need for any password
+- Sites can't be breached when you use one
+: The manager remembers unique random passwords, so you only remember one strong master password.
+
+? What is a dictionary attack?
+= Trying common words, leaked passwords and their variations, instead of every possible combination
+- Reading the dictionary on a website
+- Guessing a user's language
+- Encrypting a password with a dictionary
+: "Pa$$w0rd2025" is in attacker lists. Random passphrases are not.
+
+? Why do modern guidelines discourage forcing users to change passwords every 30 days?
+= People respond with predictable small changes (Password1, Password2), which makes passwords weaker
+- Changing passwords is illegal
+- Servers can't store new passwords
+- It makes passwords too long
+: Change a password when there is a sign of compromise, and check new ones against breached-password lists.
+
+@topic phishing
+@difficulty medium
+
+? A login page looks perfect but the address is "rnicrosoft-login.com". What trick is this?
+= A lookalike domain ("rn" looks like "m") pretending to be the real site
+- A normal backup site
+- A shortened link
+- A secure government mirror
+: Check the domain carefully, or better, use a password manager: it won't autofill on the wrong domain.
+
+? Why do attackers send phishing links from real, hacked email accounts of people you know?
+= Messages from known contacts are trusted more, so people click without checking
+- Real accounts send email faster
+- Spam filters require it
+- It makes the link encrypted
+: An unusual request from a friend ("urgent, open this file") deserves a quick check by phone or another channel.
+
+? What is "pretexting"?
+= Inventing a believable story (an IT support call, an auditor) to get information or access
+- Writing a text message before an exam
+- A form of encryption
+- Testing software before release
+: Verify the person through a known channel before sharing anything.
+
+@topic network-security
+@difficulty medium
+
+? What does a VPN protect on public Wi-Fi?
+= It encrypts traffic between your device and the VPN server, so others on the Wi-Fi can't read or alter it
+- It makes you completely anonymous everywhere
+- It removes viruses from your device
+- It protects sites that have no HTTPS from every risk
+: The VPN provider can still see your traffic, so it must be trustworthy. It isn't a cure-all.
+
+? What does DNS over HTTPS (DoH) add?
+= It encrypts the website names your device looks up, so the local network can't read or change them
+- It makes websites load without DNS
+- It blocks all ads
+- It encrypts the website's database
+: Plain DNS lookups travel unencrypted, which lets anyone on the path see or spoof them.
+
+@topic sessions
+@difficulty medium
+
+? Why should a session cookie be marked Secure?
+= The browser then sends it only over HTTPS, never over plain HTTP
+- It makes the cookie never expire
+- It encrypts the user's password
+- It lets JavaScript read it safely
+: Without Secure, one plain-HTTP request could leak the session to anyone on the network.
+
+? Why should logging out end the session on the server, not just delete the cookie in the browser?
+= A copied session token would otherwise keep working after the user thinks they logged out
+- Browsers can't delete cookies
+- It makes the next login faster
+- Servers can't store sessions
+: Invalidate the session server-side, and offer "sign out of all devices" for lost phones.
+
+? Why should a new session ID be issued right after login?
+= So an ID an attacker planted before login (session fixation) becomes useless
+- Old IDs are too long
+- It makes cookies smaller
+- Browsers require it
+: Rotating the ID at every privilege change cuts off fixation attacks.
+
+@topic web-headers
+@difficulty medium
+
+? What does the X-Content-Type-Options: nosniff header prevent?
+= Browsers guessing a file's type, such as running an uploaded "image" as a script
+- Search engines indexing the page
+- Cookies being sent
+- Images loading slowly
+: The browser trusts the declared Content-Type instead of sniffing the content.
+
+? What do the frame-ancestors (CSP) or X-Frame-Options headers protect against?
+= Clickjacking: another site loading yours in a hidden frame to trick clicks
+- SQL injection
+- Weak passwords
+- Slow page loads
+: Allow framing only from your own site, or not at all.
+
+@topic security-basics
+@difficulty hard
+
+? A company patches servers monthly, but a critical flaw is being exploited today. What should happen?
+= Patch that flaw out of schedule (or apply a mitigation) right away, based on risk
+- Wait for the next monthly window
+- Turn off logging
+- Tell users to change their passwords only
+: Patch cycles are a default, not a rule. Actively exploited critical flaws jump the queue.
+
+? Why do security teams keep an inventory of every device, server and app they run?
+= You can't patch, monitor or protect systems you don't know exist
+- Inventories are required for buying hardware
+- It speeds up the internet
+- Attackers can't see inventoried devices
+: Forgotten test servers and old subdomains are classic ways in.
+
+@topic passwords
+@difficulty hard
+
+? Why are slow hash functions (bcrypt, scrypt, Argon2) used for passwords instead of fast ones like SHA-256?
+= They make each guess expensive, so cracking stolen hashes takes far longer
+- Fast hashes can't store long passwords
+- Slow hashes can be reversed by the server when needed
+- They make login faster
+: A fast hash allows billions of guesses per second on a GPU. A tuned slow hash allows only thousands.
+
+? What is a "pepper" in password storage?
+= A secret value added to all password hashes and kept outside the database, such as in a secrets manager
+- A random value stored next to each hash
+- A second password the user types
+- A type of encryption key for cookies
+: A stolen database alone is then not enough to start cracking. The per-user salt still matters as well.
+
+@topic phishing
+@difficulty hard
+
+? An attacker uses a fake login page that passes your password and OTP to the real site live. Which defence still works?
+= Passkeys or hardware security keys, which check the real domain themselves
+- An SMS OTP
+- A longer password
+- An authenticator app code
+: Adversary-in-the-middle phishing relays typed codes in real time. Domain-bound authentication can't be relayed.
+
+? Why do companies run phishing simulations for staff, and what makes them useful rather than harmful?
+= They build the habit of reporting; they help when they teach and reward reporting rather than shaming clicks
+- They catch criminals
+- They are only for punishing employees
+- They replace email filters
+: Fast reporting lets the security team block a real campaign before many people fall for it.
+
+@topic network-security
+@difficulty hard
+
+? What is network segmentation?
+= Splitting a network into zones, so a compromised machine can't freely reach everything else
+- Cutting the internet cable in half
+- Using two Wi-Fi passwords
+- Encrypting every file on a laptop
+: For example, a payment database reachable only from the payment service, not from office laptops.
+
+? What does "zero trust" networking mean?
+= No request is trusted just because it comes from inside the network; each one is authenticated and authorised
+- Nobody is allowed to use the network
+- All traffic is blocked by default forever
+- Only the CEO can log in
+: Being on the office Wi-Fi or VPN no longer grants access on its own.
+
+@topic authentication
+@difficulty hard
+
+? Why should "forgot password" respond the same way whether or not the email exists?
+= Otherwise attackers can find which emails have accounts (account enumeration)
+- Emails can't be checked quickly
+- It makes the email arrive faster
+- It is required by HTTPS
+: "If that address has an account, we've sent a link" reveals nothing. FireTech does this.
+
+? After a password change, why should other active sessions usually be signed out?
+= If the change was due to a compromise, the attacker's existing session must stop working too
+- Sessions can't survive a password change technically
+- It saves server memory
+- Browsers require it
+: Offer the choice, but default to ending other sessions after a reset.
+
+@topic access-control
+@difficulty hard
+
+? An API checks that the user is logged in, but not that the order ID in the URL belongs to them. What is this called?
+= Broken object-level authorisation (IDOR)
+- Cross-site scripting
+- A denial of service
+- Weak password hashing
+: Every request must check ownership of the object it touches, not just that someone is logged in.
+
+? Why should admin features live behind separate checks (and ideally a separate interface) from normal user features?
+= A bug or missed check in the normal app then can't hand out admin powers
+- Admin pages load faster that way
+- Users can't see admin pages anyway
+- It is needed for HTTPS
+: FireTech's moderation runs from server-side scripts only; there is no public admin endpoint at all.
+
+@topic injection
+@difficulty hard
+
+? Why is a list of allowed values (allow-list) safer than a list of blocked characters (deny-list) for input like a sort column?
+= Attackers keep finding characters or encodings the deny-list missed; an allow-list accepts only known-good values
+- Deny-lists are illegal
+- Allow-lists make queries slower
+- They are exactly as safe
+: "sort must be one of: name, date, score" leaves nothing to sneak through.
+
+? Why can't column or table names be passed as query parameters, and what should you do instead?
+= Parameters carry values only; map the user's choice to a fixed name from an allow-list in code
+- They can be passed freely as parameters
+- Encrypt the table name first
+- Let the user type the SQL
+: Identifiers are part of the query structure, so they must come from your code, never directly from input.

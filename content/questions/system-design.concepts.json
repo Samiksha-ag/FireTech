@@ -5502,5 +5502,1221 @@
   ],
   "correctOptionId": "d",
   "explanation": "The delay is usually milliseconds, but grows under heavy load. Design for it where freshness matters."
+ },
+ {
+  "id": "c-sd-8c994da619",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "Why do most websites keep the server \"stateless\" between requests?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It makes pages load without the internet"
+   },
+   {
+    "id": "b",
+    "text": "Stateless servers need no database"
+   },
+   {
+    "id": "c",
+    "text": "Any server can then answer any request, so servers can be added, removed or restarted freely"
+   },
+   {
+    "id": "d",
+    "text": "Browsers refuse to talk to servers that remember things"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "State (sessions, carts) goes into a shared store such as a database or cache, not into one server's memory."
+ },
+ {
+  "id": "c-sd-76ebab7442",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "What is latency?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The number of users online"
+   },
+   {
+    "id": "b",
+    "text": "The size of a web page"
+   },
+   {
+    "id": "c",
+    "text": "How many requests a server handles per second"
+   },
+   {
+    "id": "d",
+    "text": "The time one request takes to travel and get its answer"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Latency is delay; throughput is how much work per second. A system can have high throughput and still feel slow."
+ },
+ {
+  "id": "c-sd-e049151be0",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "A page makes 30 separate requests for small images. Why is it slow even on fast internet?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The server must restart for each image"
+   },
+   {
+    "id": "b",
+    "text": "Each request has its own round-trip delay, and the delays add up"
+   },
+   {
+    "id": "c",
+    "text": "Browsers allow only one image per page"
+   },
+   {
+    "id": "d",
+    "text": "Images can't be compressed"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Fewer, combined or cached requests, plus HTTP/2 sending many at once, cut the waiting."
+ },
+ {
+  "id": "c-sd-1a15229b4a",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "What does a reverse proxy (such as Nginx or Caddy) do in front of an app?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It hides the user's IP from the website"
+   },
+   {
+    "id": "b",
+    "text": "It stores the database"
+   },
+   {
+    "id": "c",
+    "text": "It receives requests from the internet and passes them to the app, often handling HTTPS, compression and static files"
+   },
+   {
+    "id": "d",
+    "text": "It writes the app's code"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "FireTech uses Caddy this way: HTTPS and static files at the front, Node behind it."
+ },
+ {
+  "id": "c-sd-60ae292179",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "What does HTTP status 304 Not Modified mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The server crashed"
+   },
+   {
+    "id": "b",
+    "text": "The page was deleted"
+   },
+   {
+    "id": "c",
+    "text": "The browser's cached copy is still current, so the server sends no body"
+   },
+   {
+    "id": "d",
+    "text": "The user is not logged in"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "The browser asked \"has it changed since this version?\" (ETag or date), and the answer was no. Bandwidth saved."
+ },
+ {
+  "id": "c-sd-cec8179b91",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "What is the difference between status codes 401 and 403?",
+  "options": [
+   {
+    "id": "a",
+    "text": "401 is for images, 403 for pages"
+   },
+   {
+    "id": "b",
+    "text": "They mean exactly the same thing"
+   },
+   {
+    "id": "c",
+    "text": "401 means server error, 403 means success"
+   },
+   {
+    "id": "d",
+    "text": "401: you are not logged in (or the login is invalid); 403: you are logged in but not allowed"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Clear status codes let clients react correctly: show a login screen for 401, a \"no access\" message for 403."
+ },
+ {
+  "id": "c-sd-c7221f5b41",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "Why is GET expected to be \"safe\" (no changes on the server)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "GET requests can't carry any data"
+   },
+   {
+    "id": "b",
+    "text": "Servers ignore GET requests"
+   },
+   {
+    "id": "c",
+    "text": "GET is always encrypted"
+   },
+   {
+    "id": "d",
+    "text": "Browsers, crawlers and caches may repeat or prefetch GET requests freely"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "A \"delete\" link done with GET can be triggered by a crawler or a prefetch. Changes belong in POST, PUT, PATCH or DELETE."
+ },
+ {
+  "id": "c-sd-381bfd58ea",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "What does the Cache-Control header tell a browser?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Whether and for how long it may reuse a response without asking the server again"
+   },
+   {
+    "id": "b",
+    "text": "Which language the page is written in"
+   },
+   {
+    "id": "c",
+    "text": "Which user is logged in"
+   },
+   {
+    "id": "d",
+    "text": "How large the server's disk is"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "For example \"max-age=31536000, immutable\" for versioned files, and \"no-store\" for private pages."
+ },
+ {
+  "id": "c-sd-07cbc277ec",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "What does HTTP/2 improve over HTTP/1.1?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It replaces DNS"
+   },
+   {
+    "id": "b",
+    "text": "It removes the need for HTTPS"
+   },
+   {
+    "id": "c",
+    "text": "Many requests share one connection at the same time, instead of waiting in line"
+   },
+   {
+    "id": "d",
+    "text": "It makes pages smaller by deleting images"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Multiplexing lets dozens of files load in parallel over a single connection."
+ },
+ {
+  "id": "c-sd-6d9a6b7c58",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "What does a database index cost you?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Extra storage and slightly slower writes, since every write updates the index too"
+   },
+   {
+    "id": "b",
+    "text": "Nothing at all"
+   },
+   {
+    "id": "c",
+    "text": "It makes reads slower"
+   },
+   {
+    "id": "d",
+    "text": "It deletes old rows"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Index the columns you search or sort by, not every column."
+ },
+ {
+  "id": "c-sd-fedfb158a7",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "Why is storing images inside the main database usually a poor choice?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Large files bloat the database and its backups; object storage plus a URL in the database is cheaper and faster"
+   },
+   {
+    "id": "b",
+    "text": "It makes images public automatically"
+   },
+   {
+    "id": "c",
+    "text": "Databases can't store any binary data"
+   },
+   {
+    "id": "d",
+    "text": "Images become text"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Object storage (S3-style) is built for big files and works well with CDNs."
+ },
+ {
+  "id": "c-sd-c2fdfddfc9",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "What does a database transaction guarantee?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Data is encrypted"
+   },
+   {
+    "id": "b",
+    "text": "A group of changes either all happen or none do"
+   },
+   {
+    "id": "c",
+    "text": "Queries run in parallel on every server"
+   },
+   {
+    "id": "d",
+    "text": "The database never needs backups"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Moving money needs both the debit and the credit, never just one."
+ },
+ {
+  "id": "c-sd-524da51c0b",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "What is the N+1 query problem?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A database with N+1 servers"
+   },
+   {
+    "id": "b",
+    "text": "A query that returns one row too many"
+   },
+   {
+    "id": "c",
+    "text": "Loading a list with one query, then one more query per item, instead of fetching them together"
+   },
+   {
+    "id": "d",
+    "text": "Adding one extra column to every table"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "100 posts with their authors becomes 101 queries. A join or a single \"IN (...)\" query fixes it."
+ },
+ {
+  "id": "c-sd-d1a0268856",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "When is a document database (such as MongoDB) a natural fit?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only for storing images"
+   },
+   {
+    "id": "b",
+    "text": "Never; it can't store text"
+   },
+   {
+    "id": "c",
+    "text": "When data is read as whole self-contained records, such as a user profile with its settings"
+   },
+   {
+    "id": "d",
+    "text": "When many tables must be joined in every query"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Shape the documents around how the app reads them. Heavy cross-record joins favour relational databases."
+ },
+ {
+  "id": "c-sd-8cead45b4c",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queues",
+   "concept"
+  ],
+  "prompt": "A sign-up sends a welcome email. Why put the email on a queue instead of sending it in the request?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The email arrives before the user signs up"
+   },
+   {
+    "id": "b",
+    "text": "Queues make emails free"
+   },
+   {
+    "id": "c",
+    "text": "The user gets a fast response, and a slow or failing email service doesn't break sign-up"
+   },
+   {
+    "id": "d",
+    "text": "Emails can't be sent from a web server"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Background work through a queue keeps requests quick and lets failures be retried."
+ },
+ {
+  "id": "c-sd-9c023a59c5",
+  "arena": "system-design",
+  "difficulty": "medium",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queues",
+   "concept"
+  ],
+  "prompt": "What is backpressure?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Pressing the back button"
+   },
+   {
+    "id": "b",
+    "text": "Sending messages backwards"
+   },
+   {
+    "id": "c",
+    "text": "A queue that deletes old messages"
+   },
+   {
+    "id": "d",
+    "text": "Slowing or refusing new work when consumers can't keep up, instead of letting the backlog grow forever"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Without it, memory fills and everything fails at once."
+ },
+ {
+  "id": "c-sd-0475e4a124",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "Why do long-lived connections (WebSockets) complicate deploying a new server version?",
+  "options": [
+   {
+    "id": "a",
+    "text": "New versions can't accept connections"
+   },
+   {
+    "id": "b",
+    "text": "They double the server's memory"
+   },
+   {
+    "id": "c",
+    "text": "Restarting a server drops every connected client, so deploys need draining or clients that reconnect and resume"
+   },
+   {
+    "id": "d",
+    "text": "WebSockets can't run on Linux"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "FireTech saves live matches and replays the round after a restart, so players see only a short \"reconnecting\"."
+ },
+ {
+  "id": "c-sd-d781699800",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "client-server",
+   "concept"
+  ],
+  "prompt": "A server handles each request on a single thread, and one request does a heavy calculation for 2 seconds. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Every other request waits behind it, so the whole server feels frozen"
+   },
+   {
+    "id": "b",
+    "text": "Only that user waits"
+   },
+   {
+    "id": "c",
+    "text": "The calculation is split automatically"
+   },
+   {
+    "id": "d",
+    "text": "The server adds more threads by itself"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "In Node.js, heavy CPU work goes to worker threads or another service so the event loop stays free."
+ },
+ {
+  "id": "c-sd-6a5f987787",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "A browser caches app.js for a year. How do you ship a new version safely?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Ask users to clear their cache"
+   },
+   {
+    "id": "b",
+    "text": "Rename the website"
+   },
+   {
+    "id": "c",
+    "text": "Put a content hash in the file name (app.3f9a1.js), so a new version is a new URL"
+   },
+   {
+    "id": "d",
+    "text": "Set the cache to one year again"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Hashed names let files be cached forever while the HTML (cached briefly) points to the newest ones."
+ },
+ {
+  "id": "c-sd-859d802115",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "http",
+   "concept"
+  ],
+  "prompt": "Why do APIs often answer 429 Too Many Requests with a Retry-After header?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It deletes the client's account"
+   },
+   {
+    "id": "b",
+    "text": "It tells clients when to try again, so they back off instead of hammering the server"
+   },
+   {
+    "id": "c",
+    "text": "It is required for every response"
+   },
+   {
+    "id": "d",
+    "text": "It speeds up the next request"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Well-behaved clients wait; the server recovers instead of drowning in retries."
+ },
+ {
+  "id": "c-sd-0edddd06ff",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "Two users buy the last item at the same moment. Both checks see \"1 left\". How do you prevent selling it twice?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Add more servers"
+   },
+   {
+    "id": "b",
+    "text": "Make the check and the decrement one atomic step, such as a conditional update \"set stock = stock - 1 where stock > 0\""
+   },
+   {
+    "id": "c",
+    "text": "Ask users to wait a second"
+   },
+   {
+    "id": "d",
+    "text": "Check twice before selling"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "A race condition between read and write is fixed by doing both atomically, or by locking the row."
+ },
+ {
+  "id": "c-sd-afaf5aa76b",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "Why might a team add a full-text search engine next to their main database instead of searching it directly?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Databases can't store words"
+   },
+   {
+    "id": "b",
+    "text": "The search engine builds special indexes for words, ranking and typos that a normal database can't serve quickly"
+   },
+   {
+    "id": "c",
+    "text": "It removes the need for a main database"
+   },
+   {
+    "id": "d",
+    "text": "Search engines are always cheaper"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "The main database stays the source of truth; the search index is a copy kept in sync."
+ },
+ {
+  "id": "c-sd-83da33d03d",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "data-storage",
+   "concept"
+  ],
+  "prompt": "What is the difference between a logical backup and a point-in-time recovery setup?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Point-in-time recovery deletes data"
+   },
+   {
+    "id": "b",
+    "text": "Backups are only for images"
+   },
+   {
+    "id": "c",
+    "text": "They are the same thing"
+   },
+   {
+    "id": "d",
+    "text": "A backup restores to when it was taken; point-in-time recovery replays the log to any moment, such as one minute before a mistake"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "If someone drops a table at 14:03, point-in-time recovery can restore to 14:02."
+ },
+ {
+  "id": "c-sd-dbcfef9911",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "Cache hit rate is 99%. Why can the 1% of misses still decide how fast the site feels?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Misses are far slower (database round trips), so they dominate the slowest responses users notice"
+   },
+   {
+    "id": "b",
+    "text": "Users never see misses"
+   },
+   {
+    "id": "c",
+    "text": "Misses are faster than hits"
+   },
+   {
+    "id": "d",
+    "text": "A 99% hit rate means no database is needed"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Look at tail latency (p99), not just averages."
+ },
+ {
+  "id": "c-sd-b978d36680",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "Why do caches often add a short random spread to expiry times?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To save memory"
+   },
+   {
+    "id": "b",
+    "text": "To make data more accurate"
+   },
+   {
+    "id": "c",
+    "text": "So many keys don't expire at the same moment and send a wave of requests to the database"
+   },
+   {
+    "id": "d",
+    "text": "Because clocks are unreliable"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Spreading expiry avoids synchronised misses, a cousin of the cache stampede."
+ },
+ {
+  "id": "c-sd-54e5468b08",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "What is write-through caching, and its main cost?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The cache is cleared on every write"
+   },
+   {
+    "id": "b",
+    "text": "Writes go only to the cache and never to the database"
+   },
+   {
+    "id": "c",
+    "text": "Every write updates the cache and the database together, so reads are fresh but writes are slower"
+   },
+   {
+    "id": "d",
+    "text": "Reads skip the cache"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Write-through trades write speed for consistency. Write-behind is faster but risks losing writes."
+ },
+ {
+  "id": "c-sd-1a1e7a862f",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "caching",
+   "concept"
+  ],
+  "prompt": "Why is caching per-user data in a shared CDN dangerous?",
+  "options": [
+   {
+    "id": "a",
+    "text": "CDNs can't store HTML"
+   },
+   {
+    "id": "b",
+    "text": "It makes the site slower"
+   },
+   {
+    "id": "c",
+    "text": "One user's private page could be served to other users"
+   },
+   {
+    "id": "d",
+    "text": "Users can't log out"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Private responses need \"Cache-Control: private\" or \"no-store\" so shared caches never keep them."
+ },
+ {
+  "id": "c-sd-8b99db4f2d",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scaling",
+   "concept"
+  ],
+  "prompt": "Doubling the app servers doubled throughput, but doubling again changed nothing. What is the most likely cause?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The new servers are switched off"
+   },
+   {
+    "id": "b",
+    "text": "A shared bottleneck, such as the database or a lock, is now the limit"
+   },
+   {
+    "id": "c",
+    "text": "Users stopped using the site"
+   },
+   {
+    "id": "d",
+    "text": "Load balancers can handle only two servers"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Scaling one layer moves the bottleneck elsewhere. Measure to find the new limit."
+ },
+ {
+  "id": "c-sd-39c5d04349",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "scaling",
+   "concept"
+  ],
+  "prompt": "What is the difference between scaling up and scaling out?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Scaling up adds more machines"
+   },
+   {
+    "id": "b",
+    "text": "Scaling up buys a bigger machine; scaling out adds more machines that share the work"
+   },
+   {
+    "id": "c",
+    "text": "They are the same thing"
+   },
+   {
+    "id": "d",
+    "text": "Scaling out makes each request faster"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Scaling up is simple but hits a ceiling; scaling out needs stateless design but can keep growing."
+ },
+ {
+  "id": "c-sd-4dee38c813",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "load-balancing",
+   "concept"
+  ],
+  "prompt": "A load balancer's health check only tests \"does the server answer on port 80\". Why can that hide problems?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Health checks slow servers down"
+   },
+   {
+    "id": "b",
+    "text": "It makes HTTPS stop working"
+   },
+   {
+    "id": "c",
+    "text": "A server can answer while its database connection or key features are broken, so it keeps getting traffic"
+   },
+   {
+    "id": "d",
+    "text": "Port 80 is always closed"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Good health checks test the things a request really needs, while staying cheap to run."
+ },
+ {
+  "id": "c-sd-cf04236c87",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "load-balancing",
+   "concept"
+  ],
+  "prompt": "Why is \"least connections\" often better than round-robin for long WebSocket sessions?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Connections last very different times, so counting open connections spreads load more evenly than taking turns"
+   },
+   {
+    "id": "b",
+    "text": "It keeps users on one server forever"
+   },
+   {
+    "id": "c",
+    "text": "Round-robin can't handle WebSockets at all"
+   },
+   {
+    "id": "d",
+    "text": "Least connections uses less memory"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Round-robin balances new connections, not the load still open on each server."
+ },
+ {
+  "id": "c-sd-81f99f6bc3",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queues",
+   "concept"
+  ],
+  "prompt": "Why must a queue consumer finish its work before acknowledging (acking) a message?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Acking deletes the whole queue"
+   },
+   {
+    "id": "b",
+    "text": "Queues don't allow acking"
+   },
+   {
+    "id": "c",
+    "text": "Acking first makes processing faster with no risk"
+   },
+   {
+    "id": "d",
+    "text": "If it acks first and then crashes, the message is lost forever"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Ack after success; combine with idempotent processing because redelivery can happen."
+ },
+ {
+  "id": "c-sd-ed55af29f0",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "queues",
+   "concept"
+  ],
+  "prompt": "Orders for the same customer must be processed in order. How do queues usually support that?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Use more consumers so they finish faster"
+   },
+   {
+    "id": "b",
+    "text": "Route each customer's messages to the same partition or group, which keeps their order"
+   },
+   {
+    "id": "c",
+    "text": "Disable retries"
+   },
+   {
+    "id": "d",
+    "text": "Sort the whole queue every second"
+   }
+  ],
+  "correctOptionId": "b",
+  "explanation": "Ordering is kept per key (customer ID), while different customers are still processed in parallel."
+ },
+ {
+  "id": "c-sd-ca09c9377b",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "api-design",
+   "concept"
+  ],
+  "prompt": "Why is cursor-based pagination better than page numbers for a fast-changing feed?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Cursors work without a database"
+   },
+   {
+    "id": "b",
+    "text": "Page numbers are not allowed in REST"
+   },
+   {
+    "id": "c",
+    "text": "New items don't shift the pages, so users don't see duplicates or miss items"
+   },
+   {
+    "id": "d",
+    "text": "Cursors make responses smaller than one byte"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "\"Give me 20 items after this ID\" stays stable even while new posts arrive."
+ },
+ {
+  "id": "c-sd-b2cb71bf01",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "api-design",
+   "concept"
+  ],
+  "prompt": "A client retries a \"create order\" request after a timeout. How does an API avoid creating two orders?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Orders are created only once per user ever"
+   },
+   {
+    "id": "b",
+    "text": "The server ignores all retries"
+   },
+   {
+    "id": "c",
+    "text": "The client waits a day before retrying"
+   },
+   {
+    "id": "d",
+    "text": "The client sends the same idempotency key, and the server returns the first result instead of creating another"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "The server stores the key with the result for a while, so repeats are harmless."
+ },
+ {
+  "id": "c-sd-407c84ee36",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "api-design",
+   "concept"
+  ],
+  "prompt": "Why should a public API avoid breaking changes even after adding /v2/?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Breaking changes make the API faster"
+   },
+   {
+    "id": "b",
+    "text": "/v2/ deletes /v1/ automatically"
+   },
+   {
+    "id": "c",
+    "text": "Version numbers are decoration"
+   },
+   {
+    "id": "d",
+    "text": "Old clients (such as un-updated mobile apps) keep calling /v1/ for months or years"
+   }
+  ],
+  "correctOptionId": "d",
+  "explanation": "Add fields freely; remove or rename only with a long deprecation period."
+ },
+ {
+  "id": "c-sd-f8766a17e8",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "replication",
+   "concept"
+  ],
+  "prompt": "A user updates their name and immediately reloads, but the page reads from a lagging replica. What is a common fix?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Turn off replicas"
+   },
+   {
+    "id": "b",
+    "text": "Write to every replica by hand"
+   },
+   {
+    "id": "c",
+    "text": "Read-your-own-writes: send that user's reads to the leader for a short time after they write"
+   },
+   {
+    "id": "d",
+    "text": "Tell the user to wait a minute"
+   }
+  ],
+  "correctOptionId": "c",
+  "explanation": "Other users can still read from replicas; only the writer needs the guarantee right away."
+ },
+ {
+  "id": "c-sd-9175f11f1a",
+  "arena": "system-design",
+  "difficulty": "hard",
+  "format": "mcq",
+  "status": "live",
+  "tags": [
+   "replication",
+   "concept"
+  ],
+  "prompt": "Why do databases often wait for at least one replica to confirm a write (semi-synchronous replication)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "So a confirmed write survives if the leader crashes immediately after"
+   },
+   {
+    "id": "b",
+    "text": "To make writes faster"
+   },
+   {
+    "id": "c",
+    "text": "Because replicas can't receive writes otherwise"
+   },
+   {
+    "id": "d",
+    "text": "To avoid needing backups"
+   }
+  ],
+  "correctOptionId": "a",
+  "explanation": "Waiting costs a little latency but avoids losing acknowledged data on failover."
  }
 ]

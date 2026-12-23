@@ -1,0 +1,307 @@
+# System Design arena, set 4: medium and hard questions for the early chapters,
+# so players in the Beginner and Builder tiers meet fresh questions at every step.
+
+@topic client-server
+@difficulty medium
+
+? Why do most websites keep the server "stateless" between requests?
+= Any server can then answer any request, so servers can be added, removed or restarted freely
+- Stateless servers need no database
+- It makes pages load without the internet
+- Browsers refuse to talk to servers that remember things
+: State (sessions, carts) goes into a shared store such as a database or cache, not into one server's memory.
+
+? What is latency?
+= The time one request takes to travel and get its answer
+- How many requests a server handles per second
+- The size of a web page
+- The number of users online
+: Latency is delay; throughput is how much work per second. A system can have high throughput and still feel slow.
+
+? A page makes 30 separate requests for small images. Why is it slow even on fast internet?
+= Each request has its own round-trip delay, and the delays add up
+- Images can't be compressed
+- Browsers allow only one image per page
+- The server must restart for each image
+: Fewer, combined or cached requests, plus HTTP/2 sending many at once, cut the waiting.
+
+? What does a reverse proxy (such as Nginx or Caddy) do in front of an app?
+= It receives requests from the internet and passes them to the app, often handling HTTPS, compression and static files
+- It hides the user's IP from the website
+- It stores the database
+- It writes the app's code
+: FireTech uses Caddy this way: HTTPS and static files at the front, Node behind it.
+
+@topic http
+@difficulty medium
+
+? What does HTTP status 304 Not Modified mean?
+= The browser's cached copy is still current, so the server sends no body
+- The page was deleted
+- The server crashed
+- The user is not logged in
+: The browser asked "has it changed since this version?" (ETag or date), and the answer was no. Bandwidth saved.
+
+? What is the difference between status codes 401 and 403?
+= 401: you are not logged in (or the login is invalid); 403: you are logged in but not allowed
+- 401 means server error, 403 means success
+- They mean exactly the same thing
+- 401 is for images, 403 for pages
+: Clear status codes let clients react correctly: show a login screen for 401, a "no access" message for 403.
+
+? Why is GET expected to be "safe" (no changes on the server)?
+= Browsers, crawlers and caches may repeat or prefetch GET requests freely
+- GET requests can't carry any data
+- GET is always encrypted
+- Servers ignore GET requests
+: A "delete" link done with GET can be triggered by a crawler or a prefetch. Changes belong in POST, PUT, PATCH or DELETE.
+
+? What does the Cache-Control header tell a browser?
+= Whether and for how long it may reuse a response without asking the server again
+- Which user is logged in
+- How large the server's disk is
+- Which language the page is written in
+: For example "max-age=31536000, immutable" for versioned files, and "no-store" for private pages.
+
+? What does HTTP/2 improve over HTTP/1.1?
+= Many requests share one connection at the same time, instead of waiting in line
+- It removes the need for HTTPS
+- It makes pages smaller by deleting images
+- It replaces DNS
+: Multiplexing lets dozens of files load in parallel over a single connection.
+
+@topic data-storage
+@difficulty medium
+
+? What does a database index cost you?
+= Extra storage and slightly slower writes, since every write updates the index too
+- It makes reads slower
+- It deletes old rows
+- Nothing at all
+: Index the columns you search or sort by, not every column.
+
+? Why is storing images inside the main database usually a poor choice?
+= Large files bloat the database and its backups; object storage plus a URL in the database is cheaper and faster
+- Databases can't store any binary data
+- Images become text
+- It makes images public automatically
+: Object storage (S3-style) is built for big files and works well with CDNs.
+
+? What does a database transaction guarantee?
+= A group of changes either all happen or none do
+- The database never needs backups
+- Queries run in parallel on every server
+- Data is encrypted
+: Moving money needs both the debit and the credit, never just one.
+
+? What is the N+1 query problem?
+= Loading a list with one query, then one more query per item, instead of fetching them together
+- Adding one extra column to every table
+- A database with N+1 servers
+- A query that returns one row too many
+: 100 posts with their authors becomes 101 queries. A join or a single "IN (...)" query fixes it.
+
+? When is a document database (such as MongoDB) a natural fit?
+= When data is read as whole self-contained records, such as a user profile with its settings
+- When many tables must be joined in every query
+- Only for storing images
+- Never; it can't store text
+: Shape the documents around how the app reads them. Heavy cross-record joins favour relational databases.
+
+@topic queues
+@difficulty medium
+
+? A sign-up sends a welcome email. Why put the email on a queue instead of sending it in the request?
+= The user gets a fast response, and a slow or failing email service doesn't break sign-up
+- Emails can't be sent from a web server
+- Queues make emails free
+- The email arrives before the user signs up
+: Background work through a queue keeps requests quick and lets failures be retried.
+
+? What is backpressure?
+= Slowing or refusing new work when consumers can't keep up, instead of letting the backlog grow forever
+- Pressing the back button
+- Sending messages backwards
+- A queue that deletes old messages
+: Without it, memory fills and everything fails at once.
+
+@topic client-server
+@difficulty hard
+
+? Why do long-lived connections (WebSockets) complicate deploying a new server version?
+= Restarting a server drops every connected client, so deploys need draining or clients that reconnect and resume
+- WebSockets can't run on Linux
+- New versions can't accept connections
+- They double the server's memory
+: FireTech saves live matches and replays the round after a restart, so players see only a short "reconnecting".
+
+? A server handles each request on a single thread, and one request does a heavy calculation for 2 seconds. What happens?
+= Every other request waits behind it, so the whole server feels frozen
+- Only that user waits
+- The calculation is split automatically
+- The server adds more threads by itself
+: In Node.js, heavy CPU work goes to worker threads or another service so the event loop stays free.
+
+@topic http
+@difficulty hard
+
+? A browser caches app.js for a year. How do you ship a new version safely?
+= Put a content hash in the file name (app.3f9a1.js), so a new version is a new URL
+- Ask users to clear their cache
+- Set the cache to one year again
+- Rename the website
+: Hashed names let files be cached forever while the HTML (cached briefly) points to the newest ones.
+
+? Why do APIs often answer 429 Too Many Requests with a Retry-After header?
+= It tells clients when to try again, so they back off instead of hammering the server
+- It deletes the client's account
+- It speeds up the next request
+- It is required for every response
+: Well-behaved clients wait; the server recovers instead of drowning in retries.
+
+@topic data-storage
+@difficulty hard
+
+? Two users buy the last item at the same moment. Both checks see "1 left". How do you prevent selling it twice?
+= Make the check and the decrement one atomic step, such as a conditional update "set stock = stock - 1 where stock > 0"
+- Check twice before selling
+- Ask users to wait a second
+- Add more servers
+: A race condition between read and write is fixed by doing both atomically, or by locking the row.
+
+? Why might a team add a full-text search engine next to their main database instead of searching it directly?
+= The search engine builds special indexes for words, ranking and typos that a normal database can't serve quickly
+- Databases can't store words
+- It removes the need for a main database
+- Search engines are always cheaper
+: The main database stays the source of truth; the search index is a copy kept in sync.
+
+? What is the difference between a logical backup and a point-in-time recovery setup?
+= A backup restores to when it was taken; point-in-time recovery replays the log to any moment, such as one minute before a mistake
+- They are the same thing
+- Backups are only for images
+- Point-in-time recovery deletes data
+: If someone drops a table at 14:03, point-in-time recovery can restore to 14:02.
+
+@topic caching
+@difficulty hard
+
+? Cache hit rate is 99%. Why can the 1% of misses still decide how fast the site feels?
+= Misses are far slower (database round trips), so they dominate the slowest responses users notice
+- Misses are faster than hits
+- Users never see misses
+- A 99% hit rate means no database is needed
+: Look at tail latency (p99), not just averages.
+
+? Why do caches often add a short random spread to expiry times?
+= So many keys don't expire at the same moment and send a wave of requests to the database
+- To make data more accurate
+- Because clocks are unreliable
+- To save memory
+: Spreading expiry avoids synchronised misses, a cousin of the cache stampede.
+
+? What is write-through caching, and its main cost?
+= Every write updates the cache and the database together, so reads are fresh but writes are slower
+- Writes go only to the cache and never to the database
+- The cache is cleared on every write
+- Reads skip the cache
+: Write-through trades write speed for consistency. Write-behind is faster but risks losing writes.
+
+? Why is caching per-user data in a shared CDN dangerous?
+= One user's private page could be served to other users
+- CDNs can't store HTML
+- It makes the site slower
+- Users can't log out
+: Private responses need "Cache-Control: private" or "no-store" so shared caches never keep them.
+
+@topic scaling
+@difficulty hard
+
+? Doubling the app servers doubled throughput, but doubling again changed nothing. What is the most likely cause?
+= A shared bottleneck, such as the database or a lock, is now the limit
+- The new servers are switched off
+- Load balancers can handle only two servers
+- Users stopped using the site
+: Scaling one layer moves the bottleneck elsewhere. Measure to find the new limit.
+
+? What is the difference between scaling up and scaling out?
+= Scaling up buys a bigger machine; scaling out adds more machines that share the work
+- They are the same thing
+- Scaling up adds more machines
+- Scaling out makes each request faster
+: Scaling up is simple but hits a ceiling; scaling out needs stateless design but can keep growing.
+
+@topic load-balancing
+@difficulty hard
+
+? A load balancer's health check only tests "does the server answer on port 80". Why can that hide problems?
+= A server can answer while its database connection or key features are broken, so it keeps getting traffic
+- Port 80 is always closed
+- Health checks slow servers down
+- It makes HTTPS stop working
+: Good health checks test the things a request really needs, while staying cheap to run.
+
+? Why is "least connections" often better than round-robin for long WebSocket sessions?
+= Connections last very different times, so counting open connections spreads load more evenly than taking turns
+- Round-robin can't handle WebSockets at all
+- Least connections uses less memory
+- It keeps users on one server forever
+: Round-robin balances new connections, not the load still open on each server.
+
+@topic queues
+@difficulty hard
+
+? Why must a queue consumer finish its work before acknowledging (acking) a message?
+= If it acks first and then crashes, the message is lost forever
+- Acking first makes processing faster with no risk
+- Queues don't allow acking
+- Acking deletes the whole queue
+: Ack after success; combine with idempotent processing because redelivery can happen.
+
+? Orders for the same customer must be processed in order. How do queues usually support that?
+= Route each customer's messages to the same partition or group, which keeps their order
+- Use more consumers so they finish faster
+- Sort the whole queue every second
+- Disable retries
+: Ordering is kept per key (customer ID), while different customers are still processed in parallel.
+
+@topic api-design
+@difficulty hard
+
+? Why is cursor-based pagination better than page numbers for a fast-changing feed?
+= New items don't shift the pages, so users don't see duplicates or miss items
+- Cursors make responses smaller than one byte
+- Page numbers are not allowed in REST
+- Cursors work without a database
+: "Give me 20 items after this ID" stays stable even while new posts arrive.
+
+? A client retries a "create order" request after a timeout. How does an API avoid creating two orders?
+= The client sends the same idempotency key, and the server returns the first result instead of creating another
+- The server ignores all retries
+- The client waits a day before retrying
+- Orders are created only once per user ever
+: The server stores the key with the result for a while, so repeats are harmless.
+
+? Why should a public API avoid breaking changes even after adding /v2/?
+= Old clients (such as un-updated mobile apps) keep calling /v1/ for months or years
+- Version numbers are decoration
+- Breaking changes make the API faster
+- /v2/ deletes /v1/ automatically
+: Add fields freely; remove or rename only with a long deprecation period.
+
+@topic replication
+@difficulty hard
+
+? A user updates their name and immediately reloads, but the page reads from a lagging replica. What is a common fix?
+= Read-your-own-writes: send that user's reads to the leader for a short time after they write
+- Turn off replicas
+- Tell the user to wait a minute
+- Write to every replica by hand
+: Other users can still read from replicas; only the writer needs the guarantee right away.
+
+? Why do databases often wait for at least one replica to confirm a write (semi-synchronous replication)?
+= So a confirmed write survives if the leader crashes immediately after
+- To make writes faster
+- To avoid needing backups
+- Because replicas can't receive writes otherwise
+: Waiting costs a little latency but avoids losing acknowledged data on failover.
