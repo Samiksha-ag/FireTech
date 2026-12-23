@@ -3,7 +3,7 @@
 // through the `out` port (realtime/emitters.js) and to storage only through
 // `persistence` and `profiles`.
 import { randomUUID } from 'node:crypto';
-import { MODES, RANKED_MODES, teamSizeFor, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked, learningLevel, nextStreak } from '@firetech/shared/constants';
+import { MODES, RANKED_MODES, teamSizeFor, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked, learningLevel, nextStreak, WAR_MODE } from '@firetech/shared/constants';
 import { SERVER_EVENTS as S, INTERNAL_EVENTS as I, ERROR_CODES as ERR } from '@firetech/shared/events';
 import { Match } from '../game/Match.js';
 import { MatchRegistry } from '../game/MatchRegistry.js';
@@ -336,7 +336,24 @@ export class MatchService {
     return this.#formMatch({ mode: MODES.SOLO, arena, ranked: false }, { tickets, bots, tier: tierIndex, language: null, fixedPlan: plan, showdown: day }, now).id;
   }
 
-  #formMatch({ mode, arena, ranked }, { tickets, bots, tier: tierIndex, language, mixedLanguages = false, cup = null, fixedPlan = null, showdown = null }, now) {
+  /**
+   * One College War match: two teams of five, no bots, casual, with the
+   * match-window XP bonus. The newest player's level sets the tier, as in a
+   * party. Language-free questions only. Resolves to the match id, or null if
+   * someone is already in another match.
+   */
+  startWarMatch({ teams, arena, war }) {
+    const now = this.clock.now();
+    const players = teams.flat().map((u) => this.profiles.get(u));
+    if (players.some((p) => !p || this.matchIdFor(p.uid))) return null;
+    for (const p of players) if (this.#queued.has(p.uid)) this.cancelSearch(p.uid);
+    let tierIndex = LEARNING_TIERS.findIndex((t) => t.id === tierForLevel(Math.min(...players.map((p) => learningLevel(p.level, p.placements, arena)))).id);
+    while (tierIndex > 0 && !this.questionBank.supports(arena, LEARNING_TIERS[tierIndex].id)) tierIndex--;
+    const tickets = teams.map((uids) => ({ members: uids.map((uid) => ({ uid })), size: uids.length })); // a team is one ticket: team-1, then team-2
+    return this.#formMatch({ mode: WAR_MODE, arena, ranked: false }, { tickets, bots: 0, tier: tierIndex, language: null, mixedLanguages: true, war }, now).id;
+  }
+
+  #formMatch({ mode, arena, ranked }, { tickets, bots, tier: tierIndex, language, mixedLanguages = false, cup = null, fixedPlan = null, showdown = null, war = null }, now) {
     const tier = LEARNING_TIERS[tierIndex].id;
     const humans = tickets.flatMap((t) => t.members).map(({ uid }) => this.profiles.get(uid));
     const botUids = Array.from({ length: bots }, (_, i) => `bot-${i + 1}`);
@@ -376,7 +393,7 @@ export class MatchService {
       })),
     ];
     // `difficulty` on a match is the format key: here the learning tier id.
-    const match = this.#registry.add(new Match({ id: randomUUID(), mode, arena, difficulty: tier, ranked, inMatchWindow: Boolean(showdown), showdown, players, plan }));
+    const match = this.#registry.add(new Match({ id: randomUUID(), mode, arena, difficulty: tier, ranked, inMatchWindow: Boolean(showdown || war), showdown, war, players, plan }));
 
     // Who came in together, so the line-up can mark each party.
     const partyOf = {};
@@ -402,6 +419,7 @@ export class MatchService {
         party: partyOf[h.uid] ?? [],
         ...(cup ? { cup } : {}), // { id, roundIndex }: a Friends Cup duel
         ...(showdown ? { showdown: { day: showdown } } : {}), // a Daily Showdown lobby
+        ...(war ? { war: { day: war.day, colleges: war.colleges } } : {}), // a College War: team id → college
         players: roster,
         botFlags: roster.map((p) => p.isBot),
       });

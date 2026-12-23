@@ -65,6 +65,8 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.CAMPUS_VERIFY_START]: z.object({ email: z.string().trim().max(254).pipe(z.email()), graduationYear: z.number().int().min(2000).max(2100) }).strict(),
   [C.CAMPUS_VERIFY_CONFIRM]: z.object({ code: z.string().regex(/^\d{6}$/) }).strict(),
   [C.CAMPUS_GET]: z.object({}).strict(),
+  [C.WAR_JOIN]: z.object({}).strict(),
+  [C.WAR_LEAVE]: z.object({}).strict(),
   [C.PLAYER_BLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_UNBLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_REPORT]: z.object({ uid: gameUid, reason: z.enum(REPORT_REASONS), matchId: id.optional() }).strict(),

@@ -20,6 +20,7 @@ import { SiteStats, STATS_FLUSH_MS } from './services/siteStats.js';
 import { ReportService } from './services/reportService.js';
 import { BlockService } from './services/blockService.js';
 import { ShowdownService } from './services/showdownService.js';
+import { WarService } from './services/warService.js';
 import { CampusService } from './services/campusService.js';
 import { NO_MAILER } from './auth/mailer.js';
 
@@ -48,6 +49,7 @@ export function createApp({
   matchmakingConfig,
   writeRetryDelaysMs, // tests shorten the waits between failed database writes
   showdownStartUtcMinutes = null, // moves the Daily Showdown (SHOWDOWN_TIME_UTC); null: the default time
+  warSchedule = null, // moves the College War (WAR_TIME_UTC): { weekday, startUtcMinutes }; null: the default
   mailer = NO_MAILER, // campus codes go out through the same mailer as password resets
 }) {
   const siteStats = new SiteStats({ repo: statsRepo, clock, log });
@@ -120,6 +122,7 @@ export function createApp({
       if (!summary.void) siteStats.match();
       cups.matchFinished(summary);
       showdown.matchFinished(summary);
+      war.matchFinished(summary);
     },
     cheatFlags: cheatFlagRepo,
   });
@@ -151,12 +154,24 @@ export function createApp({
     startUtcMinutes: showdownStartUtcMinutes ?? undefined,
     log,
   });
+  const war = new WarService({
+    matches: service,
+    profiles,
+    persistence,
+    questionBank,
+    out,
+    clock,
+    online: (uid) => tabs.has(uid),
+    busy: (uid) => cups.inCup(uid) || placement.inPlacement(uid) || practice.inPractice(uid),
+    schedule: warSchedule ?? undefined,
+    log,
+  });
   const campus = new CampusService({ profiles, mailer, out, clock, log });
   const boards = new LeaderboardService({ profiles, out, clock });
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock });
   const blocks = new BlockService({ profiles, friends, parties, out });
   const isSuspended = (uid) => profiles.isSuspended(uid, clock.now());
-  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, boards, reports, blocks, isSuspended, presence, out, clock, log });
+  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, boards, reports, blocks, isSuspended, presence, out, clock, log });
 
   /**
    * Applies moderator actions written by scripts/moderate.js to players online
@@ -189,6 +204,7 @@ export function createApp({
     placement.quit(uid); // no-op (NOT_IN_PLACEMENT) when there is no test
     practice.quit(uid);
     showdown.forget(uid);
+    war.forget(uid);
     campus.forget(uid);
     const formerFriends = await friendRepo.removeUser(uid);
     await reportRepo.removeUser(uid);
@@ -214,6 +230,7 @@ export function createApp({
       setInterval(guarded('placement tick', () => placement.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
       setInterval(guarded('practice tick', () => practice.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
       setInterval(guarded('showdown tick', () => showdown.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
+      setInterval(guarded('war tick', () => war.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
     ];
     timers.push(setInterval(guarded('online broadcast', broadcastOnline), ONLINE_BROADCAST_MS));
     timers.push(setInterval(() => siteStats.flush().catch((err) => log.error('stats flush failed', { err })), STATS_FLUSH_MS));
@@ -235,5 +252,5 @@ export function createApp({
     await siteStats.flush().catch((err) => log.error('stats flush failed', { err }));
   }
 
-  return { httpServer, io, service, friends, parties, cups, placement, practice, showdown, campus, reports, blocks, siteStats, broadcastOnline, onlineNow, applyModeration, startLoops, listen, close };
+  return { httpServer, io, service, friends, parties, cups, placement, practice, showdown, war, campus, reports, blocks, siteStats, broadcastOnline, onlineNow, applyModeration, startLoops, listen, close };
 }

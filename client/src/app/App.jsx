@@ -118,7 +118,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onBack={() => setPage('home')}
         />
       )}
-      {onPage && page === 'campus' && <CampusScreen profile={state.profile} campus={state.campus} verify={state.campusVerify} actions={actions} onBack={() => setPage('home')} />}
+      {onPage && page === 'campus' && <CampusScreen profile={state.profile} campus={state.campus} verify={state.campusVerify} war={state.war} warEntry={state.warEntry} actions={actions} onBack={() => setPage('home')} />}
       {onPage && page === 'notes' && (
         <NotesScreen saved={state.savedNotes} onLoad={actions.getNotes} onBack={() => setPage('home')} onRetry={() => actions.startPractice({ kind: 'mistakes' })} />
       )}
@@ -174,6 +174,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onLeaveParty={actions.leaveParty}
           onOpenLeaderboard={() => setPage('leaderboard')}
           onOpenCampus={() => setPage('campus')}
+          warOpen={state.war?.phase === 'open' && Boolean(state.profile?.campus)}
           cup={state.cup}
           onOpenCup={() => setPage('cup')}
           onOpenNotes={() => setPage('notes')}

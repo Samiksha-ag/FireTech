@@ -74,7 +74,7 @@ function OnlineNow(counts) {
   );
 }
 
-export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null, onPractise = null, online = null, onOpenTracks = null, onOpenCampus = null, showdown = null, showdownEntry = null, onJoinShowdown = null, onLeaveShowdown = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null, onPractise = null, online = null, onOpenTracks = null, onOpenCampus = null, warOpen = false, showdown = null, showdownEntry = null, onJoinShowdown = null, onLeaveShowdown = null }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
   const [chosenMode, setMode] = useState(lastQueue?.mode ?? MODES.SOLO);
   // A party is one team: it can't play a mode whose teams are smaller.
@@ -125,6 +125,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
               className="clip-corner-sm border border-success/60 px-2.5 py-1 font-display text-xs font-bold uppercase tracking-wider text-success hover:bg-success/10"
             >
               🎓 Campus
+              {warOpen && <span className="ml-1.5 bg-success px-1 text-[10px] text-ink">⚔ War open</span>}
             </button>
           )}
           {onOpenNotes && (

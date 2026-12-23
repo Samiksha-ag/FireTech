@@ -43,6 +43,8 @@ export const CLIENT_EVENTS = Object.freeze({
   CAMPUS_VERIFY_START: 'campus:verify:start', // { email, graduationYear }: send a code to a college email
   CAMPUS_VERIFY_CONFIRM: 'campus:verify:confirm', // { code }: the code from that email
   CAMPUS_GET: 'campus:get', // the campus boards
+  WAR_JOIN: 'war:join', // join this week's College War (while joining is open; counted students only)
+  WAR_LEAVE: 'war:leave', // changed your mind, before it starts
 });
 
 /** Events the server sends to clients. */
@@ -87,6 +89,8 @@ export const SERVER_EVENTS = Object.freeze({
   CAMPUS_VERIFIED: 'campus:verified', // { college }; a fresh profile:update follows
   CAMPUS_BOARDS: 'campus:boards', // { season, endsInMs, elite, activity, improved: [{ position, college, name, score, players }], you }
   SHOWDOWN_ENTRY: 'showdown:entry', // yours: { day, joined, missed, result: { position, of, score, correct } | null }
+  WAR_STATUS: 'war:status', // the same for everyone: { day, phase, startsInMs, joinOpensInMs, endsInMs, teamSize, players, colleges, season, standings: [{ position, college, name, wins, losses }] }
+  WAR_ENTRY: 'war:entry', // yours: { day, college, joined, collegeJoined, state: joined|playing|bench|bye|missed|over|done|null, opponent, won }
   ONLINE: 'online', // { online, inMatch, searching }: real players only, never bots; on connect and when it changes
   ERROR: 'error',
 });
@@ -154,6 +158,10 @@ export const ERROR_CODES = Object.freeze({
   SHOWDOWN_NOT_OPEN: 'SHOWDOWN_NOT_OPEN',
   SHOWDOWN_STARTED: 'SHOWDOWN_STARTED',
   NOT_IN_SHOWDOWN: 'NOT_IN_SHOWDOWN',
+  WAR_NOT_OPEN: 'WAR_NOT_OPEN',
+  WAR_STARTED: 'WAR_STARTED',
+  WAR_NOT_COUNTED: 'WAR_NOT_COUNTED',
+  NOT_IN_WAR: 'NOT_IN_WAR',
   CUP_HOST_ONLY: 'CUP_HOST_ONLY',
   CUP_FULL: 'CUP_FULL',
   CUP_STARTED: 'CUP_STARTED',
@@ -238,6 +246,10 @@ export const ERROR_MESSAGES = Object.freeze({
   SHOWDOWN_NOT_OPEN: 'Joining opens 10 minutes before the Daily Showdown.',
   SHOWDOWN_STARTED: "Today's Showdown has already started. See you tomorrow!",
   NOT_IN_SHOWDOWN: "You haven't joined today's Showdown.",
+  WAR_NOT_OPEN: 'Joining opens 30 minutes before the College War.',
+  WAR_STARTED: "This week's College War has already started. See you next Sunday!",
+  WAR_NOT_COUNTED: 'College Wars are for verified students with 20 ranked matches.',
+  NOT_IN_WAR: "You haven't joined this week's College War.",
   CUP_HOST_ONLY: 'Only the cup host can do that.',
   CUP_FULL: 'The cup is full (8 players).',
   CUP_STARTED: 'That cup has already started.',

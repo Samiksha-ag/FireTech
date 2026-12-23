@@ -76,6 +76,13 @@ export function loadConfig({ env = process.env, argv = process.argv, dotEnvFile 
     if (m) showdownStartUtcMinutes = Number(m[1]) * 60 + Number(m[2]);
     else warnings.push('SHOWDOWN_TIME_UTC must look like 15:30 (UTC): using the default time');
   }
+  // College War time, 'Sun 14:30' (weekday, then HH:MM in UTC). Unset: the default in shared/constants/war.js.
+  let warSchedule = null;
+  if (e.WAR_TIME_UTC) {
+    const m = /^(sun|mon|tue|wed|thu|fri|sat)\s+([01]\d|2[0-3]):([0-5]\d)$/i.exec(e.WAR_TIME_UTC.trim());
+    if (m) warSchedule = { weekday: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].indexOf(m[1].toLowerCase()), startUtcMinutes: Number(m[2]) * 60 + Number(m[3]) };
+    else warnings.push('WAR_TIME_UTC must look like Sun 14:30 (UTC): using the default time');
+  }
   const corsOrigins = (e.CORS_ORIGINS ?? 'http://localhost:5173').split(',').map((s) => s.trim()).filter(Boolean);
 
   if (problems.length) throw new Error(`Invalid configuration:\n- ${problems.join('\n- ')}`);
@@ -97,6 +104,7 @@ export function loadConfig({ env = process.env, argv = process.argv, dotEnvFile 
     /** Where players open the game: the base of links in emails. */
     appUrl: (e.APP_URL || corsOrigins[0] || 'http://localhost:5173').replace(/\/+$/, ''),
     showdownStartUtcMinutes,
+    warSchedule,
     contentDir: e.CONTENT_DIR ?? path.join(repoRoot, 'content', 'questions'),
     warnings: Object.freeze(warnings),
   });

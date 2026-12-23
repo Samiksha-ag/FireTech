@@ -77,6 +77,7 @@ const app = createApp({
   trustProxy: config.trustProxy,
   corsOrigins: config.corsOrigins,
   showdownStartUtcMinutes: config.showdownStartUtcMinutes,
+  warSchedule: config.warSchedule,
   mailer,
 });
 

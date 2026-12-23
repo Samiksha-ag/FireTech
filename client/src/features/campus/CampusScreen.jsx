@@ -3,8 +3,9 @@ import { motion } from 'framer-motion';
 import { CAMPUS, graduationYears } from '@firetech/shared/constants';
 import { useNow } from '../../lib/useNow.js';
 import { CAMPUS_BOARDS, seasonLabel, endsText, youText, scoreText } from './campusText.js';
+import { warTime, warLine, warBlocker, recordText } from './warText.js';
 
-export default function CampusScreen({ profile, campus, verify, actions, onBack }) {
+export default function CampusScreen({ profile, campus, verify, war = null, warEntry = null, actions, onBack }) {
   const [board, setBoard] = useState('elite');
   const underline = useId();
   const verified = profile?.campus ?? null;
@@ -45,6 +46,8 @@ export default function CampusScreen({ profile, campus, verify, actions, onBack 
       ) : (
         <VerifyForm verify={verify} actions={actions} />
       )}
+
+      <WarCard status={war} entry={warEntry} profile={profile} mine={mine} onJoin={actions.joinWar} onLeave={actions.leaveWar} />
 
       <div className="mt-5 grid grid-cols-3 border-b border-line" role="tablist" aria-label="Campus boards">
         {CAMPUS_BOARDS.map((b) => (
@@ -93,6 +96,70 @@ export default function CampusScreen({ profile, campus, verify, actions, onBack 
         </ol>
       )}
     </main>
+  );
+}
+
+/** The weekly College War: countdown, join, and the season's standings. */
+function WarCard({ status, entry, profile, mine, onJoin, onLeave }) {
+  const now = useNow(1000, Boolean(status));
+  const [showStandings, setShowStandings] = useState(false);
+  if (!status) return null;
+  const blocker = warBlocker(profile);
+  const canJoin = status.phase === 'open' && !entry?.joined && !blocker;
+  const standings = status.standings ?? [];
+
+  return (
+    <section className="clip-corner-sm mt-4 border border-accent/60 bg-accent/5 px-3 py-2.5" aria-label="College War">
+      <div className="flex items-start justify-between gap-2">
+        <div>
+          <h2 className="font-display text-sm font-bold uppercase tracking-wider">
+            ⚔ College War <span className="text-muted">· every {warTime(status.startsAt)}</span>
+          </h2>
+          <p className="mt-0.5 text-xs text-muted" aria-live="polite">
+            {warLine(status, entry, now)}
+          </p>
+        </div>
+        {canJoin && (
+          <button type="button" onClick={onJoin} className="clip-corner-sm shrink-0 bg-accent px-3 py-1.5 font-display text-xs font-bold uppercase tracking-wider text-ink">
+            Join
+          </button>
+        )}
+        {status.phase === 'open' && entry?.joined && (
+          <button type="button" onClick={onLeave} className="shrink-0 text-xs text-muted underline hover:text-fg">
+            Leave
+          </button>
+        )}
+      </div>
+      <p className="mt-1 text-[11px] leading-tight text-muted">
+        Once a week, your college's students team up {status.teamSize} at a time against another college of similar strength. No bots, no rating change, 1.5× XP. Wins go on the
+        season standings.
+      </p>
+      {blocker && status.phase !== 'live' && <p className="mt-1 text-xs font-bold text-warn">{blocker}</p>}
+
+      <div className="mt-2">
+        <button type="button" onClick={() => setShowStandings((v) => !v)} aria-expanded={showStandings} className="text-xs font-bold text-accent hover:underline">
+          {showStandings ? '▾' : '▸'} War standings · {seasonLabel(status.season)}
+        </button>
+        {showStandings &&
+          (standings.length === 0 ? (
+            <p className="mt-1.5 text-xs text-muted">No wars fought this season yet.</p>
+          ) : (
+            <ol className="mt-1.5 space-y-0.5 text-xs">
+              {standings.map((r) => (
+                <li key={r.college} className={`flex justify-between gap-2 ${r.college === mine ? 'font-bold text-accent' : ''}`}>
+                  <span className="min-w-0 truncate">
+                    <span className="inline-block w-7 text-muted">#{r.position}</span>
+                    {r.name ?? r.college}
+                  </span>
+                  <span className="shrink-0 font-mono">
+                    {recordText(r)} <span className="text-muted">W–L</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          ))}
+      </div>
+    </section>
   );
 }
 

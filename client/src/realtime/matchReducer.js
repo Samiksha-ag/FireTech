@@ -70,6 +70,9 @@ export function initialState(me) {
     // campus:code:sent with expiresAt / resendAt local, plus `confirming`.
     campus: null,
     campusVerify: null,
+    // College Wars: war:status (startsAt / joinOpensAt / endsAt local) and your war:entry.
+    war: null,
+    warEntry: null,
   };
 }
 
@@ -137,6 +140,12 @@ export function matchReducer(state, action) {
     }
     case S.SHOWDOWN_ENTRY:
       return { ...state, showdownEntry: payload };
+    case S.WAR_STATUS: {
+      const { startsInMs, joinOpensInMs, endsInMs, ...rest } = payload;
+      return { ...state, war: { ...rest, startsAt: receivedAt + startsInMs, joinOpensAt: receivedAt + joinOpensInMs, endsAt: receivedAt + endsInMs } };
+    }
+    case S.WAR_ENTRY:
+      return { ...state, warEntry: payload };
     case 'local:campus':
       return { ...state, campus: { ...(state.campus ?? {}), pending: true } };
     case S.CAMPUS_BOARDS: {
@@ -291,6 +300,7 @@ export function matchReducer(state, action) {
           language: payload.language ?? null,
           party: payload.party ?? [], // uids who queued together with you (you included), or []
           showdown: payload.showdown?.day ?? null, // a Daily Showdown lobby: the day it counts for
+          war: payload.war?.colleges ?? null, // a College War: team id → college
           phase: 'LOBBY',
           phaseEndsAt: null,
         },
@@ -400,6 +410,7 @@ export function matchReducer(state, action) {
           ranked: payload.ranked,
           language: state.match?.matchId === payload.matchId ? state.match.language : null,
           showdown: state.match?.matchId === payload.matchId ? (state.match.showdown ?? null) : null,
+          war: state.match?.matchId === payload.matchId ? (state.match.war ?? null) : null,
           phase: payload.phase,
           phaseEndsAt: payload.phaseEndsAt ? toLocal(payload.phaseEndsAt, payload.serverNow, receivedAt) : null,
         },

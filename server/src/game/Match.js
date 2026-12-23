@@ -56,8 +56,9 @@ export class Match {
    * @param {boolean} [a.ranked]  ranked matches change rating unless a bot took part
    * @param {boolean} [a.inMatchWindow] XP bonus for playing in an announced window
    * @param {string|null} [a.showdown] 'YYYY-MM-DD': a Daily Showdown match, on that day's leaderboard
+   * @param {{ day, season, colleges: Object<string, string> } | null} [a.war] a College War: which college each team plays for
    */
-  constructor({ id, mode = MODES.SOLO, arena, difficulty, ranked = false, inMatchWindow = false, showdown = null, players, plan }) {
+  constructor({ id, mode = MODES.SOLO, arena, difficulty, ranked = false, inMatchWindow = false, showdown = null, war = null, players, plan }) {
     if (!id) throw new TypeError('A match needs an id');
     if (!Array.isArray(players) || players.length < 2) throw new TypeError('A match needs at least two players');
     if (!plan?.rounds?.length) throw new TypeError('A match needs a round plan');
@@ -74,6 +75,7 @@ export class Match {
     this.ranked = ranked;
     this.inMatchWindow = inMatchWindow;
     this.showdown = showdown;
+    this.war = war;
     this.plan = plan;
     this.players = new Map(players.map((p) => [p.uid, createMatchPlayer(p)]));
 
@@ -304,6 +306,7 @@ export class Match {
       ranked: this.ranked,
       inMatchWindow: this.inMatchWindow,
       showdown: this.showdown,
+      war: this.war,
       phase: this.phase,
       roundIndex: this.roundIndex,
       phaseEndsAt: this.phaseEndsAt,
@@ -330,6 +333,7 @@ export class Match {
       ranked: s.ranked,
       inMatchWindow: s.inMatchWindow,
       showdown: s.showdown ?? null,
+      war: s.war ?? null,
       players: s.players,
       plan: s.plan,
     });
@@ -771,6 +775,7 @@ export class Match {
       difficulty: this.difficulty,
       ranked: this.ranked,
       ...(this.showdown ? { showdown: this.showdown } : {}),
+      ...(this.war ? { war: structuredClone(this.war) } : {}),
       rated,
       void: isVoid,
       startedAt: this.startedAt,

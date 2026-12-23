@@ -3,7 +3,7 @@
 import mongoose from 'mongoose';
 import { seasonOf } from '@firetech/shared/constants';
 import { bindModels } from './models.js';
-import { opponentsFrom, answersFrom, showdownRowsFrom } from '../../services/persistence.js';
+import { opponentsFrom, answersFrom, showdownRowsFrom, warRowsFrom } from '../../services/persistence.js';
 import { summarizeCheatFlags } from '../../game/cheatSignals.js';
 import { DuplicateKeyError, PROFILE_FIELDS, pairKey, friendView, BOARD_FIELD, reportKey, summarizeReports } from '../memory.js';
 
@@ -402,6 +402,12 @@ export class MongoPersistence {
   async showdownResults(day) {
     const docs = await this.Match.find({ showdown: day, void: { $ne: true } }, 'endedAt players').lean();
     return showdownRowsFrom(docs);
+  }
+
+  /** A season's College Wars, from the partial { 'war.season': 1 } index. */
+  async warResults(season) {
+    const docs = await this.Match.find({ 'war.season': season, void: { $ne: true } }, 'war players.team players.placement').lean();
+    return warRowsFrom(docs);
   }
 
   /** Idempotent: saving the same match twice changes nothing the second time. */

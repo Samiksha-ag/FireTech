@@ -10,6 +10,7 @@
 //   recentOpponents(uid, matches): Promise<{ uid, lastPlayedAt, arena }[]>  // humans from uid's last finished matches, newest first
 //   answersOf(uid, { before, limit }): Promise<{ matchId, arena, mode, endedAt, answers }[]>  // uid's own answers per finished match, newest first, ended before `before`
 //   showdownResults(day): Promise<{ uid, score, correct, avgLatencyMs, endedAt }[]>  // every human's Daily Showdown result that day
+//   warResults(season): Promise<{ matchId, day, college, won }[]>  // one row per team in every College War of the season
 // }
 
 export class MemoryPersistence {
@@ -41,6 +42,10 @@ export class MemoryPersistence {
     return showdownRowsFrom(this.summaries.filter((s) => s.showdown === day && !s.void));
   }
 
+  async warResults(season) {
+    return warRowsFrom(this.summaries.filter((s) => s.war?.season === season && !s.void));
+  }
+
   async recentOpponents(uid, matches) {
     const mine = this.summaries.filter((s) => !s.void && s.players.some((p) => p.uid === uid));
     return opponentsFrom(mine.sort((a, b) => b.endedAt - a.endedAt).slice(0, matches), uid);
@@ -52,6 +57,14 @@ export function showdownRowsFrom(matches) {
   return matches.flatMap((m) =>
     m.players.filter((p) => !p.isBot).map((p) => ({ uid: p.uid, score: p.score, correct: p.correct, avgLatencyMs: p.avgLatencyMs ?? null, endedAt: Number(m.endedAt) })),
   );
+}
+
+/** College War rows: one per team, won by the team of the first-placed player. */
+export function warRowsFrom(matches) {
+  return matches.flatMap((m) => {
+    const winner = m.players.find((p) => p.placement === 1)?.team ?? null;
+    return Object.entries(m.war.colleges).map(([team, college]) => ({ matchId: m.matchId ?? m._id, day: m.war.day, college, won: team === winner }));
+  });
 }
 
 /** One player's answers in each match, round by round (see answersOf). */

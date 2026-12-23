@@ -213,6 +213,12 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       leaveShowdown() {
         emit(C.SHOWDOWN_LEAVE, {});
       },
+      joinWar() {
+        emit(C.WAR_JOIN, {});
+      },
+      leaveWar() {
+        emit(C.WAR_LEAVE, {});
+      },
       getLeaderboard(board) {
         emit(C.LEADERBOARD_GET, { board });
       },

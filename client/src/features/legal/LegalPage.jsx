@@ -43,7 +43,7 @@ function Privacy() {
           <li>
             <b>Your college (only if you verify one for Campus Wars):</b> your college's email domain (for example iitb.ac.in), your graduation year, when you verified, and a
             one-way fingerprint (a hash) of your college email, so the same email can't verify a second account. The email itself is used once, to send you the code, and is
-            not stored. Your college is shown on your public profile and counts toward your college's place on the campus boards.
+            not stored. Your college is shown on your public profile and counts toward your college's place on the campus boards. If you join a College War, the result is kept with the match, and the war standings show only colleges, never players.
           </li>
           <li>
             <b>Matches:</b> who played, placements, scores, which option each player chose each round and how long each answer took, so results and

@@ -251,6 +251,30 @@ describe('match persistence', () => {
     assert.deepEqual(store.view(user(51).uid).showdown, streak, 'after a restart too');
   });
 
+  test('College Wars: a season\'s results read back, one row per team, without void matches', async () => {
+    const war = (matchId, season, winner, extra = {}) =>
+      summary(matchId, {
+        mode: 'war',
+        ranked: false,
+        rated: false,
+        war: { day: '2026-12-27', season, colleges: { 'team-1': 'alpha.ac.in', 'team-2': 'beta.edu.in' } },
+        players: [
+          { uid: 'bot-1', isBot: true, team: winner, placement: 1, xp: 0, coins: 0 },
+          { uid: 'bot-2', isBot: true, team: winner === 'team-1' ? 'team-2' : 'team-1', placement: 2, xp: 0, coins: 0 },
+        ],
+        ...extra,
+      });
+    await db.persistence.saveMatchSummary(war('w-1', '2026-Q4', 'team-2'));
+    await db.persistence.saveMatchSummary(war('w-2', '2026-Q3', 'team-1'));
+    await db.persistence.saveMatchSummary(war('w-3', '2026-Q4', 'team-1', { void: true }));
+    assert.deepEqual(await db.persistence.warResults('2026-Q4'), [
+      { matchId: 'w-1', day: '2026-12-27', college: 'alpha.ac.in', won: false },
+      { matchId: 'w-1', day: '2026-12-27', college: 'beta.edu.in', won: true },
+    ]);
+    const indexes = await db.persistence.Match.collection.indexes();
+    assert.ok(indexes.some((i) => i.key['war.season'] === 1), 'read from an index');
+  });
+
   test('Campus Wars: one college email per account, a season record per match, and college names', async () => {
     const [a, b] = [user(53), user(54)];
     await db.users.create(a);

@@ -34,11 +34,11 @@ export const DAMAGE_CAP = 40;
 // match answered their question right in the same round (Duo and Squad).
 export const COVER_FACTOR = 0.5;
 
-// Revive round (Squad): a player knocked out by the zone whose team is still
+// Revive round (Squad, College Wars): a player knocked out by the zone whose team is still
 // standing keeps getting the questions. STREAK right in a row brings them back
 // with HP, once per match. Revive answers score no points and take no damage.
 // Players who left or dropped out can't revive.
-export const REVIVE = Object.freeze({ MODES: Object.freeze(['squad']), STREAK: 2, HP: 30 });
+export const REVIVE = Object.freeze({ MODES: Object.freeze(['squad', 'war']), STREAK: 2, HP: 30 });
 
 // Points: (100 + 120 * remaining / window) * (1 + 0.1 * min(streak, 5))
 export const POINTS_BASE = 100;

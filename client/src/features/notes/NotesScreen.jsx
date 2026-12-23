@@ -83,7 +83,7 @@ export default function NotesScreen({ saved, onLoad, onBack, onRetry = null }) {
                 key={m.matchId}
                 notes={notes}
                 summary={false}
-                title={`${arenaName(m.arena)} · ${m.mode === 'solo' ? 'Solo' : m.mode === 'duo' ? 'Duo' : 'Squad'} · ${when(m.endedAt)}`}
+                title={`${arenaName(m.arena)} · ${{ solo: 'Solo', duo: 'Duo', squad: 'Squad', war: 'College War' }[m.mode] ?? m.mode} · ${when(m.endedAt)}`}
               />
             );
           })}

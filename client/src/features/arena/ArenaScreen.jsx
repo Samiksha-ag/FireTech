@@ -12,6 +12,7 @@ import OptionCard from '../../components/OptionCard.jsx';
 import PlayerTile from '../../components/PlayerTile.jsx';
 import CodeBlock from '../../components/CodeBlock.jsx';
 import { useNow } from '../../lib/useNow.js';
+import { warVersus } from '../campus/warText.js';
 
 // Staged reveal: correct option → your outcome → HP drains → eliminations.
 const STAGE = { outcome: 0.3, hp: 0.6, eliminations: 0.9 };
@@ -37,6 +38,7 @@ export default function ArenaScreen({ state, actions }) {
         <span className="truncate text-[11px] font-bold uppercase tracking-widest text-muted">
           {ARENAS.find((a) => a.id === match.arena)?.name.replace(' Arena', '')} · {tierLabel(match.difficulty)}
           {match.language && <span className="normal-case"> · {languageName(match.language)}</span>}
+          {match.war && team && <span className="normal-case text-accent"> · ⚔ {warVersus(match.war, team)}</span>}
         </span>
         <SoundToggle className="ml-auto" />
         <button

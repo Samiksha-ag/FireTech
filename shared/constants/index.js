@@ -8,3 +8,4 @@ export * from './social.js';
 export * from './tracks.js';
 export * from './showdown.js';
 export * from './campus.js';
+export * from './war.js';

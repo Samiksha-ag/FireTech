@@ -74,6 +74,7 @@ const matchSchema = new Schema(
     difficulty: String,
     ranked: Boolean,
     showdown: String, // 'YYYY-MM-DD' for a Daily Showdown match; absent otherwise
+    war: { type: Schema.Types.Mixed, default: undefined }, // College War: { day, season, colleges: { 'team-1': domain, 'team-2': domain } }
     rated: Boolean,
     void: Boolean,
     startedAt: Number,
@@ -85,6 +86,7 @@ const matchSchema = new Schema(
 );
 matchSchema.index({ 'players.uid': 1, endedAt: -1 }); // match history per player
 matchSchema.index({ showdown: 1 }, { sparse: true }); // a day's Showdown results (only Showdown matches have the field)
+matchSchema.index({ 'war.season': 1 }, { partialFilterExpression: { 'war.season': { $type: 'string' } } }); // a season's College Wars
 
 // One document per pair of players, keyed by both uids in sorted order, so a
 // pair can never hold two links and "request" is a single atomic insert.
