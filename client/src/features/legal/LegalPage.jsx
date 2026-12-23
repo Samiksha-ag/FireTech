@@ -38,7 +38,7 @@ function Privacy() {
             stored or logged.
           </li>
           <li>
-            <b>Your progress:</b> XP, level, coins, rating, matches played, wins, your chosen character, your placement test results (the level reached in each arena, and when), which missed questions you have since got right in practice, the chapters you passed in practice, and the learning track you follow.
+            <b>Your progress:</b> XP, level, coins, rating, matches played, wins, your chosen character, your placement test results (the level reached in each arena, and when), which missed questions you have since got right in practice, the chapters you passed in practice, the learning track you follow, and your Daily Showdown streak (the last day you played, your current and best streak).
           </li>
           <li>
             <b>Matches:</b> who played, placements, scores, which option each player chose each round and how long each answer took, so results and

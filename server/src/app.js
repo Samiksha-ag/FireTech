@@ -19,6 +19,7 @@ import { MemoryFriendRepo, MemoryReportRepo, MemoryDailyStatsRepo } from './repo
 import { SiteStats, STATS_FLUSH_MS } from './services/siteStats.js';
 import { ReportService } from './services/reportService.js';
 import { BlockService } from './services/blockService.js';
+import { ShowdownService } from './services/showdownService.js';
 
 /** Oversized payloads are dropped at the transport, before any handler runs. */
 const MAX_PAYLOAD_BYTES = 4096;
@@ -44,6 +45,7 @@ export function createApp({
   corsOrigins = [],
   matchmakingConfig,
   writeRetryDelaysMs, // tests shorten the waits between failed database writes
+  showdownStartUtcMinutes = null, // moves the Daily Showdown (SHOWDOWN_TIME_UTC); null: the default time
 }) {
   const siteStats = new SiteStats({ repo: statsRepo, clock, log });
   /** Open tabs per connected player: a player with three tabs is one person online. */
@@ -114,6 +116,7 @@ export function createApp({
     onMatchFinished: (summary) => {
       if (!summary.void) siteStats.match();
       cups.matchFinished(summary);
+      showdown.matchFinished(summary);
     },
     cheatFlags: cheatFlagRepo,
   });
@@ -132,11 +135,24 @@ export function createApp({
     busy: (uid) => (placement.inPlacement(uid) ? ERR.IN_PLACEMENT : cups.inCup(uid) ? ERR.IN_CUP : null),
     log,
   });
+  const showdown = new ShowdownService({
+    matches: service,
+    profiles,
+    persistence,
+    questionBank,
+    out,
+    clock,
+    rng,
+    online: (uid) => tabs.has(uid),
+    busy: (uid) => cups.inCup(uid) || placement.inPlacement(uid) || practice.inPractice(uid),
+    startUtcMinutes: showdownStartUtcMinutes ?? undefined,
+    log,
+  });
   const boards = new LeaderboardService({ profiles, out, clock });
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock });
   const blocks = new BlockService({ profiles, friends, parties, out });
   const isSuspended = (uid) => profiles.isSuspended(uid, clock.now());
-  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, boards, reports, blocks, isSuspended, presence, out, clock, log });
+  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, boards, reports, blocks, isSuspended, presence, out, clock, log });
 
   /**
    * Applies moderator actions written by scripts/moderate.js to players online
@@ -168,6 +184,7 @@ export function createApp({
     cups.leave(uid); // no-op (NOT_IN_CUP) when they have none
     placement.quit(uid); // no-op (NOT_IN_PLACEMENT) when there is no test
     practice.quit(uid);
+    showdown.forget(uid);
     const formerFriends = await friendRepo.removeUser(uid);
     await reportRepo.removeUser(uid);
     await cheatFlagRepo?.removeUser(uid);
@@ -191,6 +208,7 @@ export function createApp({
       setInterval(guarded('cup tick', () => cups.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
       setInterval(guarded('placement tick', () => placement.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
       setInterval(guarded('practice tick', () => practice.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
+      setInterval(guarded('showdown tick', () => showdown.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
     ];
     timers.push(setInterval(guarded('online broadcast', broadcastOnline), ONLINE_BROADCAST_MS));
     timers.push(setInterval(() => siteStats.flush().catch((err) => log.error('stats flush failed', { err })), STATS_FLUSH_MS));
@@ -212,5 +230,5 @@ export function createApp({
     await siteStats.flush().catch((err) => log.error('stats flush failed', { err }));
   }
 
-  return { httpServer, io, service, friends, parties, cups, placement, practice, reports, blocks, siteStats, broadcastOnline, onlineNow, applyModeration, startLoops, listen, close };
+  return { httpServer, io, service, friends, parties, cups, placement, practice, showdown, reports, blocks, siteStats, broadcastOnline, onlineNow, applyModeration, startLoops, listen, close };
 }

@@ -229,6 +229,27 @@ describe('match persistence', () => {
     ]);
     assert.deepEqual((await db.persistence.answersOf('100000014', { before: 200, limit: 5 })).map((m) => m.matchId), ['n-1']);
   });
+
+  test('Daily Showdown: the streak is saved with the match, and a day\'s results read back', async () => {
+    await db.users.create(user(51));
+    await db.users.create(user(52));
+    const streak = { day: '2026-03-01', count: 3, best: 5, shield: false };
+    const showdown = (matchId, day, players) => summary(matchId, { ranked: false, rated: false, showdown: day, players });
+    const human = (n, score, extra = {}) => ({ uid: user(n).uid, isBot: false, placement: 1, xp: 100, coins: 10, score, correct: 4, avgLatencyMs: 2500, ...extra });
+    await db.persistence.saveMatchSummary(showdown('sd-1', '2026-03-01', [human(51, 700, { showdownStreak: streak }), { uid: 'bot-1', isBot: true, placement: 2, xp: 0, coins: 0, score: 900 }]));
+    await db.persistence.saveMatchSummary(showdown('sd-2', '2026-03-01', [human(52, 300)]));
+    await db.persistence.saveMatchSummary(showdown('sd-3', '2026-02-28', [human(52, 999)]));
+    await db.persistence.saveMatchSummary({ ...showdown('sd-4', '2026-03-01', [human(52, 5000)]), void: true });
+
+    assert.deepEqual((await db.users.findProfile(user(51).uid)).showdown, streak);
+    assert.equal((await db.users.findProfile(user(52).uid)).showdown, null, 'no streak in the summary: none stored');
+    const rows = await db.persistence.showdownResults('2026-03-01');
+    assert.deepEqual(rows.map((r) => [r.uid, r.score]).sort(), [[user(51).uid, 700], [user(52).uid, 300]], 'humans only, that day only, no void match');
+    assert.deepEqual(Object.keys(rows[0]).sort(), ['avgLatencyMs', 'correct', 'endedAt', 'score', 'uid']);
+    const store = new ProfileStore({ repo: db.users });
+    await store.load({ uid: user(51).uid, username: 'player_51' });
+    assert.deepEqual(store.view(user(51).uid).showdown, streak, 'after a restart too');
+  });
 });
 
 describe('friends', () => {

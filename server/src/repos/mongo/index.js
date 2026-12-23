@@ -2,13 +2,13 @@
 // services/persistence.js, backed by Mongoose.
 import mongoose from 'mongoose';
 import { bindModels } from './models.js';
-import { opponentsFrom, answersFrom } from '../../services/persistence.js';
+import { opponentsFrom, answersFrom, showdownRowsFrom } from '../../services/persistence.js';
 import { summarizeCheatFlags } from '../../game/cheatSignals.js';
 import { DuplicateKeyError, PROFILE_FIELDS, pairKey, friendView, BOARD_FIELD, reportKey, summarizeReports } from '../memory.js';
 
 const PROFILE_PROJECTION = ['uid', 'username', ...PROFILE_FIELDS].join(' ');
 /** Mongoose drops empty objects on save (minimize), so a user who never took a placement test has no field. */
-const withDefaults = (doc) => ({ ...doc, placements: doc.placements ?? {}, fixed: doc.fixed ?? [], chapters: doc.chapters ?? [], track: doc.track ?? null });
+const withDefaults = (doc) => ({ ...doc, placements: doc.placements ?? {}, fixed: doc.fixed ?? [], chapters: doc.chapters ?? [], track: doc.track ?? null, showdown: doc.showdown ?? null });
 
 /** Opens a dedicated connection and makes sure the indexes exist. */
 export async function connectMongo(uri, { log } = {}) {
@@ -375,6 +375,12 @@ export class MongoPersistence {
     return opponentsFrom(docs, uid);
   }
 
+  /** Every human's result in the Daily Showdown of `day`, from the sparse { showdown: 1 } index. */
+  async showdownResults(day) {
+    const docs = await this.Match.find({ showdown: day, void: { $ne: true } }, 'endedAt players').lean();
+    return showdownRowsFrom(docs);
+  }
+
   /** Idempotent: saving the same match twice changes nothing the second time. */
   async saveMatchSummary(summary) {
     const { matchId, ...rest } = summary;
@@ -399,6 +405,7 @@ export class MongoPersistence {
                     wins: add('wins', p.placement === 1 ? 1 : 0),
                     rankedMatches: add('rankedMatches', summary.rated ? 1 : 0),
                     ...(summary.rated ? { rating: { $literal: p.ratingAfter } } : {}),
+                    ...(p.showdownStreak ? { showdown: { $literal: p.showdownStreak } } : {}),
                   },
                 },
               ],

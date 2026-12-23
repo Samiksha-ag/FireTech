@@ -58,6 +58,10 @@ export function initialState(me) {
     // step, its reveal, and `done`. `request` is what was asked, for "Again".
     practice: null,
     online: null, // online — { online, inMatch, searching }: real players right now, bots never counted
+    // Daily Showdown: showdown:status with startsAt / joinOpensAt / endsAt in local time, and
+    // showdown:entry — { day, joined, playing, missed, result } — for you.
+    showdown: null,
+    showdownEntry: null,
   };
 }
 
@@ -119,6 +123,12 @@ export function matchReducer(state, action) {
       return { ...state, arenas: payload.arenas };
     case S.ONLINE:
       return { ...state, online: payload };
+    case S.SHOWDOWN_STATUS: {
+      const { startsInMs, joinOpensInMs, endsInMs, ...rest } = payload;
+      return { ...state, showdown: { ...rest, startsAt: receivedAt + startsInMs, joinOpensAt: receivedAt + joinOpensInMs, endsAt: receivedAt + endsInMs } };
+    }
+    case S.SHOWDOWN_ENTRY:
+      return { ...state, showdownEntry: payload };
 
     // ------------------------------------------------------------ friends
     case S.FRIENDS_UPDATE: {
@@ -254,6 +264,7 @@ export function matchReducer(state, action) {
           ranked: payload.ranked,
           language: payload.language ?? null,
           party: payload.party ?? [], // uids who queued together with you (you included), or []
+          showdown: payload.showdown?.day ?? null, // a Daily Showdown lobby: the day it counts for
           phase: 'LOBBY',
           phaseEndsAt: null,
         },

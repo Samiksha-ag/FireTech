@@ -94,3 +94,21 @@ export function buildRoundPlan({ pool, playerIds, format, recentlySeen = {}, lan
 
   return { rounds, questions };
 }
+
+/**
+ * The same questions, round by round, for another group of players (Daily
+ * Showdown: every lobby plays one plan). Option order is shuffled afresh per player.
+ * @param {{ rounds: object[], questions: Object<string, object> }} plan from buildRoundPlan()
+ * @param {string[]} playerIds
+ * @param {() => number} rng
+ */
+export function planForPlayers(plan, playerIds, rng) {
+  const rounds = plan.rounds.map((r) => {
+    const { questionId } = Object.values(r.assignments)[0];
+    const optionIds = plan.questions[questionId].options.map((o) => o.id);
+    const assignments = {};
+    for (const uid of playerIds) assignments[uid] = { questionId, optionOrder: shuffle(optionIds, rng) };
+    return { roundNumber: r.roundNumber, difficulty: r.difficulty, windowMs: r.windowMs, assignments };
+  });
+  return { rounds, questions: structuredClone(plan.questions) };
+}

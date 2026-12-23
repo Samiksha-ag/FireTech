@@ -26,6 +26,8 @@ const practiceAnswer = ({ uid, data, practice }) => practice.answer(uid, data);
 const practiceNext = ({ uid, practice }) => practice.next(uid);
 const practiceQuit = ({ uid, practice }) => practice.quit(uid);
 const trackChoose = ({ uid, data, practice }) => practice.chooseTrack(uid, data.track);
+const showdownJoin = ({ uid, showdown }) => showdown.join(uid);
+const showdownLeave = ({ uid, showdown }) => showdown.leave(uid);
 
 /** Room events are registered when their phase lands; until then they are simply ignored. */
 export const HANDLERS = Object.freeze({
@@ -51,6 +53,8 @@ export const HANDLERS = Object.freeze({
   [C.PRACTICE_NEXT]: practiceNext,
   [C.PRACTICE_QUIT]: practiceQuit,
   [C.TRACK_CHOOSE]: trackChoose,
+  [C.SHOWDOWN_JOIN]: showdownJoin,
+  [C.SHOWDOWN_LEAVE]: showdownLeave,
   [C.PARTY_INVITE]: partyInvite,
   [C.PARTY_RESPOND]: partyRespond,
   [C.PARTY_LEAVE]: partyLeave,

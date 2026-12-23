@@ -6,3 +6,4 @@ export * from './account.js';
 export * from './learning.js';
 export * from './social.js';
 export * from './tracks.js';
+export * from './showdown.js';

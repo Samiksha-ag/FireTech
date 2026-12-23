@@ -161,6 +161,10 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           profile={state.profile}
           arenas={state.arenas}
           online={state.online}
+          showdown={state.showdown}
+          showdownEntry={state.showdownEntry}
+          onJoinShowdown={actions.joinShowdown}
+          onLeaveShowdown={actions.leaveShowdown}
           screen={screen}
           queue={state.queue}
           lastQueue={state.lastQueue}
@@ -195,9 +199,10 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           reported={state.reported}
           matchId={state.match?.matchId}
           onHome={actions.goHome}
-          playAgainLabel={state.cup && state.cup.status !== 'complete' ? 'Back to cup' : null}
+          playAgainLabel={state.cup && state.cup.status !== 'complete' ? 'Back to cup' : state.match?.showdown ? 'See the Showdown board' : null}
           onPlayAgain={() => {
             actions.goHome();
+            if (state.match?.showdown) return; // the board is on the home screen
             if (state.cup && state.cup.status !== 'complete') return setPage('cup'); // the next duel opens by itself
             // In a party only the leader starts the search; the others follow automatically.
             const follower = state.party && state.party.leader !== state.me.uid;

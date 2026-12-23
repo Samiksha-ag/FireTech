@@ -75,6 +75,7 @@ const app = createApp({
   cookie: config.cookie,
   trustProxy: config.trustProxy,
   corsOrigins: config.corsOrigins,
+  showdownStartUtcMinutes: config.showdownStartUtcMinutes,
 });
 
 const rehydrated = await app.service.rehydrate();

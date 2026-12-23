@@ -38,6 +38,8 @@ export const CLIENT_EVENTS = Object.freeze({
   PRACTICE_NEXT: 'practice:next',
   PRACTICE_QUIT: 'practice:quit',
   TRACK_CHOOSE: 'track:choose', // { track: id | null }: follow a learning track (saved to the account), or none
+  SHOWDOWN_JOIN: 'showdown:join', // join today's Daily Showdown (while joining is open)
+  SHOWDOWN_LEAVE: 'showdown:leave', // changed your mind, before it starts
 });
 
 /** Events the server sends to clients. */
@@ -77,6 +79,8 @@ export const SERVER_EVENTS = Object.freeze({
   PRACTICE_STEP: 'practice:step', // { kind, arena, title, step, steps, question, right }
   PRACTICE_REVEAL: 'practice:reveal', // { step, picked, correct, correctOptionId, explanation, topic, right, done }
   PRACTICE_DONE: 'practice:done', // { kind, arena, title, chapter, right, total, missed: [topic], passed }: passed = this chapter now counts as done
+  SHOWDOWN_STATUS: 'showdown:status', // the same for everyone: { day, phase, startsInMs, joinOpensInMs, endsInMs, players, board: { day, entries } }; on connect and when it changes
+  SHOWDOWN_ENTRY: 'showdown:entry', // yours: { day, joined, missed, result: { position, of, score, correct } | null }
   ONLINE: 'online', // { online, inMatch, searching }: real players only, never bots; on connect and when it changes
   ERROR: 'error',
 });
@@ -134,6 +138,9 @@ export const ERROR_CODES = Object.freeze({
   CHAPTER_LOCKED: 'CHAPTER_LOCKED',
   NO_MISTAKES: 'NO_MISTAKES',
   NOTHING_TO_PRACTISE: 'NOTHING_TO_PRACTISE',
+  SHOWDOWN_NOT_OPEN: 'SHOWDOWN_NOT_OPEN',
+  SHOWDOWN_STARTED: 'SHOWDOWN_STARTED',
+  NOT_IN_SHOWDOWN: 'NOT_IN_SHOWDOWN',
   CUP_HOST_ONLY: 'CUP_HOST_ONLY',
   CUP_FULL: 'CUP_FULL',
   CUP_STARTED: 'CUP_STARTED',
@@ -208,6 +215,9 @@ export const ERROR_MESSAGES = Object.freeze({
   CHAPTER_LOCKED: 'That chapter is not open at your level yet.',
   NO_MISTAKES: 'No mistakes to retry right now. Questions you miss in matches wait here until you get them right.',
   NOTHING_TO_PRACTISE: 'There are no questions for that chapter in your language yet.',
+  SHOWDOWN_NOT_OPEN: 'Joining opens 10 minutes before the Daily Showdown.',
+  SHOWDOWN_STARTED: "Today's Showdown has already started. See you tomorrow!",
+  NOT_IN_SHOWDOWN: "You haven't joined today's Showdown.",
   CUP_HOST_ONLY: 'Only the cup host can do that.',
   CUP_FULL: 'The cup is full (8 players).',
   CUP_STARTED: 'That cup has already started.',

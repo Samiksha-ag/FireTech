@@ -10,6 +10,7 @@ import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import { useNow } from '../../lib/useNow.js';
 import { loadLanguages, saveLanguages } from '../../lib/preferences.js';
 import TrackCard from './TrackCard.jsx';
+import ShowdownCard from '../showdown/ShowdownCard.jsx';
 
 // What each arena teaches, so players pick by the skill they want to sharpen.
 const ARENA_INFO = {
@@ -73,7 +74,7 @@ function OnlineNow(counts) {
   );
 }
 
-export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null, onPractise = null, online = null, onOpenTracks = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null, onPractise = null, online = null, onOpenTracks = null, showdown = null, showdownEntry = null, onJoinShowdown = null, onLeaveShowdown = null }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
   const [chosenMode, setMode] = useState(lastQueue?.mode ?? MODES.SOLO);
   // A party is one team: it can't play a mode whose teams are smaller.
@@ -154,6 +155,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
       </div>
 
       {party && <PartyBar party={party} me={me} onLeave={onLeaveParty} />}
+      {showdown && onJoinShowdown && <ShowdownCard status={showdown} entry={showdownEntry} profile={profile} onJoin={onJoinShowdown} onLeave={onLeaveShowdown} />}
       {profile && onOpenTracks && !searching && <TrackCard profile={profile} arenas={arenas} onOpen={onOpenTracks} onPractise={onPractise && !party ? onPractise : null} />}
       {cup && onOpenCup && (
         <button

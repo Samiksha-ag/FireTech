@@ -60,6 +60,8 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.PRACTICE_NEXT]: z.object({}).strict(),
   [C.PRACTICE_QUIT]: z.object({}).strict(),
   [C.TRACK_CHOOSE]: z.object({ track: z.enum(TRACK_IDS).nullable() }).strict(),
+  [C.SHOWDOWN_JOIN]: z.object({}).strict(),
+  [C.SHOWDOWN_LEAVE]: z.object({}).strict(),
   [C.PLAYER_BLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_UNBLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_REPORT]: z.object({ uid: gameUid, reason: z.enum(REPORT_REASONS), matchId: id.optional() }).strict(),

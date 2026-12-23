@@ -69,6 +69,13 @@ export function loadConfig({ env = process.env, argv = process.argv, dotEnvFile 
   } else if (production) {
     warnings.push('SMTP_HOST / SMTP_USER / SMTP_PASS not set: password reset is off');
   }
+  // Daily Showdown time, 'HH:MM' in UTC. Unset: the default in shared/constants/showdown.js.
+  let showdownStartUtcMinutes = null;
+  if (e.SHOWDOWN_TIME_UTC) {
+    const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(e.SHOWDOWN_TIME_UTC.trim());
+    if (m) showdownStartUtcMinutes = Number(m[1]) * 60 + Number(m[2]);
+    else warnings.push('SHOWDOWN_TIME_UTC must look like 15:30 (UTC): using the default time');
+  }
   const corsOrigins = (e.CORS_ORIGINS ?? 'http://localhost:5173').split(',').map((s) => s.trim()).filter(Boolean);
 
   if (problems.length) throw new Error(`Invalid configuration:\n- ${problems.join('\n- ')}`);
@@ -89,6 +96,7 @@ export function loadConfig({ env = process.env, argv = process.argv, dotEnvFile 
     smtp,
     /** Where players open the game: the base of links in emails. */
     appUrl: (e.APP_URL || corsOrigins[0] || 'http://localhost:5173').replace(/\/+$/, ''),
+    showdownStartUtcMinutes,
     contentDir: e.CONTENT_DIR ?? path.join(repoRoot, 'content', 'questions'),
     warnings: Object.freeze(warnings),
   });

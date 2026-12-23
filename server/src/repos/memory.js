@@ -70,6 +70,7 @@ export const NEW_PROFILE = Object.freeze({
   fixed: Object.freeze([]), // question ids missed in a match, then got right in practice (newest last, capped)
   chapters: Object.freeze([]), // chapters passed in practice, as 'arena:level' (learning tracks)
   track: null, // the learning track followed, or null
+  showdown: null, // Daily Showdown streak: { day, count, best, shield }, or null before the first one
 });
 
 export const PROFILE_FIELDS = Object.keys(NEW_PROFILE);

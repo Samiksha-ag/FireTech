@@ -167,6 +167,7 @@ export class ProfileStore {
       placements: structuredClone(p.placements ?? {}),
       chapters: [...(p.chapters ?? [])],
       track: p.track ?? null,
+      showdown: p.showdown ? { ...p.showdown } : null,
     };
   }
 
@@ -232,6 +233,7 @@ export class ProfileStore {
       p.coins += r.coins;
       p.matchesPlayed += 1;
       if (r.placement === 1) p.wins += 1;
+      if (r.showdownStreak) p.showdown = { ...r.showdownStreak };
       if (summary.rated) {
         p.rating = r.ratingAfter;
         p.rankedMatches += 1;

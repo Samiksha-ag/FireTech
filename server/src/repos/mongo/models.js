@@ -27,6 +27,7 @@ const userSchema = new Schema(
     fixed: { type: [String], default: [] }, // practice: missed questions since answered right (capped, ~300)
     chapters: { type: [String], default: [] }, // learning tracks: chapters passed in practice, 'arena:level'
     track: { type: String, default: null }, // learning track followed
+    showdown: { type: Schema.Types.Mixed, default: null }, // Daily Showdown streak: { day, count, best, shield }
   },
   { timestamps: true, versionKey: false },
 );
@@ -65,6 +66,7 @@ const matchSchema = new Schema(
     arena: String,
     difficulty: String,
     ranked: Boolean,
+    showdown: String, // 'YYYY-MM-DD' for a Daily Showdown match; absent otherwise
     rated: Boolean,
     void: Boolean,
     startedAt: Number,
@@ -75,6 +77,7 @@ const matchSchema = new Schema(
   { versionKey: false, minimize: false },
 );
 matchSchema.index({ 'players.uid': 1, endedAt: -1 }); // match history per player
+matchSchema.index({ showdown: 1 }, { sparse: true }); // a day's Showdown results (only Showdown matches have the field)
 
 // One document per pair of players, keyed by both uids in sorted order, so a
 // pair can never hold two links and "request" is a single atomic insert.

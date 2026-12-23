@@ -3,11 +3,11 @@
 // through the `out` port (realtime/emitters.js) and to storage only through
 // `persistence` and `profiles`.
 import { randomUUID } from 'node:crypto';
-import { MODES, RANKED_MODES, teamSizeFor, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked, learningLevel } from '@firetech/shared/constants';
+import { MODES, RANKED_MODES, teamSizeFor, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked, learningLevel, nextStreak } from '@firetech/shared/constants';
 import { SERVER_EVENTS as S, INTERNAL_EVENTS as I, ERROR_CODES as ERR } from '@firetech/shared/events';
 import { Match } from '../game/Match.js';
 import { MatchRegistry } from '../game/MatchRegistry.js';
-import { buildRoundPlan } from '../game/RoundPlanner.js';
+import { buildRoundPlan, planForPlayers } from '../game/RoundPlanner.js';
 import { cheatSignals } from '../game/cheatSignals.js';
 import { createBotPlayer } from '../game/bots/BotDirector.js';
 import { MatchmakingQueue } from '../matchmaking/MatchmakingQueue.js';
@@ -319,7 +319,24 @@ export class MatchService {
     return match.id;
   }
 
-  #formMatch({ mode, arena, ranked }, { tickets, bots, tier: tierIndex, language, mixedLanguages = false, cup = null }, now) {
+  /**
+   * One Daily Showdown lobby: these players plus bots up to a full lobby, on
+   * the day's shared plan (same questions in every lobby), casual, with the
+   * match-window XP bonus. Resolves to the match id, or null if someone is
+   * already in another match.
+   */
+  startShowdownMatch({ uids, plan, day, arena, tier, lobbySize }) {
+    const now = this.clock.now();
+    const players = uids.map((u) => this.profiles.get(u));
+    if (!players.length || players.some((p) => !p || this.matchIdFor(p.uid))) return null;
+    for (const p of players) if (this.#queued.has(p.uid)) this.cancelSearch(p.uid);
+    const tickets = players.map((p) => ({ members: [{ uid: p.uid }], size: 1 }));
+    const tierIndex = LEARNING_TIERS.findIndex((t) => t.id === tier);
+    const bots = Math.max(lobbySize - players.length, players.length < 2 ? 1 : 0);
+    return this.#formMatch({ mode: MODES.SOLO, arena, ranked: false }, { tickets, bots, tier: tierIndex, language: null, fixedPlan: plan, showdown: day }, now).id;
+  }
+
+  #formMatch({ mode, arena, ranked }, { tickets, bots, tier: tierIndex, language, mixedLanguages = false, cup = null, fixedPlan = null, showdown = null }, now) {
     const tier = LEARNING_TIERS[tierIndex].id;
     const humans = tickets.flatMap((t) => t.members).map(({ uid }) => this.profiles.get(uid));
     const botUids = Array.from({ length: bots }, (_, i) => `bot-${i + 1}`);
@@ -327,15 +344,18 @@ export class MatchService {
     // A question's own arena decides (Mixed Tech plays questions from all of them).
     const eligible = {};
     for (const h of humans) eligible[h.uid] = (q) => topicUnlocked(q.arena, topicOf(q), learningLevel(h.level, h.placements, q.arena));
-    const plan = buildRoundPlan({
-      // Players who chose different languages share no code: concept and language-free questions only.
-      pool: mixedLanguages ? this.questionBank.pool(arena).filter((q) => q.language == null) : this.questionBank.pool(arena),
-      playerIds: [...humans.map((h) => h.uid), ...botUids],
-      format: matchFormatFor(tier),
-      language,
-      eligible,
-      rng: this.rng,
-    });
+    const playerIds = [...humans.map((h) => h.uid), ...botUids];
+    const plan = fixedPlan
+      ? planForPlayers(fixedPlan, playerIds, this.rng) // Daily Showdown: the questions were chosen once for every lobby
+      : buildRoundPlan({
+          // Players who chose different languages share no code: concept and language-free questions only.
+          pool: mixedLanguages ? this.questionBank.pool(arena).filter((q) => q.language == null) : this.questionBank.pool(arena),
+          playerIds,
+          format: matchFormatFor(tier),
+          language,
+          eligible,
+          rng: this.rng,
+        });
     const botRating = Math.round(humans.reduce((sum, h) => sum + h.rating, 0) / humans.length);
     const teamSize = teamSizeFor(mode);
     const teamOf = teamSize > 1 ? assignTeams(tickets, botUids, teamSize) : null;
@@ -356,7 +376,7 @@ export class MatchService {
       })),
     ];
     // `difficulty` on a match is the format key: here the learning tier id.
-    const match = this.#registry.add(new Match({ id: randomUUID(), mode, arena, difficulty: tier, ranked, players, plan }));
+    const match = this.#registry.add(new Match({ id: randomUUID(), mode, arena, difficulty: tier, ranked, inMatchWindow: Boolean(showdown), showdown, players, plan }));
 
     // Who came in together, so the line-up can mark each party.
     const partyOf = {};
@@ -381,6 +401,7 @@ export class MatchService {
         language,
         party: partyOf[h.uid] ?? [],
         ...(cup ? { cup } : {}), // { id, roundIndex }: a Friends Cup duel
+        ...(showdown ? { showdown: { day: showdown } } : {}), // a Daily Showdown lobby
         players: roster,
         botFlags: roster.map((p) => p.isBot),
       });
@@ -398,6 +419,7 @@ export class MatchService {
         this.#write(matchId, () => this.persistence.saveSnapshot(matchId, e.payload.snapshot));
       } else if (e.type === I.MATCH_FINISHED) {
         const { summary } = e.payload;
+        if (summary.showdown && !summary.void) this.#addStreaks(summary);
         this.profiles.applyMatchSummary(summary);
         for (const p of summary.players) if (!p.isBot) this.#sendProfile(p.uid);
         this.#write(matchId, () => this.persistence.saveMatchSummary(summary));
@@ -409,6 +431,13 @@ export class MatchService {
         this.onMatchFinished(summary);
         this.log.info('match ended', { matchId, void: summary.void, rated: summary.rated });
       }
+    }
+  }
+
+  /** Daily Showdown: each player's streak after today, saved with the match in one write. */
+  #addStreaks(summary) {
+    for (const p of summary.players) {
+      if (!p.isBot) p.showdownStreak = nextStreak(this.profiles.get(p.uid)?.showdown ?? null, summary.showdown);
     }
   }
 
