@@ -11,8 +11,9 @@ player ──https──▶ Caddy :443 ──┬─ /            → /opt/firete
                                └─ /api, /socket.io → Node 127.0.0.1:3000 ──▶ Atlas
 ```
 
-Budget about an hour the first time. Commands marked **laptop** run in Git Bash
-on your computer; everything else runs on the VM over SSH.
+Budget about an hour the first time. Commands marked **laptop** run in
+**PowerShell** on your computer (Windows 11 has `ssh` built in); everything else
+runs on the VM over SSH.
 
 ## 1. Accounts you need
 
@@ -27,10 +28,12 @@ on your computer; everything else runs on the VM over SSH.
 
 1. **laptop:** make an SSH key just for this VM. The private key stays on your
    laptop and must never go into the repo.
-   ```bash
-   ssh-keygen -t ed25519 -f ~/.ssh/firetech_oracle -C firetech-vm
-   cat ~/.ssh/firetech_oracle.pub      # this public part is what Oracle gets
+   ```powershell
+   ssh-keygen -t ed25519 -f $HOME\.ssh\firetech_oracle -C firetech-vm
+   Get-Content $HOME\.ssh\firetech_oracle.pub      # this public part is what Oracle gets
    ```
+   It asks for a passphrase: choose one and remember it (it protects the key if
+   the laptop is lost).
 2. Oracle console → **Compute → Instances → Create instance**:
    - Image: **Canonical Ubuntu 24.04**.
    - Shape: **Ampere → VM.Standard.A1.Flex**, 2 OCPU and 12 GB RAM (free up to
@@ -48,8 +51,12 @@ Oracle blocks traffic in two places, and both need opening.
 1. Console → the instance → **Subnet → Security List → Add Ingress Rules**:
    Source `0.0.0.0/0`, TCP, destination ports `80,443`.
 2. On the VM, Oracle's Ubuntu image has its own firewall rules:
+   ```powershell
+   ssh -i $HOME\.ssh\firetech_oracle ubuntu@PUBLIC_IP   # laptop, PowerShell
+   ```
+   The first time it asks "Are you sure you want to continue connecting?": type
+   `yes`. The prompt changes to `ubuntu@...`, so you are now on the VM:
    ```bash
-   ssh -i ~/.ssh/firetech_oracle ubuntu@PUBLIC_IP        # laptop
    sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT
    sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
    sudo netfilter-persistent save
@@ -125,7 +132,7 @@ sudo cp /opt/firetech/deploy/firetech.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now firetech
 sudo systemctl status firetech --no-pager     # active (running)
-curl -s http://127.0.0.1:3000/api/v1/health   # {"ok":true,"liveMatches":0}
+curl -s http://127.0.0.1:3000/api/v1/health   # {"ok":true,"liveMatches":0,"online":0}
 journalctl -u firetech -f                     # live logs (Ctrl+C to stop)
 ```
 
