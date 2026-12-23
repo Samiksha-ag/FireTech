@@ -22,6 +22,21 @@ describe('content bank', async () => {
     for (const { file, q } of bank) validateQuestion(q, `${file} ${q.id}`);
   });
 
+  // Option ids reach the client with the options (only their order is shuffled
+  // per player), so the right answer's id must not be predictable in any file.
+  test('no option id is the right answer for more than 40% of a file', () => {
+    const byFile = new Map();
+    for (const { file, q } of bank) {
+      const counts = byFile.get(file) ?? new Map();
+      counts.set(q.correctOptionId, (counts.get(q.correctOptionId) ?? 0) + 1);
+      byFile.set(file, counts);
+    }
+    for (const [file, counts] of byFile) {
+      const total = [...counts.values()].reduce((a, b) => a + b, 0);
+      for (const [id, n] of counts) assert.ok(n <= 0.4 * total, `${file}: "${id}" is right in ${n} of ${total}`);
+    }
+  });
+
   test('ids are unique across the bank', () => {
     const seen = new Map();
     for (const { file, q } of bank) {

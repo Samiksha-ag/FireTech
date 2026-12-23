@@ -2,8 +2,8 @@
   {
     "id": "cs-e-001", "arena": "core-cs", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "networks"],
     "prompt": "Which OSI layer is responsible for routing packets between networks?",
-    "options": [{ "id": "a", "text": "Data link" }, { "id": "b", "text": "Network" }, { "id": "c", "text": "Transport" }, { "id": "d", "text": "Session" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "b", "text": "Data link" }, { "id": "a", "text": "Network" }, { "id": "c", "text": "Transport" }, { "id": "d", "text": "Session" }],
+    "correctOptionId": "a",
     "explanation": "Layer 3, the network layer, handles logical addressing (IP) and routing."
   },
   {
@@ -16,51 +16,51 @@
   {
     "id": "cs-e-003", "arena": "core-cs", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "networks"],
     "prompt": "What does DNS primarily translate?",
-    "options": [{ "id": "a", "text": "MAC addresses to IP addresses" }, { "id": "b", "text": "Domain names to IP addresses" }, { "id": "c", "text": "IP addresses to port numbers" }, { "id": "d", "text": "URLs to file paths" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "a", "text": "MAC addresses to IP addresses" }, { "id": "c", "text": "Domain names to IP addresses" }, { "id": "b", "text": "IP addresses to port numbers" }, { "id": "d", "text": "URLs to file paths" }],
+    "correctOptionId": "c",
     "explanation": "DNS resolves human-readable names like example.com to IP addresses. ARP handles IP-to-MAC."
   },
   {
     "id": "cs-e-004", "arena": "core-cs", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "oop"],
     "prompt": "In OOP, bundling data together with the methods that operate on it, and hiding internal state, is called:",
-    "options": [{ "id": "a", "text": "Inheritance" }, { "id": "b", "text": "Polymorphism" }, { "id": "c", "text": "Encapsulation" }, { "id": "d", "text": "Abstraction" }],
-    "correctOptionId": "c",
+    "options": [{ "id": "a", "text": "Inheritance" }, { "id": "b", "text": "Polymorphism" }, { "id": "d", "text": "Encapsulation" }, { "id": "c", "text": "Abstraction" }],
+    "correctOptionId": "d",
     "explanation": "Encapsulation keeps state and behaviour together and controls access to internals."
   },
   {
     "id": "cs-e-005", "arena": "core-cs", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "networks"],
     "prompt": "What is the default port for HTTPS?",
-    "options": [{ "id": "a", "text": "80" }, { "id": "b", "text": "8080" }, { "id": "c", "text": "443" }, { "id": "d", "text": "22" }],
-    "correctOptionId": "c",
+    "options": [{ "id": "c", "text": "80" }, { "id": "b", "text": "8080" }, { "id": "a", "text": "443" }, { "id": "d", "text": "22" }],
+    "correctOptionId": "a",
     "explanation": "HTTPS defaults to 443. HTTP uses 80 and SSH uses 22."
   },
 
   {
     "id": "cs-m-001", "arena": "core-cs", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "os", "deadlock"],
     "prompt": "Which of these is NOT one of the four necessary conditions for deadlock?",
-    "options": [{ "id": "a", "text": "Mutual exclusion" }, { "id": "b", "text": "Hold and wait" }, { "id": "c", "text": "No preemption" }, { "id": "d", "text": "Starvation" }],
-    "correctOptionId": "d",
+    "options": [{ "id": "a", "text": "Mutual exclusion" }, { "id": "d", "text": "Hold and wait" }, { "id": "c", "text": "No preemption" }, { "id": "b", "text": "Starvation" }],
+    "correctOptionId": "b",
     "explanation": "The four Coffman conditions are mutual exclusion, hold and wait, no preemption and circular wait."
   },
   {
     "id": "cs-m-002", "arena": "core-cs", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "dbms", "normalization"],
     "prompt": "A relation in 2NF that has no transitive dependency of a non-prime attribute on a candidate key is in:",
-    "options": [{ "id": "a", "text": "1NF only" }, { "id": "b", "text": "3NF" }, { "id": "c", "text": "4NF" }, { "id": "d", "text": "5NF" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "a", "text": "1NF only" }, { "id": "c", "text": "3NF" }, { "id": "b", "text": "4NF" }, { "id": "d", "text": "5NF" }],
+    "correctOptionId": "c",
     "explanation": "3NF is exactly 2NF plus no transitive dependencies of non-prime attributes on keys."
   },
   {
     "id": "cs-m-003", "arena": "core-cs", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "networks", "tcp"],
     "prompt": "Which TCP mechanism stops a fast sender from overwhelming a slow receiver?",
-    "options": [{ "id": "a", "text": "Congestion control" }, { "id": "b", "text": "Flow control (receive window)" }, { "id": "c", "text": "Three-way handshake" }, { "id": "d", "text": "Checksum" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "a", "text": "Congestion control" }, { "id": "d", "text": "Flow control (receive window)" }, { "id": "c", "text": "Three-way handshake" }, { "id": "b", "text": "Checksum" }],
+    "correctOptionId": "d",
     "explanation": "Flow control uses the receiver's advertised window. Congestion control protects the network, not the receiver."
   },
   {
     "id": "cs-m-004", "arena": "core-cs", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "os", "paging"],
     "prompt": "Which page replacement algorithm can suffer from Belady's anomaly?",
-    "options": [{ "id": "a", "text": "FIFO" }, { "id": "b", "text": "LRU" }, { "id": "c", "text": "Optimal (OPT)" }],
-    "correctOptionId": "a",
+    "options": [{ "id": "c", "text": "FIFO" }, { "id": "b", "text": "LRU" }, { "id": "a", "text": "Optimal (OPT)" }],
+    "correctOptionId": "c",
     "explanation": "With FIFO, adding frames can increase page faults. LRU and OPT are stack algorithms and cannot."
   },
   {
@@ -76,15 +76,15 @@
     "prompt": "What does this print?",
     "language": "java",
     "codeBlock": "String a = \"fire\";\nString b = \"fi\" + \"re\";\nSystem.out.println(a == b);",
-    "options": [{ "id": "a", "text": "true" }, { "id": "b", "text": "false" }, { "id": "c", "text": "Compile error" }, { "id": "d", "text": "Runtime exception" }],
-    "correctOptionId": "a",
+    "options": [{ "id": "c", "text": "true" }, { "id": "b", "text": "false" }, { "id": "a", "text": "Compile error" }, { "id": "d", "text": "Runtime exception" }],
+    "correctOptionId": "c",
     "explanation": "\"fi\" + \"re\" is a compile-time constant, so it is interned and refers to the same object as \"fire\"."
   },
   {
     "id": "cs-h-002", "arena": "core-cs", "difficulty": "hard", "format": "mcq", "status": "live", "tags": ["sample", "os", "paging"],
     "prompt": "With 3 page frames and FIFO replacement, how many page faults occur for the reference string 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5?",
-    "options": [{ "id": "a", "text": "8" }, { "id": "b", "text": "9" }, { "id": "c", "text": "10" }, { "id": "d", "text": "12" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "a", "text": "8" }, { "id": "d", "text": "9" }, { "id": "c", "text": "10" }, { "id": "b", "text": "12" }],
+    "correctOptionId": "d",
     "explanation": "9 faults. This is the classic Belady string: with 4 frames it causes 10."
   },
   {

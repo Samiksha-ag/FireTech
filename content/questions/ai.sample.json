@@ -9,27 +9,27 @@
   {
     "id": "ai-e-002", "arena": "ai", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "ml-basics"],
     "prompt": "Which kind of machine learning trains on labelled examples (inputs with their correct answers)?",
-    "options": [{ "id": "a", "text": "Supervised learning" }, { "id": "b", "text": "Unsupervised learning" }, { "id": "c", "text": "Reinforcement learning" }, { "id": "d", "text": "Transfer of weights" }],
-    "correctOptionId": "a",
+    "options": [{ "id": "b", "text": "Supervised learning" }, { "id": "a", "text": "Unsupervised learning" }, { "id": "c", "text": "Reinforcement learning" }, { "id": "d", "text": "Transfer of weights" }],
+    "correctOptionId": "b",
     "explanation": "Supervised learning learns from input → answer pairs, such as photos labelled cat or dog. Unsupervised learning finds structure without labels. Reinforcement learning learns from rewards."
   },
   {
     "id": "ai-e-003", "arena": "ai", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "ml-basics"],
     "prompt": "What does overfitting mean?",
     "options": [
-      { "id": "a", "text": "The model memorises the training data and does worse on new data" },
+      { "id": "c", "text": "The model memorises the training data and does worse on new data" },
       { "id": "b", "text": "The model is too small to learn anything" },
-      { "id": "c", "text": "The training data file is too large to load" },
+      { "id": "a", "text": "The training data file is too large to load" },
       { "id": "d", "text": "The model trains faster than expected" }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "c",
     "explanation": "An overfit model scores very well on training data but generalises badly. More data, simpler models, regularisation and early stopping all help."
   },
   {
     "id": "ai-e-004", "arena": "ai", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "llm-basics"],
     "prompt": "What usually happens when you raise an LLM's temperature setting?",
-    "options": [{ "id": "a", "text": "Its answers become more varied and random" }, { "id": "b", "text": "It answers faster" }, { "id": "c", "text": "Its answers are always more accurate" }, { "id": "d", "text": "It can read longer documents" }],
-    "correctOptionId": "a",
+    "options": [{ "id": "d", "text": "Its answers become more varied and random" }, { "id": "b", "text": "It answers faster" }, { "id": "c", "text": "Its answers are always more accurate" }, { "id": "a", "text": "It can read longer documents" }],
+    "correctOptionId": "d",
     "explanation": "Temperature controls how freely the model samples its next token. Low temperature gives focused, repeatable output. High temperature gives more creative, less predictable output."
   },
   {
@@ -43,24 +43,24 @@
     "id": "ai-m-001", "arena": "ai", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "rag"],
     "prompt": "What does RAG (Retrieval-Augmented Generation) do?",
     "options": [
-      { "id": "a", "text": "Finds relevant documents and adds them to the prompt so the model answers from them" },
-      { "id": "b", "text": "Retrains the model from scratch on every question" },
+      { "id": "b", "text": "Finds relevant documents and adds them to the prompt so the model answers from them" },
+      { "id": "a", "text": "Retrains the model from scratch on every question" },
       { "id": "c", "text": "Compresses the model so it runs on a phone" },
       { "id": "d", "text": "Generates random training data" }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "b",
     "explanation": "RAG searches your own data (docs, notes, a codebase) and puts the best matches into the prompt. The model can then answer with up-to-date, specific facts without being retrained."
   },
   {
     "id": "ai-m-002", "arena": "ai", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "embeddings"],
     "prompt": "What is an embedding?",
     "options": [
-      { "id": "a", "text": "A list of numbers representing meaning, so similar texts end up close together" },
+      { "id": "c", "text": "A list of numbers representing meaning, so similar texts end up close together" },
       { "id": "b", "text": "An image placed inside a web page" },
-      { "id": "c", "text": "A hidden password inside a model" },
+      { "id": "a", "text": "A hidden password inside a model" },
       { "id": "d", "text": "A way to zip model files" }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "c",
     "explanation": "Embeddings turn text (or images) into vectors. Semantic search and RAG find related content by looking for vectors that are near each other."
   },
   {
@@ -68,8 +68,8 @@
     "prompt": "This is the sigmoid function at x = 0. What does it print?",
     "language": "python",
     "codeBlock": "import math\nprint(round(1 / (1 + math.exp(0)), 2))",
-    "options": [{ "id": "a", "text": "0" }, { "id": "b", "text": "0.5" }, { "id": "c", "text": "1" }, { "id": "d", "text": "2.72" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "a", "text": "0" }, { "id": "d", "text": "0.5" }, { "id": "c", "text": "1" }, { "id": "b", "text": "2.72" }],
+    "correctOptionId": "d",
     "explanation": "e^0 = 1, so the result is 1 / (1 + 1) = 0.5. Sigmoid squashes any number into the range 0–1, and 0 lands exactly in the middle."
   },
   {
@@ -88,31 +88,31 @@
     "id": "ai-m-005", "arena": "ai", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "ml-basics"],
     "prompt": "Why do we keep a separate test set that the model never trains on?",
     "options": [
-      { "id": "a", "text": "To measure how well the model works on data it has not seen" },
-      { "id": "b", "text": "To make training faster" },
+      { "id": "b", "text": "To measure how well the model works on data it has not seen" },
+      { "id": "a", "text": "To make training faster" },
       { "id": "c", "text": "To store backup copies of the model" },
       { "id": "d", "text": "Because models can only read a fixed amount of data" }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "b",
     "explanation": "Scores on training data are too optimistic, because the model has seen the answers. A held-out test set estimates real-world performance."
   },
   {
     "id": "ai-h-001", "arena": "ai", "difficulty": "hard", "format": "mcq", "status": "live", "tags": ["sample", "metrics"],
     "prompt": "A spam filter flags 10 emails as spam, and 8 of them really are spam. It also misses 4 spam emails. What is its precision?",
-    "options": [{ "id": "a", "text": "0.8" }, { "id": "b", "text": "0.67" }, { "id": "c", "text": "0.4" }, { "id": "d", "text": "0.2" }],
-    "correctOptionId": "a",
+    "options": [{ "id": "c", "text": "0.8" }, { "id": "b", "text": "0.67" }, { "id": "a", "text": "0.4" }, { "id": "d", "text": "0.2" }],
+    "correctOptionId": "c",
     "explanation": "Precision = true positives / everything flagged = 8 / 10 = 0.8. Recall would be 8 / (8 + 4) ≈ 0.67, the share of all real spam it caught."
   },
   {
     "id": "ai-h-002", "arena": "ai", "difficulty": "hard", "format": "mcq", "status": "live", "tags": ["sample", "transformers"],
     "prompt": "In a Transformer, what is self-attention mainly for?",
     "options": [
-      { "id": "a", "text": "Letting each token weigh how relevant every other token is" },
+      { "id": "d", "text": "Letting each token weigh how relevant every other token is" },
       { "id": "b", "text": "Compressing the weights so the model is smaller" },
       { "id": "c", "text": "Making the GPU run at a higher clock speed" },
-      { "id": "d", "text": "Removing the need for any training data" }
+      { "id": "a", "text": "Removing the need for any training data" }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "d",
     "explanation": "Self-attention lets the word \"it\" in a sentence look back at what \"it\" refers to. Each token builds its meaning from the tokens that matter most to it."
   },
   {
@@ -128,24 +128,24 @@
     "id": "ai-h-004", "arena": "ai", "difficulty": "hard", "format": "mcq", "status": "live", "tags": ["sample", "metrics"],
     "prompt": "A disease affects 1% of patients. Why can a model with 99% accuracy still be useless here?",
     "options": [
-      { "id": "a", "text": "It could answer \"healthy\" for everyone and still be 99% accurate" },
-      { "id": "b", "text": "99% accuracy is impossible for medical data" },
+      { "id": "b", "text": "It could answer \"healthy\" for everyone and still be 99% accurate" },
+      { "id": "a", "text": "99% accuracy is impossible for medical data" },
       { "id": "c", "text": "Accuracy only works for images" },
       { "id": "d", "text": "The model must be retrained every day" }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "b",
     "explanation": "With imbalanced classes, accuracy hides failures. Check recall, precision or F1 on the rare class instead."
   },
   {
     "id": "ai-h-005", "arena": "ai", "difficulty": "hard", "format": "mcq", "status": "live", "tags": ["sample", "fine-tuning"],
     "prompt": "What does fine-tuning a pre-trained model mean?",
     "options": [
-      { "id": "a", "text": "Training it further on a smaller dataset for a specific task" },
+      { "id": "c", "text": "Training it further on a smaller dataset for a specific task" },
       { "id": "b", "text": "Writing a longer prompt" },
-      { "id": "c", "text": "Lowering the temperature to 0" },
+      { "id": "a", "text": "Lowering the temperature to 0" },
       { "id": "d", "text": "Training a brand-new model from random weights" }
     ],
-    "correctOptionId": "a",
+    "correctOptionId": "c",
     "explanation": "Fine-tuning starts from a model that already knows a lot and adjusts its weights with task data. Prompting and RAG change the input; fine-tuning changes the model itself."
   }
 ]

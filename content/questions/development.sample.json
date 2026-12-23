@@ -2,15 +2,15 @@
   {
     "id": "dev-e-001", "arena": "development", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "git"],
     "prompt": "Which Git command creates a new branch called feature and switches to it?",
-    "options": [{ "id": "a", "text": "git branch -d feature" }, { "id": "b", "text": "git switch -c feature" }, { "id": "c", "text": "git merge feature" }, { "id": "d", "text": "git push feature" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "b", "text": "git branch -d feature" }, { "id": "a", "text": "git switch -c feature" }, { "id": "c", "text": "git merge feature" }, { "id": "d", "text": "git push feature" }],
+    "correctOptionId": "a",
     "explanation": "git switch -c creates the branch and moves you onto it (the older form is git checkout -b). git branch -d deletes a branch."
   },
   {
     "id": "dev-e-002", "arena": "development", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "http"],
     "prompt": "Which HTTP status code means the requested resource was not found?",
-    "options": [{ "id": "a", "text": "200" }, { "id": "b", "text": "301" }, { "id": "c", "text": "404" }, { "id": "d", "text": "500" }],
-    "correctOptionId": "c",
+    "options": [{ "id": "a", "text": "200" }, { "id": "c", "text": "301" }, { "id": "b", "text": "404" }, { "id": "d", "text": "500" }],
+    "correctOptionId": "b",
     "explanation": "4xx codes are client errors and 404 is Not Found. 200 is OK, 301 is a permanent redirect, and 500 is a server error."
   },
   {
@@ -25,8 +25,8 @@
   {
     "id": "dev-e-004", "arena": "development", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "rest-api"],
     "prompt": "In a REST API, which HTTP method is normally used to create a new resource?",
-    "options": [{ "id": "a", "text": "GET" }, { "id": "b", "text": "POST" }, { "id": "c", "text": "DELETE" }, { "id": "d", "text": "HEAD" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "a", "text": "GET" }, { "id": "d", "text": "POST" }, { "id": "c", "text": "DELETE" }, { "id": "b", "text": "HEAD" }],
+    "correctOptionId": "d",
     "explanation": "POST sends a new resource to a collection, for example POST /users. GET reads, DELETE removes, and HEAD fetches only headers."
   },
   {
@@ -50,15 +50,15 @@
     "prompt": "What does this print?",
     "language": "javascript",
     "codeBlock": "console.log(0.1 + 0.2 === 0.3);",
-    "options": [{ "id": "a", "text": "true" }, { "id": "b", "text": "false" }, { "id": "c", "text": "NaN" }, { "id": "d", "text": "SyntaxError" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "a", "text": "true" }, { "id": "c", "text": "false" }, { "id": "b", "text": "NaN" }, { "id": "d", "text": "SyntaxError" }],
+    "correctOptionId": "c",
     "explanation": "Floating-point numbers can't store 0.1 or 0.2 exactly, so the sum is 0.30000000000000004. To compare decimals, check whether the difference is below a small tolerance."
   },
   {
     "id": "dev-m-003", "arena": "development", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "react"],
     "prompt": "With const [count, setCount] = useState(0), what is the safest way to add 1 based on the previous value?",
-    "options": [{ "id": "a", "text": "count++" }, { "id": "b", "text": "setCount((c) => c + 1)" }, { "id": "c", "text": "this.state.count = count + 1" }, { "id": "d", "text": "useState(count + 1)" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "a", "text": "count++" }, { "id": "d", "text": "setCount((c) => c + 1)" }, { "id": "c", "text": "this.state.count = count + 1" }, { "id": "b", "text": "useState(count + 1)" }],
+    "correctOptionId": "d",
     "explanation": "React state must be changed through the setter. The function form receives the latest value, so several quick updates don't overwrite each other."
   },
   {
@@ -76,8 +76,8 @@
   {
     "id": "dev-m-005", "arena": "development", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "http"],
     "prompt": "A request arrives with no valid login token. Which status code should the API return?",
-    "options": [{ "id": "a", "text": "401 Unauthorized" }, { "id": "b", "text": "403 Forbidden" }, { "id": "c", "text": "404 Not Found" }, { "id": "d", "text": "500 Internal Server Error" }],
-    "correctOptionId": "a",
+    "options": [{ "id": "b", "text": "401 Unauthorized" }, { "id": "a", "text": "403 Forbidden" }, { "id": "c", "text": "404 Not Found" }, { "id": "d", "text": "500 Internal Server Error" }],
+    "correctOptionId": "b",
     "explanation": "401 means the server doesn't know who you are, so you need to authenticate. 403 means it knows who you are, but you aren't allowed."
   },
   {
@@ -94,8 +94,8 @@
     "prompt": "What does this print?",
     "language": "javascript",
     "codeBlock": "const a = [10, 1, 2];\na.sort();\nconsole.log(a.join(','));",
-    "options": [{ "id": "a", "text": "1,2,10" }, { "id": "b", "text": "1,10,2" }, { "id": "c", "text": "10,2,1" }, { "id": "d", "text": "10,1,2" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "a", "text": "1,2,10" }, { "id": "d", "text": "1,10,2" }, { "id": "c", "text": "10,2,1" }, { "id": "b", "text": "10,1,2" }],
+    "correctOptionId": "d",
     "explanation": "With no compare function, sort() compares values as strings, and \"10\" comes before \"2\". Use a.sort((x, y) => x - y) to sort numbers."
   },
   {
@@ -113,8 +113,8 @@
   {
     "id": "dev-h-004", "arena": "development", "difficulty": "hard", "format": "mcq", "status": "live", "tags": ["sample", "cors"],
     "prompt": "A page on app.example.com calls api.example.com with fetch. Which response header lets the browser hand the response to the page?",
-    "options": [{ "id": "a", "text": "Access-Control-Allow-Origin" }, { "id": "b", "text": "Content-Security-Policy" }, { "id": "c", "text": "X-Frame-Options" }, { "id": "d", "text": "Strict-Transport-Security" }],
-    "correctOptionId": "a",
+    "options": [{ "id": "b", "text": "Access-Control-Allow-Origin" }, { "id": "a", "text": "Content-Security-Policy" }, { "id": "c", "text": "X-Frame-Options" }, { "id": "d", "text": "Strict-Transport-Security" }],
+    "correctOptionId": "b",
     "explanation": "CORS is enforced by the browser. Unless the API answers with Access-Control-Allow-Origin naming the page's origin (or *), the page can't read the response."
   },
   {
@@ -122,8 +122,8 @@
     "prompt": "What does this print?",
     "language": "javascript",
     "codeBlock": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
-    "options": [{ "id": "a", "text": "0 1 2" }, { "id": "b", "text": "3 3 3" }, { "id": "c", "text": "0 0 0" }, { "id": "d", "text": "undefined undefined undefined" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "a", "text": "0 1 2" }, { "id": "c", "text": "3 3 3" }, { "id": "b", "text": "0 0 0" }, { "id": "d", "text": "undefined undefined undefined" }],
+    "correctOptionId": "c",
     "explanation": "var is function-scoped, so all three callbacks share one i, and the loop has already finished (i = 3) when they run. With let, each iteration gets its own i and it prints 0 1 2."
   }
 ]

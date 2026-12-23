@@ -2,8 +2,8 @@
   {
     "id": "dsa-e-001", "arena": "dsa", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "searching"],
     "prompt": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
-    "options": [{ "id": "a", "text": "O(n)" }, { "id": "b", "text": "O(log n)" }, { "id": "c", "text": "O(n log n)" }, { "id": "d", "text": "O(1)" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "b", "text": "O(n)" }, { "id": "a", "text": "O(log n)" }, { "id": "c", "text": "O(n log n)" }, { "id": "d", "text": "O(1)" }],
+    "correctOptionId": "a",
     "explanation": "Each comparison halves the remaining range, so at most about log2(n) steps are needed."
   },
   {
@@ -18,15 +18,15 @@
     "prompt": "What does this print?",
     "language": "python",
     "codeBlock": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(len(a))",
-    "options": [{ "id": "a", "text": "3" }, { "id": "b", "text": "4" }, { "id": "c", "text": "Error" }, { "id": "d", "text": "None" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "a", "text": "3" }, { "id": "c", "text": "4" }, { "id": "b", "text": "Error" }, { "id": "d", "text": "None" }],
+    "correctOptionId": "c",
     "explanation": "b = a copies the reference, not the list. Appending through b changes the same list a refers to."
   },
   {
     "id": "dsa-e-004", "arena": "dsa", "difficulty": "easy", "format": "mcq", "status": "live", "tags": ["sample", "searching"],
     "prompt": "What is the worst-case time to find a value in an unsorted array of n elements?",
-    "options": [{ "id": "a", "text": "O(1)" }, { "id": "b", "text": "O(log n)" }, { "id": "c", "text": "O(n)" }, { "id": "d", "text": "O(n²)" }],
-    "correctOptionId": "c",
+    "options": [{ "id": "a", "text": "O(1)" }, { "id": "b", "text": "O(log n)" }, { "id": "d", "text": "O(n)" }, { "id": "c", "text": "O(n²)" }],
+    "correctOptionId": "d",
     "explanation": "With no ordering to exploit, every element may have to be checked once."
   },
   {
@@ -42,15 +42,15 @@
   {
     "id": "dsa-m-001", "arena": "dsa", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "hashing"],
     "prompt": "What is the average-case time complexity of inserting a key into a hash table with a good hash function?",
-    "options": [{ "id": "a", "text": "O(1)" }, { "id": "b", "text": "O(log n)" }, { "id": "c", "text": "O(n)" }, { "id": "d", "text": "O(n log n)" }],
-    "correctOptionId": "a",
+    "options": [{ "id": "b", "text": "O(1)" }, { "id": "a", "text": "O(log n)" }, { "id": "c", "text": "O(n)" }, { "id": "d", "text": "O(n log n)" }],
+    "correctOptionId": "b",
     "explanation": "With keys spread evenly across buckets, each insert touches a constant number of entries on average."
   },
   {
     "id": "dsa-m-002", "arena": "dsa", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "trees"],
     "prompt": "Which traversal of a binary search tree visits the keys in ascending order?",
-    "options": [{ "id": "a", "text": "Pre-order" }, { "id": "b", "text": "In-order" }, { "id": "c", "text": "Post-order" }, { "id": "d", "text": "Level-order" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "a", "text": "Pre-order" }, { "id": "c", "text": "In-order" }, { "id": "b", "text": "Post-order" }, { "id": "d", "text": "Level-order" }],
+    "correctOptionId": "c",
     "explanation": "In-order visits left subtree, node, right subtree — exactly the BST ordering."
   },
   {
@@ -58,15 +58,15 @@
     "prompt": "What does this print?",
     "language": "python",
     "codeBlock": "s = [5, 3, 8, 1]\ns.sort()\nprint(s[1] + s[-1])",
-    "options": [{ "id": "a", "text": "11" }, { "id": "b", "text": "9" }, { "id": "c", "text": "13" }, { "id": "d", "text": "4" }],
-    "correctOptionId": "a",
+    "options": [{ "id": "d", "text": "11" }, { "id": "b", "text": "9" }, { "id": "c", "text": "13" }, { "id": "a", "text": "4" }],
+    "correctOptionId": "d",
     "explanation": "After sorting, s is [1, 3, 5, 8]; s[1] is 3 and s[-1] is 8."
   },
   {
     "id": "dsa-m-004", "arena": "dsa", "difficulty": "medium", "format": "mcq", "status": "live", "tags": ["sample", "sorting"],
     "prompt": "What is the worst-case time complexity of merge sort?",
-    "options": [{ "id": "a", "text": "O(n²)" }, { "id": "b", "text": "O(n log n)" }, { "id": "c", "text": "O(n)" }, { "id": "d", "text": "O(log n)" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "b", "text": "O(n²)" }, { "id": "a", "text": "O(n log n)" }, { "id": "c", "text": "O(n)" }, { "id": "d", "text": "O(log n)" }],
+    "correctOptionId": "a",
     "explanation": "Merge sort always splits in half (log n levels) and merges each level in O(n), whatever the input."
   },
   {
@@ -74,16 +74,16 @@
     "prompt": "What does this print?",
     "language": "python",
     "codeBlock": "def f(n):\n    return 1 if n <= 1 else n * f(n - 1)\n\nprint(f(5))",
-    "options": [{ "id": "a", "text": "120" }, { "id": "b", "text": "24" }, { "id": "c", "text": "720" }, { "id": "d", "text": "15" }],
-    "correctOptionId": "a",
+    "options": [{ "id": "b", "text": "120" }, { "id": "a", "text": "24" }, { "id": "c", "text": "720" }, { "id": "d", "text": "15" }],
+    "correctOptionId": "b",
     "explanation": "f computes the factorial: 5 × 4 × 3 × 2 × 1 = 120."
   },
 
   {
     "id": "dsa-h-001", "arena": "dsa", "difficulty": "hard", "format": "mcq", "status": "live", "tags": ["sample", "graphs"],
     "prompt": "What is the time complexity of Dijkstra's algorithm using a binary heap on a graph with V vertices and E edges?",
-    "options": [{ "id": "a", "text": "O(V + E)" }, { "id": "b", "text": "O((V + E) log V)" }, { "id": "c", "text": "O(V · E)" }, { "id": "d", "text": "O(V³)" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "a", "text": "O(V + E)" }, { "id": "c", "text": "O((V + E) log V)" }, { "id": "b", "text": "O(V · E)" }, { "id": "d", "text": "O(V³)" }],
+    "correctOptionId": "c",
     "explanation": "Each vertex is extracted and each edge may trigger a decrease-key, and every heap operation costs O(log V)."
   },
   {
@@ -91,15 +91,15 @@
     "prompt": "What does this print?",
     "language": "python",
     "codeBlock": "def f(x, acc=[]):\n    acc.append(x)\n    return len(acc)\n\nf(1)\nf(2)\nprint(f(3))",
-    "options": [{ "id": "a", "text": "1" }, { "id": "b", "text": "2" }, { "id": "c", "text": "3" }, { "id": "d", "text": "Error" }],
-    "correctOptionId": "c",
+    "options": [{ "id": "a", "text": "1" }, { "id": "b", "text": "2" }, { "id": "d", "text": "3" }, { "id": "c", "text": "Error" }],
+    "correctOptionId": "d",
     "explanation": "The default list is created once, when the function is defined, so all three calls append to the same list."
   },
   {
     "id": "dsa-h-003", "arena": "dsa", "difficulty": "hard", "format": "mcq", "status": "live", "tags": ["sample", "greedy"],
     "prompt": "Which of these problems is solved optimally by a greedy algorithm?",
-    "options": [{ "id": "a", "text": "0/1 knapsack" }, { "id": "b", "text": "Activity selection (maximum non-overlapping intervals)" }, { "id": "c", "text": "Travelling salesman" }, { "id": "d", "text": "Longest simple path in a graph" }],
-    "correctOptionId": "b",
+    "options": [{ "id": "b", "text": "0/1 knapsack" }, { "id": "a", "text": "Activity selection (maximum non-overlapping intervals)" }, { "id": "c", "text": "Travelling salesman" }, { "id": "d", "text": "Longest simple path in a graph" }],
+    "correctOptionId": "a",
     "explanation": "Repeatedly picking the interval that finishes earliest is provably optimal. The others need DP or are NP-hard."
   },
   {
@@ -107,15 +107,15 @@
     "prompt": "What does this print?",
     "language": "python",
     "codeBlock": "from collections import deque\n\nd = deque([1, 2, 3])\nd.rotate(1)\nprint(d[0])",
-    "options": [{ "id": "a", "text": "1" }, { "id": "b", "text": "2" }, { "id": "c", "text": "3" }, { "id": "d", "text": "Error" }],
-    "correctOptionId": "c",
+    "options": [{ "id": "a", "text": "1" }, { "id": "c", "text": "2" }, { "id": "b", "text": "3" }, { "id": "d", "text": "Error" }],
+    "correctOptionId": "b",
     "explanation": "rotate(1) shifts every element one step right, so the deque becomes [3, 1, 2]."
   },
   {
     "id": "dsa-h-005", "arena": "dsa", "difficulty": "hard", "format": "mcq", "status": "live", "tags": ["sample", "amortized"],
     "prompt": "A dynamic array doubles its capacity whenever it is full. What is the amortized cost of one append?",
-    "options": [{ "id": "a", "text": "O(1)" }, { "id": "b", "text": "O(log n)" }, { "id": "c", "text": "O(n)" }, { "id": "d", "text": "O(n log n)" }],
-    "correctOptionId": "a",
+    "options": [{ "id": "c", "text": "O(1)" }, { "id": "b", "text": "O(log n)" }, { "id": "a", "text": "O(n)" }, { "id": "d", "text": "O(n log n)" }],
+    "correctOptionId": "c",
     "explanation": "Copies happen at sizes 1, 2, 4, …, n, totalling under 2n work across n appends — constant per append."
   }
 ]
