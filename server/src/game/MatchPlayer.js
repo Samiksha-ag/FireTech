@@ -33,6 +33,8 @@ export function createMatchPlayer({
     placement: null,
     eliminatedRound: null,
     eliminatedReason: null, // hp | disconnect | left
+    reviveStreak: 0, // Squad revive round: right answers in a row while knocked out
+    revived: false, // the one revive a match allows has been used
     left: false, // pressed Exit: gets no more match events and cannot rejoin
     connected: true,
     ready: isBot,
@@ -53,6 +55,7 @@ export function publicPlayer(p, answered = false) {
     score: p.score,
     streak: p.streak,
     alive: p.alive,
+    revived: Boolean(p.revived),
     placement: p.placement,
     connected: p.connected,
     answered,

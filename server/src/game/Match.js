@@ -15,6 +15,7 @@ import {
   RECONNECT_GRACE_MS,
   ANSWER_GRACE_MS,
   COVER_FACTOR,
+  REVIVE,
   MODES,
   teamSizeFor,
   LEAVE_XP_PENALTY,
@@ -125,15 +126,18 @@ export class Match {
       players: this.#publicPlayers(),
       round: null,
     };
-    if (this.phase === PHASES.ROUND_ACTIVE && p?.alive) {
+    const reviving = this.phase === PHASES.ROUND_ACTIVE && this.round.revivers.includes(uid);
+    if (this.phase === PHASES.ROUND_ACTIVE && (p?.alive || reviving)) {
       state.round = {
         roundIndex: this.roundIndex,
         question: this.#publicQuestion(uid),
         deadlineAt: this.round.deadlineAt,
         damage: damageForRound(this.roundIndex + 1),
         answered: Boolean(this.round.answers[uid]),
+        ...(reviving ? { revive: this.#reviveInfo(p) } : {}),
       };
     }
+    if (p) state.you.canRevive = this.#canRevive(p);
     return state;
   }
 
@@ -167,7 +171,7 @@ export class Match {
       return [this.#error(uid, roundIndex < this.roundIndex ? ERR.STALE_ROUND : ERR.WRONG_PHASE)];
     }
     if (roundIndex !== this.roundIndex) return [this.#error(uid, ERR.STALE_ROUND)];
-    if (!p.alive) return [this.#error(uid, ERR.PLAYER_ELIMINATED)];
+    if (!p.alive && (p.left || !this.round.revivers.includes(uid))) return [this.#error(uid, ERR.PLAYER_ELIMINATED)];
     if (this.round.answers[uid]) return [this.#error(uid, ERR.ALREADY_ANSWERED)];
     if (now > this.round.closesAt) return [this.#error(uid, ERR.ROUND_CLOSED)];
     if (!this.questionFor(uid).options.some((o) => o.id === optionId)) {
@@ -380,8 +384,28 @@ export class Match {
     return this.#humans().every((p) => p.ready || p.left);
   }
 
+  /** Everyone the round waits for: players still in, and knocked-out ones on a revive round. */
+  #answering() {
+    const revivers = this.round.revivers.map((uid) => this.players.get(uid)).filter((p) => !p.left);
+    return [...this.#alive(), ...revivers];
+  }
+
   #allAliveAnswered() {
-    return this.#alive().every((p) => this.round.answers[p.uid]);
+    return this.#answering().every((p) => this.round.answers[p.uid]);
+  }
+
+  /**
+   * Squad revive round: knocked out by the zone (not left, not dropped), the
+   * revive not used yet, and a teammate still standing.
+   */
+  #canRevive(p) {
+    if (!REVIVE.MODES.includes(this.mode) || p.alive || p.revived || p.left || p.eliminatedReason !== 'hp') return false;
+    if (!p.isBot && !p.connected) return false;
+    return [...this.players.values()].some((m) => m !== p && m.alive && sideOf(m) === sideOf(p));
+  }
+
+  #reviveInfo(p) {
+    return { streak: p.reviveStreak ?? 0, needed: REVIVE.STREAK, hp: REVIVE.HP };
   }
 
   /** Players by side (team, or the player alone in Solo). */
@@ -395,7 +419,8 @@ export class Match {
   #isDecided() {
     const alive = this.#alive();
     if (new Set(alive.map(sideOf)).size <= 1) return true;
-    return this.#humans().length > 0 && alive.every((p) => p.isBot);
+    // Only bots left: nothing to play for, unless a human can still revive.
+    return this.#humans().length > 0 && alive.every((p) => p.isBot) && !this.#humans().some((p) => this.#canRevive(p));
   }
 
   #shouldAbandon(now) {
@@ -453,13 +478,17 @@ export class Match {
       deadlineAt: now + plan.windowMs,
       closesAt: now + plan.windowMs + ANSWER_GRACE_MS,
       answers: {},
+      revivers: [...this.players.values()].filter((p) => this.#canRevive(p)).map((p) => p.uid), // fixed for the round
     };
     this.phaseEndsAt = this.round.closesAt;
+    // "In a row": a round sat out (offline) starts the count again.
+    for (const p of this.players.values()) if (!p.alive && !this.round.revivers.includes(p.uid)) p.reviveStreak = 0;
 
     const damage = damageForRound(this.roundIndex + 1);
     const events = [];
     for (const p of this.#humans()) {
-      if (!p.alive) continue;
+      const reviving = this.round.revivers.includes(p.uid);
+      if (!p.alive && !reviving) continue;
       events.push(
         event(S.ROUND_START, toPlayer(p.uid), {
           roundIndex: this.roundIndex,
@@ -469,6 +498,7 @@ export class Match {
           question: this.#publicQuestion(p.uid),
           deadlineAt: this.round.deadlineAt,
           serverNow: now,
+          ...(reviving ? { revive: this.#reviveInfo(p) } : {}),
         }),
       );
     }
@@ -480,7 +510,7 @@ export class Match {
   #botAnswers(now) {
     const events = [];
     const cutoff = Math.min(now, this.round.closesAt);
-    for (const p of this.#alive()) {
+    for (const p of this.#answering()) {
       if (!p.isBot || this.round.answers[p.uid]) continue;
       const perf = p.bot?.performances?.[this.roundIndex];
       if (!perf) continue;
@@ -538,14 +568,39 @@ export class Match {
     this.phase = PHASES.ROUND_RESOLVE;
     this.phaseEndsAt = now + REVEAL_MS;
 
+    // Revive answers: no points, no damage. Graded after this round's knockouts,
+    // so a team that just fell can't be brought back by its last answer.
+    const reviveAnswers = [];
+    for (const uid of round.revivers) {
+      const p = this.players.get(uid);
+      if (p.left) continue;
+      const q = this.questionFor(uid);
+      const a = round.answers[uid];
+      const correct = isCorrect(p);
+      p.reviveStreak = correct ? (p.reviveStreak ?? 0) + 1 : 0;
+      const latencyMs = a ? a.receivedAt - round.dispatchedAt : null;
+      const clientLagMs = a?.clientSentAt != null ? a.receivedAt - a.clientSentAt : null;
+      reviveAnswers.push({ uid, isBot: p.isBot, questionId: q.id, optionId: a?.optionId ?? null, correct, latencyMs, revive: true, ...(p.isBot ? {} : { clientLagMs }) });
+      outcomes.set(uid, { correct, points: 0, damage: 0, hp: p.hp, revive: { streak: p.reviveStreak, needed: REVIVE.STREAK, revived: false } });
+    }
+    answers.push(...reviveAnswers);
+
     const dead = this.#alive().filter((p) => p.hp <= 0);
     const eliminationEvents = this.#eliminate(dead, 'hp');
+    const revived = [];
+    for (const uid of round.revivers) {
+      const p = this.players.get(uid);
+      if (p.left || p.reviveStreak < REVIVE.STREAK || !this.#canRevive(p)) continue;
+      Object.assign(p, { alive: true, revived: true, hp: REVIVE.HP, streak: 0, reviveStreak: 0, placement: null, eliminatedRound: null, eliminatedReason: null });
+      outcomes.set(uid, { ...outcomes.get(uid), hp: p.hp, revive: { streak: REVIVE.STREAK, needed: REVIVE.STREAK, revived: true } });
+      revived.push(uid);
+    }
     const players = this.#publicPlayers();
     const eliminated = dead.map((p) => p.uid);
 
     const events = [];
     for (const p of this.#watchers()) {
-      const payload = { roundIndex: this.roundIndex, players, eliminated };
+      const payload = { roundIndex: this.roundIndex, players, eliminated, revived };
       const outcome = outcomes.get(p.uid);
       if (outcome) {
         const q = this.questionFor(p.uid);
@@ -583,7 +638,9 @@ export class Match {
     fallen.forEach(([, members], i) => {
       for (const m of members) m.placement = sidesLeft + i + 1;
     });
-    return ordered.map((p) => event(S.PLAYER_ELIMINATED, ROOM, { uid: p.uid, placement: p.placement, reason, ...(p.team ? { team: p.team } : {}) }));
+    return ordered.map((p) =>
+      event(S.PLAYER_ELIMINATED, ROOM, { uid: p.uid, placement: p.placement, reason, ...(p.team ? { team: p.team } : {}), ...(this.#canRevive(p) ? { canRevive: true } : {}) }),
+    );
   }
 
   #expireDisconnected(now) {

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ARENAS, DAMAGE_CAP, LEAVE_XP_PENALTY, LEAVE_RATING_PENALTY, characterById, languageName, tierById } from '@firetech/shared/constants';
+import { ARENAS, DAMAGE_CAP, LEAVE_XP_PENALTY, LEAVE_RATING_PENALTY, REVIVE, characterById, languageName, tierById } from '@firetech/shared/constants';
 
 /** A match's `difficulty` is its learning tier id (older matches: a plain difficulty). */
 const tierLabel = (key) => tierById(key)?.name ?? key;
@@ -26,6 +26,8 @@ export default function ArenaScreen({ state, actions }) {
   const teamPlaysOn = Boolean(team) && players.some((p) => p.team === team && p.alive);
   const resolving = match.phase === 'ROUND_RESOLVE';
   const spectating = mine && !mine.alive;
+  // Squad revive round: still out, but this round's question can bring you back.
+  const reviving = Boolean(spectating && round?.revive);
   const inRounds = match.phase !== 'LOBBY' && !(match.phase === 'COUNTDOWN' && !round);
   const [confirmLeave, setConfirmLeave] = useState(false);
 
@@ -70,7 +72,7 @@ export default function ArenaScreen({ state, actions }) {
       <AnimatePresence>
         {resolving && reveal?.you?.correct && mine?.streak >= 2 && <StreakBurst key={`s${reveal.roundIndex}`} streak={mine.streak} />}
       </AnimatePresence>
-      {spectating && (
+      {spectating && !state.reviveChance && (
         <EliminatedBanner
           key={mine.placement ?? 'team'}
           placement={mine.placement}
@@ -92,7 +94,11 @@ export default function ArenaScreen({ state, actions }) {
       {spectating && (
         <div className="clip-corner-sm mt-3 border border-line bg-panel-2 px-3 py-2 text-center text-sm">
           <span className="font-bold text-danger">Eliminated</span>
-          {teamPlaysOn ? ' — your team plays on, and you share its result. Cheer them on!' : ` — ${team ? 'your team' : 'you'} placed #${mine.placement}. Spectating until the end.`}
+          {state.reviveChance
+            ? ` — but your team is still in. Get ${REVIVE.STREAK} right in a row to come back with ${REVIVE.HP} HP (once a match).`
+            : teamPlaysOn
+              ? ' — your team plays on, and you share its result. Cheer them on!'
+              : ` — ${team ? 'your team' : 'you'} placed #${mine.placement}. Spectating until the end.`}
         </div>
       )}
 
@@ -103,8 +109,8 @@ export default function ArenaScreen({ state, actions }) {
         )}
         {match.phase === 'COUNTDOWN' && round && <Countdown endsAt={match.phaseEndsAt} resuming />}
         {/* Spectators don't get new questions; they still see the round that knocked them out. */}
-        {(match.phase === 'ROUND_ACTIVE' || resolving) && round && (!spectating || reveal?.you) && (
-          <Round round={round} reveal={resolving ? reveal : null} spectating={spectating} actions={actions} />
+        {(match.phase === 'ROUND_ACTIVE' || resolving) && round && (!spectating || reveal?.you || reviving) && (
+          <Round round={round} reveal={resolving ? reveal : null} spectating={spectating && !round.revive} actions={actions} />
         )}
       </div>
 
@@ -118,17 +124,27 @@ export default function ArenaScreen({ state, actions }) {
             aria-live="polite"
           >
             {feed
-              .filter((e) => reveal?.eliminated?.includes(e.uid))
-              .map((e) => (
-                <li key={e.uid} className="clip-corner-sm flex items-center gap-2 border border-danger/50 bg-danger/10 px-3 py-1.5">
-                  <span aria-hidden>💀</span>
-                  <span className="flex-1">
-                    <b>{players.find((p) => p.uid === e.uid)?.username ?? e.uid}</b>{' '}
-                    {e.reason === 'disconnect' ? 'dropped out (disconnected)' : e.reason === 'left' ? 'left the match' : 'knocked out by the zone'}
-                  </span>
-                  {e.placement != null && <span className="font-mono font-bold">#{e.placement}</span>}
-                </li>
-              ))}
+              .filter((e) => (e.revived ? reveal?.revived?.includes(e.uid) : reveal?.eliminated?.includes(e.uid)))
+              .filter((e, i, all) => all.findLastIndex((x) => x.uid === e.uid && Boolean(x.revived) === Boolean(e.revived)) === i) // knocked out twice: the latest
+              .map((e) =>
+                e.revived ? (
+                  <li key={`r${e.uid}`} className="clip-corner-sm flex items-center gap-2 border border-success/50 bg-success/10 px-3 py-1.5">
+                    <span aria-hidden>✚</span>
+                    <span className="flex-1">
+                      <b>{players.find((p) => p.uid === e.uid)?.username ?? e.uid}</b> is back in the fight with {REVIVE.HP} HP
+                    </span>
+                  </li>
+                ) : (
+                  <li key={e.uid} className="clip-corner-sm flex items-center gap-2 border border-danger/50 bg-danger/10 px-3 py-1.5">
+                    <span aria-hidden>💀</span>
+                    <span className="flex-1">
+                      <b>{players.find((p) => p.uid === e.uid)?.username ?? e.uid}</b>{' '}
+                      {e.reason === 'disconnect' ? 'dropped out (disconnected)' : e.reason === 'left' ? 'left the match' : 'knocked out by the zone'}
+                    </span>
+                    {e.placement != null && <span className="font-mono font-bold">#{e.placement}</span>}
+                  </li>
+                ),
+              )}
           </motion.ul>
         )}
       </AnimatePresence>
@@ -281,6 +297,11 @@ function Round({ round, reveal, spectating, actions }) {
           <div className="truncate text-sm text-muted">{FORMAT_HINT[question.format] ?? 'Pick one answer'}</div>
         </div>
       </header>
+      {round.revive && !reveal && (
+        <p className="clip-corner-sm mt-2 border border-success/60 bg-success/10 px-3 py-1.5 text-sm font-bold text-success" role="status">
+          ✚ Revive round: {round.revive.needed - round.revive.streak} more right in a row brings you back with {round.revive.hp} HP.
+        </p>
+      )}
 
       <motion.div
         key={round.roundIndex}
@@ -331,7 +352,20 @@ function Outcome({ reveal, answered }) {
       transition={{ delay: STAGE.outcome, duration: 0.25 }}
       className="clip-corner-sm border border-line bg-panel-2 p-3"
     >
-      {you && (
+      {you?.revive && (
+        <p className="font-bold">
+          {you.revive.revived ? (
+            <span className="text-success">✚ Back in the fight! {you.hp} HP</span>
+          ) : you.correct ? (
+            <span className="text-success">
+              ✓ Correct · {you.revive.streak} of {you.revive.needed} toward your revive
+            </span>
+          ) : (
+            <span className="text-danger">{answered ? '✗ Wrong' : '⏱ Too late'} · the revive count starts again</span>
+          )}
+        </p>
+      )}
+      {you && !you.revive && (
         <p className="flex items-baseline justify-between font-bold">
           {you.correct ? (
             <span className="text-success">✓ Correct</span>

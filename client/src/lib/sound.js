@@ -123,6 +123,7 @@ export function soundFor(type, payload, myUid) {
       return 'roundStart';
     case 'round:result':
       if (!payload?.you) return null;
+      if (payload.you.revive?.revived) return 'victory'; // back in the fight
       return payload.you.correct ? 'correct' : 'wrong';
     case 'player:eliminated':
       return payload?.uid === myUid ? 'eliminated' : 'knockout';

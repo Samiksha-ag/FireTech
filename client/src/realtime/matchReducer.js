@@ -62,6 +62,9 @@ export function initialState(me) {
     // showdown:entry — { day, joined, playing, missed, result } — for you.
     showdown: null,
     showdownEntry: null,
+    // Squad revive round: knocked out with your team still in, so the next
+    // questions can bring you back (once a match). Cleared when it can't any more.
+    reviveChance: false,
   };
 }
 
@@ -281,6 +284,7 @@ export function matchReducer(state, action) {
         round: null,
         reveal: null,
         feed: [],
+        reviveChance: false,
         end: null,
         notes: [],
       };
@@ -310,6 +314,7 @@ export function matchReducer(state, action) {
           selected: null,
           submitted: null,
           acked: false,
+          revive: payload.revive ?? null, // { streak, needed, hp }: you are out, and this round can bring you back
         },
         reveal: null,
       };
@@ -329,19 +334,26 @@ export function matchReducer(state, action) {
     case S.PLAYER_ANSWERED:
       return { ...state, players: updatePlayer(state.players, payload.uid, { answered: true }) };
 
-    case S.ROUND_RESULT:
+    case S.ROUND_RESULT: {
       if (!state.match) return state;
+      const backIn = (payload.revived ?? []).map((uid) => ({ uid, revived: true }));
+      const meNow = payload.players.find((p) => p.uid === state.me.uid);
       return {
         ...state,
         match: { ...state.match, phase: 'ROUND_RESOLVE' },
         players: payload.players,
         reveal: payload,
         notes: addNote(state.notes, state.round, payload),
+        feed: backIn.length ? [...state.feed, ...backIn].slice(-6) : state.feed,
+        // Back in, or the team fell: either way no revive is waiting any more.
+        reviveChance: state.reviveChance && !meNow?.alive && payload.players.some((p) => p.alive && p.team && p.team === meNow?.team),
       };
+    }
 
     case S.PLAYER_ELIMINATED:
       return {
         ...state,
+        ...(payload.uid === state.me.uid ? { reviveChance: Boolean(payload.canRevive) } : {}),
         players: updatePlayer(state.players, payload.uid, { alive: false, placement: payload.placement }),
         feed: [...state.feed, payload].slice(-6),
       };
@@ -364,6 +376,7 @@ export function matchReducer(state, action) {
           difficulty: payload.difficulty,
           ranked: payload.ranked,
           language: state.match?.matchId === payload.matchId ? state.match.language : null,
+          showdown: state.match?.matchId === payload.matchId ? (state.match.showdown ?? null) : null,
           phase: payload.phase,
           phaseEndsAt: payload.phaseEndsAt ? toLocal(payload.phaseEndsAt, payload.serverNow, receivedAt) : null,
         },
@@ -380,9 +393,11 @@ export function matchReducer(state, action) {
               selected: null,
               submitted: r.answered ? 'unknown' : null,
               acked: r.answered,
+              revive: r.revive ?? null,
             }
           : null,
         reveal: null,
+        reviveChance: Boolean(payload.you?.canRevive),
       };
     }
 

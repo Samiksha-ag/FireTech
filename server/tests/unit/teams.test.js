@@ -1,12 +1,12 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { COVER_FACTOR } from '@firetech/shared/constants';
+import { COVER_FACTOR, REVIVE } from '@firetech/shared/constants';
 import { damageForRound } from '../../src/game/scoring.js';
 import { packTeams, assignTeams } from '../../src/matchmaking/teams.js';
 import { MatchmakingQueue } from '../../src/matchmaking/MatchmakingQueue.js';
 import { createTicket } from '../../src/matchmaking/Ticket.js';
 import { xpForMatch } from '../../src/game/rating.js';
-import { makeMatch, startMatch, playRound, playToEnd, ofType } from '../helpers.js';
+import { makeMatch, startMatch, playRound, playToEnd, ofType, answer, advance } from '../helpers.js';
 
 const DUOS = { a: 'team-1', b: 'team-1', c: 'team-2', d: 'team-2' };
 
@@ -118,5 +118,88 @@ describe('team matches', () => {
     const placements = ofType(events, 'match:end')[0].payload.placements;
     assert.deepEqual(placements.map((p) => p.placement), [1, 2, 3, 4]);
     assert.ok(placements.every((p) => p.team === null));
+  });
+});
+
+describe('squad revive round', () => {
+  const SQUADS = { a: 'team-1', b: 'team-1', c: 'team-2', d: 'team-2' };
+  /** b falls in round 1 (5 HP, wrong answer) while a, c and d stay in. */
+  function knockedOut({ mode = 'squad' } = {}) {
+    const m = makeMatch({ mode, ranked: false, teams: SQUADS });
+    startMatch(m);
+    m.players.get('b').hp = 5;
+    const events = playRound(m, { a: true, b: false, c: true, d: true });
+    const next = advance(m);
+    return { m, events, next };
+  }
+  /** b answers (a revive answer), then the others; returns the events of the closed round. */
+  function reviveRound(m, correct) {
+    const mine = answer(m, 'b', correct, m.round.dispatchedAt + 500);
+    return [...mine, ...playRound(m, { a: true, c: true, d: true })];
+  }
+  const resultFor = (events, uid) => ofType(events, 'round:result').find((e) => e.to.player === uid).payload;
+
+  test('a knocked-out player keeps answering; two right in a row bring them back with 30 HP', () => {
+    const { m, events, next } = knockedOut();
+    assert.equal(ofType(events, 'player:eliminated')[0].payload.canRevive, true);
+    const start = ofType(next, 'round:start').find((e) => e.to.player === 'b');
+    assert.deepEqual(start.payload.revive, { streak: 0, needed: REVIVE.STREAK, hp: REVIVE.HP });
+
+    let r = reviveRound(m, true);
+    assert.deepEqual(resultFor(r, 'b').you.revive, { streak: 1, needed: 2, revived: false });
+    assert.equal(m.players.get('b').alive, false);
+    advance(m);
+    const score = m.players.get('b').score;
+    r = reviveRound(m, true);
+    const b = m.players.get('b');
+    assert.deepEqual([b.alive, b.hp, b.revived, b.placement], [true, REVIVE.HP, true, null]);
+    assert.deepEqual(resultFor(r, 'a').revived, ['b']);
+    assert.equal(resultFor(r, 'b').you.revive.revived, true);
+    assert.equal(b.score, score, 'revive answers score nothing');
+    assert.equal(b.correctCount, 0, 'and earn no XP');
+    assert.ok(m.history.at(-1).answers.find((x) => x.uid === 'b').revive, 'kept for Battle Notes');
+  });
+
+  test('a wrong answer starts the count again; the round waits for the reviver; and it works once a match', () => {
+    const { m } = knockedOut();
+    assert.equal(playRound(m, { a: true, c: true, d: true }).length > 0, true);
+    assert.equal(m.phase, 'ROUND_RESOLVE');
+    advance(m);
+    reviveRound(m, true);
+    advance(m);
+    reviveRound(m, false);
+    assert.equal(m.players.get('b').reviveStreak, 0);
+    advance(m);
+    reviveRound(m, true);
+    advance(m);
+    reviveRound(m, true);
+    assert.equal(m.players.get('b').alive, true);
+    advance(m);
+    m.players.get('b').hp = 5;
+    const out = playRound(m, { a: true, b: false, c: true, d: true });
+    assert.equal(ofType(out, 'player:eliminated')[0].payload.canRevive, undefined, 'the one revive is used');
+    assert.ok(!ofType(advance(m), 'round:start').some((e) => e.to.player === 'b'));
+  });
+
+  test('no revive in Duo or Solo, after leaving, or once the team is out', () => {
+    const duo = knockedOut({ mode: 'duo' });
+    assert.ok(!ofType(duo.next, 'round:start').some((e) => e.to.player === 'b'));
+    assert.equal(ofType(duo.events, 'player:eliminated')[0].payload.canRevive, undefined);
+
+    const left = knockedOut();
+    left.m.leave('b', left.m.round.dispatchedAt);
+    assert.equal(ofType(answer(left.m, 'b', true, left.m.round.dispatchedAt + 1), 'error')[0].payload.code, 'PLAYER_ELIMINATED');
+    playRound(left.m, { a: true, c: true, d: true });
+    assert.equal(left.m.phase, 'ROUND_RESOLVE', 'the round does not wait for someone who left');
+    assert.ok(!ofType(advance(left.m), 'round:start').some((e) => e.to.player === 'b'));
+
+    const wiped = knockedOut();
+    wiped.m.players.get('a').hp = 5;
+    wiped.m.players.get('b').reviveStreak = 1; // this answer would be the second in a row
+    answer(wiped.m, 'b', true, wiped.m.round.dispatchedAt + 500);
+    playRound(wiped.m, { a: false, c: true, d: true });
+    advance(wiped.m);
+    assert.equal(wiped.m.isLive(), false, "team 1 fell, so the match is over and b can't come back");
+    assert.equal(wiped.m.players.get('b').alive, false);
   });
 });
