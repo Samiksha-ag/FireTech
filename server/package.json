@@ -16,7 +16,8 @@
     "delete-account": "node scripts/delete-account.js",
     "moderate": "node scripts/moderate.js",
     "cheat-log": "node scripts/cheat-log.js",
-    "stats": "node scripts/stats.js"
+    "stats": "node scripts/stats.js",
+    "college": "node scripts/college.js"
   },
   "dependencies": {
     "@firetech/shared": "*",

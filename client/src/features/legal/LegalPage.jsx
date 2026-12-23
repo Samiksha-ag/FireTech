@@ -38,7 +38,12 @@ function Privacy() {
             stored or logged.
           </li>
           <li>
-            <b>Your progress:</b> XP, level, coins, rating, matches played, wins, your chosen character, your placement test results (the level reached in each arena, and when), which missed questions you have since got right in practice, the chapters you passed in practice, the learning track you follow, and your Daily Showdown streak (the last day you played, your current and best streak).
+            <b>Your progress:</b> XP, level, coins, rating, matches played, wins, your chosen character, your placement test results (the level reached in each arena, and when), which missed questions you have since got right in practice, the chapters you passed in practice, the learning track you follow, and your Daily Showdown streak (the last day you played, your current and best streak), the number of matches you played this season and your rating when it began, and when you last played a ranked match.
+          </li>
+          <li>
+            <b>Your college (only if you verify one for Campus Wars):</b> your college's email domain (for example iitb.ac.in), your graduation year, when you verified, and a
+            one-way fingerprint (a hash) of your college email, so the same email can't verify a second account. The email itself is used once, to send you the code, and is
+            not stored. Your college is shown on your public profile and counts toward your college's place on the campus boards.
           </li>
           <li>
             <b>Matches:</b> who played, placements, scores, which option each player chose each round and how long each answer took, so results and

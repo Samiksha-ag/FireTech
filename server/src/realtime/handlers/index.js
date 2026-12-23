@@ -28,6 +28,9 @@ const practiceQuit = ({ uid, practice }) => practice.quit(uid);
 const trackChoose = ({ uid, data, practice }) => practice.chooseTrack(uid, data.track);
 const showdownJoin = ({ uid, showdown }) => showdown.join(uid);
 const showdownLeave = ({ uid, showdown }) => showdown.leave(uid);
+const campusVerifyStart = ({ uid, data, campus }) => campus.start(uid, data);
+const campusVerifyConfirm = ({ uid, data, campus }) => campus.confirm(uid, data);
+const campusGet = ({ uid, campus }) => campus.boards(uid);
 
 /** Room events are registered when their phase lands; until then they are simply ignored. */
 export const HANDLERS = Object.freeze({
@@ -55,6 +58,9 @@ export const HANDLERS = Object.freeze({
   [C.TRACK_CHOOSE]: trackChoose,
   [C.SHOWDOWN_JOIN]: showdownJoin,
   [C.SHOWDOWN_LEAVE]: showdownLeave,
+  [C.CAMPUS_VERIFY_START]: campusVerifyStart,
+  [C.CAMPUS_VERIFY_CONFIRM]: campusVerifyConfirm,
+  [C.CAMPUS_GET]: campusGet,
   [C.PARTY_INVITE]: partyInvite,
   [C.PARTY_RESPOND]: partyRespond,
   [C.PARTY_LEAVE]: partyLeave,

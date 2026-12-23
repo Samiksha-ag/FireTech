@@ -20,6 +20,8 @@ import { SiteStats, STATS_FLUSH_MS } from './services/siteStats.js';
 import { ReportService } from './services/reportService.js';
 import { BlockService } from './services/blockService.js';
 import { ShowdownService } from './services/showdownService.js';
+import { CampusService } from './services/campusService.js';
+import { NO_MAILER } from './auth/mailer.js';
 
 /** Oversized payloads are dropped at the transport, before any handler runs. */
 const MAX_PAYLOAD_BYTES = 4096;
@@ -46,6 +48,7 @@ export function createApp({
   matchmakingConfig,
   writeRetryDelaysMs, // tests shorten the waits between failed database writes
   showdownStartUtcMinutes = null, // moves the Daily Showdown (SHOWDOWN_TIME_UTC); null: the default time
+  mailer = NO_MAILER, // campus codes go out through the same mailer as password resets
 }) {
   const siteStats = new SiteStats({ repo: statsRepo, clock, log });
   /** Open tabs per connected player: a player with three tabs is one person online. */
@@ -148,11 +151,12 @@ export function createApp({
     startUtcMinutes: showdownStartUtcMinutes ?? undefined,
     log,
   });
+  const campus = new CampusService({ profiles, mailer, out, clock, log });
   const boards = new LeaderboardService({ profiles, out, clock });
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock });
   const blocks = new BlockService({ profiles, friends, parties, out });
   const isSuspended = (uid) => profiles.isSuspended(uid, clock.now());
-  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, boards, reports, blocks, isSuspended, presence, out, clock, log });
+  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, boards, reports, blocks, isSuspended, presence, out, clock, log });
 
   /**
    * Applies moderator actions written by scripts/moderate.js to players online
@@ -185,6 +189,7 @@ export function createApp({
     placement.quit(uid); // no-op (NOT_IN_PLACEMENT) when there is no test
     practice.quit(uid);
     showdown.forget(uid);
+    campus.forget(uid);
     const formerFriends = await friendRepo.removeUser(uid);
     await reportRepo.removeUser(uid);
     await cheatFlagRepo?.removeUser(uid);
@@ -230,5 +235,5 @@ export function createApp({
     await siteStats.flush().catch((err) => log.error('stats flush failed', { err }));
   }
 
-  return { httpServer, io, service, friends, parties, cups, placement, practice, showdown, reports, blocks, siteStats, broadcastOnline, onlineNow, applyModeration, startLoops, listen, close };
+  return { httpServer, io, service, friends, parties, cups, placement, practice, showdown, campus, reports, blocks, siteStats, broadcastOnline, onlineNow, applyModeration, startLoops, listen, close };
 }

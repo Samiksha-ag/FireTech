@@ -28,12 +28,19 @@ const userSchema = new Schema(
     chapters: { type: [String], default: [] }, // learning tracks: chapters passed in practice, 'arena:level'
     track: { type: String, default: null }, // learning track followed
     showdown: { type: Schema.Types.Mixed, default: null }, // Daily Showdown streak: { day, count, best, shield }
+    // Campus Wars. Never the college email itself: a one-way hash, so one email verifies one account.
+    campus: { type: Schema.Types.Mixed, default: null }, // { college, emailHash, graduationYear, verifiedAt }
+    season: { type: Schema.Types.Mixed, default: null }, // { id: '2026-Q4', matches, ratingStart }
+    lastRankedAt: { type: Number, default: null },
   },
   { timestamps: true, versionKey: false },
 );
 
 userSchema.index({ xp: -1 }); // level leaderboard
 userSchema.index({ rating: -1 }); // rank leaderboard
+// Campus boards read only verified players; one college email verifies one account.
+userSchema.index({ 'campus.college': 1 }, { partialFilterExpression: { 'campus.college': { $type: 'string' } } });
+userSchema.index({ 'campus.emailHash': 1 }, { unique: true, partialFilterExpression: { 'campus.emailHash': { $type: 'string' } } });
 
 const refreshTokenSchema = new Schema(
   {
@@ -154,6 +161,15 @@ const moderationSchema = new Schema(
   { versionKey: false, minimize: false },
 );
 
+// College display names, set by `npm run college`. A college without one shows its domain.
+const collegeSchema = new Schema(
+  {
+    _id: { type: String }, // the domain: 'iitb.ac.in'
+    name: { type: String, required: true, maxlength: 80 },
+  },
+  { versionKey: false },
+);
+
 /** Models bound to one connection, so tests can run several databases side by side. */
 // One small document per UTC day: aggregate counts only, nothing about any person.
 const dailyStatSchema = new Schema(
@@ -180,5 +196,6 @@ export function bindModels(conn) {
     ModerationAction: conn.model('ModerationAction', moderationSchema, 'moderationActions'),
     CheatFlag: conn.model('CheatFlag', cheatFlagSchema, 'cheatFlags'),
     DailyStat: conn.model('DailyStat', dailyStatSchema, 'dailyStats'),
+    College: conn.model('College', collegeSchema, 'colleges'),
   };
 }

@@ -40,13 +40,14 @@ if (config.mongoUri) {
   }
 }
 const users = db?.users ?? new MemoryUserRepo();
+const mailer = createMailer({ smtp: config.smtp, production: config.production, log });
 const auth = new AuthService({
   users,
   refreshTokens: db?.refreshTokens ?? new MemoryRefreshTokenRepo(),
   accessTokens: createAccessTokens({ secret: config.jwtSecret }),
   clock: systemClock,
   resetTokens: db?.resetTokens ?? new MemoryResetTokenRepo(),
-  mailer: createMailer({ smtp: config.smtp, production: config.production, log }),
+  mailer,
   appUrl: config.appUrl,
   log,
 });
@@ -76,6 +77,7 @@ const app = createApp({
   trustProxy: config.trustProxy,
   corsOrigins: config.corsOrigins,
   showdownStartUtcMinutes: config.showdownStartUtcMinutes,
+  mailer,
 });
 
 const rehydrated = await app.service.rehydrate();

@@ -7,3 +7,4 @@ export * from './learning.js';
 export * from './social.js';
 export * from './tracks.js';
 export * from './showdown.js';
+export * from './campus.js';

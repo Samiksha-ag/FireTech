@@ -5,9 +5,9 @@
 //   - match results: applied here for the live view, and persisted by
 //     MatchPersistence.saveMatchSummary in the same transaction as the match.
 // One process owns all live state (PRD), so the cache can't go stale.
-import { DEFAULT_CHARACTER_ID, START_RATING, rankProgress, levelProgress } from '@firetech/shared/constants';
+import { DEFAULT_CHARACTER_ID, START_RATING, rankProgress, levelProgress, seasonOf, nextSeason } from '@firetech/shared/constants';
 import { levelForXp } from '../game/rating.js';
-import { NEW_PROFILE, BOARD_FIELD, onBoard, byBoard } from '../repos/memory.js';
+import { NEW_PROFILE, BOARD_FIELD, onBoard, byBoard, DuplicateKeyError } from '../repos/memory.js';
 
 export class ProfileStore {
   #profiles = new Map();
@@ -94,6 +94,31 @@ export class ProfileStore {
   }
 
   /**
+   * A verified college, written through. One college email verifies one
+   * account: DuplicateKeyError('campusEmail') when another account has it.
+   */
+  async setCampus(uid, campus) {
+    const p = this.#profiles.get(uid);
+    if (!p) return;
+    for (const q of this.#profiles.values()) if (q.uid !== uid && q.campus?.emailHash === campus.emailHash) throw new DuplicateKeyError('campusEmail');
+    if (this.#repo && !p.dev) await this.#repo.setCampus(uid, campus);
+    p.campus = { ...campus };
+  }
+
+  /** Every verified player for the campus boards: the repository, with fresher numbers for players online now. */
+  async campusPlayers() {
+    const byUid = new Map();
+    if (this.#repo?.campusPlayers) for (const p of await this.#repo.campusPlayers()) byUid.set(p.uid, p);
+    for (const p of this.#profiles.values()) if (p.campus?.college) byUid.set(p.uid, p);
+    return [...byUid.values()];
+  }
+
+  /** College display names (domain → name); a college without one shows its domain. */
+  async collegeNames() {
+    return (await this.#repo?.collegeNames?.()) ?? new Map();
+  }
+
+  /**
    * Public cards for other players (friends lists, UID search): name, look, level
    * and rating only. Cached players answer from memory; the rest come from the
    * repository in one query. Unknown uids are left out.
@@ -146,7 +171,7 @@ export class ProfileStore {
   async publicProfile(uid) {
     const p = this.#profiles.get(uid) ?? (this.#repo ? await this.#repo.findProfile(uid) : null);
     if (!p) return null;
-    return { ...publicCard(p), xp: p.xp, matchesPlayed: p.matchesPlayed ?? 0, wins: p.wins ?? 0, rankedMatches: p.rankedMatches ?? 0 };
+    return { ...publicCard(p), xp: p.xp, matchesPlayed: p.matchesPlayed ?? 0, wins: p.wins ?? 0, rankedMatches: p.rankedMatches ?? 0, college: p.campus?.college ?? null };
   }
 
   /** What the player sees about themselves. Never includes block lists or internal fields. */
@@ -168,6 +193,9 @@ export class ProfileStore {
       chapters: [...(p.chapters ?? [])],
       track: p.track ?? null,
       showdown: p.showdown ? { ...p.showdown } : null,
+      // Never the email hash: only what the player chose to show.
+      campus: p.campus ? { college: p.campus.college, graduationYear: p.campus.graduationYear, verifiedAt: p.campus.verifiedAt } : null,
+      rankedMatches: p.rankedMatches ?? 0,
     };
   }
 
@@ -234,6 +262,8 @@ export class ProfileStore {
       p.matchesPlayed += 1;
       if (r.placement === 1) p.wins += 1;
       if (r.showdownStreak) p.showdown = { ...r.showdownStreak };
+      p.season = nextSeason(p.season, { season: seasonOf(summary.endedAt), ratingBefore: r.ratingBefore ?? p.rating });
+      if (summary.rated) p.lastRankedAt = summary.endedAt;
       if (summary.rated) {
         p.rating = r.ratingAfter;
         p.rankedMatches += 1;

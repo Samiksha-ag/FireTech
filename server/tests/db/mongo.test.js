@@ -250,6 +250,35 @@ describe('match persistence', () => {
     await store.load({ uid: user(51).uid, username: 'player_51' });
     assert.deepEqual(store.view(user(51).uid).showdown, streak, 'after a restart too');
   });
+
+  test('Campus Wars: one college email per account, a season record per match, and college names', async () => {
+    const [a, b] = [user(53), user(54)];
+    await db.users.create(a);
+    await db.users.create(b);
+    const campus = { college: 'iitb.ac.in', emailHash: 'hash-53', graduationYear: 2027, verifiedAt: 5 };
+    await db.users.setCampus(a.uid, campus);
+    await assert.rejects(db.users.setCampus(b.uid, { ...campus, verifiedAt: 6 }), (err) => err instanceof DuplicateKeyError && err.field === 'campusEmail');
+    await db.users.setCampus(b.uid, { ...campus, emailHash: 'hash-54' });
+    assert.deepEqual((await db.users.findProfile(a.uid)).campus, campus);
+
+    const Q4 = Date.UTC(2026, 11, 1);
+    const game = (matchId, endedAt, rated, ratingBefore) =>
+      summary(matchId, { ranked: rated, rated, endedAt, players: [{ uid: a.uid, isBot: false, placement: 1, xp: 10, coins: 1, ratingBefore, ratingAfter: ratingBefore + 20 }] });
+    await db.persistence.saveMatchSummary(game('c-1', Q4, false, 1200));
+    await db.persistence.saveMatchSummary(game('c-2', Q4 + 1, true, 1200));
+    let p = await db.users.findProfile(a.uid);
+    assert.deepEqual(p.season, { id: '2026-Q4', matches: 2, ratingStart: 1200 });
+    assert.equal(p.lastRankedAt, Q4 + 1);
+    await db.persistence.saveMatchSummary(game('c-3', Date.UTC(2027, 0, 2), false, 1220));
+    p = await db.users.findProfile(a.uid);
+    assert.deepEqual(p.season, { id: '2027-Q1', matches: 1, ratingStart: 1220 }, 'a new season starts over');
+
+    const players = await db.users.campusPlayers();
+    assert.deepEqual(players.map((x) => x.uid).sort(), [a.uid, b.uid]);
+    assert.equal(players.find((x) => x.uid === a.uid).season.id, '2027-Q1');
+    await db.models.College.updateOne({ _id: 'iitb.ac.in' }, { $set: { name: 'IIT Bombay' } }, { upsert: true });
+    assert.equal((await db.users.collegeNames()).get('iitb.ac.in'), 'IIT Bombay');
+  });
 });
 
 describe('friends', () => {

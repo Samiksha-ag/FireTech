@@ -71,6 +71,9 @@ export const NEW_PROFILE = Object.freeze({
   chapters: Object.freeze([]), // chapters passed in practice, as 'arena:level' (learning tracks)
   track: null, // the learning track followed, or null
   showdown: null, // Daily Showdown streak: { day, count, best, shield }, or null before the first one
+  campus: null, // Campus Wars: { college, emailHash, graduationYear, verifiedAt } once a college email is verified
+  season: null, // this season's record: { id: '2026-Q4', matches, ratingStart }
+  lastRankedAt: null, // when the last ranked match ended (ms): "active" on the campus boards
 });
 
 export const PROFILE_FIELDS = Object.keys(NEW_PROFILE);
@@ -159,6 +162,23 @@ export class MemoryUserRepo {
   async setPlacement(uid, arena, placement) {
     const u = this.#byUid.get(uid);
     if (u) u.placements = { ...u.placements, [arena]: { ...placement } };
+  }
+
+  /** One college email, one account: a second account with the same email is refused. */
+  async setCampus(uid, campus) {
+    for (const u of this.#byUid.values()) if (u.uid !== uid && u.campus?.emailHash === campus.emailHash) throw new DuplicateKeyError('campusEmail');
+    const u = this.#byUid.get(uid);
+    if (u) u.campus = { ...campus };
+  }
+
+  /** Everyone verified, with what the campus boards read. */
+  async campusPlayers() {
+    return [...this.#byUid.values()].filter((u) => u.campus?.college).map(pick);
+  }
+
+  /** College display names set by `npm run college` (Mongo only): domain → name. */
+  async collegeNames() {
+    return new Map();
   }
 
   async top(board, limit) {

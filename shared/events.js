@@ -40,6 +40,9 @@ export const CLIENT_EVENTS = Object.freeze({
   TRACK_CHOOSE: 'track:choose', // { track: id | null }: follow a learning track (saved to the account), or none
   SHOWDOWN_JOIN: 'showdown:join', // join today's Daily Showdown (while joining is open)
   SHOWDOWN_LEAVE: 'showdown:leave', // changed your mind, before it starts
+  CAMPUS_VERIFY_START: 'campus:verify:start', // { email, graduationYear }: send a code to a college email
+  CAMPUS_VERIFY_CONFIRM: 'campus:verify:confirm', // { code }: the code from that email
+  CAMPUS_GET: 'campus:get', // the campus boards
 });
 
 /** Events the server sends to clients. */
@@ -80,6 +83,9 @@ export const SERVER_EVENTS = Object.freeze({
   PRACTICE_REVEAL: 'practice:reveal', // { step, picked, correct, correctOptionId, explanation, topic, right, done }
   PRACTICE_DONE: 'practice:done', // { kind, arena, title, chapter, right, total, missed: [topic], passed }: passed = this chapter now counts as done
   SHOWDOWN_STATUS: 'showdown:status', // the same for everyone: { day, phase, startsInMs, joinOpensInMs, endsInMs, players, board: { day, entries } }; on connect and when it changes
+  CAMPUS_CODE_SENT: 'campus:code:sent', // { email (masked), college, expiresInMs, resendInMs }
+  CAMPUS_VERIFIED: 'campus:verified', // { college }; a fresh profile:update follows
+  CAMPUS_BOARDS: 'campus:boards', // { season, endsInMs, elite, activity, improved: [{ position, college, name, score, players }], you }
   SHOWDOWN_ENTRY: 'showdown:entry', // yours: { day, joined, missed, result: { position, of, score, correct } | null }
   ONLINE: 'online', // { online, inMatch, searching }: real players only, never bots; on connect and when it changes
   ERROR: 'error',
@@ -138,6 +144,13 @@ export const ERROR_CODES = Object.freeze({
   CHAPTER_LOCKED: 'CHAPTER_LOCKED',
   NO_MISTAKES: 'NO_MISTAKES',
   NOTHING_TO_PRACTISE: 'NOTHING_TO_PRACTISE',
+  NOT_COLLEGE_EMAIL: 'NOT_COLLEGE_EMAIL',
+  CAMPUS_EMAIL_TAKEN: 'CAMPUS_EMAIL_TAKEN',
+  CAMPUS_CODE_WRONG: 'CAMPUS_CODE_WRONG',
+  CAMPUS_CODE_EXPIRED: 'CAMPUS_CODE_EXPIRED',
+  CAMPUS_WAIT: 'CAMPUS_WAIT',
+  CAMPUS_CODES_TODAY: 'CAMPUS_CODES_TODAY',
+  CAMPUS_CHANGE_COOLDOWN: 'CAMPUS_CHANGE_COOLDOWN',
   SHOWDOWN_NOT_OPEN: 'SHOWDOWN_NOT_OPEN',
   SHOWDOWN_STARTED: 'SHOWDOWN_STARTED',
   NOT_IN_SHOWDOWN: 'NOT_IN_SHOWDOWN',
@@ -215,6 +228,13 @@ export const ERROR_MESSAGES = Object.freeze({
   CHAPTER_LOCKED: 'That chapter is not open at your level yet.',
   NO_MISTAKES: 'No mistakes to retry right now. Questions you miss in matches wait here until you get them right.',
   NOTHING_TO_PRACTISE: 'There are no questions for that chapter in your language yet.',
+  NOT_COLLEGE_EMAIL: 'Use your college email: one ending in .ac.in or .edu.in.',
+  CAMPUS_EMAIL_TAKEN: 'That college email already verified another FireTech account.',
+  CAMPUS_CODE_WRONG: "That code isn't right. Check the email and try again.",
+  CAMPUS_CODE_EXPIRED: 'That code has expired or was used up. Ask for a new one.',
+  CAMPUS_WAIT: 'A code is on its way. Wait a minute before asking for another.',
+  CAMPUS_CODES_TODAY: 'Too many codes today. Try again tomorrow.',
+  CAMPUS_CHANGE_COOLDOWN: 'You verified your college recently. You can change it 90 days after verifying.',
   SHOWDOWN_NOT_OPEN: 'Joining opens 10 minutes before the Daily Showdown.',
   SHOWDOWN_STARTED: "Today's Showdown has already started. See you tomorrow!",
   NOT_IN_SHOWDOWN: "You haven't joined today's Showdown.",

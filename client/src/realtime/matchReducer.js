@@ -65,6 +65,11 @@ export function initialState(me) {
     // Squad revive round: knocked out with your team still in, so the next
     // questions can bring you back (once a match). Cleared when it can't any more.
     reviveChance: false,
+    // Campus Wars: campus:boards (endsAt local) with `pending` while loading, and
+    // the verification in progress: { pending } while a code is asked for, then
+    // campus:code:sent with expiresAt / resendAt local, plus `confirming`.
+    campus: null,
+    campusVerify: null,
   };
 }
 
@@ -132,6 +137,24 @@ export function matchReducer(state, action) {
     }
     case S.SHOWDOWN_ENTRY:
       return { ...state, showdownEntry: payload };
+    case 'local:campus':
+      return { ...state, campus: { ...(state.campus ?? {}), pending: true } };
+    case S.CAMPUS_BOARDS: {
+      const { endsInMs, ...boards } = payload;
+      return { ...state, campus: { ...boards, endsAt: receivedAt + endsInMs } };
+    }
+    case 'local:campusStart':
+      return { ...state, campusVerify: { ...(state.campusVerify ?? {}), pending: true } };
+    case S.CAMPUS_CODE_SENT: {
+      const { expiresInMs, resendInMs, ...sent } = payload;
+      return { ...state, campusVerify: { ...sent, expiresAt: receivedAt + expiresInMs, resendAt: receivedAt + resendInMs } };
+    }
+    case 'local:campusConfirm':
+      return state.campusVerify ? { ...state, campusVerify: { ...state.campusVerify, confirming: true } } : state;
+    case 'local:campusCancel':
+      return { ...state, campusVerify: null };
+    case S.CAMPUS_VERIFIED:
+      return { ...state, campusVerify: null, campus: state.campus ? { ...state.campus, stale: true } : null, toast: { kind: 'info', message: `Verified: you play for ${payload.college}.`, at: receivedAt } };
 
     // ------------------------------------------------------------ friends
     case S.FRIENDS_UPDATE: {
@@ -432,6 +455,12 @@ export function matchReducer(state, action) {
       if (base.placement?.pending) base = { ...base, placement: null }; // the test was refused (cooldown, busy)
       if (base.practice?.pending) base = { ...base, practice: null }; // nothing to practise, or busy
       if (base.skills?.pending) base = { ...base, skills: { matches: base.skills.matches, arenas: base.skills.arenas } };
+      if (base.campus?.pending) base = { ...base, campus: { ...base.campus, pending: false } };
+      // A refused code request or a wrong code: the form stays, ready for another try.
+      if (base.campusVerify?.pending || base.campusVerify?.confirming) {
+        const { pending, confirming, ...rest } = base.campusVerify;
+        base = { ...base, campusVerify: rest.email ? rest : null };
+      }
       if (LEAVE_MATCH_ERRORS.has(payload.code) && base.screen === 'match') {
         return { ...base, toast, screen: 'home', match: null, round: null, reveal: null };
       }

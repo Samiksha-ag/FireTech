@@ -1,6 +1,7 @@
 // MongoDB (Atlas) repositories: the same interfaces as repos/memory.js and
 // services/persistence.js, backed by Mongoose.
 import mongoose from 'mongoose';
+import { seasonOf } from '@firetech/shared/constants';
 import { bindModels } from './models.js';
 import { opponentsFrom, answersFrom, showdownRowsFrom } from '../../services/persistence.js';
 import { summarizeCheatFlags } from '../../game/cheatSignals.js';
@@ -8,7 +9,7 @@ import { DuplicateKeyError, PROFILE_FIELDS, pairKey, friendView, BOARD_FIELD, re
 
 const PROFILE_PROJECTION = ['uid', 'username', ...PROFILE_FIELDS].join(' ');
 /** Mongoose drops empty objects on save (minimize), so a user who never took a placement test has no field. */
-const withDefaults = (doc) => ({ ...doc, placements: doc.placements ?? {}, fixed: doc.fixed ?? [], chapters: doc.chapters ?? [], track: doc.track ?? null, showdown: doc.showdown ?? null });
+const withDefaults = (doc) => ({ ...doc, placements: doc.placements ?? {}, fixed: doc.fixed ?? [], chapters: doc.chapters ?? [], track: doc.track ?? null, showdown: doc.showdown ?? null, campus: doc.campus ?? null, season: doc.season ?? null, lastRankedAt: doc.lastRankedAt ?? null });
 
 /** Opens a dedicated connection and makes sure the indexes exist. */
 export async function connectMongo(uri, { log } = {}) {
@@ -46,8 +47,30 @@ function duplicateField(err) {
 }
 
 export class MongoUserRepo {
-  constructor({ User }) {
+  constructor({ User, College }) {
     this.User = User;
+    this.College = College;
+  }
+
+  /** The unique { 'campus.emailHash': 1 } index makes "one email, one account" hold under races too. */
+  async setCampus(uid, campus) {
+    try {
+      await this.User.updateOne({ uid }, { $set: { campus } });
+    } catch (err) {
+      if (err?.code === 11000) throw new DuplicateKeyError('campusEmail');
+      throw err;
+    }
+  }
+
+  /** Served by the partial { 'campus.college': 1 } index: verified players only. */
+  async campusPlayers() {
+    const docs = await this.User.find({ 'campus.college': { $type: 'string' } }, 'uid username campus rating rankedMatches lastRankedAt season').lean();
+    return docs.map(({ _id, ...doc }) => doc);
+  }
+
+  async collegeNames() {
+    const docs = await this.College.find({}).lean();
+    return new Map(docs.map((d) => [d._id, d.name]));
   }
 
   async create({ uid, email, username, passwordHash }) {
@@ -389,6 +412,7 @@ export class MongoPersistence {
       await session.withTransaction(async () => {
         await this.Match.create([{ _id: matchId, ...rest }], { session });
         if (summary.void) return;
+        const season = seasonOf(summary.endedAt);
         // An update pipeline, so a leave penalty (negative xp) is clamped at zero in the same atomic write.
         const add = (field, n) => ({ $add: [`$${field}`, n] });
         const ops = summary.players
@@ -406,6 +430,15 @@ export class MongoPersistence {
                     rankedMatches: add('rankedMatches', summary.rated ? 1 : 0),
                     ...(summary.rated ? { rating: { $literal: p.ratingAfter } } : {}),
                     ...(p.showdownStreak ? { showdown: { $literal: p.showdownStreak } } : {}),
+                    // nextSeason() in shared/constants/campus.js, as a pipeline: same season adds one, a new one starts over.
+                    season: {
+                      $cond: [
+                        { $eq: ['$season.id', { $literal: season }] },
+                        { id: { $literal: season }, matches: { $add: [{ $ifNull: ['$season.matches', 0] }, 1] }, ratingStart: '$season.ratingStart' },
+                        { id: { $literal: season }, matches: { $literal: 1 }, ratingStart: p.ratingBefore != null ? { $literal: p.ratingBefore } : '$rating' },
+                      ],
+                    },
+                    ...(summary.rated ? { lastRankedAt: { $literal: summary.endedAt } } : {}),
                   },
                 },
               ],

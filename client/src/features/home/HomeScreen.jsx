@@ -74,7 +74,7 @@ function OnlineNow(counts) {
   );
 }
 
-export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null, onPractise = null, online = null, onOpenTracks = null, showdown = null, showdownEntry = null, onJoinShowdown = null, onLeaveShowdown = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null, onPractise = null, online = null, onOpenTracks = null, onOpenCampus = null, showdown = null, showdownEntry = null, onJoinShowdown = null, onLeaveShowdown = null }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
   const [chosenMode, setMode] = useState(lastQueue?.mode ?? MODES.SOLO);
   // A party is one team: it can't play a mode whose teams are smaller.
@@ -106,11 +106,11 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
 
   return (
     <main className="mx-auto max-w-xl px-4 pb-24 pt-5 xl:pb-10">
-      <header className="flex items-center justify-between">
+      <header className="flex flex-wrap items-center justify-between gap-y-2">
         <h1 className="text-2xl font-display font-bold uppercase tracking-wider">
           Fire<span className="text-accent">Tech</span>
         </h1>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2">
           <button
             type="button"
             onClick={onOpenLeaderboard}
@@ -118,6 +118,15 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
           >
             🏆 Leaderboard
           </button>
+          {onOpenCampus && (
+            <button
+              type="button"
+              onClick={onOpenCampus}
+              className="clip-corner-sm border border-success/60 px-2.5 py-1 font-display text-xs font-bold uppercase tracking-wider text-success hover:bg-success/10"
+            >
+              🎓 Campus
+            </button>
+          )}
           {onOpenNotes && (
             <button
               type="button"
