@@ -3,7 +3,7 @@
 import http from 'node:http';
 import { Server } from 'socket.io';
 import { createHttpApp } from './http/createHttpApp.js';
-import { ENGINE_TICK_MS, MATCHMAKING, ONLINE_BROADCAST_MS } from '@firetech/shared/constants';
+import { ENGINE_TICK_MS, MATCHMAKING, ONLINE_BROADCAST_MS, COMMUNITY } from '@firetech/shared/constants';
 import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
 import { createEmitters, userRoom } from './realtime/emitters.js';
 import { attachGateway } from './realtime/gateway.js';
@@ -15,13 +15,14 @@ import { NotesService } from './services/notesService.js';
 import { PlacementService } from './services/placementService.js';
 import { PracticeService } from './services/practiceService.js';
 import { LeaderboardService } from './services/leaderboardService.js';
-import { MemoryFriendRepo, MemoryReportRepo, MemoryDailyStatsRepo } from './repos/memory.js';
+import { MemoryFriendRepo, MemoryReportRepo, MemoryDailyStatsRepo, MemoryCommunityRepo } from './repos/memory.js';
 import { SiteStats, STATS_FLUSH_MS } from './services/siteStats.js';
 import { ReportService } from './services/reportService.js';
 import { BlockService } from './services/blockService.js';
 import { ShowdownService } from './services/showdownService.js';
 import { WarService } from './services/warService.js';
 import { SkillCardService } from './services/skillCardService.js';
+import { CommunityService } from './services/communityService.js';
 import { CampusService } from './services/campusService.js';
 import { NO_MAILER } from './auth/mailer.js';
 
@@ -52,6 +53,7 @@ export function createApp({
   showdownStartUtcMinutes = null, // moves the Daily Showdown (SHOWDOWN_TIME_UTC); null: the default time
   warSchedule = null, // moves the College War (WAR_TIME_UTC): { weekday, startUtcMinutes }; null: the default
   mailer = NO_MAILER, // campus codes go out through the same mailer as password resets
+  communityRepo = new MemoryCommunityRepo(), // Community Questions: submissions and votes
 }) {
   const siteStats = new SiteStats({ repo: statsRepo, clock, log });
   /** Open tabs per connected player: a player with three tabs is one person online. */
@@ -169,12 +171,13 @@ export function createApp({
     log,
   });
   const cards = new SkillCardService({ profiles, persistence, out, clock, log });
+  const community = new CommunityService({ repo: communityRepo, profiles, questionBank, out, clock, log });
   const campus = new CampusService({ profiles, mailer, out, clock, log });
-  const boards = new LeaderboardService({ profiles, out, clock });
+  const boards = new LeaderboardService({ profiles, out, clock, authoredCount: (uid) => community.authoredCount(uid) });
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock });
   const blocks = new BlockService({ profiles, friends, parties, out });
   const isSuspended = (uid) => profiles.isSuspended(uid, clock.now());
-  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, boards, reports, blocks, isSuspended, presence, out, clock, log });
+  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, boards, reports, blocks, isSuspended, presence, out, clock, log });
 
   /**
    * Applies moderator actions written by scripts/moderate.js to players online
@@ -209,6 +212,8 @@ export function createApp({
     showdown.forget(uid);
     war.forget(uid);
     cards.forget(uid);
+    community.forget(uid);
+    await communityRepo.removeUser(uid);
     campus.forget(uid);
     const formerFriends = await friendRepo.removeUser(uid);
     await reportRepo.removeUser(uid);
@@ -238,6 +243,9 @@ export function createApp({
     ];
     timers.push(setInterval(guarded('online broadcast', broadcastOnline), ONLINE_BROADCAST_MS));
     timers.push(setInterval(() => siteStats.flush().catch((err) => log.error('stats flush failed', { err })), STATS_FLUSH_MS));
+    const communityPoll = () => community.loadAccepted().catch((err) => log.error('community poll failed', { err }));
+    communityPoll();
+    timers.push(setInterval(communityPoll, COMMUNITY.POLL_MS));
     if (moderationRepo) {
       const poll = () => applyModeration().catch((err) => log.error('moderation poll failed', { err }));
       poll();
@@ -256,5 +264,5 @@ export function createApp({
     await siteStats.flush().catch((err) => log.error('stats flush failed', { err }));
   }
 
-  return { httpServer, io, service, friends, parties, cups, placement, practice, showdown, war, campus, reports, blocks, siteStats, broadcastOnline, onlineNow, applyModeration, startLoops, listen, close };
+  return { httpServer, io, service, friends, parties, cups, placement, practice, showdown, war, campus, community, reports, blocks, siteStats, broadcastOnline, onlineNow, applyModeration, startLoops, listen, close };
 }

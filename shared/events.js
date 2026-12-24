@@ -49,6 +49,10 @@ export const CLIENT_EVENTS = Object.freeze({
   LOADOUT_SET: 'loadout:set', // { abilities: [id] } up to two, saved to the account
   SKILL_CARD_GET: 'skillcard:get', // your Proof-of-Skill card, as it would look
   SKILL_CARD_SET: 'skillcard:set', // { public: boolean }: a public link (a new one each time), or none
+  COMMUNITY_SUBMIT: 'community:submit', // { arena, topic, difficulty, prompt, options: [4], correct: 0–3, explanation } (level 10+)
+  COMMUNITY_MINE: 'community:mine', // your submissions and today's count
+  COMMUNITY_REVIEW_NEXT: 'community:review:next', // { arena? }: a question to review (level 15+)
+  COMMUNITY_VOTE: 'community:vote', // { id, verdict: approve | reject, reason? }
 });
 
 /** Events the server sends to clients. */
@@ -96,6 +100,10 @@ export const SERVER_EVENTS = Object.freeze({
   CAMPUS_BOARDS: 'campus:boards', // { season, endsInMs, elite, activity, improved: [{ position, college, name, score, players }], you }
   SHOWDOWN_ENTRY: 'showdown:entry', // yours: { day, joined, missed, result: { position, of, score, correct } | null }
   WAR_STATUS: 'war:status', // the same for everyone: { day, phase, startsInMs, joinOpensInMs, endsInMs, teamSize, players, colleges, season, standings: [{ position, college, name, wins, losses }] }
+  COMMUNITY_SUBMITTED: 'community:submitted', // { id }; a fresh community:mine follows
+  COMMUNITY_LIST: 'community:list', // { items: [{ id, arena, topic, difficulty, prompt, status, approvals, rejections, createdAt }], today, perDay, accepted }
+  COMMUNITY_REVIEW: 'community:review', // { question: { id, arena, topic, difficulty, prompt, options, correctOptionId, explanation, approvals, rejections } | null }
+  COMMUNITY_VOTED: 'community:voted', // { id, status }
   SKILL_CARD: 'skillcard', // { card: { id, since } | null, stats: { rank, rating, rated, counted, notCounted, opponents, arenas, updatedAt } }
   WAR_ENTRY: 'war:entry', // yours: { day, college, joined, collegeJoined, state: joined|playing|bench|bye|missed|over|done|null, opponent, won }
   ONLINE: 'online', // { online, inMatch, searching }: real players only, never bots; on connect and when it changes
@@ -199,6 +207,11 @@ export const ERROR_CODES = Object.freeze({
   FINISH_MATCH_FIRST: 'FINISH_MATCH_FIRST',
   FORBIDDEN_ORIGIN: 'FORBIDDEN_ORIGIN',
   NOT_FOUND: 'NOT_FOUND',
+  COMMUNITY_LEVEL: 'COMMUNITY_LEVEL',
+  COMMUNITY_REVIEW_LEVEL: 'COMMUNITY_REVIEW_LEVEL',
+  COMMUNITY_TODAY: 'COMMUNITY_TODAY',
+  COMMUNITY_INVALID: 'COMMUNITY_INVALID',
+  COMMUNITY_GONE: 'COMMUNITY_GONE',
 });
 
 export const ERROR_MESSAGES = Object.freeze({
@@ -290,4 +303,9 @@ export const ERROR_MESSAGES = Object.freeze({
   FINISH_MATCH_FIRST: 'Finish or leave your match first.',
   FORBIDDEN_ORIGIN: 'Requests from this site are not allowed.',
   NOT_FOUND: 'Not found.',
+  COMMUNITY_LEVEL: 'Writing questions opens at level 10.',
+  COMMUNITY_REVIEW_LEVEL: 'Reviewing questions opens at level 15.',
+  COMMUNITY_TODAY: "That's 3 questions today. Come back tomorrow!",
+  COMMUNITY_INVALID: "That question isn't ready to send yet.",
+  COMMUNITY_GONE: 'That question was already decided, or you already reviewed it.',
 });

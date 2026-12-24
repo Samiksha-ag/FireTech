@@ -662,6 +662,7 @@ export class Match {
         payload.correctOptionId = q.correctOptionId;
         payload.explanation = q.explanation ?? null;
         payload.topic = topicOf(q); // for Battle Notes; sent only after answers lock
+        if (q.author?.username) payload.author = q.author.username; // a community question's writer
         payload.you = outcome;
       }
       events.push(event(S.ROUND_RESULT, toPlayer(p.uid), payload));

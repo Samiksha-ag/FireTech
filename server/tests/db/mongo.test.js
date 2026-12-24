@@ -522,6 +522,61 @@ describe('account deletion', () => {
   });
 });
 
+describe('community questions', () => {
+  const base = (id, author, createdAt) => ({
+    id,
+    author,
+    arena: 'system-design',
+    topic: 'caching',
+    difficulty: 'easy',
+    prompt: 'What is a cache hit?',
+    options: [{ id: 'a', text: 'Found in the cache' }, { id: 'b', text: 'Not found' }, { id: 'c', text: 'A crash' }, { id: 'd', text: 'A timeout' }],
+    correctOptionId: 'a',
+    explanation: 'The answer came from the cache.',
+    createdAt,
+  });
+  const t = { approvals: 3, rejections: 3 };
+
+  test('votes: one each, never your own, counted with the status in one write; the queue is oldest first', async () => {
+    const repo = db.community;
+    await repo.add(base('cq-000000000a01', 'w1', 100));
+    await repo.add(base('cq-000000000a02', 'w1', 200));
+    assert.equal(await repo.countSince('w1', 150), 1);
+    assert.equal((await repo.nextForReview('r1')).id, 'cq-000000000a01');
+    assert.equal(await repo.nextForReview('w1'), null, 'never your own');
+    assert.equal(await repo.vote('cq-000000000a01', 'w1', { verdict: 'approve', at: 1 }, t), null);
+    for (const r of ['r1', 'r2']) assert.equal((await repo.vote('cq-000000000a01', r, { verdict: 'approve', at: 1 }, t)).status, 'pending');
+    assert.equal(await repo.vote('cq-000000000a01', 'r1', { verdict: 'approve', at: 2 }, t), null, 'twice');
+    const ready = await repo.vote('cq-000000000a01', 'r3', { verdict: 'approve', at: 3 }, t);
+    assert.deepEqual([ready.status, ready.approvals, ready.votes.length], ['ready', 3, 3]);
+    const odd = await repo.vote('cq-000000000a02', 'r1', { verdict: 'reject', reason: '$where', at: 4 }, t);
+    assert.equal(odd.votes[0].reason, '$where', 'stored as text, never read as an expression');
+    assert.equal((await repo.nextForReview('r1')), null, 'r1 has seen both');
+
+    assert.deepEqual((await repo.byStatus('ready', 10)).map((q) => q.id), ['cq-000000000a01']);
+    assert.equal(await repo.decide('cq-000000000a01', 'accepted', { at: 500 }) !== null, true);
+    assert.equal(await repo.decide('cq-000000000a01', 'rejected', { note: 'no', at: 600 }), null, 'decided once');
+    assert.deepEqual((await repo.acceptedSince(400)).map((q) => q.id), ['cq-000000000a01']);
+    assert.deepEqual(await repo.acceptedSince(500), []);
+    assert.equal(await repo.acceptedCount('w1'), 1);
+  });
+
+  test('a deleted account: open questions go, accepted ones lose the author, and votes are taken back', async () => {
+    const repo = db.community;
+    await repo.add(base('cq-000000000b01', 'gone', 100));
+    await repo.add(base('cq-000000000b02', 'gone', 101));
+    await repo.decide('cq-000000000b02', 'accepted', { at: 5 });
+    await repo.add(base('cq-000000000b03', 'other', 102));
+    await repo.vote('cq-000000000b03', 'gone', { verdict: 'approve', at: 6 }, t);
+    await repo.vote('cq-000000000b03', 'r9', { verdict: 'reject', reason: 'unclear', at: 7 }, t);
+    await repo.removeUser('gone');
+    assert.equal(await repo.get('cq-000000000b01'), null);
+    assert.equal((await repo.get('cq-000000000b02')).author, null);
+    const left = await repo.get('cq-000000000b03');
+    assert.deepEqual([left.approvals, left.rejections, left.votes.map((v) => v.uid)], [0, 1, ['r9']]);
+  });
+});
+
 describe('daily site stats', () => {
   test('counts add up per day with $inc; recent() is newest first with zeros filled in', async () => {
     await db.dailyStats.inc(new Map([['2026-12-20', { views: 3, visitors: 2 }]]));

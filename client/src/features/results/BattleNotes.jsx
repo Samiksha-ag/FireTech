@@ -89,6 +89,7 @@ export default function BattleNotes({ notes, title = '📘 Battle Notes', summar
                     {n.explanation}
                   </p>
                 )}
+                {n.author && <p className="mt-1.5 text-[11px] text-muted">✍ Question by @{n.author} · from the community</p>}
               </div>
             </details>
           </motion.li>

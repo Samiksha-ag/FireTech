@@ -189,6 +189,32 @@ const dailyStatSchema = new Schema(
   { versionKey: false },
 );
 
+// Community Questions: one document per submission, with its reviewers' votes.
+const communitySchema = new Schema(
+  {
+    _id: { type: String }, // 'cq-…': also the question id once it is live
+    author: { type: String, default: null }, // uid; null once an accepted question's author deleted their account
+    arena: { type: String, required: true },
+    topic: { type: String, required: true },
+    difficulty: { type: String, required: true },
+    prompt: { type: String, required: true },
+    options: { type: [Schema.Types.Mixed], required: true },
+    correctOptionId: { type: String, required: true },
+    explanation: { type: String, required: true },
+    createdAt: { type: Number, required: true },
+    status: { type: String, required: true }, // pending → ready (3 approvals) → accepted | rejected
+    votes: { type: [Schema.Types.Mixed], default: [] }, // { uid, verdict, reason, at }
+    approvals: { type: Number, default: 0 },
+    rejections: { type: Number, default: 0 },
+    decidedAt: { type: Number, default: null },
+    note: { type: String, default: null }, // the moderator's reason for a rejection
+  },
+  { versionKey: false, minimize: false },
+);
+communitySchema.index({ author: 1, createdAt: -1 }); // your submissions, today's count
+communitySchema.index({ status: 1, createdAt: 1 }); // the review queue, the moderator's list
+communitySchema.index({ status: 1, decidedAt: 1 }); // newly accepted, for the server's poll
+
 export function bindModels(conn) {
   return {
     User: conn.model('User', userSchema, 'users'),
@@ -202,5 +228,6 @@ export function bindModels(conn) {
     CheatFlag: conn.model('CheatFlag', cheatFlagSchema, 'cheatFlags'),
     DailyStat: conn.model('DailyStat', dailyStatSchema, 'dailyStats'),
     College: conn.model('College', collegeSchema, 'colleges'),
+    CommunityQuestion: conn.model('CommunityQuestion', communitySchema, 'communityQuestions'),
   };
 }

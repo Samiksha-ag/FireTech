@@ -2,7 +2,7 @@
 // Strict objects: unknown keys are rejected, never silently passed through.
 import { z } from 'zod';
 import { CLIENT_EVENTS as C } from '../events.js';
-import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, REPORT_REASONS, TRACK_IDS, ABILITY_IDS, LOADOUT_SIZE } from '../constants/index.js';
+import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, REPORT_REASONS, TRACK_IDS, ABILITY_IDS, LOADOUT_SIZE, COMMUNITY, DIFFICULTIES, REJECT_REASON_IDS } from '../constants/index.js';
 
 const id = z.string().min(1).max(64);
 const gameUid = z.string().regex(/^\d{9}$/); // players only: bots have no UID
@@ -72,6 +72,23 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.WAR_JOIN]: z.object({}).strict(),
   [C.WAR_LEAVE]: z.object({}).strict(),
   [C.SKILL_CARD_GET]: z.object({}).strict(),
+  [C.COMMUNITY_SUBMIT]: z
+    .object({
+      arena: z.enum(COMMUNITY.ARENAS),
+      topic: z.string().min(1).max(40),
+      difficulty: z.enum(DIFFICULTIES),
+      prompt: z.string().max(COMMUNITY.PROMPT.max * 2),
+      options: z.array(z.string().max(COMMUNITY.OPTION.max * 2)).length(COMMUNITY.OPTIONS),
+      correct: z.number().int().min(0).max(COMMUNITY.OPTIONS - 1),
+      explanation: z.string().max(COMMUNITY.EXPLANATION.max * 2),
+    })
+    .strict(),
+  [C.COMMUNITY_MINE]: z.object({}).strict(),
+  [C.COMMUNITY_REVIEW_NEXT]: z.object({ arena: z.enum(COMMUNITY.ARENAS).optional() }).strict(),
+  [C.COMMUNITY_VOTE]: z
+    .object({ id: id, verdict: z.enum(['approve', 'reject']), reason: z.enum(REJECT_REASON_IDS).optional() })
+    .strict()
+    .refine((v) => v.verdict === 'approve' || v.reason, 'a rejection needs a reason'),
   [C.SKILL_CARD_SET]: z.object({ public: z.boolean() }).strict(),
   [C.PLAYER_BLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_UNBLOCK]: z.object({ uid: gameUid }).strict(),

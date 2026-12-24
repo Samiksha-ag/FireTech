@@ -9,9 +9,12 @@ export class LeaderboardService {
   /** board → { at, entries } */
   #cache = new Map();
 
-  /** @param {{ profiles: import('./profileStore.js').ProfileStore, out: object, clock: { now(): number } }} a */
-  constructor({ profiles, out, clock }) {
-    Object.assign(this, { profiles, out, clock });
+  /**
+   * @param {{ profiles: import('./profileStore.js').ProfileStore, out: object, clock: { now(): number }, authoredCount?: (uid: string) => Promise<number> }} a
+   * authoredCount: accepted community questions, for the Author badge
+   */
+  constructor({ profiles, out, clock, authoredCount = async () => 0 }) {
+    Object.assign(this, { profiles, out, clock, authoredCount });
   }
 
   async send(uid, board) {
@@ -27,7 +30,8 @@ export class LeaderboardService {
   }
 
   async profile(uid, target) {
-    this.out.toUser(uid, S.PROFILE_VIEW, { uid: target, player: await this.profiles.publicProfile(target) });
+    const player = await this.profiles.publicProfile(target);
+    this.out.toUser(uid, S.PROFILE_VIEW, { uid: target, player: player && { ...player, authored: await this.authoredCount(target) } });
     return null;
   }
 }

@@ -46,6 +46,11 @@ function Privacy() {
             not stored. Your college is shown on your public profile and counts toward your college's place on the campus boards. If you join a College War, the result is kept with the match, and the war standings show only colleges, never players.
           </li>
           <li>
+            <b>Community questions (only if you write or review one):</b> the questions you send, with when you sent them, and your reviews of others' questions (approve or
+            reject, and why). Reviewers never see who wrote a question. An accepted question is played by everyone and shows your username in Battle Notes. If you delete your
+            account, questions still in review are deleted and your reviews are taken back; accepted questions stay in the game without your name.
+          </li>
+          <li>
             <b>Your skill card (only if you make it public):</b> a random link id and when you made it public. Anyone with the link sees your username, character, level, college,
             rank and your ranked-match numbers per arena (matches, wins, accuracy). Never your email. Making it private again stops the link at once, and the card is deleted
             with your account.

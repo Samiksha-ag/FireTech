@@ -435,3 +435,92 @@ export class MemoryResetTokenRepo {
     for (const [hash, t] of this.#tokens) if (t.uid === uid) this.#tokens.delete(hash);
   }
 }
+
+/** Vote counts and the status they lead to: three approvals → ready for the moderator, three rejections → rejected. */
+export function tallyVotes(votes, status, { approvals: needApprovals, rejections: needRejections }) {
+  const approvals = votes.filter((v) => v.verdict === 'approve').length;
+  const rejections = votes.filter((v) => v.verdict === 'reject').length;
+  const next = status !== 'pending' ? status : approvals >= needApprovals ? 'ready' : rejections >= needRejections ? 'rejected' : 'pending';
+  return { approvals, rejections, status: next };
+}
+
+/**
+ * Community Questions (shared/constants/community.js):
+ *   add(doc), countSince(author, since), mine(author, limit), acceptedCount(author),
+ *   nextForReview(uid, { arena }), vote(id, uid, { verdict, reason, at }, thresholds),
+ *   byStatus(status, limit), get(id), decide(id, status, { note, at }), accepted(), acceptedSince(at), removeUser(uid)
+ */
+export class MemoryCommunityRepo {
+  #docs = new Map();
+
+  async add(doc) {
+    this.#docs.set(doc.id, { ...structuredClone(doc), status: 'pending', votes: [], approvals: 0, rejections: 0, decidedAt: null, note: null });
+    return structuredClone(this.#docs.get(doc.id));
+  }
+
+  async countSince(author, since) {
+    return [...this.#docs.values()].filter((d) => d.author === author && d.createdAt >= since).length;
+  }
+
+  async mine(author, limit) {
+    return [...this.#docs.values()].filter((d) => d.author === author).sort((a, b) => b.createdAt - a.createdAt).slice(0, limit).map((d) => structuredClone(d));
+  }
+
+  async acceptedCount(author) {
+    return [...this.#docs.values()].filter((d) => d.author === author && d.status === 'accepted').length;
+  }
+
+  async nextForReview(uid, { arena } = {}) {
+    const open = [...this.#docs.values()]
+      .filter((d) => d.status === 'pending' && d.author !== uid && !d.votes.some((v) => v.uid === uid) && (!arena || d.arena === arena))
+      .sort((a, b) => a.createdAt - b.createdAt);
+    return open[0] ? structuredClone(open[0]) : null;
+  }
+
+  async vote(id, uid, { verdict, reason = null, at }, thresholds) {
+    const d = this.#docs.get(id);
+    if (!d || d.status !== 'pending' || d.author === uid || d.votes.some((v) => v.uid === uid)) return null;
+    d.votes.push({ uid, verdict, reason, at });
+    Object.assign(d, tallyVotes(d.votes, d.status, thresholds));
+    return structuredClone(d);
+  }
+
+  async byStatus(status, limit) {
+    return [...this.#docs.values()].filter((d) => d.status === status).sort((a, b) => a.createdAt - b.createdAt).slice(0, limit).map((d) => structuredClone(d));
+  }
+
+  async get(id) {
+    const d = this.#docs.get(id);
+    return d ? structuredClone(d) : null;
+  }
+
+  /** The moderator's word: accepted or rejected, from pending or ready only. */
+  async decide(id, status, { note = null, at }) {
+    const d = this.#docs.get(id);
+    if (!d || !['pending', 'ready'].includes(d.status)) return null;
+    Object.assign(d, { status, note, decidedAt: at });
+    return structuredClone(d);
+  }
+
+  async accepted() {
+    return [...this.#docs.values()].filter((d) => d.status === 'accepted').map((d) => structuredClone(d));
+  }
+
+  async acceptedSince(at) {
+    return [...this.#docs.values()].filter((d) => d.status === 'accepted' && d.decidedAt > at).map((d) => structuredClone(d));
+  }
+
+  /** A deleted account: its open and rejected questions go, accepted ones stay without credit, and its votes are taken back. */
+  async removeUser(uid) {
+    for (const [id, d] of this.#docs) {
+      if (d.author === uid && d.status !== 'accepted') this.#docs.delete(id);
+      else {
+        if (d.author === uid) d.author = null;
+        if (d.votes.some((v) => v.uid === uid)) {
+          d.votes = d.votes.filter((v) => v.uid !== uid);
+          Object.assign(d, tallyVotes(d.votes, 'pending', { approvals: Infinity, rejections: Infinity }), { status: d.status });
+        }
+      }
+    }
+  }
+}

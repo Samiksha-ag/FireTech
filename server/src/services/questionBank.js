@@ -59,6 +59,23 @@ export class QuestionBank {
     return this.#byId.get(id) ?? null;
   }
 
+  /**
+   * Adds a question while the server runs, or replaces one with the same id
+   * (an accepted community question, or its author's credit taken off). It
+   * joins its arena's pool and, being language-free, Mixed Tech's.
+   */
+  upsert(q) {
+    validateQuestion(q);
+    const frozen = Object.freeze(structuredClone(q));
+    const old = this.#byId.get(q.id);
+    this.#byId.set(q.id, frozen);
+    for (const arena of [q.arena, ...(q.language == null && q.arena !== MIXED_ARENA ? [MIXED_ARENA] : [])]) {
+      const pool = (this.#byArena.get(arena) ?? []).filter((x) => x !== old);
+      if ((q.status ?? 'live') === 'live') pool.push(frozen);
+      this.#byArena.set(arena, pool);
+    }
+  }
+
   pool(arena) {
     return this.#byArena.get(arena) ?? [];
   }

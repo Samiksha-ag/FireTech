@@ -178,7 +178,7 @@ export const CURRICULUM = Object.freeze({
 });
 
 /** The topic a question teaches: its first tag that isn't a bookkeeping tag. */
-const BOOKKEEPING_TAGS = new Set(['sample', 'generated', 'concept']);
+const BOOKKEEPING_TAGS = new Set(['sample', 'generated', 'concept', 'community']);
 export function topicOf(question) {
   return question.tags?.find((t) => !BOOKKEEPING_TAGS.has(t)) ?? null;
 }

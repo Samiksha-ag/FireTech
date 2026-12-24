@@ -17,7 +17,8 @@
     "moderate": "node scripts/moderate.js",
     "cheat-log": "node scripts/cheat-log.js",
     "stats": "node scripts/stats.js",
-    "college": "node scripts/college.js"
+    "college": "node scripts/college.js",
+    "community": "node scripts/community.js"
   },
   "dependencies": {
     "@firetech/shared": "*",

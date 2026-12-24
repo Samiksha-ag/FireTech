@@ -63,6 +63,11 @@ export default function ProfileModal({ view, me, friends, blocked = [], reported
                   <span className="font-display font-bold uppercase tracking-wider">{rankFor(p.rating).label}</span>
                   <span className="ml-auto font-mono text-sm text-muted">{p.rating}</span>
                 </div>
+                {p.authored > 0 && (
+                  <p className="clip-corner-sm mt-3 inline-block border border-warn/60 bg-warn/10 px-2 py-0.5 text-xs font-bold text-warn">
+                    ✍ Author · {p.authored} {p.authored === 1 ? 'question' : 'questions'} in the game
+                  </p>
+                )}
                 <dl className="mt-4 grid grid-cols-4 gap-2 text-center">
                   {[
                     ['Matches', p.matchesPlayed],

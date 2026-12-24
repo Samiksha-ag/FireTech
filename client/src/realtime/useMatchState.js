@@ -228,6 +228,20 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       leaveWar() {
         emit(C.WAR_LEAVE, {});
       },
+      submitCommunityQuestion(question) {
+        dispatch({ type: 'local:communitySend' });
+        emit(C.COMMUNITY_SUBMIT, question);
+      },
+      getCommunityMine() {
+        emit(C.COMMUNITY_MINE, {});
+      },
+      nextCommunityReview(arena) {
+        dispatch({ type: 'local:communityReview' });
+        emit(C.COMMUNITY_REVIEW_NEXT, arena ? { arena } : {});
+      },
+      voteCommunityQuestion(id, verdict, reason) {
+        emit(C.COMMUNITY_VOTE, { id, verdict, ...(reason ? { reason } : {}) });
+      },
       getSkillCard() {
         emit(C.SKILL_CARD_GET, {});
       },

@@ -35,6 +35,7 @@ export async function connectMongo(uri, { log } = {}) {
     moderation: new MongoModerationRepo(models),
     cheatFlags: new MongoCheatFlagRepo(models),
     dailyStats: new MongoDailyStatsRepo(models),
+    community: new MongoCommunityRepo(models),
     persistence: new MongoPersistence(conn, models),
     close: () => conn.close(),
   };
@@ -169,6 +170,87 @@ export class MongoUserRepo {
     const field = BOARD_FIELD[board];
     const filter = board === 'rank' ? { rankedMatches: { $gt: 0 } } : {};
     return this.User.countDocuments({ ...filter, [field]: { $gt: value } });
+  }
+}
+
+const fromCommunity = ({ _id, ...doc }) => ({ id: _id, ...doc });
+
+export class MongoCommunityRepo {
+  constructor({ CommunityQuestion }) {
+    this.Q = CommunityQuestion;
+  }
+
+  async add({ id, ...doc }) {
+    const created = await this.Q.create({ _id: id, ...doc, status: 'pending', votes: [], approvals: 0, rejections: 0, decidedAt: null, note: null });
+    return fromCommunity(created.toObject());
+  }
+
+  async countSince(author, since) {
+    return this.Q.countDocuments({ author, createdAt: { $gte: since } });
+  }
+
+  async mine(author, limit) {
+    return (await this.Q.find({ author }).sort({ createdAt: -1 }).limit(limit).lean()).map(fromCommunity);
+  }
+
+  async acceptedCount(author) {
+    return this.Q.countDocuments({ author, status: 'accepted' });
+  }
+
+  /** The oldest open question this reviewer didn't write and hasn't voted on. */
+  async nextForReview(uid, { arena } = {}) {
+    const doc = await this.Q.findOne({ status: 'pending', author: { $ne: uid }, 'votes.uid': { $ne: uid }, ...(arena ? { arena } : {}) })
+      .sort({ createdAt: 1 })
+      .lean();
+    return doc ? fromCommunity(doc) : null;
+  }
+
+  /** One vote per reviewer, never on your own, and the counts and status in the same atomic write. */
+  async vote(id, uid, { verdict, reason = null, at }, { approvals, rejections }) {
+    const vote = { uid, verdict, reason, at };
+    const count = (v) => ({ $size: { $filter: { input: '$votes', cond: { $eq: ['$$this.verdict', v] } } } });
+    const doc = await this.Q.findOneAndUpdate(
+      { _id: id, status: 'pending', author: { $ne: uid }, 'votes.uid': { $ne: uid } },
+      [
+        { $set: { votes: { $concatArrays: ['$votes', [{ $literal: vote }]] } } },
+        { $set: { approvals: count('approve'), rejections: count('reject') } },
+        { $set: { status: { $cond: [{ $gte: ['$approvals', approvals] }, 'ready', { $cond: [{ $gte: ['$rejections', rejections] }, 'rejected', '$status'] }] } } },
+      ],
+      { returnDocument: 'after', lean: true, updatePipeline: true },
+    );
+    return doc ? fromCommunity(doc) : null;
+  }
+
+  async byStatus(status, limit) {
+    return (await this.Q.find({ status }).sort({ createdAt: 1 }).limit(limit).lean()).map(fromCommunity);
+  }
+
+  async get(id) {
+    const doc = await this.Q.findById(id).lean();
+    return doc ? fromCommunity(doc) : null;
+  }
+
+  async decide(id, status, { note = null, at }) {
+    const doc = await this.Q.findOneAndUpdate({ _id: id, status: { $in: ['pending', 'ready'] } }, { $set: { status, note, decidedAt: at } }, { returnDocument: 'after', lean: true });
+    return doc ? fromCommunity(doc) : null;
+  }
+
+  async accepted() {
+    return (await this.Q.find({ status: 'accepted' }).lean()).map(fromCommunity);
+  }
+
+  async acceptedSince(at) {
+    return (await this.Q.find({ status: 'accepted', decidedAt: { $gt: at } }).lean()).map(fromCommunity);
+  }
+
+  async removeUser(uid) {
+    await this.Q.deleteMany({ author: uid, status: { $ne: 'accepted' } });
+    await this.Q.updateMany({ author: uid }, { $set: { author: null } });
+    const count = (v) => ({ $size: { $filter: { input: '$votes', cond: { $eq: ['$$this.verdict', v] } } } });
+    await this.Q.updateMany({ 'votes.uid': uid }, [
+      { $set: { votes: { $filter: { input: '$votes', cond: { $ne: ['$$this.uid', uid] } } } } },
+      { $set: { approvals: count('approve'), rejections: count('reject') } },
+    ], { updatePipeline: true });
   }
 }
 

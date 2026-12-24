@@ -11,3 +11,4 @@ export * from './campus.js';
 export * from './war.js';
 export * from './skill.js';
 export * from './abilities.js';
+export * from './community.js';

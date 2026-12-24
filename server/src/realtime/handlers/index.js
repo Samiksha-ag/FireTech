@@ -36,6 +36,10 @@ const campusGet = ({ uid, campus }) => campus.boards(uid);
 const warJoin = ({ uid, war }) => war.join(uid);
 const warLeave = ({ uid, war }) => war.leave(uid);
 const skillCardGet = ({ uid, cards }) => cards.mine(uid);
+const communitySubmit = ({ uid, data, community }) => community.submit(uid, data);
+const communityMine = ({ uid, community }) => community.mine(uid);
+const communityReviewNext = ({ uid, data, community }) => community.nextReview(uid, data);
+const communityVote = ({ uid, data, community }) => community.vote(uid, data);
 const skillCardSet = ({ uid, data, cards }) => cards.setPublic(uid, data);
 
 /** Room events are registered when their phase lands; until then they are simply ignored. */
@@ -72,6 +76,10 @@ export const HANDLERS = Object.freeze({
   [C.WAR_JOIN]: warJoin,
   [C.WAR_LEAVE]: warLeave,
   [C.SKILL_CARD_GET]: skillCardGet,
+  [C.COMMUNITY_SUBMIT]: communitySubmit,
+  [C.COMMUNITY_MINE]: communityMine,
+  [C.COMMUNITY_REVIEW_NEXT]: communityReviewNext,
+  [C.COMMUNITY_VOTE]: communityVote,
   [C.SKILL_CARD_SET]: skillCardSet,
   [C.PARTY_INVITE]: partyInvite,
   [C.PARTY_RESPOND]: partyRespond,

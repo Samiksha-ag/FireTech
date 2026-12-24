@@ -74,6 +74,11 @@ export function initialState(me) {
     war: null,
     warEntry: null,
     skillCard: null, // skillcard — { card: { id, since } | null, stats }: your Proof-of-Skill card
+    // Community Questions: your list (community:list), the question you review
+    // ({ pending } while asked for, then { question | null }), and `sending` while a submission is out.
+    community: null,
+    communityReview: null,
+    communitySending: false,
   };
 }
 
@@ -114,6 +119,7 @@ function addNote(notes, round, result) {
       correct: result.you.correct,
       explanation: result.explanation ?? null,
       topic: result.topic ?? null,
+      author: result.author ?? null, // a community question's writer
     },
   ];
 }
@@ -149,6 +155,18 @@ export function matchReducer(state, action) {
       return { ...state, warEntry: payload };
     case S.SKILL_CARD:
       return { ...state, skillCard: payload };
+    case 'local:communitySend':
+      return { ...state, communitySending: true };
+    case S.COMMUNITY_SUBMITTED:
+      return { ...state, communitySending: false, communitySentAt: receivedAt, toast: { code: 'COMMUNITY_SUBMITTED', message: 'Sent for review. Thanks for writing it!', at: receivedAt } };
+    case S.COMMUNITY_LIST:
+      return { ...state, community: payload };
+    case 'local:communityReview':
+      return { ...state, communityReview: { pending: true } };
+    case S.COMMUNITY_REVIEW:
+      return { ...state, communityReview: { question: payload.question } };
+    case S.COMMUNITY_VOTED:
+      return { ...state, communityReview: state.communityReview?.question?.id === payload.id ? { voted: payload.id } : state.communityReview };
     case 'local:campus':
       return { ...state, campus: { ...(state.campus ?? {}), pending: true } };
     case S.CAMPUS_BOARDS: {
@@ -490,6 +508,8 @@ export function matchReducer(state, action) {
       if (base.practice?.pending) base = { ...base, practice: null }; // nothing to practise, or busy
       if (base.skills?.pending) base = { ...base, skills: { matches: base.skills.matches, arenas: base.skills.arenas } };
       if (base.campus?.pending) base = { ...base, campus: { ...base.campus, pending: false } };
+      if (base.communitySending) base = { ...base, communitySending: false }; // the submission was refused: the form stays filled in
+      if (base.communityReview?.pending) base = { ...base, communityReview: null };
       // A refused code request or a wrong code: the form stays, ready for another try.
       if (base.campusVerify?.pending || base.campusVerify?.confirming) {
         const { pending, confirming, ...rest } = base.campusVerify;

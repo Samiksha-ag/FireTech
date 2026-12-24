@@ -95,6 +95,7 @@ export class NotesService {
       correct: Boolean(a.correct),
       explanation: q.explanation ?? null,
       topic: topicOf(q),
+      author: q.author?.username ?? null, // a community question: who wrote it
     };
   }
 }

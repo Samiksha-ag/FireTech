@@ -9,7 +9,7 @@ import { MemoryPersistence } from './services/persistence.js';
 import { devAuthenticate } from './services/devAuth.js';
 import { AuthService } from './auth/authService.js';
 import { createAccessTokens } from './auth/tokens.js';
-import { MemoryDailyStatsRepo, MemoryFriendRepo, MemoryRefreshTokenRepo, MemoryReportRepo, MemoryResetTokenRepo, MemoryUserRepo } from './repos/memory.js';
+import { MemoryCommunityRepo, MemoryDailyStatsRepo, MemoryFriendRepo, MemoryRefreshTokenRepo, MemoryReportRepo, MemoryResetTokenRepo, MemoryUserRepo } from './repos/memory.js';
 import { createMailer } from './auth/mailer.js';
 
 let config;
@@ -71,6 +71,7 @@ const app = createApp({
   moderationRepo: db?.moderation ?? null,
   cheatFlagRepo: db?.cheatFlags ?? null,
   statsRepo: db?.dailyStats ?? new MemoryDailyStatsRepo(),
+  communityRepo: db?.community ?? new MemoryCommunityRepo(),
   authenticate,
   auth,
   cookie: config.cookie,
