@@ -161,16 +161,24 @@ export class AuthService {
     if (this.#resetMails.size > MAX_TRACKED_EMAILS) this.#resetMails.clear();
     const sent = this.#resetMails.get(email) ?? { bucket: createTokenBucket(RESET_MAIL_LIMIT, now), lastAt: -Infinity };
     this.#resetMails.set(email, sent);
-    if (now - sent.lastAt < RESET_MAIL_GAP_MS || !sent.bucket.take(now)) return;
+    // The reply never says why no email went out, so the server log does (without the address).
+    if (now - sent.lastAt < RESET_MAIL_GAP_MS || !sent.bucket.take(now)) {
+      this.log?.info('password reset email skipped: asked again too soon (2 minutes apart, 5 a day)');
+      return;
+    }
     sent.lastAt = now;
 
     const user = await this.users.findByEmail(email);
-    if (!user) return;
+    if (!user) {
+      this.log?.info('password reset email skipped: no account uses that email');
+      return;
+    }
     const token = newRefreshToken();
     await this.resetTokens.insert({ hash: hashRefreshToken(token), uid: user.uid, email, expiresAt: new Date(now + RESET_TTL_MS) });
-    this.mailer.send(resetEmail({ to: email, username: user.username, link: `${this.appUrl}/reset?token=${token}` })).catch((err) => {
-      this.log?.error('password reset email failed', { err });
-    });
+    this.mailer.send(resetEmail({ to: email, username: user.username, link: `${this.appUrl}/reset?token=${token}` })).then(
+      () => this.log?.info('password reset email sent'),
+      (err) => this.log?.error('password reset email failed', { err }),
+    );
   }
 
   /** Sets a new password from a reset link, then signs the account out everywhere. */

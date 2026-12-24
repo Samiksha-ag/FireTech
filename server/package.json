@@ -18,7 +18,8 @@
     "cheat-log": "node scripts/cheat-log.js",
     "stats": "node scripts/stats.js",
     "college": "node scripts/college.js",
-    "community": "node scripts/community.js"
+    "community": "node scripts/community.js",
+    "check-mail": "node scripts/check-mail.js"
   },
   "dependencies": {
     "@firetech/shared": "*",
