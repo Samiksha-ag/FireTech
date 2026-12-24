@@ -45,6 +45,8 @@ export const CLIENT_EVENTS = Object.freeze({
   CAMPUS_GET: 'campus:get', // the campus boards
   WAR_JOIN: 'war:join', // join this week's College War (while joining is open; counted students only)
   WAR_LEAVE: 'war:leave', // changed your mind, before it starts
+  ABILITY_USE: 'ability:use', // { matchId, roundIndex, ability }: before answering this round (casual matches)
+  LOADOUT_SET: 'loadout:set', // { abilities: [id] } up to two, saved to the account
   SKILL_CARD_GET: 'skillcard:get', // your Proof-of-Skill card, as it would look
   SKILL_CARD_SET: 'skillcard:set', // { public: boolean }: a public link (a new one each time), or none
 });
@@ -58,6 +60,8 @@ export const SERVER_EVENTS = Object.freeze({
   ANSWER_ACK: 'answer:ack', // never carries a verdict
   PLAYER_ANSWERED: 'player:answered', // presence only: who answered, never what
   ROUND_RESULT: 'round:result', // first moment a correct answer exists client-side
+  ABILITY_USED: 'ability:used', // yours: { roundIndex, ability, removed?: [optionId], abilities: [{ id, used }] }
+  PLAYER_ABILITY: 'player:ability', // to the room: { uid, roundIndex, ability }
   PLAYER_ELIMINATED: 'player:eliminated',
   PLAYER_CONNECTION: 'player:connection',
   MATCH_STATE: 'match:state', // full resumable snapshot, on rejoin only
@@ -108,6 +112,10 @@ export const ERROR_CODES = Object.freeze({
   NOT_A_PARTICIPANT: 'NOT_A_PARTICIPANT',
   WRONG_PHASE: 'WRONG_PHASE',
   STALE_ROUND: 'STALE_ROUND',
+  ABILITY_UNAVAILABLE: 'ABILITY_UNAVAILABLE',
+  ABILITY_SPENT: 'ABILITY_SPENT',
+  ABILITY_ONE_PER_ROUND: 'ABILITY_ONE_PER_ROUND',
+  ABILITY_NOT_NOW: 'ABILITY_NOT_NOW',
   PLAYER_ELIMINATED: 'PLAYER_ELIMINATED',
   ALREADY_ANSWERED: 'ALREADY_ANSWERED',
   ROUND_CLOSED: 'ROUND_CLOSED',
@@ -197,6 +205,10 @@ export const ERROR_MESSAGES = Object.freeze({
   NOT_A_PARTICIPANT: 'You are not in this match.',
   WRONG_PHASE: 'That action is not available right now.',
   STALE_ROUND: 'That round is already over.',
+  ABILITY_UNAVAILABLE: "You didn't bring that ability to this match.",
+  ABILITY_SPENT: 'You already used that ability this match.',
+  ABILITY_ONE_PER_ROUND: 'One ability per round.',
+  ABILITY_NOT_NOW: 'Use an ability before you answer.',
   PLAYER_ELIMINATED: 'You have been eliminated.',
   ALREADY_ANSWERED: 'You already answered this round.',
   ROUND_CLOSED: 'Time is up for this round.',

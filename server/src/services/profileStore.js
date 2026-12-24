@@ -83,6 +83,14 @@ export class ProfileStore {
     if (this.#repo && !p.dev) this.#repo.setTrack(uid, track).catch((err) => this.#log?.error('could not save track', { uid, err }));
   }
 
+  /** The abilities brought to casual matches. Written through. */
+  setLoadout(uid, abilities) {
+    const p = this.#profiles.get(uid);
+    if (!p) return;
+    p.loadout = [...abilities];
+    if (this.#repo && !p.dev) this.#repo.setLoadout(uid, p.loadout).catch((err) => this.#log?.error('could not save loadout', { uid, err }));
+  }
+
   /** A placement test result, written through like the character. Placements only ever rise. */
   setPlacement(uid, arena, placement) {
     const p = this.#profiles.get(uid);
@@ -213,6 +221,7 @@ export class ProfileStore {
       placements: structuredClone(p.placements ?? {}),
       chapters: [...(p.chapters ?? [])],
       track: p.track ?? null,
+      loadout: [...(p.loadout ?? [])],
       showdown: p.showdown ? { ...p.showdown } : null,
       // Never the email hash: only what the player chose to show.
       campus: p.campus ? { college: p.campus.college, graduationYear: p.campus.graduationYear, verifiedAt: p.campus.verifiedAt } : null,

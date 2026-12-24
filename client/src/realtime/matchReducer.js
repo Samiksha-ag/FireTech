@@ -304,6 +304,7 @@ export function matchReducer(state, action) {
           party: payload.party ?? [], // uids who queued together with you (you included), or []
           showdown: payload.showdown?.day ?? null, // a Daily Showdown lobby: the day it counts for
           war: payload.war?.colleges ?? null, // a College War: team id → college
+          abilities: payload.abilities ?? [], // Knowledge Abilities for this match: [{ id, used }]
           phase: 'LOBBY',
           phaseEndsAt: null,
         },
@@ -337,7 +338,7 @@ export function matchReducer(state, action) {
       if (!state.match) return state;
       return {
         ...state,
-        match: { ...state.match, phase: 'ROUND_ACTIVE' },
+        match: { ...state.match, phase: 'ROUND_ACTIVE', ...(payload.abilities ? { abilities: payload.abilities } : {}) },
         players: state.players.map((p) => ({ ...p, answered: false })),
         round: {
           roundIndex: payload.roundIndex,
@@ -351,12 +352,28 @@ export function matchReducer(state, action) {
           submitted: null,
           acked: false,
           revive: payload.revive ?? null, // { streak, needed, hp }: you are out, and this round can bring you back
+          ability: payload.ability ?? null, // the ability in effect this round (after a resume)
+          removed: payload.removed ?? [], // options Scan took away
         },
         reveal: null,
       };
 
+    case S.ABILITY_USED: {
+      if (!state.match || state.round?.roundIndex !== payload.roundIndex) return state;
+      const removed = payload.removed ?? [];
+      return {
+        ...state,
+        match: { ...state.match, abilities: payload.abilities },
+        round: { ...state.round, ability: payload.ability, removed, selected: removed.includes(state.round.selected) ? null : state.round.selected },
+      };
+    }
+
+    case S.PLAYER_ABILITY:
+      if (!state.match) return state;
+      return { ...state, feed: [...state.feed, { uid: payload.uid, ability: payload.ability, roundIndex: payload.roundIndex }].slice(-6) };
+
     case 'local:select':
-      if (!state.round || state.round.submitted) return state;
+      if (!state.round || state.round.submitted || state.round.removed?.includes(payload.optionId)) return state;
       return { ...state, round: { ...state.round, selected: payload.optionId } };
 
     case 'local:submit':
@@ -414,6 +431,7 @@ export function matchReducer(state, action) {
           language: state.match?.matchId === payload.matchId ? state.match.language : null,
           showdown: state.match?.matchId === payload.matchId ? (state.match.showdown ?? null) : null,
           war: state.match?.matchId === payload.matchId ? (state.match.war ?? null) : null,
+          abilities: payload.you?.abilities ?? [],
           phase: payload.phase,
           phaseEndsAt: payload.phaseEndsAt ? toLocal(payload.phaseEndsAt, payload.serverNow, receivedAt) : null,
         },
@@ -431,6 +449,8 @@ export function matchReducer(state, action) {
               submitted: r.answered ? 'unknown' : null,
               acked: r.answered,
               revive: r.revive ?? null,
+              ability: r.ability ?? null,
+              removed: r.removed ?? [],
             }
           : null,
         reveal: null,

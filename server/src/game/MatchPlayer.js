@@ -13,6 +13,7 @@ export function createMatchPlayer({
   bot = null,
   characterId = DEFAULT_CHARACTER_ID,
   team = null, // Duo/Squad: "team-1"…; null in Solo, where every player is their own side
+  abilities = [], // Knowledge Abilities brought to this casual match (ability ids), each usable once
 }) {
   if (!uid) throw new TypeError('A match player needs a uid');
   return {
@@ -24,6 +25,9 @@ export function createMatchPlayer({
     bot,
     characterId,
     team,
+    abilities: [...abilities],
+    usedAbilities: [],
+    activeAbility: null, // { roundIndex, id, removed? }: used this round, so a replayed round keeps it
     hp: START_HP,
     score: 0,
     streak: 0,

@@ -2,7 +2,7 @@
 // Strict objects: unknown keys are rejected, never silently passed through.
 import { z } from 'zod';
 import { CLIENT_EVENTS as C } from '../events.js';
-import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, REPORT_REASONS, TRACK_IDS } from '../constants/index.js';
+import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, REPORT_REASONS, TRACK_IDS, ABILITY_IDS, LOADOUT_SIZE } from '../constants/index.js';
 
 const id = z.string().min(1).max(64);
 const gameUid = z.string().regex(/^\d{9}$/); // players only: bots have no UID
@@ -28,6 +28,10 @@ export const CLIENT_SCHEMAS = Object.freeze({
       optionId: z.string().min(1).max(32),
       clientSentAt: z.number().optional(), // logged for cheat detection, never trusted
     })
+    .strict(),
+  [C.ABILITY_USE]: z.object({ matchId: id, roundIndex: z.number().int().min(0).max(ROUND_CAP - 1), ability: z.enum(ABILITY_IDS) }).strict(),
+  [C.LOADOUT_SET]: z
+    .object({ abilities: z.array(z.enum(ABILITY_IDS)).max(LOADOUT_SIZE).refine((a) => new Set(a).size === a.length, 'no ability twice') })
     .strict(),
   [C.MATCH_REJOIN]: z.object({ matchId: id }).strict(),
   [C.MATCH_LEAVE]: z.object({ matchId: id }).strict(),

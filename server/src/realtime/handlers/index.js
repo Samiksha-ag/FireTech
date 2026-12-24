@@ -26,6 +26,8 @@ const practiceAnswer = ({ uid, data, practice }) => practice.answer(uid, data);
 const practiceNext = ({ uid, practice }) => practice.next(uid);
 const practiceQuit = ({ uid, practice }) => practice.quit(uid);
 const trackChoose = ({ uid, data, practice }) => practice.chooseTrack(uid, data.track);
+const abilityUse = ({ uid, data, service }) => service.useAbility(uid, data);
+const loadoutSet = ({ uid, data, practice }) => practice.setLoadout(uid, data.abilities);
 const showdownJoin = ({ uid, showdown }) => showdown.join(uid);
 const showdownLeave = ({ uid, showdown }) => showdown.leave(uid);
 const campusVerifyStart = ({ uid, data, campus }) => campus.start(uid, data);
@@ -43,6 +45,8 @@ export const HANDLERS = Object.freeze({
   [C.MATCH_READY]: matchReady,
   [C.ANSWER_SUBMIT]: answerSubmit,
   [C.MATCH_REJOIN]: matchRejoin,
+  [C.ABILITY_USE]: abilityUse,
+  [C.LOADOUT_SET]: loadoutSet,
   [C.MATCH_LEAVE]: matchLeave,
   [C.FRIEND_SEARCH]: friendSearch,
   [C.FRIEND_REQUEST]: friendRequest,

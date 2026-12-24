@@ -11,6 +11,7 @@
 //   setFixed(uid, questionIds): Promise<void>            // replaces the list
 //   addChapter(uid, key): Promise<void>                  // 'arena:level', once
 //   setTrack(uid, trackId | null): Promise<void>
+//   setLoadout(uid, abilityIds): Promise<void>
 //   setPasswordHash(uid, passwordHash): Promise<void>
 //   addBlocked(uid, target) / removeBlocked(uid, target): Promise<void>
 //   top(board, limit): Promise<StoredProfile[]>          // board 'level': by xp; 'rank': by rating, ranked players only
@@ -70,6 +71,7 @@ export const NEW_PROFILE = Object.freeze({
   fixed: Object.freeze([]), // question ids missed in a match, then got right in practice (newest last, capped)
   chapters: Object.freeze([]), // chapters passed in practice, as 'arena:level' (learning tracks)
   track: null, // the learning track followed, or null
+  loadout: Object.freeze([]), // Knowledge Abilities brought to casual matches (up to two ids)
   showdown: null, // Daily Showdown streak: { day, count, best, shield }, or null before the first one
   campus: null, // Campus Wars: { college, emailHash, graduationYear, verifiedAt } once a college email is verified
   card: null, // public Proof-of-Skill card: { id, since }, or null while it is private
@@ -158,6 +160,11 @@ export class MemoryUserRepo {
   async setTrack(uid, track) {
     const u = this.#byUid.get(uid);
     if (u) u.track = track;
+  }
+
+  async setLoadout(uid, loadout) {
+    const u = this.#byUid.get(uid);
+    if (u) u.loadout = [...loadout];
   }
 
   async setPlacement(uid, arena, placement) {

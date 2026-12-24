@@ -21,6 +21,7 @@ import {
   LEAVE_XP_PENALTY,
   LEAVE_RATING_PENALTY,
   topicOf,
+  scanRemoves,
 } from '@firetech/shared/constants';
 import {
   SERVER_EVENTS as S,
@@ -137,9 +138,11 @@ export class Match {
         damage: damageForRound(this.roundIndex + 1),
         answered: Boolean(this.round.answers[uid]),
         ...(reviving ? { revive: this.#reviveInfo(p) } : {}),
+        ...this.#activeAbility(p),
       };
     }
     if (p) state.you.canRevive = this.#canRevive(p);
+    if (p?.abilities?.length) state.you.abilities = this.#abilitiesOf(p);
     return state;
   }
 
@@ -188,6 +191,34 @@ export class Match {
     ];
     if (this.#allAliveAnswered()) events.push(...this.#resolveRound(now));
     return events;
+  }
+
+  /**
+   * A Knowledge Ability, before answering this round: Scan answers with the two
+   * options it removes; Shield and Overclock work when the round is graded.
+   */
+  useAbility(uid, { roundIndex, ability }, now) {
+    const p = this.players.get(uid);
+    if (!p || p.isBot) return [this.#error(uid, ERR.NOT_A_PARTICIPANT)];
+    if (this.phase !== PHASES.ROUND_ACTIVE || roundIndex !== this.roundIndex) return [this.#error(uid, ERR.STALE_ROUND)];
+    if (!p.alive) return [this.#error(uid, ERR.PLAYER_ELIMINATED)];
+    if (!p.abilities?.includes(ability)) return [this.#error(uid, ERR.ABILITY_UNAVAILABLE)];
+    if (p.usedAbilities.includes(ability)) return [this.#error(uid, ERR.ABILITY_SPENT)];
+    if (p.activeAbility?.roundIndex === roundIndex) return [this.#error(uid, ERR.ABILITY_ONE_PER_ROUND)];
+    if (this.round.answers[uid] || now > this.round.closesAt) return [this.#error(uid, ERR.ABILITY_NOT_NOW)];
+    const active = { roundIndex, id: ability };
+    if (ability === 'scan') {
+      const q = this.questionFor(uid);
+      const order = this.plan.rounds[roundIndex].assignments[uid].optionOrder;
+      active.removed = scanRemoves(order, q.correctOptionId);
+      if (!active.removed.length) return [this.#error(uid, ERR.ABILITY_NOT_NOW)]; // two options: nothing to remove
+    }
+    p.usedAbilities.push(ability);
+    p.activeAbility = active;
+    return [
+      event(S.ABILITY_USED, toPlayer(uid), { roundIndex, ability, ...(active.removed ? { removed: active.removed } : {}), abilities: this.#abilitiesOf(p) }),
+      event(S.PLAYER_ABILITY, ROOM, { uid, roundIndex, ability }),
+    ];
   }
 
   dropPlayer(uid, now) {
@@ -439,6 +470,22 @@ export class Match {
     return event(S.ERROR, toPlayer(uid), { code, message: ERROR_MESSAGES[code] });
   }
 
+  /** The abilities a player brought, and which are spent. */
+  #abilitiesOf(p) {
+    return p.abilities.map((id) => ({ id, used: p.usedAbilities.includes(id) }));
+  }
+
+  /** The ability in effect this round, for a round start or a rejoin: { ability, removed? } or nothing. */
+  #activeAbility(p) {
+    const a = p?.activeAbility;
+    if (!a || a.roundIndex !== this.roundIndex) return {};
+    return { ability: a.id, ...(a.removed ? { removed: a.removed } : {}) };
+  }
+
+  #abilityThisRound(p) {
+    return p.activeAbility?.roundIndex === this.roundIndex ? p.activeAbility.id : null;
+  }
+
   #snapshotEvent() {
     return event(I.MATCH_SNAPSHOT, SYSTEM, { matchId: this.id, snapshot: this.snapshot() });
   }
@@ -503,6 +550,7 @@ export class Match {
           deadlineAt: this.round.deadlineAt,
           serverNow: now,
           ...(reviving ? { revive: this.#reviveInfo(p) } : {}),
+          ...(p.alive && p.abilities?.length ? { abilities: this.#abilitiesOf(p), ...this.#activeAbility(p) } : {}),
         }),
       );
     }
@@ -546,6 +594,7 @@ export class Match {
       const correct = isCorrect(p);
       const covered = !correct && rightBySide.has(sideOf(p)); // a teammate answered right
       const latencyMs = a ? a.receivedAt - round.dispatchedAt : null;
+      const ability = this.#abilityThisRound(p);
       let points = 0;
       let damageTaken = 0;
       if (correct) {
@@ -554,18 +603,20 @@ export class Match {
           windowMs: plan.windowMs,
           streak: p.streak,
         });
+        if (ability === 'overclock') points *= 2;
         p.score += points;
         p.streak += 1;
         p.correctCount += 1;
-      } else {
+      } else if (ability !== 'shield') {
         damageTaken = Math.min(p.hp, covered ? Math.round(damage * COVER_FACTOR) : damage);
         p.hp -= damageTaken;
         p.streak = 0;
       }
       if (a) p.latencies.push(latencyMs);
-      outcomes.set(p.uid, { correct, points, damage: damageTaken, hp: p.hp, ...(covered ? { covered: true } : {}) });
+      const shielded = !correct && ability === 'shield';
+      outcomes.set(p.uid, { correct, points, damage: damageTaken, hp: p.hp, ...(covered ? { covered: true } : {}), ...(ability ? { ability } : {}), ...(shielded ? { shielded: true } : {}) });
       const clientLagMs = a?.clientSentAt != null ? a.receivedAt - a.clientSentAt : null; // see game/cheatSignals.js
-      answers.push({ uid: p.uid, isBot: p.isBot, questionId: q.id, optionId: a?.optionId ?? null, correct, latencyMs, ...(p.isBot ? {} : { clientLagMs }) });
+      answers.push({ uid: p.uid, isBot: p.isBot, questionId: q.id, optionId: a?.optionId ?? null, correct, latencyMs, ...(ability ? { ability } : {}), ...(p.isBot ? {} : { clientLagMs }) });
     }
     this.history.push({ roundIndex: this.roundIndex, difficulty: plan.difficulty, answers });
 

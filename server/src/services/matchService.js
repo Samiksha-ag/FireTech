@@ -3,7 +3,7 @@
 // through the `out` port (realtime/emitters.js) and to storage only through
 // `persistence` and `profiles`.
 import { randomUUID } from 'node:crypto';
-import { MODES, RANKED_MODES, teamSizeFor, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked, learningLevel, nextStreak, WAR_MODE } from '@firetech/shared/constants';
+import { MODES, RANKED_MODES, teamSizeFor, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked, learningLevel, nextStreak, WAR_MODE, abilitiesAllowed, unlockedAbilities, LOADOUT_SIZE } from '@firetech/shared/constants';
 import { SERVER_EVENTS as S, INTERNAL_EVENTS as I, ERROR_CODES as ERR } from '@firetech/shared/events';
 import { Match } from '../game/Match.js';
 import { MatchRegistry } from '../game/MatchRegistry.js';
@@ -226,6 +226,13 @@ export class MatchService {
     return null;
   }
 
+  useAbility(uid, { matchId, roundIndex, ability }) {
+    const match = this.#ownMatch(uid, matchId);
+    if (typeof match === 'string') return match;
+    this.#dispatch(match.id, match.useAbility(uid, { roundIndex, ability }, this.clock.now()));
+    return null;
+  }
+
   rejoin(uid, { matchId }) {
     const match = this.#ownMatch(uid, matchId);
     if (typeof match === 'string') return match;
@@ -374,6 +381,9 @@ export class MatchService {
           rng: this.rng,
         });
     const botRating = Math.round(humans.reduce((sum, h) => sum + h.rating, 0) / humans.length);
+    // Knowledge Abilities: casual Solo/Duo/Squad only, and only the ones the player's practice has unlocked here.
+    const withAbilities = abilitiesAllowed({ mode, ranked, showdown, war, cup });
+    const abilitiesOf = (h) => (withAbilities ? (h.loadout ?? []).filter((id) => unlockedAbilities(h.chapters, arena).includes(id)).slice(0, LOADOUT_SIZE) : []);
     const teamSize = teamSizeFor(mode);
     const teamOf = teamSize > 1 ? assignTeams(tickets, botUids, teamSize) : null;
     const players = [
@@ -384,6 +394,7 @@ export class MatchService {
         rankedMatches: h.rankedMatches,
         characterId: h.characterId,
         team: teamOf?.get(h.uid) ?? null,
+        abilities: abilitiesOf(h),
       })),
       ...botUids.map((uid, i) => ({
         ...createBotPlayer({ uid, plan, rng: this.rng, rating: botRating }),
@@ -422,6 +433,7 @@ export class MatchService {
         ...(war ? { war: { day: war.day, colleges: war.colleges } } : {}), // a College War: team id → college
         players: roster,
         botFlags: roster.map((p) => p.isBot),
+        abilities: players.find((p) => p.uid === h.uid).abilities.map((id) => ({ id, used: false })), // yours for this match ([] when not allowed)
       });
     }
     this.log.info('match formed', { matchId: match.id, humans: humans.length, bots });

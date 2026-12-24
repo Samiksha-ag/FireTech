@@ -177,6 +177,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onOpenLeaderboard={() => setPage('leaderboard')}
           onOpenCampus={() => setPage('campus')}
           onOpenSkillCard={() => setPage('skillcard')}
+          onSetLoadout={actions.setLoadout}
           warOpen={state.war?.phase === 'open' && Boolean(state.profile?.campus)}
           cup={state.cup}
           onOpenCup={() => setPage('cup')}

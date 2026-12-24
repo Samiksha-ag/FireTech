@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import AbilityPicker from './AbilityPicker.jsx';
 import { motion } from 'framer-motion';
 import { ARENAS, MATCHMAKING, DEFAULT_CHARACTER_ID, MODES, COVER_FACTOR, languageName, teamSizeFor, tierForLevel, learningLevel, CURRICULUM } from '@firetech/shared/constants';
 import ProfileCard from './ProfileCard.jsx';
@@ -74,7 +75,7 @@ function OnlineNow(counts) {
   );
 }
 
-export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null, onPractise = null, online = null, onOpenTracks = null, onOpenCampus = null, onOpenSkillCard = null, warOpen = false, showdown = null, showdownEntry = null, onJoinShowdown = null, onLeaveShowdown = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null, onPractise = null, online = null, onOpenTracks = null, onOpenCampus = null, onOpenSkillCard = null, onSetLoadout = null, warOpen = false, showdown = null, showdownEntry = null, onJoinShowdown = null, onLeaveShowdown = null }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
   const [chosenMode, setMode] = useState(lastQueue?.mode ?? MODES.SOLO);
   // A party is one team: it can't play a mode whose teams are smaller.
@@ -272,6 +273,10 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
                 Everyone in a match gets the same questions. You meet players who chose {languageName(language)} first; after {MATCHMAKING.LANGUAGE_MIX_AFTER_MS / 1000}s, players of any language, with language-free questions only.
               </p>
             </section>
+          )}
+
+          {onSetLoadout && profile && (
+            <AbilityPicker profile={profile} arena={arena} arenaName={ARENAS.find((a) => a.id === arena)?.name.replace(' Arena', '') ?? arena} onChange={onSetLoadout} />
           )}
 
           <LearningPath

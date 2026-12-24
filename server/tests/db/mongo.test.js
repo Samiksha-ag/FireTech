@@ -251,6 +251,14 @@ describe('match persistence', () => {
     assert.deepEqual(store.view(user(51).uid).showdown, streak, 'after a restart too');
   });
 
+  test('Knowledge Abilities: the loadout is saved to the account; an old account has none', async () => {
+    const u = user(57);
+    await db.users.create(u);
+    assert.deepEqual((await db.users.findProfile(u.uid)).loadout, []);
+    await db.users.setLoadout(u.uid, ['shield', 'scan']);
+    assert.deepEqual((await db.users.findProfile(u.uid)).loadout, ['shield', 'scan']);
+  });
+
   test('Proof-of-Skill: rated history with only the answer fields, and a card id that belongs to one player', async () => {
     const [a, b] = [user(55), user(56)];
     await db.users.create(a);

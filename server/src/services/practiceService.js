@@ -120,6 +120,14 @@ export class PracticeService {
     this.#sessions.delete(uid);
   }
 
+  /** The Knowledge Abilities to bring to casual matches (up to two). Saved to the account; locked ones simply stay home. */
+  setLoadout(uid, abilities) {
+    if (!this.profiles.get(uid)) return ERR.INTERNAL;
+    this.profiles.setLoadout(uid, abilities);
+    this.out.toUser(uid, S.PROFILE_UPDATE, this.profiles.view(uid));
+    return null;
+  }
+
   /** Follow a learning track, or none. Saved to the account, so every device shows it. */
   chooseTrack(uid, track) {
     if (!this.profiles.get(uid)) return ERR.INTERNAL;

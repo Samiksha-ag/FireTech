@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ARENAS, DAMAGE_CAP, LEAVE_XP_PENALTY, LEAVE_RATING_PENALTY, REVIVE, characterById, languageName, tierById } from '@firetech/shared/constants';
+import { ARENAS, DAMAGE_CAP, LEAVE_XP_PENALTY, LEAVE_RATING_PENALTY, REVIVE, characterById, languageName, tierById, abilityById } from '@firetech/shared/constants';
 
 /** A match's `difficulty` is its learning tier id (older matches: a plain difficulty). */
 const tierLabel = (key) => tierById(key)?.name ?? key;
@@ -112,7 +112,14 @@ export default function ArenaScreen({ state, actions }) {
         {match.phase === 'COUNTDOWN' && round && <Countdown endsAt={match.phaseEndsAt} resuming />}
         {/* Spectators don't get new questions; they still see the round that knocked them out. */}
         {(match.phase === 'ROUND_ACTIVE' || resolving) && round && (!spectating || reveal?.you || reviving) && (
-          <Round round={round} reveal={resolving ? reveal : null} spectating={spectating && !round.revive} actions={actions} />
+          <Round
+            round={round}
+            reveal={resolving ? reveal : null}
+            spectating={spectating && !round.revive}
+            actions={actions}
+            abilities={spectating ? [] : (match.abilities ?? [])}
+            othersUsed={feed.filter((e) => e.ability && e.roundIndex === round.roundIndex && e.uid !== me.uid).map((e) => ({ ...e, username: players.find((p) => p.uid === e.uid)?.username ?? 'A player' }))}
+          />
         )}
       </div>
 
@@ -252,7 +259,7 @@ function Countdown({ endsAt, resuming }) {
 
 const FORMAT_HINT = { 'output-prediction': 'Predict the output', debugging: 'Find the bug' };
 
-function Round({ round, reveal, spectating, actions }) {
+function Round({ round, reveal, spectating, actions, abilities = [], othersUsed = [] }) {
   const reduce = useReducedMotion();
   const { question } = round;
   const locked = Boolean(round.submitted) || Boolean(reveal) || spectating;
@@ -265,7 +272,7 @@ function Round({ round, reveal, spectating, actions }) {
       const n = Number(e.key);
       if (n >= 1 && n <= question.options.length) {
         e.preventDefault();
-        actions.select(question.options[n - 1].id);
+        actions.select(question.options[n - 1].id); // the reducer ignores an option Scan removed
       } else if (e.key === 'Enter' && round.selected) {
         e.preventDefault();
         actions.submit(round.selected);
@@ -282,6 +289,7 @@ function Round({ round, reveal, spectating, actions }) {
       return 'dim';
     }
     if (id === round.submitted) return 'locked';
+    if (round.removed?.includes(id)) return 'dim';
     if (id === round.selected) return 'selected';
     return 'idle';
   }
@@ -318,6 +326,15 @@ function Round({ round, reveal, spectating, actions }) {
         )}
       </motion.div>
 
+      {abilities.length > 0 && !reveal && !round.revive && (
+        <AbilityBar abilities={abilities} active={round.ability} disabled={Boolean(round.submitted) || Boolean(round.ability)} onUse={actions.activateAbility} />
+      )}
+      {othersUsed.length > 0 && !reveal && (
+        <p className="mt-2 text-xs text-muted" aria-live="polite">
+          {othersUsed.map((e) => `${e.username} used ${abilityById(e.ability)?.icon ?? ''} ${abilityById(e.ability)?.name ?? e.ability}`).join(' · ')}
+        </p>
+      )}
+
       <div className="mt-3 space-y-2">
         {question.options.map((o, i) => (
           <OptionCard
@@ -326,7 +343,7 @@ function Round({ round, reveal, spectating, actions }) {
             option={o}
             code={isCode}
             state={optionState(o.id)}
-            disabled={locked}
+            disabled={locked || Boolean(round.removed?.includes(o.id))}
             onPick={actions.submit}
           />
         ))}
@@ -342,6 +359,34 @@ function Round({ round, reveal, spectating, actions }) {
         {reveal && <Outcome reveal={reveal} answered={Boolean(round.submitted)} />}
       </div>
     </section>
+  );
+}
+
+/** Knowledge Abilities: one per round, each once a match, before answering. */
+function AbilityBar({ abilities, active, disabled, onUse }) {
+  return (
+    <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Abilities">
+      {abilities.map(({ id, used }) => {
+        const a = abilityById(id);
+        const on = active === id;
+        return (
+          <button
+            key={id}
+            type="button"
+            disabled={used || disabled}
+            onClick={() => onUse(id)}
+            title={a?.blurb}
+            className={`clip-corner-sm border px-2.5 py-1 font-display text-xs font-bold uppercase tracking-wider ${
+              on ? 'border-warn bg-warn/20 text-warn' : used ? 'border-line text-muted line-through opacity-50' : 'border-accent/70 text-accent hover:bg-accent/10 disabled:opacity-40'
+            }`}
+            aria-pressed={on}
+          >
+            {a?.icon} {a?.name ?? id}
+            {on && ' · on'}
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -380,6 +425,8 @@ function Outcome({ reveal, answered }) {
         </p>
       )}
       {you?.covered && <p className="mt-1 text-xs text-success">🛡 Covered: a teammate got theirs right, so you took half damage.</p>}
+      {you?.shielded && <p className="mt-1 text-xs text-success">🛡 Shield held: no HP lost, and your streak lives on.</p>}
+      {you?.ability === 'overclock' && you.correct && <p className="mt-1 text-xs text-warn">⚡ Overclocked: double points.</p>}
       {reveal.explanation && (
         <div className="mt-2 border-l-2 border-accent pl-2.5 text-sm">
           <div className="text-[10px] font-display font-bold uppercase tracking-widest text-accent">

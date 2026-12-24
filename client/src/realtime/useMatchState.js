@@ -80,6 +80,15 @@ export function useMatchState(identity, { onAuthLost } = {}) {
         play('lockIn');
         emit(C.ANSWER_SUBMIT, { matchId: match.matchId, roundIndex: round.roundIndex, optionId, clientSentAt: Date.now() });
       },
+      /** A Knowledge Ability, before answering this round. */
+      activateAbility(ability) {
+        const { match, round } = stateRef.current;
+        if (!match || !round || round.submitted || round.ability) return;
+        emit(C.ABILITY_USE, { matchId: match.matchId, roundIndex: round.roundIndex, ability });
+      },
+      setLoadout(abilities) {
+        emit(C.LOADOUT_SET, { abilities });
+      },
       /** Exit button. The server answers with match:left, which takes us home. */
       leaveMatch() {
         const { match } = stateRef.current;
