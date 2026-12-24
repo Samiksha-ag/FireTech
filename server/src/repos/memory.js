@@ -34,7 +34,7 @@
 //   markApplied(ids, now): Promise<void>
 //   history(uid): Promise<{ action, detail, at }[]>
 // }
-// ReportSummary = { target, username, reporters, reasons: { [reason]: count }, matchIds, lastAt }
+// ReportSummary = { target, username, reporters, reasons: { [reason]: count }, matchIds, messages: [{ at, channel, text }], lastAt }
 // interface RefreshTokenRepo {
 //   insert({ hash, uid, username, family, expiresAt }): Promise<void>
 //   markUsed(hash, now): Promise<{ status: 'fresh' | 'reused' | 'missing', token? }>
@@ -279,15 +279,16 @@ export const reportKey = ({ reporter, target, reason }) => `${reporter}:${target
 export function summarizeReports(reports, limit) {
   const byTarget = new Map();
   for (const r of reports) {
-    const s = byTarget.get(r.target) ?? { target: r.target, username: r.targetUsername, reporterSet: new Set(), reasons: {}, matchIds: new Set(), lastAt: r.at };
+    const s = byTarget.get(r.target) ?? { target: r.target, username: r.targetUsername, reporterSet: new Set(), reasons: {}, matchIds: new Set(), lines: new Map(), lastAt: r.at };
     s.reporterSet.add(r.reporter);
+    for (const m of r.messages ?? []) s.lines.set(`${+m.at}:${m.text}`, m); // reporters of one chat send the same lines
     s.reasons[r.reason] = (s.reasons[r.reason] ?? 0) + 1;
     if (r.matchId) s.matchIds.add(r.matchId);
     if (r.at >= s.lastAt) Object.assign(s, { lastAt: r.at, username: r.targetUsername });
     byTarget.set(r.target, s);
   }
   return [...byTarget.values()]
-    .map(({ reporterSet, matchIds, ...s }) => ({ ...s, reporters: reporterSet.size, matchIds: [...matchIds] }))
+    .map(({ reporterSet, matchIds, lines, ...s }) => ({ ...s, reporters: reporterSet.size, matchIds: [...matchIds], messages: [...lines.values()].sort((a, b) => a.at - b.at).slice(-10) }))
     .sort((a, b) => b.reporters - a.reporters || b.lastAt - a.lastAt)
     .slice(0, limit);
 }

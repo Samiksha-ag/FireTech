@@ -96,6 +96,13 @@ export class MatchService {
     return this.#registry.matchIdForPlayer(uid);
   }
 
+  /** For chat and voice: `uid`'s team in their live match, or null (see Match.teamOf). */
+  teamOf(uid) {
+    const matchId = this.matchIdFor(uid);
+    const team = matchId ? this.#registry.get(matchId)?.teamOf(uid) : null;
+    return team ? { matchId, ...team } : null;
+  }
+
   isQueued(uid) {
     return this.#queued.has(uid);
   }

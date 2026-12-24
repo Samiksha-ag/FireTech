@@ -24,10 +24,13 @@ import { WarService } from './services/warService.js';
 import { SkillCardService } from './services/skillCardService.js';
 import { CommunityService } from './services/communityService.js';
 import { CampusService } from './services/campusService.js';
+import { ChatService } from './services/chatService.js';
 import { NO_MAILER } from './auth/mailer.js';
 
-/** Oversized payloads are dropped at the transport, before any handler runs. */
-const MAX_PAYLOAD_BYTES = 4096;
+/** Oversized payloads are dropped at the transport, before any handler runs. A voice offer (SDP) is the biggest. */
+const MAX_PAYLOAD_BYTES = 16_384;
+/** How often voice lists drop players whose team or party changed (a match began or ended). */
+const VOICE_REFRESH_MS = 2_000;
 /** How often the server picks up moderator actions (a find on an indexed field: nothing for Atlas). */
 export const MODERATION_POLL_MS = 30_000;
 
@@ -54,6 +57,7 @@ export function createApp({
   warSchedule = null, // moves the College War (WAR_TIME_UTC): { weekday, startUtcMinutes }; null: the default
   mailer = NO_MAILER, // campus codes go out through the same mailer as password resets
   communityRepo = new MemoryCommunityRepo(), // Community Questions: submissions and votes
+  turn = null, // voice relay (TURN_URLS + TURN_SECRET): { urls, secret }; without it voice uses STUN only
 }) {
   const siteStats = new SiteStats({ repo: statsRepo, clock, log });
   /** Open tabs per connected player: a player with three tabs is one person online. */
@@ -127,6 +131,7 @@ export function createApp({
       cups.matchFinished(summary);
       showdown.matchFinished(summary);
       war.matchFinished(summary);
+      chat.refresh();
     },
     cheatFlags: cheatFlagRepo,
   });
@@ -174,10 +179,11 @@ export function createApp({
   const community = new CommunityService({ repo: communityRepo, profiles, questionBank, out, clock, log });
   const campus = new CampusService({ profiles, mailer, out, clock, log });
   const boards = new LeaderboardService({ profiles, out, clock, authoredCount: (uid) => community.authoredCount(uid) });
-  const reports = new ReportService({ repo: reportRepo, profiles, out, clock });
+  const chat = new ChatService({ out, clock, profiles, matches: service, parties, turn, log });
+  const reports = new ReportService({ repo: reportRepo, profiles, out, clock, chat });
   const blocks = new BlockService({ profiles, friends, parties, out });
   const isSuspended = (uid) => profiles.isSuspended(uid, clock.now());
-  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, boards, reports, blocks, isSuspended, presence, out, clock, log });
+  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, chat, boards, reports, blocks, isSuspended, presence, out, clock, log });
 
   /**
    * Applies moderator actions written by scripts/moderate.js to players online
@@ -213,6 +219,7 @@ export function createApp({
     war.forget(uid);
     cards.forget(uid);
     community.forget(uid);
+    chat.forget(uid);
     await communityRepo.removeUser(uid);
     campus.forget(uid);
     const formerFriends = await friendRepo.removeUser(uid);
@@ -240,6 +247,7 @@ export function createApp({
       setInterval(guarded('practice tick', () => practice.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
       setInterval(guarded('showdown tick', () => showdown.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
       setInterval(guarded('war tick', () => war.tick()), matchmakingConfig?.TICK_MS ?? MATCHMAKING.TICK_MS),
+      setInterval(guarded('voice refresh', () => chat.refresh()), VOICE_REFRESH_MS),
     ];
     timers.push(setInterval(guarded('online broadcast', broadcastOnline), ONLINE_BROADCAST_MS));
     timers.push(setInterval(() => siteStats.flush().catch((err) => log.error('stats flush failed', { err })), STATS_FLUSH_MS));
@@ -264,5 +272,5 @@ export function createApp({
     await siteStats.flush().catch((err) => log.error('stats flush failed', { err }));
   }
 
-  return { httpServer, io, service, friends, parties, cups, placement, practice, showdown, war, campus, community, reports, blocks, siteStats, broadcastOnline, onlineNow, applyModeration, startLoops, listen, close };
+  return { httpServer, io, service, friends, parties, cups, placement, practice, showdown, war, campus, community, chat, reports, blocks, siteStats, broadcastOnline, onlineNow, applyModeration, startLoops, listen, close };
 }

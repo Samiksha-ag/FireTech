@@ -72,6 +72,7 @@ const app = createApp({
   cheatFlagRepo: db?.cheatFlags ?? null,
   statsRepo: db?.dailyStats ?? new MemoryDailyStatsRepo(),
   communityRepo: db?.community ?? new MemoryCommunityRepo(),
+  turn: config.turn,
   authenticate,
   auth,
   cookie: config.cookie,

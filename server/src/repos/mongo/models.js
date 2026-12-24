@@ -129,6 +129,8 @@ const reportSchema = new Schema(
     reason: { type: String, required: true },
     matchId: { type: String, default: null },
     at: { type: Date, required: true },
+    // A chat report: what the player typed lately, as the server last saw it.
+    messages: { type: [{ _id: false, at: Date, channel: String, text: String }], default: undefined },
     reviewedAt: { type: Date, default: null }, // a moderator has looked at it
   },
   { versionKey: false },

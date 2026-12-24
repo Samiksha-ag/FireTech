@@ -2,7 +2,7 @@
 // Strict objects: unknown keys are rejected, never silently passed through.
 import { z } from 'zod';
 import { CLIENT_EVENTS as C } from '../events.js';
-import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, REPORT_REASONS, TRACK_IDS, ABILITY_IDS, LOADOUT_SIZE, COMMUNITY, DIFFICULTIES, REJECT_REASON_IDS } from '../constants/index.js';
+import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, REPORT_REASONS, TRACK_IDS, ABILITY_IDS, LOADOUT_SIZE, COMMUNITY, DIFFICULTIES, REJECT_REASON_IDS, CHAT, QUICK_CHAT_IDS, VOICE } from '../constants/index.js';
 
 const id = z.string().min(1).max(64);
 const gameUid = z.string().regex(/^\d{9}$/); // players only: bots have no UID
@@ -93,6 +93,15 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.PLAYER_BLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_UNBLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_REPORT]: z.object({ uid: gameUid, reason: z.enum(REPORT_REASONS), matchId: id.optional() }).strict(),
+  // Typed text is cleaned on the server (cleanChatText); this only bounds it.
+  [C.CHAT_SEND]: z.union([
+    z.object({ channel: z.enum(CHAT.CHANNELS), text: z.string().max(CHAT.MAX_LENGTH * 2) }).strict(),
+    z.object({ channel: z.enum(CHAT.CHANNELS), quick: z.enum(QUICK_CHAT_IDS) }).strict(),
+  ]),
+  [C.VOICE_SET]: z.object({ on: z.boolean(), muted: z.boolean() }).strict(),
+  [C.VOICE_SIGNAL]: z
+    .object({ to: gameUid, signal: z.object({ type: z.enum(['offer', 'answer']), sdp: z.string().min(1).max(VOICE.SDP_MAX) }).strict() })
+    .strict(),
 });
 
 /** @returns {{ ok: true, data: object } | { ok: false }} */

@@ -416,9 +416,21 @@ describe('reports', () => {
       reporters: 2,
       reasons: { cheating: 1, 'offensive-name': 1 },
       matchIds: ['m-7'],
+      messages: [],
       lastAt: at(3).toISOString(),
     });
     assert.equal(next.target, '8');
+  });
+
+  test('a chat report keeps the lines it was about', async () => {
+    const at = (m) => new Date(Date.UTC(2026, 11, 24, 12, m));
+    const lines = [{ at: at(1), channel: 'team', text: 'you are useless' }, { at: at(2), channel: 'team', text: '•••• off' }];
+    const report = (reporter) => ({ reporter, target: '77', targetUsername: 'rude', reason: 'chat', matchId: 'm-1', at: at(3), messages: lines });
+    assert.equal(await db.reports.add(report('10')), true);
+    assert.equal(await db.reports.add(report('11')), true);
+    const row = (await db.reports.summary(10)).find((x) => x.target === '77');
+    assert.equal(row.reporters, 2);
+    assert.deepEqual(row.messages.map((m) => [m.channel, m.text, m.at.toISOString()]), lines.map((m) => [m.channel, m.text, m.at.toISOString()]), 'the same lines from two reporters appear once');
   });
 });
 

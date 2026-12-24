@@ -53,6 +53,9 @@ export const CLIENT_EVENTS = Object.freeze({
   COMMUNITY_MINE: 'community:mine', // your submissions and today's count
   COMMUNITY_REVIEW_NEXT: 'community:review:next', // { arena? }: a question to review (level 15+)
   COMMUNITY_VOTE: 'community:vote', // { id, verdict: approve | reject, reason? }
+  CHAT_SEND: 'chat:send', // { channel: team | party, text } (level 3+, not while a question is open) or { channel, quick: id }
+  VOICE_SET: 'voice:set', // { on, muted }: join or leave your team's or party's voice, and your mic state (level 3+)
+  VOICE_SIGNAL: 'voice:signal', // { to, signal: { type: offer | answer, sdp } }: WebRTC set-up for one voice peer
 });
 
 /** Events the server sends to clients. */
@@ -107,6 +110,10 @@ export const SERVER_EVENTS = Object.freeze({
   SKILL_CARD: 'skillcard', // { card: { id, since } | null, stats: { rank, rating, rated, counted, notCounted, opponents, arenas, updatedAt } }
   WAR_ENTRY: 'war:entry', // yours: { day, college, joined, collegeJoined, state: joined|playing|bench|bye|missed|over|done|null, opponent, won }
   ONLINE: 'online', // { online, inMatch, searching }: real players only, never bots; on connect and when it changes
+  CHAT_MESSAGE: 'chat:message', // { id, channel, from: { uid, username }, text | quick, masked?, at }: to your team or party only
+  VOICE_PEERS: 'voice:peers', // { channel: team | party | null, peers: [{ uid, username, muted }] }: who is in your voice now
+  VOICE_CONFIG: 'voice:config', // { iceServers }: sent when you join voice (TURN credentials expire)
+  VOICE_SIGNAL: 'voice:signal', // { from, signal }: a voice peer's WebRTC offer or answer
   ERROR: 'error',
 });
 
@@ -186,6 +193,11 @@ export const ERROR_CODES = Object.freeze({
   CUP_STARTED: 'CUP_STARTED',
   CUP_TOO_SMALL: 'CUP_TOO_SMALL',
   REPORT_SELF: 'REPORT_SELF',
+  CHAT_LEVEL: 'CHAT_LEVEL',
+  CHAT_NOT_NOW: 'CHAT_NOT_NOW',
+  CHAT_NO_ONE: 'CHAT_NO_ONE',
+  CHAT_INVALID: 'CHAT_INVALID',
+  VOICE_LEVEL: 'VOICE_LEVEL',
   YOU_BLOCKED: 'YOU_BLOCKED',
   PLAYER_UNAVAILABLE: 'PLAYER_UNAVAILABLE',
   BLOCK_LIMIT: 'BLOCK_LIMIT',
@@ -283,6 +295,11 @@ export const ERROR_MESSAGES = Object.freeze({
   CUP_STARTED: 'That cup has already started.',
   CUP_TOO_SMALL: 'A cup needs at least 2 players. Invite a friend first.',
   REPORT_SELF: 'You cannot report yourself.',
+  CHAT_LEVEL: 'Typing unlocks at level 3. Quick Chat works now.',
+  CHAT_NOT_NOW: 'Typing opens between rounds, so nobody can type an answer. Quick Chat works now.',
+  CHAT_NO_ONE: 'There is no one to talk to here: chat is for your team, or your party outside a match.',
+  CHAT_INVALID: "That message can't be sent.",
+  VOICE_LEVEL: 'Voice unlocks at level 3.',
   YOU_BLOCKED: 'You blocked this player. Unblock them first.',
   PLAYER_UNAVAILABLE: "You can't add this player.",
   BLOCK_LIMIT: 'Your block list is full (200 players). Unblock someone first.',

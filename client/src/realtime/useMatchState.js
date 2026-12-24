@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useReducer, useRef } from 'react';
 import { CLIENT_EVENTS as C, ERROR_CODES as ERR, ERROR_MESSAGES, SERVER_EVENTS as S } from '@firetech/shared/events';
 import { createSocket } from './socket.js';
+import { VoiceEngine } from './voice.js';
 import { matchReducer, initialState } from './matchReducer.js';
 import { storedMatch } from '../lib/identity.js';
 import { play, soundFor } from '../lib/sound.js';
@@ -10,6 +11,7 @@ import { play, soundFor } from '../lib/sound.js';
 export function useMatchState(identity, { onAuthLost } = {}) {
   const [state, dispatch] = useReducer(matchReducer, identity, initialState);
   const socketRef = useRef(null);
+  const voiceRef = useRef(null);
   const stateRef = useRef(state);
   stateRef.current = state;
   const authLostRef = useRef(onAuthLost);
@@ -18,6 +20,8 @@ export function useMatchState(identity, { onAuthLost } = {}) {
   useEffect(() => {
     const socket = createSocket(identity);
     socketRef.current = socket;
+    const voice = new VoiceEngine({ emit: (event, payload) => socket.emit(event, payload), myUid: identity.uid });
+    voiceRef.current = voice;
     const at = () => Date.now();
 
     socket.on('connect', () => {
@@ -39,7 +43,13 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       dispatch({ type: 'conn:failed', payload: { message } });
     });
 
+    // Voice set-up goes straight to the engine; the peer list goes to the reducer too, for the UI.
+    socket.on(S.VOICE_CONFIG, (payload) => voice.onConfig(payload));
+    socket.on(S.VOICE_SIGNAL, (payload) => voice.onSignal(payload));
+    socket.on(S.VOICE_PEERS, (payload) => voice.onPeers(payload));
+
     for (const type of Object.values(S)) {
+      if (type === S.VOICE_SIGNAL || type === S.VOICE_CONFIG) continue;
       socket.on(type, (payload) => {
         if (type === S.MATCH_FOUND) {
           storedMatch.set(payload.matchId);
@@ -54,6 +64,7 @@ export function useMatchState(identity, { onAuthLost } = {}) {
     }
 
     return () => {
+      voice.destroy();
       socket.removeAllListeners();
       socket.disconnect();
     };
@@ -266,6 +277,18 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       },
       reportPlayer(uid, reason, matchId) {
         emit(C.PLAYER_REPORT, { uid, reason, ...(matchId ? { matchId } : {}) });
+      },
+      /** Team or party chat: { text } (level 3+, between rounds) or { quick: id }. */
+      sendChat(channel, message) {
+        emit(C.CHAT_SEND, { channel, ...message });
+      },
+      /** Hide a player's chat lines for this session (it doesn't tell them). */
+      muteChat(uid, muted) {
+        dispatch({ type: 'local:chatMute', payload: { uid, muted } });
+      },
+      /** The voice engine (realtime/voice.js): join, leave, mute; read it with useVoice. */
+      get voice() {
+        return voiceRef.current;
       },
     };
   }, []);

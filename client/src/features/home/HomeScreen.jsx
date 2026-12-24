@@ -75,7 +75,7 @@ function OnlineNow(counts) {
   );
 }
 
-export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null, onPractise = null, online = null, onOpenTracks = null, onOpenCampus = null, onOpenSkillCard = null, onOpenCommunity = null, onSetLoadout = null, warOpen = false, showdown = null, showdownEntry = null, onJoinShowdown = null, onLeaveShowdown = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, partyChat = null, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null, onPractise = null, online = null, onOpenTracks = null, onOpenCampus = null, onOpenSkillCard = null, onOpenCommunity = null, onSetLoadout = null, warOpen = false, showdown = null, showdownEntry = null, onJoinShowdown = null, onLeaveShowdown = null }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
   const [chosenMode, setMode] = useState(lastQueue?.mode ?? MODES.SOLO);
   // A party is one team: it can't play a mode whose teams are smaller.
@@ -184,6 +184,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
       </div>
 
       {party && <PartyBar party={party} me={me} onLeave={onLeaveParty} />}
+      {party && partyChat}
       {showdown && onJoinShowdown && <ShowdownCard status={showdown} entry={showdownEntry} profile={profile} onJoin={onJoinShowdown} onLeave={onLeaveShowdown} />}
       {profile && onOpenTracks && !searching && <TrackCard profile={profile} arenas={arenas} onOpen={onOpenTracks} onPractise={onPractise && !party ? onPractise : null} />}
       {cup && onOpenCup && (

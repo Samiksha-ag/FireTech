@@ -26,6 +26,8 @@ try {
     const reasons = Object.entries(r.reasons).map(([k, n]) => `${REPORT_REASON_LABELS[k] ?? k} ×${n}`).join(', ');
     const matches = r.matchIds.length ? `  matches: ${r.matchIds.slice(0, 3).join(', ')}${r.matchIds.length > 3 ? ', …' : ''}` : '';
     console.log(`${String(r.reporters).padStart(3)} reporter(s)  ${r.username.padEnd(20)} UID ${r.target}  ${reasons}  last ${r.lastAt.toISOString().slice(0, 16).replace('T', ' ')}${matches}`);
+    // Chat reports: what they typed lately, as the reports caught it.
+    for (const m of r.messages ?? []) console.log(`        ${new Date(m.at).toISOString().slice(0, 16).replace('T', ' ')} [${m.channel}] ${m.text}`);
   }
 } finally {
   await db.close();

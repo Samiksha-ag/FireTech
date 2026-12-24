@@ -187,6 +187,57 @@ kill %2 %1   # stop the bots, then the test server
 Write down the CPU and memory you saw. As a rough guide, staying under 50% CPU
 with 100 players means the VM has plenty of room.
 
+## Voice relay (optional)
+
+Voice calls go straight between players. Most home and mobile networks allow
+that, but some college and office networks don't, and those players see
+"can't connect" next to a teammate. A relay on the VM fixes it. The audio
+stays encrypted end to end; the relay only forwards it.
+
+```bash
+sudo apt install -y coturn
+openssl rand -hex 32          # the shared secret: copy it
+sudo nano /etc/turnserver.conf
+```
+
+Put this in the file (replace the two values):
+
+```
+listening-port=3478
+fingerprint
+use-auth-secret
+static-auth-secret=THE_SECRET
+realm=YOUR_DOMAIN
+min-port=49160
+max-port=49200
+no-cli
+no-multicast-peers
+denied-peer-ip=10.0.0.0-10.255.255.255
+denied-peer-ip=172.16.0.0-172.31.255.255
+denied-peer-ip=192.168.0.0-192.168.255.255
+```
+
+On Oracle, the VM sits behind NAT: add `external-ip=PUBLIC_IP/PRIVATE_IP` (the
+private one is in `ip -4 addr show`).
+
+Open the ports in both places, like step 3: Security List ingress for **TCP
+and UDP 3478** and **UDP 49160-49200**, and on the VM:
+
+```bash
+sudo iptables -I INPUT 6 -p udp --dport 3478 -j ACCEPT
+sudo iptables -I INPUT 6 -p tcp --dport 3478 -j ACCEPT
+sudo iptables -I INPUT 6 -p udp --dport 49160:49200 -j ACCEPT
+sudo netfilter-persistent save
+sudo systemctl enable --now coturn
+```
+
+Then add to `/etc/firetech/firetech.env` and restart the server:
+
+```
+TURN_URLS=turn:YOUR_DOMAIN:3478?transport=udp,turn:YOUR_DOMAIN:3478?transport=tcp
+TURN_SECRET=THE_SECRET
+```
+
 ## Updating after a push
 
 ```bash

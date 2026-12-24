@@ -17,9 +17,10 @@ export class ReportService {
    * @param {import('./profileStore.js').ProfileStore} a.profiles
    * @param {object} a.out   realtime/emitters.js
    * @param {{ now(): number }} a.clock
+   * @param {{ recentFrom(uid): object[] } | null} [a.chat]  a chat report carries what the player typed lately
    */
-  constructor({ repo, profiles, out, clock }) {
-    Object.assign(this, { repo, profiles, out, clock });
+  constructor({ repo, profiles, out, clock, chat = null }) {
+    Object.assign(this, { repo, profiles, out, clock, chat });
   }
 
   /** Resolves to an error code, or null once the report is stored (a repeat counts as stored). */
@@ -33,7 +34,9 @@ export class ReportService {
     const card = (await this.profiles.cards([target])).get(target);
     if (!card) return ERR.PLAYER_NOT_FOUND;
     // The name at the time of the report: it is what the reporter saw.
-    await this.repo.add({ reporter: uid, target, targetUsername: card.username, reason, matchId, at: new Date(now) });
+    // A chat report keeps the player's last typed lines (voice can't be kept: it never reaches the server).
+    const messages = reason === 'chat' ? (this.chat?.recentFrom(target) ?? []).map((m) => ({ ...m, at: new Date(m.at) })) : undefined;
+    await this.repo.add({ reporter: uid, target, targetUsername: card.username, reason, matchId, at: new Date(now), ...(messages ? { messages } : {}) });
     this.out.toUser(uid, S.REPORT_RECEIVED, { uid: target });
     return null;
   }

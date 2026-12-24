@@ -65,6 +65,13 @@ function Privacy() {
             why and when), and any action a moderator takes on your account (a rename or a suspension) with its reason.
           </li>
           <li>
+            <b>Chat and voice:</b> team and party chat messages are passed to your teammates and not saved. The server keeps your last few typed
+            lines in memory for 30 minutes, so that if someone reports you for chat, the report includes what you actually wrote; that report is
+            then kept like any other. Links, emails, phone numbers and social handles are hidden from messages, and abuse is masked. Voice goes
+            directly between players&apos; browsers (or through an encrypted relay when a network needs one). It never reaches our server and is
+            never recorded.
+          </li>
+          <li>
             <b>Sign-in sessions:</b> a sign-in token kept in a secure, httpOnly cookie for 30 days. The server stores only a hash of it.
           </li>
         </ul>
@@ -122,7 +129,8 @@ function Terms() {
         </ul>
       </Section>
       <Section title="Names and behaviour">
-        Choose a username that isn&apos;t offensive and doesn&apos;t pretend to be staff or another player. Use reports honestly. We may rename an
+        Choose a username that isn&apos;t offensive and doesn&apos;t pretend to be staff or another player. In chat and voice, no abuse,
+        harassment, hate, sexual talk, or asking anyone for their number, socials or address. Use reports honestly. We may rename an
         account, reset its rank or suspend it for breaking these terms.
       </Section>
       <Section title="Your account">

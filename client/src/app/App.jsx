@@ -7,6 +7,7 @@ import ArenaScreen from '../features/arena/ArenaScreen.jsx';
 import ResultScreen from '../features/results/ResultScreen.jsx';
 import FriendsDock from '../features/friends/FriendsPanel.jsx';
 import PartyInvite from '../features/party/PartyInvite.jsx';
+import ChatPanel from '../features/chat/ChatPanel.jsx';
 import CupInvite from '../features/cup/CupInvite.jsx';
 import CupScreen from '../features/cup/CupScreen.jsx';
 import NotesScreen from '../features/notes/NotesScreen.jsx';
@@ -186,6 +187,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           lastQueue={state.lastQueue}
           party={state.party}
           onLeaveParty={actions.leaveParty}
+          partyChat={state.party?.members.length > 1 ? <ChatPanel channel="party" state={state} actions={actions} level={state.profile?.level.level ?? 0} className="mt-2" /> : null}
           onOpenLeaderboard={() => setPage('leaderboard')}
           onOpenCampus={() => setPage('campus')}
           onOpenSkillCard={() => setPage('skillcard')}

@@ -69,6 +69,16 @@ export function loadConfig({ env = process.env, argv = process.argv, dotEnvFile 
   } else if (production) {
     warnings.push('SMTP_HOST / SMTP_USER / SMTP_PASS not set: password reset is off');
   }
+  // Voice relay for players whose network blocks direct calls (coturn with use-auth-secret).
+  // Unset: voice still works over STUN for most networks. See deploy/DEPLOY.md.
+  let turn = null;
+  if (e.TURN_URLS && e.TURN_SECRET) {
+    const urls = e.TURN_URLS.split(',').map((u) => u.trim()).filter(Boolean);
+    if (urls.every((u) => /^turns?:/.test(u))) turn = Object.freeze({ urls: Object.freeze(urls), secret: e.TURN_SECRET });
+    else warnings.push('TURN_URLS must be turn: or turns: addresses, comma-separated: voice relay is off');
+  } else if (e.TURN_URLS || e.TURN_SECRET) {
+    warnings.push('TURN_URLS and TURN_SECRET go together: voice relay is off');
+  }
   // Daily Showdown time, 'HH:MM' in UTC. Unset: the default in shared/constants/showdown.js.
   let showdownStartUtcMinutes = null;
   if (e.SHOWDOWN_TIME_UTC) {
@@ -101,6 +111,7 @@ export function loadConfig({ env = process.env, argv = process.argv, dotEnvFile 
     trustProxy: e.TRUST_PROXY ? (e.TRUST_PROXY === 'true' ? true : Number(e.TRUST_PROXY) || e.TRUST_PROXY) : false,
     corsOrigins,
     smtp,
+    turn,
     /** Where players open the game: the base of links in emails. */
     appUrl: (e.APP_URL || corsOrigins[0] || 'http://localhost:5173').replace(/\/+$/, ''),
     showdownStartUtcMinutes,

@@ -21,13 +21,14 @@ export const MAX_SOCKETS_PER_USER = 5;
  * @param {import('../services/leaderboardService.js').LeaderboardService} a.boards
  * @param {import('../services/reportService.js').ReportService} a.reports
  * @param {import('../services/blockService.js').BlockService} a.blocks
+ * @param {import('../services/chatService.js').ChatService} [a.chat]  team and party chat, voice set-up
  * @param {(uid: string) => boolean} a.isSuspended  checked at every handshake, so a suspension holds across reconnects
  * @param {{ connected(uid: string, socket: object): void, disconnected(uid: string): void } | null} a.presence  the online counter and daily stats
  * @param {ReturnType<import('./emitters.js').createEmitters>} a.out
  * @param {{ now(): number }} a.clock
  * @param {object} a.log
  */
-export function attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown = null, campus = null, war = null, cards = null, community = null, boards, reports, blocks, isSuspended = () => false, presence = null, out, clock, log, rateLimit = SOCKET_RATE_LIMIT }) {
+export function attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown = null, campus = null, war = null, cards = null, community = null, chat = null, boards, reports, blocks, isSuspended = () => false, presence = null, out, clock, log, rateLimit = SOCKET_RATE_LIMIT }) {
   io.use(async (socket, next) => {
     try {
       const identity = await authenticate(socket.handshake);
@@ -72,7 +73,7 @@ export function attachGateway({ io, authenticate, service, friends, parties, cup
           out.socketError(socket, ERR.INTERNAL);
         };
         try {
-          const code = handler({ uid, data: parsed.data, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, boards, reports, blocks });
+          const code = handler({ uid, data: parsed.data, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, chat, boards, reports, blocks });
           // Match handlers answer at once; friend handlers wait on storage.
           if (code instanceof Promise) code.then((c) => c && out.socketError(socket, c), failed);
           else if (code) out.socketError(socket, code);
@@ -91,6 +92,7 @@ export function attachGateway({ io, authenticate, service, friends, parties, cup
         if (remaining.length === 0) {
           service.disconnected(uid);
           parties.disconnected(uid);
+          chat?.disconnected(uid);
           placement?.disconnected(uid);
           practice?.disconnected(uid);
         }

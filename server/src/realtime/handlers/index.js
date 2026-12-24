@@ -14,6 +14,7 @@ import { leaderboardGet, profileGet } from './leaderboard.js';
 import { playerReport } from './report.js';
 import { playerBlock, playerUnblock } from './block.js';
 import { cupCreate, cupInvite, cupRespond, cupStart, cupLeave } from './cup.js';
+import { chatSend, voiceSet, voiceSignal } from './chat.js';
 
 const notesGet = ({ uid, data, notes }) => notes.page(uid, data);
 const skillsGet = ({ uid, notes }) => notes.skills(uid);
@@ -94,4 +95,7 @@ export const HANDLERS = Object.freeze({
   [C.CUP_RESPOND]: cupRespond,
   [C.CUP_START]: cupStart,
   [C.CUP_LEAVE]: cupLeave,
+  [C.CHAT_SEND]: chatSend,
+  [C.VOICE_SET]: voiceSet,
+  [C.VOICE_SIGNAL]: voiceSignal,
 });

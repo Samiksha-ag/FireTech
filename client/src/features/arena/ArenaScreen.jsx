@@ -13,6 +13,7 @@ import PlayerTile from '../../components/PlayerTile.jsx';
 import CodeBlock from '../../components/CodeBlock.jsx';
 import { useNow } from '../../lib/useNow.js';
 import { warVersus } from '../campus/warText.js';
+import TeamChatDock from '../chat/TeamChatDock.jsx';
 
 // Staged reveal: correct option → your outcome → HP drains → eliminations.
 const STAGE = { outcome: 0.3, hp: 0.6, eliminations: 0.9 };
@@ -31,6 +32,8 @@ export default function ArenaScreen({ state, actions }) {
   const reviving = Boolean(spectating && round?.revive);
   const inRounds = match.phase !== 'LOBBY' && !(match.phase === 'COUNTDOWN' && !round);
   const [confirmLeave, setConfirmLeave] = useState(false);
+  // Team chat and voice: only with at least one other human on your team.
+  const hasMates = Boolean(team) && players.some((p) => p.team === team && !p.isBot && p.uid !== me.uid);
 
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col px-3 pb-6 pt-3 sm:px-4">
@@ -157,6 +160,7 @@ export default function ArenaScreen({ state, actions }) {
           </motion.ul>
         )}
       </AnimatePresence>
+      {hasMates && <TeamChatDock state={state} actions={actions} level={state.profile?.level.level ?? 0} questionOpen={match.phase === 'ROUND_ACTIVE'} />}
     </main>
   );
 }

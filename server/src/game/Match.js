@@ -111,6 +111,18 @@ export class Match {
     return assignment ? this.plan.questions[assignment.questionId] : null;
   }
 
+  /**
+   * Team chat and voice: who is on `uid`'s team (humans still following the
+   * match, `uid` included), and whether a question is open. Null in Solo, for
+   * a player who pressed Exit, or once the match is over.
+   */
+  teamOf(uid) {
+    const p = this.players.get(uid);
+    if (!p || p.isBot || p.left || !p.team || !this.isLive()) return null;
+    const members = this.#watchers().filter((m) => m.team === p.team).map((m) => m.uid);
+    return { team: p.team, members, questionOpen: this.phase === PHASES.ROUND_ACTIVE };
+  }
+
   /** Everything a (re)connecting client needs to rebuild its UI from one event. */
   stateFor(uid, now) {
     const p = this.players.get(uid);

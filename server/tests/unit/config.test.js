@@ -31,3 +31,14 @@ test('SHOWDOWN_TIME_UTC and WAR_TIME_UTC move the Daily Showdown and the College
   assert.deepEqual([bad.showdownStartUtcMinutes, bad.warSchedule], [null, null]);
   assert.ok(bad.warnings.some((w) => w.startsWith('WAR_TIME_UTC')));
 });
+
+test('TURN_URLS + TURN_SECRET turn the voice relay on; half a setting or a wrong scheme leaves it off with a warning', () => {
+  const on = loadConfig({ env: { ENV_FILE: 'none', TURN_URLS: 'turn:a.example:3478?transport=udp, turn:a.example:3478?transport=tcp', TURN_SECRET: 'x' }, argv: [] });
+  assert.deepEqual(on.turn, { urls: ['turn:a.example:3478?transport=udp', 'turn:a.example:3478?transport=tcp'], secret: 'x' });
+  const half = loadConfig({ env: { ENV_FILE: 'none', TURN_URLS: 'turn:a.example:3478' }, argv: [] });
+  assert.equal(half.turn, null);
+  assert.ok(half.warnings.some((w) => w.includes('TURN')));
+  const wrong = loadConfig({ env: { ENV_FILE: 'none', TURN_URLS: 'https://a.example', TURN_SECRET: 'x' }, argv: [] });
+  assert.equal(wrong.turn, null);
+  assert.equal(loadConfig({ env: { ENV_FILE: 'none' }, argv: [] }).turn, null);
+});

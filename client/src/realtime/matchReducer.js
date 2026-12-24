@@ -5,6 +5,7 @@
 // offset = serverNow - localReceivedAt and convert server times to local ones
 // once, so the client never needs its own clock to be right.
 import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
+import { CHAT } from '@firetech/shared/constants';
 
 /** What leaving cost, in one sentence for the toast. */
 export function leftMessage({ placement, penalty }) {
@@ -79,7 +80,20 @@ export function initialState(me) {
     community: null,
     communityReview: null,
     communitySending: false,
+    // Team and party chat (chat:message), newest last, and players you muted this session.
+    chat: { team: [], party: [] },
+    chatMuted: [],
+    // voice:peers — who is in your team's or party's voice ({ channel: null } when you have none).
+    voice: { channel: null, peers: [] },
   };
+}
+
+/** Adds a chat line to its channel, keeping the last CHAT.SHOWN. Lines from muted players never land. */
+export function addChatLine(chat, muted, message) {
+  if (muted.includes(message.from?.uid) || !CHAT.CHANNELS.includes(message.channel)) return chat;
+  const lines = chat[message.channel];
+  if (lines.some((l) => l.id === message.id)) return chat; // another tab of ours already had it
+  return { ...chat, [message.channel]: [...lines, message].slice(-CHAT.SHOWN) };
 }
 
 /** The toast for a friends:update notice: someone sent you a request, or accepted yours. */
@@ -223,8 +237,19 @@ export function matchReducer(state, action) {
       return { ...state, profileView: { uid: payload.uid, player: payload.player } };
 
     // -------------------------------------------------------------- party
+    case S.CHAT_MESSAGE:
+      return { ...state, chat: addChatLine(state.chat, state.chatMuted, payload) };
+    case 'local:chatMute': {
+      const { uid, muted } = payload;
+      const chatMuted = muted ? [...new Set([...state.chatMuted, uid])] : state.chatMuted.filter((u) => u !== uid);
+      // Muting also clears what they already said.
+      const chat = muted ? { team: state.chat.team.filter((l) => l.from.uid !== uid), party: state.chat.party.filter((l) => l.from.uid !== uid) } : state.chat;
+      return { ...state, chatMuted, chat };
+    }
+    case S.VOICE_PEERS:
+      return { ...state, voice: { channel: payload.channel ?? null, peers: payload.peers ?? [] } };
     case S.PARTY_UPDATE:
-      return { ...state, party: payload.party, partyInvites: payload.party ? state.partyInvites.filter((i) => i.partyId !== payload.party.id) : state.partyInvites };
+      return { ...state, chat: payload.party ? state.chat : { ...state.chat, party: [] }, party: payload.party, partyInvites: payload.party ? state.partyInvites.filter((i) => i.partyId !== payload.party.id) : state.partyInvites };
     case S.PARTY_INVITED: {
       const { expiresInMs, ...rest } = payload;
       const invite = { ...rest, expiresAt: receivedAt + expiresInMs };
@@ -309,6 +334,7 @@ export function matchReducer(state, action) {
     case S.MATCH_FOUND:
       return {
         ...state,
+        chat: { ...state.chat, team: [] }, // a new team
         profileAtStart: state.profile,
         screen: 'match',
         queue: null,
