@@ -105,6 +105,20 @@ export class ProfileStore {
     p.campus = { ...campus };
   }
 
+  /** Makes the Proof-of-Skill card public ({ id, since }) or private (null), written through. */
+  async setCard(uid, card) {
+    const p = this.#profiles.get(uid);
+    if (!p) return;
+    if (this.#repo && !p.dev) await this.#repo.setCard(uid, card);
+    p.card = card ? { ...card } : null;
+  }
+
+  /** Whose public card `id` is: players loaded now first, then the repository. */
+  async uidForCard(id) {
+    for (const p of this.#profiles.values()) if (p.card?.id === id) return p.uid;
+    return (await this.#repo?.uidForCard?.(id)) ?? null;
+  }
+
   /** Every verified player for the campus boards: the repository, with fresher numbers for players online now. */
   async campusPlayers() {
     const byUid = new Map();
@@ -174,6 +188,13 @@ export class ProfileStore {
     return { ...publicCard(p), xp: p.xp, matchesPlayed: p.matchesPlayed ?? 0, wins: p.wins ?? 0, rankedMatches: p.rankedMatches ?? 0, college: p.campus?.college ?? null };
   }
 
+  /** What a Proof-of-Skill card shows about its owner, online or not. Null if there is no such player. */
+  async cardOwner(uid) {
+    const p = this.#profiles.get(uid) ?? (this.#repo ? await this.#repo.findProfile(uid) : null);
+    if (!p) return null;
+    return { ...publicCard(p), college: p.campus?.college ?? null, card: p.card ?? null };
+  }
+
   /** What the player sees about themselves. Never includes block lists or internal fields. */
   view(uid) {
     const p = this.#profiles.get(uid);
@@ -196,6 +217,7 @@ export class ProfileStore {
       // Never the email hash: only what the player chose to show.
       campus: p.campus ? { college: p.campus.college, graduationYear: p.campus.graduationYear, verifiedAt: p.campus.verifiedAt } : null,
       rankedMatches: p.rankedMatches ?? 0,
+      card: p.card ? { id: p.card.id, since: p.card.since } : null,
     };
   }
 

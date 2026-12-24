@@ -73,6 +73,7 @@ export function initialState(me) {
     // College Wars: war:status (startsAt / joinOpensAt / endsAt local) and your war:entry.
     war: null,
     warEntry: null,
+    skillCard: null, // skillcard — { card: { id, since } | null, stats }: your Proof-of-Skill card
   };
 }
 
@@ -146,6 +147,8 @@ export function matchReducer(state, action) {
     }
     case S.WAR_ENTRY:
       return { ...state, warEntry: payload };
+    case S.SKILL_CARD:
+      return { ...state, skillCard: payload };
     case 'local:campus':
       return { ...state, campus: { ...(state.campus ?? {}), pending: true } };
     case S.CAMPUS_BOARDS: {

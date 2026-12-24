@@ -11,6 +11,7 @@
 //   answersOf(uid, { before, limit }): Promise<{ matchId, arena, mode, endedAt, answers }[]>  // uid's own answers per finished match, newest first, ended before `before`
 //   showdownResults(day): Promise<{ uid, score, correct, avgLatencyMs, endedAt }[]>  // every human's Daily Showdown result that day
 //   warResults(season): Promise<{ matchId, day, college, won }[]>  // one row per team in every College War of the season
+//   ratedHistory(uid, limit): Promise<{ matchId, arena, endedAt, placement, opponents, answered, correct }[]>  // uid's newest rated matches (Proof-of-Skill card)
 // }
 
 export class MemoryPersistence {
@@ -46,6 +47,11 @@ export class MemoryPersistence {
     return warRowsFrom(this.summaries.filter((s) => s.war?.season === season && !s.void));
   }
 
+  async ratedHistory(uid, limit) {
+    const mine = this.summaries.filter((s) => s.rated && !s.void && s.players.some((p) => p.uid === uid));
+    return ratedRowsFrom(mine.sort((a, b) => b.endedAt - a.endedAt).slice(0, limit), uid);
+  }
+
   async recentOpponents(uid, matches) {
     const mine = this.summaries.filter((s) => !s.void && s.players.some((p) => p.uid === uid));
     return opponentsFrom(mine.sort((a, b) => b.endedAt - a.endedAt).slice(0, matches), uid);
@@ -57,6 +63,23 @@ export function showdownRowsFrom(matches) {
   return matches.flatMap((m) =>
     m.players.filter((p) => !p.isBot).map((p) => ({ uid: p.uid, score: p.score, correct: p.correct, avgLatencyMs: p.avgLatencyMs ?? null, endedAt: Number(m.endedAt) })),
   );
+}
+
+/** Proof-of-Skill rows: one per rated match, with uid's human opponents and answers (revive rounds aside). */
+export function ratedRowsFrom(matches, uid) {
+  return matches.map((m) => {
+    const me = m.players.find((p) => p.uid === uid);
+    const mine = (m.rounds ?? []).flatMap((r) => r.answers ?? []).filter((a) => a.uid === uid && !a.revive);
+    return {
+      matchId: m.matchId ?? m._id,
+      arena: m.arena,
+      endedAt: m.endedAt,
+      placement: me?.placement ?? null,
+      opponents: m.players.filter((p) => !p.isBot && p.uid !== uid).map((p) => p.uid),
+      answered: mine.length,
+      correct: mine.filter((a) => a.correct).length,
+    };
+  });
 }
 
 /** College War rows: one per team, won by the team of the first-placed player. */

@@ -30,6 +30,7 @@ const userSchema = new Schema(
     showdown: { type: Schema.Types.Mixed, default: null }, // Daily Showdown streak: { day, count, best, shield }
     // Campus Wars. Never the college email itself: a one-way hash, so one email verifies one account.
     campus: { type: Schema.Types.Mixed, default: null }, // { college, emailHash, graduationYear, verifiedAt }
+    card: { type: Schema.Types.Mixed, default: null }, // public Proof-of-Skill card: { id, since }, or null
     season: { type: Schema.Types.Mixed, default: null }, // { id: '2026-Q4', matches, ratingStart }
     lastRankedAt: { type: Number, default: null },
   },
@@ -40,6 +41,7 @@ userSchema.index({ xp: -1 }); // level leaderboard
 userSchema.index({ rating: -1 }); // rank leaderboard
 // Campus boards read only verified players; one college email verifies one account.
 userSchema.index({ 'campus.college': 1 }, { partialFilterExpression: { 'campus.college': { $type: 'string' } } });
+userSchema.index({ 'card.id': 1 }, { unique: true, partialFilterExpression: { 'card.id': { $type: 'string' } } });
 userSchema.index({ 'campus.emailHash': 1 }, { unique: true, partialFilterExpression: { 'campus.emailHash': { $type: 'string' } } });
 
 const refreshTokenSchema = new Schema(

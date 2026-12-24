@@ -3,13 +3,13 @@
 import mongoose from 'mongoose';
 import { seasonOf } from '@firetech/shared/constants';
 import { bindModels } from './models.js';
-import { opponentsFrom, answersFrom, showdownRowsFrom, warRowsFrom } from '../../services/persistence.js';
+import { opponentsFrom, answersFrom, showdownRowsFrom, warRowsFrom, ratedRowsFrom } from '../../services/persistence.js';
 import { summarizeCheatFlags } from '../../game/cheatSignals.js';
 import { DuplicateKeyError, PROFILE_FIELDS, pairKey, friendView, BOARD_FIELD, reportKey, summarizeReports } from '../memory.js';
 
 const PROFILE_PROJECTION = ['uid', 'username', ...PROFILE_FIELDS].join(' ');
 /** Mongoose drops empty objects on save (minimize), so a user who never took a placement test has no field. */
-const withDefaults = (doc) => ({ ...doc, placements: doc.placements ?? {}, fixed: doc.fixed ?? [], chapters: doc.chapters ?? [], track: doc.track ?? null, showdown: doc.showdown ?? null, campus: doc.campus ?? null, season: doc.season ?? null, lastRankedAt: doc.lastRankedAt ?? null });
+const withDefaults = (doc) => ({ ...doc, placements: doc.placements ?? {}, fixed: doc.fixed ?? [], chapters: doc.chapters ?? [], track: doc.track ?? null, showdown: doc.showdown ?? null, campus: doc.campus ?? null, card: doc.card ?? null, season: doc.season ?? null, lastRankedAt: doc.lastRankedAt ?? null });
 
 /** Opens a dedicated connection and makes sure the indexes exist. */
 export async function connectMongo(uri, { log } = {}) {
@@ -60,6 +60,17 @@ export class MongoUserRepo {
       if (err?.code === 11000) throw new DuplicateKeyError('campusEmail');
       throw err;
     }
+  }
+
+  /** A public Proof-of-Skill card: { id, since }, or null to take it down. */
+  async setCard(uid, card) {
+    await this.User.updateOne({ uid }, { $set: { card } });
+  }
+
+  /** Whose card `id` is, from the unique partial { 'card.id': 1 } index. */
+  async uidForCard(id) {
+    const doc = await this.User.findOne({ 'card.id': id }, 'uid').lean();
+    return doc?.uid ?? null;
   }
 
   /** Served by the partial { 'campus.college': 1 } index: verified players only. */
@@ -387,6 +398,15 @@ export class MongoPersistence {
     const filter = { 'players.uid': uid, void: { $ne: true }, ...(Number.isFinite(before) ? { endedAt: { $lt: before } } : {}) };
     const docs = await this.Match.find(filter, 'arena mode endedAt rounds').sort({ endedAt: -1 }).limit(limit).lean();
     return answersFrom(docs, uid);
+  }
+
+  /** Served by the { 'players.uid': 1, endedAt: -1 } index on matches; only the answer fields of each round. */
+  async ratedHistory(uid, limit) {
+    const docs = await this.Match.find({ 'players.uid': uid, rated: true, void: { $ne: true } }, 'arena endedAt players.uid players.isBot players.placement rounds.answers.uid rounds.answers.correct rounds.answers.revive')
+      .sort({ endedAt: -1 })
+      .limit(limit)
+      .lean();
+    return ratedRowsFrom(docs, uid);
   }
 
   /** Served by the { 'players.uid': 1, endedAt: -1 } index on matches. */

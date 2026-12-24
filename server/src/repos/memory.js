@@ -72,6 +72,7 @@ export const NEW_PROFILE = Object.freeze({
   track: null, // the learning track followed, or null
   showdown: null, // Daily Showdown streak: { day, count, best, shield }, or null before the first one
   campus: null, // Campus Wars: { college, emailHash, graduationYear, verifiedAt } once a college email is verified
+  card: null, // public Proof-of-Skill card: { id, since }, or null while it is private
   season: null, // this season's record: { id: '2026-Q4', matches, ratingStart }
   lastRankedAt: null, // when the last ranked match ended (ms): "active" on the campus boards
 });
@@ -169,6 +170,16 @@ export class MemoryUserRepo {
     for (const u of this.#byUid.values()) if (u.uid !== uid && u.campus?.emailHash === campus.emailHash) throw new DuplicateKeyError('campusEmail');
     const u = this.#byUid.get(uid);
     if (u) u.campus = { ...campus };
+  }
+
+  async setCard(uid, card) {
+    const u = this.#byUid.get(uid);
+    if (u) u.card = card ? { ...card } : null;
+  }
+
+  async uidForCard(id) {
+    for (const u of this.#byUid.values()) if (u.card?.id === id) return u.uid;
+    return null;
   }
 
   /** Everyone verified, with what the campus boards read. */

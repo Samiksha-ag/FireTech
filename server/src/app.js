@@ -21,6 +21,7 @@ import { ReportService } from './services/reportService.js';
 import { BlockService } from './services/blockService.js';
 import { ShowdownService } from './services/showdownService.js';
 import { WarService } from './services/warService.js';
+import { SkillCardService } from './services/skillCardService.js';
 import { CampusService } from './services/campusService.js';
 import { NO_MAILER } from './auth/mailer.js';
 
@@ -88,6 +89,7 @@ export function createApp({
     trustProxy,
     health: () => ({ liveMatches: service.liveMatches, online: tabs.size }),
     stats: siteStats,
+    cards: { publicCard: (id) => cards.publicCard(id) },
     accounts: {
       busy: (uid) => Boolean(service.matchIdFor(uid)),
       remove: (uid) => removeAccount(uid),
@@ -166,12 +168,13 @@ export function createApp({
     schedule: warSchedule ?? undefined,
     log,
   });
+  const cards = new SkillCardService({ profiles, persistence, out, clock, log });
   const campus = new CampusService({ profiles, mailer, out, clock, log });
   const boards = new LeaderboardService({ profiles, out, clock });
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock });
   const blocks = new BlockService({ profiles, friends, parties, out });
   const isSuspended = (uid) => profiles.isSuspended(uid, clock.now());
-  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, boards, reports, blocks, isSuspended, presence, out, clock, log });
+  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, boards, reports, blocks, isSuspended, presence, out, clock, log });
 
   /**
    * Applies moderator actions written by scripts/moderate.js to players online
@@ -205,6 +208,7 @@ export function createApp({
     practice.quit(uid);
     showdown.forget(uid);
     war.forget(uid);
+    cards.forget(uid);
     campus.forget(uid);
     const formerFriends = await friendRepo.removeUser(uid);
     await reportRepo.removeUser(uid);

@@ -21,6 +21,8 @@ export const AUTH_RATE_LIMIT = Object.freeze({ capacity: 10, refillPerSec: 1 / 6
 export const REGISTER_RATE_LIMIT = Object.freeze({ capacity: 20, refillPerSec: 1 / 120 });
 /** Page-view beacons per IP: plenty for a lab full of students, useless for inflating the numbers. */
 export const HIT_RATE_LIMIT = Object.freeze({ capacity: 30, refillPerSec: 1 / 10 });
+/** Public skill card reads per IP: a recruiter clicking around is fine, scraping every id is not. */
+export const CARD_RATE_LIMIT = Object.freeze({ capacity: 30, refillPerSec: 1 / 2 });
 const MAX_TRACKED_IPS = 10_000;
 
 const fail = (res, status, code, fields, message) =>
@@ -44,8 +46,9 @@ const NO_ACCOUNTS = Object.freeze({ busy: () => false, remove: async () => {} })
  * @param {{ secure: boolean, sameSite: 'lax' | 'strict' | 'none' }} a.cookie
  * @param {() => object} a.health
  * @param {import('../services/siteStats.js').SiteStats | null} [a.stats] counts page views and sign-ups
+ * @param {{ publicCard(id: string): Promise<object | null> } | null} [a.cards] public Proof-of-Skill cards
  */
-export function createHttpApp({ auth, corsOrigins, cookie, clock, log, health, trustProxy = false, accounts = NO_ACCOUNTS, stats = null }) {
+export function createHttpApp({ auth, corsOrigins, cookie, clock, log, health, trustProxy = false, accounts = NO_ACCOUNTS, stats = null, cards = null }) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', trustProxy); // behind Caddy, req.ip must come from X-Forwarded-For
@@ -81,6 +84,24 @@ export function createHttpApp({ auth, corsOrigins, cookie, clock, log, health, t
     }
     res.status(204).end();
   });
+
+  /** A public Proof-of-Skill card: no sign-in, no cookie, a short cache. 404 for unknown and private ones alike. */
+  if (cards) {
+    const cardBuckets = new Map();
+    app.get('/api/v1/card/:id', async (req, res, next) => {
+      try {
+        if (cardBuckets.size > MAX_TRACKED_IPS) cardBuckets.clear();
+        const now = clock.now();
+        if (!cardBuckets.has(req.ip)) cardBuckets.set(req.ip, createTokenBucket(CARD_RATE_LIMIT, now));
+        if (!cardBuckets.get(req.ip).take(now)) return fail(res, 429, ERR.RATE_LIMITED);
+        const card = await cards.publicCard(req.params.id);
+        if (!card) return fail(res, 404, ERR.NOT_FOUND);
+        res.set('Cache-Control', 'no-store').json({ card }); // never cached on the way: a card made private must stop showing at once
+      } catch (err) {
+        next(err);
+      }
+    });
+  }
 
   if (auth) {
     const buckets = new Map();

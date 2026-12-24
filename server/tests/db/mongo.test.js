@@ -251,6 +251,42 @@ describe('match persistence', () => {
     assert.deepEqual(store.view(user(51).uid).showdown, streak, 'after a restart too');
   });
 
+  test('Proof-of-Skill: rated history with only the answer fields, and a card id that belongs to one player', async () => {
+    const [a, b] = [user(55), user(56)];
+    await db.users.create(a);
+    await db.users.create(b);
+    const game = (matchId, endedAt, extra = {}) =>
+      summary(matchId, {
+        endedAt,
+        players: [
+          { uid: a.uid, isBot: false, placement: 1, xp: 10, coins: 1, ratingBefore: 1200, ratingAfter: 1216 },
+          { uid: b.uid, isBot: false, placement: 2, xp: 10, coins: 1, ratingBefore: 1200, ratingAfter: 1184 },
+        ],
+        rounds: [
+          { roundIndex: 0, difficulty: 'easy', answers: [{ uid: a.uid, questionId: 'q1', optionId: 'a', correct: true }, { uid: b.uid, questionId: 'q1', optionId: 'b', correct: false }] },
+          { roundIndex: 1, difficulty: 'easy', answers: [{ uid: a.uid, questionId: 'q2', optionId: null, correct: false }] },
+        ],
+        ...extra,
+      });
+    await db.persistence.saveMatchSummary(game('ps-1', 100));
+    await db.persistence.saveMatchSummary(game('ps-2', 200));
+    await db.persistence.saveMatchSummary(game('ps-3', 300, { ranked: false, rated: false }));
+    const rows = await db.persistence.ratedHistory(a.uid, 10);
+    assert.deepEqual(rows, [
+      { matchId: 'ps-2', arena: 'dsa', endedAt: 200, placement: 1, opponents: [b.uid], answered: 2, correct: 1 },
+      { matchId: 'ps-1', arena: 'dsa', endedAt: 100, placement: 1, opponents: [b.uid], answered: 2, correct: 1 },
+    ]);
+    assert.equal((await db.persistence.ratedHistory(a.uid, 1)).length, 1);
+
+    await db.users.setCard(a.uid, { id: 'abcdefghijkl', since: 5 });
+    assert.equal(await db.users.uidForCard('abcdefghijkl'), a.uid);
+    assert.deepEqual((await db.users.findProfile(a.uid)).card, { id: 'abcdefghijkl', since: 5 });
+    await assert.rejects(db.users.setCard(b.uid, { id: 'abcdefghijkl', since: 6 }), (err) => err?.code === 11000, 'one id, one player');
+    await db.users.setCard(a.uid, null);
+    assert.equal(await db.users.uidForCard('abcdefghijkl'), null);
+    assert.equal((await db.users.findProfile(b.uid)).card, null);
+  });
+
   test('College Wars: a season\'s results read back, one row per team, without void matches', async () => {
     const war = (matchId, season, winner, extra = {}) =>
       summary(matchId, {

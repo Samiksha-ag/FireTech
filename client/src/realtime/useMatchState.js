@@ -219,6 +219,12 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       leaveWar() {
         emit(C.WAR_LEAVE, {});
       },
+      getSkillCard() {
+        emit(C.SKILL_CARD_GET, {});
+      },
+      setSkillCardPublic(on) {
+        emit(C.SKILL_CARD_SET, { public: Boolean(on) });
+      },
       getLeaderboard(board) {
         emit(C.LEADERBOARD_GET, { board });
       },

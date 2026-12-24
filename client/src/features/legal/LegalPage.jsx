@@ -46,6 +46,11 @@ function Privacy() {
             not stored. Your college is shown on your public profile and counts toward your college's place on the campus boards. If you join a College War, the result is kept with the match, and the war standings show only colleges, never players.
           </li>
           <li>
+            <b>Your skill card (only if you make it public):</b> a random link id and when you made it public. Anyone with the link sees your username, character, level, college,
+            rank and your ranked-match numbers per arena (matches, wins, accuracy). Never your email. Making it private again stops the link at once, and the card is deleted
+            with your account.
+          </li>
+          <li>
             <b>Matches:</b> who played, placements, scores, which option each player chose each round and how long each answer took, so results and
             rewards can be checked. Answer timings are checked automatically for patterns no person can produce (kept 180 days); a match that
             looks wrong is shown to a moderator, and nothing happens to your account without one.

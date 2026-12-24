@@ -33,6 +33,8 @@ const campusVerifyConfirm = ({ uid, data, campus }) => campus.confirm(uid, data)
 const campusGet = ({ uid, campus }) => campus.boards(uid);
 const warJoin = ({ uid, war }) => war.join(uid);
 const warLeave = ({ uid, war }) => war.leave(uid);
+const skillCardGet = ({ uid, cards }) => cards.mine(uid);
+const skillCardSet = ({ uid, data, cards }) => cards.setPublic(uid, data);
 
 /** Room events are registered when their phase lands; until then they are simply ignored. */
 export const HANDLERS = Object.freeze({
@@ -65,6 +67,8 @@ export const HANDLERS = Object.freeze({
   [C.CAMPUS_GET]: campusGet,
   [C.WAR_JOIN]: warJoin,
   [C.WAR_LEAVE]: warLeave,
+  [C.SKILL_CARD_GET]: skillCardGet,
+  [C.SKILL_CARD_SET]: skillCardSet,
   [C.PARTY_INVITE]: partyInvite,
   [C.PARTY_RESPOND]: partyRespond,
   [C.PARTY_LEAVE]: partyLeave,

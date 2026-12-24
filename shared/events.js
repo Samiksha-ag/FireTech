@@ -45,6 +45,8 @@ export const CLIENT_EVENTS = Object.freeze({
   CAMPUS_GET: 'campus:get', // the campus boards
   WAR_JOIN: 'war:join', // join this week's College War (while joining is open; counted students only)
   WAR_LEAVE: 'war:leave', // changed your mind, before it starts
+  SKILL_CARD_GET: 'skillcard:get', // your Proof-of-Skill card, as it would look
+  SKILL_CARD_SET: 'skillcard:set', // { public: boolean }: a public link (a new one each time), or none
 });
 
 /** Events the server sends to clients. */
@@ -90,6 +92,7 @@ export const SERVER_EVENTS = Object.freeze({
   CAMPUS_BOARDS: 'campus:boards', // { season, endsInMs, elite, activity, improved: [{ position, college, name, score, players }], you }
   SHOWDOWN_ENTRY: 'showdown:entry', // yours: { day, joined, missed, result: { position, of, score, correct } | null }
   WAR_STATUS: 'war:status', // the same for everyone: { day, phase, startsInMs, joinOpensInMs, endsInMs, teamSize, players, colleges, season, standings: [{ position, college, name, wins, losses }] }
+  SKILL_CARD: 'skillcard', // { card: { id, since } | null, stats: { rank, rating, rated, counted, notCounted, opponents, arenas, updatedAt } }
   WAR_ENTRY: 'war:entry', // yours: { day, college, joined, collegeJoined, state: joined|playing|bench|bye|missed|over|done|null, opponent, won }
   ONLINE: 'online', // { online, inMatch, searching }: real players only, never bots; on connect and when it changes
   ERROR: 'error',

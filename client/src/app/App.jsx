@@ -16,6 +16,7 @@ import PracticeScreen from '../features/practice/PracticeScreen.jsx';
 import TracksScreen from '../features/tracks/TracksScreen.jsx';
 import LeaderboardScreen from '../features/leaderboard/LeaderboardScreen.jsx';
 import CampusScreen from '../features/campus/CampusScreen.jsx';
+import SkillCardScreen from '../features/skillcard/SkillCardScreen.jsx';
 import ProfileModal from '../features/leaderboard/ProfileModal.jsx';
 import { useMatchState } from '../realtime/useMatchState.js';
 import { loadIdentity, clearIdentity } from '../lib/identity.js';
@@ -119,6 +120,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
         />
       )}
       {onPage && page === 'campus' && <CampusScreen profile={state.profile} campus={state.campus} verify={state.campusVerify} war={state.war} warEntry={state.warEntry} actions={actions} onBack={() => setPage('home')} />}
+      {onPage && page === 'skillcard' && <SkillCardScreen profile={state.profile} skillCard={state.skillCard} actions={actions} onBack={() => setPage('home')} />}
       {onPage && page === 'notes' && (
         <NotesScreen saved={state.savedNotes} onLoad={actions.getNotes} onBack={() => setPage('home')} onRetry={() => actions.startPractice({ kind: 'mistakes' })} />
       )}
@@ -174,6 +176,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onLeaveParty={actions.leaveParty}
           onOpenLeaderboard={() => setPage('leaderboard')}
           onOpenCampus={() => setPage('campus')}
+          onOpenSkillCard={() => setPage('skillcard')}
           warOpen={state.war?.phase === 'open' && Boolean(state.profile?.campus)}
           cup={state.cup}
           onOpenCup={() => setPage('cup')}

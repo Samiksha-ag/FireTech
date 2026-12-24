@@ -67,6 +67,8 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.CAMPUS_GET]: z.object({}).strict(),
   [C.WAR_JOIN]: z.object({}).strict(),
   [C.WAR_LEAVE]: z.object({}).strict(),
+  [C.SKILL_CARD_GET]: z.object({}).strict(),
+  [C.SKILL_CARD_SET]: z.object({ public: z.boolean() }).strict(),
   [C.PLAYER_BLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_UNBLOCK]: z.object({ uid: gameUid }).strict(),
   [C.PLAYER_REPORT]: z.object({ uid: gameUid, reason: z.enum(REPORT_REASONS), matchId: id.optional() }).strict(),
