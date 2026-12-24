@@ -92,13 +92,17 @@ If the repo is private, git asks for a password. Use a GitHub **fine-grained
 token** (Settings → Developer settings → Fine-grained tokens) with read-only
 "Contents" access to this one repo, not your GitHub password.
 
-**Contact address** for the Privacy and Terms pages: use a project address
-(for example a new Gmail made for FireTech) rather than a personal one. It goes
-into a VM-only file that git ignores:
+Two build settings go into a VM-only file that git ignores:
+
+- **Contact address** for the Privacy and Terms pages: use a project address
+  (for example a new Gmail made for FireTech) rather than a personal one.
+- **Site address**, so a shared link shows the FireTech picture and text
+  (WhatsApp, LinkedIn, Instagram, X need the full `https://` address).
 
 ```bash
-echo 'VITE_CONTACT_EMAIL=your-project-address@example.com' | sudo -u firetech tee /opt/firetech/client/.env.production.local
+printf 'VITE_CONTACT_EMAIL=your-project-address@example.com\nVITE_SITE_URL=https://YOUR_DOMAIN\n' | sudo -u firetech tee /opt/firetech/client/.env.production.local
 sudo -u firetech npm run build              # creates client/dist
+grep -o 'og:image" content="[^"]*"' client/dist/index.html   # should show https://YOUR_DOMAIN/og.jpg
 ```
 
 ## 6. Server settings
