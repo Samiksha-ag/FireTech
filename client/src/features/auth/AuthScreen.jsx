@@ -1,9 +1,13 @@
 import { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { PASSWORD_MAX, PASSWORD_MIN, USERNAME_PROBLEM_MESSAGES, USERNAME_RULE, usernameProblem } from '@firetech/shared/constants';
 import { signIn, signUp } from '../../lib/session.js';
 import DevLogin from './DevLogin.jsx';
 import { ForgotPassword } from './PasswordReset.jsx';
 import Field from './Field.jsx';
+import CharacterFigure from '../../components/CharacterFigure.jsx';
+import { StageBackdrop, Platform } from '../home/LobbyStage.jsx';
+import { characterById } from '@firetech/shared/constants';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -46,13 +50,12 @@ export default function AuthScreen({ onSignedIn, notice }) {
   const fieldError = (k) => problems[k] ?? (error?.fields?.includes(k) ? ' ' : null);
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-5 py-8">
-      <h1 className="font-display text-5xl font-bold uppercase tracking-wider">
-        Fire<span className="text-accent">Tech</span>
-      </h1>
-      <p className="mt-1 text-sm text-muted">Battle on code. Learn as you fight.</p>
-
-      <div className="mt-8 grid grid-cols-2 gap-1" role="tablist">
+    <main className="relative min-h-screen overflow-hidden">
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 50% at 25% 40%, #22d3ee22, transparent 70%), radial-gradient(ellipse 50% 40% at 85% 80%, #f472b61c, transparent 70%)' }} />
+      <div className="relative mx-auto grid min-h-screen max-w-6xl items-center gap-6 px-4 py-6 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:px-8">
+        <Hero />
+        <div className="mx-auto w-full max-w-sm">
+      <div className="relative grid grid-cols-2 border border-line bg-panel p-1" role="tablist">
         {[
           ['signin', 'Sign in'],
           ['signup', 'Create account'],
@@ -66,14 +69,15 @@ export default function AuthScreen({ onSignedIn, notice }) {
               setMode(id);
               setError(null);
             }}
-            className={`clip-corner-sm border-2 py-2 font-display text-base font-bold uppercase tracking-wider ${mode === id ? 'border-accent bg-accent/10' : 'border-line bg-panel text-muted'}`}
+            className={`relative py-2 font-display text-base font-bold uppercase tracking-wider ${mode === id ? 'text-ink' : 'text-muted hover:text-fg'}`}
           >
-            {label}
+            {mode === id && <motion.span layoutId="auth-tab" className="absolute inset-0 bg-accent" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+            <span className="relative">{label}</span>
           </button>
         ))}
       </div>
 
-      <form className="clip-corner mt-2 space-y-4 border border-line bg-panel p-5" onSubmit={submit} noValidate>
+      <form className="clip-corner mt-2 space-y-4 border border-accent/40 bg-panel/90 p-5 shadow-[0_0_40px_-12px] shadow-accent backdrop-blur" onSubmit={submit} noValidate>
         <Field id="email" label="Email" type="email" autoComplete="email" value={form.email} onChange={set('email')} error={fieldError('email')} />
         {signup && (
           <Field
@@ -113,9 +117,9 @@ export default function AuthScreen({ onSignedIn, notice }) {
         <button
           type="submit"
           disabled={!valid || busy}
-          className="clip-corner-sm w-full bg-accent py-3 font-display text-lg font-bold uppercase tracking-wider text-ink disabled:opacity-40"
+          className="clip-corner-sm relative w-full overflow-hidden bg-accent py-3 font-display text-lg font-bold uppercase tracking-wider text-ink disabled:opacity-40"
         >
-          {busy ? 'Please wait…' : signup ? 'Create account' : 'Sign in'}
+          <span className="relative">{busy ? 'Please wait…' : signup ? '▶ Create account' : '▶ Sign in'}</span>
         </button>
         {signup && <p className="text-center text-xs text-muted">You'll get a permanent 9-digit gaming UID.</p>}
         {signup && (
@@ -148,6 +152,79 @@ export default function AuthScreen({ onSignedIn, notice }) {
           Dev: quick player for this tab (server must run with --dev-auth)
         </button>
       )}
+        </div>
+      </div>
     </main>
+  );
+}
+
+// The lineup on the sign-in page: one hero at four levels, so new players see how a look grows.
+const LINEUP = [
+  { id: 'kernel', level: 5, x: 14, scale: 0.78 },
+  { id: 'pixel', level: 25, x: 37, scale: 0.9 },
+  { id: 'cipher', level: 45, x: 63, scale: 1 },
+  { id: 'glitch', level: 85, x: 86, scale: 0.84 },
+];
+
+const FEATURES = [
+  ['⚔', '8-player battle royale', 'Wrong answers cost HP. The zone shrinks. Last one standing wins.'],
+  ['🧠', '8 tech arenas', 'DSA, Core CS, Dev, AI, Debugging, System Design, Cyber and more.'],
+  ['📘', 'Learn as you fight', 'Battle Notes explain every question after the match.'],
+  ['🎙', 'Squad up', 'Duo and Squad with friends, team chat and voice.'],
+];
+
+function Hero() {
+  const calm = useReducedMotion();
+  return (
+    <section className="min-w-0">
+      <motion.h1
+        initial={calm ? false : { opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="font-display text-5xl font-bold uppercase tracking-wider sm:text-6xl"
+      >
+        Fire<span className="text-accent drop-shadow-[0_0_18px_rgba(34,211,238,0.6)]">Tech</span>
+      </motion.h1>
+      <p className="mt-1 font-display text-lg font-semibold uppercase tracking-widest text-fg/90 sm:text-xl">The tech-quiz battle royale</p>
+      <p className="mt-1 text-sm text-muted">Answer fast. Outlast the zone. Level up your skills.</p>
+
+      <div className="clip-corner relative mt-4 h-[230px] overflow-hidden border border-line sm:h-[300px]" style={{ background: 'linear-gradient(180deg, #0b1220 0%, #07090d 100%)' }}>
+        <StageBackdrop hue="#22d3ee" calm={calm} />
+        {LINEUP.map((h, i) => {
+          const c = characterById(h.id);
+          return (
+            <motion.div
+              key={h.id}
+              className="absolute flex -translate-x-1/2 flex-col items-center justify-end"
+              style={{ left: `${h.x}%`, bottom: '13%', height: `${74 * h.scale}%`, zIndex: h.scale === 1 ? 3 : 2 }}
+              initial={calm ? false : { opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15 + i * 0.12, type: 'spring', stiffness: 200, damping: 18 }}
+            >
+              <CharacterFigure characterId={h.id} level={h.level} className="h-full w-auto" />
+              <Platform hue={c.primary} calm={calm} />
+            </motion.div>
+          );
+        })}
+        <div className="absolute inset-x-0 bottom-1.5 flex justify-around px-2 font-mono text-[10px] text-muted sm:text-[11px]">
+          {LINEUP.map((h) => (
+            <span key={h.id} style={{ color: characterById(h.id).primary }}>
+              LV {h.level}
+            </span>
+          ))}
+        </div>
+      </div>
+      <p className="mt-2 text-center text-xs text-muted">Level up and your hero evolves: stripes, aura, wings, orbit ring, fire.</p>
+
+      <ul className="mt-4 hidden gap-2 sm:grid sm:grid-cols-2">
+        {FEATURES.map(([icon, title, text]) => (
+          <li key={title} className="clip-corner-sm border border-line bg-panel/80 px-3 py-2">
+            <div className="font-display text-sm font-bold uppercase tracking-wider">
+              <span aria-hidden>{icon}</span> {title}
+            </div>
+            <div className="mt-0.5 text-[11px] leading-snug text-muted">{text}</div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

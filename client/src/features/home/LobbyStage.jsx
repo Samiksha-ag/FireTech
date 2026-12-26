@@ -23,6 +23,33 @@ export default function LobbyStage({ slots, searching = false, onInvite = null, 
       className={`clip-corner relative h-[340px] overflow-hidden border border-line sm:h-[420px] ${className}`}
       style={{ background: `radial-gradient(ellipse 70% 60% at 50% 62%, ${hue}38, transparent 70%), linear-gradient(180deg, #0b1220 0%, #07090d 100%)` }}
     >
+      <StageBackdrop hue={hue} calm={calm} />
+
+      {slots.map((slot) => (
+        <Seat key={slot.uid} slot={slot} searching={searching && slot.self} calm={calm} onInvite={onInvite} />
+      ))}
+
+      <AnimatePresence>
+        {searching && (
+          <motion.p
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            className="absolute inset-x-0 top-3 text-center font-display text-sm font-bold uppercase tracking-[0.3em]"
+            style={{ color: hue }}
+          >
+            Searching…
+          </motion.p>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
+
+/** The stage scenery: light from above, a floor grid in perspective and drifting sparks, in one colour. */
+export function StageBackdrop({ hue, calm }) {
+  return (
+    <>
       {/* light beams from above */}
       <div
         aria-hidden
@@ -54,25 +81,7 @@ export default function LobbyStage({ slots, searching = false, onInvite = null, 
             transition={{ repeat: Infinity, duration: 4.5, delay, ease: 'easeOut' }}
           />
         ))}
-
-      {slots.map((slot) => (
-        <Seat key={slot.uid} slot={slot} searching={searching && slot.self} calm={calm} onInvite={onInvite} />
-      ))}
-
-      <AnimatePresence>
-        {searching && (
-          <motion.p
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="absolute inset-x-0 top-3 text-center font-display text-sm font-bold uppercase tracking-[0.3em]"
-            style={{ color: hue }}
-          >
-            Searching…
-          </motion.p>
-        )}
-      </AnimatePresence>
-    </section>
+    </>
   );
 }
 
@@ -124,7 +133,7 @@ function Seat({ slot, searching, calm, onInvite }) {
           exit={{ opacity: 0, y: -12, scale: 0.96 }}
           transition={{ type: 'spring', stiffness: 260, damping: 20 }}
         >
-          <CharacterFigure characterId={c.id} className="h-full w-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.6)]" />
+          <CharacterFigure characterId={c.id} level={slot.level} className="h-full w-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.6)]" />
         </motion.div>
       </AnimatePresence>
       <Platform hue={c.primary} pulse={searching} calm={calm} />
@@ -132,7 +141,7 @@ function Seat({ slot, searching, calm, onInvite }) {
   );
 }
 
-function Platform({ hue, pulse = false, dim = false, calm = false }) {
+export function Platform({ hue, pulse = false, dim = false, calm = false }) {
   return (
     <div aria-hidden className="pointer-events-none absolute -bottom-[6%] left-1/2 h-[12%] w-[150%] -translate-x-1/2">
       <div

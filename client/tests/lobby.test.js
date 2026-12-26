@@ -49,3 +49,24 @@ describe('lobby stage', () => {
     assert.equal(setupSummary({ arenaName: 'Core CS', modeName: 'Solo' }), 'Core CS · Solo');
   });
 });
+
+describe('character looks', () => {
+  test('the look grows every step and never skips one', async () => {
+    const { lookTier, nextLook, LOOK_TIERS, lookFor } = await import('../src/components/characterLook.js');
+    assert.deepEqual(
+      [0, 9, 10, 19, 20, 39, 40, 59, 60, 79, 80, 100].map(lookTier),
+      [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5],
+    );
+    assert.equal(nextLook(0).level, 10);
+    assert.equal(nextLook(45).name, 'Orbit ring');
+    assert.equal(nextLook(100), null);
+    assert.ok(LOOK_TIERS.every((t, i) => i === 0 || t.level > LOOK_TIERS[i - 1].level));
+    assert.deepEqual(lookFor('nobody-by-this-id'), lookFor('kernel'), 'an unknown character falls back to the default look');
+  });
+
+  test('every character has a look', async () => {
+    const { CHARACTERS } = await import('@firetech/shared/constants');
+    const { lookFor } = await import('../src/components/characterLook.js');
+    for (const c of CHARACTERS) assert.ok(lookFor(c.id).skin && lookFor(c.id).style, c.id);
+  });
+});
