@@ -191,6 +191,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onLeaveParty={actions.leaveParty}
           partyChat={state.party?.members.length > 1 ? <ChatPanel channel="party" state={state} actions={actions} level={state.profile?.level.level ?? 0} className="mt-2" /> : null}
           onOpenLeaderboard={() => setPage('leaderboard')}
+          onOpenProfile={actions.openProfile}
           onOpenCampus={() => setPage('campus')}
           onOpenSkillCard={() => setPage('skillcard')}
           onOpenCommunity={() => setPage('community')}

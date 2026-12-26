@@ -70,3 +70,15 @@ describe('character looks', () => {
     for (const c of CHARACTERS) assert.ok(lookFor(c.id).skin && lookFor(c.id).style, c.id);
   });
 });
+
+describe('find a player', () => {
+  test('a pasted UID keeps its digits only, nine at most', async () => {
+    const { cleanUid, isUid } = await import('../src/features/friends/findText.js');
+    assert.equal(cleanUid('UID 1234 56789'), '123456789');
+    assert.equal(cleanUid('12345678901'), '123456789');
+    assert.equal(cleanUid('abc'), '');
+    assert.equal(isUid('123456789'), true);
+    assert.equal(isUid('12345678'), false);
+    assert.equal(isUid('12345678a'), false);
+  });
+});

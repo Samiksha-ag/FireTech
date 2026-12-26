@@ -386,7 +386,7 @@ function AddFriend({ me, search, actions }) {
         <div aria-live="polite">
           {search.player ? (
             <ul>
-              <PlayerLine player={search.player}>
+              <PlayerLine player={search.player} onOpen={actions.openProfile} sub={<span className="text-muted">· tap to inspect</span>}>
                 <RelationButton player={search.player} actions={actions} />
               </PlayerLine>
             </ul>

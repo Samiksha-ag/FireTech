@@ -10,6 +10,7 @@ import { stageSlots, setupSummary } from './lobbyText.js';
 import SoundToggle from '../../components/SoundToggle.jsx';
 import { useNow } from '../../lib/useNow.js';
 import { openFriends } from '../../lib/uiEvents.js';
+import FindPlayer from '../friends/FindPlayer.jsx';
 import { loadLanguages, saveLanguages } from '../../lib/preferences.js';
 import TrackCard from './TrackCard.jsx';
 import ShowdownCard from '../showdown/ShowdownCard.jsx';
@@ -76,11 +77,12 @@ function OnlineNow(counts) {
   );
 }
 
-export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, partyChat = null, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null, onPractise = null, online = null, onOpenTracks = null, onOpenCampus = null, onOpenSkillCard = null, onOpenCommunity = null, onSetLoadout = null, warOpen = false, showdown = null, showdownEntry = null, onJoinShowdown = null, onLeaveShowdown = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, lastQueue, party, onLeaveParty, partyChat = null, onOpenLeaderboard, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, cup = null, onOpenCup = null, onOpenNotes = null, onOpenSkills = null, onPlacement = null, onPractise = null, online = null, onOpenTracks = null, onOpenCampus = null, onOpenSkillCard = null, onOpenCommunity = null, onSetLoadout = null, warOpen = false, showdown = null, showdownEntry = null, onJoinShowdown = null, onLeaveShowdown = null, onOpenProfile = null }) {
   const [arena, setArena] = useState(lastQueue?.arena ?? 'dsa');
   const [chosenMode, setMode] = useState(lastQueue?.mode ?? MODES.SOLO);
   const [picking, setPicking] = useState(false);
   const [setupOpen, setSetupOpen] = useState(false);
+  const [finding, setFinding] = useState(false);
   // A party is one team: it can't play a mode whose teams are smaller.
   const fits = (id) => id === MODES.SOLO || (party?.members.length ?? 1) <= teamSizeFor(id);
   const mode = fits(chosenMode) ? chosenMode : MODES.SOLO;
@@ -115,6 +117,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
 
   const menu = [
     { label: 'Ranks', icon: '🏆', onClick: onOpenLeaderboard, tone: 'text-warn' },
+    onOpenProfile && { label: 'Find', icon: '🔍', onClick: () => setFinding(true), tone: 'text-accent' },
     onOpenCampus && { label: 'Campus', icon: '🎓', onClick: onOpenCampus, tone: 'text-success', badge: warOpen ? 'War' : null },
     onOpenCup && { label: 'Cup', icon: '⚔', onClick: onOpenCup, tone: 'text-accent', badge: cup && cup.status !== 'complete' ? '•' : null },
     onOpenNotes && { label: 'Notes', icon: '📘', onClick: onOpenNotes },
@@ -355,6 +358,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
 
       </div>
       </div>
+      {onOpenProfile && <FindPlayer open={finding} onClose={() => setFinding(false)} onFind={onOpenProfile} />}
       <p className="mt-8 text-center text-[11px] text-muted">
         <a href="/privacy" className="underline hover:text-fg">
           Privacy

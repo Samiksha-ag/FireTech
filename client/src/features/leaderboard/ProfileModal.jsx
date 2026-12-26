@@ -1,14 +1,16 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { characterById, rankFor } from '@firetech/shared/constants';
-import CharacterAvatar from '../../components/CharacterAvatar.jsx';
+import CharacterFigure from '../../components/CharacterFigure.jsx';
+import { LOOK_TIERS, lookTier } from '../../components/characterLook.js';
+import { StageBackdrop, Platform } from '../home/LobbyStage.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 import { RelationButton } from '../friends/FriendsPanel.jsx';
 import ReportButton from '../../components/ReportButton.jsx';
 import BlockButton from '../../components/BlockButton.jsx';
 import { relationIn } from '../../realtime/matchReducer.js';
 
-/** Another player's public profile, from the leaderboard or the friends list. */
+/** Another player's public profile, from the leaderboard, the friends list or a UID search. */
 export default function ProfileModal({ view, me, friends, blocked = [], reported = [], actions }) {
   useEffect(() => {
     if (!view) return undefined;
@@ -33,7 +35,7 @@ export default function ProfileModal({ view, me, friends, blocked = [], reported
             aria-label="Player profile"
             initial={{ scale: 0.95, y: 10 }}
             animate={{ scale: 1, y: 0 }}
-            className="clip-corner relative w-full max-w-sm overflow-hidden border border-line bg-panel"
+            className="clip-corner relative max-h-[92vh] w-full max-w-md overflow-y-auto border border-line bg-panel"
             style={c ? { background: `linear-gradient(160deg, ${c.secondary}66, transparent 50%), var(--color-panel)` } : undefined}
           >
             <button type="button" onClick={actions.closeProfile} className="absolute right-2 top-1 z-10 px-2 text-xl text-muted hover:text-fg" aria-label="Close profile">
@@ -44,24 +46,36 @@ export default function ProfileModal({ view, me, friends, blocked = [], reported
             ) : !p ? (
               <p className="p-8 text-center text-sm text-muted">That player could not be found.</p>
             ) : (
-              <div className="p-5">
-                <div className="flex items-center gap-4">
-                  <div className="overflow-hidden border-2" style={{ borderColor: c.primary }}>
-                    <CharacterAvatar characterId={p.characterId} size={96} />
+              <div>
+                <div className="relative h-60 overflow-hidden border-b border-line" style={{ background: 'linear-gradient(180deg, #0b1220 0%, #07090d 100%)' }}>
+                  <StageBackdrop hue={c.primary} calm />
+                  <div className="absolute bottom-[10%] left-1/2 flex h-[82%] -translate-x-1/2 flex-col items-center justify-end">
+                    <CharacterFigure characterId={p.characterId} level={p.level} className="h-full w-auto" />
+                    <Platform hue={c.primary} calm />
                   </div>
-                  <div className="min-w-0">
-                    <h2 className="truncate font-display text-2xl font-bold uppercase tracking-wide">{p.username}</h2>
+                  <div className="absolute left-3 top-3">
+                    <h2 className="font-display text-2xl font-bold uppercase leading-tight tracking-wide">{p.username}</h2>
                     <div className="font-mono text-[11px] text-muted">UID {p.uid}</div>
-                    <div className="mt-1 text-xs" style={{ color: c.primary }}>
-                      {c.name} · <span className="text-muted">{c.title}</span>
+                    <div className="mt-0.5 text-xs" style={{ color: c.primary }}>
+                      {c.name}
                     </div>
                   </div>
                 </div>
-                <div className="mt-4 flex items-center gap-3">
-                  <span className="clip-corner-sm bg-accent px-2 py-0.5 font-mono text-sm font-black text-ink">LV {p.level}</span>
-                  <RankBadge rating={p.rating} size={30} />
-                  <span className="font-display font-bold uppercase tracking-wider">{rankFor(p.rating).label}</span>
-                  <span className="ml-auto font-mono text-sm text-muted">{p.rating}</span>
+              <div className="p-5 pt-4">
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="clip-corner-sm border border-accent/50 bg-accent/5 px-3 py-2">
+                    <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Level</div>
+                    <div className="font-display text-3xl font-bold leading-none text-accent">{p.level}</div>
+                    <div className="mt-1 text-[11px] text-muted">{lookTier(p.level) ? `${LOOK_TIERS[lookTier(p.level) - 1].name} look` : 'Rookie look'}</div>
+                  </div>
+                  <div className="clip-corner-sm flex items-center gap-2 border border-warn/50 bg-warn/5 px-3 py-2">
+                    <RankBadge rating={p.rating} size={44} />
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Rank</div>
+                      <div className="truncate font-display text-lg font-bold uppercase leading-tight">{rankFor(p.rating).label}</div>
+                      <div className="font-mono text-[11px] text-muted">{p.rating} rating</div>
+                    </div>
+                  </div>
                 </div>
                 {p.authored > 0 && (
                   <p className="clip-corner-sm mt-3 inline-block border border-warn/60 bg-warn/10 px-2 py-0.5 text-xs font-bold text-warn">
@@ -97,6 +111,7 @@ export default function ProfileModal({ view, me, friends, blocked = [], reported
                   )}
                   <RelationButton player={{ ...p, relation: isBlocked ? 'blocked' : relationIn(friends, p.uid, me.uid) }} actions={actions} />
                 </div>
+              </div>
               </div>
             )}
           </motion.section>
