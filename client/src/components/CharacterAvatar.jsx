@@ -85,7 +85,8 @@ function Eyes({ p, neon }) {
   );
 }
 
-function Gear({ gear, p, s, neon }) {
+/** The head gear of each character, drawn on a 100 × 100 head centred at (50, 45). CharacterFigure reuses it. */
+export function Gear({ gear, p, s, neon }) {
   switch (gear) {
     case 'helmet':
       return (

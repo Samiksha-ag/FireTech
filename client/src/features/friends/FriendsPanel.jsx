@@ -4,6 +4,7 @@ import { rankFor, PRESENCE, MAX_PARTY_SIZE, ARENAS } from '@firetech/shared/cons
 import { relationIn } from '../../realtime/matchReducer.js';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
+import { OPEN_FRIENDS } from '../../lib/uiEvents.js';
 
 const STATUS = {
   [PRESENCE.ONLINE]: { label: 'Online', dot: 'bg-success', text: 'text-success', order: 0 },
@@ -28,6 +29,13 @@ export default function FriendsDock({ me, friends, blocked = [], recent = null, 
   const [open, setOpen] = useState(false);
   const online = friends?.friends.filter((f) => f.status !== PRESENCE.OFFLINE).length ?? 0;
   const requests = friends?.incoming.length ?? 0;
+
+  // The lobby's "+ Invite" seats open this panel.
+  useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener(OPEN_FRIENDS, show);
+    return () => window.removeEventListener(OPEN_FRIENDS, show);
+  }, []);
 
   useEffect(() => {
     if (!open) return undefined;

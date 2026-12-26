@@ -31,6 +31,8 @@ async function post(path, body, token = null) {
     throw new ApiError(0, 'NETWORK', 'Cannot reach the server.');
   }
   if (res.status === 204) return null;
+  // Caddy answers 502-504 itself while the Node server is restarting (an update or a reboot).
+  if (res.status >= 502 && res.status <= 504) throw new ApiError(res.status, 'RESTARTING', 'The server is restarting. Try again in a few seconds.');
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new ApiError(res.status, data.error?.code ?? 'INTERNAL', data.error?.message ?? 'Something went wrong.', data.error?.fields);
   return data;
@@ -47,12 +49,17 @@ export const forgotPassword = async (email) => void (await post('/forgot', { ema
 export const resetPassword = async (token, password) => void (await post('/reset', { token, password }));
 
 /** Restores a session from the cookie on page load. Resolves to null when there is none. */
-export async function resume() {
-  try {
-    return remember(await refreshOnce());
-  } catch (err) {
-    if (err.status === 401) return null;
-    throw err;
+export async function resume({ tries = 4, waitMs = 2_000 } = {}) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return remember(await refreshOnce());
+    } catch (err) {
+      if (err.status === 401) return null;
+      // No answer or a restart: wait and ask again before showing an error.
+      const passing = err.status === 0 || err.status >= 500;
+      if (!passing || attempt >= tries) throw err;
+      await new Promise((r) => setTimeout(r, waitMs));
+    }
   }
 }
 
