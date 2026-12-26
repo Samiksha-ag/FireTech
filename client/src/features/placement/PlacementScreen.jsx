@@ -64,7 +64,7 @@ export default function PlacementScreen({ placement, actions, onClose }) {
 
   if (!p || p.pending) {
     return (
-      <main className="mx-auto max-w-xl px-4 pt-5">
+      <main className="mx-auto max-w-xl px-4 lg:max-w-3xl pt-5">
         <p className="text-sm text-muted">Preparing your placement test…</p>
       </main>
     );
@@ -72,7 +72,7 @@ export default function PlacementScreen({ placement, actions, onClose }) {
   // A finished test shows its result once the last reveal is read; one stopped early shows it at once.
   if (p.done && (showResult || !p.question || !p.reveal?.done)) {
     return (
-      <main className="mx-auto max-w-xl px-4 pb-24 pt-5">
+      <main className="mx-auto max-w-xl px-4 lg:max-w-3xl pb-24 pt-5">
         <h1 className="font-display text-2xl font-bold uppercase tracking-wider">
           Placement <span className="text-accent">result</span>
         </h1>
@@ -85,7 +85,7 @@ export default function PlacementScreen({ placement, actions, onClose }) {
   const locked = Boolean(p.picked) || Boolean(reveal);
 
   return (
-    <main className="mx-auto max-w-xl px-4 pb-24 pt-5 xl:pb-10">
+    <main className="mx-auto max-w-xl px-4 lg:max-w-3xl pb-24 pt-5 xl:pb-10">
       <header className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="text-xs font-bold uppercase tracking-widest text-muted">Placement test · {arenaName(p.arena)}</div>

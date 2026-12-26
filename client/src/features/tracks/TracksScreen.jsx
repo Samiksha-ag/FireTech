@@ -80,7 +80,7 @@ export default function TracksScreen({ profile, arenas, onChoose, onPractise = n
   const progress = track && trackProgress(track, { level: profile.level.level, placements: profile.placements, chapters: profile.chapters });
 
   return (
-    <main className="mx-auto max-w-xl px-4 pb-24 pt-5">
+    <main className="mx-auto max-w-xl px-4 lg:max-w-3xl pb-24 pt-5">
       <div className="flex items-center justify-between">
         <h1 className="font-display text-2xl font-bold uppercase tracking-wider">
           Learning <span className="text-accent">tracks</span>

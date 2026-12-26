@@ -20,7 +20,7 @@ export default function LobbyStage({ slots, searching = false, onInvite = null, 
   return (
     <section
       aria-label="Lobby"
-      className={`clip-corner relative h-[340px] overflow-hidden border border-line sm:h-[420px] ${className}`}
+      className={`clip-corner relative h-[340px] overflow-hidden border border-line sm:h-[440px] lg:h-[clamp(440px,calc(100vh-250px),660px)] ${className}`}
       style={{ background: `radial-gradient(ellipse 70% 60% at 50% 62%, ${hue}38, transparent 70%), linear-gradient(180deg, #0b1220 0%, #07090d 100%)` }}
     >
       <StageBackdrop hue={hue} calm={calm} />

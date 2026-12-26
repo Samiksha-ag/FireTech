@@ -5,6 +5,7 @@ import { ARENAS, DAMAGE_CAP, LEAVE_XP_PENALTY, LEAVE_RATING_PENALTY, REVIVE, cha
 /** A match's `difficulty` is its learning tier id (older matches: a plain difficulty). */
 const tierLabel = (key) => tierById(key)?.name ?? key;
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
+import CharacterFigure from '../../components/CharacterFigure.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 import CountdownRing from '../../components/CountdownRing.jsx';
 import SoundToggle from '../../components/SoundToggle.jsx';
@@ -36,7 +37,7 @@ export default function ArenaScreen({ state, actions }) {
   const hasMates = Boolean(team) && players.some((p) => p.team === team && !p.isBot && p.uid !== me.uid);
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col px-3 pb-6 pt-3 sm:px-4">
+    <main className="mx-auto flex min-h-screen max-w-2xl flex-col px-3 pb-6 pt-3 sm:px-4 lg:max-w-6xl lg:px-6">
       <div className="mb-2 flex items-center justify-between gap-3">
         <span className="truncate text-[11px] font-bold uppercase tracking-widest text-muted">
           {ARENAS.find((a) => a.id === match.arena)?.name.replace(' Arena', '')} · {tierLabel(match.difficulty)}
@@ -88,7 +89,10 @@ export default function ArenaScreen({ state, actions }) {
         />
       )}
 
-      {inRounds && <section aria-label="Players" className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0">
+      {/* Phones and tablets: the players in a row above the question. Laptops: a side column with your fighter on top. */}
+      <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-x-6">
+      {inRounds && <section aria-label="Players" className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 lg:sticky lg:top-3 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-3 lg:grid-cols-1 lg:gap-1.5">
+        {mine && <MyFighter player={mine} level={state.profile?.level.level ?? 0} />}
         {ordered.map((p) => (
           <div key={p.uid} className="w-36 shrink-0 sm:w-auto">
             <PlayerTile player={p} isMe={p.uid === me.uid} ally={Boolean(team) && p.team === team && p.uid !== me.uid} revealDelay={resolving ? STAGE.hp : 0} />
@@ -97,7 +101,7 @@ export default function ArenaScreen({ state, actions }) {
       </section>}
 
       {spectating && (
-        <div className="clip-corner-sm mt-3 border border-line bg-panel-2 px-3 py-2 text-center text-sm">
+        <div className="clip-corner-sm mt-3 border border-line bg-panel-2 px-3 py-2 text-center text-sm lg:col-start-1">
           <span className="font-bold text-danger">Eliminated</span>
           {state.reviveChance
             ? ` — but your team is still in. Get ${REVIVE.STREAK} right in a row to come back with ${REVIVE.HP} HP (once a match).`
@@ -107,7 +111,7 @@ export default function ArenaScreen({ state, actions }) {
         </div>
       )}
 
-      <div className="mt-3 flex-1">
+      <div className={`mt-3 flex-1 lg:col-start-1 ${inRounds ? '' : 'lg:col-span-2'}`}>
         {/* The lineup stays up through the first countdown; the lobby itself lasts only until everyone loads. */}
         {(match.phase === 'LOBBY' || (match.phase === 'COUNTDOWN' && !round)) && (
           <Lobby match={match} players={players} me={me} startsAt={match.phase === 'COUNTDOWN' ? match.phaseEndsAt : null} />
@@ -132,7 +136,7 @@ export default function ArenaScreen({ state, actions }) {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0, transition: { delay: STAGE.eliminations } }}
             exit={{ opacity: 0 }}
-            className="mt-3 space-y-1 text-sm"
+            className="mt-3 space-y-1 text-sm lg:col-start-1"
             aria-live="polite"
           >
             {feed
@@ -160,12 +164,33 @@ export default function ArenaScreen({ state, actions }) {
           </motion.ul>
         )}
       </AnimatePresence>
+      </div>
       {hasMates && <TeamChatDock state={state} actions={actions} level={state.profile?.level.level ?? 0} questionOpen={match.phase === 'ROUND_ACTIVE'} />}
     </main>
   );
 }
 
 /** The lineup: every fighter's card drops in, one after another. */
+/** Laptops only: your character, in the look your level has earned, above the player list. */
+function MyFighter({ player, level }) {
+  const c = characterById(player.characterId);
+  return (
+    <div
+      className="clip-corner relative hidden h-56 items-end justify-center overflow-hidden border border-line lg:flex"
+      style={{ background: `radial-gradient(ellipse 60% 55% at 50% 70%, ${c.primary}40, transparent 70%), linear-gradient(180deg, #0b1220, #07090d)` }}
+    >
+      <CharacterFigure characterId={c.id} level={level} height={200} locked={!player.alive} className="mb-1" />
+      <div className="absolute left-2 top-2 font-display text-xs font-bold uppercase tracking-wider" style={{ color: c.primary }}>
+        {c.name}
+      </div>
+      <div className="absolute right-2 top-2 text-right font-mono text-[10px] text-muted">
+        LV {level}
+        <div className={`font-display text-lg font-bold ${player.alive ? 'text-fg' : 'text-danger'}`}>{player.alive ? `${player.hp} HP` : 'OUT'}</div>
+      </div>
+    </div>
+  );
+}
+
 function Lobby({ match, players, me, startsAt }) {
   const reduce = useReducedMotion();
   const arena = ARENAS.find((a) => a.id === match.arena)?.name;
@@ -339,7 +364,7 @@ function Round({ round, reveal, spectating, actions, abilities = [], othersUsed 
         </p>
       )}
 
-      <div className="mt-3 space-y-2">
+      <div className="mt-3 space-y-2 lg:grid lg:grid-cols-2 lg:gap-2 lg:space-y-0">
         {question.options.map((o, i) => (
           <OptionCard
             key={o.id}

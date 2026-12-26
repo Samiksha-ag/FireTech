@@ -23,7 +23,7 @@ export default function LeaderboardScreen({ me, leaderboards, onLoad, onOpenProf
   const youListed = data?.you && data.entries.some((e) => e.uid === data.you.uid);
 
   return (
-    <main className="mx-auto max-w-xl px-4 pb-24 pt-5 xl:pb-10">
+    <main className="mx-auto max-w-xl px-4 lg:max-w-3xl pb-24 pt-5 xl:pb-10">
       <header className="flex items-center gap-3">
         <button type="button" onClick={onBack} className="clip-corner-sm border border-line px-3 py-1 text-sm font-bold uppercase" aria-label="Back to home">
           ← Back

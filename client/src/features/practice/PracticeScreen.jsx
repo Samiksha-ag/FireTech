@@ -11,7 +11,7 @@ function Summary({ p, actions, onClose }) {
   const { done } = p;
   const perfect = done.total > 0 && done.right === done.total;
   return (
-    <main className="mx-auto max-w-xl px-4 pb-24 pt-5">
+    <main className="mx-auto max-w-xl px-4 lg:max-w-3xl pb-24 pt-5">
       <h1 className="font-display text-2xl font-bold uppercase tracking-wider">
         Practice <span className="text-accent">done</span>
       </h1>
@@ -69,7 +69,7 @@ export default function PracticeScreen({ practice, actions, onClose }) {
 
   if (!p || p.pending) {
     return (
-      <main className="mx-auto max-w-xl px-4 pt-5">
+      <main className="mx-auto max-w-xl px-4 lg:max-w-3xl pt-5">
         <p className="text-sm text-muted">Picking your questions…</p>
       </main>
     );
@@ -79,7 +79,7 @@ export default function PracticeScreen({ practice, actions, onClose }) {
 
   const { question, reveal } = p;
   return (
-    <main className="mx-auto max-w-xl px-4 pb-24 pt-5 xl:pb-10">
+    <main className="mx-auto max-w-xl px-4 lg:max-w-3xl pb-24 pt-5 xl:pb-10">
       <header className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="text-xs font-bold uppercase tracking-widest text-muted">

@@ -112,6 +112,8 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
 
   return (
     <>
+      {/* On wide screens the Friends column is fixed on the right: pages centre in the space left of it. */}
+      <div className={screen === 'match' ? undefined : 'xl:pr-80'}>
       {onPage && page === 'leaderboard' && (
         <LeaderboardScreen
           me={state.me}
@@ -233,6 +235,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           }}
         />
       )}
+      </div>
       {/* Friends live beside the lobby and the results, never over a round in play. */}
       {screen !== 'match' && <FriendsDock me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={actions} />}
       {screen !== 'match' && <PartyInvite invites={state.partyInvites} onRespond={actions.respondParty} />}

@@ -123,7 +123,8 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
   ].filter(Boolean);
 
   return (
-    <main className="mx-auto max-w-2xl px-3 pb-24 pt-4 sm:px-4 xl:ml-[max(1rem,calc((100vw-62rem)/2))] xl:pb-10">
+    <main className="px-3 pb-24 pt-4 sm:px-4 lg:px-6 xl:pb-10">
+      <div className="mx-auto max-w-2xl md:max-w-3xl lg:max-w-6xl 2xl:max-w-none">
       <header className="flex items-center justify-between gap-3">
         <h1 className="font-display text-2xl font-bold uppercase tracking-wider">
           Fire<span className="text-accent">Tech</span>
@@ -146,6 +147,9 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
       </div>
       {online && <OnlineNow {...online} />}
 
+      {/* Phones and tablets: one column. Laptops: the stage on the left stays in view, everything else on the right. */}
+      <div className="lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-start lg:gap-6">
+      <div className="min-w-0 lg:sticky lg:top-4">
       <div className="relative mt-3">
         <nav aria-label="Menu" className="mb-2 flex gap-1.5 sm:absolute sm:left-3 sm:top-3 sm:z-10 sm:mb-0 sm:flex-col sm:gap-2">
           {menu.map((m) => (
@@ -175,6 +179,8 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
       )}
       {!searching && picking && <CharacterPicker level={level} selected={characterId} onSelect={setPicked} />}
 
+      </div>
+      <div className="min-w-0">
       {party && (
         <div className="clip-corner-sm mt-3 flex items-center justify-between border border-success/50 bg-success/5 px-3 py-2 text-sm">
           <span>
@@ -347,6 +353,8 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
         </>
       )}
 
+      </div>
+      </div>
       <p className="mt-8 text-center text-[11px] text-muted">
         <a href="/privacy" className="underline hover:text-fg">
           Privacy
@@ -356,6 +364,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, lastQue
           Terms
         </a>
       </p>
+      </div>
     </main>
   );
 }
