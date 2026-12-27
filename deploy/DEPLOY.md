@@ -225,6 +225,10 @@ ports in the VM's Network settings (inbound port rules: **3478** TCP and UDP,
 and **49160-49200** UDP). Ubuntu on Azure has no firewall of its own, so skip
 the `iptables` lines below; just enable coturn.
 
+Behind NAT, also add `allowed-peer-ip=PRIVATE_IP`. When both players relay,
+coturn sends from one relay port to the other through its own private address,
+and the `denied-peer-ip` ranges above would otherwise block that.
+
 Open the ports in both places, like step 3: Security List ingress for **TCP
 and UDP 3478** and **UDP 49160-49200**, and on the VM:
 
