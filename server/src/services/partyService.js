@@ -3,7 +3,8 @@
 // Parties live only in memory. They are lost on restart, like a queue would be,
 // and a player whose last tab closes leaves their party.
 //
-// The leader invites online friends and is the only one who can start a search.
+// The leader invites online friends, can remove a member or take back an invite,
+// and is the only one who can start a search.
 // Any change to a party that is searching cancels the search, so a match never
 // forms with someone who just left or without someone who just joined.
 import { randomUUID } from 'node:crypto';
@@ -109,6 +110,25 @@ export class PartyService {
     this.#partyOf.delete(uid);
     if (party.leader === uid) party.leader = party.members[0] ?? null;
     this.out.toUser(uid, S.PARTY_UPDATE, { party: null });
+    this.#settle(party);
+    return null;
+  }
+
+  /** The leader removes a member, or takes back an invite that is still waiting. */
+  kick(uid, target) {
+    const party = this.#parties.get(this.#partyOf.get(uid));
+    if (!party) return ERR.NOT_IN_PARTY;
+    if (party.leader !== uid) return ERR.PARTY_LEADER_ONLY;
+    if (target === uid) return ERR.FRIEND_SELF;
+    if (party.invites.delete(target)) {
+      this.#settle(party);
+      return null;
+    }
+    if (!party.members.includes(target)) return ERR.NOT_PARTY_MEMBER;
+    this.#stopSearch(party);
+    party.members = party.members.filter((m) => m !== target);
+    this.#partyOf.delete(target);
+    this.out.toUser(target, S.PARTY_UPDATE, { party: null, kickedBy: this.#card(uid).username });
     this.#settle(party);
     return null;
   }

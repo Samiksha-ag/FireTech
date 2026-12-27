@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { characterById } from '@firetech/shared/constants';
 import CharacterFigure from '../../components/CharacterFigure.jsx';
@@ -16,8 +16,9 @@ const SPARKS = [
  * open seats that invite friends. While searching, rings pulse under your feet.
  * `bare` drops the frame and fills its parent (the full-screen lobby, whose
  * scenery sits behind it); there your own character turns on a turntable.
+ * `seatActions` makes teammates tappable: { menuFor(uid) → seatMenu items, onPick(item, slot) }.
  */
-export default function LobbyStage({ slots, searching = false, onInvite = null, className = '', bare = false, rating = null, voice = null }) {
+export default function LobbyStage({ slots, searching = false, onInvite = null, className = '', bare = false, rating = null, voice = null, seatActions = null }) {
   const calm = useReducedMotion();
   const self = slots.find((s) => s.self);
   const hue = characterById(self?.characterId).primary;
@@ -26,7 +27,7 @@ export default function LobbyStage({ slots, searching = false, onInvite = null, 
     return (
       <section aria-label="Lobby" className={`absolute ${className}`}>
         {slots.map((slot) => (
-          <Seat key={slot.uid} slot={slot} searching={searching && slot.self} calm={calm} onInvite={onInvite} bare rating={slot.self ? rating : null} voice={voice} />
+          <Seat key={slot.uid} slot={slot} searching={searching && slot.self} calm={calm} onInvite={onInvite} bare rating={slot.self ? rating : null} voice={voice} seatActions={seatActions} />
         ))}
         <AnimatePresence>
           {searching && (
@@ -173,9 +174,10 @@ export function LobbyScenery({ hue, calm }) {
   );
 }
 
-function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, voice = null }) {
+function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, voice = null, seatActions = null }) {
+  const [lifted, setLifted] = useState(false); // a teammate's open menu goes above everyone
   const height = `${(bare ? 72 : 78) * slot.scale}%`;
-  const place = { left: `${slot.x}%`, bottom: bare ? '15%' : '8%', height, zIndex: slot.self ? 3 : 2 };
+  const place = { left: `${slot.x}%`, bottom: bare ? '15%' : '8%', height, zIndex: lifted ? 6 : slot.self ? 3 : 2 };
 
   if (slot.kind === 'open') {
     return (
@@ -232,8 +234,10 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, vo
       </div>
     );
   }
+  const tappable = Boolean(seatActions && !slot.self);
   return (
     <div className="absolute flex -translate-x-1/2 flex-col items-center justify-end" style={place}>
+      {tappable ? <TeammateMenu slot={slot} seatActions={seatActions} onOpen={setLifted} /> : null}
       <div className="mb-1 whitespace-nowrap text-center leading-tight">
         <div className={`flex items-center justify-center gap-1 font-display font-bold uppercase tracking-wide ${slot.self ? 'text-sm sm:text-base' : 'text-[11px] sm:text-xs'}`}>
           {slot.leader && <LeaderFlag />}
@@ -259,6 +263,75 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, vo
         </motion.div>
       </AnimatePresence>
       <Platform hue={c.primary} pulse={searching} calm={calm} />
+    </div>
+  );
+}
+
+const MENU_LABEL = { inspect: '🔍 Inspect', add: '➕ Add friend', accept: '✅ Accept friend', sent: 'Request sent', kick: '🚫 Kick out' };
+
+/**
+ * Tap a teammate: their profile, a friend request if you aren't friends, and
+ * for the leader, Kick out (asks once more, so a stray tap never kicks anyone).
+ * The tap target covers the teammate's name and figure.
+ */
+function TeammateMenu({ slot, seatActions, onOpen }) {
+  const [open, setOpen] = useState(false);
+  const [sure, setSure] = useState(false);
+  const box = useRef(null);
+  useEffect(() => onOpen(open), [open, onOpen]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const away = (e) => !box.current?.contains(e.target) && setOpen(false);
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('pointerdown', away);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('pointerdown', away);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const pick = (item) => {
+    if (item === 'kick' && !sure) return setSure(true);
+    setOpen(false);
+    seatActions.onPick(item, slot);
+  };
+
+  return (
+    <div ref={box} className="absolute inset-0 z-10">
+      <button
+        type="button"
+        onClick={() => {
+          setOpen((o) => !o);
+          setSure(false);
+        }}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-label={`${slot.username}: options`}
+        className="absolute inset-0 cursor-pointer"
+      />
+      {open && (
+        <div role="menu" aria-label={slot.username} className="clip-corner-sm absolute bottom-[calc(100%+4px)] left-1/2 w-40 -translate-x-1/2 border border-accent/50 bg-panel/95 py-1 text-sm shadow-xl backdrop-blur">
+          <p className="truncate border-b border-line px-3 pb-1 font-display text-xs font-bold uppercase tracking-wider text-muted">{slot.username}</p>
+          {seatActions.menuFor(slot.uid).map((item) =>
+            item === 'sent' ? (
+              <p key={item} className="px-3 py-1.5 text-xs text-muted">
+                {MENU_LABEL.sent}
+              </p>
+            ) : (
+              <button
+                key={item}
+                type="button"
+                role="menuitem"
+                onClick={() => pick(item)}
+                className={`block w-full px-3 py-1.5 text-left hover:bg-panel-2 ${item === 'kick' ? 'text-danger' : ''}`}
+              >
+                {item === 'kick' && sure ? 'Tap again to kick' : MENU_LABEL[item]}
+              </button>
+            ),
+          )}
+        </div>
+      )}
     </div>
   );
 }

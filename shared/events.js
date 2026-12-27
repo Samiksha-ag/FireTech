@@ -7,6 +7,7 @@ export const CLIENT_EVENTS = Object.freeze({
   PARTY_INVITE: 'party:invite', // invite an online friend to your party (you lead it)
   PARTY_RESPOND: 'party:respond', // accept or decline a party invite
   PARTY_LEAVE: 'party:leave',
+  PARTY_KICK: 'party:kick', // the leader removes a member, or takes back an invite
   CUP_CREATE: 'cup:create', // host a Friends Cup: a 1v1 knockout among friends
   CUP_INVITE: 'cup:invite', // the host invites an online friend
   CUP_RESPOND: 'cup:respond', // accept or decline a cup invite
@@ -79,7 +80,7 @@ export const SERVER_EVENTS = Object.freeze({
   FRIENDS_UPDATE: 'friends:update', // your whole friends list and requests: on connect and after every change
   FRIEND_PRESENCE: 'friend:presence', // one friend went online, into a match, or offline
   FRIEND_SEARCH_RESULT: 'friend:search:result', // the player behind a UID, or null
-  PARTY_UPDATE: 'party:update', // your party (leader, members, pending invites), or null when you have none
+  PARTY_UPDATE: 'party:update', // your party (leader, members, pending invites), or null when you have none (with kickedBy when the leader removed you)
   PARTY_INVITED: 'party:invited', // a friend invited you to their party
   CUP_UPDATE: 'cup:update', // your Friends Cup (entrants, invites, bracket), or null when you have none
   CUP_INVITED: 'cup:invited', // a friend invited you to their cup
@@ -163,6 +164,7 @@ export const ERROR_CODES = Object.freeze({
   PARTY_LEADER_ONLY: 'PARTY_LEADER_ONLY',
   INVITE_EXPIRED: 'INVITE_EXPIRED',
   NOT_IN_PARTY: 'NOT_IN_PARTY',
+  NOT_PARTY_MEMBER: 'NOT_PARTY_MEMBER',
   IN_CUP: 'IN_CUP',
   NOT_IN_CUP: 'NOT_IN_CUP',
   IN_PLACEMENT: 'IN_PLACEMENT',
@@ -265,6 +267,7 @@ export const ERROR_MESSAGES = Object.freeze({
   PARTY_LEADER_ONLY: 'Only the party leader can do that.',
   INVITE_EXPIRED: 'That invite has expired.',
   NOT_IN_PARTY: 'You are not in a party.',
+  NOT_PARTY_MEMBER: 'That player is not in your party.',
   IN_CUP: "You're in a Friends Cup: your matches start from the cup. Leave it to play normal matches.",
   NOT_IN_CUP: 'You are not in a cup.',
   IN_PLACEMENT: 'Finish or quit your placement test first.',
@@ -295,7 +298,7 @@ export const ERROR_MESSAGES = Object.freeze({
   CUP_STARTED: 'That cup has already started.',
   CUP_TOO_SMALL: 'A cup needs at least 2 players. Invite a friend first.',
   REPORT_SELF: 'You cannot report yourself.',
-  CHAT_LEVEL: 'Typing unlocks at level 3. Quick Chat works now.',
+  CHAT_LEVEL: 'Typing to match teammates unlocks at level 3. Quick Chat works now.',
   CHAT_NOT_NOW: 'Typing opens between rounds, so nobody can type an answer. Quick Chat works now.',
   CHAT_NO_ONE: 'There is no one to talk to here: chat is for your team, or your party outside a match.',
   CHAT_INVALID: "That message can't be sent.",

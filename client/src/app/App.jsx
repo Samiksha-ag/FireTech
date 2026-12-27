@@ -250,12 +250,15 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           queue={state.queue}
           party={state.party}
           onLeaveParty={actions.leaveParty}
-          partyChat={state.party?.members.length > 1 ? <ChatPanel channel="party" state={state} actions={actions} level={state.profile?.level.level ?? 0} className="mt-2" /> : null}
+          partyChat={state.party?.members.length > 1 ? <ChatPanel channel="party" state={state} actions={actions} level={state.profile?.level.level ?? 0} className="bg-panel/95 backdrop-blur" /> : null}
           setup={setup}
           onOpen={setPage}
           voiceEngine={actions.voice}
           voice={state.voice}
           onOpenProfile={actions.openProfile}
+          friends={state.friends}
+          onAddFriend={actions.requestFriend}
+          onKick={actions.kickFromParty}
           warOpen={state.war?.phase === 'open' && Boolean(state.profile?.campus)}
           cup={state.cup}
           onQueue={actions.joinQueue}

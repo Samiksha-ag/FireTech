@@ -73,7 +73,8 @@ export class ChatService {
     if (quick) {
       body = { quick };
     } else {
-      if (!canTypeChat(this.#level(uid))) return ERR.CHAT_LEVEL;
+      // Like voice: strangers in a match team type from level 3, friends in a party from day one.
+      if (channel === 'team' && !canTypeChat(this.#level(uid))) return ERR.CHAT_LEVEL;
       if (here.questionOpen) return ERR.CHAT_NOT_NOW;
       const cleaned = cleanChatText(text);
       if (!cleaned.ok) {

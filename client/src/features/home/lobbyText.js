@@ -49,6 +49,20 @@ export function stageSlots({ me, party, characterId, level = 0, capacity = MAX_P
   return [...players, ...open].map((slot, i) => ({ ...slot, ...LAYOUTS[seats][i] }));
 }
 
+/**
+ * What tapping a teammate on the stage offers: their profile always, a friend
+ * request when you aren't friends yet, and Kick when you lead the party.
+ * `relation` is relationIn()'s answer: friends, incoming, outgoing or none.
+ */
+export function seatMenu({ relation, iLead }) {
+  const items = ['inspect'];
+  if (relation === 'none') items.push('add');
+  else if (relation === 'incoming') items.push('accept');
+  else if (relation === 'outgoing') items.push('sent');
+  if (iLead) items.push('kick');
+  return items;
+}
+
 /** The one-line summary of what PLAY will search for. */
 export function setupSummary({ arenaName, modeName, languageName = null }) {
   return [arenaName, modeName, languageName].filter(Boolean).join(' · ');

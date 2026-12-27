@@ -249,7 +249,13 @@ export function matchReducer(state, action) {
     case S.VOICE_PEERS:
       return { ...state, voice: { channel: payload.channel ?? null, peers: payload.peers ?? [] } };
     case S.PARTY_UPDATE:
-      return { ...state, chat: payload.party ? state.chat : { ...state.chat, party: [] }, party: payload.party, partyInvites: payload.party ? state.partyInvites.filter((i) => i.partyId !== payload.party.id) : state.partyInvites };
+      return {
+        ...state,
+        chat: payload.party ? state.chat : { ...state.chat, party: [] },
+        party: payload.party,
+        partyInvites: payload.party ? state.partyInvites.filter((i) => i.partyId !== payload.party.id) : state.partyInvites,
+        ...(payload.kickedBy ? { toast: { kind: 'info', message: `${payload.kickedBy} removed you from the party.`, at: receivedAt } } : {}),
+      };
     case S.PARTY_INVITED: {
       const { expiresInMs, ...rest } = payload;
       const invite = { ...rest, expiresAt: receivedAt + expiresInMs };

@@ -349,6 +349,13 @@ describe('party', () => {
     assert.equal(s.screen, 'home');
     assert.equal(s.toast.message, 'lead cancelled the search.');
   });
+
+  test('kicked out: the party is gone and a toast says who did it', () => {
+    let s = matchReducer(initialState(me), { type: S.PARTY_UPDATE, payload: { party: view } });
+    s = matchReducer(s, { type: S.PARTY_UPDATE, payload: { party: null, kickedBy: 'lead' }, receivedAt: 5 });
+    assert.equal(s.party, null);
+    assert.equal(s.toast.message, 'lead removed you from the party.');
+  });
 });
 
 describe('sounds', () => {

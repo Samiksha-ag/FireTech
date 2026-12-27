@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ARENAS, MATCHMAKING, characterById, languageName } from '@firetech/shared/constants';
 import ProfileCard from './ProfileCard.jsx';
 import LobbyStage, { LobbyScenery } from './LobbyStage.jsx';
-import { stageSlots, partyCapacity, seatsLeft } from './lobbyText.js';
+import { stageSlots, partyCapacity, seatsLeft, seatMenu } from './lobbyText.js';
 import { matchChoice } from './matchChoice.js';
 import { arenaLook, modeLook } from '../modes/arenaLook.js';
 import SoundToggle from '../../components/SoundToggle.jsx';
-import Sheet from '../../components/Sheet.jsx';
 import { useNow } from '../../lib/useNow.js';
 import { openFriends } from '../../lib/uiEvents.js';
 import FindPlayer from '../friends/FindPlayer.jsx';
@@ -15,6 +14,7 @@ import { loadLanguages } from '../../lib/preferences.js';
 import { VoiceEngine } from '../../realtime/voice.js';
 import { useVoice } from '../chat/useVoice.js';
 import { voiceBlocked, voiceSteps, micOf } from '../chat/chatText.js';
+import { relationIn } from '../../realtime/matchReducer.js';
 
 /** Real people only, straight from the server: never padded, bots never counted. */
 export function onlineText({ online, inMatch, searching }) {
@@ -29,7 +29,7 @@ export function onlineText({ online, inMatch, searching }) {
  * your character turning in the middle, and the match you'll play with PLAY at
  * the bottom right. Modes, characters, learning and events open their own pages.
  */
-export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null }) {
   const [chatOpen, setChatOpen] = useState(false);
   const [finding, setFinding] = useState(false);
   const calm = useReducedMotion();
@@ -71,6 +71,30 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
     micOf: (uid) => micOf(voice, uid),
     linkOf: (uid) => v.links[uid] ?? null,
   };
+
+  // Tap a teammate: Inspect, Add friend (if you aren't friends yet), and Kick out for the leader.
+  const iLead = Boolean(party && party.leader === me.uid);
+  const seatActions = party
+    ? {
+        menuFor: (uid) =>
+          seatMenu({ relation: friends ? relationIn(friends, uid, me.uid) : 'friends', iLead: iLead && Boolean(onKick) }).filter(
+            (item) => (item !== 'inspect' || onOpenProfile) && ((item !== 'add' && item !== 'accept') || onAddFriend),
+          ),
+        onPick: (item, slot) => {
+          if (item === 'inspect') onOpenProfile(slot.uid);
+          else if (item === 'add' || item === 'accept') onAddFriend(slot.uid);
+          else if (item === 'kick') onKick(slot.uid);
+        },
+      }
+    : null;
+
+  // Esc closes the party chat.
+  useEffect(() => {
+    if (!chatOpen) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setChatOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [chatOpen]);
 
   const rail = [
     { label: 'Ranks', icon: '🏆', page: 'leaderboard', hue: '#ffc01e' },
@@ -124,6 +148,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
         searching={searching}
         rating={profile?.rating ?? null}
         voice={lobbyVoice}
+        seatActions={seatActions}
         onInvite={full ? null : openFriends}
         className="bottom-0 left-16 right-[236px] top-12 sm:right-[270px] lg:left-28 lg:right-[360px] lg:top-16 portrait:bottom-56 portrait:left-2 portrait:right-2 portrait:top-32"
       />
@@ -223,9 +248,31 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
         )}
       </div>
 
-      <Sheet open={chatOpen && Boolean(partyChat)} title="Party chat" onClose={() => setChatOpen(false)}>
-        {partyChat}
-      </Sheet>
+      {/* party chat: a panel in the bottom left corner, over the party bar that opened it; the lobby stays usable */}
+      <AnimatePresence>
+        {chatOpen && partyChat && (
+          <motion.div
+            role="dialog"
+            aria-label="Party chat"
+            initial={calm ? false : { x: -30, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: -30, opacity: 0 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+            className="absolute bottom-2 left-2 z-40 max-h-[calc(100dvh-1rem)] w-[min(22rem,calc(100vw-1rem))] overflow-y-auto shadow-2xl shadow-black/60 lg:bottom-4 lg:left-4"
+          >
+            <button
+              type="button"
+              onClick={() => setChatOpen(false)}
+              aria-label="Close party chat"
+              title="Close"
+              className="absolute right-1.5 top-1.5 z-10 grid size-7 place-items-center border border-line bg-ink/80 text-sm text-fg/80 hover:border-accent hover:text-accent"
+            >
+              ✕
+            </button>
+            {partyChat}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {onOpenProfile && <FindPlayer open={finding} onClose={() => setFinding(false)} onFind={onOpenProfile} />}
     </main>

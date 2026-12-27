@@ -1,11 +1,18 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { stageSlots, setupSummary, partyCapacity, seatsLeft } from '../src/features/home/lobbyText.js';
+import { stageSlots, setupSummary, partyCapacity, seatsLeft, seatMenu } from '../src/features/home/lobbyText.js';
 
 const me = { uid: '100000001', username: 'ana' };
 const member = (uid, extra = {}) => ({ uid, username: `p${uid}`, characterId: 'pixel', level: 4, ...extra });
 
 describe('lobby stage', () => {
+  test('tapping a teammate: inspect always, add friend if not friends, kick only for the leader', () => {
+    assert.deepEqual(seatMenu({ relation: 'friends', iLead: false }), ['inspect']);
+    assert.deepEqual(seatMenu({ relation: 'none', iLead: false }), ['inspect', 'add']);
+    assert.deepEqual(seatMenu({ relation: 'incoming', iLead: true }), ['inspect', 'accept', 'kick']);
+    assert.deepEqual(seatMenu({ relation: 'outgoing', iLead: true }), ['inspect', 'sent', 'kick']);
+  });
+
   test('squad, alone: you stand first with your picked character, three open seats beside you', () => {
     const slots = stageSlots({ me, party: null, characterId: 'cipher', level: 7, capacity: partyCapacity('squad') });
     assert.deepEqual(

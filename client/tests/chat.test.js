@@ -19,6 +19,7 @@ describe('chat text', () => {
     assert.match(typingBlocked({ level: 2, questionOpen: false }), /level 3/);
     assert.match(typingBlocked({ level: 5, questionOpen: true }), /between rounds/);
     assert.equal(typingBlocked({ level: 5, questionOpen: false }), null);
+    assert.equal(typingBlocked({ level: 0, questionOpen: false, channel: 'party' }), null, 'friends type from day one');
   });
 
   test('voice: needs the browser and level 3', () => {

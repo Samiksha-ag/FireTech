@@ -16,7 +16,7 @@ export default function ChatPanel({ channel, state, actions, level, questionOpen
   const [text, setText] = useState('');
   const [menu, setMenu] = useState(null); // uid whose line menu is open
   const listRef = useRef(null);
-  const blocked = typingBlocked({ level, questionOpen });
+  const blocked = typingBlocked({ level, questionOpen, channel });
 
   useEffect(() => {
     const el = listRef.current;

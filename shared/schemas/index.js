@@ -42,6 +42,7 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.PARTY_INVITE]: z.object({ uid: gameUid }).strict(),
   [C.PARTY_RESPOND]: z.object({ partyId: id, accept: z.boolean() }).strict(),
   [C.PARTY_LEAVE]: z.object({}).strict(),
+  [C.PARTY_KICK]: z.object({ uid: gameUid }).strict(),
   [C.CUP_CREATE]: z.object({ arena: z.enum(ARENAS.map((a) => a.id)), language: z.enum(LANGUAGES.map((l) => l.id)).optional() }).strict(),
   [C.CUP_INVITE]: z.object({ uid: gameUid }).strict(),
   [C.CUP_RESPOND]: z.object({ cupId: id, accept: z.boolean() }).strict(),

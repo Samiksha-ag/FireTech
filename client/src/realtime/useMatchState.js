@@ -216,6 +216,10 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       leaveParty() {
         emit(C.PARTY_LEAVE, {});
       },
+      /** Leader only: remove a member from the party. */
+      kickFromParty(uid) {
+        emit(C.PARTY_KICK, { uid });
+      },
       getCampus() {
         dispatch({ type: 'local:campus' });
         emit(C.CAMPUS_GET, {});

@@ -47,20 +47,20 @@ async function squad(a, b) {
 }
 
 describe('chat', () => {
-  test('party chat: Quick Chat for everyone, typing from level 3, cleaned, never to outsiders', async () => {
+  test('party chat: friends type at any level, cleaned, never to outsiders', async () => {
     const a = await online('100000701', 'chatty_a', 3);
     const b = await online('100000702', 'rookie_b');
     const outsider = await online('100000703', 'outsider');
     await party(a, b);
 
     b.socket.emit(C.CHAT_SEND, { channel: 'party', text: 'hi' });
-    assert.equal((await b.inbox.waitFor(S.ERROR)).code, 'CHAT_LEVEL');
+    assert.equal((await a.inbox.waitFor(S.CHAT_MESSAGE, (m) => m.text)).text, 'hi', 'level 0 types to friends');
     b.socket.emit(C.CHAT_SEND, { channel: 'party', quick: 'good-luck' });
-    const quick = await a.inbox.waitFor(S.CHAT_MESSAGE);
+    const quick = await a.inbox.waitFor(S.CHAT_MESSAGE, (m) => m.quick);
     assert.deepEqual([quick.channel, quick.quick, quick.from.username], ['party', 'good-luck', 'rookie_b']);
 
     a.socket.emit(C.CHAT_SEND, { channel: 'party', text: '  chalo   fuck it, join www.spam.com ' });
-    const [toA, toB] = await Promise.all([a.inbox.waitFor(S.CHAT_MESSAGE, (m) => m.text), b.inbox.waitFor(S.CHAT_MESSAGE, (m) => m.text)]);
+    const [toA, toB] = await Promise.all([a.inbox.waitFor(S.CHAT_MESSAGE, (m) => m.text?.startsWith('chalo')), b.inbox.waitFor(S.CHAT_MESSAGE, (m) => m.text?.startsWith('chalo'))]);
     assert.equal(toB.text, 'chalo •••• it, join [link hidden]');
     assert.equal(toB.masked, true);
     assert.equal(toA.id, toB.id);

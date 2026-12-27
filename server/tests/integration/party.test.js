@@ -192,4 +192,38 @@ describe('team modes', () => {
     a.socket.emit(C.QUEUE_JOIN, { mode: 'squad', arena: 'dsa' });
     await a.inbox.waitFor(S.QUEUE_STATUS);
   });
+
+  test('the leader kicks a member or takes back an invite; nobody else can kick', async () => {
+    const a = await online('100000431', 'kick_lead');
+    const b = await online('100000432', 'kick_b');
+    const c = await online('100000433', 'kick_c');
+    const d = await online('100000434', 'kick_d');
+    await befriend(a, b);
+    await befriend(a, c);
+    await befriend(a, d);
+    await party(a, b);
+    await party(a, c);
+
+    b.socket.emit(C.PARTY_KICK, { uid: c.uid });
+    assert.equal((await b.inbox.waitFor(S.ERROR)).code, 'PARTY_LEADER_ONLY');
+    a.socket.emit(C.PARTY_KICK, { uid: a.uid });
+    assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'FRIEND_SELF');
+    a.socket.emit(C.PARTY_KICK, { uid: d.uid });
+    assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'NOT_PARTY_MEMBER');
+
+    a.socket.emit(C.PARTY_KICK, { uid: c.uid });
+    const gone = await c.inbox.waitFor(S.PARTY_UPDATE, (v) => v.party === null);
+    assert.equal(gone.kickedBy, 'kick_lead');
+    const left = await b.inbox.waitFor(S.PARTY_UPDATE, (v) => v.party?.members.length === 2);
+    assert.deepEqual(left.party.members.map((m) => m.uid), [a.uid, b.uid]);
+
+    a.socket.emit(C.PARTY_INVITE, { uid: d.uid });
+    await a.inbox.waitFor(S.PARTY_UPDATE, (v) => v.party?.invited.includes(d.uid));
+    a.socket.emit(C.PARTY_KICK, { uid: d.uid });
+    await a.inbox.waitFor(S.PARTY_UPDATE, (v) => v.party?.invited.length === 0);
+
+    a.socket.emit(C.PARTY_KICK, { uid: b.uid });
+    assert.equal((await b.inbox.waitFor(S.PARTY_UPDATE, (v) => v.party === null)).kickedBy, 'kick_lead');
+    assert.equal((await a.inbox.waitFor(S.PARTY_UPDATE, (v) => v.party === null)).party, null, 'a leader left alone has no party');
+  });
 });

@@ -8,8 +8,9 @@ export const lineText = (line) => line.text ?? quickChatById(line.quick)?.text ?
  * Why the text box is closed right now, or null when typing is open. Quick
  * Chat stays open in every case.
  */
-export function typingBlocked({ level, questionOpen }) {
-  if (!canTypeChat(level)) return `Typing unlocks at level ${CHAT.TYPE_MIN_LEVEL}. Quick Chat works now.`;
+export function typingBlocked({ level, questionOpen, channel = 'team' }) {
+  // Friends in a party type from day one; a match team can be strangers, so it waits for the level.
+  if (channel !== 'party' && !canTypeChat(level)) return `Typing unlocks at level ${CHAT.TYPE_MIN_LEVEL}. Quick Chat works now.`;
   if (questionOpen) return 'Typing opens between rounds. Quick Chat works now.';
   return null;
 }

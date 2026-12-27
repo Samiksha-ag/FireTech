@@ -129,4 +129,14 @@ describe('ChatService', () => {
     state.teams.a = state.teams.c;
     assert.equal(chat.setVoice('a', { on: true, muted: false }), null);
   });
+
+  test('typing level: strangers in a match team need level 3; friends in a party type from day one', () => {
+    const { chat, state } = setup();
+    state.party = { id: 'p1', members: ['a', 'c'] };
+    assert.equal(chat.send('c', { channel: 'party', text: 'hi' }), null, 'party typing at level 0');
+    state.inMatch = { a: 'm1', c: 'm1' };
+    state.teams = { c: { matchId: 'm1', team: 'team-1', members: ['a', 'c'], questionOpen: false } };
+    assert.equal(chat.send('c', { channel: 'team', text: 'hi' }), 'CHAT_LEVEL', 'team typing waits for level 3');
+    assert.equal(chat.send('c', { channel: 'team', quick: 'gg' }), null, 'Quick Chat works for everyone');
+  });
 });
