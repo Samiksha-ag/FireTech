@@ -38,10 +38,12 @@ export function seatsLeft(party, capacity) {
  * has room for (none in Solo, one in Duo, three in Squad).
  */
 export function stageSlots({ me, party, characterId, level = 0, capacity = MAX_PARTY_SIZE, outfit = null }) {
-  const self = { kind: 'player', self: true, uid: me.uid, username: me.username, characterId, level, outfit, leader: Boolean(party && party.leader === me.uid) };
+  // ready: true or false for a member who isn't the leader; null for the leader, or with no party.
+  const readyOf = (uid) => (!party || party.members.length < 2 || party.leader === uid ? null : (party.ready ?? []).includes(uid));
+  const self = { kind: 'player', self: true, uid: me.uid, username: me.username, characterId, level, outfit, leader: Boolean(party && party.leader === me.uid), ready: readyOf(me.uid) };
   const others = (party?.members ?? [])
     .filter((m) => m.uid !== me.uid)
-    .map((m) => ({ kind: 'player', self: false, uid: m.uid, username: m.username, characterId: m.characterId, level: m.level ?? 0, outfit: m.outfit ?? null, leader: party.leader === m.uid }));
+    .map((m) => ({ kind: 'player', self: false, uid: m.uid, username: m.username, characterId: m.characterId, level: m.level ?? 0, outfit: m.outfit ?? null, leader: party.leader === m.uid, ready: readyOf(m.uid) }));
   const players = [self, ...others].slice(0, MAX_PARTY_SIZE);
   const seats = Math.min(MAX_PARTY_SIZE, Math.max(players.length, capacity, 1));
   const invited = party?.invited?.length ?? 0;
@@ -61,6 +63,12 @@ export function seatMenu({ relation, iLead }) {
   else if (relation === 'outgoing') items.push('sent');
   if (iLead) items.push('kick');
   return items;
+}
+
+/** Members the leader is still waiting on: everyone but the leader who hasn't tapped Ready. */
+export function notReadyCount(party) {
+  if (!party) return 0;
+  return party.members.filter((m) => m.uid !== party.leader && !(party.ready ?? []).includes(m.uid)).length;
 }
 
 /** The one-line summary of what PLAY will search for. */

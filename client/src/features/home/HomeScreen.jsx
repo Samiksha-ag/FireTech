@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ARENAS, MATCHMAKING, characterById, languageName } from '@firetech/shared/constants';
 import ProfileCard from './ProfileCard.jsx';
 import LobbyStage, { LobbyScenery } from './LobbyStage.jsx';
-import { stageSlots, partyCapacity, seatsLeft, seatMenu } from './lobbyText.js';
+import { stageSlots, partyCapacity, seatsLeft, seatMenu, notReadyCount } from './lobbyText.js';
+import InviteLinkModal from '../party/InviteLinkModal.jsx';
 import { matchChoice } from './matchChoice.js';
 import { arenaLook, modeLook } from '../modes/arenaLook.js';
 import SoundToggle from '../../components/SoundToggle.jsx';
@@ -32,9 +33,11 @@ export function onlineText({ online, inMatch, searching }) {
  * your character turning in the middle, and the match you'll play with PLAY at
  * the bottom right. Modes, characters, learning and events open their own pages.
  */
-export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null, missions = null, onClaimReward = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null, onReady = null, onMakeLink = null, missions = null, onClaimReward = null }) {
   const [chatOpen, setChatOpen] = useState(false);
   const [finding, setFinding] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  const closeShare = useCallback(() => setSharing(false), []);
   const calm = useReducedMotion();
   const choice = matchChoice({ setup, profile, arenas, party, languages: loadLanguages() });
   const { arena, mode, tier, offered, language, characterId, level } = choice;
@@ -50,6 +53,15 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
   const capacity = partyCapacity(mode);
   const slots = stageSlots({ me, party, characterId, level, capacity, outfit: profile?.outfit ?? null });
   const full = follower || seatsLeft(party, capacity) === 0;
+  // Ready: every member but the leader taps it before the leader can start.
+  const waitingOn = notReadyCount(party);
+  const iAmReady = Boolean(party?.ready?.includes(me.uid));
+  const seatsFree = Math.max(0, capacity - (party?.members.length ?? 1));
+  const canLink = Boolean(onMakeLink) && !follower && capacity > 1 && seatsFree > 0;
+  const shareLink = () => {
+    onMakeLink(capacity);
+    setSharing(true);
+  };
   const go = (page) => () => onOpen(page);
 
   // Party voice: the mic and speaker by your nameplate, your teammates' mics by theirs.
@@ -207,6 +219,16 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
             </button>
           </div>
         )}
+        {canLink && !searching && (
+          <button
+            type="button"
+            onClick={shareLink}
+            className="clip-corner-sm flex items-center gap-1.5 border border-success/70 px-2.5 py-1 font-display text-xs font-bold uppercase tracking-wider text-ink hover:brightness-110"
+            style={{ background: 'linear-gradient(100deg, #25d366, #14e0c8)' }}
+          >
+            <span aria-hidden>🔗</span> Invite link · WhatsApp
+          </button>
+        )}
         {!party && capacity === 1 && !searching && (
           <button type="button" onClick={go('modes')} className="text-[10px] text-fg/70 underline decoration-dotted hover:text-accent">
             👥 Pick Duo or Squad to team up
@@ -256,15 +278,20 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
               <span className="shrink-0 bg-ink/60 px-1.5 py-0.5 font-display text-[11px] font-bold uppercase tracking-wider text-accent">Modes ▸</span>
             </button>
             {follower ? (
-              <p className="clip-corner border border-line bg-ink/80 py-3 text-center font-display text-sm font-bold uppercase tracking-wider text-muted backdrop-blur">
-                Waiting for {leader?.username ?? 'the leader'}
-              </p>
+              <ReadyButton ready={iAmReady} leaderName={leader?.username ?? 'the leader'} onToggle={onReady ? () => onReady(!iAmReady) : null} />
             ) : (
-              <PlayButton
-                disabled={!choice.canStart}
-                label={!arenas ? 'Connecting…' : party ? `Play · ${party.members.length}` : 'Play'}
-                onClick={() => onQueue({ mode, arena, characterId, ...(language ? { language } : {}) })}
-              />
+              <>
+                {waitingOn > 0 && (
+                  <p className="clip-corner-sm border border-line bg-ink/80 px-2 py-1 text-center text-[11px] text-fg/80 backdrop-blur" aria-live="polite">
+                    ⏳ Waiting for {waitingOn === 1 ? '1 teammate' : `${waitingOn} teammates`} to tap Ready
+                  </p>
+                )}
+                <PlayButton
+                  disabled={!choice.canStart || waitingOn > 0}
+                  label={!arenas ? 'Connecting…' : party ? `Play · ${party.members.length}` : 'Play'}
+                  onClick={() => onQueue({ mode, arena, characterId, ...(language ? { language } : {}) })}
+                />
+              </>
             )}
           </>
         )}
@@ -298,6 +325,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
 
       {onOpenProfile && <FindPlayer open={finding} onClose={() => setFinding(false)} onFind={onOpenProfile} />}
       {onClaimReward && !searching && <LoginPopup missions={missions} onClaim={onClaimReward} />}
+      <InviteLinkModal open={sharing && !searching} link={party?.link ?? null} username={me.username} seatsFree={seatsFree} onClose={closeShare} />
     </main>
   );
 }
@@ -368,6 +396,24 @@ function MenuButton({ label, icon, onClick, hue, badge = null }) {
       </span>
       {badge && <span className="absolute -right-0.5 -top-0.5 bg-success px-1 font-display text-[9px] font-bold uppercase text-ink">{badge}</span>}
     </button>
+  );
+}
+
+/** A member's big button: Ready for the leader to start, or tap again to take it back. */
+function ReadyButton({ ready, leaderName, onToggle }) {
+  return (
+    <motion.button
+      type="button"
+      disabled={!onToggle}
+      onClick={onToggle}
+      aria-pressed={ready}
+      whileTap={{ scale: 0.97 }}
+      className={`clip-corner relative w-full py-2.5 font-display font-bold uppercase lg:py-4 ${ready ? 'border-2 border-success bg-ink/85 text-success backdrop-blur' : 'text-ink shadow-[0_0_30px_-6px] shadow-teal-400'}`}
+      style={ready ? undefined : { background: 'linear-gradient(100deg, #14e0c8 0%, #4ade80 100%)' }}
+    >
+      <span className="block text-2xl tracking-[0.25em] lg:text-3xl">{ready ? '✓ Ready' : 'Ready'}</span>
+      <span className="block truncate px-2 text-[10px] font-semibold tracking-wider opacity-80">{ready ? `Waiting for ${leaderName} · tap to cancel` : `Tap when you're set · ${leaderName} starts`}</span>
+    </motion.button>
   );
 }
 

@@ -235,6 +235,18 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       kickFromParty(uid) {
         emit(C.PARTY_KICK, { uid });
       },
+      /** A member (not the leader): ready for the leader to start, or not. */
+      setPartyReady(ready) {
+        emit(C.PARTY_READY, { ready });
+      },
+      /** Leader: make (or refresh) the party's invite link, offering `size` seats in all. */
+      makePartyLink(size) {
+        emit(C.PARTY_LINK, { size });
+      },
+      /** Opened an invite link. */
+      joinParty(code) {
+        emit(C.PARTY_JOIN, { code });
+      },
       getCampus() {
         dispatch({ type: 'local:campus' });
         emit(C.CAMPUS_GET, {});

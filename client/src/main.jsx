@@ -9,9 +9,11 @@ import './app/index.css';
 import { countPageView } from './lib/pageView.js';
 import { SERVER_URL } from './lib/config.js';
 import { registerServiceWorker } from './lib/install.js';
+import { captureJoinCode } from './lib/partyLink.js';
 
 countPageView(SERVER_URL);
 registerServiceWorker({ prod: import.meta.env.PROD });
+captureJoinCode(); // ?join=<code>: a party invite link, used once the game connects
 
 // /privacy, /terms, /reset (the link in a reset email) and /card/<id> (a public skill card) are plain pages; everything else is the game.
 const path = window.location.pathname.replace(/\/+$/, '');

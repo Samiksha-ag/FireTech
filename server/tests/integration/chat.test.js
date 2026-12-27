@@ -34,6 +34,8 @@ async function party(a, b) {
   const has = (v) => v.party?.members.some((m) => m.uid === b.uid);
   await a.inbox.waitFor(S.PARTY_UPDATE, has);
   await b.inbox.waitFor(S.PARTY_UPDATE, has);
+  b.socket.emit(C.PARTY_READY, { ready: true });
+  await a.inbox.waitFor(S.PARTY_UPDATE, (v) => v.party?.ready.includes(b.uid));
 }
 
 /** The party (a leads) queues for a squad and the hard start fills it with bots. */

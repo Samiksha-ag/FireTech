@@ -146,6 +146,7 @@ export class MatchService {
     if (party && party.leader !== uid) return ERR.PARTY_LEADER_ONLY;
     const members = (party?.members ?? [uid]).map((m) => this.profiles.get(m)).filter(Boolean);
     if (teamSize > 1 && members.length > teamSize) return ERR.PARTY_TOO_BIG; // a party is one team, never split
+    if (party?.notReady?.length) return ERR.PARTY_NOT_READY;
     const profile = this.profiles.get(uid);
     // The level decides the questions, not a menu. In a party the newest player
     // sets the tier, so nobody meets questions beyond their own path.

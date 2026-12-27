@@ -123,7 +123,10 @@ export function createApp({
     log,
     matchmakingConfig,
     writeRetryDelaysMs,
-    onPresence: (uid) => friends.presenceChanged(uid),
+    onPresence: (uid) => {
+      friends.presenceChanged(uid);
+      parties.presenceChanged(uid); // into a match: Ready again for the next one
+    },
     partyOf: (uid) => parties.of(uid),
     inCup: (uid) => cups.inCup(uid),
     inPlacement: (uid) => placement.inPlacement(uid),

@@ -1,6 +1,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { stageSlots, setupSummary, partyCapacity, seatsLeft, seatMenu } from '../src/features/home/lobbyText.js';
+import { stageSlots, setupSummary, partyCapacity, seatsLeft, seatMenu, notReadyCount } from '../src/features/home/lobbyText.js';
+import { captureJoinCode, takeJoinCode, inviteUrl, inviteMessage, whatsappUrl } from '../src/lib/partyLink.js';
 
 const me = { uid: '100000001', username: 'ana' };
 const member = (uid, extra = {}) => ({ uid, username: `p${uid}`, characterId: 'pixel', level: 4, ...extra });
@@ -114,5 +115,67 @@ describe('find a player', () => {
     assert.equal(isUid('123456789'), true);
     assert.equal(isUid('12345678'), false);
     assert.equal(isUid('12345678a'), false);
+  });
+});
+
+describe('party Ready', () => {
+  const party = { id: 'p1', leader: me.uid, members: [member(me.uid), member('100000002'), member('100000003')], invited: [], ready: ['100000003'] };
+
+  test('the leader has no Ready tag; members show ready or not', () => {
+    const slots = stageSlots({ me, party, characterId: 'pixel', capacity: 4 });
+    const by = Object.fromEntries(slots.filter((s) => s.kind === 'player').map((s) => [s.uid, s.ready]));
+    assert.deepEqual(by, { [me.uid]: null, 100000002: false, 100000003: true });
+  });
+
+  test('alone (no party, or only invites out) nobody needs Ready', () => {
+    assert.equal(stageSlots({ me, party: null, characterId: 'pixel', capacity: 2 })[0].ready, null);
+    const lone = { ...party, members: [member(me.uid)], ready: [] };
+    assert.equal(stageSlots({ me, party: lone, characterId: 'pixel', capacity: 2 })[0].ready, null);
+  });
+
+  test('the leader waits on everyone else who has not tapped Ready', () => {
+    assert.equal(notReadyCount(party), 1);
+    assert.equal(notReadyCount({ ...party, ready: ['100000002', '100000003'] }), 0);
+    assert.equal(notReadyCount(null), 0);
+    assert.equal(notReadyCount({ ...party, ready: undefined }), 2, 'an old server without ready');
+  });
+});
+
+describe('party invite links', () => {
+  const memory = () => {
+    const m = new Map();
+    return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) };
+  };
+  const fakeHistory = () => ({ state: null, url: null, replaceState(_s, _t, url) { this.url = url; } });
+
+  test('?join=<code> moves from the address bar into storage, and is used once', () => {
+    const storage = memory();
+    const history = fakeHistory();
+    const code = captureJoinCode({ location: { href: 'https://x.test/?join=Ab3_-xY9&ref=wa#top' }, history, storage });
+    assert.equal(code, 'Ab3_-xY9');
+    assert.equal(history.url, '/?ref=wa#top');
+    assert.equal(takeJoinCode(storage), 'Ab3_-xY9');
+    assert.equal(takeJoinCode(storage), null, 'once only');
+  });
+
+  test('a bad code is dropped from the address and never kept', () => {
+    const storage = memory();
+    const history = fakeHistory();
+    assert.equal(captureJoinCode({ location: { href: 'https://x.test/?join=<script>' }, history, storage }), null);
+    assert.equal(history.url, '/');
+    assert.equal(takeJoinCode(storage), null);
+    assert.equal(captureJoinCode({ location: { href: 'https://x.test/store' }, history: fakeHistory(), storage }), null, 'no link: nothing happens');
+  });
+
+  test('the link and the WhatsApp message', () => {
+    const url = inviteUrl('https://firetech.test', 'Ab3_-xY9');
+    assert.equal(url, 'https://firetech.test/?join=Ab3_-xY9');
+    const text = inviteMessage({ username: 'ana', size: 2, url });
+    assert.match(text, /ana wants you in their FireTech Duo/);
+    assert.ok(text.endsWith(url));
+    assert.match(inviteMessage({ username: 'ana', size: 4, url }), /Squad/);
+    const wa = whatsappUrl(text);
+    assert.ok(wa.startsWith('https://wa.me/?text='));
+    assert.equal(decodeURIComponent(wa.slice('https://wa.me/?text='.length)), text);
   });
 });

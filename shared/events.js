@@ -8,6 +8,9 @@ export const CLIENT_EVENTS = Object.freeze({
   PARTY_RESPOND: 'party:respond', // accept or decline a party invite
   PARTY_LEAVE: 'party:leave',
   PARTY_KICK: 'party:kick', // the leader removes a member, or takes back an invite
+  PARTY_READY: 'party:ready', // a member (not the leader) says they are ready, or not
+  PARTY_LINK: 'party:link', // the leader makes an invite link anyone can open (WhatsApp, copy)
+  PARTY_JOIN: 'party:join', // join a party from its invite link
   CUP_CREATE: 'cup:create', // host a Friends Cup: a 1v1 knockout among friends
   CUP_INVITE: 'cup:invite', // the host invites an online friend
   CUP_RESPOND: 'cup:respond', // accept or decline a cup invite
@@ -171,6 +174,8 @@ export const ERROR_CODES = Object.freeze({
   INVITE_EXPIRED: 'INVITE_EXPIRED',
   NOT_IN_PARTY: 'NOT_IN_PARTY',
   NOT_PARTY_MEMBER: 'NOT_PARTY_MEMBER',
+  PARTY_NOT_READY: 'PARTY_NOT_READY',
+  LINK_INVALID: 'LINK_INVALID',
   IN_CUP: 'IN_CUP',
   NOT_IN_CUP: 'NOT_IN_CUP',
   IN_PLACEMENT: 'IN_PLACEMENT',
@@ -275,11 +280,13 @@ export const ERROR_MESSAGES = Object.freeze({
   NOT_FRIENDS: 'You can only invite friends to your party.',
   PLAYER_OFFLINE: 'That player is offline.',
   PLAYER_BUSY: 'That player is in a match right now.',
-  PARTY_FULL: 'The party is full (4 players).',
+  PARTY_FULL: 'The party is full.',
   PARTY_LEADER_ONLY: 'Only the party leader can do that.',
   INVITE_EXPIRED: 'That invite has expired.',
   NOT_IN_PARTY: 'You are not in a party.',
   NOT_PARTY_MEMBER: 'That player is not in your party.',
+  PARTY_NOT_READY: 'Wait until everyone in your party taps Ready.',
+  LINK_INVALID: 'That party link has expired or the party is closed.',
   IN_CUP: "You're in a Friends Cup: your matches start from the cup. Leave it to play normal matches.",
   NOT_IN_CUP: 'You are not in a cup.',
   IN_PLACEMENT: 'Finish or quit your placement test first.',

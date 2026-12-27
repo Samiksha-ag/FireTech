@@ -24,6 +24,10 @@ export const LEADERBOARDS = Object.freeze(['level', 'rank']);
 export const MAX_PARTY_SIZE = 4;
 /** An unanswered party invite lapses after this long. */
 export const PARTY_INVITE_TTL_MS = 60_000;
+/** A party invite link works this long after the leader last shared it. */
+export const PARTY_LINK_TTL_MS = 30 * 60_000;
+/** Invite link codes: 8 URL-safe characters (48 random bits). */
+export const PARTY_CODE_RULE = /^[A-Za-z0-9_-]{8}$/;
 
 /** Why a player can be reported. A chat report carries their last few lines (see shared/constants/chat.js). */
 export const REPORT_REASONS = Object.freeze(['offensive-name', 'chat', 'cheating', 'other']);

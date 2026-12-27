@@ -29,6 +29,7 @@ import { useRoute } from '../lib/useRoute.js';
 import { loadSetup, saveSetup, loadLanguages } from '../lib/preferences.js';
 import { matchChoice } from '../features/home/matchChoice.js';
 import { partyCapacity } from '../features/home/lobbyText.js';
+import { takeJoinCode } from '../lib/partyLink.js';
 import ModesScreen from '../features/modes/ModesScreen.jsx';
 import CharacterScreen from '../features/home/CharacterScreen.jsx';
 import StoreScreen from '../features/store/StoreScreen.jsx';
@@ -132,6 +133,14 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
       setPage('practice');
     } else if (!practising && page === 'practice') setPage(practiceFrom, { replace: true }); // refused or closed
   }, [practising]); // eslint-disable-line react-hooks/exhaustive-deps -- only a session starting or ending moves the page
+
+  // Came in through a party invite link: join once connected (the code is used once).
+  const ready = state.connection === 'connected' && Boolean(state.profile);
+  useEffect(() => {
+    if (!ready) return;
+    const code = takeJoinCode();
+    if (code) actions.joinParty(code);
+  }, [ready, actions]);
 
   const lobby = !onPage && !pageWaiting && (screen === 'home' || screen === 'queue');
 
@@ -274,6 +283,8 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           friends={state.friends}
           onAddFriend={actions.requestFriend}
           onKick={actions.kickFromParty}
+          onReady={actions.setPartyReady}
+          onMakeLink={actions.makePartyLink}
           missions={state.missions}
           onClaimReward={actions.claimReward}
           warOpen={state.war?.phase === 'open' && Boolean(state.profile?.campus)}

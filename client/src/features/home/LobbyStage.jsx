@@ -271,6 +271,11 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, vo
           LV {slot.level}
           {slot.self && <span style={{ color: c.primary }}> · YOU</span>}
         </div>
+        {slot.ready != null && (
+          <div className="mt-0.5 flex justify-center">
+            <ReadyTag ready={slot.ready} />
+          </div>
+        )}
       </div>
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.div
@@ -364,6 +369,16 @@ function ProChip() {
     <span className="shrink-0 px-1 font-display text-[9px] font-black uppercase leading-4 tracking-wider text-ink" style={{ background: 'linear-gradient(100deg, #ff5a1f, #ffb400)' }} title="Pro: wears Legend gear">
       🔥 Pro
     </span>
+  );
+}
+
+/** A party member's Ready state under their name (none for the leader). */
+function ReadyTag({ ready }) {
+  if (ready == null) return null;
+  return ready ? (
+    <span className="bg-success px-1 font-display text-[10px] font-bold uppercase tracking-wider text-ink">✓ Ready</span>
+  ) : (
+    <span className="border border-line bg-ink/70 px-1 font-display text-[10px] font-bold uppercase tracking-wider text-muted">Not ready</span>
   );
 }
 
