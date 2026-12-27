@@ -120,39 +120,54 @@ const TOWERS = Array.from({ length: 34 }, (_, i) => {
   return { x: i * 48 + Math.abs(r(3)) * 14 - 20, w, h, lit: Math.abs(r(4)) };
 });
 
-/** The full-screen lobby's world: night sky in your colour, a server city, a glowing ring behind you, and the stage floor. */
+// City lights in the game's colours: gold, pink, cyan and violet windows.
+const WINDOW_HUES = ['#ffc01e', '#f472b6', '#22d3ee', '#a78bfa'];
+const DUSK = '#c084fc'; // the floor and the light beams
+
+/** The full-screen lobby's world: a purple dusk over a server city, a ring in your colour behind you, and the stage floor. */
 export function LobbyScenery({ hue, calm }) {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden" style={{ background: `radial-gradient(ellipse 60% 55% at 50% 58%, ${hue}30, transparent 70%), linear-gradient(180deg, #050812 0%, #0a1326 45%, #07090d 100%)` }}>
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+      style={{
+        background: `radial-gradient(ellipse 55% 50% at 50% 58%, ${hue}2e, transparent 70%), radial-gradient(ellipse 90% 26% at 50% 60%, #ff6a3d40, transparent 70%), linear-gradient(180deg, #0e0620 0%, #24103f 34%, #4a1a5c 54%, #1a0b2c 66%, #0b0714 100%)`,
+      }}
+    >
+      {/* a big low moon */}
+      <div className="absolute left-[72%] top-[10%] size-[14vh] rounded-full" style={{ background: 'radial-gradient(circle at 35% 35%, #ffe7b3, #f9a8d4 60%, #f472b600 72%)', boxShadow: '0 0 80px #f472b666' }} />
       <svg className="absolute inset-x-0 bottom-[38%] h-[48%] w-full" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice">
         <defs>
           <linearGradient id="lobby-tower" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#111c33" />
-            <stop offset="1" stopColor="#070b16" />
+            <stop offset="0" stopColor="#2b1a4a" />
+            <stop offset="1" stopColor="#120a22" />
           </linearGradient>
         </defs>
-        {TOWERS.map((t, i) => (
-          <g key={i} opacity={0.55 + (i % 3) * 0.15}>
-            <rect x={t.x} y={300 - t.h} width={t.w} height={t.h} fill="url(#lobby-tower)" />
-            <rect x={t.x} y={300 - t.h} width={t.w} height="2" fill={hue} opacity="0.5" />
-            {Array.from({ length: Math.floor(t.h / 22) }, (_, j) =>
-              (j + i) % 3 === 0 || t.lit > 0.7 ? <rect key={j} x={t.x + 5} y={300 - t.h + 10 + j * 22} width={t.w - 10} height="3" fill={hue} opacity={0.18 + ((j * 7 + i) % 5) * 0.06} /> : null,
-            )}
-          </g>
-        ))}
-        <rect x="0" y="296" width="1600" height="4" fill={hue} opacity="0.35" />
+        {TOWERS.map((t, i) => {
+          const glow = WINDOW_HUES[i % WINDOW_HUES.length];
+          return (
+            <g key={i} opacity={0.6 + (i % 3) * 0.13}>
+              <rect x={t.x} y={300 - t.h} width={t.w} height={t.h} fill="url(#lobby-tower)" />
+              <rect x={t.x} y={300 - t.h} width={t.w} height="2" fill={glow} opacity="0.6" />
+              {Array.from({ length: Math.floor(t.h / 22) }, (_, j) =>
+                (j + i) % 3 === 0 || t.lit > 0.7 ? <rect key={j} x={t.x + 5} y={300 - t.h + 10 + j * 22} width={t.w - 10} height="3" fill={glow} opacity={0.2 + ((j * 7 + i) % 5) * 0.07} /> : null,
+              )}
+            </g>
+          );
+        })}
+        <rect x="0" y="296" width="1600" height="4" fill="#f472b6" opacity="0.45" />
       </svg>
       {/* the ring behind your character */}
       <motion.div
         className="absolute left-1/2 top-[44%] aspect-square h-[62%] -translate-x-1/2 -translate-y-1/2"
-        style={{ borderRadius: '50%', border: `2px solid ${hue}55`, boxShadow: `0 0 60px ${hue}44, inset 0 0 60px ${hue}22` }}
+        style={{ borderRadius: '50%', border: `2px solid ${hue}66`, boxShadow: `0 0 60px ${hue}44, inset 0 0 60px ${hue}22` }}
         animate={calm ? undefined : { rotate: 360 }}
         transition={{ repeat: Infinity, duration: 40, ease: 'linear' }}
       >
-        <div className="absolute inset-[6%]" style={{ borderRadius: '50%', border: `1px dashed ${hue}44` }} />
+        <div className="absolute inset-[6%]" style={{ borderRadius: '50%', border: '1px dashed #ffc01e55' }} />
       </motion.div>
-      <StageBackdrop hue={hue} calm={calm} />
-      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 85% 80% at 50% 50%, transparent 55%, #000a 100%)' }} />
+      <StageBackdrop hue={DUSK} calm={calm} />
+      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 85% 80% at 50% 50%, transparent 55%, #05020bcc 100%)' }} />
     </div>
   );
 }

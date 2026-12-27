@@ -24,6 +24,13 @@ import ProfileModal from '../features/leaderboard/ProfileModal.jsx';
 import { useMatchState } from '../realtime/useMatchState.js';
 import { loadIdentity, clearIdentity } from '../lib/identity.js';
 import { resume, signOut } from '../lib/session.js';
+import { DEFAULT_CHARACTER_ID } from '@firetech/shared/constants';
+import { useRoute } from '../lib/useRoute.js';
+import { loadSetup, saveSetup } from '../lib/preferences.js';
+import ModesScreen from '../features/modes/ModesScreen.jsx';
+import CharacterScreen from '../features/home/CharacterScreen.jsx';
+import LearnScreen from '../features/home/LearnScreen.jsx';
+import EventsScreen from '../features/showdown/EventsScreen.jsx';
 
 const SESSION_ENDED = { message: 'Your session has ended. Please sign in again.' };
 const ACCOUNT_DELETED = { message: 'Your account was deleted. Thanks for playing FireTech.' };
@@ -86,9 +93,20 @@ function Splash() {
 function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
   const { state, actions } = useMatchState(identity, { onAuthLost });
   const { screen } = state;
-  // Pages beside the main flow. A search or a match always takes over.
-  const [page, setPage] = useState('home');
-  const onPage = page !== 'home' && screen === 'home';
+  // Pages beside the main flow, each at its own address. A search or a match always takes over.
+  const { page, go: setPage, back } = useRoute();
+  // The lobby's match setup (arena, mode, character), shared by the lobby and the Modes and Characters pages.
+  const [setup, setSetup] = useState(loadSetup);
+  const changeSetup = useCallback((patch) => {
+    setSetup((current) => {
+      const next = { ...current, ...patch };
+      saveSetup(next);
+      return next;
+    });
+  }, []);
+  // A page opened straight from its address waits for the connection (the profile) before it asks for its data.
+  const pageWaiting = page !== 'home' && screen === 'home' && !state.profile;
+  const onPage = page !== 'home' && screen === 'home' && !pageWaiting;
   const [accountOpen, setAccountOpen] = useState(false);
   // A cup you just made or joined opens its page.
   const cupId = state.cup?.id ?? null;
@@ -99,8 +117,8 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
   const placing = Boolean(state.placement);
   useEffect(() => {
     if (placing) setPage('placement');
-    else setPage((current) => (current === 'placement' ? 'home' : current)); // refused or closed
-  }, [placing]);
+    else if (page === 'placement') setPage('home', { replace: true }); // refused or closed
+  }, [placing]); // eslint-disable-line react-hooks/exhaustive-deps -- only a test starting or ending moves the page
   // Practice too; when it ends, back to the page it was started from.
   const practising = Boolean(state.practice);
   const [practiceFrom, setPracticeFrom] = useState('home');
@@ -108,23 +126,25 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
     if (practising && page !== 'practice') {
       setPracticeFrom(page);
       setPage('practice');
-    } else if (!practising && page === 'practice') setPage(practiceFrom); // refused or closed
+    } else if (!practising && page === 'practice') setPage(practiceFrom, { replace: true }); // refused or closed
   }, [practising]); // eslint-disable-line react-hooks/exhaustive-deps -- only a session starting or ending moves the page
 
-  const lobby = !onPage && (screen === 'home' || screen === 'queue');
+  const lobby = !onPage && !pageWaiting && (screen === 'home' || screen === 'queue');
 
   return (
     <>
+      {pageWaiting && <Splash />}
       {onPage && page === 'leaderboard' && (
         <LeaderboardScreen
           me={state.me}
+          profile={state.profile}
           leaderboards={state.leaderboards}
           onLoad={actions.getLeaderboard}
           onOpenProfile={actions.openProfile}
-          onBack={() => setPage('home')}
+          onBack={back}
         />
       )}
-      {onPage && page === 'campus' && <CampusScreen profile={state.profile} campus={state.campus} verify={state.campusVerify} war={state.war} warEntry={state.warEntry} actions={actions} onBack={() => setPage('home')} />}
+      {onPage && page === 'campus' && <CampusScreen profile={state.profile} campus={state.campus} verify={state.campusVerify} war={state.war} warEntry={state.warEntry} actions={actions} onBack={back} />}
       {onPage && page === 'community' && (
         <CommunityScreen
           profile={state.profile}
@@ -133,19 +153,19 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           sending={state.communitySending}
           sentAt={state.communitySentAt ?? null}
           actions={actions}
-          onBack={() => setPage('home')}
+          onBack={back}
         />
       )}
-      {onPage && page === 'skillcard' && <SkillCardScreen profile={state.profile} skillCard={state.skillCard} actions={actions} onBack={() => setPage('home')} />}
+      {onPage && page === 'skillcard' && <SkillCardScreen profile={state.profile} skillCard={state.skillCard} actions={actions} onBack={back} />}
       {onPage && page === 'notes' && (
-        <NotesScreen saved={state.savedNotes} onLoad={actions.getNotes} onBack={() => setPage('home')} onRetry={() => actions.startPractice({ kind: 'mistakes' })} />
+        <NotesScreen saved={state.savedNotes} onLoad={actions.getNotes} onBack={back} onRetry={() => actions.startPractice({ kind: 'mistakes' })} />
       )}
       {onPage && page === 'skills' && (
         <SkillsScreen
           skills={state.skills}
           profile={state.profile}
           onLoad={actions.getSkills}
-          onBack={() => setPage('home')}
+          onBack={back}
           onOpenNotes={() => setPage('notes')}
           onPractise={actions.startPractice}
         />
@@ -157,11 +177,11 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onChoose={actions.chooseTrack}
           onPractise={state.party ? null : actions.startPractice}
           onPlacement={state.party ? null : actions.startPlacement}
-          onBack={() => setPage('home')}
+          onBack={back}
         />
       )}
       {onPage && page === 'practice' && <PracticeScreen practice={state.practice} actions={actions} onClose={() => setPage(practiceFrom)} />}
-      {onPage && page === 'placement' && <PlacementScreen placement={state.placement} actions={actions} onClose={() => setPage('home')} />}
+      {onPage && page === 'placement' && <PlacementScreen placement={state.placement} actions={actions} onClose={back} />}
       {onPage && page === 'cup' && (
         <CupScreen
           me={state.me}
@@ -172,7 +192,48 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           defaultArena={state.lastQueue?.arena}
           defaultLanguage={state.lastQueue?.language}
           actions={actions}
-          onBack={() => setPage('home')}
+          onBack={back}
+        />
+      )}
+      {onPage && page === 'modes' && (
+        <ModesScreen me={state.me} profile={state.profile} arenas={state.arenas} party={state.party} setup={setup} onSetup={changeSetup} onSetLoadout={actions.setLoadout} onClose={back} />
+      )}
+      {onPage && page === 'character' && (
+        <CharacterScreen
+          me={state.me}
+          profile={state.profile}
+          selected={setup.characterId ?? state.profile?.characterId ?? DEFAULT_CHARACTER_ID}
+          onSelect={(characterId) => changeSetup({ characterId })}
+          onClose={back}
+        />
+      )}
+      {onPage && page === 'learn' && (
+        <LearnScreen
+          me={state.me}
+          profile={state.profile}
+          arenas={state.arenas}
+          party={state.party}
+          setup={setup}
+          onSetup={changeSetup}
+          onPlacement={actions.startPlacement}
+          onOpenSkills={() => setPage('skills')}
+          onPractise={actions.startPractice}
+          onOpenTracks={() => setPage('tracks')}
+          onClose={back}
+        />
+      )}
+      {onPage && page === 'events' && (
+        <EventsScreen
+          me={state.me}
+          profile={state.profile}
+          characterId={setup.characterId ?? state.profile?.characterId}
+          showdown={state.showdown}
+          showdownEntry={state.showdownEntry}
+          onJoinShowdown={actions.joinShowdown}
+          onLeaveShowdown={actions.leaveShowdown}
+          cup={state.cup}
+          onOpenCup={() => setPage('cup')}
+          onClose={back}
         />
       )}
       {lobby && (
@@ -183,28 +244,16 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           online={state.online}
           showdown={state.showdown}
           showdownEntry={state.showdownEntry}
-          onJoinShowdown={actions.joinShowdown}
-          onLeaveShowdown={actions.leaveShowdown}
           screen={screen}
           queue={state.queue}
-          lastQueue={state.lastQueue}
           party={state.party}
           onLeaveParty={actions.leaveParty}
           partyChat={state.party?.members.length > 1 ? <ChatPanel channel="party" state={state} actions={actions} level={state.profile?.level.level ?? 0} className="mt-2" /> : null}
-          onOpenLeaderboard={() => setPage('leaderboard')}
+          setup={setup}
+          onOpen={setPage}
           onOpenProfile={actions.openProfile}
-          onOpenCampus={() => setPage('campus')}
-          onOpenSkillCard={() => setPage('skillcard')}
-          onOpenCommunity={() => setPage('community')}
-          onSetLoadout={actions.setLoadout}
           warOpen={state.war?.phase === 'open' && Boolean(state.profile?.campus)}
           cup={state.cup}
-          onOpenCup={() => setPage('cup')}
-          onOpenNotes={() => setPage('notes')}
-          onOpenSkills={() => setPage('skills')}
-          onOpenTracks={() => setPage('tracks')}
-          onPlacement={actions.startPlacement}
-          onPractise={actions.startPractice}
           onQueue={actions.joinQueue}
           onLeaveQueue={actions.leaveQueue}
           onSignOut={onSignOut}
@@ -239,8 +288,8 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
       )}
       {/* Phones and tablets play sideways: held upright, this asks to turn. */}
       <RotateGate />
-      {/* Friends slide in from the right, never over a round in play. The lobby has its own Friends button. */}
-      {screen !== 'match' && <FriendsDock launcher={!lobby} me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={actions} />}
+      {/* Friends slide in from the right, never over a round in play. The lobby has its own Friends button; results get a corner one. */}
+      {screen !== 'match' && <FriendsDock launcher={screen === 'end'} me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={actions} />}
       {screen !== 'match' && <PartyInvite invites={state.partyInvites} onRespond={actions.respondParty} />}
       {screen !== 'match' && <CupInvite invites={state.cupInvites} onRespond={actions.respondCup} />}
       {screen !== 'match' && <ProfileModal view={state.profileView} me={state.me} friends={state.friends} blocked={state.blocked} reported={state.reported} actions={actions} />}

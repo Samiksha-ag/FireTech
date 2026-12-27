@@ -1,112 +1,153 @@
-import { useEffect, useId, useState } from 'react';
-import { motion } from 'framer-motion';
-import { rankFor } from '@firetech/shared/constants';
+import { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { characterById, rankFor } from '@firetech/shared/constants';
+import GameScreen from '../../components/GameScreen.jsx';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
+import CharacterFigure from '../../components/CharacterFigure.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
+import { Platform } from '../home/LobbyStage.jsx';
 
 const BOARDS = [
-  { id: 'level', label: 'Level', hint: 'Most XP earned. Every match counts.' },
-  { id: 'rank', label: 'Rank', hint: 'Highest rating from ranked matches (unlocks at LV 5).' },
+  { id: 'level', label: 'Level', icon: '⬆', hint: 'Most XP earned. Every match counts.' },
+  { id: 'rank', label: 'Rank', icon: '🏆', hint: 'Highest rating from ranked matches (unlocks at LV 5).' },
 ];
 
-const MEDAL = { 1: 'text-warn', 2: 'text-fg', 3: 'text-[#e7a978]' };
+// The podium: gold, silver and bronze rows; everyone else on purple.
+const MEDALS = {
+  1: { hue: '#ffc01e', row: 'linear-gradient(90deg, #ffc01e55, #ffc01e22 40%, #160e26 85%)' },
+  2: { hue: '#d6dbe4', row: 'linear-gradient(90deg, #d6dbe450, #d6dbe418 40%, #160e26 85%)' },
+  3: { hue: '#e0925a', row: 'linear-gradient(90deg, #e0925a55, #e0925a18 40%, #160e26 85%)' },
+};
 
-export default function LeaderboardScreen({ me, leaderboards, onLoad, onOpenProfile, onBack }) {
+export default function LeaderboardScreen({ me, profile = null, leaderboards, onLoad, onOpenProfile, onBack }) {
   const [board, setBoard] = useState('level');
-  const underline = useId();
   const data = leaderboards[board];
+  const characterId = profile?.characterId;
 
   useEffect(() => {
     onLoad(board);
   }, [board, onLoad]);
 
-  const youListed = data?.you && data.entries.some((e) => e.uid === data.you.uid);
+  const aside = characterId ? (
+    <div className="absolute inset-0 flex flex-col items-center justify-end pb-[10%]">
+      <div className="relative h-[78%]">
+        <CharacterFigure characterId={characterId} level={profile.level.level} className="h-full w-auto drop-shadow-[0_10px_24px_rgba(0,0,0,0.7)]" />
+        <Platform hue={characterById(characterId).primary} />
+      </div>
+      <div className="mt-6 flex items-center gap-2">
+        <RankBadge rating={profile.rating} size={30} />
+        <span className="font-display text-sm font-bold uppercase tracking-wider">{profile.rank.label}</span>
+      </div>
+    </div>
+  ) : null;
 
   return (
-    <main className="mx-auto max-w-xl px-4 lg:max-w-3xl pb-24 pt-5 xl:pb-10">
-      <header className="flex items-center gap-3">
-        <button type="button" onClick={onBack} className="clip-corner-sm border border-line px-3 py-1 text-sm font-bold uppercase" aria-label="Back to home">
-          ← Back
-        </button>
-        <h1 className="font-display text-2xl font-bold uppercase tracking-wider">
-          Leader<span className="text-accent">board</span>
-        </h1>
-      </header>
+    <GameScreen
+      title="Leaderboard"
+      icon="🏆"
+      me={me}
+      profile={profile}
+      onClose={onBack}
+      tabs={BOARDS}
+      tab={board}
+      onTab={setBoard}
+      aside={aside}
+      scroll={false}
+      bodyClassName="flex flex-col"
+    >
+      <div className="clip-corner flex min-h-0 flex-1 flex-col border border-line bg-ink/60">
+        <div className="grid shrink-0 grid-cols-[64px_minmax(0,1fr)_96px] items-center gap-2 border-b border-line px-2 py-1.5 font-display text-[11px] font-bold uppercase tracking-widest text-muted lg:grid-cols-[110px_minmax(0,1fr)_150px] lg:px-4 lg:text-sm">
+          <span className="text-center">Rank</span>
+          <span className="text-center">Name</span>
+          <span className="text-center">{board === 'level' ? 'Level' : 'Rating'}</span>
+        </div>
 
-      <div className="mt-4 grid grid-cols-2 border-b border-line" role="tablist" aria-label="Leaderboards">
-        {BOARDS.map((b) => (
-          <button
-            key={b.id}
-            type="button"
-            role="tab"
-            aria-selected={board === b.id}
-            onClick={() => setBoard(b.id)}
-            className={`relative py-2.5 font-display text-sm font-bold uppercase tracking-widest ${board === b.id ? 'text-accent' : 'text-muted hover:text-fg'}`}
-          >
-            {b.label}
-            {board === b.id && <motion.span layoutId={underline} className="absolute inset-x-6 bottom-0 h-0.5 bg-accent" />}
-          </button>
-        ))}
-      </div>
-      <p className="mt-2 text-xs text-muted">{BOARDS.find((b) => b.id === board).hint}</p>
+        <div className="min-h-0 flex-1 overflow-y-auto p-1.5 lg:p-2.5" role="tabpanel">
+          {!data ? (
+            <p className="p-4 text-sm text-muted">Loading…</p>
+          ) : data.entries.length === 0 ? (
+            <p className="p-4 text-sm text-muted">Nobody here yet. Play ranked matches to be the first.</p>
+          ) : (
+            <ol className="space-y-1.5 lg:space-y-2">
+              {data.entries.map((e, i) => (
+                <Row key={e.uid} entry={e} board={board} mine={e.uid === me.uid} index={i} onOpen={onOpenProfile} />
+              ))}
+            </ol>
+          )}
+        </div>
 
-      {!data ? (
-        <p className="mt-6 text-sm text-muted">Loading…</p>
-      ) : data.entries.length === 0 ? (
-        <p className="mt-6 text-sm text-muted">Nobody here yet. Play ranked matches to be the first.</p>
-      ) : (
-        <ol className="mt-3 space-y-1.5" role="tabpanel">
-          {data.entries.map((e) => (
-            <Row key={e.uid} entry={e} board={board} mine={e.uid === me.uid} onOpen={onOpenProfile} />
-          ))}
-        </ol>
-      )}
-
-      {data && !youListed && (
-        <div className="mt-4">
-          <h2 className="mb-1.5 text-[10px] font-bold uppercase tracking-widest text-muted">You</h2>
-          {data.you ? (
+        {/* you, pinned at the bottom */}
+        <div className="shrink-0 border-t-2 border-accent/50 bg-panel-2/90 p-1.5 lg:p-2.5">
+          {data?.you ? (
             <ol>
               <Row entry={data.you} board={board} mine onOpen={onOpenProfile} />
             </ol>
           ) : (
-            <p className="text-sm text-muted">You are not on this board yet. Play a ranked match to get a rank.</p>
+            <p className="px-2 py-2 text-center text-xs text-muted lg:text-sm">
+              {data ? (board === 'rank' ? 'Play a ranked match (LV 5+) to join this board.' : 'Play a match to join this board.') : BOARDS.find((b) => b.id === board).hint}
+            </p>
           )}
         </div>
-      )}
-    </main>
+      </div>
+    </GameScreen>
   );
 }
 
-function Row({ entry, board, mine, onOpen }) {
+function Row({ entry, board, mine, index = 0, onOpen }) {
+  const medal = MEDALS[entry.position];
+  const c = characterById(entry.characterId);
+  const calm = useReducedMotion();
   return (
-    <li>
+    <motion.li initial={calm ? false : { opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: Math.min(index, 12) * 0.03 }}>
       <button
         type="button"
         onClick={() => onOpen(entry.uid)}
-        className={`clip-corner-sm flex w-full items-center gap-3 border px-3 py-1.5 text-left ${mine ? 'border-accent bg-accent/10' : 'border-line bg-panel hover:border-muted'}`}
+        className="clip-corner-sm grid w-full grid-cols-[64px_minmax(0,1fr)_96px] items-center gap-2 border px-2 py-1.5 text-left lg:grid-cols-[110px_minmax(0,1fr)_150px] lg:px-4 lg:py-2.5"
+        style={{
+          background: medal?.row ?? (mine ? 'linear-gradient(90deg, #ffc01e26, #160e26 70%)' : '#160e26e6'),
+          borderColor: medal ? `${medal.hue}aa` : mine ? '#ffc01e' : '#3b2d5a',
+        }}
       >
-        <span className={`w-9 font-mono text-sm font-bold tabular-nums ${MEDAL[entry.position] ?? 'text-muted'}`}>#{entry.position}</span>
-        <span className="overflow-hidden border border-line">
-          <CharacterAvatar characterId={entry.characterId} size={34} />
+        <span className="flex justify-center">
+          <PositionBadge position={entry.position} hue={medal?.hue} />
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="block truncate font-semibold">{entry.username}</span>
-          <span className="flex items-center gap-1 text-[11px] text-muted">
-            <RankBadge rating={entry.rating} size={13} /> {rankFor(entry.rating).label}
+
+        {/* the nameplate, in the player's character colours */}
+        <span className="clip-corner-sm flex min-w-0 items-center gap-2 py-0.5 pl-0.5 pr-2" style={{ background: `linear-gradient(100deg, ${c.secondary}, ${c.primary}55 60%, transparent)` }}>
+          <span className="shrink-0 overflow-hidden border" style={{ borderColor: c.primary }}>
+            <CharacterAvatar characterId={entry.characterId} size={34} />
           </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate font-display text-sm font-bold uppercase tracking-wide lg:text-base">
+              {entry.username}
+              {mine && <span className="ml-1 text-accent">(you)</span>}
+            </span>
+            <span className="hidden text-[10px] text-fg/70 sm:block">{rankFor(entry.rating).label}</span>
+          </span>
+          <RankBadge rating={entry.rating} size={24} />
         </span>
-        <span className="text-right font-mono text-sm tabular-nums">
-          {board === 'level' ? (
-            <>
-              <span className="font-bold text-accent">LV {entry.level}</span>
-              <span className="block text-[10px] text-muted">{entry.xp} XP</span>
-            </>
-          ) : (
-            <span className="font-bold text-warn">{entry.rating}</span>
-          )}
+
+        <span className="flex items-center justify-center gap-1.5 font-mono text-base font-black tabular-nums lg:text-xl">
+          <span className="grid size-5 place-items-center rounded-full bg-accent text-[11px] text-ink lg:size-6">★</span>
+          {board === 'level' ? entry.level : entry.rating}
+          {board === 'level' && <span className="hidden text-[10px] font-normal text-muted xl:inline">{entry.xp} XP</span>}
         </span>
       </button>
-    </li>
+    </motion.li>
+  );
+}
+
+/** A winged badge with the position: gold, silver, bronze for the podium. */
+function PositionBadge({ position, hue }) {
+  const color = hue ?? '#a78bfa';
+  return (
+    <svg viewBox="0 0 64 40" className="h-8 w-auto lg:h-11" aria-label={`Position ${position}`}>
+      <path d="M8 12 L22 16 L20 22 L4 18 Z M10 22 L22 24 L20 29 L7 27 Z" fill={color} opacity={hue ? 0.95 : 0.55} />
+      <path d="M56 12 L42 16 L44 22 L60 18 Z M54 22 L42 24 L44 29 L57 27 Z" fill={color} opacity={hue ? 0.95 : 0.55} />
+      <path d="M32 3 L44 9 L44 26 L32 37 L20 26 L20 9 Z" fill="#0b0714" stroke={color} strokeWidth="2.5" />
+      <text x="32" y="26" textAnchor="middle" fontFamily="Rajdhani, sans-serif" fontWeight="700" fontSize={position > 99 ? 11 : 16} fill={hue ? color : '#f4effc'}>
+        {position}
+      </text>
+    </svg>
   );
 }

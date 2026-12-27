@@ -7,18 +7,22 @@
 /* A phone held sideways: wide but short. The match and lobby lay out side by side there. */
 @custom-variant short (@media (orientation: landscape) and (max-height: 540px));
 
-/* One accent for the player's own state, one for danger, one for success. Restraint everywhere else. */
+/* A game palette: deep purple night, gold for what you can press and what is yours,
+   and a colour of its own for each arena and mode. Red for danger, green for success. */
 @theme {
-  --color-ink: #07090d;
-  --color-panel: #0d1219;
-  --color-panel-2: #131a24;
-  --color-line: #222b39;
-  --color-fg: #e6edf3;
-  --color-muted: #8392a5;
-  --color-accent: #22d3ee;
+  --color-ink: #0b0714;
+  --color-panel: #160e26;
+  --color-panel-2: #211736;
+  --color-line: #3b2d5a;
+  --color-fg: #f4effc;
+  --color-muted: #a99ec7;
+  --color-accent: #ffc01e;
   --color-danger: #f43f5e;
   --color-success: #22c55e;
-  --color-warn: #f59e0b;
+  --color-warn: #fb923c;
+  --color-cyan: #22d3ee;
+  --color-violet: #a78bfa;
+  --color-pink: #f472b6;
   --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* Headings, tabs and call-to-action buttons. */
   --font-display: Rajdhani, "Inter Variable", system-ui, sans-serif;
@@ -42,6 +46,14 @@ body,
 body {
   @apply bg-ink text-fg antialiased;
   font-family: var(--font-sans);
+  background-image: radial-gradient(ellipse 90% 60% at 70% 0%, #2b1650 0%, transparent 60%), radial-gradient(ellipse 70% 50% at 0% 100%, #1d0f38 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Thin purple scrollbars, game style, instead of the browser's white ones. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4c3a73 transparent;
 }
 
 :focus-visible {
