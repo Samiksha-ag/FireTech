@@ -47,6 +47,10 @@ export function useMatchState(identity, { onAuthLost } = {}) {
     socket.on(S.VOICE_CONFIG, (payload) => voice.onConfig(payload));
     socket.on(S.VOICE_SIGNAL, (payload) => voice.onSignal(payload));
     socket.on(S.VOICE_PEERS, (payload) => voice.onPeers(payload));
+    // A refused join (nobody to talk to, or team voice below level 3) must not leave the mic button stuck on "joining".
+    socket.on(S.ERROR, (payload) => {
+      if (payload?.code === 'VOICE_LEVEL' || payload?.code === 'CHAT_NO_ONE') voice.onRefused(payload.message);
+    });
 
     for (const type of Object.values(S)) {
       if (type === S.VOICE_SIGNAL || type === S.VOICE_CONFIG) continue;

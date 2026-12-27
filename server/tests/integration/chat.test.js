@@ -121,7 +121,7 @@ describe('chat', () => {
     const b = await online('100000709', 'voice_b', 3);
     const low = await online('100000710', 'voice_low');
     low.socket.emit(C.VOICE_SET, { on: true, muted: false });
-    assert.equal((await low.inbox.waitFor(S.ERROR)).code, 'VOICE_LEVEL');
+    assert.equal((await low.inbox.waitFor(S.ERROR)).code, 'CHAT_NO_ONE', 'alone: nobody to talk to, at any level');
 
     a.socket.emit(C.VOICE_SET, { on: true, muted: false });
     assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'CHAT_NO_ONE', 'no party, no team: nobody to talk to');

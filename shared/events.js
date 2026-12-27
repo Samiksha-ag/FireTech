@@ -299,7 +299,7 @@ export const ERROR_MESSAGES = Object.freeze({
   CHAT_NOT_NOW: 'Typing opens between rounds, so nobody can type an answer. Quick Chat works now.',
   CHAT_NO_ONE: 'There is no one to talk to here: chat is for your team, or your party outside a match.',
   CHAT_INVALID: "That message can't be sent.",
-  VOICE_LEVEL: 'Voice unlocks at level 3.',
+  VOICE_LEVEL: 'Team voice with other players unlocks at level 3.',
   YOU_BLOCKED: 'You blocked this player. Unblock them first.',
   PLAYER_UNAVAILABLE: "You can't add this player.",
   BLOCK_LIMIT: 'Your block list is full (200 players). Unblock someone first.',

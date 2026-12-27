@@ -19,10 +19,13 @@ export function unreadCount(lines, seenId, myUid) {
   return lines.filter((l) => l.id > seenId && l.from.uid !== myUid).length;
 }
 
-/** Why voice can't start, or null. */
-export function voiceBlocked({ level, supported }) {
+/**
+ * Why voice can't start, or null. A match team can be strangers, so its voice
+ * waits for level 3; a party is friends, so it has no level to reach.
+ */
+export function voiceBlocked({ level, supported, channel = 'team' }) {
   if (!supported) return 'This browser has no microphone access here. Voice needs https.';
-  if (!Number.isFinite(level) || level < VOICE.MIN_LEVEL) return `Voice unlocks at level ${VOICE.MIN_LEVEL}.`;
+  if (channel !== 'party' && (!Number.isFinite(level) || level < VOICE.MIN_LEVEL)) return `Team voice with other players unlocks at level ${VOICE.MIN_LEVEL}.`;
   return null;
 }
 

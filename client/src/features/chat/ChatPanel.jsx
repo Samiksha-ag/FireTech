@@ -118,14 +118,14 @@ export default function ChatPanel({ channel, state, actions, level, questionOpen
 /** Join or leave voice, your mic, and each teammate in voice (with a per-person mute). */
 function VoiceBar({ engine, voice, channel, me, level, questionOpen, reported, onReport }) {
   const v = useVoice(engine);
-  const blocked = voiceBlocked({ level, supported: VoiceEngine.supported() });
+  const blocked = voiceBlocked({ level, supported: VoiceEngine.supported(), channel });
   const here = voice.channel === channel ? voice.peers : [];
   const others = here.filter((p) => p.uid !== me.uid);
 
   // Back into voice on this screen if it was on before (a match began or ended).
   useEffect(() => {
-    engine?.resume();
-  }, [engine, channel]);
+    if (!blocked) engine?.resume();
+  }, [engine, channel, blocked]);
   useEffect(() => {
     engine?.setQuestionOpen(questionOpen);
   }, [engine, questionOpen]);

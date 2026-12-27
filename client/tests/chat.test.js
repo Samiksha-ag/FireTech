@@ -25,6 +25,7 @@ describe('chat text', () => {
     assert.match(voiceBlocked({ level: 5, supported: false }), /https/);
     assert.match(voiceBlocked({ level: 1, supported: true }), /level 3/);
     assert.equal(voiceBlocked({ level: 3, supported: true }), null);
+    assert.equal(voiceBlocked({ level: 0, supported: true, channel: 'party' }), null, 'friends in a party talk from day one');
     assert.equal(linkLabel('failed'), "can't connect");
     assert.equal(linkLabel(undefined), '');
   });

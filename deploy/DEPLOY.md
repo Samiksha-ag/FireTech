@@ -220,6 +220,11 @@ denied-peer-ip=192.168.0.0-192.168.255.255
 On Oracle, the VM sits behind NAT: add `external-ip=PUBLIC_IP/PRIVATE_IP` (the
 private one is in `ip -4 addr show`).
 
+On Azure it does too: add the same `external-ip=PUBLIC_IP/PRIVATE_IP` line. Open the
+ports in the VM's Network settings (inbound port rules: **3478** TCP and UDP,
+and **49160-49200** UDP). Ubuntu on Azure has no firewall of its own, so skip
+the `iptables` lines below; just enable coturn.
+
 Open the ports in both places, like step 3: Security List ingress for **TCP
 and UDP 3478** and **UDP 49160-49200**, and on the VM:
 

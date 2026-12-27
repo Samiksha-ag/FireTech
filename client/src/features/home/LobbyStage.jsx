@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { characterById } from '@firetech/shared/constants';
 import CharacterFigure from '../../components/CharacterFigure.jsx';
@@ -227,9 +228,7 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, vo
           </div>
           {voice && <VoiceButtons voice={voice} />}
         </div>
-        {voice?.state.error && !voice.state.on && (
-          <p className="absolute bottom-[calc(100%+4px)] max-w-64 text-center text-[10px] leading-tight text-danger">{voice.state.error}</p>
-        )}
+
       </div>
     );
   }
@@ -241,6 +240,7 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, vo
           {slot.username}
           {!slot.self && <MicBadge state={voice?.micOf(slot.uid) ?? null} />}
         </div>
+        {!slot.self && voice?.state.on && <LinkNote status={voice.linkOf(slot.uid)} />}
         <div className="font-mono text-[10px] text-muted">
           LV {slot.level}
           {slot.self && <span style={{ color: c.primary }}> · YOU</span>}
@@ -307,19 +307,47 @@ function SpeakerIcon({ off = false }) {
   );
 }
 
-/** Your mic and speaker for the party's voice: green when on, red when off. */
+/** Whether the voice call to a teammate got through, under their name. */
+function LinkNote({ status }) {
+  if (!status || status === 'connected') return null;
+  return (
+    <div className={`text-[9px] font-bold uppercase tracking-wider ${status === 'failed' ? 'text-danger' : 'text-warn'}`}>
+      {status === 'failed' ? "🔇 Voice can't connect" : 'Connecting voice…'}
+    </div>
+  );
+}
+
+/**
+ * Your mic and speaker for the party's voice: green when on. When voice can't
+ * start, a tap says why (phones have no tooltips) instead of doing nothing.
+ */
 function VoiceButtons({ voice }) {
   const { state: v, blocked, onTap } = voice;
+  const [why, setWhy] = useState(null);
   const micOn = v.on && !v.muted;
   const speakerOn = v.on && !v.speakerOff;
+  const message = why ?? (v.error && !v.on ? v.error : v.joining ? 'Joining voice… allow the microphone if the browser asks.' : null);
+
+  useEffect(() => {
+    if (!why) return undefined;
+    const t = setTimeout(() => setWhy(null), 3500);
+    return () => clearTimeout(t);
+  }, [why]);
+
+  const tap = (button) => (blocked ? setWhy(blocked) : onTap(button));
   const style = (on) =>
-    `grid size-7 place-items-center border backdrop-blur disabled:cursor-not-allowed disabled:opacity-45 ${on ? 'border-success bg-success/25 text-success' : 'border-line bg-ink/80 text-fg/70 hover:text-fg'}`;
+    `grid size-7 place-items-center border backdrop-blur disabled:opacity-60 ${on ? 'border-success bg-success/25 text-success' : blocked ? 'border-line bg-ink/80 text-fg/40' : 'border-line bg-ink/80 text-fg/70 hover:text-fg'}`;
   return (
-    <span className="flex items-center gap-1" role="group" aria-label="Party voice">
+    <span className="relative flex items-center gap-1" role="group" aria-label="Party voice">
+      {message && (
+        <span role="status" className={`clip-corner-sm absolute bottom-[calc(100%+6px)] right-0 w-max max-w-60 border bg-ink/95 px-2 py-1 text-[10px] leading-tight ${v.error && !why ? 'border-danger/60 text-danger' : 'border-line text-fg/85'}`}>
+          {message}
+        </span>
+      )}
       <button
         type="button"
-        disabled={Boolean(blocked) || v.joining}
-        onClick={() => onTap('mic')}
+        disabled={v.joining}
+        onClick={() => tap('mic')}
         aria-pressed={micOn}
         aria-label={micOn ? 'Mic on. Turn it off' : 'Mic off. Turn it on to talk to your party'}
         title={blocked ?? (v.joining ? 'Joining voice…' : micOn ? 'Mic on' : 'Mic off: tap to talk')}
@@ -329,8 +357,8 @@ function VoiceButtons({ voice }) {
       </button>
       <button
         type="button"
-        disabled={Boolean(blocked) || v.joining}
-        onClick={() => onTap('speaker')}
+        disabled={v.joining}
+        onClick={() => tap('speaker')}
         aria-pressed={speakerOn}
         aria-label={speakerOn ? 'Hearing your party. Stop hearing them' : 'Not hearing your party. Tap to hear them'}
         title={blocked ?? (speakerOn ? 'Hearing your party' : 'Tap to hear your party')}
@@ -338,12 +366,6 @@ function VoiceButtons({ voice }) {
       >
         <SpeakerIcon off={!speakerOn} />
       </button>
-      {voice.note && (
-        <span className="clip-corner-sm border border-line bg-ink/80 px-1.5 py-0.5 text-[10px] text-fg/75" title={voice.note}>
-          🔒 <span className="lg:hidden">{voice.noteShort}</span>
-          <span className="hidden lg:inline">{voice.note}</span>
-        </span>
-      )}
     </span>
   );
 }

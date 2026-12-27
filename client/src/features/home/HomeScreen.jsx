@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ARENAS, MATCHMAKING, VOICE, characterById, languageName } from '@firetech/shared/constants';
+import { ARENAS, MATCHMAKING, characterById, languageName } from '@firetech/shared/constants';
 import ProfileCard from './ProfileCard.jsx';
 import LobbyStage, { LobbyScenery } from './LobbyStage.jsx';
 import { stageSlots, partyCapacity, seatsLeft } from './lobbyText.js';
@@ -63,14 +63,13 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
       else if (op === 'leave') voiceEngine.leave();
     }
   };
-  const whyNot = voiceBlocked({ level, supported: VoiceEngine.supported() });
+  const whyNot = voiceBlocked({ level, supported: VoiceEngine.supported(), channel: 'party' });
   const lobbyVoice = {
     state: v,
-    blocked: !voiceEngine ? 'Voice is not ready' : !teamed ? 'Team up with a friend to talk' : whyNot,
-    note: teamed ? whyNot : null, // with a party, say why the buttons are off (no tooltips on phones)
-    noteShort: teamed && whyNot ? (VoiceEngine.supported() ? `LV ${VOICE.MIN_LEVEL}` : 'No mic') : null,
+    blocked: !voiceEngine ? 'Voice is not ready' : !teamed ? 'Invite a friend to your party first, then talk here.' : whyNot,
     onTap: tapVoice,
     micOf: (uid) => micOf(voice, uid),
+    linkOf: (uid) => v.links[uid] ?? null,
   };
 
   const rail = [

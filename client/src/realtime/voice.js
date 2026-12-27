@@ -39,6 +39,7 @@ export class VoiceEngine {
   #calls = new Map();
   #peerMuted = new Set();
   #speakerOff = false;
+  #joinTimer = null;
   #questionOpen = false;
   #state = { wanted: false, joining: false, on: false, muted: false, speakerOff: false, links: {}, deafened: [], error: null };
 
@@ -78,6 +79,9 @@ export class VoiceEngine {
     this.#set({ wanted: true, muted });
     this.#applyMic();
     this.#emit(C.VOICE_SET, { on: true, muted });
+    clearTimeout(this.#joinTimer);
+    // No answer from the server (connection dropped): don't stay on "joining" forever.
+    this.#joinTimer = setTimeout(() => this.#state.joining && !this.#state.on && this.onRefused('Could not reach the voice server. Try again.'), 10_000);
   }
 
   /**
@@ -146,6 +150,15 @@ export class VoiceEngine {
     const others = new Set(peers.filter((p) => p.uid !== this.#me).map((p) => p.uid));
     for (const uid of [...this.#calls.keys()]) if (!others.has(uid)) this.#hangUp(uid);
     for (const uid of others) if (!this.#calls.has(uid) && this.#me < uid) this.#call(uid);
+  }
+
+  /** The server refused to put us in voice: stop waiting, release the mic, and say why. */
+  onRefused(message) {
+    if (!this.#state.joining && !(this.#state.wanted && !this.#state.on)) return; // a chat refusal, not ours
+    this.#hangUpAll();
+    this.#stream?.getTracks().forEach((t) => t.stop());
+    this.#stream = null;
+    this.#set({ wanted: false, joining: false, on: false, links: {}, error: message ?? 'Voice is not available right now.' });
   }
 
   async onSignal({ from, signal }) {
@@ -223,6 +236,7 @@ export class VoiceEngine {
 
   /** The session ended (sign-out, socket closed). */
   destroy() {
+    clearTimeout(this.#joinTimer);
     this.#hangUpAll();
     this.#stream?.getTracks().forEach((t) => t.stop());
     this.#stream = null;

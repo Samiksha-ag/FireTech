@@ -124,9 +124,11 @@ export class ChatService {
       this.out.toUser(uid, S.VOICE_PEERS, { channel: null, peers: [] });
       return null;
     }
-    if (!canUseVoice(this.#level(uid))) return ERR.VOICE_LEVEL;
     const here = this.#channel(uid);
     if (!here || here.members.length < 2) return ERR.CHAT_NO_ONE;
+    // A match team can be strangers, so its voice waits for level 3. A party is
+    // people a friend invited, so friends can talk from their first day.
+    if (here.channel === 'team' && !canUseVoice(this.#level(uid))) return ERR.VOICE_LEVEL;
     this.#voice.set(uid, { key: here.key, muted });
     if (before !== here.key) this.out.toUser(uid, S.VOICE_CONFIG, { iceServers: this.#iceServers(uid) });
     if (before && before !== here.key) this.#voicePeers(before);

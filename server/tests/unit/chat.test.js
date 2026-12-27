@@ -116,7 +116,17 @@ describe('ChatService', () => {
     assert.deepEqual(relay.urls, ['turn:relay.example:3478']);
     assert.equal(relay.username, `${Math.floor(clock.now() / 1000) + 6 * 3600}:a`);
     assert.match(relay.credential, /^[A-Za-z0-9+/]+=*$/);
-    assert.equal(chat.setVoice('c', { on: true, muted: false }), 'VOICE_LEVEL');
     assert.equal(levelForXp(0), 0);
+  });
+
+  test('voice level: strangers in a match team need level 3; friends in a party talk from day one', () => {
+    const { chat, state } = setup();
+    state.party = { id: 'p1', members: ['a', 'c'] };
+    assert.equal(chat.setVoice('c', { on: true, muted: false }), null, 'party voice at level 0');
+    state.inMatch = { a: 'm1', c: 'm1' };
+    state.teams = { c: { matchId: 'm1', team: 'team-1', members: ['a', 'c'], questionOpen: false } };
+    assert.equal(chat.setVoice('c', { on: true, muted: false }), 'VOICE_LEVEL', 'team voice waits for level 3');
+    state.teams.a = state.teams.c;
+    assert.equal(chat.setVoice('a', { on: true, muted: false }), null);
   });
 });
