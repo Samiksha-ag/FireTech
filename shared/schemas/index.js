@@ -59,6 +59,7 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.RECENT_GET]: z.object({}).strict(),
   [C.NOTES_GET]: z.object({ before: z.number().int().positive().optional() }).strict(), // endedAt of the oldest match shown
   [C.STORE_BUY]: z.object({ itemId }).strict(),
+  [C.EMOTE_PLAY]: z.object({ id: z.enum(WARDROBE.filter((i) => i.slot === 'emote').map((i) => i.id)) }).strict(),
   [C.MISSIONS_GET]: z.object({}).strict(),
   [C.REWARD_CLAIM]: z.discriminatedUnion('kind', [
     z.object({ kind: z.literal('mission'), id: z.enum(MISSIONS.map((m) => m.id)) }).strict(),

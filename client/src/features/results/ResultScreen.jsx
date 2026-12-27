@@ -8,6 +8,7 @@ import { RelationButton } from '../friends/FriendsPanel.jsx';
 import ReportButton from '../../components/ReportButton.jsx';
 import { relationIn } from '../../realtime/matchReducer.js';
 import ShareResult from './ShareResult.jsx';
+import MvpCard from './MvpCard.jsx';
 
 export default function ResultScreen({ me, end, characterId, profile, profileAtStart, arena, notes = [], friends = null, friendActions = null, reported = [], matchId = null, playAgainLabel = null, onPlayAgain, onHome }) {
   const reduce = useReducedMotion();
@@ -74,6 +75,8 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
           </p>
         </div>
       </section>
+
+      {end.mvp && <MvpCard mvp={end.mvp} me={me} />}
 
       {levelledUp && (
         <motion.div
@@ -163,6 +166,7 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
             <span className="flex-1 truncate font-semibold">
               {p.username}
               {p.isBot && <span className="ml-2 border border-line px-1 text-[10px] uppercase text-muted">bot</span>}
+              {end.mvp?.uid === p.uid && <span className="ml-2 bg-accent px-1 text-[10px] font-bold uppercase text-ink">★ MVP</span>}
               {myTeam && p.team === myTeam && p.uid !== me.uid && <span className="ml-2 bg-success px-1 text-[10px] uppercase text-ink">ally</span>}
             </span>
             <span className="font-mono tabular-nums text-muted">{p.score} pts</span>

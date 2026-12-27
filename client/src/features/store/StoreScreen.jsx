@@ -77,7 +77,7 @@ export default function StoreScreen({ me, profile, characterId, onBuy, onWear, o
           <div aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(ellipse 60% 60% at 50% 62%, ${rarity?.hue ?? c.primary}33, transparent 70%)` }} />
           <div className="absolute bottom-[26%] left-1/2 top-[2%] flex -translate-x-1/2 flex-col items-center justify-end portrait:bottom-[30%]">
             <div className="relative min-h-0 flex-1">
-              <TurntableFigure characterId={c.id} level={level} outfit={tryOn(outfit, picked)} className="h-full" />
+              <TurntableFigure characterId={c.id} level={level} outfit={tryOn(outfit, picked)} emote={previewEmote(slot, picked, outfit)} emoteLoop className="h-full" />
             </div>
             <Platform hue={rarity?.hue ?? c.primary} calm={calm} />
           </div>
@@ -136,7 +136,7 @@ function ItemCard({ item, status, picked, onPick }) {
         <span className="font-bold uppercase tracking-wider">{r.name}</span>
         <StatusChip status={status} item={item} />
       </span>
-      {status.kind === 'wearing' && <span className="absolute left-1 top-1 bg-success px-1 font-display text-[9px] font-bold uppercase text-ink">Wearing</span>}
+      {status.kind === 'wearing' && <span className="absolute left-1 top-1 bg-success px-1 font-display text-[9px] font-bold uppercase text-ink">{item.slot === 'emote' ? 'Equipped' : 'Wearing'}</span>}
     </button>
   );
 }
@@ -167,7 +167,8 @@ function ActionButton({ status, item, sure, onClick }) {
       </p>
     );
   }
-  const label = { wearing: 'Take off', owned: 'Wear', buy: sure ? `Tap again · ◆ ${item.price}` : `Buy · ◆ ${item.price}` }[status.kind];
+  const emote = item.slot === 'emote';
+  const label = { wearing: emote ? 'Unequip' : 'Take off', owned: emote ? 'Equip for MVP' : 'Wear', buy: sure ? `Tap again · ◆ ${item.price}` : `Buy · ◆ ${item.price}` }[status.kind];
   const look = status.kind === 'buy' ? 'text-ink' : status.kind === 'wearing' ? 'border border-line bg-panel text-fg hover:border-danger hover:text-danger' : 'bg-success text-ink';
   return (
     <button type="button" onClick={onClick} className={`${base} ${look}`} style={status.kind === 'buy' ? { background: 'linear-gradient(100deg, #ff5a1f, #ffb400)' } : undefined}>
@@ -176,3 +177,8 @@ function ActionButton({ status, item, sure, onClick }) {
   );
 }
 
+/** The move on the preview: the emote you're looking at, or on the Emotes tab the one you have equipped. */
+function previewEmote(slot, picked, outfit) {
+  if (picked?.slot === 'emote') return picked.style;
+  return slot === 'emote' && outfit.emote ? (itemById(outfit.emote)?.style ?? null) : null;
+}

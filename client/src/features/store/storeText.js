@@ -8,7 +8,7 @@ export const RARITY_LOOK = Object.freeze({
   legend: { name: 'Legend', hue: '#ffb400' },
 });
 
-export const SLOT_ICONS = Object.freeze({ top: '👕', legs: '👖', feet: '👟', head: '🧢', eyes: '🕶', hand: '⚔' });
+export const SLOT_ICONS = Object.freeze({ top: '👕', legs: '👖', feet: '👟', head: '🧢', eyes: '🕶', hand: '⚔', emote: '😀' });
 
 /** "LV 50 · 300 matches": what unlocks an item, or '' when nothing does. */
 export function unlockText(item) {

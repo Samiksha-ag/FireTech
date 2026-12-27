@@ -33,6 +33,7 @@ export const CLIENT_EVENTS = Object.freeze({
   RECENT_GET: 'recent:get', // the players you met in your last few matches
   NOTES_GET: 'notes:get', // a page of your saved Battle Notes, newest matches first
   STORE_BUY: 'store:buy', // buy a Wardrobe item with coins (cosmetic only)
+  EMOTE_PLAY: 'emote:play', // play an emote you own in the lobby: your party sees it
   MISSIONS_GET: 'missions:get', // today's missions and login calendar (sent on connect too)
   REWARD_CLAIM: 'reward:claim', // { kind: 'mission' (with id) | 'bonus' | 'login' }: take a finished mission's or the day's coins
   OUTFIT_SET: 'outfit:set', // wear or take off Wardrobe items: { outfit: { slot: itemId | null } }
@@ -91,6 +92,7 @@ export const SERVER_EVENTS = Object.freeze({
   FRIEND_SEARCH_RESULT: 'friend:search:result', // the player behind a UID, or null
   PARTY_UPDATE: 'party:update', // your party (leader, members, pending invites), or null when you have none (with kickedBy when the leader removed you)
   PARTY_INVITED: 'party:invited', // a friend invited you to their party
+  PARTY_EMOTE: 'party:emote', // { uid, id }: a party member played an emote
   CUP_UPDATE: 'cup:update', // your Friends Cup (entrants, invites, bracket), or null when you have none
   CUP_INVITED: 'cup:invited', // a friend invited you to their cup
   QUEUE_CANCELLED: 'queue:cancelled', // a party member cancelled the search (or the party changed)

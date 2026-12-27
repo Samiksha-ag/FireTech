@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { characterById, itemById, legendCount } from '@firetech/shared/constants';
 import CharacterHead from './CharacterHead.jsx';
 import { lookFor, lookTier } from './characterLook.js';
+import { EMOTE_MOVES, EMOTE_SECONDS } from './emoteMoves.js';
 import { TopBody, Sleeve, Pants, Shoes, Hat, Glasses, Weapon, ProEmbers } from './outfit/OutfitParts.jsx';
 
 const BODY = '#0a0e14';
@@ -21,9 +22,10 @@ const COAT = 'M39 92 L27 182 L46 176 L60 182 L74 176 L93 182 L81 92 Z';
  * fire aura. Pure SVG, 120 × 220. `facing="back"` draws it from behind, for
  * the lobby turntable. `idle` makes it breathe; it stays still for players who
  * ask for less motion. `outfit` (slot → Wardrobe item id) dresses it: clothes,
- * a hat, glasses and a weapon in hand.
+ * a hat, glasses and a weapon in hand. `emote` (a move in emoteMoves.js) plays
+ * it once, again whenever `emoteKey` changes, or over and over with `emoteLoop`.
  */
-export default function CharacterFigure({ characterId, level = 0, facing = 'front', height = 240, idle = true, locked = false, className = '', title, outfit = null }) {
+export default function CharacterFigure({ characterId, level = 0, facing = 'front', height = 240, idle = true, locked = false, className = '', title, outfit = null, emote = null, emoteKey = 0, emoteLoop = false }) {
   const c = characterById(characterId);
   const look = lookFor(c.id);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -32,7 +34,12 @@ export default function CharacterFigure({ characterId, level = 0, facing = 'fron
   const p = c.primary;
   const s = c.secondary;
   const tier = locked ? 0 : lookTier(level);
-  const still = useReducedMotion() || !idle;
+  const calm = useReducedMotion();
+  const still = calm || !idle;
+  // An emote the player asked for plays even on a still figure, but not for players who want less motion.
+  const move = !calm && !locked && emote ? (EMOTE_MOVES[emote] ?? null) : null;
+  const moveT = { duration: EMOTE_SECONDS, ease: 'easeInOut', ...(emoteLoop ? { repeat: Infinity, repeatDelay: 0.7 } : {}) };
+  const moveKey = move ? `${emote}-${emoteKey}` : 'idle';
   const breathe = still ? undefined : { y: [0, -1.8, 0] };
   const sway = (dir) => (still ? undefined : { rotate: [0, dir * 2.5, 0] });
   const loop = (duration, delay = 0) => ({ repeat: Infinity, duration, delay, ease: 'easeInOut' });
@@ -121,6 +128,9 @@ export default function CharacterFigure({ characterId, level = 0, facing = 'fron
         </linearGradient>
       </defs>
 
+      <motion.g key={`body-${moveKey}`} animate={move?.body} transition={moveT} style={{ originX: '60px', originY: '212px', transformBox: 'view-box' }}>
+      {move?.burst && <EmberBurst loop={emoteLoop} />}
+
       {/* LV 20+: an aura behind the body */}
       {tier >= 2 && (
         <motion.ellipse
@@ -181,7 +191,7 @@ export default function CharacterFigure({ characterId, level = 0, facing = 'fron
         {wear.top && <TopBody item={wear.top} back={back} glyph={c.glyph} {...part} />}
 
         {/* arms swing a little, each from its shoulder */}
-        <motion.g style={{ originX: '33px', originY: '82px' }} animate={sway(1)} transition={loop(3.2)}>
+        <motion.g key={`l-${moveKey}`} style={{ originX: '33px', originY: '82px', transformBox: 'view-box' }} animate={move ? { rotate: move.left } : sway(1)} transition={move ? moveT : loop(3.2)}>
           <Limb d="M33 84 L28.5 110 L27 131" width={12.5} p={p} s={s} />
           <path d="M25 106 L33 109" stroke={p} strokeWidth="2" filter={neon} />
           {tier >= 1 && <path d="M31.5 88 L28.5 104" stroke={p} strokeWidth="2.4" filter={neon} />}
@@ -189,7 +199,7 @@ export default function CharacterFigure({ characterId, level = 0, facing = 'fron
           {back && wear.hand && <Weapon item={wear.hand} x={27} y={135} lean={-16} {...part} />}
           <circle cx="27" cy="135" r="6.5" fill={`url(#${ids.plate})`} stroke={p} strokeWidth="1.3" />
         </motion.g>
-        <motion.g style={{ originX: '87px', originY: '82px' }} animate={sway(-1)} transition={loop(3.2)}>
+        <motion.g key={`r-${moveKey}`} style={{ originX: '87px', originY: '82px', transformBox: 'view-box' }} animate={move ? { rotate: move.right } : sway(-1)} transition={move ? moveT : loop(3.2)}>
           <Limb d="M87 84 L91.5 110 L93 131" width={12.5} p={p} s={s} />
           <path d="M95 106 L87 109" stroke={p} strokeWidth="2" filter={neon} />
           {tier >= 1 && <path d="M88.5 88 L91.5 104" stroke={p} strokeWidth="2.4" filter={neon} />}
@@ -219,7 +229,24 @@ export default function CharacterFigure({ characterId, level = 0, facing = 'fron
 
       {tier >= 3 && back && <Wings p={p} neon={neon} still={still} loop={loop} />}
       {tier >= 4 && <OrbitRing p={p} neon={neon} half="front" still={still} />}
+      </motion.g>
     </svg>
+  );
+}
+
+/** The legend emote's fire: rings of flame bursting out from the feet, and embers rising. */
+function EmberBurst({ loop }) {
+  const t = (delay) => ({ duration: EMOTE_SECONDS * 0.7, delay, ease: 'easeOut', ...(loop ? { repeat: Infinity, repeatDelay: 0.7 + EMOTE_SECONDS * 0.3 } : {}) });
+  return (
+    <g>
+      {[0, 0.25, 0.5].map((d) => (
+        <motion.ellipse key={d} cx="60" cy="205" fill="none" stroke={d === 0.25 ? '#ffd27a' : '#ff5a1f'} strokeWidth="3" initial={{ rx: 8, ry: 3, opacity: 0.9 }} animate={{ rx: 80, ry: 24, opacity: 0 }} transition={t(d)} />
+      ))}
+      <motion.ellipse cx="60" cy="120" rx="58" ry="100" fill="#ff5a1f" initial={{ opacity: 0 }} animate={{ opacity: [0, 0.35, 0] }} transition={t(0)} />
+      {[18, 38, 60, 82, 102].map((x, i) => (
+        <motion.circle key={x} cx={x} r={i % 2 ? 2 : 2.8} fill={i % 2 ? '#ffd27a' : '#ff7a1a'} initial={{ cy: 205, opacity: 0 }} animate={{ cy: [205, 40 + i * 9], opacity: [0, 1, 0] }} transition={t(0.1 * i)} />
+      ))}
+    </g>
   );
 }
 

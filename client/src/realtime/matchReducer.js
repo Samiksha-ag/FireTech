@@ -32,6 +32,7 @@ export function initialState(me) {
     players: [],
     missions: null, // today's missions and login calendar, with resetsAt (local)
     reward: null, // the last reward claimed: { kind, id, coins, at }, for the celebration
+    emotes: {}, // uid → { id, at }: the last emote each lobby player played (you, and your party via party:emote)
     round: null, // { roundIndex, totalRounds, difficulty, damage, question, deadlineAt (local), windowMs, selected, submitted, acked }
     reveal: null, // round:result payload
     feed: [], // eliminations, newest last
@@ -264,6 +265,10 @@ export function matchReducer(state, action) {
         partyInvites: payload.party ? state.partyInvites.filter((i) => i.partyId !== payload.party.id) : state.partyInvites,
         ...(payload.kickedBy ? { toast: { kind: 'info', message: `${payload.kickedBy} removed you from the party.`, at: receivedAt } } : {}),
       };
+    case S.PARTY_EMOTE:
+      return { ...state, emotes: { ...state.emotes, [payload.uid]: { id: payload.id, at: receivedAt } } };
+    case 'local:emote':
+      return { ...state, emotes: { ...state.emotes, [payload.uid]: { id: payload.id, at: payload.at } } };
     case S.PARTY_INVITED: {
       const { expiresInMs, ...rest } = payload;
       const invite = { ...rest, expiresAt: receivedAt + expiresInMs };

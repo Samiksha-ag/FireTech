@@ -4,10 +4,16 @@
 // and many matches, so whoever wears one has clearly played a lot.
 // Original designs and names. Each item's `style` picks its drawing on the
 // client (components/outfit/), and `colors` tint it: [main, trim].
+// Emotes are bought the same way. Any emote you own plays in the lobby (your
+// party sees it); the one you equip plays on the result screen when you're MVP.
 
-export const OUTFIT_SLOTS = Object.freeze(['top', 'legs', 'feet', 'head', 'eyes', 'hand']);
+export const OUTFIT_SLOTS = Object.freeze(['top', 'legs', 'feet', 'head', 'eyes', 'hand', 'emote']);
 
-export const SLOT_NAMES = Object.freeze({ top: 'Tops', legs: 'Pants', feet: 'Shoes', head: 'Hats', eyes: 'Glasses', hand: 'Weapons' });
+export const SLOT_NAMES = Object.freeze({ top: 'Tops', legs: 'Pants', feet: 'Shoes', head: 'Hats', eyes: 'Glasses', hand: 'Weapons', emote: 'Emotes' });
+
+/** An emote plays this long; a player can start a new one this often (the party sees each). */
+export const EMOTE_PLAY_MS = 2600;
+export const EMOTE_COOLDOWN_MS = 2000;
 
 /** Rarity sets the frame colour in the Store; legend is the pro tier. */
 export const RARITIES = Object.freeze(['common', 'rare', 'epic', 'legend']);
@@ -57,6 +63,16 @@ export const WARDROBE = Object.freeze([
   item('staff-stack', 'hand', 'Stack Staff', 'staff', ['#3b2a1e', '#b06cff'], 1800, 'epic', { level: 20 }),
   item('axe-firewall', 'hand', 'Firewall Axe', 'axe', ['#2a2d35', '#ff5a1f'], 2200, 'epic', { level: 30 }),
   item('sword-inferno', 'hand', 'Inferno Compiler', 'forge-sword', ['#1a1210', '#ff7a1a'], 7000, 'legend', { level: 60, matches: 500 }),
+  // emotes: `style` names the move (client/src/components/emoteMoves.js)
+  item('emote-hello', 'emote', 'Hello World', 'wave', ['#14e0c8', '#e6fffb'], 0, 'common'),
+  item('emote-gg', 'emote', 'GG', 'fistpump', ['#ffb400', '#15171c'], 120, 'common'),
+  item('emote-shrug', 'emote', 'Works on My Machine', 'shrug', ['#9aa4b2', '#15171c'], 150, 'common'),
+  item('emote-cheer', 'emote', 'All Tests Pass', 'cheer', ['#4ade80', '#15171c'], 250, 'common'),
+  item('emote-flex', 'emote', 'Flex Mode', 'flex', ['#ff5a1f', '#ffd27a'], 450, 'rare'),
+  item('emote-hop', 'emote', 'Hotfix Hop', 'hop', ['#60a5fa', '#e6fffb'], 500, 'rare'),
+  item('emote-dance', 'emote', 'Merge Dance', 'dance', ['#b06cff', '#14e0c8'], 1000, 'epic', { level: 10 }),
+  item('emote-spin', 'emote', 'Recursion Spin', 'spin', ['#14e0c8', '#b06cff'], 1400, 'epic', { level: 20 }),
+  item('emote-inferno', 'emote', 'Inferno Rising', 'inferno', ['#ff3d00', '#ffd27a'], 5000, 'legend', { level: 50, matches: 300 }),
 ]);
 
 const BY_ID = new Map(WARDROBE.map((i) => [i.id, i]));
@@ -93,5 +109,11 @@ export function cleanOutfit(outfit, owned) {
   return out;
 }
 
-/** How many legend pieces an outfit shows: the lobby gives 2+ a "Pro" glow. */
-export const legendCount = (outfit) => Object.values(outfit ?? {}).filter((id) => itemById(id)?.rarity === 'legend').length;
+/** How many legend pieces an outfit shows (emotes don't count: you can't see them standing still). The lobby gives 2+ a "Pro" glow. */
+export const legendCount = (outfit) =>
+  Object.entries(outfit ?? {}).filter(([slot, id]) => slot !== 'emote' && itemById(id)?.rarity === 'legend').length;
+
+/** The emotes a player can play: the ones they own, and the free ones. */
+export function emotesOwned(owned = []) {
+  return WARDROBE.filter((i) => i.slot === 'emote' && (i.price === 0 || owned.includes(i.id)));
+}

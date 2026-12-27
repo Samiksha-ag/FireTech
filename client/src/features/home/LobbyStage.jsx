@@ -18,7 +18,7 @@ const SPARKS = [
  * scenery sits behind it); there your own character turns on a turntable.
  * `seatActions` makes teammates tappable: { menuFor(uid) → seatMenu items, onPick(item, slot) }.
  */
-export default function LobbyStage({ slots, searching = false, onInvite = null, className = '', bare = false, rating = null, voice = null, seatActions = null }) {
+export default function LobbyStage({ slots, searching = false, onInvite = null, className = '', bare = false, rating = null, voice = null, seatActions = null, selfExtra = null }) {
   const calm = useReducedMotion();
   const self = slots.find((s) => s.self);
   const hue = characterById(self?.characterId).primary;
@@ -27,7 +27,7 @@ export default function LobbyStage({ slots, searching = false, onInvite = null, 
     return (
       <section aria-label="Lobby" className={`absolute ${className}`}>
         {slots.map((slot) => (
-          <Seat key={slot.uid} slot={slot} searching={searching && slot.self} calm={calm} onInvite={onInvite} bare rating={slot.self ? rating : null} voice={voice} seatActions={seatActions} />
+          <Seat key={slot.uid} slot={slot} searching={searching && slot.self} calm={calm} onInvite={onInvite} bare rating={slot.self ? rating : null} voice={voice} seatActions={seatActions} extra={slot.self ? selfExtra : null} />
         ))}
         <AnimatePresence>
           {searching && (
@@ -194,7 +194,7 @@ export function LobbyScenery({ hue, calm }) {
   );
 }
 
-function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, voice = null, seatActions = null }) {
+function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, voice = null, seatActions = null, extra = null }) {
   const [lifted, setLifted] = useState(false); // a teammate's open menu goes above everyone
   const height = `${(bare ? 72 : 78) * slot.scale}%`;
   const place = { left: `${slot.x}%`, bottom: bare ? '15%' : '8%', height, zIndex: lifted ? 6 : slot.self ? 3 : 2 };
@@ -234,7 +234,8 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, vo
             exit={{ opacity: 0, y: -12, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 260, damping: 20 }}
           >
-            <TurntableFigure characterId={c.id} level={slot.level} outfit={slot.outfit} className="h-full" />
+            <TurntableFigure characterId={c.id} level={slot.level} outfit={slot.outfit} emote={slot.emote?.style ?? null} emoteKey={slot.emote?.key ?? 0} className="h-full" />
+            <EmoteBubble emote={slot.emote} />
           </motion.div>
         </AnimatePresence>
         <Platform hue={c.primary} pulse={searching} calm={calm} />
@@ -250,6 +251,7 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, vo
             </span>
           </div>
           {voice && <VoiceButtons voice={voice} />}
+          {extra}
         </div>
 
       </div>
@@ -286,7 +288,8 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, vo
           exit={{ opacity: 0, y: -12, scale: 0.96 }}
           transition={{ type: 'spring', stiffness: 260, damping: 20 }}
         >
-          <CharacterFigure characterId={c.id} level={slot.level} outfit={slot.outfit} className="h-full w-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.6)]" />
+          <CharacterFigure characterId={c.id} level={slot.level} outfit={slot.outfit} emote={slot.emote?.style ?? null} emoteKey={slot.emote?.key ?? 0} className="h-full w-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.6)]" />
+          <EmoteBubble emote={slot.emote} />
         </motion.div>
       </AnimatePresence>
       <Platform hue={c.primary} pulse={searching} calm={calm} />
@@ -369,6 +372,25 @@ function ProChip() {
     <span className="shrink-0 px-1 font-display text-[9px] font-black uppercase leading-4 tracking-wider text-ink" style={{ background: 'linear-gradient(100deg, #ff5a1f, #ffb400)' }} title="Pro: wears Legend gear">
       🔥 Pro
     </span>
+  );
+}
+
+/** The emote's name over the character's head while it plays (and the only sign of it with reduced motion). */
+function EmoteBubble({ emote }) {
+  return (
+    <AnimatePresence>
+      {emote && (
+        <motion.span
+          key={emote.key}
+          initial={{ opacity: 0, y: 8, scale: 0.8 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -6 }}
+          className="pointer-events-none absolute -top-2 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap border border-accent/70 bg-ink/85 px-2 py-0.5 font-display text-[11px] font-bold uppercase tracking-wider text-accent backdrop-blur"
+        >
+          {emote.icon} {emote.name}
+        </motion.span>
+      )}
+    </AnimatePresence>
   );
 }
 

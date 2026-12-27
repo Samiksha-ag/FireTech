@@ -142,7 +142,7 @@ export function createApp({
     cheatFlags: cheatFlagRepo,
   });
   const parties = new PartyService({ out, clock, profiles, friends, matches: service, log });
-  const wardrobe = new WardrobeService({ profiles, out, parties, log });
+  const wardrobe = new WardrobeService({ profiles, out, parties, clock, log });
   const missions = new MissionService({ profiles, friends, out, clock, log });
   const cups = new CupService({ out, clock, profiles, friends, matches: service, questionBank, log });
   const notes = new NotesService({ persistence, questionBank, out, clock, profiles });

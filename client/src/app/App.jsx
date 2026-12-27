@@ -285,6 +285,8 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onKick={actions.kickFromParty}
           onReady={actions.setPartyReady}
           onMakeLink={actions.makePartyLink}
+          emotes={state.emotes}
+          onEmote={actions.playEmote}
           missions={state.missions}
           onClaimReward={actions.claimReward}
           warOpen={state.war?.phase === 'open' && Boolean(state.profile?.campus)}

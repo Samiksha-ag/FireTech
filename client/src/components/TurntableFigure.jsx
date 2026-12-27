@@ -8,7 +8,8 @@ import { settleAngle, spinStep } from './turntable.js';
  * and back, flip in 3D, so the back view shows the moment it turns away.
  * Double-tap or the ⟲ button faces it forward again. Arrow keys turn it too.
  */
-export default function TurntableFigure({ characterId, level = 0, outfit = null, className = '' }) {
+export default function TurntableFigure({ characterId, level = 0, outfit = null, emote = null, emoteKey = 0, emoteLoop = false, className = '' }) {
+  const acting = { emote, emoteKey, emoteLoop };
   const [angle, setAngle] = useState(0);
   const drag = useRef(null); // { x, angle, t, v }
   const spin = useRef(null);
@@ -93,10 +94,10 @@ export default function TurntableFigure({ characterId, level = 0, outfit = null,
     >
       <div className="relative h-full" style={{ transformStyle: 'preserve-3d', transform: `rotateY(${angle}deg)` }}>
         <div className="flex h-full justify-center" style={{ backfaceVisibility: 'hidden' }}>
-          <CharacterFigure characterId={characterId} level={level} outfit={outfit} className="h-full w-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.6)]" />
+          <CharacterFigure characterId={characterId} level={level} outfit={outfit} {...acting} className="h-full w-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.6)]" />
         </div>
         <div className="absolute inset-0 flex justify-center" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
-          <CharacterFigure characterId={characterId} level={level} outfit={outfit} facing="back" className="h-full w-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.6)]" />
+          <CharacterFigure characterId={characterId} level={level} outfit={outfit} {...acting} facing="back" className="h-full w-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.6)]" />
         </div>
       </div>
       {Math.abs(settleAngle(angle) - angle) > 1 && (

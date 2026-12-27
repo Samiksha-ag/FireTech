@@ -66,6 +66,10 @@ describe('a full match over real sockets', () => {
     assert.equal(benEnd.you.placement, 1);
     assert.ok(anaEnd.you.placement > 1);
     assert.equal(benEnd.you.ratingAfter, benEnd.you.ratingBefore, 'bot matches never move rating');
+    assert.ok(benEnd.mvp, 'a finished match names an MVP');
+    assert.deepEqual(anaEnd.mvp, benEnd.mvp, 'the same MVP for everyone');
+    assert.notEqual(benEnd.mvp.uid, ana.uid, 'no points, no MVP');
+    assert.ok(benEnd.mvp.score > 0 && typeof benEnd.mvp.characterId === 'string');
     const benProfileUpdate = await ben.inbox.waitFor(S.PROFILE_UPDATE, (p) => p.xp > 0);
     assert.equal(benProfileUpdate.xp, benEnd.you.xp, 'the fresh profile arrives right after the match');
 

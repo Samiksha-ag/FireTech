@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ARENAS, MATCHMAKING, characterById, languageName } from '@firetech/shared/constants';
+import { ARENAS, MATCHMAKING, EMOTE_PLAY_MS, characterById, languageName } from '@firetech/shared/constants';
 import ProfileCard from './ProfileCard.jsx';
 import LobbyStage, { LobbyScenery } from './LobbyStage.jsx';
 import { stageSlots, partyCapacity, seatsLeft, seatMenu, notReadyCount } from './lobbyText.js';
 import InviteLinkModal from '../party/InviteLinkModal.jsx';
+import EmotePicker from './EmotePicker.jsx';
 import { matchChoice } from './matchChoice.js';
 import { arenaLook, modeLook } from '../modes/arenaLook.js';
 import SoundToggle from '../../components/SoundToggle.jsx';
@@ -33,7 +34,7 @@ export function onlineText({ online, inMatch, searching }) {
  * your character turning in the middle, and the match you'll play with PLAY at
  * the bottom right. Modes, characters, learning and events open their own pages.
  */
-export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null, onReady = null, onMakeLink = null, missions = null, onClaimReward = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null, onReady = null, onMakeLink = null, emotes = {}, onEmote = null, missions = null, onClaimReward = null }) {
   const [chatOpen, setChatOpen] = useState(false);
   const [finding, setFinding] = useState(false);
   const [sharing, setSharing] = useState(false);
@@ -51,7 +52,16 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
   const arenaName = ARENAS.find((a) => a.id === arena)?.name.replace(' Arena', '') ?? arena;
   // The mode sets the room: Solo is just you, Duo has one seat to invite into, Squad three.
   const capacity = partyCapacity(mode);
-  const slots = stageSlots({ me, party, characterId, level, capacity, outfit: profile?.outfit ?? null });
+  // Emotes playing on the stage: drawn from the time now, and redrawn when the last one ends.
+  const [, redraw] = useReducer((n) => n + 1, 0);
+  const now = Date.now();
+  useEffect(() => {
+    const ends = Object.values(emotes).map((e) => e.at + EMOTE_PLAY_MS - Date.now()).filter((ms) => ms > 0);
+    if (!ends.length) return undefined;
+    const timer = setTimeout(redraw, Math.max(...ends) + 30);
+    return () => clearTimeout(timer);
+  }, [emotes]);
+  const slots = stageSlots({ me, party, characterId, level, capacity, outfit: profile?.outfit ?? null, emotes, now });
   const full = follower || seatsLeft(party, capacity) === 0;
   // Ready: every member but the leader taps it before the leader can start.
   const waitingOn = notReadyCount(party);
@@ -169,6 +179,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
         rating={profile?.rating ?? null}
         voice={lobbyVoice}
         seatActions={seatActions}
+        selfExtra={onEmote && profile && !searching ? <EmotePicker owned={profile.owned ?? []} equipped={profile.outfit?.emote ?? null} onPlay={(id) => onEmote(id, { share: teamed })} onStore={go('store')} /> : null}
         onInvite={full ? null : openFriends}
         className="bottom-0 left-16 right-[236px] top-12 sm:right-[270px] lg:left-28 lg:right-[360px] lg:top-16 portrait:bottom-56 portrait:left-2 portrait:right-2 portrait:top-32"
       />

@@ -68,3 +68,43 @@ describe('missions page', () => {
     assert.equal(missionIcon('win-1'), '🏆');
   });
 });
+
+describe('emotes and the MVP card', async () => {
+  const { WARDROBE: W, emotesOwned, legendCount: legends, EMOTE_PLAY_MS } = await import('@firetech/shared/constants');
+  const { EMOTE_MOVES, EMOTE_ICONS } = await import('../src/components/emoteMoves.js');
+  const { playingEmote } = await import('../src/features/home/lobbyText.js');
+  const { mvpEmote, mvpStats } = await import('../src/features/results/mvpText.js');
+
+  test('every emote has a move and an icon; one is free, one is a legend for veterans', () => {
+    const emotes = W.filter((i) => i.slot === 'emote');
+    for (const e of emotes) {
+      assert.ok(EMOTE_MOVES[e.style], e.id);
+      assert.ok(EMOTE_ICONS[e.style], e.id);
+      for (const part of [e.style].map((s) => EMOTE_MOVES[s])) {
+        assert.equal(part.left.at(-1), 0, `${e.id} ends at rest`);
+        assert.equal(part.right.at(-1), 0, `${e.id} ends at rest`);
+      }
+    }
+    assert.deepEqual(emotesOwned([]).map((e) => e.id), ['emote-hello']);
+    assert.deepEqual(emotesOwned(['emote-cheer', 'tee-ember']).map((e) => e.id), ['emote-hello', 'emote-cheer']);
+    const legend = emotes.find((e) => e.rarity === 'legend');
+    assert.ok(legend.minLevel >= 50 && legend.minMatches >= 300);
+    assert.equal(legends({ emote: legend.id }), 0, 'an emote never makes you look Pro standing still');
+  });
+
+  test('an emote plays for its length, then the stage forgets it', () => {
+    const played = { id: 'emote-cheer', at: 10_000 };
+    assert.deepEqual(playingEmote(played, 10_500), { style: 'cheer', name: 'All Tests Pass', icon: '🙌', key: 10_000 });
+    assert.equal(playingEmote(played, 10_000 + EMOTE_PLAY_MS), null);
+    assert.equal(playingEmote({ id: 'tee-ember', at: 10_000 }, 10_100), null, 'only emotes');
+    assert.equal(playingEmote(undefined, 1), null);
+  });
+
+  test('the MVP card plays their equipped emote, else a victory pose', () => {
+    assert.equal(mvpEmote({ emote: 'emote-dance' }), 'dance');
+    assert.equal(mvpEmote({ top: 'tee-ember' }), 'victory');
+    assert.equal(mvpEmote(null), 'victory');
+    assert.deepEqual(mvpStats({ score: 420, correct: 5, avgLatencyMs: 2350 }).map((s) => s.value), ['420', '5', '2.4s']);
+    assert.equal(mvpStats({ score: 10, correct: 1, avgLatencyMs: null })[2].value, '—');
+  });
+});

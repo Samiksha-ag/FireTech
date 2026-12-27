@@ -96,6 +96,7 @@ export function attachGateway({ io, authenticate, service, friends, parties, cup
           chat?.disconnected(uid);
           placement?.disconnected(uid);
           practice?.disconnected(uid);
+          wardrobe?.disconnected(uid);
         }
       } catch (err) {
         log.error('disconnect handling failed', { uid, err });

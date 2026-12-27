@@ -32,6 +32,7 @@ import {
 import { createMatchPlayer, publicPlayer, byStanding, sideOf } from './MatchPlayer.js';
 import { damageForRound, pointsForAnswer } from './scoring.js';
 import { ratingDeltas, xpForMatch, coinsForMatch } from './rating.js';
+import { pickMvp } from './mvp.js';
 
 const SNAPSHOT_VERSION = 1;
 const ROOM = Object.freeze({ room: 'match' });
@@ -784,6 +785,12 @@ export class Match {
       score: r.score,
       hp: r.hpLeft,
     }));
+    // The MVP card: who, how they played, and their look (their equipped emote plays on it).
+    const best = pickMvp(results.map((r) => ({ ...r, quit: this.players.get(r.uid).eliminatedReason === 'left' })));
+    const bestPlayer = best ? this.players.get(best.uid) : null;
+    const mvp = best
+      ? { uid: best.uid, username: bestPlayer.username, isBot: best.isBot, team: best.team, characterId: bestPlayer.characterId, outfit: bestPlayer.outfit ?? null, score: best.score, correct: best.correct, avgLatencyMs: best.avgLatencyMs, placement: best.placement }
+      : null;
     const ratingChanges = Object.fromEntries(results.filter((r) => deltas.has(r.uid)).map((r) => [r.uid, r.ratingAfter - r.ratingBefore]));
 
     const events = this.#watchers().map((p) => {
@@ -792,6 +799,7 @@ export class Match {
         void: false,
         placements,
         ratingDeltas: ratingChanges,
+        mvp,
         you: {
           placement: r.placement,
           xp: r.xp,

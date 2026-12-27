@@ -235,6 +235,11 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       kickFromParty(uid) {
         emit(C.PARTY_KICK, { uid });
       },
+      /** Play an emote on your lobby character; with `share`, your party sees it too. */
+      playEmote(id, { share = false } = {}) {
+        dispatch({ type: 'local:emote', payload: { uid: identity.uid, id, at: Date.now() } });
+        if (share) emit(C.EMOTE_PLAY, { id });
+      },
       /** A member (not the leader): ready for the leader to start, or not. */
       setPartyReady(ready) {
         emit(C.PARTY_READY, { ready });
