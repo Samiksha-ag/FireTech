@@ -1,8 +1,13 @@
-import { MAX_PARTY_SIZE } from '@firetech/shared/constants';
+import { MAX_PARTY_SIZE, MODES, teamSizeFor } from '@firetech/shared/constants';
 
 // Where each seat stands on the lobby stage: x is a % of the stage width, scale
 // sizes the figure. You stand first; with four in a party everyone fits in a row.
 const LAYOUTS = {
+  1: [{ x: 50, scale: 1 }],
+  2: [
+    { x: 38, scale: 1 },
+    { x: 68, scale: 0.86 },
+  ],
   3: [
     { x: 50, scale: 1 },
     { x: 19, scale: 0.8 },
@@ -16,18 +21,29 @@ const LAYOUTS = {
   ],
 };
 
+/** How many players the party can be for a mode: Solo is just you, Duo two, Squad four. */
+export function partyCapacity(mode) {
+  return mode === MODES.SOLO ? 1 : Math.min(teamSizeFor(mode) ?? 1, MAX_PARTY_SIZE);
+}
+
+/** Seats still free for another invite. Invites waiting for an answer hold a seat, so a duo never ends up with three. */
+export function seatsLeft(party, capacity) {
+  const filled = (party?.members.length ?? 1) + (party?.invited?.length ?? 0);
+  return Math.max(0, capacity - filled);
+}
+
 /**
- * The seats on the lobby stage: you in the middle with the character you have
- * picked, party members beside you, and open seats (up to three in all) that
- * invite friends. A full party of four fills the row.
+ * The seats on the lobby stage: you with the character you have picked, party
+ * members beside you, and open seats that invite friends, as many as the mode
+ * has room for (none in Solo, one in Duo, three in Squad).
  */
-export function stageSlots({ me, party, characterId, level = 0 }) {
+export function stageSlots({ me, party, characterId, level = 0, capacity = MAX_PARTY_SIZE }) {
   const self = { kind: 'player', self: true, uid: me.uid, username: me.username, characterId, level, leader: Boolean(party && party.leader === me.uid) };
   const others = (party?.members ?? [])
     .filter((m) => m.uid !== me.uid)
     .map((m) => ({ kind: 'player', self: false, uid: m.uid, username: m.username, characterId: m.characterId, level: m.level ?? 0, leader: party.leader === m.uid }));
   const players = [self, ...others].slice(0, MAX_PARTY_SIZE);
-  const seats = players.length >= 4 ? 4 : 3;
+  const seats = Math.min(MAX_PARTY_SIZE, Math.max(players.length, capacity, 1));
   const invited = party?.invited?.length ?? 0;
   const open = Array.from({ length: seats - players.length }, (_, i) => ({ kind: 'open', uid: `open-${i}`, invited: i < invited }));
   return [...players, ...open].map((slot, i) => ({ ...slot, ...LAYOUTS[seats][i] }));

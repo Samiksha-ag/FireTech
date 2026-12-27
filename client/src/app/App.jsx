@@ -26,7 +26,9 @@ import { loadIdentity, clearIdentity } from '../lib/identity.js';
 import { resume, signOut } from '../lib/session.js';
 import { DEFAULT_CHARACTER_ID } from '@firetech/shared/constants';
 import { useRoute } from '../lib/useRoute.js';
-import { loadSetup, saveSetup } from '../lib/preferences.js';
+import { loadSetup, saveSetup, loadLanguages } from '../lib/preferences.js';
+import { matchChoice } from '../features/home/matchChoice.js';
+import { partyCapacity } from '../features/home/lobbyText.js';
 import ModesScreen from '../features/modes/ModesScreen.jsx';
 import CharacterScreen from '../features/home/CharacterScreen.jsx';
 import LearnScreen from '../features/home/LearnScreen.jsx';
@@ -289,7 +291,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
       {/* Phones and tablets play sideways: held upright, this asks to turn. */}
       <RotateGate />
       {/* Friends slide in from the right, never over a round in play. The lobby has its own Friends button; results get a corner one. */}
-      {screen !== 'match' && <FriendsDock launcher={screen === 'end'} me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={actions} />}
+      {screen !== 'match' && <FriendsDock launcher={screen === 'end'} room={partyCapacity(matchChoice({ setup, profile: state.profile, arenas: state.arenas, party: state.party, languages: loadLanguages() }).mode)} me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={actions} />}
       {screen !== 'match' && <PartyInvite invites={state.partyInvites} onRespond={actions.respondParty} />}
       {screen !== 'match' && <CupInvite invites={state.cupInvites} onRespond={actions.respondCup} />}
       {screen !== 'match' && <ProfileModal view={state.profileView} me={state.me} friends={state.friends} blocked={state.blocked} reported={state.reported} actions={actions} />}

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ARENAS, MATCHMAKING, MAX_PARTY_SIZE, characterById, languageName } from '@firetech/shared/constants';
+import { ARENAS, MATCHMAKING, characterById, languageName } from '@firetech/shared/constants';
 import ProfileCard from './ProfileCard.jsx';
 import LobbyStage, { LobbyScenery } from './LobbyStage.jsx';
-import { stageSlots } from './lobbyText.js';
+import { stageSlots, partyCapacity, seatsLeft } from './lobbyText.js';
 import { matchChoice } from './matchChoice.js';
 import { arenaLook, modeLook } from '../modes/arenaLook.js';
 import SoundToggle from '../../components/SoundToggle.jsx';
@@ -40,8 +40,10 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
   const leader = party ? party.members.find((m) => m.uid === party.leader) : null;
   const follower = Boolean(party && party.leader !== me.uid);
   const arenaName = ARENAS.find((a) => a.id === arena)?.name.replace(' Arena', '') ?? arena;
-  const slots = stageSlots({ me, party, characterId, level });
-  const full = (party?.members.length ?? 1) >= MAX_PARTY_SIZE;
+  // The mode sets the room: Solo is just you, Duo has one seat to invite into, Squad three.
+  const capacity = partyCapacity(mode);
+  const slots = stageSlots({ me, party, characterId, level, capacity });
+  const full = follower || seatsLeft(party, capacity) === 0;
   const go = (page) => () => onOpen(page);
 
   const rail = [
@@ -104,7 +106,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
         {party && (
           <div className="clip-corner-sm flex items-center gap-2 border border-success/50 bg-ink/80 px-2.5 py-1 text-xs backdrop-blur">
             <span className="font-display font-bold uppercase tracking-wider text-success">
-              Party {party.members.length}/{MAX_PARTY_SIZE}
+              Party {party.members.length}/{Math.max(capacity, party.members.length)}
             </span>
             {party.invited.length > 0 && <span className="text-muted">{party.invited.length} invited</span>}
             {partyChat && (
@@ -129,6 +131,11 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
               <span className="block font-display text-sm font-bold uppercase tracking-wider">{character.name}</span>
               <span className="block text-[10px] text-fg/70">Characters ▸</span>
             </span>
+          </button>
+        )}
+        {!party && capacity === 1 && !searching && (
+          <button type="button" onClick={go('modes')} className="text-[10px] text-fg/70 underline decoration-dotted hover:text-accent">
+            👥 Pick Duo or Squad to team up
           </button>
         )}
         <p className="hidden text-[10px] text-fg/60 sm:block short:hidden">⟲ Drag your character to turn it</p>

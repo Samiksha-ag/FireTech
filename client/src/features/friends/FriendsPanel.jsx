@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { rankFor, PRESENCE, MAX_PARTY_SIZE, ARENAS } from '@firetech/shared/constants';
+import { seatsLeft } from '../home/lobbyText.js';
 import { relationIn } from '../../realtime/matchReducer.js';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
@@ -26,7 +27,7 @@ export function sortFriends(list) {
  * so the lobby keeps the whole screen. A corner button opens it on pages that
  * have no Friends button of their own (`launcher`).
  */
-export default function FriendsDock({ me, friends, blocked = [], recent = null, search, party, actions, launcher = true }) {
+export default function FriendsDock({ me, friends, blocked = [], recent = null, search, party, actions, launcher = true, room = MAX_PARTY_SIZE }) {
   const [open, setOpen] = useState(false);
   const online = friends?.friends.filter((f) => f.status !== PRESENCE.OFFLINE).length ?? 0;
   const requests = friends?.incoming.length ?? 0;
@@ -77,7 +78,7 @@ export default function FriendsDock({ me, friends, blocked = [], recent = null, 
               exit={{ x: '100%' }}
               transition={{ type: 'tween', duration: 0.2 }}
             >
-              <FriendsPanel me={me} friends={friends} blocked={blocked} recent={recent} search={search} party={party} actions={actions} onClose={() => setOpen(false)} />
+              <FriendsPanel me={me} friends={friends} blocked={blocked} recent={recent} search={search} party={party} actions={actions} room={room} onClose={() => setOpen(false)} />
             </motion.aside>
           </motion.div>
         )}
@@ -86,7 +87,7 @@ export default function FriendsDock({ me, friends, blocked = [], recent = null, 
   );
 }
 
-export function FriendsPanel({ me, friends, blocked = [], recent = null, search, party, actions, onClose }) {
+export function FriendsPanel({ me, friends, blocked = [], recent = null, search, party, actions, room = MAX_PARTY_SIZE, onClose }) {
   const [tab, setTab] = useState('friends');
   const underlineId = useId(); // the column and the drawer are both mounted: each needs its own underline
   const list = sortFriends(friends?.friends ?? []);
@@ -139,7 +140,7 @@ export function FriendsPanel({ me, friends, blocked = [], recent = null, search,
         {!friends ? (
           <p className="p-3 text-sm text-muted">Loading…</p>
         ) : tab === 'friends' ? (
-          <FriendList list={list} me={me} party={party} actions={actions} onAdd={() => setTab('add')} />
+          <FriendList list={list} me={me} party={party} actions={actions} room={room} onAdd={() => setTab('add')} />
         ) : tab === 'requests' ? (
           <Requests incoming={incoming} outgoing={outgoing} blocked={blocked} actions={actions} />
         ) : tab === 'recent' ? (
@@ -186,16 +187,20 @@ function PlayerLine({ player, children, sub, onOpen }) {
   );
 }
 
-/** Online friends can be invited by the party leader (or by anyone not in a party yet). */
-function inviteState(friend, me, party) {
+/**
+ * Online friends can be invited by the party leader (or by anyone not in a party
+ * yet), while the picked mode has a seat left: none in Solo, one in Duo, three in Squad.
+ */
+function inviteState(friend, me, party, room) {
   if (party?.members.some((m) => m.uid === friend.uid)) return 'member';
   if (party?.invited.includes(friend.uid)) return 'invited';
   if (friend.status !== PRESENCE.ONLINE) return null;
-  if (party && (party.leader !== me.uid || party.members.length >= MAX_PARTY_SIZE)) return null;
+  if (party && party.leader !== me.uid) return null;
+  if (seatsLeft(party, room) === 0) return room === 1 ? 'solo' : 'full';
   return 'can';
 }
 
-function FriendList({ list, me, party, actions, onAdd }) {
+function FriendList({ list, me, party, actions, room, onAdd }) {
   const onRemove = actions.removeFriend;
   const [confirming, setConfirming] = useState(null);
   if (!list.length) {
@@ -224,7 +229,7 @@ function FriendList({ list, me, party, actions, onAdd }) {
               </span>
             }
           >
-            {inviteState(f, me, party) === 'can' && confirming !== f.uid && (
+            {inviteState(f, me, party, room) === 'can' && confirming !== f.uid && (
               <button
                 type="button"
                 onClick={() => actions.inviteToParty(f.uid)}
@@ -234,8 +239,10 @@ function FriendList({ list, me, party, actions, onAdd }) {
                 Invite
               </button>
             )}
-            {inviteState(f, me, party) === 'invited' && <span className="text-[11px] text-muted">Invited</span>}
-            {inviteState(f, me, party) === 'member' && <span className="text-[11px] text-success">In party</span>}
+            {inviteState(f, me, party, room) === 'invited' && <span className="text-[11px] text-muted">Invited</span>}
+            {inviteState(f, me, party, room) === 'member' && <span className="text-[11px] text-success">In party</span>}
+            {inviteState(f, me, party, room) === 'full' && <span className="text-[11px] text-muted" title="Every seat in this mode is taken or invited">Team full</span>}
+            {inviteState(f, me, party, room) === 'solo' && <span className="text-[11px] text-muted" title="Solo is just you. Pick Duo or Squad on the Modes page to invite.">Solo mode</span>}
             {confirming === f.uid ? (
               <span className="flex flex-col gap-1">
                 <button type="button" onClick={() => onRemove(f.uid)} className="bg-danger px-2 py-0.5 text-[11px] font-bold text-white">

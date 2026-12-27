@@ -1,47 +1,74 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { stageSlots, setupSummary } from '../src/features/home/lobbyText.js';
+import { stageSlots, setupSummary, partyCapacity, seatsLeft } from '../src/features/home/lobbyText.js';
 
 const me = { uid: '100000001', username: 'ana' };
 const member = (uid, extra = {}) => ({ uid, username: `p${uid}`, characterId: 'pixel', level: 4, ...extra });
 
 describe('lobby stage', () => {
-  test('alone: you stand in the middle with your picked character, two open seats beside you', () => {
-    const slots = stageSlots({ me, party: null, characterId: 'cipher', level: 7 });
-    assert.equal(slots.length, 3);
+  test('squad, alone: you stand first with your picked character, three open seats beside you', () => {
+    const slots = stageSlots({ me, party: null, characterId: 'cipher', level: 7, capacity: partyCapacity('squad') });
     assert.deepEqual(
-      slots.map((s) => [s.kind, s.x]),
-      [
-        ['player', 50],
-        ['open', 19],
-        ['open', 81],
-      ],
+      slots.map((s) => s.kind),
+      ['player', 'open', 'open', 'open'],
     );
     assert.equal(slots[0].self, true);
     assert.equal(slots[0].characterId, 'cipher');
     assert.equal(slots[0].level, 7);
-    assert.equal(slots[0].leader, false);
+    assert.equal(new Set(slots.map((s) => s.x)).size, 4, 'nobody stands on top of anybody');
   });
 
-  test('in a party: you first, then the others in party order, the leader starred, invites shown', () => {
-    const party = { leader: '100000002', members: [member('100000002'), { ...me, characterId: 'kernel', level: 1 }], invited: ['100000009'] };
-    const slots = stageSlots({ me, party, characterId: 'vector', level: 1 });
+  test('duo: just one open seat to invite into', () => {
+    const slots = stageSlots({ me, party: null, characterId: 'kernel', capacity: partyCapacity('duo') });
+    assert.deepEqual(
+      slots.map((s) => s.kind),
+      ['player', 'open'],
+    );
+  });
+
+  test('solo: just you, in the middle, no seats to invite into', () => {
+    const slots = stageSlots({ me, party: null, characterId: 'kernel', capacity: partyCapacity('solo') });
+    assert.equal(slots.length, 1);
+    assert.equal(slots[0].x, 50);
+  });
+
+  test('a duo party: you, then your teammate; the stage never hides a member', () => {
+    const party = { leader: '100000002', members: [member('100000002'), { ...me }], invited: [] };
+    const slots = stageSlots({ me, party, characterId: 'vector', level: 1, capacity: partyCapacity('duo') });
     assert.deepEqual(
       slots.map((s) => s.uid),
-      ['100000001', '100000002', 'open-0'],
+      ['100000001', '100000002'],
     );
     assert.equal(slots[0].characterId, 'vector', 'your own seat shows the character you picked, not the one the party last saw');
     assert.equal(slots[1].leader, true);
-    assert.equal(slots[2].invited, true);
+    // Switched to Solo with a party: everyone still stands on stage.
+    assert.equal(stageSlots({ me, party, characterId: 'vector', capacity: 1 }).length, 2);
+  });
+
+  test('a pending invite shows on its open seat', () => {
+    const party = { leader: me.uid, members: [{ ...me }, member('2')], invited: ['100000003'] };
+    const slots = stageSlots({ me, party, characterId: 'kernel', capacity: partyCapacity('squad') });
+    assert.deepEqual(
+      slots.map((s) => [s.kind, Boolean(s.invited)]),
+      [['player', false], ['player', false], ['open', true], ['open', false]],
+    );
   });
 
   test('a full party of four fills the row with no open seats', () => {
     const party = { leader: me.uid, members: [{ ...me }, member('2'), member('3'), member('4')], invited: [] };
-    const slots = stageSlots({ me, party, characterId: 'kernel' });
+    const slots = stageSlots({ me, party, characterId: 'kernel', capacity: 4 });
     assert.equal(slots.length, 4);
     assert.ok(slots.every((s) => s.kind === 'player'));
     assert.equal(slots[0].leader, true);
-    assert.equal(new Set(slots.map((s) => s.x)).size, 4, 'nobody stands on top of anybody');
+  });
+
+  test('seats left: invites waiting for an answer hold a seat, so a duo never ends up with three', () => {
+    assert.equal(seatsLeft(null, partyCapacity('duo')), 1);
+    assert.equal(seatsLeft({ members: [{}], invited: ['x'] }, partyCapacity('duo')), 0);
+    assert.equal(seatsLeft({ members: [{}, {}], invited: [] }, partyCapacity('duo')), 0);
+    assert.equal(seatsLeft({ members: [{}, {}], invited: ['x'] }, partyCapacity('squad')), 1);
+    assert.equal(seatsLeft(null, partyCapacity('solo')), 0);
+    assert.equal(seatsLeft({ members: [{}, {}, {}], invited: [] }, partyCapacity('duo')), 0, 'never below zero');
   });
 
   test('the match summary leaves out the language when there is no choice', () => {
