@@ -30,6 +30,8 @@ const trackChoose = ({ uid, data, practice }) => practice.chooseTrack(uid, data.
 const abilityUse = ({ uid, data, service }) => service.useAbility(uid, data);
 const loadoutSet = ({ uid, data, practice }) => practice.setLoadout(uid, data.abilities);
 const storeBuy = ({ uid, data, wardrobe }) => wardrobe.buy(uid, data.itemId);
+const missionsGet = ({ uid, missions }) => missions.get(uid);
+const rewardClaim = ({ uid, data, missions }) => missions.claim(uid, data);
 const outfitSet = ({ uid, data, wardrobe }) => wardrobe.wear(uid, data.outfit);
 const showdownJoin = ({ uid, showdown }) => showdown.join(uid);
 const showdownLeave = ({ uid, showdown }) => showdown.leave(uid);
@@ -55,6 +57,8 @@ export const HANDLERS = Object.freeze({
   [C.ABILITY_USE]: abilityUse,
   [C.LOADOUT_SET]: loadoutSet,
   [C.STORE_BUY]: storeBuy,
+  [C.MISSIONS_GET]: missionsGet,
+  [C.REWARD_CLAIM]: rewardClaim,
   [C.OUTFIT_SET]: outfitSet,
   [C.MATCH_LEAVE]: matchLeave,
   [C.FRIEND_SEARCH]: friendSearch,

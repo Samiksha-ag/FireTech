@@ -15,6 +15,7 @@ import { NotesService } from './services/notesService.js';
 import { PlacementService } from './services/placementService.js';
 import { PracticeService } from './services/practiceService.js';
 import { WardrobeService } from './services/wardrobeService.js';
+import { MissionService } from './services/missionService.js';
 import { LeaderboardService } from './services/leaderboardService.js';
 import { MemoryFriendRepo, MemoryReportRepo, MemoryDailyStatsRepo, MemoryCommunityRepo } from './repos/memory.js';
 import { SiteStats, STATS_FLUSH_MS } from './services/siteStats.js';
@@ -132,12 +133,14 @@ export function createApp({
       cups.matchFinished(summary);
       showdown.matchFinished(summary);
       war.matchFinished(summary);
+      missions.matchFinished(summary);
       chat.refresh();
     },
     cheatFlags: cheatFlagRepo,
   });
   const parties = new PartyService({ out, clock, profiles, friends, matches: service, log });
   const wardrobe = new WardrobeService({ profiles, out, parties, log });
+  const missions = new MissionService({ profiles, friends, out, clock, log });
   const cups = new CupService({ out, clock, profiles, friends, matches: service, questionBank, log });
   const notes = new NotesService({ persistence, questionBank, out, clock, profiles });
   const placement = new PlacementService({ questionBank, profiles, matches: service, out, clock, rng, inCup: (uid) => cups.inCup(uid), inPractice: (uid) => practice.inPractice(uid), log });
@@ -150,6 +153,7 @@ export function createApp({
     clock,
     rng,
     busy: (uid) => (placement.inPlacement(uid) ? ERR.IN_PLACEMENT : cups.inCup(uid) ? ERR.IN_CUP : null),
+    onFinished: (uid) => missions.practiceFinished(uid),
     log,
   });
   const showdown = new ShowdownService({
@@ -185,7 +189,7 @@ export function createApp({
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock, chat });
   const blocks = new BlockService({ profiles, friends, parties, out });
   const isSuspended = (uid) => profiles.isSuspended(uid, clock.now());
-  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, chat, wardrobe, boards, reports, blocks, isSuspended, presence, out, clock, log });
+  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, chat, wardrobe, missions, boards, reports, blocks, isSuspended, presence, out, clock, log });
 
   /**
    * Applies moderator actions written by scripts/moderate.js to players online

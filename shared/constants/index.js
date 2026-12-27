@@ -14,3 +14,4 @@ export * from './abilities.js';
 export * from './chat.js';
 export * from './community.js';
 export * from './wardrobe.js';
+export * from './missions.js';

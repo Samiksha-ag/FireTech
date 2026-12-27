@@ -28,7 +28,7 @@ export const MAX_SOCKETS_PER_USER = 5;
  * @param {{ now(): number }} a.clock
  * @param {object} a.log
  */
-export function attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown = null, campus = null, war = null, cards = null, community = null, chat = null, wardrobe = null, boards, reports, blocks, isSuspended = () => false, presence = null, out, clock, log, rateLimit = SOCKET_RATE_LIMIT }) {
+export function attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown = null, campus = null, war = null, cards = null, community = null, chat = null, wardrobe = null, missions = null, boards, reports, blocks, isSuspended = () => false, presence = null, out, clock, log, rateLimit = SOCKET_RATE_LIMIT }) {
   io.use(async (socket, next) => {
     try {
       const identity = await authenticate(socket.handshake);
@@ -58,6 +58,7 @@ export function attachGateway({ io, authenticate, service, friends, parties, cup
     practice?.connected(uid);
     showdown?.connected(uid);
     war?.connected(uid);
+    missions?.connected(uid);
     blocks.connected(uid).catch((err) => log.error('could not send block list', { uid, err }));
     presence?.connected(uid, socket);
 
@@ -73,7 +74,7 @@ export function attachGateway({ io, authenticate, service, friends, parties, cup
           out.socketError(socket, ERR.INTERNAL);
         };
         try {
-          const code = handler({ uid, data: parsed.data, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, chat, wardrobe, boards, reports, blocks });
+          const code = handler({ uid, data: parsed.data, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, chat, wardrobe, missions, boards, reports, blocks });
           // Match handlers answer at once; friend handlers wait on storage.
           if (code instanceof Promise) code.then((c) => c && out.socketError(socket, c), failed);
           else if (code) out.socketError(socket, code);

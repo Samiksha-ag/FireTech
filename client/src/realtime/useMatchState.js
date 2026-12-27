@@ -216,6 +216,13 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       leaveParty() {
         emit(C.PARTY_LEAVE, {});
       },
+      getMissions() {
+        emit(C.MISSIONS_GET, {});
+      },
+      /** kind 'mission' (with id), 'bonus' or 'login'. */
+      claimReward(kind, id) {
+        emit(C.REWARD_CLAIM, kind === 'mission' ? { kind, id } : { kind });
+      },
       /** Store: buy a Wardrobe item with coins. */
       buyItem(itemId) {
         emit(C.STORE_BUY, { itemId });

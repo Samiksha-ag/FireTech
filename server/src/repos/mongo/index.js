@@ -9,7 +9,7 @@ import { DuplicateKeyError, PROFILE_FIELDS, pairKey, friendView, BOARD_FIELD, re
 
 const PROFILE_PROJECTION = ['uid', 'username', ...PROFILE_FIELDS].join(' ');
 /** Mongoose drops empty objects on save (minimize), so a user who never took a placement test has no field. */
-const withDefaults = (doc) => ({ ...doc, placements: doc.placements ?? {}, fixed: doc.fixed ?? [], chapters: doc.chapters ?? [], track: doc.track ?? null, loadout: doc.loadout ?? [], owned: doc.owned ?? [], outfit: doc.outfit ?? {}, showdown: doc.showdown ?? null, campus: doc.campus ?? null, card: doc.card ?? null, season: doc.season ?? null, lastRankedAt: doc.lastRankedAt ?? null });
+const withDefaults = (doc) => ({ ...doc, placements: doc.placements ?? {}, fixed: doc.fixed ?? [], chapters: doc.chapters ?? [], track: doc.track ?? null, loadout: doc.loadout ?? [], owned: doc.owned ?? [], outfit: doc.outfit ?? {}, daily: doc.daily ?? null, login: doc.login ?? null, showdown: doc.showdown ?? null, campus: doc.campus ?? null, card: doc.card ?? null, season: doc.season ?? null, lastRankedAt: doc.lastRankedAt ?? null });
 
 /** Opens a dedicated connection and makes sure the indexes exist. */
 export async function connectMongo(uri, { log } = {}) {
@@ -159,6 +159,16 @@ export class MongoUserRepo {
 
   async setOutfit(uid, outfit) {
     await this.User.updateOne({ uid }, { $set: { outfit } });
+  }
+
+  async setDaily(uid, daily) {
+    await this.User.updateOne({ uid }, { $set: { daily } });
+  }
+
+  /** A reward: coins in and the claim mark ({ daily } or { login }) set in one update. */
+  async grant(uid, coins, set) {
+    const r = await this.User.updateOne({ uid }, { $inc: { coins }, $set: set });
+    return r.matchedCount === 1;
   }
 
   async setPlacement(uid, arena, { level, at }) {

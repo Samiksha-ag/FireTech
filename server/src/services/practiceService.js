@@ -22,8 +22,8 @@ export class PracticeService {
   #sessions = new Map();
   #buckets = new Map();
 
-  constructor({ questionBank, profiles, persistence, matches, out, clock, rng, busy = () => null, log = null }) {
-    Object.assign(this, { questionBank, profiles, persistence, matches, out, clock, rng, busy, log });
+  constructor({ questionBank, profiles, persistence, matches, out, clock, rng, busy = () => null, onFinished = () => {}, log = null }) {
+    Object.assign(this, { questionBank, profiles, persistence, matches, out, clock, rng, busy, onFinished, log });
   }
 
   inPractice(uid) {
@@ -183,5 +183,6 @@ export class PracticeService {
     const passed = s.kind === 'chapter' && answered === s.questions.length && s.right >= Math.ceil(PRACTICE.PASS_RATIO * answered);
     this.out.toUser(uid, S.PRACTICE_DONE, { kind: s.kind, arena: s.arena, title: s.title, chapter: s.chapter ?? null, right: s.right, total: answered, missed: [...new Set(s.missed)], passed });
     if (passed && this.profiles.addChapter(uid, chapterKey(s.arena, s.chapter))) this.out.toUser(uid, S.PROFILE_UPDATE, this.profiles.view(uid));
+    if (answered === s.questions.length) this.onFinished(uid); // a whole session: the practice mission
   }
 }

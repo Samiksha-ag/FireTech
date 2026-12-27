@@ -8,6 +8,8 @@ import { matchChoice } from './matchChoice.js';
 import { arenaLook, modeLook } from '../modes/arenaLook.js';
 import SoundToggle from '../../components/SoundToggle.jsx';
 import InstallButton from '../../components/InstallButton.jsx';
+import LoginPopup from '../missions/LoginPopup.jsx';
+import { claimableCount } from '../missions/missionsText.js';
 import { useNow } from '../../lib/useNow.js';
 import { openFriends } from '../../lib/uiEvents.js';
 import FindPlayer from '../friends/FindPlayer.jsx';
@@ -30,7 +32,7 @@ export function onlineText({ online, inMatch, searching }) {
  * your character turning in the middle, and the match you'll play with PLAY at
  * the bottom right. Modes, characters, learning and events open their own pages.
  */
-export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null, missions = null, onClaimReward = null }) {
   const [chatOpen, setChatOpen] = useState(false);
   const [finding, setFinding] = useState(false);
   const calm = useReducedMotion();
@@ -130,6 +132,10 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
           </span>
         )}
         <InstallButton />
+        <button type="button" onClick={go('missions')} aria-label="Missions and daily rewards" title="Missions" className="relative grid size-9 shrink-0 place-items-center border border-accent/60 bg-ink/70 text-base backdrop-blur hover:border-accent">
+          <span aria-hidden>📋</span>
+          {claimableCount(missions) > 0 && <span className="absolute -right-1.5 -top-1.5 min-w-4 rounded-full bg-danger px-1 text-center font-mono text-[10px] font-bold leading-4 text-white">{claimableCount(missions)}</span>}
+        </button>
         {onOpenProfile && <HudIcon label="Find a player" icon="🔍" onClick={() => setFinding(true)} />}
         <HudIcon label="Friends" icon="👥" onClick={openFriends} />
         <SoundToggle className="size-9 bg-ink/70 backdrop-blur" />
@@ -291,6 +297,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
       </AnimatePresence>
 
       {onOpenProfile && <FindPlayer open={finding} onClose={() => setFinding(false)} onFind={onOpenProfile} />}
+      {onClaimReward && !searching && <LoginPopup missions={missions} onClaim={onClaimReward} />}
     </main>
   );
 }

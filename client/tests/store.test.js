@@ -49,3 +49,22 @@ describe('install', () => {
     assert.equal(isInstalled({ matchMedia: () => ({ matches: true }), navigator: {} }), true);
   });
 });
+
+describe('missions page', () => {
+  test('the badge counts what is waiting; the calendar marks claimed, today and later', async () => {
+    const { claimableCount, resetText, calendarTiles, missionIcon } = await import('../src/features/missions/missionsText.js');
+    const missions = {
+      missions: [{ id: 'play-3', goal: 3, progress: 3, claimed: false }, { id: 'win-1', goal: 1, progress: 1, claimed: true }, { id: 'correct-15', goal: 15, progress: 4, claimed: false }],
+      bonus: { ready: false },
+      login: { claimedToday: false },
+    };
+    assert.equal(claimableCount(missions), 2);
+    assert.equal(claimableCount(null), 0);
+    assert.equal(resetText(5 * 3_600_000 + 12 * 60_000), 'Resets in 5h 12m');
+    assert.equal(resetText(59_000), 'Resets in 1m');
+    const tiles = calendarTiles({ streak: 3, claimedToday: false, rewards: [50, 75, 100, 125, 150, 200, 400] });
+    assert.deepEqual(tiles.map((t) => t.state), ['claimed', 'claimed', 'today', 'later', 'later', 'later', 'later']);
+    assert.deepEqual(calendarTiles({ streak: 3, claimedToday: true, rewards: [1, 2, 3, 4, 5, 6, 7] }).map((t) => t.state).slice(0, 4), ['claimed', 'claimed', 'claimed', 'later']);
+    assert.equal(missionIcon('win-1'), '🏆');
+  });
+});

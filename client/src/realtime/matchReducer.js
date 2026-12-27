@@ -30,6 +30,8 @@ export function initialState(me) {
     queue: null, // { position, elapsedMs, searchWidth, receivedAt }
     match: null, // { matchId, mode, arena, difficulty, ranked, language, phase, phaseEndsAt (local) }
     players: [],
+    missions: null, // today's missions and login calendar, with resetsAt (local)
+    reward: null, // the last reward claimed: { kind, id, coins, at }, for the celebration
     round: null, // { roundIndex, totalRounds, difficulty, damage, question, deadlineAt (local), windowMs, selected, submitted, acked }
     reveal: null, // round:result payload
     feed: [], // eliminations, newest last
@@ -151,6 +153,12 @@ export function matchReducer(state, action) {
 
     case S.PROFILE_UPDATE:
       return { ...state, profile: payload };
+    case S.MISSIONS: {
+      const { resetsInMs, ...rest } = payload;
+      return { ...state, missions: { ...rest, resetsAt: receivedAt + resetsInMs } };
+    }
+    case S.REWARD_CLAIMED:
+      return { ...state, reward: { ...payload, at: receivedAt }, toast: { kind: 'info', message: `+${payload.coins} coins! Spend them in the Store.`, at: receivedAt } };
     case S.ARENAS_STATUS:
       return { ...state, arenas: payload.arenas };
     case S.ONLINE:

@@ -14,6 +14,8 @@
 //   setLoadout(uid, abilityIds): Promise<void>
 //   buyItem(uid, itemId, price): Promise<boolean>        // false: not enough coins, or already owned; nothing changes
 //   setOutfit(uid, outfit): Promise<void>
+//   setDaily(uid, daily): Promise<void>                  // today's missions and their progress
+//   grant(uid, coins, set): Promise<boolean>              // a reward: coins added and the claim mark set, in one update
 //   setPasswordHash(uid, passwordHash): Promise<void>
 //   addBlocked(uid, target) / removeBlocked(uid, target): Promise<void>
 //   top(board, limit): Promise<StoredProfile[]>          // board 'level': by xp; 'rank': by rating, ranked players only
@@ -76,6 +78,8 @@ export const NEW_PROFILE = Object.freeze({
   loadout: Object.freeze([]), // Knowledge Abilities brought to casual matches (up to two ids)
   owned: Object.freeze([]), // Wardrobe items bought in the Store
   outfit: Object.freeze({}), // what the character wears: slot → item id
+  daily: null, // today's missions: { day, ids, progress, claimed, bonus, arenas }
+  login: null, // the login calendar: { last: 'YYYY-MM-DD', streak: 1..7 }
   showdown: null, // Daily Showdown streak: { day, count, best, shield }, or null before the first one
   campus: null, // Campus Wars: { college, emailHash, graduationYear, verifiedAt } once a college email is verified
   card: null, // public Proof-of-Skill card: { id, since }, or null while it is private
@@ -182,6 +186,19 @@ export class MemoryUserRepo {
   async setOutfit(uid, outfit) {
     const u = this.#byUid.get(uid);
     if (u) u.outfit = { ...outfit };
+  }
+
+  async setDaily(uid, daily) {
+    const u = this.#byUid.get(uid);
+    if (u) u.daily = structuredClone(daily);
+  }
+
+  async grant(uid, coins, set) {
+    const u = this.#byUid.get(uid);
+    if (!u) return false;
+    u.coins += coins;
+    Object.assign(u, structuredClone(set));
+    return true;
   }
 
   async setPlacement(uid, arena, placement) {

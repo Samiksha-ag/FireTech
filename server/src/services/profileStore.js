@@ -123,6 +123,39 @@ export class ProfileStore {
     if (this.#repo && !p.dev) this.#repo.setOutfit(uid, p.outfit).catch((err) => this.#log?.error('could not save outfit', { uid, err }));
   }
 
+  /** Today's missions and their progress. Written through. */
+  setDaily(uid, daily) {
+    const p = this.#profiles.get(uid);
+    if (!p) return;
+    p.daily = structuredClone(daily);
+    if (this.#repo && !p.dev) this.#repo.setDaily(uid, p.daily).catch((err) => this.#log?.error('could not save missions', { uid, err }));
+  }
+
+  /**
+   * A reward: coins in and the claim mark set ({ daily } or { login }). The cache
+   * changes first, so the same reward can't be claimed twice; if the repository
+   * fails, the cache is put back. @returns {Promise<boolean>}
+   */
+  async grant(uid, coins, set) {
+    const p = this.#profiles.get(uid);
+    if (!p) return false;
+    const before = Object.fromEntries(Object.keys(set).map((k) => [k, p[k]]));
+    p.coins += coins;
+    Object.assign(p, structuredClone(set));
+    if (!this.#repo || p.dev) return true;
+    let ok = false;
+    try {
+      ok = await this.#repo.grant(uid, coins, set);
+    } catch (err) {
+      this.#log?.error('could not save a reward', { uid, err });
+    }
+    if (!ok) {
+      p.coins -= coins; // not a restore: a match may have paid coins meanwhile
+      Object.assign(p, before);
+    }
+    return ok;
+  }
+
   /** A placement test result, written through like the character. Placements only ever rise. */
   setPlacement(uid, arena, placement) {
     const p = this.#profiles.get(uid);

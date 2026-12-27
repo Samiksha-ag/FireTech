@@ -30,6 +30,8 @@ const userSchema = new Schema(
     loadout: { type: [String], default: undefined }, // Knowledge Abilities brought to casual matches
     owned: { type: [String], default: undefined }, // Wardrobe items bought with coins
     outfit: { type: Schema.Types.Mixed, default: null }, // slot → item id: what the character wears
+    daily: { type: Schema.Types.Mixed, default: null }, // today's missions: { day, ids, progress, claimed, bonus, arenas }
+    login: { type: Schema.Types.Mixed, default: null }, // login calendar: { last, streak }
     showdown: { type: Schema.Types.Mixed, default: null }, // Daily Showdown streak: { day, count, best, shield }
     // Campus Wars. Never the college email itself: a one-way hash, so one email verifies one account.
     campus: { type: Schema.Types.Mixed, default: null }, // { college, emailHash, graduationYear, verifiedAt }

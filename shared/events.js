@@ -30,6 +30,8 @@ export const CLIENT_EVENTS = Object.freeze({
   RECENT_GET: 'recent:get', // the players you met in your last few matches
   NOTES_GET: 'notes:get', // a page of your saved Battle Notes, newest matches first
   STORE_BUY: 'store:buy', // buy a Wardrobe item with coins (cosmetic only)
+  MISSIONS_GET: 'missions:get', // today's missions and login calendar (sent on connect too)
+  REWARD_CLAIM: 'reward:claim', // { kind: 'mission' (with id) | 'bonus' | 'login' }: take a finished mission's or the day's coins
   OUTFIT_SET: 'outfit:set', // wear or take off Wardrobe items: { outfit: { slot: itemId | null } }
   SKILLS_GET: 'skills:get', // your accuracy per topic, from recent matches
   PLACEMENT_START: 'placement:start', // take an arena's placement test
@@ -78,6 +80,8 @@ export const SERVER_EVENTS = Object.freeze({
   MATCH_END: 'match:end',
   MATCH_LEFT: 'match:left', // to the leaver only: you are out of the match, with your placement and penalty
   PROFILE_UPDATE: 'profile:update', // your own profile: on connect and after every match
+  MISSIONS: 'missions', // { day, resetsInMs, missions: [{ id, title, goal, coins, progress, claimed }], bonus, login: { streak, claimedToday, coins, rewards } }
+  REWARD_CLAIMED: 'reward:claimed', // { kind, id, coins }: coins just added, for the celebration
   ARENAS_STATUS: 'arenas:status', // which arenas, tiers and languages the question bank can run, on connect
   FRIENDS_UPDATE: 'friends:update', // your whole friends list and requests: on connect and after every change
   FRIEND_PRESENCE: 'friend:presence', // one friend went online, into a match, or offline
@@ -181,6 +185,8 @@ export const ERROR_CODES = Object.freeze({
   ITEM_LOCKED: 'ITEM_LOCKED',
   NOT_ENOUGH_COINS: 'NOT_ENOUGH_COINS',
   ITEM_NOT_OWNED: 'ITEM_NOT_OWNED',
+  NOTHING_TO_CLAIM: 'NOTHING_TO_CLAIM',
+  MISSION_NOT_DONE: 'MISSION_NOT_DONE',
   NOTHING_TO_PRACTISE: 'NOTHING_TO_PRACTISE',
   NOT_COLLEGE_EMAIL: 'NOT_COLLEGE_EMAIL',
   CAMPUS_EMAIL_TAKEN: 'CAMPUS_EMAIL_TAKEN',
@@ -288,6 +294,8 @@ export const ERROR_MESSAGES = Object.freeze({
   ITEM_LOCKED: 'That item unlocks at a higher level or after more matches.',
   NOT_ENOUGH_COINS: 'Not enough coins yet. Play matches to earn more.',
   ITEM_NOT_OWNED: 'Get that item in the Store first.',
+  NOTHING_TO_CLAIM: 'Nothing to claim there right now.',
+  MISSION_NOT_DONE: 'Finish the mission first, then claim it.',
   NOTHING_TO_PRACTISE: 'There are no questions for that chapter in your language yet.',
   NOT_COLLEGE_EMAIL: 'Use your college email: one ending in .ac.in or .edu.in.',
   CAMPUS_EMAIL_TAKEN: 'That college email already verified another FireTech account.',

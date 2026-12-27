@@ -32,6 +32,7 @@ import { partyCapacity } from '../features/home/lobbyText.js';
 import ModesScreen from '../features/modes/ModesScreen.jsx';
 import CharacterScreen from '../features/home/CharacterScreen.jsx';
 import StoreScreen from '../features/store/StoreScreen.jsx';
+import MissionsScreen from '../features/missions/MissionsScreen.jsx';
 import LearnScreen from '../features/home/LearnScreen.jsx';
 import EventsScreen from '../features/showdown/EventsScreen.jsx';
 
@@ -220,6 +221,9 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onClose={back}
         />
       )}
+      {onPage && page === 'missions' && (
+        <MissionsScreen me={state.me} profile={state.profile} missions={state.missions} onGet={actions.getMissions} onClaim={actions.claimReward} onPlay={back} onClose={back} />
+      )}
       {onPage && page === 'learn' && (
         <LearnScreen
           me={state.me}
@@ -270,6 +274,8 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           friends={state.friends}
           onAddFriend={actions.requestFriend}
           onKick={actions.kickFromParty}
+          missions={state.missions}
+          onClaimReward={actions.claimReward}
           warOpen={state.war?.phase === 'open' && Boolean(state.profile?.campus)}
           cup={state.cup}
           onQueue={actions.joinQueue}
