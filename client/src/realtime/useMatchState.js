@@ -216,6 +216,14 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       leaveParty() {
         emit(C.PARTY_LEAVE, {});
       },
+      /** Store: buy a Wardrobe item with coins. */
+      buyItem(itemId) {
+        emit(C.STORE_BUY, { itemId });
+      },
+      /** Wardrobe: { slot: itemId | null } wears or takes off. */
+      setOutfit(outfit) {
+        emit(C.OUTFIT_SET, { outfit });
+      },
       /** Leader only: remove a member from the party. */
       kickFromParty(uid) {
         emit(C.PARTY_KICK, { uid });

@@ -29,6 +29,8 @@ export const CLIENT_EVENTS = Object.freeze({
   PLAYER_UNBLOCK: 'player:unblock',
   RECENT_GET: 'recent:get', // the players you met in your last few matches
   NOTES_GET: 'notes:get', // a page of your saved Battle Notes, newest matches first
+  STORE_BUY: 'store:buy', // buy a Wardrobe item with coins (cosmetic only)
+  OUTFIT_SET: 'outfit:set', // wear or take off Wardrobe items: { outfit: { slot: itemId | null } }
   SKILLS_GET: 'skills:get', // your accuracy per topic, from recent matches
   PLACEMENT_START: 'placement:start', // take an arena's placement test
   PLACEMENT_ANSWER: 'placement:answer', // answer the current step (null: no answer)
@@ -175,6 +177,10 @@ export const ERROR_CODES = Object.freeze({
   NOT_IN_PRACTICE: 'NOT_IN_PRACTICE',
   CHAPTER_LOCKED: 'CHAPTER_LOCKED',
   NO_MISTAKES: 'NO_MISTAKES',
+  ITEM_OWNED: 'ITEM_OWNED',
+  ITEM_LOCKED: 'ITEM_LOCKED',
+  NOT_ENOUGH_COINS: 'NOT_ENOUGH_COINS',
+  ITEM_NOT_OWNED: 'ITEM_NOT_OWNED',
   NOTHING_TO_PRACTISE: 'NOTHING_TO_PRACTISE',
   NOT_COLLEGE_EMAIL: 'NOT_COLLEGE_EMAIL',
   CAMPUS_EMAIL_TAKEN: 'CAMPUS_EMAIL_TAKEN',
@@ -278,6 +284,10 @@ export const ERROR_MESSAGES = Object.freeze({
   NOT_IN_PRACTICE: 'You are not practising right now.',
   CHAPTER_LOCKED: 'That chapter is not open at your level yet.',
   NO_MISTAKES: 'No mistakes to retry right now. Questions you miss in matches wait here until you get them right.',
+  ITEM_OWNED: 'You already own that.',
+  ITEM_LOCKED: 'That item unlocks at a higher level or after more matches.',
+  NOT_ENOUGH_COINS: 'Not enough coins yet. Play matches to earn more.',
+  ITEM_NOT_OWNED: 'Get that item in the Store first.',
   NOTHING_TO_PRACTISE: 'There are no questions for that chapter in your language yet.',
   NOT_COLLEGE_EMAIL: 'Use your college email: one ending in .ac.in or .edu.in.',
   CAMPUS_EMAIL_TAKEN: 'That college email already verified another FireTech account.',

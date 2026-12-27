@@ -28,6 +28,8 @@ const userSchema = new Schema(
     chapters: { type: [String], default: [] }, // learning tracks: chapters passed in practice, 'arena:level'
     track: { type: String, default: null }, // learning track followed
     loadout: { type: [String], default: undefined }, // Knowledge Abilities brought to casual matches
+    owned: { type: [String], default: undefined }, // Wardrobe items bought with coins
+    outfit: { type: Schema.Types.Mixed, default: null }, // slot → item id: what the character wears
     showdown: { type: Schema.Types.Mixed, default: null }, // Daily Showdown streak: { day, count, best, shield }
     // Campus Wars. Never the college email itself: a one-way hash, so one email verifies one account.
     campus: { type: Schema.Types.Mixed, default: null }, // { college, emailHash, graduationYear, verifiedAt }

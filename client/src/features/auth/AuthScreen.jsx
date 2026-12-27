@@ -51,7 +51,7 @@ export default function AuthScreen({ onSignedIn, notice }) {
 
   return (
     <main className="relative min-h-screen overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 50% at 25% 40%, #22d3ee22, transparent 70%), radial-gradient(ellipse 50% 40% at 85% 80%, #f472b61c, transparent 70%)' }} />
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 50% at 25% 40%, #14e0c822, transparent 70%), radial-gradient(ellipse 50% 40% at 85% 80%, #ff6b3d1c, transparent 70%)' }} />
       <div className="relative mx-auto grid min-h-screen max-w-6xl items-center gap-6 px-4 py-6 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:px-8">
         <Hero />
         <div className="mx-auto w-full max-w-sm">
@@ -187,8 +187,8 @@ function Hero() {
       <p className="mt-1 font-display text-lg font-semibold uppercase tracking-widest text-fg/90 sm:text-xl">The tech-quiz battle royale</p>
       <p className="mt-1 text-sm text-muted">Answer fast. Outlast the zone. Level up your skills.</p>
 
-      <div className="clip-corner relative mt-4 h-[230px] overflow-hidden border border-line sm:h-[300px]" style={{ background: 'linear-gradient(180deg, #0b1220 0%, #07090d 100%)' }}>
-        <StageBackdrop hue="#22d3ee" calm={calm} />
+      <div className="clip-corner relative mt-4 h-[230px] overflow-hidden border border-line sm:h-[300px]" style={{ background: 'linear-gradient(180deg, #1a1512 0%, #0a0a0c 100%)' }}>
+        <StageBackdrop hue="#14e0c8" calm={calm} />
         {LINEUP.map((h, i) => {
           const c = characterById(h.id);
           return (

@@ -58,12 +58,12 @@ export default function GameScreen({ title, icon = null, me = null, profile = nu
   );
 }
 
-/** Night-purple room with light from the top right and a gold corner, behind every game page. */
+/** Molten Forge: a charcoal room with ember light from the top right, a teal glow low left and gold slashes, behind every game page. */
 export function GameBackdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(160deg, #1c1030 0%, #0e0819 55%, #090511 100%)' }} />
-      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 70% at 85% 10%, #4c1d9566, transparent 70%), radial-gradient(ellipse 50% 50% at 10% 100%, #be185d22, transparent 70%)' }} />
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(160deg, #1b1512 0%, #0f0e11 55%, #0a0a0c 100%)' }} />
+      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 70% at 85% 10%, #ff5a1f40, transparent 70%), radial-gradient(ellipse 50% 50% at 10% 100%, #14e0c81f, transparent 70%)' }} />
       <div
         className="absolute inset-0 opacity-[0.06]"
         style={{ backgroundImage: 'repeating-linear-gradient(135deg, #fff 0 1px, transparent 1px 22px)' }}
@@ -78,7 +78,7 @@ export function GameBackdrop() {
 function MiniProfile({ me, profile, characterId }) {
   const c = characterById(characterId);
   return (
-    <div className="clip-corner-sm flex min-w-0 items-center gap-2 py-0.5 pl-0.5 pr-3" style={{ background: `linear-gradient(100deg, ${c.secondary}cc, #0b071499 80%)` }}>
+    <div className="clip-corner-sm flex min-w-0 items-center gap-2 py-0.5 pl-0.5 pr-3" style={{ background: `linear-gradient(100deg, ${c.secondary}cc, #0d0d1099 80%)` }}>
       <span className="shrink-0 overflow-hidden border-2" style={{ borderColor: c.primary }}>
         <CharacterAvatar characterId={c.id} size={32} />
       </span>
@@ -140,7 +140,7 @@ export function SegmentTabs({ items, value, onChange, label }) {
             title={it.title}
             onClick={() => onChange(it.id)}
             className="relative px-3 py-1 font-display text-xs font-bold uppercase tracking-widest disabled:opacity-35 lg:px-6 lg:py-1.5 lg:text-base"
-            style={on ? { background: it.hue ?? 'var(--color-accent)', color: '#0b0714' } : { color: it.hue ?? 'var(--color-fg)' }}
+            style={on ? { background: it.hue ?? 'var(--color-accent)', color: '#0d0d10' } : { color: it.hue ?? 'var(--color-fg)' }}
           >
             {it.label}
           </button>

@@ -6,7 +6,7 @@ export default function EventsScreen({ me, profile, characterId, showdown, showd
   return (
     <GameScreen title="Events" icon="⚡" me={me} profile={profile} characterId={characterId} onClose={onClose}>
       <div className="mx-auto grid max-w-4xl gap-3 sm:grid-cols-2 lg:gap-4">
-        <div className="clip-corner border border-accent/50 p-3 lg:p-5" style={{ background: 'linear-gradient(160deg, #4c1d95cc, #160e26 70%)' }}>
+        <div className="clip-corner border border-accent/50 p-3 lg:p-5" style={{ background: 'linear-gradient(160deg, #7c2d12cc, #17171c 70%)' }}>
           <p className="font-display text-xs font-bold uppercase tracking-[0.3em] text-accent">Daily</p>
           {showdown && onJoinShowdown ? (
             <ShowdownCard status={showdown} entry={showdownEntry} profile={profile} onJoin={onJoinShowdown} onLeave={onLeaveShowdown} />
@@ -14,7 +14,7 @@ export default function EventsScreen({ me, profile, characterId, showdown, showd
             <p className="mt-2 text-sm text-muted">No Showdown right now. Check back later.</p>
           )}
         </div>
-        <div className="clip-corner border border-warn/50 p-3 lg:p-5" style={{ background: 'linear-gradient(160deg, #9a3412cc, #160e26 70%)' }}>
+        <div className="clip-corner border border-warn/50 p-3 lg:p-5" style={{ background: 'linear-gradient(160deg, #9a3412cc, #17171c 70%)' }}>
           <p className="font-display text-xs font-bold uppercase tracking-[0.3em] text-warn">Friends Cup</p>
           {cup ? (
             <p className="mt-2 text-sm">

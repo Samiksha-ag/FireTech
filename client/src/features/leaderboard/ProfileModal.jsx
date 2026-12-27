@@ -47,10 +47,10 @@ export default function ProfileModal({ view, me, friends, blocked = [], reported
               <p className="p-8 text-center text-sm text-muted">That player could not be found.</p>
             ) : (
               <div>
-                <div className="relative h-60 overflow-hidden border-b border-line" style={{ background: 'linear-gradient(180deg, #0b1220 0%, #07090d 100%)' }}>
+                <div className="relative h-60 overflow-hidden border-b border-line" style={{ background: 'linear-gradient(180deg, #1a1512 0%, #0a0a0c 100%)' }}>
                   <StageBackdrop hue={c.primary} calm />
                   <div className="absolute bottom-[10%] left-1/2 flex h-[82%] -translate-x-1/2 flex-col items-center justify-end">
-                    <CharacterFigure characterId={p.characterId} level={p.level} className="h-full w-auto" />
+                    <CharacterFigure characterId={p.characterId} level={p.level} outfit={p.outfit} className="h-full w-auto" />
                     <Platform hue={c.primary} calm />
                   </div>
                   <div className="absolute left-3 top-3">

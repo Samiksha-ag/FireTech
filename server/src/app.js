@@ -14,6 +14,7 @@ import { CupService } from './services/cupService.js';
 import { NotesService } from './services/notesService.js';
 import { PlacementService } from './services/placementService.js';
 import { PracticeService } from './services/practiceService.js';
+import { WardrobeService } from './services/wardrobeService.js';
 import { LeaderboardService } from './services/leaderboardService.js';
 import { MemoryFriendRepo, MemoryReportRepo, MemoryDailyStatsRepo, MemoryCommunityRepo } from './repos/memory.js';
 import { SiteStats, STATS_FLUSH_MS } from './services/siteStats.js';
@@ -136,6 +137,7 @@ export function createApp({
     cheatFlags: cheatFlagRepo,
   });
   const parties = new PartyService({ out, clock, profiles, friends, matches: service, log });
+  const wardrobe = new WardrobeService({ profiles, out, parties, log });
   const cups = new CupService({ out, clock, profiles, friends, matches: service, questionBank, log });
   const notes = new NotesService({ persistence, questionBank, out, clock, profiles });
   const placement = new PlacementService({ questionBank, profiles, matches: service, out, clock, rng, inCup: (uid) => cups.inCup(uid), inPractice: (uid) => practice.inPractice(uid), log });
@@ -183,7 +185,7 @@ export function createApp({
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock, chat });
   const blocks = new BlockService({ profiles, friends, parties, out });
   const isSuspended = (uid) => profiles.isSuspended(uid, clock.now());
-  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, chat, boards, reports, blocks, isSuspended, presence, out, clock, log });
+  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, chat, wardrobe, boards, reports, blocks, isSuspended, presence, out, clock, log });
 
   /**
    * Applies moderator actions written by scripts/moderate.js to players online

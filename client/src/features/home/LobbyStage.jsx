@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { characterById } from '@firetech/shared/constants';
+import { characterById, legendCount } from '@firetech/shared/constants';
 import CharacterFigure from '../../components/CharacterFigure.jsx';
 import TurntableFigure from '../../components/TurntableFigure.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
@@ -50,7 +50,7 @@ export default function LobbyStage({ slots, searching = false, onInvite = null, 
     <section
       aria-label="Lobby"
       className={`clip-corner relative h-[340px] overflow-hidden border border-line sm:h-[440px] lg:h-[clamp(440px,calc(100vh-250px),660px)] ${className}`}
-      style={{ background: `radial-gradient(ellipse 70% 60% at 50% 62%, ${hue}38, transparent 70%), linear-gradient(180deg, #0b1220 0%, #07090d 100%)` }}
+      style={{ background: `radial-gradient(ellipse 70% 60% at 50% 62%, ${hue}38, transparent 70%), linear-gradient(180deg, #1a1512 0%, #0a0a0c 100%)` }}
     >
       <StageBackdrop hue={hue} calm={calm} />
 
@@ -122,27 +122,43 @@ const TOWERS = Array.from({ length: 34 }, (_, i) => {
   return { x: i * 48 + Math.abs(r(3)) * 14 - 20, w, h, lit: Math.abs(r(4)) };
 });
 
-// City lights in the game's colours: gold, pink, cyan and violet windows.
-const WINDOW_HUES = ['#ffc01e', '#f472b6', '#22d3ee', '#a78bfa'];
-const DUSK = '#c084fc'; // the floor and the light beams
+// Molten Forge: windows glow like embers and gold, with a few teal screens.
+const WINDOW_HUES = ['#ffb400', '#ff5a1f', '#14e0c8', '#ffd27a'];
+const FORGE = '#ff7a1a'; // the floor grid and the light beams
+// Glowing cracks in the stage floor, like cooling lava.
+const CRACKS = 'M0 40 L120 52 L180 34 L300 60 L420 44 M1600 46 L1460 58 L1390 38 L1260 64 L1150 48 M520 110 L640 96 L700 122 M900 118 L1000 98 L1120 120 M200 150 L360 170 M1240 160 L1420 146';
 
-/** The full-screen lobby's world: a purple dusk over a server city, a ring in your colour behind you, and the stage floor. */
+/** The full-screen lobby's world: a forge city at night under an ember sky, molten cracks in the floor, a ring in your colour behind you. */
 export function LobbyScenery({ hue, calm }) {
   return (
     <div
       aria-hidden
       className="pointer-events-none absolute inset-0 overflow-hidden"
       style={{
-        background: `radial-gradient(ellipse 55% 50% at 50% 58%, ${hue}2e, transparent 70%), radial-gradient(ellipse 90% 26% at 50% 60%, #ff6a3d40, transparent 70%), linear-gradient(180deg, #0e0620 0%, #24103f 34%, #4a1a5c 54%, #1a0b2c 66%, #0b0714 100%)`,
+        background: `radial-gradient(ellipse 55% 50% at 50% 58%, ${hue}2e, transparent 70%), radial-gradient(ellipse 95% 28% at 50% 61%, #ff5a1f55, transparent 70%), linear-gradient(180deg, #08080b 0%, #121014 30%, #2a140a 53%, #3a1a08 60%, #120d0b 68%, #0a0a0c 100%)`,
       }}
     >
-      {/* a big low moon */}
-      <div className="absolute left-[72%] top-[10%] size-[14vh] rounded-full" style={{ background: 'radial-gradient(circle at 35% 35%, #ffe7b3, #f9a8d4 60%, #f472b600 72%)', boxShadow: '0 0 80px #f472b666' }} />
+      {/* an ember sun sinking behind the city */}
+      <div className="absolute left-[70%] top-[24%] size-[22vh] rounded-full" style={{ background: 'radial-gradient(circle at 50% 50%, #ffe2a3 0%, #ffb400 35%, #ff5a1f 62%, #ff5a1f00 72%)', boxShadow: '0 0 120px #ff5a1f88' }} />
+      {/* teal hologram screens floating over the city */}
+      {[[14, 22, 7], [86, 30, 5], [31, 14, 4]].map(([x, y, w]) => (
+        <motion.div
+          key={x}
+          className="absolute border border-[#14e0c8aa]"
+          style={{ left: `${x}%`, top: `${y}%`, width: `${w}vw`, height: `${w * 0.55}vw`, background: 'linear-gradient(180deg, #14e0c826, #14e0c808)', boxShadow: '0 0 24px #14e0c844' }}
+          animate={calm ? undefined : { opacity: [0.55, 0.9, 0.55] }}
+          transition={{ repeat: Infinity, duration: 3 + x / 30, ease: 'easeInOut' }}
+        >
+          <div className="mx-[12%] mt-[14%] h-px bg-[#14e0c8]" />
+          <div className="mx-[12%] mt-[10%] h-px w-1/2 bg-[#14e0c8aa]" />
+          <div className="mx-[12%] mt-[10%] h-px w-1/3 bg-[#ffb400aa]" />
+        </motion.div>
+      ))}
       <svg className="absolute inset-x-0 bottom-[38%] h-[48%] w-full" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice">
         <defs>
           <linearGradient id="lobby-tower" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#2b1a4a" />
-            <stop offset="1" stopColor="#120a22" />
+            <stop offset="0" stopColor="#24201f" />
+            <stop offset="1" stopColor="#0e0c0d" />
           </linearGradient>
         </defs>
         {TOWERS.map((t, i) => {
@@ -157,7 +173,11 @@ export function LobbyScenery({ hue, calm }) {
             </g>
           );
         })}
-        <rect x="0" y="296" width="1600" height="4" fill="#f472b6" opacity="0.45" />
+        <rect x="0" y="295" width="1600" height="5" fill="#ff5a1f" opacity="0.6" />
+      </svg>
+      {/* lava cracks across the floor */}
+      <svg className="absolute inset-x-0 bottom-0 h-[38%] w-full" viewBox="0 0 1600 200" preserveAspectRatio="none">
+        <motion.path d={CRACKS} fill="none" stroke="#ff7a1a" strokeWidth="2.5" strokeLinecap="round" style={{ filter: 'drop-shadow(0 0 6px #ff5a1f)' }} animate={calm ? undefined : { opacity: [0.35, 0.8, 0.35] }} transition={{ repeat: Infinity, duration: 2.8, ease: 'easeInOut' }} />
       </svg>
       {/* the ring behind your character */}
       <motion.div
@@ -166,10 +186,10 @@ export function LobbyScenery({ hue, calm }) {
         animate={calm ? undefined : { rotate: 360 }}
         transition={{ repeat: Infinity, duration: 40, ease: 'linear' }}
       >
-        <div className="absolute inset-[6%]" style={{ borderRadius: '50%', border: '1px dashed #ffc01e55' }} />
+        <div className="absolute inset-[6%]" style={{ borderRadius: '50%', border: '1px dashed #ffb40055' }} />
       </motion.div>
-      <StageBackdrop hue={DUSK} calm={calm} />
-      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 85% 80% at 50% 50%, transparent 55%, #05020bcc 100%)' }} />
+      <StageBackdrop hue={FORGE} calm={calm} />
+      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 85% 80% at 50% 50%, transparent 55%, #050506d9 100%)' }} />
     </div>
   );
 }
@@ -214,7 +234,7 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, vo
             exit={{ opacity: 0, y: -12, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 260, damping: 20 }}
           >
-            <TurntableFigure characterId={c.id} level={slot.level} className="h-full" />
+            <TurntableFigure characterId={c.id} level={slot.level} outfit={slot.outfit} className="h-full" />
           </motion.div>
         </AnimatePresence>
         <Platform hue={c.primary} pulse={searching} calm={calm} />
@@ -223,6 +243,7 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, vo
           <div className="clip-corner-sm flex items-center gap-1.5 border bg-ink/80 px-2 py-0.5 backdrop-blur" style={{ borderColor: `${c.primary}99` }}>
             {rating != null && <RankBadge rating={rating} size={18} />}
             {slot.leader && <LeaderFlag />}
+            {legendCount(slot.outfit) > 0 && <ProChip />}
             <span className="font-display text-sm font-bold uppercase tracking-wide">{slot.username}</span>
             <span className="font-mono text-[10px]" style={{ color: c.primary }}>
               LV {slot.level}
@@ -241,6 +262,7 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, vo
       <div className="mb-1 whitespace-nowrap text-center leading-tight">
         <div className={`flex items-center justify-center gap-1 font-display font-bold uppercase tracking-wide ${slot.self ? 'text-sm sm:text-base' : 'text-[11px] sm:text-xs'}`}>
           {slot.leader && <LeaderFlag />}
+          {legendCount(slot.outfit) > 0 && <ProChip />}
           {slot.username}
           {!slot.self && <MicBadge state={voice?.micOf(slot.uid) ?? null} />}
         </div>
@@ -259,7 +281,7 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, vo
           exit={{ opacity: 0, y: -12, scale: 0.96 }}
           transition={{ type: 'spring', stiffness: 260, damping: 20 }}
         >
-          <CharacterFigure characterId={c.id} level={slot.level} className="h-full w-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.6)]" />
+          <CharacterFigure characterId={c.id} level={slot.level} outfit={slot.outfit} className="h-full w-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.6)]" />
         </motion.div>
       </AnimatePresence>
       <Platform hue={c.primary} pulse={searching} calm={calm} />
@@ -336,13 +358,22 @@ function TeammateMenu({ slot, seatActions, onOpen }) {
   );
 }
 
+/** Wears a Legend piece: only players with a high level and hundreds of matches can. */
+function ProChip() {
+  return (
+    <span className="shrink-0 px-1 font-display text-[9px] font-black uppercase leading-4 tracking-wider text-ink" style={{ background: 'linear-gradient(100deg, #ff5a1f, #ffb400)' }} title="Pro: wears Legend gear">
+      🔥 Pro
+    </span>
+  );
+}
+
 /** The party leader's gold flag. */
 function LeaderFlag() {
   return (
     <svg viewBox="0 0 14 16" className="h-3.5 w-auto shrink-0" role="img" aria-label="Party leader">
       <title>Party leader</title>
-      <path d="M2 1v14" stroke="#ffc01e" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M3 2h9l-2.5 3L12 8H3z" fill="#ffc01e" />
+      <path d="M2 1v14" stroke="#ffb400" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M3 2h9l-2.5 3L12 8H3z" fill="#ffb400" />
     </svg>
   );
 }

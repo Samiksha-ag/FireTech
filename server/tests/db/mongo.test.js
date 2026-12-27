@@ -259,6 +259,24 @@ describe('match persistence', () => {
     assert.deepEqual((await db.users.findProfile(u.uid)).loadout, ['shield', 'scan']);
   });
 
+  test('Wardrobe: a purchase spends coins and adds the item in one update, never twice or on credit', async () => {
+    const u = user(91);
+    await db.users.create(u);
+    const fresh = await db.users.findProfile(u.uid);
+    assert.deepEqual([fresh.owned, fresh.outfit], [[], {}], 'an old account owns nothing');
+    await db.models.User.updateOne({ uid: u.uid }, { $set: { coins: 300 } });
+    assert.equal(await db.users.buyItem(u.uid, 'tee-ember', 150), true);
+    assert.equal(await db.users.buyItem(u.uid, 'tee-ember', 150), false, 'already owned');
+    assert.equal(await db.users.buyItem(u.uid, 'hoodie-night', 550), false, 'not enough coins');
+    const [first, second] = await Promise.all([db.users.buyItem(u.uid, 'cap-shipit', 150), db.users.buyItem(u.uid, 'bat-bug', 150)]);
+    assert.deepEqual([first, second].sort(), [false, true], 'two buys at once cannot both spend the last 150');
+    await db.users.setOutfit(u.uid, { top: 'tee-ember' });
+    const after = await db.users.findProfile(u.uid);
+    assert.equal(after.coins, 0);
+    assert.equal(after.owned.length, 2);
+    assert.deepEqual(after.outfit, { top: 'tee-ember' });
+  });
+
   test('Proof-of-Skill: rated history with only the answer fields, and a card id that belongs to one player', async () => {
     const [a, b] = [user(55), user(56)];
     await db.users.create(a);
@@ -380,7 +398,7 @@ describe('friends', () => {
     await db.users.create(user(42));
     const cards = await new ProfileStore({ repo: db.users }).cards(['100000041', '100000042', '999999990']);
     assert.deepEqual([...cards.keys()].sort(), ['100000041', '100000042']);
-    assert.deepEqual(cards.get('100000041'), { uid: '100000041', username: 'player_41', characterId: 'kernel', level: 0, rating: 1200 });
+    assert.deepEqual(cards.get('100000041'), { uid: '100000041', username: 'player_41', characterId: 'kernel', level: 0, rating: 1200, outfit: {} });
   });
 });
 

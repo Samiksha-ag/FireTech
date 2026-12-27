@@ -55,7 +55,7 @@ export default function ModesScreen({ me, profile, arenas, party, setup, onSetup
         type="button"
         onClick={onClose}
         className="clip-corner ml-auto shrink-0 px-5 py-2 font-display text-sm font-bold uppercase tracking-[0.2em] text-ink shadow-[0_0_20px_-6px] shadow-accent lg:px-10 lg:py-3 lg:text-lg"
-        style={{ background: 'linear-gradient(100deg, #ffc01e, #ffdf6b)' }}
+        style={{ background: 'linear-gradient(100deg, #ffb400, #ffdf6b)' }}
       >
         ✓ Confirm
       </button>
@@ -142,9 +142,9 @@ function ArenaCard({ id, name, tierName, open, active, index, onPick }) {
       transition={{ delay: index * 0.04 }}
       className="clip-corner group relative aspect-[5/7] h-full shrink-0 snap-start overflow-hidden border-2 text-left disabled:cursor-not-allowed"
       style={{
-        borderColor: active ? '#ffc01e' : `${look.hue}55`,
+        borderColor: active ? '#ffb400' : `${look.hue}55`,
         background: `linear-gradient(165deg, ${look.from} 0%, ${look.to} 85%)`,
-        boxShadow: active ? '0 0 28px -4px #ffc01e' : 'none',
+        boxShadow: active ? '0 0 28px -4px #ffb400' : 'none',
       }}
     >
       {/* light rays and a pattern in the arena's colour */}

@@ -35,7 +35,7 @@ export default function LearnScreen({ me, profile, arenas, party, setup, onSetup
                   aria-checked={on}
                   onClick={() => onSetup({ arena: a.id })}
                   className="clip-corner-sm shrink-0 border px-2.5 py-1 font-display text-xs font-bold uppercase tracking-wider lg:text-sm"
-                  style={on ? { background: look.hue, borderColor: look.hue, color: '#0b0714' } : { borderColor: `${look.hue}66`, color: look.hue, background: '#0b0714aa' }}
+                  style={on ? { background: look.hue, borderColor: look.hue, color: '#0d0d10' } : { borderColor: `${look.hue}66`, color: look.hue, background: '#0d0d10aa' }}
                 >
                   {look.icon} {a.name.replace(' Arena', '')}
                 </button>

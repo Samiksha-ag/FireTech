@@ -92,7 +92,7 @@ export default function ArenaScreen({ state, actions }) {
       {/* Phones and tablets: the players in a row above the question (sideways phones: question left, answers right). Laptops: a side column with your fighter on top. */}
       <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-x-6">
       {inRounds && <section aria-label="Players" className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 lg:sticky lg:top-3 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-3 lg:grid-cols-1 lg:gap-1.5">
-        {mine && <MyFighter player={mine} level={state.profile?.level.level ?? 0} />}
+        {mine && <MyFighter player={mine} level={state.profile?.level.level ?? 0} outfit={state.profile?.outfit ?? null} />}
         {ordered.map((p) => (
           <div key={p.uid} className="w-36 shrink-0 sm:w-auto">
             <PlayerTile player={p} isMe={p.uid === me.uid} ally={Boolean(team) && p.team === team && p.uid !== me.uid} revealDelay={resolving ? STAGE.hp : 0} />
@@ -172,14 +172,14 @@ export default function ArenaScreen({ state, actions }) {
 
 /** The lineup: every fighter's card drops in, one after another. */
 /** Laptops only: your character, in the look your level has earned, above the player list. */
-function MyFighter({ player, level }) {
+function MyFighter({ player, level, outfit }) {
   const c = characterById(player.characterId);
   return (
     <div
       className="clip-corner relative hidden h-56 items-end justify-center overflow-hidden border border-line lg:flex short:hidden"
-      style={{ background: `radial-gradient(ellipse 60% 55% at 50% 70%, ${c.primary}40, transparent 70%), linear-gradient(180deg, #0b1220, #07090d)` }}
+      style={{ background: `radial-gradient(ellipse 60% 55% at 50% 70%, ${c.primary}40, transparent 70%), linear-gradient(180deg, #1a1512, #0a0a0c)` }}
     >
-      <CharacterFigure characterId={c.id} level={level} height={200} locked={!player.alive} className="mb-1" />
+      <CharacterFigure characterId={c.id} level={level} outfit={outfit} height={200} locked={!player.alive} className="mb-1" />
       <div className="absolute left-2 top-2 font-display text-xs font-bold uppercase tracking-wider" style={{ color: c.primary }}>
         {c.name}
       </div>

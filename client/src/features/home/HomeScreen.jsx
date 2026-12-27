@@ -45,7 +45,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
   const arenaName = ARENAS.find((a) => a.id === arena)?.name.replace(' Arena', '') ?? arena;
   // The mode sets the room: Solo is just you, Duo has one seat to invite into, Squad three.
   const capacity = partyCapacity(mode);
-  const slots = stageSlots({ me, party, characterId, level, capacity });
+  const slots = stageSlots({ me, party, characterId, level, capacity, outfit: profile?.outfit ?? null });
   const full = follower || seatsLeft(party, capacity) === 0;
   const go = (page) => () => onOpen(page);
 
@@ -97,13 +97,13 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
   }, [chatOpen]);
 
   const rail = [
-    { label: 'Ranks', icon: '🏆', page: 'leaderboard', hue: '#ffc01e' },
-    { label: 'Learn', icon: '📚', page: 'learn', hue: '#22d3ee' },
+    { label: 'Ranks', icon: '🏆', page: 'leaderboard', hue: '#ffb400' },
+    { label: 'Learn', icon: '📚', page: 'learn', hue: '#14e0c8' },
     { label: 'Notes', icon: '📘', page: 'notes', hue: '#60a5fa' },
     { label: 'Campus', icon: '🎓', page: 'campus', hue: '#4ade80', badge: warOpen ? 'War' : null },
     { label: 'Cup', icon: '⚔', page: 'cup', hue: '#fb923c', badge: cup && cup.status !== 'complete' ? '•' : null },
-    { label: 'Card', icon: '🪪', page: 'skillcard', hue: '#f472b6' },
-    { label: 'Write', icon: '✍', page: 'community', hue: '#a78bfa' },
+    { label: 'Card', icon: '🪪', page: 'skillcard', hue: '#ff6b3d' },
+    { label: 'Write', icon: '✍', page: 'community', hue: '#b06cff' },
   ];
 
   return (
@@ -118,9 +118,9 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
       {/* top right: coins, players online, find, friends, sound, settings */}
       <div className="absolute right-2 top-2 z-20 flex items-center gap-1.5 lg:right-4 lg:top-4 lg:gap-2">
         {profile && (
-          <span className="clip-corner-sm hidden items-center gap-1.5 border border-accent/50 bg-ink/70 px-2.5 py-1 font-mono text-sm font-bold backdrop-blur sm:flex" title="Coins">
+          <button type="button" onClick={go('store')} className="clip-corner-sm hidden items-center gap-1.5 border border-accent/50 bg-ink/70 px-2.5 py-1 font-mono text-sm font-bold backdrop-blur hover:border-accent sm:flex" title="Coins: spend them in the Store">
             <span className="text-accent">◆</span> {profile.coins}
-          </span>
+          </button>
         )}
         {online && (
           <span className="clip-corner-sm hidden items-center gap-1.5 border border-success/40 bg-ink/70 px-2.5 py-1 text-xs backdrop-blur md:flex" aria-live="polite" title={onlineText(online)}>
@@ -172,18 +172,32 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
           </div>
         )}
         {!searching && (
-          <button
-            type="button"
-            onClick={go('character')}
-            className="clip-corner-sm flex items-center gap-2 border-2 px-3 py-1.5 backdrop-blur hover:brightness-125"
-            style={{ borderColor: character.primary, background: `linear-gradient(100deg, ${character.secondary}cc, #0b0714cc)` }}
-          >
-            <span aria-hidden className="text-lg">🎭</span>
-            <span className="text-left leading-tight">
-              <span className="block font-display text-sm font-bold uppercase tracking-wider">{character.name}</span>
-              <span className="block text-[10px] text-fg/70">Characters ▸</span>
-            </span>
-          </button>
+          <div className="flex items-stretch gap-1.5">
+            <button
+              type="button"
+              onClick={go('character')}
+              className="clip-corner-sm flex items-center gap-2 border-2 px-3 py-1.5 backdrop-blur hover:brightness-125"
+              style={{ borderColor: character.primary, background: `linear-gradient(100deg, ${character.secondary}cc, #0d0d10cc)` }}
+            >
+              <span aria-hidden className="text-lg">🎭</span>
+              <span className="text-left leading-tight">
+                <span className="block font-display text-sm font-bold uppercase tracking-wider">{character.name}</span>
+                <span className="block text-[10px] text-fg/70">Characters ▸</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={go('store')}
+              className="clip-corner-sm relative flex items-center gap-2 border-2 border-accent px-3 py-1.5 text-ink shadow-[0_0_18px_-6px] shadow-orange-500 hover:brightness-110"
+              style={{ background: 'linear-gradient(100deg, #ff5a1f, #ffb400)' }}
+            >
+              <span aria-hidden className="text-lg">🛒</span>
+              <span className="text-left leading-tight">
+                <span className="block font-display text-sm font-bold uppercase tracking-wider">Store</span>
+                <span className="block text-[10px] font-semibold">Outfits · Weapons</span>
+              </span>
+            </button>
+          </div>
         )}
         {!party && capacity === 1 && !searching && (
           <button type="button" onClick={go('modes')} className="text-[10px] text-fg/70 underline decoration-dotted hover:text-accent">
@@ -199,14 +213,14 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
           <button
             type="button"
             onClick={go('events')}
-            className="clip-corner-sm flex items-center justify-between gap-2 border border-pink/60 px-3 py-1.5 text-left text-xs backdrop-blur hover:brightness-125"
-            style={{ background: 'linear-gradient(100deg, #9d174dcc, #160e26cc)' }}
+            className="clip-corner-sm flex items-center justify-between gap-2 border border-cyan/60 px-3 py-1.5 text-left text-xs backdrop-blur hover:brightness-125"
+            style={{ background: 'linear-gradient(100deg, #0f766ecc, #17171ccc)' }}
           >
             <span className="truncate">
               ⚡ <b className="font-display uppercase tracking-wider">{showdown ? 'Daily Showdown' : 'Friends Cup'}</b>
               {showdownEntry ? <span className="text-success"> · You're in</span> : null}
             </span>
-            <span className="shrink-0 font-display font-bold uppercase text-pink">Events ▸</span>
+            <span className="shrink-0 font-display font-bold uppercase text-cyan">Events ▸</span>
           </button>
         )}
 

@@ -42,7 +42,7 @@ describe('friends', () => {
     a.socket.emit(C.FRIEND_SEARCH, { uid: '100000303' });
     const found = await a.inbox.waitFor(S.FRIEND_SEARCH_RESULT);
     assert.equal(found.uid, '100000303');
-    assert.deepEqual(Object.keys(found.player).sort(), ['characterId', 'level', 'rating', 'relation', 'uid', 'username']);
+    assert.deepEqual(Object.keys(found.player).sort(), ['characterId', 'level', 'outfit', 'rating', 'relation', 'uid', 'username']);
     assert.equal(found.player.username, 'bela');
     assert.equal(found.player.relation, 'none');
 

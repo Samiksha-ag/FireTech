@@ -31,6 +31,7 @@ import { matchChoice } from '../features/home/matchChoice.js';
 import { partyCapacity } from '../features/home/lobbyText.js';
 import ModesScreen from '../features/modes/ModesScreen.jsx';
 import CharacterScreen from '../features/home/CharacterScreen.jsx';
+import StoreScreen from '../features/store/StoreScreen.jsx';
 import LearnScreen from '../features/home/LearnScreen.jsx';
 import EventsScreen from '../features/showdown/EventsScreen.jsx';
 
@@ -206,6 +207,16 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           profile={state.profile}
           selected={setup.characterId ?? state.profile?.characterId ?? DEFAULT_CHARACTER_ID}
           onSelect={(characterId) => changeSetup({ characterId })}
+          onClose={back}
+        />
+      )}
+      {onPage && page === 'store' && (
+        <StoreScreen
+          me={state.me}
+          profile={state.profile}
+          characterId={setup.characterId ?? state.profile?.characterId ?? DEFAULT_CHARACTER_ID}
+          onBuy={actions.buyItem}
+          onWear={actions.setOutfit}
           onClose={back}
         />
       )}

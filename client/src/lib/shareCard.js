@@ -27,17 +27,17 @@ export function shareText(facts, url) {
 }
 
 /** Draws the card. Plain canvas, so no library and nothing fetched. */
-export function drawCard(canvas, facts, { accent = '#22d3ee', url = '' } = {}) {
+export function drawCard(canvas, facts, { accent = '#14e0c8', url = '' } = {}) {
   canvas.width = CARD_W;
   canvas.height = CARD_H;
   const g = canvas.getContext('2d');
   const font = (weight, size, family = 'Rajdhani, "Inter Variable", system-ui, sans-serif') => `${weight} ${size}px ${family}`;
 
-  g.fillStyle = '#07090d';
+  g.fillStyle = '#0a0a0c';
   g.fillRect(0, 0, CARD_W, CARD_H);
   const glow = g.createRadialGradient(CARD_W * 0.72, CARD_H * 0.45, 20, CARD_W * 0.72, CARD_H * 0.45, 520);
   glow.addColorStop(0, `${accent}55`);
-  glow.addColorStop(1, '#07090d00');
+  glow.addColorStop(1, '#0a0a0c00');
   g.fillStyle = glow;
   g.fillRect(0, 0, CARD_W, CARD_H);
   // A cut-corner frame, the same shape as the cards in the app.

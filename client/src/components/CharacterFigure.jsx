@@ -1,8 +1,9 @@
 import { useId } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { characterById } from '@firetech/shared/constants';
+import { characterById, itemById, legendCount } from '@firetech/shared/constants';
 import CharacterHead from './CharacterHead.jsx';
 import { lookFor, lookTier } from './characterLook.js';
+import { TopBody, Sleeve, Pants, Shoes, Hat, Glasses, Weapon, ProEmbers } from './outfit/OutfitParts.jsx';
 
 const BODY = '#0a0e14';
 const SHELL = '#121b28';
@@ -19,9 +20,10 @@ const COAT = 'M39 92 L27 182 L46 176 L60 182 L74 176 L93 182 L81 92 Z';
  * (see LOOK_TIERS): neon stripes, an aura, energy wings, an orbit ring, then a
  * fire aura. Pure SVG, 120 × 220. `facing="back"` draws it from behind, for
  * the lobby turntable. `idle` makes it breathe; it stays still for players who
- * ask for less motion.
+ * ask for less motion. `outfit` (slot → Wardrobe item id) dresses it: clothes,
+ * a hat, glasses and a weapon in hand.
  */
-export default function CharacterFigure({ characterId, level = 0, facing = 'front', height = 240, idle = true, locked = false, className = '', title }) {
+export default function CharacterFigure({ characterId, level = 0, facing = 'front', height = 240, idle = true, locked = false, className = '', title, outfit = null }) {
   const c = characterById(characterId);
   const look = lookFor(c.id);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -36,6 +38,10 @@ export default function CharacterFigure({ characterId, level = 0, facing = 'fron
   const loop = (duration, delay = 0) => ({ repeat: Infinity, duration, delay, ease: 'easeInOut' });
   const coat = COATS.has(c.gear);
   const back = facing === 'back';
+  const wear = {};
+  if (!locked) for (const [slot, id] of Object.entries(outfit ?? {})) if (itemById(id)) wear[slot] = itemById(id);
+  const pro = !locked && legendCount(outfit) >= 2;
+  const part = { neon, still, uid };
 
   // Long hair and hoods: behind the body from the front, drawn with the head from behind.
   const hangingHair = (
@@ -134,9 +140,12 @@ export default function CharacterFigure({ characterId, level = 0, facing = 'fron
       {/* LV 80+: flames rising around the legs */}
       {tier >= 5 && <Flames fill={`url(#${ids.fire})`} soft={`url(#${ids.soft})`} p={p} still={still} />}
 
+      {pro && <ProEmbers still={still} />}
       {!back && hangingHair}
       {!back && coatEl}
       {legs}
+      {wear.legs && <Pants item={wear.legs} back={back} {...part} />}
+      {wear.feet && <Shoes item={wear.feet} {...part} />}
       {back && coatEl}
 
       <motion.g animate={breathe} transition={loop(3.2)}>
@@ -169,29 +178,41 @@ export default function CharacterFigure({ characterId, level = 0, facing = 'fron
             <rect x="56.5" y="125.5" width="7" height="5" fill={p} filter={neon} />
           </>
         )}
+        {wear.top && <TopBody item={wear.top} back={back} glyph={c.glyph} {...part} />}
 
         {/* arms swing a little, each from its shoulder */}
         <motion.g style={{ originX: '33px', originY: '82px' }} animate={sway(1)} transition={loop(3.2)}>
           <Limb d="M33 84 L28.5 110 L27 131" width={12.5} p={p} s={s} />
           <path d="M25 106 L33 109" stroke={p} strokeWidth="2" filter={neon} />
           {tier >= 1 && <path d="M31.5 88 L28.5 104" stroke={p} strokeWidth="2.4" filter={neon} />}
+          {wear.top && <Sleeve item={wear.top} side="left" neon={neon} />}
+          {back && wear.hand && <Weapon item={wear.hand} x={27} y={135} lean={-16} {...part} />}
           <circle cx="27" cy="135" r="6.5" fill={`url(#${ids.plate})`} stroke={p} strokeWidth="1.3" />
         </motion.g>
         <motion.g style={{ originX: '87px', originY: '82px' }} animate={sway(-1)} transition={loop(3.2)}>
           <Limb d="M87 84 L91.5 110 L93 131" width={12.5} p={p} s={s} />
           <path d="M95 106 L87 109" stroke={p} strokeWidth="2" filter={neon} />
           {tier >= 1 && <path d="M88.5 88 L91.5 104" stroke={p} strokeWidth="2.4" filter={neon} />}
+          {wear.top && <Sleeve item={wear.top} side="right" neon={neon} />}
+          {!back && wear.hand && <Weapon item={wear.hand} x={93} y={135} lean={16} {...part} />}
           <circle cx="93" cy="135" r="6.5" fill={`url(#${ids.plate})`} stroke={p} strokeWidth="1.3" />
         </motion.g>
-        <path d="M24 84 C24 74 32 71 40 72 L45 78 C44 84 38 88 30 88 Z" fill={`url(#${ids.plate})`} stroke={p} strokeWidth="1.4" />
-        <path d="M96 84 C96 74 88 71 80 72 L75 78 C76 84 82 88 90 88 Z" fill={`url(#${ids.plate})`} stroke={p} strokeWidth="1.4" />
-        <path d="M27 80 L40 76 M93 80 L80 76" stroke={p} strokeWidth="1.2" opacity="0.8" filter={neon} />
+        {/* shoulder plates: the suit's, hidden under a worn top */}
+        {!wear.top && (
+          <>
+            <path d="M24 84 C24 74 32 71 40 72 L45 78 C44 84 38 88 30 88 Z" fill={`url(#${ids.plate})`} stroke={p} strokeWidth="1.4" />
+            <path d="M96 84 C96 74 88 71 80 72 L75 78 C76 84 82 88 90 88 Z" fill={`url(#${ids.plate})`} stroke={p} strokeWidth="1.4" />
+            <path d="M27 80 L40 76 M93 80 L80 76" stroke={p} strokeWidth="1.2" opacity="0.8" filter={neon} />
+          </>
+        )}
 
         {/* head, a little bigger than the portrait's, on the figure's centre line */}
         <g transform={HEAD_AT}>
           <motion.g animate={breathe} transition={loop(3.2, 0.15)}>
             {back && <CharacterHead c={c} part="back" />}
             <CharacterHead c={c} neon={neon} part={back ? 'rear' : 'front'} />
+            {!back && wear.eyes && <Glasses item={wear.eyes} {...part} />}
+            {wear.head && <Hat item={wear.head} back={back} {...part} />}
           </motion.g>
         </g>
       </motion.g>

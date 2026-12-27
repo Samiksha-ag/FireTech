@@ -32,7 +32,7 @@ describe('leaderboards', () => {
     assert.deepEqual(lb.entries.map((e) => e.username), ['top_xp', 'mid_xp', 'low_xp']);
     assert.deepEqual(lb.entries.map((e) => e.level), [6, 3, 0]);
     assert.equal(lb.you.position, 3);
-    assert.deepEqual(Object.keys(lb.entries[0]).sort(), ['characterId', 'level', 'position', 'rating', 'uid', 'username', 'xp']);
+    assert.deepEqual(Object.keys(lb.entries[0]).sort(), ['characterId', 'level', 'outfit', 'position', 'rating', 'uid', 'username', 'xp']);
   });
 
   test('rank board lists only players with a ranked match; others get no position', async () => {
@@ -68,7 +68,7 @@ describe('leaderboards', () => {
     const view = await a.inbox.waitFor(S.PROFILE_VIEW);
     assert.equal(view.player.username, 'viewed');
     assert.equal(view.player.matchesPlayed, 1);
-    assert.deepEqual(Object.keys(view.player).sort(), ['authored', 'characterId', 'college', 'level', 'matchesPlayed', 'rankedMatches', 'rating', 'uid', 'username', 'wins', 'xp']);
+    assert.deepEqual(Object.keys(view.player).sort(), ['authored', 'characterId', 'college', 'level', 'matchesPlayed', 'outfit', 'rankedMatches', 'rating', 'uid', 'username', 'wins', 'xp']);
     assert.equal(view.player.college, null, 'only a verified college is shown');
     a.socket.emit(C.PROFILE_GET, { uid: '999999999' });
     assert.equal((await a.inbox.waitFor(S.PROFILE_VIEW)).player, null);

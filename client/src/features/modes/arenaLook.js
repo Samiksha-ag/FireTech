@@ -13,14 +13,14 @@ export const ARENA_LOOK = Object.freeze({
   'mixed-tech': { icon: '✱', skills: 'A bit of every arena', from: '#a16207', to: '#241605', hue: '#facc15', mascot: 'nibble', fresh: true },
 });
 
-const FALLBACK = { icon: '•', skills: '', from: '#3b2d5a', to: '#160e26', hue: '#a99ec7', mascot: 'kernel' };
+const FALLBACK = { icon: '•', skills: '', from: '#34302c', to: '#17171c', hue: '#a8a29a', mascot: 'kernel' };
 
 export const arenaLook = (id) => ARENA_LOOK[id] ?? FALLBACK;
 
 export const MODE_LOOK = Object.freeze([
-  { id: MODES.SOLO, name: 'Solo', blurb: 'Every player for themselves', hue: '#ffc01e', icon: '👤' },
-  { id: MODES.DUO, name: 'Duo', blurb: '4 teams of 2', hue: '#f472b6', icon: '👥' },
-  { id: MODES.SQUAD, name: 'Squad', blurb: '2 teams of 4', hue: '#a78bfa', icon: '🛡' },
+  { id: MODES.SOLO, name: 'Solo', blurb: 'Every player for themselves', hue: '#ffb400', icon: '👤' },
+  { id: MODES.DUO, name: 'Duo', blurb: '4 teams of 2', hue: '#14e0c8', icon: '👥' },
+  { id: MODES.SQUAD, name: 'Squad', blurb: '2 teams of 4', hue: '#b06cff', icon: '🛡' },
 ]);
 
 export const modeLook = (id) => MODE_LOOK.find((m) => m.id === id) ?? MODE_LOOK[0];

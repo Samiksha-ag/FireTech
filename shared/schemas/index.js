@@ -2,7 +2,9 @@
 // Strict objects: unknown keys are rejected, never silently passed through.
 import { z } from 'zod';
 import { CLIENT_EVENTS as C } from '../events.js';
-import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, REPORT_REASONS, TRACK_IDS, ABILITY_IDS, LOADOUT_SIZE, COMMUNITY, DIFFICULTIES, REJECT_REASON_IDS, CHAT, QUICK_CHAT_IDS, VOICE } from '../constants/index.js';
+import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, REPORT_REASONS, TRACK_IDS, ABILITY_IDS, LOADOUT_SIZE, COMMUNITY, DIFFICULTIES, REJECT_REASON_IDS, CHAT, QUICK_CHAT_IDS, VOICE, WARDROBE, OUTFIT_SLOTS } from '../constants/index.js';
+
+const itemId = z.enum(WARDROBE.map((i) => i.id));
 
 const id = z.string().min(1).max(64);
 const gameUid = z.string().regex(/^\d{9}$/); // players only: bots have no UID
@@ -52,6 +54,8 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.PROFILE_GET]: z.object({ uid: gameUid }).strict(),
   [C.RECENT_GET]: z.object({}).strict(),
   [C.NOTES_GET]: z.object({ before: z.number().int().positive().optional() }).strict(), // endedAt of the oldest match shown
+  [C.STORE_BUY]: z.object({ itemId }).strict(),
+  [C.OUTFIT_SET]: z.object({ outfit: z.object(Object.fromEntries(OUTFIT_SLOTS.map((s) => [s, itemId.nullable().optional()]))).strict() }).strict(),
   [C.SKILLS_GET]: z.object({}).strict(),
   [C.PLACEMENT_START]: z.object({ arena: z.enum(ARENAS.map((a) => a.id)), language: z.enum(LANGUAGES.map((l) => l.id)).optional() }).strict(),
   [C.PLACEMENT_ANSWER]: z.object({ step: z.number().int().min(0).max(50), optionId: z.string().max(8).nullable() }).strict(),

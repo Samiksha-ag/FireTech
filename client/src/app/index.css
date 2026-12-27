@@ -10,19 +10,20 @@
 /* A game palette: deep purple night, gold for what you can press and what is yours,
    and a colour of its own for each arena and mode. Red for danger, green for success. */
 @theme {
-  --color-ink: #0b0714;
-  --color-panel: #160e26;
-  --color-panel-2: #211736;
-  --color-line: #3b2d5a;
-  --color-fg: #f4effc;
-  --color-muted: #a99ec7;
-  --color-accent: #ffc01e;
+  --color-ink: #0d0d10;
+  --color-panel: #17171c;
+  --color-panel-2: #22222a;
+  --color-line: #34302c;
+  --color-fg: #f5f1ea;
+  --color-muted: #a8a29a;
+  --color-accent: #ffb400;
   --color-danger: #f43f5e;
   --color-success: #22c55e;
   --color-warn: #fb923c;
-  --color-cyan: #22d3ee;
-  --color-violet: #a78bfa;
-  --color-pink: #f472b6;
+  --color-cyan: #14e0c8;
+  --color-violet: #b06cff;
+  --color-pink: #ff6b3d;
+  --color-ember: #ff5a1f;
   --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* Headings, tabs and call-to-action buttons. */
   --font-display: Rajdhani, "Inter Variable", system-ui, sans-serif;
@@ -46,14 +47,14 @@ body,
 body {
   @apply bg-ink text-fg antialiased;
   font-family: var(--font-sans);
-  background-image: radial-gradient(ellipse 90% 60% at 70% 0%, #2b1650 0%, transparent 60%), radial-gradient(ellipse 70% 50% at 0% 100%, #1d0f38 0%, transparent 60%);
+  background-image: radial-gradient(ellipse 90% 60% at 70% 0%, #2a1608 0%, transparent 60%), radial-gradient(ellipse 70% 50% at 0% 100%, #10161a 0%, transparent 60%);
   background-attachment: fixed;
 }
 
-/* Thin purple scrollbars, game style, instead of the browser's white ones. */
+/* Thin warm scrollbars, game style, instead of the browser's white ones. */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #4c3a73 transparent;
+  scrollbar-color: #5a4636 transparent;
 }
 
 :focus-visible {

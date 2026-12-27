@@ -9,7 +9,7 @@
 // forms with someone who just left or without someone who just joined.
 import { randomUUID } from 'node:crypto';
 import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
-import { MAX_PARTY_SIZE, PARTY_INVITE_TTL_MS, PRESENCE } from '@firetech/shared/constants';
+import { MAX_PARTY_SIZE, PARTY_INVITE_TTL_MS, PRESENCE, cleanOutfit } from '@firetech/shared/constants';
 
 export class PartyService {
   /** partyId → { id, leader, members: uid[], invites: Map<uid, expiresAt> } */
@@ -42,6 +42,12 @@ export class PartyService {
   connected(uid) {
     const party = this.#parties.get(this.#partyOf.get(uid));
     if (party) this.out.toUser(uid, S.PARTY_UPDATE, { party: this.#view(party) });
+  }
+
+  /** A member's look changed (their outfit): the whole party sees it. */
+  refresh(uid) {
+    const party = this.#parties.get(this.#partyOf.get(uid));
+    if (party) this.#broadcast(party);
   }
 
   /** The player's last tab closed: they leave their party. */
@@ -177,6 +183,6 @@ export class PartyService {
 
   #card(uid) {
     const p = this.profiles.get(uid);
-    return { uid, username: p?.username ?? uid, characterId: p?.characterId ?? null, level: p?.level ?? 0, rating: p?.rating ?? null };
+    return { uid, username: p?.username ?? uid, characterId: p?.characterId ?? null, level: p?.level ?? 0, rating: p?.rating ?? null, outfit: cleanOutfit(p?.outfit, p?.owned ?? []) };
   }
 }

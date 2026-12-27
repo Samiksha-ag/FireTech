@@ -37,11 +37,11 @@ export function seatsLeft(party, capacity) {
  * members beside you, and open seats that invite friends, as many as the mode
  * has room for (none in Solo, one in Duo, three in Squad).
  */
-export function stageSlots({ me, party, characterId, level = 0, capacity = MAX_PARTY_SIZE }) {
-  const self = { kind: 'player', self: true, uid: me.uid, username: me.username, characterId, level, leader: Boolean(party && party.leader === me.uid) };
+export function stageSlots({ me, party, characterId, level = 0, capacity = MAX_PARTY_SIZE, outfit = null }) {
+  const self = { kind: 'player', self: true, uid: me.uid, username: me.username, characterId, level, outfit, leader: Boolean(party && party.leader === me.uid) };
   const others = (party?.members ?? [])
     .filter((m) => m.uid !== me.uid)
-    .map((m) => ({ kind: 'player', self: false, uid: m.uid, username: m.username, characterId: m.characterId, level: m.level ?? 0, leader: party.leader === m.uid }));
+    .map((m) => ({ kind: 'player', self: false, uid: m.uid, username: m.username, characterId: m.characterId, level: m.level ?? 0, outfit: m.outfit ?? null, leader: party.leader === m.uid }));
   const players = [self, ...others].slice(0, MAX_PARTY_SIZE);
   const seats = Math.min(MAX_PARTY_SIZE, Math.max(players.length, capacity, 1));
   const invited = party?.invited?.length ?? 0;

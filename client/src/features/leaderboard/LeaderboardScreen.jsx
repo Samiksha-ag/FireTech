@@ -14,9 +14,9 @@ const BOARDS = [
 
 // The podium: gold, silver and bronze rows; everyone else on purple.
 const MEDALS = {
-  1: { hue: '#ffc01e', row: 'linear-gradient(90deg, #ffc01e55, #ffc01e22 40%, #160e26 85%)' },
-  2: { hue: '#d6dbe4', row: 'linear-gradient(90deg, #d6dbe450, #d6dbe418 40%, #160e26 85%)' },
-  3: { hue: '#e0925a', row: 'linear-gradient(90deg, #e0925a55, #e0925a18 40%, #160e26 85%)' },
+  1: { hue: '#ffb400', row: 'linear-gradient(90deg, #ffb40055, #ffb40022 40%, #17171c 85%)' },
+  2: { hue: '#d6dbe4', row: 'linear-gradient(90deg, #d6dbe450, #d6dbe418 40%, #17171c 85%)' },
+  3: { hue: '#e0925a', row: 'linear-gradient(90deg, #e0925a55, #e0925a18 40%, #17171c 85%)' },
 };
 
 export default function LeaderboardScreen({ me, profile = null, leaderboards, onLoad, onOpenProfile, onBack }) {
@@ -31,7 +31,7 @@ export default function LeaderboardScreen({ me, profile = null, leaderboards, on
   const aside = characterId ? (
     <div className="absolute inset-0 flex flex-col items-center justify-end pb-[10%]">
       <div className="relative h-[78%]">
-        <CharacterFigure characterId={characterId} level={profile.level.level} className="h-full w-auto drop-shadow-[0_10px_24px_rgba(0,0,0,0.7)]" />
+        <CharacterFigure characterId={characterId} level={profile.level.level} outfit={profile.outfit} className="h-full w-auto drop-shadow-[0_10px_24px_rgba(0,0,0,0.7)]" />
         <Platform hue={characterById(characterId).primary} />
       </div>
       <div className="mt-6 flex items-center gap-2">
@@ -104,8 +104,8 @@ function Row({ entry, board, mine, index = 0, onOpen }) {
         onClick={() => onOpen(entry.uid)}
         className="clip-corner-sm grid w-full grid-cols-[64px_minmax(0,1fr)_96px] items-center gap-2 border px-2 py-1.5 text-left lg:grid-cols-[110px_minmax(0,1fr)_150px] lg:px-4 lg:py-2.5"
         style={{
-          background: medal?.row ?? (mine ? 'linear-gradient(90deg, #ffc01e26, #160e26 70%)' : '#160e26e6'),
-          borderColor: medal ? `${medal.hue}aa` : mine ? '#ffc01e' : '#3b2d5a',
+          background: medal?.row ?? (mine ? 'linear-gradient(90deg, #ffb40026, #17171c 70%)' : '#17171ce6'),
+          borderColor: medal ? `${medal.hue}aa` : mine ? '#ffb400' : '#34302c',
         }}
       >
         <span className="flex justify-center">
@@ -139,13 +139,13 @@ function Row({ entry, board, mine, index = 0, onOpen }) {
 
 /** A winged badge with the position: gold, silver, bronze for the podium. */
 function PositionBadge({ position, hue }) {
-  const color = hue ?? '#a78bfa';
+  const color = hue ?? '#b06cff';
   return (
     <svg viewBox="0 0 64 40" className="h-8 w-auto lg:h-11" aria-label={`Position ${position}`}>
       <path d="M8 12 L22 16 L20 22 L4 18 Z M10 22 L22 24 L20 29 L7 27 Z" fill={color} opacity={hue ? 0.95 : 0.55} />
       <path d="M56 12 L42 16 L44 22 L60 18 Z M54 22 L42 24 L44 29 L57 27 Z" fill={color} opacity={hue ? 0.95 : 0.55} />
-      <path d="M32 3 L44 9 L44 26 L32 37 L20 26 L20 9 Z" fill="#0b0714" stroke={color} strokeWidth="2.5" />
-      <text x="32" y="26" textAnchor="middle" fontFamily="Rajdhani, sans-serif" fontWeight="700" fontSize={position > 99 ? 11 : 16} fill={hue ? color : '#f4effc'}>
+      <path d="M32 3 L44 9 L44 26 L32 37 L20 26 L20 9 Z" fill="#0d0d10" stroke={color} strokeWidth="2.5" />
+      <text x="32" y="26" textAnchor="middle" fontFamily="Rajdhani, sans-serif" fontWeight="700" fontSize={position > 99 ? 11 : 16} fill={hue ? color : '#f5f1ea'}>
         {position}
       </text>
     </svg>

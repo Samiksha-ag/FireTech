@@ -34,7 +34,7 @@ export default function CharacterScreen({ me, profile, selected, onSelect, onClo
                 onClick={() => setViewing(ch.id)}
                 title={shut ? `${ch.name}: unlocks at level ${ch.unlockLevel}` : ch.name}
                 className="clip-corner-sm relative shrink-0 border-2 portrait:w-16"
-                style={{ borderColor: on ? '#ffc01e' : `${ch.primary}44`, background: `linear-gradient(160deg, ${ch.secondary}99, #0b0714)` }}
+                style={{ borderColor: on ? '#ffb400' : `${ch.primary}44`, background: `linear-gradient(160deg, ${ch.secondary}99, #0d0d10)` }}
               >
                 <CharacterAvatar characterId={ch.id} size={64} locked={shut} className="mx-auto block h-auto w-full" />
                 {ch.id === selected && <span className="absolute left-0.5 top-0.5 bg-accent px-1 font-display text-[9px] font-bold uppercase text-ink">In use</span>}
@@ -57,7 +57,7 @@ export default function CharacterScreen({ me, profile, selected, onSelect, onClo
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 22 }}
               >
-                <TurntableFigure characterId={c.id} level={locked ? 0 : level} className="h-full" />
+                <TurntableFigure characterId={c.id} level={locked ? 0 : level} outfit={locked ? null : profile?.outfit} className="h-full" />
               </motion.div>
             </AnimatePresence>
             <Platform hue={c.primary} calm={calm} />
@@ -94,7 +94,7 @@ export default function CharacterScreen({ me, profile, selected, onSelect, onClo
             disabled={locked || chosen}
             onClick={() => onSelect(c.id)}
             className="clip-corner mt-3 py-2.5 font-display text-base font-bold uppercase tracking-[0.2em] text-ink disabled:opacity-60 lg:py-3.5 lg:text-lg"
-            style={{ background: locked ? '#3b2d5a' : chosen ? '#22c55e' : 'linear-gradient(100deg, #ffc01e, #ffdf6b)', color: locked ? '#a99ec7' : '#0b0714' }}
+            style={{ background: locked ? '#34302c' : chosen ? '#22c55e' : 'linear-gradient(100deg, #ffb400, #ffdf6b)', color: locked ? '#a8a29a' : '#0d0d10' }}
           >
             {locked ? `🔒 Level ${c.unlockLevel}` : chosen ? '✓ In use' : 'Select'}
           </button>

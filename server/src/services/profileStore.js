@@ -5,7 +5,7 @@
 //   - match results: applied here for the live view, and persisted by
 //     MatchPersistence.saveMatchSummary in the same transaction as the match.
 // One process owns all live state (PRD), so the cache can't go stale.
-import { DEFAULT_CHARACTER_ID, START_RATING, rankProgress, levelProgress, seasonOf, nextSeason } from '@firetech/shared/constants';
+import { DEFAULT_CHARACTER_ID, START_RATING, rankProgress, levelProgress, seasonOf, nextSeason, cleanOutfit } from '@firetech/shared/constants';
 import { levelForXp } from '../game/rating.js';
 import { NEW_PROFILE, BOARD_FIELD, onBoard, byBoard, DuplicateKeyError } from '../repos/memory.js';
 
@@ -89,6 +89,38 @@ export class ProfileStore {
     if (!p) return;
     p.loadout = [...abilities];
     if (this.#repo && !p.dev) this.#repo.setLoadout(uid, p.loadout).catch((err) => this.#log?.error('could not save loadout', { uid, err }));
+  }
+
+  /**
+   * Spends coins on a Wardrobe item. The cache changes first, so a second tap
+   * can't spend the same coins; the repository repeats the check atomically and,
+   * if it refuses, the cache is put back. @returns {Promise<boolean>}
+   */
+  async buyItem(uid, it) {
+    const p = this.#profiles.get(uid);
+    if (!p || p.coins < it.price || p.owned?.includes(it.id)) return false;
+    p.coins -= it.price;
+    p.owned = [...(p.owned ?? []), it.id];
+    if (!this.#repo || p.dev) return true;
+    let ok = false;
+    try {
+      ok = await this.#repo.buyItem(uid, it.id, it.price);
+    } catch (err) {
+      this.#log?.error('could not save a purchase', { uid, item: it.id, err });
+    }
+    if (!ok) {
+      p.coins += it.price;
+      p.owned = p.owned.filter((id) => id !== it.id);
+    }
+    return ok;
+  }
+
+  /** What the character wears (already checked by the Wardrobe). Written through. */
+  setOutfit(uid, outfit) {
+    const p = this.#profiles.get(uid);
+    if (!p) return;
+    p.outfit = { ...outfit };
+    if (this.#repo && !p.dev) this.#repo.setOutfit(uid, p.outfit).catch((err) => this.#log?.error('could not save outfit', { uid, err }));
   }
 
   /** A placement test result, written through like the character. Placements only ever rise. */
@@ -222,6 +254,8 @@ export class ProfileStore {
       chapters: [...(p.chapters ?? [])],
       track: p.track ?? null,
       loadout: [...(p.loadout ?? [])],
+      owned: [...(p.owned ?? [])],
+      outfit: cleanOutfit(p.outfit, p.owned ?? []),
       showdown: p.showdown ? { ...p.showdown } : null,
       // Never the email hash: only what the player chose to show.
       campus: p.campus ? { college: p.campus.college, graduationYear: p.campus.graduationYear, verifiedAt: p.campus.verifiedAt } : null,
@@ -310,6 +344,7 @@ function publicCard(p) {
     characterId: p.characterId ?? DEFAULT_CHARACTER_ID,
     level: levelForXp(p.xp ?? 0),
     rating: p.rating,
+    outfit: cleanOutfit(p.outfit, p.owned ?? []),
   };
 }
 

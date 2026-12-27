@@ -12,6 +12,8 @@
 //   addChapter(uid, key): Promise<void>                  // 'arena:level', once
 //   setTrack(uid, trackId | null): Promise<void>
 //   setLoadout(uid, abilityIds): Promise<void>
+//   buyItem(uid, itemId, price): Promise<boolean>        // false: not enough coins, or already owned; nothing changes
+//   setOutfit(uid, outfit): Promise<void>
 //   setPasswordHash(uid, passwordHash): Promise<void>
 //   addBlocked(uid, target) / removeBlocked(uid, target): Promise<void>
 //   top(board, limit): Promise<StoredProfile[]>          // board 'level': by xp; 'rank': by rating, ranked players only
@@ -72,6 +74,8 @@ export const NEW_PROFILE = Object.freeze({
   chapters: Object.freeze([]), // chapters passed in practice, as 'arena:level' (learning tracks)
   track: null, // the learning track followed, or null
   loadout: Object.freeze([]), // Knowledge Abilities brought to casual matches (up to two ids)
+  owned: Object.freeze([]), // Wardrobe items bought in the Store
+  outfit: Object.freeze({}), // what the character wears: slot → item id
   showdown: null, // Daily Showdown streak: { day, count, best, shield }, or null before the first one
   campus: null, // Campus Wars: { college, emailHash, graduationYear, verifiedAt } once a college email is verified
   card: null, // public Proof-of-Skill card: { id, since }, or null while it is private
@@ -165,6 +169,19 @@ export class MemoryUserRepo {
   async setLoadout(uid, loadout) {
     const u = this.#byUid.get(uid);
     if (u) u.loadout = [...loadout];
+  }
+
+  async buyItem(uid, itemId, price) {
+    const u = this.#byUid.get(uid);
+    if (!u || u.coins < price || u.owned.includes(itemId)) return false;
+    u.coins -= price;
+    u.owned = [...u.owned, itemId];
+    return true;
+  }
+
+  async setOutfit(uid, outfit) {
+    const u = this.#byUid.get(uid);
+    if (u) u.outfit = { ...outfit };
   }
 
   async setPlacement(uid, arena, placement) {

@@ -15,6 +15,7 @@ const ROUTES = Object.freeze({
   skills: '/skills',
   tracks: '/tracks',
   cup: '/cup',
+  store: '/store',
 });
 
 /** The address of a page, or null for screens that have none (a practice run, a placement test). */
