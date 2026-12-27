@@ -16,6 +16,8 @@
 //   setOutfit(uid, outfit): Promise<void>
 //   setDaily(uid, daily): Promise<void>                  // today's missions and their progress
 //   grant(uid, coins, set): Promise<boolean>              // a reward: coins added and the claim mark set, in one update
+//   setMail(uid, mail, mailGot): Promise<void>           // the inbox and the keys already delivered
+//   news(now): Promise<News[]>                           // announcements still running: { id, title, body, coins, sentAt, expiresAt }
 //   setPasswordHash(uid, passwordHash): Promise<void>
 //   addBlocked(uid, target) / removeBlocked(uid, target): Promise<void>
 //   top(board, limit): Promise<StoredProfile[]>          // board 'level': by xp; 'rank': by rating, ranked players only
@@ -80,6 +82,8 @@ export const NEW_PROFILE = Object.freeze({
   outfit: Object.freeze({}), // what the character wears: slot → item id
   daily: null, // today's missions: { day, ids, progress, claimed, bonus, arenas }
   login: null, // the login calendar: { last: 'YYYY-MM-DD', streak: 1..7 }
+  mail: Object.freeze([]), // the Mail inbox, newest first: { id, kind, title, body, coins, sentAt, expiresAt, read, claimed }
+  mailGot: Object.freeze([]), // keys of mails already delivered (welcome, level-10, news-…), so none comes twice
   showdown: null, // Daily Showdown streak: { day, count, best, shield }, or null before the first one
   campus: null, // Campus Wars: { college, emailHash, graduationYear, verifiedAt } once a college email is verified
   card: null, // public Proof-of-Skill card: { id, since }, or null while it is private
@@ -231,6 +235,22 @@ export class MemoryUserRepo {
   /** College display names set by `npm run college` (Mongo only): domain → name. */
   async collegeNames() {
     return new Map();
+  }
+
+  #news = [];
+
+  async setMail(uid, mail, mailGot) {
+    const u = this.#byUid.get(uid);
+    if (u) Object.assign(u, structuredClone({ mail, mailGot }));
+  }
+
+  async news(now) {
+    return structuredClone(this.#news.filter((n) => n.expiresAt > now));
+  }
+
+  /** Tests (and `npm run announce` without a database): post an announcement. */
+  addNews(news) {
+    this.#news.push(structuredClone(news));
   }
 
   async top(board, limit) {

@@ -11,6 +11,7 @@ import { MatchService } from './services/matchService.js';
 import { FriendService } from './services/friendService.js';
 import { PartyService } from './services/partyService.js';
 import { RoomService } from './services/roomService.js';
+import { MailService } from './services/mailService.js';
 import { CupService } from './services/cupService.js';
 import { NotesService } from './services/notesService.js';
 import { PlacementService } from './services/placementService.js';
@@ -18,7 +19,7 @@ import { PracticeService } from './services/practiceService.js';
 import { WardrobeService } from './services/wardrobeService.js';
 import { MissionService } from './services/missionService.js';
 import { LeaderboardService } from './services/leaderboardService.js';
-import { MemoryFriendRepo, MemoryReportRepo, MemoryDailyStatsRepo, MemoryCommunityRepo } from './repos/memory.js';
+import { MemoryFriendRepo, MemoryReportRepo, MemoryDailyStatsRepo, MemoryCommunityRepo, MemoryUserRepo } from './repos/memory.js';
 import { SiteStats, STATS_FLUSH_MS } from './services/siteStats.js';
 import { ReportService } from './services/reportService.js';
 import { BlockService } from './services/blockService.js';
@@ -60,6 +61,7 @@ export function createApp({
   warSchedule = null, // moves the College War (WAR_TIME_UTC): { weekday, startUtcMinutes }; null: the default
   mailer = NO_MAILER, // campus codes go out through the same mailer as password resets
   communityRepo = new MemoryCommunityRepo(), // Community Questions: submissions and votes
+  newsRepo = new MemoryUserRepo(), // announcements for every player's Mail (the users repository)
   turn = null, // voice relay (TURN_URLS + TURN_SECRET): { urls, secret }; without it voice uses STUN only
 }) {
   const siteStats = new SiteStats({ repo: statsRepo, clock, log });
@@ -139,6 +141,7 @@ export function createApp({
       war.matchFinished(summary);
       missions.matchFinished(summary);
       rooms.matchFinished(summary);
+      mail.matchFinished(summary);
       chat.refresh();
     },
     cheatFlags: cheatFlagRepo,
@@ -147,6 +150,7 @@ export function createApp({
   const wardrobe = new WardrobeService({ profiles, out, parties, clock, log });
   const missions = new MissionService({ profiles, friends, out, clock, log });
   const rooms = new RoomService({ out, clock, profiles, matches: service, log });
+  const mail = new MailService({ profiles, newsRepo, out, clock, log });
   const cups = new CupService({ out, clock, profiles, friends, matches: service, questionBank, log });
   const notes = new NotesService({ persistence, questionBank, out, clock, profiles });
   const placement = new PlacementService({ questionBank, profiles, matches: service, out, clock, rng, inCup: (uid) => cups.inCup(uid), inPractice: (uid) => practice.inPractice(uid), log });
@@ -195,7 +199,7 @@ export function createApp({
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock, chat });
   const blocks = new BlockService({ profiles, friends, parties, out });
   const isSuspended = (uid) => profiles.isSuspended(uid, clock.now());
-  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, chat, wardrobe, missions, rooms, boards, reports, blocks, isSuspended, presence, out, clock, log });
+  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, chat, wardrobe, missions, rooms, mail, boards, reports, blocks, isSuspended, presence, out, clock, log });
 
   /**
    * Applies moderator actions written by scripts/moderate.js to players online
@@ -284,5 +288,5 @@ export function createApp({
     await siteStats.flush().catch((err) => log.error('stats flush failed', { err }));
   }
 
-  return { httpServer, io, service, friends, parties, rooms, cups, placement, practice, showdown, war, campus, community, chat, reports, blocks, siteStats, broadcastOnline, onlineNow, applyModeration, startLoops, listen, close };
+  return { httpServer, io, service, friends, parties, rooms, mail, newsRepo, cups, placement, practice, showdown, war, campus, community, chat, reports, blocks, siteStats, broadcastOnline, onlineNow, applyModeration, startLoops, listen, close };
 }

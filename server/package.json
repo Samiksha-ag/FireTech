@@ -19,7 +19,8 @@
     "stats": "node scripts/stats.js",
     "college": "node scripts/college.js",
     "community": "node scripts/community.js",
-    "check-mail": "node scripts/check-mail.js"
+    "check-mail": "node scripts/check-mail.js",
+    "announce": "node scripts/announce.js"
   },
   "dependencies": {
     "@firetech/shared": "*",

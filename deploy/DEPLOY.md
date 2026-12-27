@@ -268,3 +268,16 @@ sudo -u firetech env ENV_FILE=/etc/firetech/firetech.env npm run moderate -- sus
 ```
 
 The same commands work on your laptop, where they use `server/.env`.
+
+## Announcements (Mail)
+
+A mail in every player's 📬 inbox, optionally with coins (at most 1000).
+Players get it the next time they open the game, or after their next match
+(within 5 minutes). Each player can claim the coins once.
+
+```bash
+cd /opt/firetech
+sudo -u firetech env ENV_FILE=/etc/firetech/firetech.env npm run announce -- send --title "Weekend event" --body "Play a Squad match with friends!" --coins 100 --days 7
+sudo -u firetech env ENV_FILE=/etc/firetech/firetech.env npm run announce -- list
+sudo -u firetech env ENV_FILE=/etc/firetech/firetech.env npm run announce -- stop news-xxxxxxx
+```

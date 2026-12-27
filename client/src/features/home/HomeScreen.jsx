@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ARENAS, MATCHMAKING, EMOTE_PLAY_MS, characterById, languageName } from '@firetech/shared/constants';
+import { ARENAS, MATCHMAKING, EMOTE_PLAY_MS, characterById, languageName, mailBadge } from '@firetech/shared/constants';
 import ProfileCard from './ProfileCard.jsx';
 import LobbyStage, { LobbyScenery } from './LobbyStage.jsx';
 import { stageSlots, partyCapacity, seatsLeft, seatMenu, notReadyCount } from './lobbyText.js';
@@ -34,7 +34,7 @@ export function onlineText({ online, inMatch, searching }) {
  * your character turning in the middle, and the match you'll play with PLAY at
  * the bottom right. Modes, characters, learning and events open their own pages.
  */
-export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null, onReady = null, onMakeLink = null, emotes = {}, onEmote = null, room = null, missions = null, onClaimReward = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null, onReady = null, onMakeLink = null, emotes = {}, onEmote = null, room = null, mail = null, missions = null, onClaimReward = null }) {
   const [chatOpen, setChatOpen] = useState(false);
   const [finding, setFinding] = useState(false);
   const [sharing, setSharing] = useState(false);
@@ -161,6 +161,10 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
         <button type="button" onClick={go('room')} aria-label={room ? `Custom Room ${room.code}` : 'Custom Room'} title={room ? `Custom Room ${room.code}` : 'Custom Room: a private match with friends'} className={`relative grid size-9 shrink-0 place-items-center border bg-ink/70 text-base backdrop-blur hover:border-accent ${room ? 'border-accent' : 'border-line'}`}>
           <span aria-hidden>🔑</span>
           {room && <span className="absolute -right-1 -top-1 size-2.5 rounded-full bg-accent shadow-[0_0_6px] shadow-accent" />}
+        </button>
+        <button type="button" onClick={go('mail')} aria-label="Mail" title="Mail" className="relative grid size-9 shrink-0 place-items-center border border-line bg-ink/70 text-base backdrop-blur hover:border-accent">
+          <span aria-hidden>📬</span>
+          {mailBadge(mail, now) > 0 && <span className="absolute -right-1.5 -top-1.5 min-w-4 rounded-full bg-danger px-1 text-center font-mono text-[10px] font-bold leading-4 text-white">{mailBadge(mail, now)}</span>}
         </button>
         {onOpenProfile && <HudIcon label="Find a player" icon="🔍" onClick={() => setFinding(true)} />}
         <HudIcon label="Friends" icon="👥" onClick={openFriends} />

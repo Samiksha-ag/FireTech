@@ -32,6 +32,8 @@ const userSchema = new Schema(
     outfit: { type: Schema.Types.Mixed, default: null }, // slot → item id: what the character wears
     daily: { type: Schema.Types.Mixed, default: null }, // today's missions: { day, ids, progress, claimed, bonus, arenas }
     login: { type: Schema.Types.Mixed, default: null }, // login calendar: { last, streak }
+    mail: { type: Schema.Types.Mixed, default: undefined }, // the Mail inbox (newest 30)
+    mailGot: { type: [String], default: undefined }, // keys of mails already delivered
     showdown: { type: Schema.Types.Mixed, default: null }, // Daily Showdown streak: { day, count, best, shield }
     // Campus Wars. Never the college email itself: a one-way hash, so one email verifies one account.
     campus: { type: Schema.Types.Mixed, default: null }, // { college, emailHash, graduationYear, verifiedAt }
@@ -173,6 +175,20 @@ const moderationSchema = new Schema(
 );
 
 // College display names, set by `npm run college`. A college without one shows its domain.
+// Announcements for every player's Mail (npm run announce). A handful at a time.
+const newsSchema = new Schema(
+  {
+    _id: { type: String }, // short id: news-<time in base 36>
+    title: { type: String, required: true, maxlength: 60 },
+    body: { type: String, required: true, maxlength: 600 },
+    coins: { type: Number, default: 0, min: 0, max: 1000 },
+    sentAt: { type: Number, required: true },
+    expiresAt: { type: Number, required: true },
+  },
+  { versionKey: false },
+);
+newsSchema.index({ expiresAt: 1 });
+
 const collegeSchema = new Schema(
   {
     _id: { type: String }, // the domain: 'iitb.ac.in'
@@ -234,6 +250,7 @@ export function bindModels(conn) {
     CheatFlag: conn.model('CheatFlag', cheatFlagSchema, 'cheatFlags'),
     DailyStat: conn.model('DailyStat', dailyStatSchema, 'dailyStats'),
     College: conn.model('College', collegeSchema, 'colleges'),
+    News: conn.model('News', newsSchema, 'news'),
     CommunityQuestion: conn.model('CommunityQuestion', communitySchema, 'communityQuestions'),
   };
 }

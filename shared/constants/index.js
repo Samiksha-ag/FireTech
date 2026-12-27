@@ -16,3 +16,4 @@ export * from './community.js';
 export * from './wardrobe.js';
 export * from './missions.js';
 export * from './rooms.js';
+export * from './mail.js';

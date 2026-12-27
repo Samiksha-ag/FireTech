@@ -131,6 +131,15 @@ export class ProfileStore {
     if (this.#repo && !p.dev) this.#repo.setDaily(uid, p.daily).catch((err) => this.#log?.error('could not save missions', { uid, err }));
   }
 
+  /** The Mail inbox and the keys already delivered, written through. */
+  setMail(uid, mail, mailGot) {
+    const p = this.#profiles.get(uid);
+    if (!p) return;
+    p.mail = structuredClone(mail);
+    p.mailGot = [...mailGot];
+    if (this.#repo && !p.dev) this.#repo.setMail(uid, p.mail, p.mailGot).catch((err) => this.#log?.error('could not save mail', { uid, err }));
+  }
+
   /**
    * A reward: coins in and the claim mark set ({ daily } or { login }). The cache
    * changes first, so the same reward can't be claimed twice; if the repository

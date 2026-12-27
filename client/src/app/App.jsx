@@ -35,6 +35,7 @@ import CharacterScreen from '../features/home/CharacterScreen.jsx';
 import StoreScreen from '../features/store/StoreScreen.jsx';
 import MissionsScreen from '../features/missions/MissionsScreen.jsx';
 import RoomScreen from '../features/room/RoomScreen.jsx';
+import MailScreen from '../features/mail/MailScreen.jsx';
 import { takeRoomCode } from '../lib/roomLink.js';
 import LearnScreen from '../features/home/LearnScreen.jsx';
 import EventsScreen from '../features/showdown/EventsScreen.jsx';
@@ -237,6 +238,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onClose={back}
         />
       )}
+      {onPage && page === 'mail' && <MailScreen me={state.me} profile={state.profile} mail={state.mail} actions={actions} onClose={back} />}
       {onPage && page === 'room' && <RoomScreen me={state.me} profile={state.profile} room={state.room} arenas={state.arenas} setup={setup} actions={actions} onClose={back} />}
       {onPage && page === 'missions' && (
         <MissionsScreen me={state.me} profile={state.profile} missions={state.missions} onGet={actions.getMissions} onClaim={actions.claimReward} onPlay={back} onClose={back} />
@@ -295,6 +297,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onMakeLink={actions.makePartyLink}
           emotes={state.emotes}
           room={state.room}
+          mail={state.mail}
           onEmote={actions.playEmote}
           missions={state.missions}
           onClaimReward={actions.claimReward}

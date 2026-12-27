@@ -18,6 +18,9 @@ export const CLIENT_EVENTS = Object.freeze({
   ROOM_SETTINGS: 'room:settings', // the host changes the mode, arena, language or bots
   ROOM_TEAM: 'room:team', // Duo and Squad: move to another team
   ROOM_START: 'room:start', // the host starts the match
+  MAIL_READ: 'mail:read', // open a mail: it's read
+  MAIL_CLAIM: 'mail:claim', // take a mail's coins: { id }, or { id: null } for every mail at once
+  MAIL_DELETE: 'mail:delete', // { id }, or { id: null } for every read mail with nothing left to claim
   CUP_CREATE: 'cup:create', // host a Friends Cup: a 1v1 knockout among friends
   CUP_INVITE: 'cup:invite', // the host invites an online friend
   CUP_RESPOND: 'cup:respond', // accept or decline a cup invite
@@ -100,6 +103,7 @@ export const SERVER_EVENTS = Object.freeze({
   PARTY_UPDATE: 'party:update', // your party (leader, members, pending invites), or null when you have none (with kickedBy when the leader removed you)
   PARTY_INVITED: 'party:invited', // a friend invited you to their party
   PARTY_EMOTE: 'party:emote', // { uid, id }: a party member played an emote
+  MAIL: 'mail', // { mail: [...] }: your inbox, on connect and after every change
   ROOM_UPDATE: 'room:update', // your Custom Room, or null when you have none (kickedBy / closed say why)
   CUP_UPDATE: 'cup:update', // your Friends Cup (entrants, invites, bracket), or null when you have none
   CUP_INVITED: 'cup:invited', // a friend invited you to their cup
@@ -196,6 +200,8 @@ export const ERROR_CODES = Object.freeze({
   ROOM_TEAM_FULL: 'ROOM_TEAM_FULL',
   NOT_IN_ROOM: 'NOT_IN_ROOM',
   NOT_ROOM_MEMBER: 'NOT_ROOM_MEMBER',
+  NO_SUCH_MAIL: 'NO_SUCH_MAIL',
+  MAIL_HAS_COINS: 'MAIL_HAS_COINS',
   NOT_IN_CUP: 'NOT_IN_CUP',
   IN_PLACEMENT: 'IN_PLACEMENT',
   NOT_IN_PLACEMENT: 'NOT_IN_PLACEMENT',
@@ -315,6 +321,8 @@ export const ERROR_MESSAGES = Object.freeze({
   ROOM_TEAM_FULL: 'That team is full.',
   NOT_IN_ROOM: 'You are not in a room.',
   NOT_ROOM_MEMBER: 'That player is not in your room.',
+  NO_SUCH_MAIL: 'That mail is gone (it may have expired).',
+  MAIL_HAS_COINS: 'Claim the coins first: deleting would throw them away.',
   IN_CUP: "You're in a Friends Cup: your matches start from the cup. Leave it to play normal matches.",
   NOT_IN_CUP: 'You are not in a cup.',
   IN_PLACEMENT: 'Finish or quit your placement test first.',

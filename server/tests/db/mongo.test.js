@@ -277,6 +277,23 @@ describe('match persistence', () => {
     assert.deepEqual(after.outfit, { top: 'tee-ember' });
   });
 
+  test('Mail: the inbox and delivered keys round-trip; news lists only what is still running', async () => {
+    const u = user(93);
+    await db.users.create(u);
+    const fresh = await db.users.findProfile(u.uid);
+    assert.deepEqual([fresh.mail, fresh.mailGot], [[], []], 'an old account has an empty inbox');
+    const mail = [{ id: 'welcome', kind: 'welcome', title: 'Hi', body: 'Hello', coins: 200, sentAt: 1, expiresAt: null, read: false, claimed: false }];
+    await db.users.setMail(u.uid, mail, ['welcome']);
+    assert.equal(await db.users.grant(u.uid, 200, { mail: [{ ...mail[0], read: true, claimed: true }] }), true);
+    const after = await db.users.findProfile(u.uid);
+    assert.deepEqual([after.coins, after.mail[0].claimed, after.mailGot], [200, true, ['welcome']]);
+
+    const now = Date.now();
+    await db.models.News.create({ _id: 'news-live', title: 'Live', body: 'On', coins: 50, sentAt: now - 2, expiresAt: now + 60_000 });
+    await db.models.News.create({ _id: 'news-done', title: 'Done', body: 'Off', coins: 0, sentAt: now - 3, expiresAt: now - 1 });
+    assert.deepEqual((await db.users.news(now)).map((n) => [n.id, n.coins]), [['news-live', 50]]);
+  });
+
   test('Proof-of-Skill: rated history with only the answer fields, and a card id that belongs to one player', async () => {
     const [a, b] = [user(55), user(56)];
     await db.users.create(a);

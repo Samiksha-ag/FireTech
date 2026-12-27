@@ -18,6 +18,7 @@ const ROUTES = Object.freeze({
   store: '/store',
   missions: '/missions',
   room: '/room',
+  mail: '/mail',
 });
 
 /** The address of a page, or null for screens that have none (a practice run, a placement test). */

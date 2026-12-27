@@ -2,7 +2,7 @@
 // Strict objects: unknown keys are rejected, never silently passed through.
 import { z } from 'zod';
 import { CLIENT_EVENTS as C } from '../events.js';
-import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, REPORT_REASONS, TRACK_IDS, ABILITY_IDS, LOADOUT_SIZE, COMMUNITY, DIFFICULTIES, REJECT_REASON_IDS, CHAT, QUICK_CHAT_IDS, VOICE, WARDROBE, OUTFIT_SLOTS, MISSIONS, MAX_PARTY_SIZE, PARTY_CODE_RULE, ROOM_CODE_RULE, ROOM_MAX_PLAYERS } from '../constants/index.js';
+import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, REPORT_REASONS, TRACK_IDS, ABILITY_IDS, LOADOUT_SIZE, COMMUNITY, DIFFICULTIES, REJECT_REASON_IDS, CHAT, QUICK_CHAT_IDS, VOICE, WARDROBE, OUTFIT_SLOTS, MISSIONS, MAX_PARTY_SIZE, PARTY_CODE_RULE, ROOM_CODE_RULE, ROOM_MAX_PLAYERS, MAIL_ID_RULE } from '../constants/index.js';
 
 const itemId = z.enum(WARDROBE.map((i) => i.id));
 
@@ -66,6 +66,9 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.ROOM_KICK]: z.object({ uid: gameUid }).strict(),
   [C.ROOM_TEAM]: z.object({ team: z.number().int().min(1).max(ROOM_MAX_PLAYERS / 2) }).strict(),
   [C.ROOM_START]: z.object({}).strict(),
+  [C.MAIL_READ]: z.object({ id: z.string().regex(MAIL_ID_RULE) }).strict(),
+  [C.MAIL_CLAIM]: z.object({ id: z.string().regex(MAIL_ID_RULE).nullable() }).strict(),
+  [C.MAIL_DELETE]: z.object({ id: z.string().regex(MAIL_ID_RULE).nullable() }).strict(),
   [C.CUP_CREATE]: z.object({ arena: z.enum(ARENAS.map((a) => a.id)), language: z.enum(LANGUAGES.map((l) => l.id)).optional() }).strict(),
   [C.CUP_INVITE]: z.object({ uid: gameUid }).strict(),
   [C.CUP_RESPOND]: z.object({ cupId: id, accept: z.boolean() }).strict(),

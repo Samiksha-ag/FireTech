@@ -9,7 +9,7 @@ import { DuplicateKeyError, PROFILE_FIELDS, pairKey, friendView, BOARD_FIELD, re
 
 const PROFILE_PROJECTION = ['uid', 'username', ...PROFILE_FIELDS].join(' ');
 /** Mongoose drops empty objects on save (minimize), so a user who never took a placement test has no field. */
-const withDefaults = (doc) => ({ ...doc, placements: doc.placements ?? {}, fixed: doc.fixed ?? [], chapters: doc.chapters ?? [], track: doc.track ?? null, loadout: doc.loadout ?? [], owned: doc.owned ?? [], outfit: doc.outfit ?? {}, daily: doc.daily ?? null, login: doc.login ?? null, showdown: doc.showdown ?? null, campus: doc.campus ?? null, card: doc.card ?? null, season: doc.season ?? null, lastRankedAt: doc.lastRankedAt ?? null });
+const withDefaults = (doc) => ({ ...doc, placements: doc.placements ?? {}, fixed: doc.fixed ?? [], chapters: doc.chapters ?? [], track: doc.track ?? null, loadout: doc.loadout ?? [], owned: doc.owned ?? [], outfit: doc.outfit ?? {}, mail: doc.mail ?? [], mailGot: doc.mailGot ?? [], daily: doc.daily ?? null, login: doc.login ?? null, showdown: doc.showdown ?? null, campus: doc.campus ?? null, card: doc.card ?? null, season: doc.season ?? null, lastRankedAt: doc.lastRankedAt ?? null });
 
 /** Opens a dedicated connection and makes sure the indexes exist. */
 export async function connectMongo(uri, { log } = {}) {
@@ -48,9 +48,20 @@ function duplicateField(err) {
 }
 
 export class MongoUserRepo {
-  constructor({ User, College }) {
+  constructor({ User, College, News }) {
     this.User = User;
     this.College = College;
+    this.News = News;
+  }
+
+  async setMail(uid, mail, mailGot) {
+    await this.User.updateOne({ uid }, { $set: { mail, mailGot } });
+  }
+
+  /** Announcements still running, from the { expiresAt: 1 } index. */
+  async news(now) {
+    const docs = await this.News.find({ expiresAt: { $gt: now } }).sort({ sentAt: -1 }).limit(20).lean();
+    return docs.map(({ _id, ...n }) => ({ id: _id, ...n }));
   }
 
   /** The unique { 'campus.emailHash': 1 } index makes "one email, one account" hold under races too. */

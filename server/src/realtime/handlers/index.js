@@ -34,6 +34,9 @@ const missionsGet = ({ uid, missions }) => missions.get(uid);
 const rewardClaim = ({ uid, data, missions }) => missions.claim(uid, data);
 const outfitSet = ({ uid, data, wardrobe }) => wardrobe.wear(uid, data.outfit);
 const emotePlay = ({ uid, data, wardrobe }) => wardrobe.emote(uid, data.id);
+const mailRead = ({ uid, data, mail }) => mail.read(uid, data.id);
+const mailClaim = ({ uid, data, mail }) => mail.claim(uid, data.id);
+const mailDelete = ({ uid, data, mail }) => mail.delete(uid, data.id);
 const showdownJoin = ({ uid, showdown }) => showdown.join(uid);
 const showdownLeave = ({ uid, showdown }) => showdown.leave(uid);
 const campusVerifyStart = ({ uid, data, campus }) => campus.start(uid, data);
@@ -62,6 +65,9 @@ export const HANDLERS = Object.freeze({
   [C.REWARD_CLAIM]: rewardClaim,
   [C.OUTFIT_SET]: outfitSet,
   [C.EMOTE_PLAY]: emotePlay,
+  [C.MAIL_READ]: mailRead,
+  [C.MAIL_CLAIM]: mailClaim,
+  [C.MAIL_DELETE]: mailDelete,
   [C.MATCH_LEAVE]: matchLeave,
   [C.FRIEND_SEARCH]: friendSearch,
   [C.FRIEND_REQUEST]: friendRequest,
