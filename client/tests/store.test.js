@@ -36,3 +36,16 @@ describe('store', () => {
     assert.equal(legendCount({ top: 'coat-forgemaster', hand: 'sword-inferno', head: 'cap-shipit' }), 2);
   });
 });
+
+describe('install', () => {
+  test('the button prompts where the browser can, explains on iPhone, and hides once installed', async () => {
+    const { installMode, isIos, isInstalled } = await import('../src/lib/install.js');
+    assert.equal(installMode({ installed: false, ios: false, canPrompt: true }), 'prompt');
+    assert.equal(installMode({ installed: false, ios: true, canPrompt: false }), 'ios');
+    assert.equal(installMode({ installed: true, ios: true, canPrompt: true }), null);
+    assert.equal(installMode({ installed: false, ios: false, canPrompt: false }), null);
+    assert.equal(isIos({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)' }), true);
+    assert.equal(isIos({ userAgent: 'Mozilla/5.0 (Linux; Android 14)', platform: 'Linux' }), false);
+    assert.equal(isInstalled({ matchMedia: () => ({ matches: true }), navigator: {} }), true);
+  });
+});

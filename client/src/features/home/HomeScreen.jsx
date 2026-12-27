@@ -7,6 +7,7 @@ import { stageSlots, partyCapacity, seatsLeft, seatMenu } from './lobbyText.js';
 import { matchChoice } from './matchChoice.js';
 import { arenaLook, modeLook } from '../modes/arenaLook.js';
 import SoundToggle from '../../components/SoundToggle.jsx';
+import InstallButton from '../../components/InstallButton.jsx';
 import { useNow } from '../../lib/useNow.js';
 import { openFriends } from '../../lib/uiEvents.js';
 import FindPlayer from '../friends/FindPlayer.jsx';
@@ -128,6 +129,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
             {online.online} online
           </span>
         )}
+        <InstallButton />
         {onOpenProfile && <HudIcon label="Find a player" icon="🔍" onClick={() => setFinding(true)} />}
         <HudIcon label="Friends" icon="👥" onClick={openFriends} />
         <SoundToggle className="size-9 bg-ink/70 backdrop-blur" />
