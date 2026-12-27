@@ -16,7 +16,7 @@ const SPARKS = [
  * `bare` drops the frame and fills its parent (the full-screen lobby, whose
  * scenery sits behind it); there your own character turns on a turntable.
  */
-export default function LobbyStage({ slots, searching = false, onInvite = null, className = '', bare = false, rating = null }) {
+export default function LobbyStage({ slots, searching = false, onInvite = null, className = '', bare = false, rating = null, voice = null }) {
   const calm = useReducedMotion();
   const self = slots.find((s) => s.self);
   const hue = characterById(self?.characterId).primary;
@@ -25,7 +25,7 @@ export default function LobbyStage({ slots, searching = false, onInvite = null, 
     return (
       <section aria-label="Lobby" className={`absolute ${className}`}>
         {slots.map((slot) => (
-          <Seat key={slot.uid} slot={slot} searching={searching && slot.self} calm={calm} onInvite={onInvite} bare rating={slot.self ? rating : null} />
+          <Seat key={slot.uid} slot={slot} searching={searching && slot.self} calm={calm} onInvite={onInvite} bare rating={slot.self ? rating : null} voice={voice} />
         ))}
         <AnimatePresence>
           {searching && (
@@ -172,7 +172,7 @@ export function LobbyScenery({ hue, calm }) {
   );
 }
 
-function Seat({ slot, searching, calm, onInvite, bare = false, rating = null }) {
+function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, voice = null }) {
   const height = `${(bare ? 72 : 78) * slot.scale}%`;
   const place = { left: `${slot.x}%`, bottom: bare ? '15%' : '8%', height, zIndex: slot.self ? 3 : 2 };
 
@@ -215,26 +215,31 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null }) 
           </motion.div>
         </AnimatePresence>
         <Platform hue={c.primary} pulse={searching} calm={calm} />
-        {/* the nameplate under your feet */}
-        <div className="clip-corner-sm absolute -bottom-[17%] flex items-center gap-1.5 whitespace-nowrap border bg-ink/80 px-2 py-0.5 backdrop-blur" style={{ borderColor: `${c.primary}99` }}>
-          {rating != null && <RankBadge rating={rating} size={18} />}
-          <span className="font-display text-sm font-bold uppercase tracking-wide">
-            {slot.leader && <span className="text-warn">★ </span>}
-            {slot.username}
-          </span>
-          <span className="font-mono text-[10px]" style={{ color: c.primary }}>
-            LV {slot.level}
-          </span>
+        {/* the nameplate under your feet, with your mic and speaker beside it */}
+        <div className="absolute -bottom-[17%] flex items-center gap-1 whitespace-nowrap">
+          <div className="clip-corner-sm flex items-center gap-1.5 border bg-ink/80 px-2 py-0.5 backdrop-blur" style={{ borderColor: `${c.primary}99` }}>
+            {rating != null && <RankBadge rating={rating} size={18} />}
+            {slot.leader && <LeaderFlag />}
+            <span className="font-display text-sm font-bold uppercase tracking-wide">{slot.username}</span>
+            <span className="font-mono text-[10px]" style={{ color: c.primary }}>
+              LV {slot.level}
+            </span>
+          </div>
+          {voice && <VoiceButtons voice={voice} />}
         </div>
+        {voice?.state.error && !voice.state.on && (
+          <p className="absolute bottom-[calc(100%+4px)] max-w-64 text-center text-[10px] leading-tight text-danger">{voice.state.error}</p>
+        )}
       </div>
     );
   }
   return (
     <div className="absolute flex -translate-x-1/2 flex-col items-center justify-end" style={place}>
       <div className="mb-1 whitespace-nowrap text-center leading-tight">
-        <div className={`font-display font-bold uppercase tracking-wide ${slot.self ? 'text-sm sm:text-base' : 'text-[11px] sm:text-xs'}`}>
-          {slot.leader && <span className="text-warn" title="Party leader">★ </span>}
+        <div className={`flex items-center justify-center gap-1 font-display font-bold uppercase tracking-wide ${slot.self ? 'text-sm sm:text-base' : 'text-[11px] sm:text-xs'}`}>
+          {slot.leader && <LeaderFlag />}
           {slot.username}
+          {!slot.self && <MicBadge state={voice?.micOf(slot.uid) ?? null} />}
         </div>
         <div className="font-mono text-[10px] text-muted">
           LV {slot.level}
@@ -255,6 +260,91 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null }) 
       </AnimatePresence>
       <Platform hue={c.primary} pulse={searching} calm={calm} />
     </div>
+  );
+}
+
+/** The party leader's gold flag. */
+function LeaderFlag() {
+  return (
+    <svg viewBox="0 0 14 16" className="h-3.5 w-auto shrink-0" role="img" aria-label="Party leader">
+      <title>Party leader</title>
+      <path d="M2 1v14" stroke="#ffc01e" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M3 2h9l-2.5 3L12 8H3z" fill="#ffc01e" />
+    </svg>
+  );
+}
+
+/** A teammate's mic: green while it is on, struck out while it is off, nothing when they aren't in voice. */
+function MicBadge({ state }) {
+  if (!state) return null;
+  return (
+    <span
+      className={`grid size-4 place-items-center text-[9px] ${state === 'on' ? 'bg-success text-ink' : 'bg-ink/80 text-danger'}`}
+      title={state === 'on' ? 'Mic on' : 'Mic off'}
+      aria-label={state === 'on' ? 'Mic on' : 'Mic off'}
+    >
+      <MicIcon off={state !== 'on'} />
+    </span>
+  );
+}
+
+function MicIcon({ off = false }) {
+  return (
+    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+      <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" />
+      <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+      {off && <path d="M3 3l18 18" strokeWidth="2.6" />}
+    </svg>
+  );
+}
+
+function SpeakerIcon({ off = false }) {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" />
+      {off ? <path d="m22 9-6 6M16 9l6 6" /> : <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />}
+    </svg>
+  );
+}
+
+/** Your mic and speaker for the party's voice: green when on, red when off. */
+function VoiceButtons({ voice }) {
+  const { state: v, blocked, onTap } = voice;
+  const micOn = v.on && !v.muted;
+  const speakerOn = v.on && !v.speakerOff;
+  const style = (on) =>
+    `grid size-7 place-items-center border backdrop-blur disabled:cursor-not-allowed disabled:opacity-45 ${on ? 'border-success bg-success/25 text-success' : 'border-line bg-ink/80 text-fg/70 hover:text-fg'}`;
+  return (
+    <span className="flex items-center gap-1" role="group" aria-label="Party voice">
+      <button
+        type="button"
+        disabled={Boolean(blocked) || v.joining}
+        onClick={() => onTap('mic')}
+        aria-pressed={micOn}
+        aria-label={micOn ? 'Mic on. Turn it off' : 'Mic off. Turn it on to talk to your party'}
+        title={blocked ?? (v.joining ? 'Joining voice…' : micOn ? 'Mic on' : 'Mic off: tap to talk')}
+        className={style(micOn)}
+      >
+        <MicIcon off={!micOn} />
+      </button>
+      <button
+        type="button"
+        disabled={Boolean(blocked) || v.joining}
+        onClick={() => onTap('speaker')}
+        aria-pressed={speakerOn}
+        aria-label={speakerOn ? 'Hearing your party. Stop hearing them' : 'Not hearing your party. Tap to hear them'}
+        title={blocked ?? (speakerOn ? 'Hearing your party' : 'Tap to hear your party')}
+        className={style(speakerOn)}
+      >
+        <SpeakerIcon off={!speakerOn} />
+      </button>
+      {voice.note && (
+        <span className="clip-corner-sm border border-line bg-ink/80 px-1.5 py-0.5 text-[10px] text-fg/75" title={voice.note}>
+          🔒 <span className="lg:hidden">{voice.noteShort}</span>
+          <span className="hidden lg:inline">{voice.note}</span>
+        </span>
+      )}
+    </span>
   );
 }
 

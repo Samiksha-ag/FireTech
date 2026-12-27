@@ -253,6 +253,8 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           partyChat={state.party?.members.length > 1 ? <ChatPanel channel="party" state={state} actions={actions} level={state.profile?.level.level ?? 0} className="mt-2" /> : null}
           setup={setup}
           onOpen={setPage}
+          voiceEngine={actions.voice}
+          voice={state.voice}
           onOpenProfile={actions.openProfile}
           warOpen={state.war?.phase === 'open' && Boolean(state.profile?.campus)}
           cup={state.cup}

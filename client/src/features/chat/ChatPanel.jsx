@@ -1,15 +1,9 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CHAT, QUICK_CHAT } from '@firetech/shared/constants';
 import { VoiceEngine } from '../../realtime/voice.js';
 import { lineText, typingBlocked, voiceBlocked, linkLabel } from './chatText.js';
+import { useVoice } from './useVoice.js';
 
-const NO_VOICE = { wanted: false, joining: false, on: false, muted: false, links: {}, deafened: [], error: null };
-const noop = () => () => {};
-
-/** The voice engine's state, re-rendering when it changes. */
-function useVoice(engine) {
-  return useSyncExternalStore(engine?.subscribe ?? noop, engine?.getState ?? (() => NO_VOICE));
-}
 
 /**
  * Team chat (in a match) or party chat (on the home screen), with Quick Chat,

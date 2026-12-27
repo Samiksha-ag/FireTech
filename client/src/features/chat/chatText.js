@@ -26,6 +26,30 @@ export function voiceBlocked({ level, supported }) {
   return null;
 }
 
+/**
+ * What one tap on the lobby's mic or speaker button does, as steps for the voice
+ * engine. The first tap joins the party's voice (the browser asks for the mic
+ * once); turning both off leaves voice, so the mic is released.
+ *   mic:     off → on joins talking (and hearing); on → off mutes.
+ *   speaker: off → on joins listening with the mic off; on → off stops hearing.
+ */
+export function voiceSteps(v, button) {
+  if (!v.on) return button === 'mic' ? [['join', { muted: false }], ['speaker', false]] : [['join', { muted: true }], ['speaker', false]];
+  if (button === 'mic') {
+    if (v.muted) return [['mute', false]];
+    return v.speakerOff ? [['leave']] : [['mute', true]];
+  }
+  if (v.speakerOff) return [['speaker', false]];
+  return v.muted ? [['leave']] : [['speaker', true]];
+}
+
+/** A teammate's mic as the lobby shows it: 'on', 'off', or null when they aren't in voice. */
+export function micOf(voice, uid) {
+  if (voice?.channel !== 'party') return null;
+  const p = voice.peers.find((x) => x.uid === uid);
+  return p ? (p.muted ? 'off' : 'on') : null;
+}
+
 const LINKS = { connecting: 'connecting…', connected: 'connected', failed: "can't connect" };
 /** A teammate's call, as the voice row shows it. */
 export const linkLabel = (status) => LINKS[status] ?? '';

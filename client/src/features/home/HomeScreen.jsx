@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ARENAS, MATCHMAKING, characterById, languageName } from '@firetech/shared/constants';
+import { ARENAS, MATCHMAKING, VOICE, characterById, languageName } from '@firetech/shared/constants';
 import ProfileCard from './ProfileCard.jsx';
 import LobbyStage, { LobbyScenery } from './LobbyStage.jsx';
 import { stageSlots, partyCapacity, seatsLeft } from './lobbyText.js';
@@ -12,6 +12,9 @@ import { useNow } from '../../lib/useNow.js';
 import { openFriends } from '../../lib/uiEvents.js';
 import FindPlayer from '../friends/FindPlayer.jsx';
 import { loadLanguages } from '../../lib/preferences.js';
+import { VoiceEngine } from '../../realtime/voice.js';
+import { useVoice } from '../chat/useVoice.js';
+import { voiceBlocked, voiceSteps, micOf } from '../chat/chatText.js';
 
 /** Real people only, straight from the server: never padded, bots never counted. */
 export function onlineText({ online, inMatch, searching }) {
@@ -26,7 +29,7 @@ export function onlineText({ online, inMatch, searching }) {
  * your character turning in the middle, and the match you'll play with PLAY at
  * the bottom right. Modes, characters, learning and events open their own pages.
  */
-export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null }) {
   const [chatOpen, setChatOpen] = useState(false);
   const [finding, setFinding] = useState(false);
   const calm = useReducedMotion();
@@ -45,6 +48,30 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
   const slots = stageSlots({ me, party, characterId, level, capacity });
   const full = follower || seatsLeft(party, capacity) === 0;
   const go = (page) => () => onOpen(page);
+
+  // Party voice: the mic and speaker by your nameplate, your teammates' mics by theirs.
+  const v = useVoice(voiceEngine);
+  const teamed = (party?.members.length ?? 1) > 1;
+  useEffect(() => {
+    if (teamed) voiceEngine?.resume(); // back from a match with voice on: rejoin the party's voice
+  }, [voiceEngine, teamed]);
+  const tapVoice = (button) => {
+    for (const [op, arg] of voiceSteps(v, button)) {
+      if (op === 'join') voiceEngine.join(arg);
+      else if (op === 'mute') voiceEngine.setMuted(arg);
+      else if (op === 'speaker') voiceEngine.setSpeaker(arg);
+      else if (op === 'leave') voiceEngine.leave();
+    }
+  };
+  const whyNot = voiceBlocked({ level, supported: VoiceEngine.supported() });
+  const lobbyVoice = {
+    state: v,
+    blocked: !voiceEngine ? 'Voice is not ready' : !teamed ? 'Team up with a friend to talk' : whyNot,
+    note: teamed ? whyNot : null, // with a party, say why the buttons are off (no tooltips on phones)
+    noteShort: teamed && whyNot ? (VoiceEngine.supported() ? `LV ${VOICE.MIN_LEVEL}` : 'No mic') : null,
+    onTap: tapVoice,
+    micOf: (uid) => micOf(voice, uid),
+  };
 
   const rail = [
     { label: 'Ranks', icon: '🏆', page: 'leaderboard', hue: '#ffc01e' },
@@ -97,6 +124,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
         slots={slots}
         searching={searching}
         rating={profile?.rating ?? null}
+        voice={lobbyVoice}
         onInvite={full ? null : openFriends}
         className="bottom-0 left-16 right-[236px] top-12 sm:right-[270px] lg:left-28 lg:right-[360px] lg:top-16 portrait:bottom-56 portrait:left-2 portrait:right-2 portrait:top-32"
       />

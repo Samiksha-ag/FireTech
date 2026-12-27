@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { CHAT } from '@firetech/shared/constants';
 import { SERVER_EVENTS as S } from '@firetech/shared/events';
 import { matchReducer, initialState, addChatLine } from '../src/realtime/matchReducer.js';
-import { lineText, typingBlocked, unreadCount, voiceBlocked, linkLabel } from '../src/features/chat/chatText.js';
+import { lineText, typingBlocked, unreadCount, voiceBlocked, linkLabel, voiceSteps, micOf } from '../src/features/chat/chatText.js';
 
 const me = { uid: '100000001', username: 'ana' };
 const line = (id, from = '100000002', extra = {}) => ({ id, channel: 'team', from: { uid: from, username: `p${from}` }, text: `hi ${id}`, at: id, ...extra });
@@ -74,5 +74,35 @@ describe('chat in the reducer', () => {
     const s = matchReducer(initialState(me), ev(S.VOICE_PEERS, { channel: 'party', peers: [{ uid: me.uid, username: 'ana', muted: false }] }));
     assert.equal(s.voice.channel, 'party');
     assert.equal(s.voice.peers.length, 1);
+  });
+});
+
+describe('lobby voice buttons', () => {
+  const off = { on: false, muted: false, speakerOff: false };
+  test('first tap joins the party voice: the mic to talk, the speaker to only listen', () => {
+    assert.deepEqual(voiceSteps(off, 'mic'), [['join', { muted: false }], ['speaker', false]]);
+    assert.deepEqual(voiceSteps(off, 'speaker'), [['join', { muted: true }], ['speaker', false]]);
+  });
+
+  test('in voice, each button flips only itself', () => {
+    const talking = { on: true, muted: false, speakerOff: false };
+    assert.deepEqual(voiceSteps(talking, 'mic'), [['mute', true]]);
+    assert.deepEqual(voiceSteps(talking, 'speaker'), [['speaker', true]]);
+    assert.deepEqual(voiceSteps({ ...talking, muted: true }, 'mic'), [['mute', false]]);
+    assert.deepEqual(voiceSteps({ ...talking, speakerOff: true }, 'speaker'), [['speaker', false]]);
+  });
+
+  test('turning the last one off leaves voice, so the mic is released', () => {
+    assert.deepEqual(voiceSteps({ on: true, muted: false, speakerOff: true }, 'mic'), [['leave']]);
+    assert.deepEqual(voiceSteps({ on: true, muted: true, speakerOff: false }, 'speaker'), [['leave']]);
+  });
+
+  test("a teammate's mic shows only for the party's voice", () => {
+    const voice = { channel: 'party', peers: [{ uid: 'a', muted: false }, { uid: 'b', muted: true }] };
+    assert.equal(micOf(voice, 'a'), 'on');
+    assert.equal(micOf(voice, 'b'), 'off');
+    assert.equal(micOf(voice, 'c'), null);
+    assert.equal(micOf({ channel: 'team', peers: voice.peers }, 'a'), null);
+    assert.equal(micOf(null, 'a'), null);
   });
 });

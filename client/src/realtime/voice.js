@@ -38,8 +38,9 @@ export class VoiceEngine {
   /** uid → { pc, audio } */
   #calls = new Map();
   #peerMuted = new Set();
+  #speakerOff = false;
   #questionOpen = false;
-  #state = { wanted: false, joining: false, on: false, muted: false, links: {}, deafened: [], error: null };
+  #state = { wanted: false, joining: false, on: false, muted: false, speakerOff: false, links: {}, deafened: [], error: null };
 
   /** @param {{ emit(event, payload): void, myUid: string }} a */
   constructor({ emit, myUid }) {
@@ -106,8 +107,15 @@ export class VoiceEngine {
     if (off) this.#peerMuted.add(uid);
     else this.#peerMuted.delete(uid);
     const call = this.#calls.get(uid);
-    if (call) call.audio.muted = off;
+    if (call) call.audio.muted = off || this.#speakerOff;
     this.#set({ deafened: [...this.#peerMuted] });
+  }
+
+  /** The speaker: off stops hearing everyone (only on this device), including teammates who join later. */
+  setSpeaker(off) {
+    this.#speakerOff = off;
+    for (const [uid, call] of this.#calls) call.audio.muted = off || this.#peerMuted.has(uid);
+    this.#set({ speakerOff: off });
   }
 
   /** VOICE.DURING_ROUNDS false: every mic goes quiet while a question is open. */
@@ -176,7 +184,7 @@ export class VoiceEngine {
     const pc = new RTCPeerConnection({ iceServers: this.#iceServers });
     const audio = new Audio();
     audio.autoplay = true;
-    audio.muted = this.#peerMuted.has(uid);
+    audio.muted = this.#speakerOff || this.#peerMuted.has(uid);
     for (const track of this.#stream.getAudioTracks()) pc.addTrack(track, this.#stream);
     pc.ontrack = (e) => {
       audio.srcObject = e.streams[0] ?? new MediaStream([e.track]);
