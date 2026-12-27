@@ -4,6 +4,9 @@
 @import "@fontsource/rajdhani/latin-600.css";
 @import "@fontsource/rajdhani/latin-700.css";
 
+/* A phone held sideways: wide but short. The match and lobby lay out side by side there. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 540px));
+
 /* One accent for the player's own state, one for danger, one for success. Restraint everywhere else. */
 @theme {
   --color-ink: #07090d;

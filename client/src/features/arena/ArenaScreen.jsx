@@ -37,8 +37,8 @@ export default function ArenaScreen({ state, actions }) {
   const hasMates = Boolean(team) && players.some((p) => p.team === team && !p.isBot && p.uid !== me.uid);
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col px-3 pb-6 pt-3 sm:px-4 lg:max-w-6xl lg:px-6">
-      <div className="mb-2 flex items-center justify-between gap-3">
+    <main className="mx-auto flex min-h-screen max-w-2xl flex-col px-3 pb-6 pt-3 sm:px-4 lg:max-w-6xl lg:px-6 short:max-w-none short:px-4 short:pb-3 short:pt-2">
+      <div className="mb-2 flex items-center justify-between gap-3 short:mb-1">
         <span className="truncate text-[11px] font-bold uppercase tracking-widest text-muted">
           {ARENAS.find((a) => a.id === match.arena)?.name.replace(' Arena', '')} · {tierLabel(match.difficulty)}
           {match.language && <span className="normal-case"> · {languageName(match.language)}</span>}
@@ -89,7 +89,7 @@ export default function ArenaScreen({ state, actions }) {
         />
       )}
 
-      {/* Phones and tablets: the players in a row above the question. Laptops: a side column with your fighter on top. */}
+      {/* Phones and tablets: the players in a row above the question (sideways phones: question left, answers right). Laptops: a side column with your fighter on top. */}
       <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-x-6">
       {inRounds && <section aria-label="Players" className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 lg:sticky lg:top-3 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-3 lg:grid-cols-1 lg:gap-1.5">
         {mine && <MyFighter player={mine} level={state.profile?.level.level ?? 0} />}
@@ -111,7 +111,7 @@ export default function ArenaScreen({ state, actions }) {
         </div>
       )}
 
-      <div className={`mt-3 flex-1 lg:col-start-1 ${inRounds ? '' : 'lg:col-span-2'}`}>
+      <div className={`mt-3 flex-1 lg:col-start-1 short:mt-1 ${inRounds ? '' : 'lg:col-span-2'}`}>
         {/* The lineup stays up through the first countdown; the lobby itself lasts only until everyone loads. */}
         {(match.phase === 'LOBBY' || (match.phase === 'COUNTDOWN' && !round)) && (
           <Lobby match={match} players={players} me={me} startsAt={match.phase === 'COUNTDOWN' ? match.phaseEndsAt : null} />
@@ -176,7 +176,7 @@ function MyFighter({ player, level }) {
   const c = characterById(player.characterId);
   return (
     <div
-      className="clip-corner relative hidden h-56 items-end justify-center overflow-hidden border border-line lg:flex"
+      className="clip-corner relative hidden h-56 items-end justify-center overflow-hidden border border-line lg:flex short:hidden"
       style={{ background: `radial-gradient(ellipse 60% 55% at 50% 70%, ${c.primary}40, transparent 70%), linear-gradient(180deg, #0b1220, #07090d)` }}
     >
       <CharacterFigure characterId={c.id} level={level} height={200} locked={!player.alive} className="mb-1" />
@@ -324,7 +324,7 @@ function Round({ round, reveal, spectating, actions, abilities = [], othersUsed 
   }
 
   return (
-    <section aria-label={`Round ${round.roundIndex + 1}`}>
+    <section aria-label={`Round ${round.roundIndex + 1}`} className="short:grid short:grid-flow-dense short:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] short:content-start short:gap-x-3 short:[&>*]:col-start-1">
       <header className="flex items-center gap-3">
         <CountdownRing deadlineAt={round.deadlineAt} windowMs={round.windowMs} frozen={Boolean(reveal)} tick={!round.submitted} />
         <div className="min-w-0 flex-1">
@@ -347,7 +347,7 @@ function Round({ round, reveal, spectating, actions, abilities = [], othersUsed 
         initial={reduce ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="clip-corner mt-3 border border-line bg-panel p-4"
+        className="clip-corner mt-3 border border-line bg-panel p-4 short:mt-2 short:p-3"
       >
         <p className="text-[15px] font-semibold leading-snug">{question.prompt}</p>
         {question.codeBlock && (
@@ -364,7 +364,7 @@ function Round({ round, reveal, spectating, actions, abilities = [], othersUsed 
         </p>
       )}
 
-      <div className="mt-3 space-y-2 lg:grid lg:grid-cols-2 lg:gap-2 lg:space-y-0">
+      <div className="mt-3 space-y-2 lg:grid lg:grid-cols-2 lg:gap-2 lg:space-y-0 short:col-start-2! short:row-span-6 short:row-start-1 short:mt-0 short:space-y-1.5">
         {question.options.map((o, i) => (
           <OptionCard
             key={o.id}
@@ -490,7 +490,7 @@ function BattleHud({ players, mine, round, resolving, teams = false }) {
   const damage = round?.damage ?? 0;
   const zone = Math.min(1, damage / DAMAGE_CAP);
   return (
-    <section aria-label="Battle status" className="clip-corner-sm mb-2 grid grid-cols-[auto_1fr_auto] items-center gap-3 border border-line bg-panel px-3 py-1.5">
+    <section aria-label="Battle status" className="clip-corner-sm mb-2 grid grid-cols-[auto_1fr_auto] items-center gap-3 border border-line bg-panel px-3 py-1.5 short:mb-1 short:py-1">
       <div className="text-center leading-none">
         <motion.div key={alive} initial={{ scale: 1.5, color: '#f43f5e' }} animate={{ scale: 1, color: '#e6edf3' }} className="font-mono text-xl font-black tabular-nums">
           {alive}

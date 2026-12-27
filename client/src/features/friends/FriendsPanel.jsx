@@ -22,10 +22,11 @@ export function sortFriends(list) {
 }
 
 /**
- * The friends section: a fixed column on the right of wide screens, and a
- * button that opens the same panel as a drawer on phones and narrow windows.
+ * The friends section: a drawer that slides in from the right on every screen,
+ * so the lobby keeps the whole screen. A corner button opens it on pages that
+ * have no Friends button of their own (`launcher`).
  */
-export default function FriendsDock({ me, friends, blocked = [], recent = null, search, party, actions }) {
+export default function FriendsDock({ me, friends, blocked = [], recent = null, search, party, actions, launcher = true }) {
   const [open, setOpen] = useState(false);
   const online = friends?.friends.filter((f) => f.status !== PRESENCE.OFFLINE).length ?? 0;
   const requests = friends?.incoming.length ?? 0;
@@ -46,14 +47,11 @@ export default function FriendsDock({ me, friends, blocked = [], recent = null, 
 
   return (
     <>
-      <aside className="fixed inset-y-0 right-0 hidden w-80 border-l border-line bg-panel xl:flex xl:flex-col" aria-label="Friends">
-        <FriendsPanel me={me} friends={friends} blocked={blocked} recent={recent} search={search} party={party} actions={actions} />
-      </aside>
-
+      {launcher && (
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="clip-corner-sm fixed bottom-4 right-4 z-30 flex items-center gap-2 border-2 border-accent bg-panel-2 px-3 py-2 font-display text-sm font-bold uppercase tracking-wider shadow-lg xl:hidden"
+        className="clip-corner-sm fixed bottom-4 right-4 z-30 flex items-center gap-2 border-2 border-accent bg-panel-2 px-3 py-2 font-display text-sm font-bold uppercase tracking-wider shadow-lg"
         aria-label={`Friends: ${online} online${requests ? `, ${requests} new requests` : ''}`}
       >
         <span aria-hidden className="text-accent">
@@ -63,10 +61,11 @@ export default function FriendsDock({ me, friends, blocked = [], recent = null, 
         <span className="font-mono text-xs text-success">{online}</span>
         {requests > 0 && <span className="grid size-5 place-items-center bg-danger font-mono text-[11px] text-white">{requests}</span>}
       </button>
+      )}
 
       <AnimatePresence>
         {open && (
-          <motion.div className="fixed inset-0 z-40 xl:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.div className="fixed inset-0 z-40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <button type="button" aria-label="Close friends" className="absolute inset-0 bg-ink/70" onClick={() => setOpen(false)} />
             <motion.aside
               role="dialog"

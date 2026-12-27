@@ -1,6 +1,8 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { characterById } from '@firetech/shared/constants';
 import CharacterFigure from '../../components/CharacterFigure.jsx';
+import TurntableFigure from '../../components/TurntableFigure.jsx';
+import RankBadge from '../../components/RankBadge.jsx';
 
 // Fixed spots for the floating sparks, so the stage looks the same on every render.
 const SPARKS = [
@@ -11,11 +13,36 @@ const SPARKS = [
 /**
  * The lobby: your character on a glowing stage, party members beside you and
  * open seats that invite friends. While searching, rings pulse under your feet.
+ * `bare` drops the frame and fills its parent (the full-screen lobby, whose
+ * scenery sits behind it); there your own character turns on a turntable.
  */
-export default function LobbyStage({ slots, searching = false, onInvite = null, className = '' }) {
+export default function LobbyStage({ slots, searching = false, onInvite = null, className = '', bare = false, rating = null }) {
   const calm = useReducedMotion();
   const self = slots.find((s) => s.self);
   const hue = characterById(self?.characterId).primary;
+
+  if (bare) {
+    return (
+      <section aria-label="Lobby" className={`absolute ${className}`}>
+        {slots.map((slot) => (
+          <Seat key={slot.uid} slot={slot} searching={searching && slot.self} calm={calm} onInvite={onInvite} bare rating={slot.self ? rating : null} />
+        ))}
+        <AnimatePresence>
+          {searching && (
+            <motion.p
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-x-0 top-0 text-center font-display text-sm font-bold uppercase tracking-[0.3em]"
+              style={{ color: hue }}
+            >
+              Searching…
+            </motion.p>
+          )}
+        </AnimatePresence>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -85,9 +112,54 @@ export function StageBackdrop({ hue, calm }) {
   );
 }
 
-function Seat({ slot, searching, calm, onInvite }) {
-  const height = `${78 * slot.scale}%`;
-  const place = { left: `${slot.x}%`, bottom: '8%', height, zIndex: slot.self ? 3 : 2 };
+// The far city: towers of servers with lit windows, the same on every render.
+const TOWERS = Array.from({ length: 34 }, (_, i) => {
+  const r = (n) => (Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1;
+  const w = 26 + Math.abs(r(1)) * 34;
+  const h = 70 + Math.abs(r(2)) * 190;
+  return { x: i * 48 + Math.abs(r(3)) * 14 - 20, w, h, lit: Math.abs(r(4)) };
+});
+
+/** The full-screen lobby's world: night sky in your colour, a server city, a glowing ring behind you, and the stage floor. */
+export function LobbyScenery({ hue, calm }) {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden" style={{ background: `radial-gradient(ellipse 60% 55% at 50% 58%, ${hue}30, transparent 70%), linear-gradient(180deg, #050812 0%, #0a1326 45%, #07090d 100%)` }}>
+      <svg className="absolute inset-x-0 bottom-[38%] h-[48%] w-full" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="lobby-tower" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#111c33" />
+            <stop offset="1" stopColor="#070b16" />
+          </linearGradient>
+        </defs>
+        {TOWERS.map((t, i) => (
+          <g key={i} opacity={0.55 + (i % 3) * 0.15}>
+            <rect x={t.x} y={300 - t.h} width={t.w} height={t.h} fill="url(#lobby-tower)" />
+            <rect x={t.x} y={300 - t.h} width={t.w} height="2" fill={hue} opacity="0.5" />
+            {Array.from({ length: Math.floor(t.h / 22) }, (_, j) =>
+              (j + i) % 3 === 0 || t.lit > 0.7 ? <rect key={j} x={t.x + 5} y={300 - t.h + 10 + j * 22} width={t.w - 10} height="3" fill={hue} opacity={0.18 + ((j * 7 + i) % 5) * 0.06} /> : null,
+            )}
+          </g>
+        ))}
+        <rect x="0" y="296" width="1600" height="4" fill={hue} opacity="0.35" />
+      </svg>
+      {/* the ring behind your character */}
+      <motion.div
+        className="absolute left-1/2 top-[44%] aspect-square h-[62%] -translate-x-1/2 -translate-y-1/2"
+        style={{ borderRadius: '50%', border: `2px solid ${hue}55`, boxShadow: `0 0 60px ${hue}44, inset 0 0 60px ${hue}22` }}
+        animate={calm ? undefined : { rotate: 360 }}
+        transition={{ repeat: Infinity, duration: 40, ease: 'linear' }}
+      >
+        <div className="absolute inset-[6%]" style={{ borderRadius: '50%', border: `1px dashed ${hue}44` }} />
+      </motion.div>
+      <StageBackdrop hue={hue} calm={calm} />
+      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 85% 80% at 50% 50%, transparent 55%, #000a 100%)' }} />
+    </div>
+  );
+}
+
+function Seat({ slot, searching, calm, onInvite, bare = false, rating = null }) {
+  const height = `${(bare ? 72 : 78) * slot.scale}%`;
+  const place = { left: `${slot.x}%`, bottom: bare ? '15%' : '8%', height, zIndex: slot.self ? 3 : 2 };
 
   if (slot.kind === 'open') {
     return (
@@ -112,6 +184,36 @@ function Seat({ slot, searching, calm, onInvite }) {
   }
 
   const c = characterById(slot.characterId);
+  if (bare && slot.self) {
+    return (
+      <div className="absolute flex -translate-x-1/2 flex-col items-center justify-end" style={place}>
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.div
+            key={c.id}
+            className="relative min-h-0 flex-1"
+            initial={calm ? false : { opacity: 0, y: 24, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+          >
+            <TurntableFigure characterId={c.id} level={slot.level} className="h-full" />
+          </motion.div>
+        </AnimatePresence>
+        <Platform hue={c.primary} pulse={searching} calm={calm} />
+        {/* the nameplate under your feet */}
+        <div className="clip-corner-sm absolute -bottom-[17%] flex items-center gap-1.5 whitespace-nowrap border bg-ink/80 px-2 py-0.5 backdrop-blur" style={{ borderColor: `${c.primary}99` }}>
+          {rating != null && <RankBadge rating={rating} size={18} />}
+          <span className="font-display text-sm font-bold uppercase tracking-wide">
+            {slot.leader && <span className="text-warn">★ </span>}
+            {slot.username}
+          </span>
+          <span className="font-mono text-[10px]" style={{ color: c.primary }}>
+            LV {slot.level}
+          </span>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="absolute flex -translate-x-1/2 flex-col items-center justify-end" style={place}>
       <div className="mb-1 whitespace-nowrap text-center leading-tight">

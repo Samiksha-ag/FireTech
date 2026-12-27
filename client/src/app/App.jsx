@@ -6,6 +6,7 @@ import AccountSettings from '../features/account/AccountSettings.jsx';
 import ArenaScreen from '../features/arena/ArenaScreen.jsx';
 import ResultScreen from '../features/results/ResultScreen.jsx';
 import FriendsDock from '../features/friends/FriendsPanel.jsx';
+import RotateGate from '../components/RotateGate.jsx';
 import PartyInvite from '../features/party/PartyInvite.jsx';
 import ChatPanel from '../features/chat/ChatPanel.jsx';
 import CupInvite from '../features/cup/CupInvite.jsx';
@@ -110,10 +111,10 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
     } else if (!practising && page === 'practice') setPage(practiceFrom); // refused or closed
   }, [practising]); // eslint-disable-line react-hooks/exhaustive-deps -- only a session starting or ending moves the page
 
+  const lobby = !onPage && (screen === 'home' || screen === 'queue');
+
   return (
     <>
-      {/* On wide screens the Friends column is fixed on the right: pages centre in the space left of it. */}
-      <div className={screen === 'match' ? undefined : 'xl:pr-80'}>
       {onPage && page === 'leaderboard' && (
         <LeaderboardScreen
           me={state.me}
@@ -174,7 +175,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onBack={() => setPage('home')}
         />
       )}
-      {!onPage && (screen === 'home' || screen === 'queue') && (
+      {lobby && (
         <HomeScreen
           me={state.me}
           profile={state.profile}
@@ -236,9 +237,10 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           }}
         />
       )}
-      </div>
-      {/* Friends live beside the lobby and the results, never over a round in play. */}
-      {screen !== 'match' && <FriendsDock me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={actions} />}
+      {/* Phones and tablets play sideways: held upright, this asks to turn. */}
+      <RotateGate />
+      {/* Friends slide in from the right, never over a round in play. The lobby has its own Friends button. */}
+      {screen !== 'match' && <FriendsDock launcher={!lobby} me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={actions} />}
       {screen !== 'match' && <PartyInvite invites={state.partyInvites} onRespond={actions.respondParty} />}
       {screen !== 'match' && <CupInvite invites={state.cupInvites} onRespond={actions.respondCup} />}
       {screen !== 'match' && <ProfileModal view={state.profileView} me={state.me} friends={state.friends} blocked={state.blocked} reported={state.reported} actions={actions} />}
@@ -260,10 +262,10 @@ function Toast({ toast, onClear }) {
       {toast && (
         <motion.div
           role={toast.kind === 'info' ? 'status' : 'alert'}
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 16 }}
-          className={`clip-corner-sm fixed inset-x-3 bottom-16 z-50 mx-auto max-w-md border bg-panel-2 px-4 py-3 text-sm xl:bottom-4 ${
+          exit={{ opacity: 0, y: -16 }}
+          className={`clip-corner-sm fixed inset-x-3 top-3 z-50 mx-auto max-w-md border bg-panel-2 px-4 py-3 text-sm shadow-xl ${
             toast.kind === 'info' ? 'border-accent/60' : 'border-danger/60'
           }`}
         >

@@ -9,16 +9,19 @@ const SHELL = '#121b28';
 // Characters whose look is a long coat over the suit.
 const COATS = new Set(['hood', 'cap']);
 const HEAD_AT = 'translate(60 45) scale(1.12) translate(-50 -45)';
+const TORSO = 'M34 77 C42 69.5 78 69.5 86 77 L82 104 C80 116 78 123 76 130 L44 130 C42 123 40 116 38 104 Z';
+const COAT = 'M39 92 L27 182 L46 176 L60 182 L74 176 L93 182 L81 92 Z';
 
 /**
  * A FireTech character from head to boots, for the lobby stage. Original art:
  * a person in an armoured suit tinted in the character's colours with a neon
  * rim, and the code glyph glowing on the chest. The look grows with `level`
  * (see LOOK_TIERS): neon stripes, an aura, energy wings, an orbit ring, then a
- * fire aura. Pure SVG, 120 × 220. `idle` makes it breathe; it stays still for
- * players who ask for less motion.
+ * fire aura. Pure SVG, 120 × 220. `facing="back"` draws it from behind, for
+ * the lobby turntable. `idle` makes it breathe; it stays still for players who
+ * ask for less motion.
  */
-export default function CharacterFigure({ characterId, level = 0, height = 240, idle = true, locked = false, className = '', title }) {
+export default function CharacterFigure({ characterId, level = 0, facing = 'front', height = 240, idle = true, locked = false, className = '', title }) {
   const c = characterById(characterId);
   const look = lookFor(c.id);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -32,6 +35,42 @@ export default function CharacterFigure({ characterId, level = 0, height = 240, 
   const sway = (dir) => (still ? undefined : { rotate: [0, dir * 2.5, 0] });
   const loop = (duration, delay = 0) => ({ repeat: Infinity, duration, delay, ease: 'easeInOut' });
   const coat = COATS.has(c.gear);
+  const back = facing === 'back';
+
+  // Long hair and hoods: behind the body from the front, drawn with the head from behind.
+  const hangingHair = (
+    <motion.g animate={breathe} transition={loop(3.2)}>
+      <g transform={HEAD_AT}>
+        <motion.g animate={breathe} transition={loop(3.2, 0.15)}>
+          <CharacterHead c={c} part="back" />
+        </motion.g>
+      </g>
+    </motion.g>
+  );
+  // A coat hangs behind the legs from the front and over them from behind.
+  const coatEl = coat && (
+    <motion.g animate={still ? undefined : { skewX: [0, 1.5, 0] }} transition={loop(3.2)} style={{ originX: '60px', originY: '96px' }}>
+      <path d={COAT} fill={BODY} stroke={p} strokeWidth="1.4" strokeLinejoin="round" />
+      <path d={COAT} fill={s} opacity={back ? 0.55 : 0.45} />
+      <path d="M31 168 L46 163 L60 168 L74 163 L89 168" fill="none" stroke={p} strokeWidth="1" opacity="0.6" />
+      {back && <path d="M60 96 L60 182" stroke={p} strokeWidth="1" opacity="0.5" />}
+    </motion.g>
+  );
+  const legs = (
+    <>
+      <Limb d="M51 132 L49.5 168 L49 196" width={15} p={p} s={s} />
+      <Limb d="M69 132 L70.5 168 L71 196" width={15} p={p} s={s} />
+      <path d="M46.5 142 L46 160 M73.5 142 L74 160" stroke={p} strokeWidth={tier >= 1 ? 1.8 : 1} opacity={tier >= 1 ? 1 : 0.7} filter={neon} />
+      {tier >= 1 && <path d="M52.5 174 L52 190 M67.5 174 L68 190" stroke={p} strokeWidth="2.2" filter={neon} />}
+      {!back && <rect x="43.5" y="163" width="12" height="9" rx="2" fill={`url(#${ids.plate})`} stroke={p} strokeWidth="1.1" />}
+      {!back && <rect x="64.5" y="163" width="12" height="9" rx="2" fill={`url(#${ids.plate})`} stroke={p} strokeWidth="1.1" />}
+      <path d="M44 129 L76 129 L72 144 L60 149 L48 144 Z" fill={BODY} stroke={p} strokeWidth="1.2" />
+      <path d="M44 129 L76 129 L72 144 L60 149 L48 144 Z" fill={s} opacity="0.35" />
+      <path d="M40 193 L58 193 L59 206 Q59 211 54 211 L38 211 Q33.5 211 35 206 Z" fill={`url(#${ids.plate})`} stroke={p} strokeWidth="1.4" />
+      <path d="M62 193 L80 193 L85 206 Q86.5 211 82 211 L66 211 Q61 211 61 206 Z" fill={`url(#${ids.plate})`} stroke={p} strokeWidth="1.4" />
+      <path d="M36.5 208.5 L57.5 208.5 M62.5 208.5 L84 208.5" stroke={p} strokeWidth="1.5" filter={neon} />
+    </>
+  );
 
   return (
     <svg
@@ -88,59 +127,48 @@ export default function CharacterFigure({ characterId, level = 0, height = 240, 
           transition={loop(2.6)}
         />
       )}
-      {/* LV 40+: energy wings from the shoulders */}
-      {tier >= 3 && <Wings p={p} neon={neon} still={still} loop={loop} />}
-      {/* LV 60+: the back half of the orbit ring */}
+      {/* LV 40+: energy wings, behind you from the front, over your back from behind */}
+      {tier >= 3 && !back && <Wings p={p} neon={neon} still={still} loop={loop} />}
+      {/* LV 60+: the far half of the orbit ring */}
       {tier >= 4 && <OrbitRing p={p} neon={neon} half="back" still={still} />}
       {/* LV 80+: flames rising around the legs */}
       {tier >= 5 && <Flames fill={`url(#${ids.fire})`} soft={`url(#${ids.soft})`} p={p} still={still} />}
 
-      {/* long hair and hoods hang behind the body */}
-      <motion.g animate={breathe} transition={loop(3.2)}>
-        <g transform={HEAD_AT}>
-          <motion.g animate={breathe} transition={loop(3.2, 0.15)}>
-            <CharacterHead c={c} part="back" />
-          </motion.g>
-        </g>
-      </motion.g>
-
-      {/* coat, behind the legs */}
-      {coat && (
-        <motion.g animate={still ? undefined : { skewX: [0, 1.5, 0] }} transition={loop(3.2)} style={{ originX: '60px', originY: '96px' }}>
-          <path d="M39 92 L27 182 L46 176 L60 182 L74 176 L93 182 L81 92 Z" fill={BODY} stroke={p} strokeWidth="1.4" strokeLinejoin="round" />
-          <path d="M39 92 L27 182 L46 176 L60 182 L74 176 L93 182 L81 92 Z" fill={s} opacity="0.45" />
-          <path d="M31 168 L46 163 L60 168 L74 163 L89 168" fill="none" stroke={p} strokeWidth="1" opacity="0.6" />
-        </motion.g>
-      )}
-
-      {/* legs and boots */}
-      <Limb d="M51 132 L49.5 168 L49 196" width={15} p={p} s={s} />
-      <Limb d="M69 132 L70.5 168 L71 196" width={15} p={p} s={s} />
-      <path d="M46.5 142 L46 160 M73.5 142 L74 160" stroke={p} strokeWidth={tier >= 1 ? 1.8 : 1} opacity={tier >= 1 ? 1 : 0.7} filter={neon} />
-      {tier >= 1 && <path d="M52.5 174 L52 190 M67.5 174 L68 190" stroke={p} strokeWidth="2.2" filter={neon} />}
-      <rect x="43.5" y="163" width="12" height="9" rx="2" fill={`url(#${ids.plate})`} stroke={p} strokeWidth="1.1" />
-      <rect x="64.5" y="163" width="12" height="9" rx="2" fill={`url(#${ids.plate})`} stroke={p} strokeWidth="1.1" />
-      <path d="M44 129 L76 129 L72 144 L60 149 L48 144 Z" fill={BODY} stroke={p} strokeWidth="1.2" />
-      <path d="M44 129 L76 129 L72 144 L60 149 L48 144 Z" fill={s} opacity="0.35" />
-      <path d="M40 193 L58 193 L59 206 Q59 211 54 211 L38 211 Q33.5 211 35 206 Z" fill={`url(#${ids.plate})`} stroke={p} strokeWidth="1.4" />
-      <path d="M62 193 L80 193 L85 206 Q86.5 211 82 211 L66 211 Q61 211 61 206 Z" fill={`url(#${ids.plate})`} stroke={p} strokeWidth="1.4" />
-      <path d="M36.5 208.5 L57.5 208.5 M62.5 208.5 L84 208.5" stroke={p} strokeWidth="1.5" filter={neon} />
+      {!back && hangingHair}
+      {!back && coatEl}
+      {legs}
+      {back && coatEl}
 
       <motion.g animate={breathe} transition={loop(3.2)}>
         {/* neck and torso */}
         <rect x="54" y="58" width="12" height="16" fill={look.shade} />
-        <path d="M34 77 C42 69.5 78 69.5 86 77 L82 104 C80 116 78 123 76 130 L44 130 C42 123 40 116 38 104 Z" fill={BODY} stroke={p} strokeWidth="1.5" />
-        <path d="M34 77 C42 69.5 78 69.5 86 77 L82 104 C80 116 78 123 76 130 L44 130 C42 123 40 116 38 104 Z" fill={s} opacity="0.4" />
-        <path d="M34 77 C42 69.5 78 69.5 86 77 L82 104 C80 116 78 123 76 130 L44 130 C42 123 40 116 38 104 Z" fill={`url(#${ids.sheen})`} />
-        <path d="M45 81 L75 81 L72 108 L60 116 L48 108 Z" fill={`url(#${ids.plate})`} stroke={p} strokeWidth={tier >= 1 ? 1.6 : 1.1} filter={tier >= 1 ? neon : undefined} />
-        <path d="M49 112 L60 119.5 L71 112" fill="none" stroke={p} strokeWidth="0.9" opacity="0.6" />
-        <path d="M49 71.5 L60 80 L71 71.5" fill="none" stroke={p} strokeWidth="1.3" opacity="0.8" />
-        <circle cx="60" cy="98" r="10" fill={p} opacity="0.12" />
-        <text x="60" y="102.5" textAnchor="middle" fontFamily="ui-monospace, Consolas, monospace" fontWeight="800" fontSize="12" fill={p} filter={neon}>
-          {c.glyph}
-        </text>
-        <rect x="43" y="124.5" width="34" height="7" rx="1" fill={SHELL} stroke={p} strokeWidth="1" />
-        <rect x="56.5" y="125.5" width="7" height="5" fill={p} filter={neon} />
+        <path d={TORSO} fill={BODY} stroke={p} strokeWidth="1.5" />
+        <path d={TORSO} fill={s} opacity="0.4" />
+        <path d={TORSO} fill={`url(#${ids.sheen})`} />
+        {back ? (
+          <>
+            {/* the back plate: a spine line and the glyph worn like a jersey number */}
+            <path d="M44 79 L76 79 L74 110 L60 118 L46 110 Z" fill={`url(#${ids.plate})`} stroke={p} strokeWidth={tier >= 1 ? 1.6 : 1.1} filter={tier >= 1 ? neon : undefined} />
+            <path d="M60 72 L60 79 M60 118 L60 124" stroke={p} strokeWidth="1.2" opacity="0.7" />
+            <path d="M48 72 Q60 76 72 72" fill="none" stroke={p} strokeWidth="1.3" opacity="0.8" />
+            <text x="60" y="104" textAnchor="middle" fontFamily="ui-monospace, Consolas, monospace" fontWeight="800" fontSize="15" fill={p} filter={neon}>
+              {c.glyph}
+            </text>
+            <rect x="43" y="124.5" width="34" height="7" rx="1" fill={SHELL} stroke={p} strokeWidth="1" />
+          </>
+        ) : (
+          <>
+            <path d="M45 81 L75 81 L72 108 L60 116 L48 108 Z" fill={`url(#${ids.plate})`} stroke={p} strokeWidth={tier >= 1 ? 1.6 : 1.1} filter={tier >= 1 ? neon : undefined} />
+            <path d="M49 112 L60 119.5 L71 112" fill="none" stroke={p} strokeWidth="0.9" opacity="0.6" />
+            <path d="M49 71.5 L60 80 L71 71.5" fill="none" stroke={p} strokeWidth="1.3" opacity="0.8" />
+            <circle cx="60" cy="98" r="10" fill={p} opacity="0.12" />
+            <text x="60" y="102.5" textAnchor="middle" fontFamily="ui-monospace, Consolas, monospace" fontWeight="800" fontSize="12" fill={p} filter={neon}>
+              {c.glyph}
+            </text>
+            <rect x="43" y="124.5" width="34" height="7" rx="1" fill={SHELL} stroke={p} strokeWidth="1" />
+            <rect x="56.5" y="125.5" width="7" height="5" fill={p} filter={neon} />
+          </>
+        )}
 
         {/* arms swing a little, each from its shoulder */}
         <motion.g style={{ originX: '33px', originY: '82px' }} animate={sway(1)} transition={loop(3.2)}>
@@ -162,11 +190,13 @@ export default function CharacterFigure({ characterId, level = 0, height = 240, 
         {/* head, a little bigger than the portrait's, on the figure's centre line */}
         <g transform={HEAD_AT}>
           <motion.g animate={breathe} transition={loop(3.2, 0.15)}>
-            <CharacterHead c={c} neon={neon} />
+            {back && <CharacterHead c={c} part="back" />}
+            <CharacterHead c={c} neon={neon} part={back ? 'rear' : 'front'} />
           </motion.g>
         </g>
       </motion.g>
 
+      {tier >= 3 && back && <Wings p={p} neon={neon} still={still} loop={loop} />}
       {tier >= 4 && <OrbitRing p={p} neon={neon} half="front" still={still} />}
     </svg>
   );

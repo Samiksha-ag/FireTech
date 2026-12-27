@@ -8,12 +8,14 @@ const FACE = 'M35 40 C35 26 43 21 50 21 C57 21 65 26 65 40 L65 47 C65 58 58 66 5
  * A character's head as a person: face, eyes in the character's colour, hair
  * and head gear. Drawn on a 100 × 100 head centred at (50, 45). Long hair and
  * hoods hang behind the body, so draw part="back" before the body and
- * part="front" after it.
+ * part="front" after it. Seen from behind (the lobby turntable), part="rear"
+ * is the back of the head, and part="back" is drawn over the body instead.
  */
 export default function CharacterHead({ c, neon, part = 'front' }) {
   const look = lookFor(c.id);
   const p = c.primary;
   if (part === 'back') return <Back c={c} look={look} p={p} />;
+  if (part === 'rear') return <Rear c={c} look={look} p={p} neon={neon} />;
   return (
     <g>
       <ellipse cx="34.5" cy="47" rx="2.8" ry="4.6" fill={look.shade} />
@@ -181,6 +183,71 @@ function Gear({ c, look, p, neon }) {
               <circle cx={x} cy="33" r="3" fill={p} opacity="0.55" />
             </g>
           ))}
+        </g>
+      );
+    default:
+      return null;
+  }
+}
+
+/** The back of the head: ears, hair (or a shaved head) and the gear's strap, shell or band. */
+function Rear({ c, look, p, neon }) {
+  const rim = { stroke: p, strokeWidth: 0.8, strokeOpacity: 0.55 };
+  const shaved = look.style === 'mohawk';
+  return (
+    <g>
+      <ellipse cx="34.5" cy="47" rx="2.8" ry="4.6" fill={look.shade} />
+      <ellipse cx="65.5" cy="47" rx="2.8" ry="4.6" fill={look.shade} />
+      <path d={FACE} fill={shaved ? look.shade : look.hair} {...(shaved ? {} : rim)} />
+      {!shaved && <path d="M40 30 C45 26 55 26 60 30 M38 40 C45 36 55 36 62 40" fill="none" stroke="#000" strokeOpacity="0.18" strokeWidth="1.2" />}
+      {/* the nape: a little skin between the hair and the collar */}
+      {!['long', 'bob'].includes(look.style) && <path d="M42 60 C45 64 55 64 58 60 L57 66 C54 67 46 67 43 66 Z" fill={look.shade} />}
+      {look.style === 'spiky' && <path d="M36 32 L33 22 L40 26 L42 16 L48 23 L52 13 L56 22 L62 16 L62 26 L68 24 L64 33 Z" fill={look.hair} {...rim} />}
+      {look.style === 'bun' && <circle cx="50" cy="17" r="7" fill={look.hair} {...rim} />}
+      {shaved && <path d="M45 21 C47 18 53 18 55 21 L56 60 C53 62 47 62 44 60 Z" fill={look.hair} filter={neon} />}
+      <RearGear c={c} p={p} neon={neon} />
+    </g>
+  );
+}
+
+function RearGear({ c, p, neon }) {
+  switch (c.gear) {
+    case 'helmet':
+      return (
+        <g>
+          <path d="M31 50 C29 26 39 17 50 17 C61 17 71 26 69 50 C69 56 64 60 50 60 C36 60 31 56 31 50 Z" fill={SHELL} stroke={p} strokeWidth="1.4" />
+          <path d="M50 17 L50 58" stroke={p} strokeWidth="2" filter={neon} />
+          <path d="M36 50 Q50 55 64 50" fill="none" stroke={p} strokeWidth="1" opacity="0.7" />
+        </g>
+      );
+    case 'hood':
+      return <path d="M32 60 C28 36 37 19 50 18 C63 19 72 36 68 60 C62 63 38 63 32 60 Z" fill={DARK} stroke={p} strokeWidth="1.4" />;
+    case 'headset':
+      return (
+        <g>
+          <path d="M31 47 C31 19 69 19 69 47" fill="none" stroke={p} strokeWidth="2.6" />
+          <rect x="27" y="40" width="8.5" height="13" rx="3.5" fill={SHELL} stroke={p} strokeWidth="1.2" />
+          <rect x="64.5" y="40" width="8.5" height="13" rx="3.5" fill={SHELL} stroke={p} strokeWidth="1.2" />
+        </g>
+      );
+    case 'cap':
+      return (
+        <g>
+          <path d="M33 37 C33 22 67 22 67 37 Z" fill={c.secondary} stroke={p} strokeWidth="1.2" />
+          <path d="M34 37 L66 37 L66 40 L34 40 Z" fill={c.secondary} stroke={p} strokeWidth="1" />
+          <path d="M45 37.5 Q50 34 55 37.5" fill="none" stroke={p} strokeWidth="1.2" />
+        </g>
+      );
+    case 'visor':
+      return <path d="M32 44 Q50 49 68 44" fill="none" stroke={p} strokeWidth="2.2" filter={neon} />;
+    case 'halo':
+      return <ellipse cx="50" cy="11" rx="15" ry="4" fill="none" stroke={c.primary} strokeWidth="2.2" filter={neon} />;
+    case 'antenna':
+      return (
+        <g>
+          <path d="M34 33 Q50 39 66 33" fill="none" stroke={SHELL} strokeWidth="3.5" />
+          <line x1="42" y1="31" x2="38" y2="12" stroke={p} strokeWidth="1.5" />
+          <circle cx="37.5" cy="10.5" r="3" fill={p} filter={neon} />
         </g>
       );
     default:

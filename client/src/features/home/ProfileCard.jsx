@@ -3,48 +3,45 @@ import { characterById } from '@firetech/shared/constants';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 
-/** The lobby's top strip: who you are, your level and XP, rank and coins. */
-export default function ProfileCard({ me, profile, characterId }) {
+/** The lobby's top-left chip: who you are, your level and XP, and your rank. Tap to see your profile. */
+export default function ProfileCard({ me, profile, characterId, onOpen = null }) {
   const c = characterById(characterId);
+  const Tag = onOpen ? 'button' : 'div';
   return (
-    <section
-      className="clip-corner relative flex items-center gap-3 overflow-hidden border border-line bg-panel py-2 pl-2 pr-3"
-      style={{ background: `linear-gradient(100deg, ${c.secondary}66, transparent 60%), var(--color-panel)` }}
+    <Tag
+      {...(onOpen ? { type: 'button', onClick: onOpen, title: 'Your profile' } : {})}
+      className="clip-corner-sm relative flex w-[230px] items-center gap-2 overflow-hidden border border-line py-1 pl-1 pr-2 text-left backdrop-blur hover:border-accent/70 lg:w-[300px] lg:gap-3 2xl:w-[360px] portrait:w-[min(230px,calc(100vw-188px))] lg:py-1.5 lg:pl-1.5"
+      style={{ background: `linear-gradient(100deg, ${c.secondary}aa, rgba(7,9,13,0.75) 70%)` }}
     >
       <div className="shrink-0 overflow-hidden border-2" style={{ borderColor: c.primary }}>
-        <CharacterAvatar characterId={c.id} size={48} />
+        <CharacterAvatar characterId={c.id} size={40} />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="flex items-baseline gap-2">
-          <span className="truncate font-display text-base font-bold uppercase tracking-wide">{me.username}</span>
-          <span className="font-mono text-[10px] text-muted">UID {me.uid}</span>
+        <div className="flex items-baseline gap-1.5">
+          <span className="truncate font-display text-sm font-bold uppercase tracking-wide lg:text-base">{me.username}</span>
+          <span className="hidden font-mono text-[9px] text-muted lg:inline">UID {me.uid}</span>
         </div>
         {profile ? (
-          <div className="mt-0.5 flex items-center gap-2">
-            <span className="clip-corner-sm bg-accent px-1.5 font-mono text-[11px] font-black text-ink">LV {profile.level.level}</span>
+          <div className="flex items-center gap-1.5">
+            <span className="clip-corner-sm bg-accent px-1 font-mono text-[10px] font-black text-ink">LV {profile.level.level}</span>
             <div className="min-w-0 flex-1">
               <Bar fraction={profile.level.fraction} color="var(--color-accent)" label="Level progress" />
-              <div className="mt-0.5 font-mono text-[10px] text-muted">
-                {profile.level.max ? `MAX LEVEL · ${profile.xp} XP` : `${profile.level.into} / ${profile.level.needed} XP`}
+              <div className="mt-0.5 font-mono text-[9px] text-muted">
+                {profile.level.max ? `MAX · ${profile.xp} XP` : `${profile.level.into} / ${profile.level.needed} XP`}
               </div>
             </div>
           </div>
         ) : (
-          <div className="mt-1 h-5 animate-pulse bg-panel-2" />
+          <div className="mt-1 h-4 animate-pulse bg-panel-2" />
         )}
       </div>
       {profile && (
-        <div className="flex shrink-0 items-center gap-2">
-          <div className="text-right font-mono text-[11px] leading-tight">
-            <div className="font-display text-xs font-bold uppercase tracking-wider">{profile.rank.label}</div>
-            <div className="text-muted">
-              <span className="text-warn">◆</span> {profile.coins} · {profile.wins}W
-            </div>
-          </div>
-          <RankBadge rating={profile.rating} size={36} />
+        <div className="flex shrink-0 flex-col items-center leading-none" title={profile.rank.label}>
+          <RankBadge rating={profile.rating} size={30} />
+          <span className="mt-0.5 max-w-14 truncate font-display text-[9px] font-bold uppercase tracking-wider text-muted">{profile.rank.label}</span>
         </div>
       )}
-    </section>
+    </Tag>
   );
 }
 
