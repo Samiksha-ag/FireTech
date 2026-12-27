@@ -34,6 +34,8 @@ import ModesScreen from '../features/modes/ModesScreen.jsx';
 import CharacterScreen from '../features/home/CharacterScreen.jsx';
 import StoreScreen from '../features/store/StoreScreen.jsx';
 import MissionsScreen from '../features/missions/MissionsScreen.jsx';
+import RoomScreen from '../features/room/RoomScreen.jsx';
+import { takeRoomCode } from '../lib/roomLink.js';
 import LearnScreen from '../features/home/LearnScreen.jsx';
 import EventsScreen from '../features/showdown/EventsScreen.jsx';
 
@@ -140,7 +142,12 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
     if (!ready) return;
     const code = takeJoinCode();
     if (code) actions.joinParty(code);
-  }, [ready, actions]);
+    const room = takeRoomCode();
+    if (room) {
+      actions.joinRoom(room);
+      setPage('room');
+    }
+  }, [ready, actions]); // eslint-disable-line react-hooks/exhaustive-deps -- once, when the game connects
 
   const lobby = !onPage && !pageWaiting && (screen === 'home' || screen === 'queue');
 
@@ -209,7 +216,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
         />
       )}
       {onPage && page === 'modes' && (
-        <ModesScreen me={state.me} profile={state.profile} arenas={state.arenas} party={state.party} setup={setup} onSetup={changeSetup} onSetLoadout={actions.setLoadout} onClose={back} />
+        <ModesScreen me={state.me} profile={state.profile} arenas={state.arenas} party={state.party} setup={setup} onSetup={changeSetup} onSetLoadout={actions.setLoadout} onRoom={() => setPage('room')} onClose={back} />
       )}
       {onPage && page === 'character' && (
         <CharacterScreen
@@ -230,6 +237,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onClose={back}
         />
       )}
+      {onPage && page === 'room' && <RoomScreen me={state.me} profile={state.profile} room={state.room} arenas={state.arenas} setup={setup} actions={actions} onClose={back} />}
       {onPage && page === 'missions' && (
         <MissionsScreen me={state.me} profile={state.profile} missions={state.missions} onGet={actions.getMissions} onClaim={actions.claimReward} onPlay={back} onClose={back} />
       )}
@@ -286,6 +294,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onReady={actions.setPartyReady}
           onMakeLink={actions.makePartyLink}
           emotes={state.emotes}
+          room={state.room}
           onEmote={actions.playEmote}
           missions={state.missions}
           onClaimReward={actions.claimReward}
@@ -312,9 +321,10 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           reported={state.reported}
           matchId={state.match?.matchId}
           onHome={actions.goHome}
-          playAgainLabel={state.cup && state.cup.status !== 'complete' ? 'Back to cup' : state.match?.showdown ? 'See the Showdown board' : null}
+          playAgainLabel={state.room ? 'Back to room' : state.cup && state.cup.status !== 'complete' ? 'Back to cup' : state.match?.showdown ? 'See the Showdown board' : null}
           onPlayAgain={() => {
             actions.goHome();
+            if (state.room) return setPage('room'); // the same group, ready to go again
             if (state.match?.showdown) return; // the board is on the home screen
             if (state.cup && state.cup.status !== 'complete') return setPage('cup'); // the next duel opens by itself
             // In a party only the leader starts the search; the others follow automatically.

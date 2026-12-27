@@ -66,7 +66,7 @@ export class MissionService {
 
   /** Each human's missions move with what they did in the match. */
   matchFinished(summary) {
-    if (summary.void) return;
+    if (summary.void || summary.custom) return; // Custom Rooms give no rewards, missions included
     for (const r of summary.players) {
       if (r.isBot || r.left) continue;
       const t = this.#today(r.uid);

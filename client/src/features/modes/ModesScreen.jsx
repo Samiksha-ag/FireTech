@@ -10,7 +10,7 @@ import { loadLanguages, saveLanguages } from '../../lib/preferences.js';
 import { MODE_LOOK, arenaLook, modeLook } from './arenaLook.js';
 
 /** Pick the arena (a big card each) and the mode (tabs on top), then confirm and go back to the lobby. */
-export default function ModesScreen({ me, profile, arenas, party, setup, onSetup, onSetLoadout = null, onClose }) {
+export default function ModesScreen({ me, profile, arenas, party, setup, onSetup, onSetLoadout = null, onRoom = null, onClose }) {
   const [languages, setLanguages] = useState(loadLanguages);
   const [info, setInfo] = useState(null); // 'abilities' | 'rules'
   const choice = matchChoice({ setup, profile, arenas, party, languages });
@@ -51,6 +51,11 @@ export default function ModesScreen({ me, profile, arenas, party, setup, onSetup
       <button type="button" onClick={() => setInfo('rules')} className="clip-corner-sm shrink-0 border border-line bg-panel px-2.5 py-1 font-display text-xs font-bold uppercase tracking-wider text-fg/80 hover:border-fg/50 lg:text-sm">
         ℹ Rules
       </button>
+      {onRoom && (
+        <button type="button" onClick={onRoom} className="clip-corner-sm shrink-0 border border-accent/60 bg-accent/10 px-2.5 py-1 font-display text-xs font-bold uppercase tracking-wider text-accent hover:bg-accent/20 lg:text-sm">
+          🔑 Custom Room
+        </button>
+      )}
       <button
         type="button"
         onClick={onClose}

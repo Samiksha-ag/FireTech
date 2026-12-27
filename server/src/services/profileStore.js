@@ -349,7 +349,7 @@ export class ProfileStore {
 
   /** One aggregated update per player per match — never per answer. */
   applyMatchSummary(summary) {
-    if (summary.void) return;
+    if (summary.void || summary.custom) return; // a Custom Room match changes nobody's profile
     for (const r of summary.players) {
       if (r.isBot) continue;
       const p = this.#profiles.get(r.uid);

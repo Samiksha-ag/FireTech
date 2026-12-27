@@ -9,7 +9,7 @@ import answerSubmit from './answerSubmit.js';
 import matchRejoin from './matchRejoin.js';
 import matchLeave from './matchLeave.js';
 import { friendSearch, friendRequest, friendRespond, friendRemove, recentGet } from './friends.js';
-import { partyInvite, partyRespond, partyLeave, partyKick, partyReady, partyLink, partyJoin } from './party.js';
+import { partyInvite, partyRespond, partyLeave, partyKick, partyReady, partyLink, partyJoin, roomCreate, roomJoin, roomLeave, roomKick, roomSettings, roomTeam, roomStart } from './party.js';
 import { leaderboardGet, profileGet } from './leaderboard.js';
 import { playerReport } from './report.js';
 import { playerBlock, playerUnblock } from './block.js';
@@ -99,6 +99,13 @@ export const HANDLERS = Object.freeze({
   [C.PARTY_READY]: partyReady,
   [C.PARTY_LINK]: partyLink,
   [C.PARTY_JOIN]: partyJoin,
+  [C.ROOM_CREATE]: roomCreate,
+  [C.ROOM_JOIN]: roomJoin,
+  [C.ROOM_LEAVE]: roomLeave,
+  [C.ROOM_KICK]: roomKick,
+  [C.ROOM_SETTINGS]: roomSettings,
+  [C.ROOM_TEAM]: roomTeam,
+  [C.ROOM_START]: roomStart,
   [C.LEADERBOARD_GET]: leaderboardGet,
   [C.PROFILE_GET]: profileGet,
   [C.PLAYER_REPORT]: playerReport,

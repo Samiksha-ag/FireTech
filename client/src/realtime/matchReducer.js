@@ -32,6 +32,7 @@ export function initialState(me) {
     players: [],
     missions: null, // today's missions and login calendar, with resetsAt (local)
     reward: null, // the last reward claimed: { kind, id, coins, at }, for the celebration
+    room: null, // room:update — your Custom Room { code, host, mode, arena, language, bots, playing, teams, max, players }
     emotes: {}, // uid → { id, at }: the last emote each lobby player played (you, and your party via party:emote)
     round: null, // { roundIndex, totalRounds, difficulty, damage, question, deadlineAt (local), windowMs, selected, submitted, acked }
     reveal: null, // round:result payload
@@ -265,6 +266,10 @@ export function matchReducer(state, action) {
         partyInvites: payload.party ? state.partyInvites.filter((i) => i.partyId !== payload.party.id) : state.partyInvites,
         ...(payload.kickedBy ? { toast: { kind: 'info', message: `${payload.kickedBy} removed you from the party.`, at: receivedAt } } : {}),
       };
+    case S.ROOM_UPDATE: {
+      const why = payload.kickedBy ? `${payload.kickedBy} removed you from the room.` : payload.closed ? 'Your room closed: nobody used it for a while.' : null;
+      return { ...state, room: payload.room, ...(why ? { toast: { kind: 'info', message: why, at: receivedAt } } : {}) };
+    }
     case S.PARTY_EMOTE:
       return { ...state, emotes: { ...state.emotes, [payload.uid]: { id: payload.id, at: receivedAt } } };
     case 'local:emote':

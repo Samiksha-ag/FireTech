@@ -11,6 +11,13 @@ export const CLIENT_EVENTS = Object.freeze({
   PARTY_READY: 'party:ready', // a member (not the leader) says they are ready, or not
   PARTY_LINK: 'party:link', // the leader makes an invite link anyone can open (WhatsApp, copy)
   PARTY_JOIN: 'party:join', // join a party from its invite link
+  ROOM_CREATE: 'room:create', // host a Custom Room: { mode, arena, language, bots }
+  ROOM_JOIN: 'room:join', // join a Custom Room by its code
+  ROOM_LEAVE: 'room:leave',
+  ROOM_KICK: 'room:kick', // the host removes a player
+  ROOM_SETTINGS: 'room:settings', // the host changes the mode, arena, language or bots
+  ROOM_TEAM: 'room:team', // Duo and Squad: move to another team
+  ROOM_START: 'room:start', // the host starts the match
   CUP_CREATE: 'cup:create', // host a Friends Cup: a 1v1 knockout among friends
   CUP_INVITE: 'cup:invite', // the host invites an online friend
   CUP_RESPOND: 'cup:respond', // accept or decline a cup invite
@@ -93,6 +100,7 @@ export const SERVER_EVENTS = Object.freeze({
   PARTY_UPDATE: 'party:update', // your party (leader, members, pending invites), or null when you have none (with kickedBy when the leader removed you)
   PARTY_INVITED: 'party:invited', // a friend invited you to their party
   PARTY_EMOTE: 'party:emote', // { uid, id }: a party member played an emote
+  ROOM_UPDATE: 'room:update', // your Custom Room, or null when you have none (kickedBy / closed say why)
   CUP_UPDATE: 'cup:update', // your Friends Cup (entrants, invites, bracket), or null when you have none
   CUP_INVITED: 'cup:invited', // a friend invited you to their cup
   QUEUE_CANCELLED: 'queue:cancelled', // a party member cancelled the search (or the party changed)
@@ -179,6 +187,15 @@ export const ERROR_CODES = Object.freeze({
   PARTY_NOT_READY: 'PARTY_NOT_READY',
   LINK_INVALID: 'LINK_INVALID',
   IN_CUP: 'IN_CUP',
+  ROOM_NOT_FOUND: 'ROOM_NOT_FOUND',
+  ROOM_FULL: 'ROOM_FULL',
+  ROOM_PLAYING: 'ROOM_PLAYING',
+  ROOM_HOST_ONLY: 'ROOM_HOST_ONLY',
+  ROOM_NOT_ENOUGH: 'ROOM_NOT_ENOUGH',
+  ROOM_ONE_TEAM: 'ROOM_ONE_TEAM',
+  ROOM_TEAM_FULL: 'ROOM_TEAM_FULL',
+  NOT_IN_ROOM: 'NOT_IN_ROOM',
+  NOT_ROOM_MEMBER: 'NOT_ROOM_MEMBER',
   NOT_IN_CUP: 'NOT_IN_CUP',
   IN_PLACEMENT: 'IN_PLACEMENT',
   NOT_IN_PLACEMENT: 'NOT_IN_PLACEMENT',
@@ -289,6 +306,15 @@ export const ERROR_MESSAGES = Object.freeze({
   NOT_PARTY_MEMBER: 'That player is not in your party.',
   PARTY_NOT_READY: 'Wait until everyone in your party taps Ready.',
   LINK_INVALID: 'That party link has expired or the party is closed.',
+  ROOM_NOT_FOUND: 'No room has that code. Check it with the host.',
+  ROOM_FULL: 'That room is full (8 players).',
+  ROOM_PLAYING: 'That room is in a match right now. Try again when it ends.',
+  ROOM_HOST_ONLY: 'Only the room host can do that.',
+  ROOM_NOT_ENOUGH: 'You need at least 2 players to start. Share the code!',
+  ROOM_ONE_TEAM: 'Everyone is on one team. Move someone to another team, or turn on bots.',
+  ROOM_TEAM_FULL: 'That team is full.',
+  NOT_IN_ROOM: 'You are not in a room.',
+  NOT_ROOM_MEMBER: 'That player is not in your room.',
   IN_CUP: "You're in a Friends Cup: your matches start from the cup. Leave it to play normal matches.",
   NOT_IN_CUP: 'You are not in a cup.',
   IN_PLACEMENT: 'Finish or quit your placement test first.',

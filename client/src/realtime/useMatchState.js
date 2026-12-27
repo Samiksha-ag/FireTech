@@ -235,6 +235,28 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       kickFromParty(uid) {
         emit(C.PARTY_KICK, { uid });
       },
+      /** Custom Rooms: host one ({ mode, arena, language, bots }), join by code, and the rest. */
+      createRoom(settings) {
+        emit(C.ROOM_CREATE, settings);
+      },
+      joinRoom(code) {
+        emit(C.ROOM_JOIN, { code });
+      },
+      leaveRoom() {
+        emit(C.ROOM_LEAVE, {});
+      },
+      kickFromRoom(uid) {
+        emit(C.ROOM_KICK, { uid });
+      },
+      setRoom(settings) {
+        emit(C.ROOM_SETTINGS, settings);
+      },
+      pickRoomTeam(team) {
+        emit(C.ROOM_TEAM, { team });
+      },
+      startRoom() {
+        emit(C.ROOM_START, {});
+      },
       /** Play an emote on your lobby character; with `share`, your party sees it too. */
       playEmote(id, { share = false } = {}) {
         dispatch({ type: 'local:emote', payload: { uid: identity.uid, id, at: Date.now() } });

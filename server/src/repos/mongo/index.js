@@ -543,7 +543,7 @@ export class MongoPersistence {
     try {
       await session.withTransaction(async () => {
         await this.Match.create([{ _id: matchId, ...rest }], { session });
-        if (summary.void) return;
+        if (summary.void || summary.custom) return; // Custom Rooms: kept as history, no rewards
         const season = seasonOf(summary.endedAt);
         // An update pipeline, so a leave penalty (negative xp) is clamped at zero in the same atomic write.
         const add = (field, n) => ({ $add: [`$${field}`, n] });

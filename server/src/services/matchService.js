@@ -368,7 +368,37 @@ export class MatchService {
     return this.#formMatch({ mode: WAR_MODE, arena, ranked: false }, { tickets, bots: 0, tier: tierIndex, language: null, mixedLanguages: true, war }, now).id;
   }
 
-  #formMatch({ mode, arena, ranked }, { tickets, bots, tier: tierIndex, language, mixedLanguages = false, cup = null, fixedPlan = null, showdown = null, war = null }, now) {
+  /**
+   * A Custom Room match: these players on the teams they picked (`teams`: one
+   * list of uids per team, in Duo and Squad), plus `bots` filling seats.
+   * Casual, and the summary is marked custom: no XP, coins, rating or missions.
+   * The newest player's level sets the tier. Resolves to the match id, or null
+   * if someone is already in another match.
+   */
+  startRoomMatch({ uids, teams = null, mode, arena, language = null, bots, room }) {
+    const now = this.clock.now();
+    const players = uids.map((u) => this.profiles.get(u));
+    if (players.some((p) => !p || this.matchIdFor(p.uid))) return null;
+    for (const p of players) if (this.#queued.has(p.uid)) this.cancelSearch(p.uid);
+    let tierIndex = LEARNING_TIERS.findIndex((t) => t.id === tierForLevel(Math.min(...players.map((p) => learningLevel(p.level, p.placements, arena)))).id);
+    while (tierIndex > 0 && !this.questionBank.supports(arena, LEARNING_TIERS[tierIndex].id)) tierIndex--;
+    const lang = language && this.questionBank.languages(arena).includes(language) ? language : null;
+    const tickets = players.map((p) => ({ members: [{ uid: p.uid }], size: 1 }));
+    let teamOf = null;
+    const botCount = teams ? bots.reduce((n, b) => n + b, 0) : bots;
+    if (teams) {
+      // The teams as picked: team-1, team-2… each topped up with its share of bots.
+      teamOf = new Map();
+      let next = 1;
+      teams.forEach((members, i) => {
+        for (const uid of members) teamOf.set(uid, `team-${i + 1}`);
+        for (let b = 0; b < bots[i]; b++) teamOf.set(`bot-${next++}`, `team-${i + 1}`);
+      });
+    }
+    return this.#formMatch({ mode, arena, ranked: false }, { tickets, bots: botCount, tier: tierIndex, language: lang, mixedLanguages: !lang, room, teamOf }, now).id;
+  }
+
+  #formMatch({ mode, arena, ranked }, { tickets, bots, tier: tierIndex, language, mixedLanguages = false, cup = null, fixedPlan = null, showdown = null, war = null, room = null, teamOf: fixedTeams = null }, now) {
     const tier = LEARNING_TIERS[tierIndex].id;
     const humans = tickets.flatMap((t) => t.members).map(({ uid }) => this.profiles.get(uid));
     const botUids = Array.from({ length: bots }, (_, i) => `bot-${i + 1}`);
@@ -393,7 +423,7 @@ export class MatchService {
     const withAbilities = abilitiesAllowed({ mode, ranked, showdown, war, cup });
     const abilitiesOf = (h) => (withAbilities ? (h.loadout ?? []).filter((id) => unlockedAbilities(h.chapters, arena).includes(id)).slice(0, LOADOUT_SIZE) : []);
     const teamSize = teamSizeFor(mode);
-    const teamOf = teamSize > 1 ? assignTeams(tickets, botUids, teamSize) : null;
+    const teamOf = teamSize > 1 ? (fixedTeams ?? assignTeams(tickets, botUids, teamSize)) : null;
     const players = [
       ...humans.map((h) => ({
         uid: h.uid,
@@ -413,7 +443,7 @@ export class MatchService {
       })),
     ];
     // `difficulty` on a match is the format key: here the learning tier id.
-    const match = this.#registry.add(new Match({ id: randomUUID(), mode, arena, difficulty: tier, ranked, inMatchWindow: Boolean(showdown || war), showdown, war, players, plan }));
+    const match = this.#registry.add(new Match({ id: randomUUID(), mode, arena, difficulty: tier, ranked, inMatchWindow: Boolean(showdown || war), showdown, war, room, players, plan }));
 
     // Who came in together, so the line-up can mark each party.
     const partyOf = {};
@@ -438,6 +468,7 @@ export class MatchService {
         language,
         party: partyOf[h.uid] ?? [],
         ...(cup ? { cup } : {}), // { id, roundIndex }: a Friends Cup duel
+        ...(room ? { room } : {}), // a Custom Room's code: no rewards
         ...(showdown ? { showdown: { day: showdown } } : {}), // a Daily Showdown lobby
         ...(war ? { war: { day: war.day, colleges: war.colleges } } : {}), // a College War: team id → college
         players: roster,

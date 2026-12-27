@@ -10,6 +10,7 @@ import { attachGateway } from './realtime/gateway.js';
 import { MatchService } from './services/matchService.js';
 import { FriendService } from './services/friendService.js';
 import { PartyService } from './services/partyService.js';
+import { RoomService } from './services/roomService.js';
 import { CupService } from './services/cupService.js';
 import { NotesService } from './services/notesService.js';
 import { PlacementService } from './services/placementService.js';
@@ -137,6 +138,7 @@ export function createApp({
       showdown.matchFinished(summary);
       war.matchFinished(summary);
       missions.matchFinished(summary);
+      rooms.matchFinished(summary);
       chat.refresh();
     },
     cheatFlags: cheatFlagRepo,
@@ -144,6 +146,7 @@ export function createApp({
   const parties = new PartyService({ out, clock, profiles, friends, matches: service, log });
   const wardrobe = new WardrobeService({ profiles, out, parties, clock, log });
   const missions = new MissionService({ profiles, friends, out, clock, log });
+  const rooms = new RoomService({ out, clock, profiles, matches: service, log });
   const cups = new CupService({ out, clock, profiles, friends, matches: service, questionBank, log });
   const notes = new NotesService({ persistence, questionBank, out, clock, profiles });
   const placement = new PlacementService({ questionBank, profiles, matches: service, out, clock, rng, inCup: (uid) => cups.inCup(uid), inPractice: (uid) => practice.inPractice(uid), log });
@@ -192,7 +195,7 @@ export function createApp({
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock, chat });
   const blocks = new BlockService({ profiles, friends, parties, out });
   const isSuspended = (uid) => profiles.isSuspended(uid, clock.now());
-  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, chat, wardrobe, missions, boards, reports, blocks, isSuspended, presence, out, clock, log });
+  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, chat, wardrobe, missions, rooms, boards, reports, blocks, isSuspended, presence, out, clock, log });
 
   /**
    * Applies moderator actions written by scripts/moderate.js to players online
@@ -281,5 +284,5 @@ export function createApp({
     await siteStats.flush().catch((err) => log.error('stats flush failed', { err }));
   }
 
-  return { httpServer, io, service, friends, parties, cups, placement, practice, showdown, war, campus, community, chat, reports, blocks, siteStats, broadcastOnline, onlineNow, applyModeration, startLoops, listen, close };
+  return { httpServer, io, service, friends, parties, rooms, cups, placement, practice, showdown, war, campus, community, chat, reports, blocks, siteStats, broadcastOnline, onlineNow, applyModeration, startLoops, listen, close };
 }

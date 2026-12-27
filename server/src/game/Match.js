@@ -57,10 +57,11 @@ export class Match {
    * @param {object} a.plan       from buildRoundPlan(), answer keys included
    * @param {boolean} [a.ranked]  ranked matches change rating unless a bot took part
    * @param {boolean} [a.inMatchWindow] XP bonus for playing in an announced window
+   * @param {string|null} [a.room] a Custom Room's code: a match for fun, with no XP, coins or rating
    * @param {string|null} [a.showdown] 'YYYY-MM-DD': a Daily Showdown match, on that day's leaderboard
    * @param {{ day, season, colleges: Object<string, string> } | null} [a.war] a College War: which college each team plays for
    */
-  constructor({ id, mode = MODES.SOLO, arena, difficulty, ranked = false, inMatchWindow = false, showdown = null, war = null, players, plan }) {
+  constructor({ id, mode = MODES.SOLO, arena, difficulty, ranked = false, inMatchWindow = false, showdown = null, war = null, room = null, players, plan }) {
     if (!id) throw new TypeError('A match needs an id');
     if (!Array.isArray(players) || players.length < 2) throw new TypeError('A match needs at least two players');
     if (!plan?.rounds?.length) throw new TypeError('A match needs a round plan');
@@ -76,6 +77,7 @@ export class Match {
     this.difficulty = difficulty;
     this.ranked = ranked;
     this.inMatchWindow = inMatchWindow;
+    this.room = room;
     this.showdown = showdown;
     this.war = war;
     this.plan = plan;
@@ -351,6 +353,7 @@ export class Match {
       inMatchWindow: this.inMatchWindow,
       showdown: this.showdown,
       war: this.war,
+      room: this.room,
       phase: this.phase,
       roundIndex: this.roundIndex,
       phaseEndsAt: this.phaseEndsAt,
@@ -378,6 +381,7 @@ export class Match {
       inMatchWindow: s.inMatchWindow,
       showdown: s.showdown ?? null,
       war: s.war ?? null,
+      room: s.room ?? null,
       players: s.players,
       plan: s.plan,
     });
@@ -747,8 +751,8 @@ export class Match {
     const results = all
       .map((p) => {
         const quit = p.eliminatedReason === 'left'; // left while still alive
-        const xp = p.isBot
-          ? 0
+        const xp = p.isBot || this.room
+          ? 0 // bots, and Custom Rooms: no rewards and no leave penalty
           : quit
             ? -LEAVE_XP_PENALTY
             : xpForMatch({
@@ -770,7 +774,7 @@ export class Match {
           ratingBefore: p.rating,
           ratingAfter: p.rating + ratingDelta,
           xp,
-          coins: p.isBot || quit ? 0 : coinsForMatch({ xp, placement: seat(p.placement) }),
+          coins: p.isBot || quit || this.room ? 0 : coinsForMatch({ xp, placement: seat(p.placement) }),
           left: p.left,
         };
       })
@@ -848,6 +852,7 @@ export class Match {
       ranked: this.ranked,
       ...(this.showdown ? { showdown: this.showdown } : {}),
       ...(this.war ? { war: structuredClone(this.war) } : {}),
+      ...(this.room ? { room: this.room, custom: true } : {}),
       rated,
       void: isVoid,
       startedAt: this.startedAt,
