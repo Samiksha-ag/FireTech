@@ -193,13 +193,13 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
         seatActions={seatActions}
         selfExtra={onEmote && profile && !searching ? <EmotePicker owned={profile.owned ?? []} equipped={profile.outfit?.emote ?? null} onPlay={(id) => onEmote(id, { share: teamed })} onStore={go('store')} /> : null}
         onInvite={full ? null : openFriends}
-        className="bottom-0 left-16 right-[236px] top-12 sm:right-[270px] lg:left-28 lg:right-[360px] lg:top-16 portrait:bottom-56 portrait:left-2 portrait:right-2 portrait:top-32"
+        className="bottom-0 left-16 right-[236px] top-12 sm:right-[270px] short:left-28 short:right-[226px] lg:left-28 lg:right-[360px] lg:top-16 portrait:bottom-56 portrait:left-2 portrait:right-2 portrait:top-32"
       />
 
       {/* bottom left: character and party */}
-      <div className="absolute bottom-2 left-2 z-20 flex max-w-[45%] flex-col items-start gap-1.5 lg:bottom-4 lg:left-4 portrait:bottom-[200px]">
+      <div className="absolute bottom-2 left-2 z-20 flex max-w-[45%] flex-col items-start gap-1.5 lg:bottom-4 lg:left-4 short:left-16 short:gap-1 portrait:bottom-[200px]">
         {party && (
-          <div className="clip-corner-sm flex items-center gap-2 border border-success/50 bg-ink/80 px-2.5 py-1 text-xs backdrop-blur">
+          <div className="clip-corner-sm flex items-center gap-2 border border-success/50 bg-ink/80 px-2.5 py-1 text-xs backdrop-blur short:gap-1.5 short:px-2 short:py-0.5 short:text-[10px]">
             <span className="font-display font-bold uppercase tracking-wider text-success">
               Party {party.members.length}/{Math.max(capacity, party.members.length)}
             </span>
@@ -215,29 +215,29 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
           </div>
         )}
         {!searching && (
-          <div className="flex items-stretch gap-1.5">
+          <div className="flex items-stretch gap-1.5 short:flex-col short:gap-1">
             <button
               type="button"
               onClick={go('character')}
-              className="clip-corner-sm flex items-center gap-2 border-2 px-3 py-1.5 backdrop-blur hover:brightness-125"
+              className="clip-corner-sm flex items-center gap-2 border-2 px-3 py-1.5 backdrop-blur hover:brightness-125 short:w-24 short:gap-1.5 short:px-2 short:py-0.5"
               style={{ borderColor: character.primary, background: `linear-gradient(100deg, ${character.secondary}cc, #0d0d10cc)` }}
             >
-              <span aria-hidden className="text-lg">🎭</span>
-              <span className="text-left leading-tight">
-                <span className="block font-display text-sm font-bold uppercase tracking-wider">{character.name}</span>
-                <span className="block text-[10px] text-fg/70">Characters ▸</span>
+              <span aria-hidden className="text-lg short:text-sm">🎭</span>
+              <span className="min-w-0 text-left leading-tight">
+                <span className="block font-display text-sm font-bold uppercase tracking-wider short:truncate short:text-[11px]">{character.name}</span>
+                <span className="block text-[10px] text-fg/70 short:hidden">Characters ▸</span>
               </span>
             </button>
             <button
               type="button"
               onClick={go('store')}
-              className="clip-corner-sm relative flex items-center gap-2 border-2 border-accent px-3 py-1.5 text-ink shadow-[0_0_18px_-6px] shadow-orange-500 hover:brightness-110"
+              className="clip-corner-sm relative flex items-center gap-2 border-2 border-accent px-3 py-1.5 text-ink shadow-[0_0_18px_-6px] shadow-orange-500 hover:brightness-110 short:w-24 short:gap-1.5 short:px-2 short:py-0.5"
               style={{ background: 'linear-gradient(100deg, #ff5a1f, #ffb400)' }}
             >
-              <span aria-hidden className="text-lg">🛒</span>
-              <span className="text-left leading-tight">
-                <span className="block font-display text-sm font-bold uppercase tracking-wider">Store</span>
-                <span className="block text-[10px] font-semibold">Outfits · Weapons</span>
+              <span aria-hidden className="text-lg short:text-sm">🛒</span>
+              <span className="min-w-0 text-left leading-tight">
+                <span className="block font-display text-sm font-bold uppercase tracking-wider short:text-[11px]">Store</span>
+                <span className="block text-[10px] font-semibold short:hidden">Outfits · Weapons</span>
               </span>
             </button>
           </div>
@@ -256,13 +256,13 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
       </div>
 
       {/* bottom right: events, the match you'll play, and PLAY */}
-      <div className="absolute bottom-2 right-2 z-20 flex w-[228px] flex-col gap-1.5 sm:w-[262px] lg:bottom-4 lg:right-4 lg:w-[340px] lg:gap-2 2xl:bottom-6 2xl:right-6 2xl:w-[400px] portrait:inset-x-2 portrait:w-auto">
+      <div className="absolute bottom-2 right-2 z-20 flex w-[228px] flex-col gap-1.5 sm:w-[262px] short:w-[218px] short:gap-1 lg:bottom-4 lg:right-4 lg:w-[340px] lg:gap-2 2xl:bottom-6 2xl:right-6 2xl:w-[400px] portrait:inset-x-2 portrait:w-auto">
         {pass?.season && !searching && <PassCard pass={pass} onOpen={go('pass')} />}
         {(showdown || cup) && (
           <button
             type="button"
             onClick={go('events')}
-            className="clip-corner-sm flex items-center justify-between gap-2 border border-cyan/60 px-3 py-1.5 text-left text-xs backdrop-blur hover:brightness-125"
+            className="clip-corner-sm flex items-center justify-between gap-2 border border-cyan/60 px-3 py-1.5 text-left text-xs backdrop-blur hover:brightness-125 short:px-2 short:py-1 short:text-[10px]"
             style={{ background: 'linear-gradient(100deg, #0f766ecc, #17171ccc)' }}
           >
             <span className="truncate">
@@ -281,32 +281,32 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
             <button
               type="button"
               onClick={go('modes')}
-              className="clip-corner-sm relative flex items-center gap-3 overflow-hidden border-2 px-2 py-1.5 text-left hover:brightness-125 lg:py-2"
+              className="clip-corner-sm relative flex items-center gap-3 overflow-hidden border-2 px-2 py-1.5 text-left hover:brightness-125 lg:py-2 short:gap-2 short:py-1"
               style={{ borderColor: look.hue, background: `linear-gradient(100deg, ${look.from}, ${look.to} 75%)` }}
             >
-              <span aria-hidden className="grid size-10 shrink-0 place-items-center bg-ink/50 font-mono text-lg lg:size-12 lg:text-xl" style={{ color: look.hue }}>
+              <span aria-hidden className="grid size-10 shrink-0 place-items-center bg-ink/50 font-mono text-lg lg:size-12 lg:text-xl short:size-7 short:text-sm" style={{ color: look.hue }}>
                 {look.icon}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-1.5 font-display text-base font-bold uppercase leading-tight tracking-wider lg:text-lg">
+                <span className="flex items-center gap-1.5 font-display text-base font-bold uppercase leading-tight tracking-wider lg:text-lg short:text-sm">
                   <span className="truncate">{arenaName}</span>
                   <span className="shrink-0 px-1 text-[9px] leading-4 text-ink lg:text-[10px]" style={{ background: levelLook(difficulty).hue }}>
                     {difficulty ? levelLook(difficulty).name : tier.name}
                   </span>
                 </span>
-                <span className="block truncate text-[11px] text-fg/80">
+                <span className="block truncate text-[11px] text-fg/80 short:text-[10px]">
                   <span style={{ color: modeInfo.hue }}>{modeInfo.name}</span> · <span className="text-cyan">{topic ? topic.title : '🎲 Mix'}</span>
                   {offered.length > 1 && language ? ` · ${languageName(language)}` : ''}
                 </span>
               </span>
-              <span className="shrink-0 bg-ink/60 px-1.5 py-0.5 font-display text-[11px] font-bold uppercase tracking-wider text-accent">Modes ▸</span>
+              <span className="shrink-0 bg-ink/60 px-1.5 py-0.5 font-display text-[11px] font-bold uppercase tracking-wider text-accent short:px-1 short:text-[9px]">Modes ▸</span>
             </button>
             {follower ? (
               <ReadyButton ready={iAmReady} leaderName={leader?.username ?? 'the leader'} onToggle={onReady ? () => onReady(!iAmReady) : null} />
             ) : (
               <>
                 {waitingOn > 0 && (
-                  <p className="clip-corner-sm border border-line bg-ink/80 px-2 py-1 text-center text-[11px] text-fg/80 backdrop-blur" aria-live="polite">
+                  <p className="clip-corner-sm border border-line bg-ink/80 px-2 py-1 text-center text-[11px] text-fg/80 backdrop-blur short:py-0.5 short:text-[10px]" aria-live="polite">
                     ⏳ Waiting for {waitingOn === 1 ? '1 teammate' : `${waitingOn} teammates`} to tap Ready
                   </p>
                 )}
@@ -412,13 +412,13 @@ function PassCard({ pass, onOpen }) {
     <button
       type="button"
       onClick={onOpen}
-      className="clip-corner-sm relative flex items-center gap-2 border border-accent/70 px-2 py-1 text-left backdrop-blur hover:brightness-125"
+      className="clip-corner-sm relative flex items-center gap-2 border border-accent/70 px-2 py-1 text-left backdrop-blur hover:brightness-125 short:py-0.5"
       style={{ background: 'linear-gradient(100deg, #5a1d08dd, #17171ccc 80%)' }}
       aria-label={`Tech Pass, tier ${p.tier}${waiting ? `, ${waiting} to claim` : ''}`}
     >
-      <span aria-hidden className="text-lg leading-none">🎫</span>
+      <span aria-hidden className="text-lg leading-none short:text-sm">🎫</span>
       <span className="min-w-0 flex-1">
-        <span className="flex items-baseline justify-between gap-1 text-[11px] leading-tight">
+        <span className="flex items-baseline justify-between gap-1 text-[11px] leading-tight short:text-[10px]">
           <span className="truncate font-display font-bold uppercase tracking-wider">
             Tech Pass <span className="text-accent">· S{pass.season.number}</span>
           </span>
@@ -465,10 +465,10 @@ function ReadyButton({ ready, leaderName, onToggle }) {
       onClick={onToggle}
       aria-pressed={ready}
       whileTap={{ scale: 0.97 }}
-      className={`clip-corner relative w-full py-2.5 font-display font-bold uppercase lg:py-4 ${ready ? 'border-2 border-success bg-ink/85 text-success backdrop-blur' : 'text-ink shadow-[0_0_30px_-6px] shadow-teal-400'}`}
+      className={`clip-corner relative w-full py-2.5 font-display font-bold uppercase lg:py-4 short:py-1.5 ${ready ? 'border-2 border-success bg-ink/85 text-success backdrop-blur' : 'text-ink shadow-[0_0_30px_-6px] shadow-teal-400'}`}
       style={ready ? undefined : { background: 'linear-gradient(100deg, #14e0c8 0%, #4ade80 100%)' }}
     >
-      <span className="block text-2xl tracking-[0.25em] lg:text-3xl">{ready ? '✓ Ready' : 'Ready'}</span>
+      <span className="block text-2xl tracking-[0.25em] lg:text-3xl short:text-lg">{ready ? '✓ Ready' : 'Ready'}</span>
       <span className="block truncate px-2 text-[10px] font-semibold tracking-wider opacity-80">{ready ? `Waiting for ${leaderName} · tap to cancel` : `Tap when you're set · ${leaderName} starts`}</span>
     </motion.button>
   );
@@ -482,7 +482,7 @@ function PlayButton({ label, disabled, onClick }) {
       disabled={disabled}
       onClick={onClick}
       whileTap={{ scale: 0.97 }}
-      className="clip-corner relative w-full overflow-hidden py-3.5 font-display text-2xl font-bold uppercase tracking-[0.25em] text-ink shadow-[0_0_30px_-6px] shadow-orange-500 disabled:opacity-40 disabled:shadow-none lg:py-5 lg:text-3xl"
+      className="clip-corner relative w-full overflow-hidden py-3.5 font-display text-2xl font-bold uppercase tracking-[0.25em] text-ink shadow-[0_0_30px_-6px] shadow-orange-500 disabled:opacity-40 disabled:shadow-none lg:py-5 lg:text-3xl short:py-2 short:text-xl"
       style={{ background: 'linear-gradient(100deg, #f97316 0%, #fb923c 45%, #facc15 100%)' }}
     >
       {!calm && !disabled && (
