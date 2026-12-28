@@ -269,6 +269,15 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       setRoom(settings) {
         emit(C.ROOM_SETTINGS, settings);
       },
+      /** Ask a friend or a recent player into your room. */
+      inviteToRoom(uid) {
+        emit(C.ROOM_INVITE, { uid });
+      },
+      /** Join the room an invite is for, or let the invite go. */
+      respondRoomInvite(code, accept) {
+        dispatch({ type: 'local:roomInviteAnswered', payload: { code } });
+        if (accept) emit(C.ROOM_JOIN, { code });
+      },
       pickRoomTeam(team) {
         emit(C.ROOM_TEAM, { team });
       },

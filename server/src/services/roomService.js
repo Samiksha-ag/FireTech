@@ -7,13 +7,16 @@
 // so the same group can go again. Rooms live in memory, like parties.
 import { randomInt } from 'node:crypto';
 import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
-import { ARENAS, cleanOutfit, roomFormatById, ROOM_MIN_PLAYERS, ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH, ROOM_IDLE_MS, chapterByKey } from '@firetech/shared/constants';
+import { ARENAS, PRESENCE, RECENT_MATCHES, cleanOutfit, roomFormatById, ROOM_MIN_PLAYERS, ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH, ROOM_IDLE_MS, ROOM_INVITE_TTL_MS, ROOM_INVITE_LIMIT, chapterByKey } from '@firetech/shared/constants';
+import { createTokenBucket } from '../lib/rateLimit.js';
 
 export class RoomService {
-  /** code → { code, host, format, arena, language, topic, difficulty, bots, members: uid[], team: Map<uid, number>, matchId, touchedAt } */
+  /** code → { code, host, format, arena, language, topic, difficulty, bots, members: uid[], team: Map<uid, number>, invited: Map<uid, expiresAt>, matchId, touchedAt } */
   #rooms = new Map();
   /** uid → code */
   #roomOf = new Map();
+  /** uid → token bucket for the invites they send */
+  #inviteBuckets = new Map();
 
   /**
    * @param {object} a
@@ -21,10 +24,12 @@ export class RoomService {
    * @param {{ now(): number }} a.clock
    * @param {import('./profileStore.js').ProfileStore} a.profiles
    * @param {{ startRoomMatch(o): string|null, matchIdFor(uid): string|null }} a.matches
+   * @param {{ presenceOf(uid): string, areFriends(a, b): boolean }} [a.friends] who may be invited
+   * @param {{ recentOpponents?(uid: string, matches: number): Promise<object[]> }} [a.persistence] recent players may be invited too
    * @param {object} a.log
    */
-  constructor({ out, clock, profiles, matches, log }) {
-    Object.assign(this, { out, clock, profiles, matches, log });
+  constructor({ out, clock, profiles, matches, friends = null, persistence = null, log }) {
+    Object.assign(this, { out, clock, profiles, matches, friends, persistence, log });
   }
 
   /** The room `uid` is in, as they see it, or null. */
@@ -61,7 +66,7 @@ export class RoomService {
     if (this.matches.matchIdFor(uid)) return ERR.ALREADY_IN_MATCH;
     if (this.#roomOf.has(uid)) this.leave(uid); // one room at a time
     const code = this.#newCode();
-    const room = { code, host: uid, format: '1v1', arena: ARENAS[0].id, language: null, topic: null, difficulty: null, bots: false, members: [uid], team: new Map(), matchId: null, touchedAt: this.clock.now() };
+    const room = { code, host: uid, format: '1v1', arena: ARENAS[0].id, language: null, topic: null, difficulty: null, bots: false, members: [uid], team: new Map(), invited: new Map(), matchId: null, touchedAt: this.clock.now() };
     Object.assign(room, pickSettings(settings));
     this.#rooms.set(code, room);
     this.#roomOf.set(uid, code);
@@ -86,11 +91,62 @@ export class RoomService {
     if (room.members.some((m) => mine.includes(m) || (this.profiles.get(m)?.blocked ?? []).includes(uid))) return ERR.ROOM_NOT_FOUND;
     if (this.#roomOf.has(uid)) this.leave(uid);
     room.members.push(uid);
+    room.invited.delete(uid);
     this.#roomOf.set(uid, code);
     room.touchedAt = this.clock.now();
     this.#seat(room);
     this.#broadcast(room);
     return null;
+  }
+
+  /**
+   * Anyone in a room asks a friend, or a player from their recent matches, to
+   * come in. The invite carries the room code (joining is the usual join), shows
+   * for ROOM_INVITE_TTL_MS, and the room lists it meanwhile. Blocking either way
+   * gets the same answer as a stranger, so nobody learns they were blocked.
+   */
+  async invite(uid, target) {
+    const room = this.#rooms.get(this.#roomOf.get(uid));
+    if (!room) return ERR.NOT_IN_ROOM;
+    if (target === uid || room.members.includes(target)) return null;
+    if (room.matchId) return ERR.ROOM_PLAYING;
+    if (room.members.length >= roomFormatById(room.format).max) return ERR.ROOM_FULL;
+    const now = this.clock.now();
+    if (!this.#inviteBuckets.has(uid)) this.#inviteBuckets.set(uid, createTokenBucket(ROOM_INVITE_LIMIT, now));
+    if ((room.invited.get(target) ?? 0) > now) return null; // already asked, still showing
+    if (!this.#inviteBuckets.get(uid).take(now)) return ERR.RATE_LIMITED;
+
+    const mine = this.profiles.get(uid)?.blocked ?? [];
+    const card = (await this.profiles.cards([target])).get(target);
+    if (!card || mine.includes(target) || (await this.profiles.hasBlocked(target, uid))) return ERR.ROOM_INVITE_NOT_ALLOWED;
+    const known = this.friends?.areFriends(uid, target) || (await this.#metRecently(uid, target));
+    if (!known) return ERR.ROOM_INVITE_NOT_ALLOWED;
+    const where = this.friends?.presenceOf(target) ?? PRESENCE.OFFLINE;
+    if (where === PRESENCE.OFFLINE) return ERR.PLAYER_OFFLINE;
+    if (where === PRESENCE.IN_MATCH) return ERR.PLAYER_BUSY;
+
+    // The room may have changed while the checks above waited.
+    if (!this.#rooms.has(room.code) || room.matchId || room.members.includes(target)) return null;
+    room.invited.set(target, now + ROOM_INVITE_TTL_MS);
+    const f = roomFormatById(room.format);
+    const from = this.profiles.get(uid);
+    this.out.toUser(target, S.ROOM_INVITED, {
+      code: room.code,
+      from: { uid, username: from?.username ?? uid, characterId: from?.characterId ?? null },
+      format: room.format,
+      arena: room.arena,
+      players: room.members.length,
+      max: f.max,
+      expiresInMs: ROOM_INVITE_TTL_MS, // a duration: the client's clock may not agree with ours
+    });
+    this.#broadcast(room);
+    return null;
+  }
+
+  async #metRecently(uid, target) {
+    if (!this.persistence?.recentOpponents) return false;
+    const met = await this.persistence.recentOpponents(uid, RECENT_MATCHES);
+    return met.some((m) => m.uid === target);
   }
 
   leave(uid) {
@@ -253,6 +309,8 @@ export class RoomService {
       difficulty: room.difficulty,
       bots: room.bots,
       playing: Boolean(room.matchId),
+      // Players asked in whose invite still shows.
+      invited: [...room.invited].filter(([u, until]) => until > this.clock.now() && !room.members.includes(u)).map(([u]) => u),
       teams: f.teams,
       teamSize: f.teamSize,
       max: f.max,

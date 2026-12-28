@@ -1,8 +1,10 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { normaliseRoomCode } from '@firetech/shared/constants';
-import { roomSeats, roomStartBlock, botsText } from '../src/features/room/roomText.js';
+import { roomSeats, roomStartBlock, botsText, roomInviteState, invitable } from '../src/features/room/roomText.js';
 import { captureRoomCode, takeRoomCode, roomUrl, roomMessage } from '../src/lib/roomLink.js';
+import { matchReducer, initialState } from '../src/realtime/matchReducer.js';
+import { SERVER_EVENTS as S } from '@firetech/shared/events';
 
 const player = (uid, team = null) => ({ uid, username: `p${uid}`, characterId: 'pixel', level: 3, team });
 const room = (extra) => ({ code: 'ABC234', host: '1', format: 'ffa', arena: 'dsa', language: null, bots: false, playing: false, teams: 0, teamSize: 1, max: 10, players: [player('1'), player('2')], ...extra });
@@ -54,5 +56,46 @@ describe('custom room page', () => {
     const url = roomUrl('https://firetech.test', 'ABC234');
     assert.equal(url, 'https://firetech.test/?room=ABC234');
     assert.match(roomMessage({ username: 'ana', code: 'ABC234', url }), /Room code: ABC234/);
+  });
+});
+
+describe('room invites', () => {
+  const room = { format: '2v2', players: [{ uid: 'a' }, { uid: 'b' }], invited: ['c'] };
+  test('who can be asked in now, and why not', () => {
+    assert.equal(roomInviteState({ uid: 'b', status: 'online' }, room), 'in-room');
+    assert.equal(roomInviteState({ uid: 'c', status: 'online' }, room), 'invited');
+    assert.equal(roomInviteState({ uid: 'd', status: 'in-match' }, room), 'busy');
+    assert.equal(roomInviteState({ uid: 'd', status: 'offline' }, room), 'offline');
+    assert.equal(roomInviteState({ uid: 'd' }, room), 'offline', 'no status: treated as offline');
+    assert.equal(roomInviteState({ uid: 'd', status: 'online' }, room), 'can');
+    assert.equal(roomInviteState({ uid: 'd', status: 'online' }, { ...room, format: '1v1' }), 'full');
+  });
+  test('online players first, blocked ones never', () => {
+    const list = invitable([
+      { uid: '1', username: 'zed', status: 'offline' },
+      { uid: '2', username: 'amy', status: 'online' },
+      { uid: '3', username: 'bob', status: 'in-match' },
+      { uid: '4', username: 'cat', status: 'online', relation: 'blocked' },
+    ]);
+    assert.deepEqual(list.map((p) => p.username), ['amy', 'bob', 'zed']);
+    assert.deepEqual(invitable(null), []);
+  });
+});
+
+describe('room invites in the state', () => {
+  test('an invite shows until answered, and being in that room answers it', () => {
+    const me = { uid: '222222222', username: 'riya' };
+    let s = initialState(me);
+    const invite = { code: 'ABC234', from: { uid: '1', username: 'sam', characterId: 'kernel' }, format: '2v2', arena: 'dsa', players: 1, max: 4, expiresInMs: 60_000 };
+    s = matchReducer(s, { type: S.ROOM_INVITED, payload: invite, receivedAt: 1_000 });
+    assert.equal(s.roomInvites.length, 1);
+    assert.equal(s.roomInvites[0].expiresAt, 61_000);
+    s = matchReducer(s, { type: S.ROOM_INVITED, payload: invite, receivedAt: 2_000 });
+    assert.equal(s.roomInvites.length, 1, 'asked again: one invite, newer');
+    s = matchReducer(s, { type: S.ROOM_UPDATE, payload: { room: { code: 'ABC234', players: [] } }, receivedAt: 3_000 });
+    assert.equal(s.roomInvites.length, 0);
+    s = matchReducer(s, { type: S.ROOM_INVITED, payload: invite, receivedAt: 4_000 });
+    s = matchReducer(s, { type: 'local:roomInviteAnswered', payload: { code: 'ABC234' }, receivedAt: 5_000 });
+    assert.equal(s.roomInvites.length, 0);
   });
 });

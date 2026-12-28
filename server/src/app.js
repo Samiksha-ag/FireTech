@@ -152,7 +152,7 @@ export function createApp({
   const parties = new PartyService({ out, clock, profiles, friends, matches: service, log });
   const wardrobe = new WardrobeService({ profiles, out, parties, clock, log });
   const missions = new MissionService({ profiles, friends, out, clock, log });
-  const rooms = new RoomService({ out, clock, profiles, matches: service, log });
+  const rooms = new RoomService({ out, clock, profiles, matches: service, friends, persistence, log });
   const mail = new MailService({ profiles, newsRepo, out, clock, log });
   const pass = new PassService({ profiles, out, clock, log });
   const cups = new CupService({ out, clock, profiles, friends, matches: service, questionBank, log });

@@ -4,7 +4,7 @@ import GameScreen from '../../components/GameScreen.jsx';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import { arenaLook } from '../modes/arenaLook.js';
 import { LEVEL_LOOK, levelLook, canPlay } from '../modes/levelLook.js';
-import { roomSeats, roomStartBlock, botsText } from './roomText.js';
+import { roomSeats, roomStartBlock, botsText, roomInviteState, invitable } from './roomText.js';
 import { roomUrl, roomMessage } from '../../lib/roomLink.js';
 import { whatsappUrl } from '../../lib/partyLink.js';
 
@@ -16,12 +16,12 @@ const FORMAT_HUE = { '1v1': '#ff5a1f', '2v2': '#14e0c8', '3v3': '#b06cff', '4v4'
  * with two or more players. Starting uses one Room Card. For fun and practice:
  * no XP, coins or rank.
  */
-export default function RoomScreen({ me, profile, room, arenas, setup, actions, onStore = null, onClose }) {
+export default function RoomScreen({ me, profile, room, arenas, setup, actions, friends = null, recent = null, onStore = null, onClose }) {
   const open = ARENAS.filter((a) => arenas?.some((x) => x.id === a.id));
   const cards = profile?.roomCards ?? 0;
   return (
     <GameScreen title="Custom Room" icon="🔑" me={me} profile={profile} onClose={onClose}>
-      {room ? <InRoom me={me} room={room} open={open} arenas={arenas} actions={actions} cards={cards} onStore={onStore} /> : <NoRoom setup={setup} open={open} arenas={arenas} actions={actions} cards={cards} onStore={onStore} />}
+      {room ? <InRoom me={me} room={room} open={open} arenas={arenas} actions={actions} cards={cards} onStore={onStore} friends={friends} recent={recent} /> : <NoRoom setup={setup} open={open} arenas={arenas} actions={actions} cards={cards} onStore={onStore} />}
     </GameScreen>
   );
 }
@@ -110,7 +110,7 @@ function NoRoom({ setup, open, arenas, actions, cards, onStore }) {
   );
 }
 
-function InRoom({ me, room, open, arenas, actions, cards, onStore }) {
+function InRoom({ me, room, open, arenas, actions, cards, onStore, friends, recent }) {
   const host = room.host === me.uid;
   const hostName = room.players.find((p) => p.uid === room.host)?.username ?? 'the host';
   const myTeam = room.players.find((p) => p.uid === me.uid)?.team ?? null;
@@ -123,6 +123,7 @@ function InRoom({ me, room, open, arenas, actions, cards, onStore }) {
     <div className="mx-auto grid h-full max-w-5xl gap-3 md:grid-cols-[minmax(220px,34%)_1fr]">
       <aside className="flex min-h-0 flex-col gap-2 overflow-y-auto pr-1">
         <CodeCard me={me} room={room} />
+        {!room.playing && <InvitePanel room={room} friends={friends} recent={recent} actions={actions} />}
         <section className="clip-corner-sm border border-line bg-panel/90 p-2.5">
           <h3 className="mb-1 font-display text-xs font-bold uppercase tracking-[0.25em] text-muted">Match settings</h3>
           {host && !room.playing ? (
@@ -262,6 +263,70 @@ function CodeCard({ me, room }) {
           {copied ? 'Copied ✓' : 'Copy link'}
         </button>
       </div>
+    </section>
+  );
+}
+
+const INVITE_TAG = {
+  'in-room': { text: 'In room', cls: 'text-success' },
+  invited: { text: 'Invited ✓', cls: 'text-accent' },
+  full: { text: 'Room full', cls: 'text-muted' },
+  busy: { text: 'In a match', cls: 'text-violet' },
+  offline: { text: 'Offline', cls: 'text-muted' },
+};
+
+/** Ask friends, or players from your recent matches, into the room. */
+function InvitePanel({ room, friends, recent, actions }) {
+  const [tab, setTab] = useState('friends');
+  const pick = (t) => {
+    setTab(t);
+    if (t === 'recent') actions.getRecent?.();
+  };
+  const list = invitable(tab === 'friends' ? friends?.friends : recent?.players);
+  const tabCls = (on) => `flex-1 py-1 font-display text-[11px] font-bold uppercase tracking-wider ${on ? 'bg-accent text-ink' : 'text-fg/75 hover:text-accent'}`;
+  return (
+    <section className="clip-corner-sm border border-accent/50 bg-panel/90 p-2.5">
+      <h3 className="mb-1.5 font-display text-xs font-bold uppercase tracking-[0.25em] text-accent">➕ Invite players</h3>
+      <div className="mb-1.5 flex border border-line" role="tablist" aria-label="Invite from">
+        <button type="button" role="tab" aria-selected={tab === 'friends'} onClick={() => pick('friends')} className={tabCls(tab === 'friends')}>
+          👥 Friends
+        </button>
+        <button type="button" role="tab" aria-selected={tab === 'recent'} onClick={() => pick('recent')} className={tabCls(tab === 'recent')}>
+          🕘 Recent
+        </button>
+      </div>
+      {list.length === 0 ? (
+        <p className="py-1 text-[11px] text-muted">{tab === 'friends' ? 'No friends yet. Add players from the Friends menu, or share the code.' : 'Players from your last matches show here.'}</p>
+      ) : (
+        <ul className="max-h-44 space-y-1 overflow-y-auto pr-0.5">
+          {list.map((p) => {
+            const state = roomInviteState(p, room);
+            return (
+              <li key={p.uid} className={`flex items-center gap-2 border border-line/70 bg-ink/50 px-1.5 py-1 ${state === 'offline' ? 'opacity-55' : ''}`}>
+                <span className="relative overflow-hidden border border-line">
+                  <CharacterAvatar characterId={p.characterId} size={26} />
+                </span>
+                <span className="min-w-0 flex-1 leading-tight">
+                  <span className="block truncate text-[13px] font-bold">{p.username}</span>
+                  <span className="font-mono text-[10px] text-muted">LV {p.level ?? 0}</span>
+                </span>
+                {state === 'can' ? (
+                  <button
+                    type="button"
+                    onClick={() => actions.inviteToRoom(p.uid)}
+                    aria-label={`Invite ${p.username} to the room`}
+                    className="clip-corner-sm border border-success px-2 py-0.5 font-display text-[11px] font-bold uppercase text-success hover:bg-success/10"
+                  >
+                    Invite
+                  </button>
+                ) : (
+                  <span className={`text-[11px] ${INVITE_TAG[state].cls}`}>{INVITE_TAG[state].text}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </section>
   );
 }

@@ -62,6 +62,7 @@ export function initialState(me) {
     friendSearch: null, // { uid, pending } while searching, then { uid, player | null }
     party: null, // party:update — { id, leader, members: [{ uid, username, characterId, level }], invited: [uid] }
     partyInvites: [], // party:invited, newest last — { partyId, from, size, expiresAt (local) }
+    roomInvites: [], // room:invited, newest last — { code, from, format, arena, players, max, expiresAt (local) }
     savedNotes: null, // notes:page — { matches, next, pending }: Battle Notes from past matches, newest first
     cup: null, // cup:update — your Friends Cup (entrants, bracket); nextRoundAt is local time
     cupInvites: [], // cup:invited, newest last — { cupId, from, arena, size, expiresAt (local) }
@@ -296,12 +297,20 @@ export function matchReducer(state, action) {
     }
     case S.ROOM_UPDATE: {
       const why = payload.kickedBy ? `${payload.kickedBy} removed you from the room.` : payload.closed ? 'Your room closed: nobody used it for a while.' : null;
-      return { ...state, room: payload.room, ...(why ? { toast: { kind: 'info', message: why, at: receivedAt } } : {}) };
+      // Being in a room answers any invite to it.
+      const roomInvites = payload.room ? state.roomInvites.filter((i) => i.code !== payload.room.code) : state.roomInvites;
+      return { ...state, room: payload.room, roomInvites, ...(why ? { toast: { kind: 'info', message: why, at: receivedAt } } : {}) };
     }
     case S.PARTY_EMOTE:
       return { ...state, emotes: { ...state.emotes, [payload.uid]: { id: payload.id, at: receivedAt } } };
     case 'local:emote':
       return { ...state, emotes: { ...state.emotes, [payload.uid]: { id: payload.id, at: payload.at } } };
+    case S.ROOM_INVITED: {
+      const { expiresInMs, ...rest } = payload;
+      return { ...state, roomInvites: [...state.roomInvites.filter((i) => i.code !== payload.code), { ...rest, expiresAt: receivedAt + expiresInMs }] };
+    }
+    case 'local:roomInviteAnswered':
+      return { ...state, roomInvites: state.roomInvites.filter((i) => i.code !== payload.code) };
     case S.PARTY_INVITED: {
       const { expiresInMs, ...rest } = payload;
       const invite = { ...rest, expiresAt: receivedAt + expiresInMs };

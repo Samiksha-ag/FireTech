@@ -38,6 +38,10 @@ export const ROOM_CODE_LENGTH = 6;
 export const ROOM_CODE_RULE = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/;
 /** A room nobody has touched (no join, no change, no match) for this long closes. */
 export const ROOM_IDLE_MS = 45 * 60_000;
+/** A room invite shows for this long; the room lists who it is waiting on meanwhile. */
+export const ROOM_INVITE_TTL_MS = 60_000;
+/** Invites one player can send: a burst of 8, then one every 6 seconds. */
+export const ROOM_INVITE_LIMIT = Object.freeze({ capacity: 8, refillPerSec: 1 / 6 });
 
 /** Codes are typed by hand: forgive lower case and spaces. */
 export const normaliseRoomCode = (text) => String(text ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');

@@ -119,7 +119,8 @@ export class FriendService {
       const card = cards.get(m.uid);
       if (!card) continue; // a deleted account
       const relation = blocked.includes(m.uid) ? 'blocked' : (status.get(m.uid) ?? 'none');
-      players.push({ ...card, relation, lastPlayedAt: m.lastPlayedAt, arena: m.arena });
+      // status: whether they can be asked into a room right now (online, in a match, offline).
+      players.push({ ...card, relation, status: this.presenceOf(m.uid), lastPlayedAt: m.lastPlayedAt, arena: m.arena });
     }
     this.out.toUser(uid, S.RECENT_PLAYERS, { players });
     return null;

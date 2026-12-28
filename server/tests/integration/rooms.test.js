@@ -217,4 +217,42 @@ describe('custom rooms', () => {
     const [found] = await Promise.all([a, b].map((p) => p.inbox.waitFor(S.MATCH_FOUND)));
     assert.deepEqual(found.topic, { key: 'dynamic-programming', title: 'Dynamic programming' });
   });
+  test('room invites: friends get a popup with the code and the room lists them; strangers and blocked players cannot be asked', async () => {
+    const a = await online('100000941', 'inv_host');
+    const b = await online('100000942', 'inv_friend');
+    const c = await online('100000943', 'inv_stranger');
+    a.socket.emit(C.FRIEND_REQUEST, { uid: b.uid });
+    await b.inbox.waitFor(S.FRIENDS_UPDATE, (v) => v.incoming.length > 0);
+    b.socket.emit(C.FRIEND_RESPOND, { uid: a.uid, accept: true });
+    await a.inbox.waitFor(S.FRIENDS_UPDATE, (v) => v.friends.some((f) => f.uid === b.uid));
+
+    a.socket.emit(C.ROOM_INVITE, { uid: b.uid });
+    assert.equal(await errorOf(a), 'NOT_IN_ROOM');
+    const code = await makeRoom(a, { ...DUEL, format: '2v2' });
+    a.socket.emit(C.ROOM_INVITE, { uid: b.uid });
+    const invite = await b.inbox.waitFor(S.ROOM_INVITED);
+    assert.equal(invite.code, code);
+    assert.equal(invite.from.username, 'inv_host');
+    assert.deepEqual([invite.format, invite.players, invite.max], ['2v2', 1, 4]);
+    assert.ok(invite.expiresInMs > 0);
+    await a.inbox.waitFor(S.ROOM_UPDATE, (v) => v.room?.invited.includes(b.uid));
+
+    a.socket.emit(C.ROOM_INVITE, { uid: c.uid });
+    assert.equal(await errorOf(a), 'ROOM_INVITE_NOT_ALLOWED', 'not a friend, never played together');
+    // Once they have played a match together, c is a recent player: the invite goes.
+    h.persistence.summaries.push({ matchId: 'm-recent', arena: 'dsa', void: false, endedAt: 1_000, players: [a.uid, c.uid].map((uid, i) => ({ uid, isBot: false, placement: i + 1 })) });
+    a.socket.emit(C.ROOM_INVITE, { uid: c.uid });
+    assert.equal((await c.inbox.waitFor(S.ROOM_INVITED)).code, code);
+
+    const joined = await joinRoom(b, code, 2);
+    assert.deepEqual(joined.room.invited, [c.uid], "joining clears b's invite; c's still shows");
+
+    // b blocks a later: a's invites stop reaching b, with the same answer as a stranger's.
+    b.socket.emit(C.ROOM_LEAVE, {});
+    await a.inbox.waitFor(S.ROOM_UPDATE, (v) => v.room?.players.length === 1);
+    b.socket.emit(C.PLAYER_BLOCK, { uid: a.uid });
+    await b.inbox.waitFor(S.BLOCKED_UPDATE, (v) => v.blocked.some((x) => x.uid === a.uid));
+    a.socket.emit(C.ROOM_INVITE, { uid: b.uid });
+    assert.equal(await errorOf(a), 'ROOM_INVITE_NOT_ALLOWED');
+  });
 });

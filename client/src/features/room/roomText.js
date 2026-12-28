@@ -1,4 +1,4 @@
-import { ROOM_MIN_PLAYERS, ROOM_CARD, roomFormatById } from '@firetech/shared/constants';
+import { ROOM_MIN_PLAYERS, ROOM_CARD, PRESENCE, roomFormatById } from '@firetech/shared/constants';
 
 /**
  * The seats of a Custom Room, as the room page draws them. Free-for-all: one
@@ -30,4 +30,24 @@ export function botsText(room) {
   if (f.id === '1v1') return 'A 1v1 is just the two of you';
   if (!f.teams) return room.bots ? `Bots fill the lobby to ${f.max}` : 'Just the players in the room';
   return room.bots ? `Bots fill each team to ${f.teamSize}` : 'Teams play with whoever is in (2v1 is fine)';
+}
+
+/**
+ * Whether a friend or recent player can be asked into the room now:
+ * 'in-room', 'invited' (their invite still shows), 'full', 'busy' (in a match),
+ * 'offline', or 'can'.
+ */
+export function roomInviteState(player, room) {
+  if (room.players.some((p) => p.uid === player.uid)) return 'in-room';
+  if ((room.invited ?? []).includes(player.uid)) return 'invited';
+  if (room.players.length >= (roomFormatById(room.format)?.max ?? 0)) return 'full';
+  if (player.status === PRESENCE.IN_MATCH) return 'busy';
+  if (player.status !== PRESENCE.ONLINE) return 'offline';
+  return 'can';
+}
+
+/** Online first, then in a match, then offline; by name inside each. Blocked players never show. */
+export function invitable(list) {
+  const rank = { [PRESENCE.ONLINE]: 0, [PRESENCE.IN_MATCH]: 1 };
+  return (list ?? []).filter((p) => p.relation !== 'blocked').sort((a, b) => (rank[a.status] ?? 2) - (rank[b.status] ?? 2) || a.username.localeCompare(b.username));
 }

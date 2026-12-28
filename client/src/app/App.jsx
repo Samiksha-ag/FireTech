@@ -9,6 +9,7 @@ import FriendsDock from '../features/friends/FriendsPanel.jsx';
 import RotateGate from '../components/RotateGate.jsx';
 import UpdateBanner from '../components/UpdateBanner.jsx';
 import PartyInvite from '../features/party/PartyInvite.jsx';
+import RoomInvite from '../features/room/RoomInvite.jsx';
 import ChatPanel from '../features/chat/ChatPanel.jsx';
 import CupInvite from '../features/cup/CupInvite.jsx';
 import CupScreen from '../features/cup/CupScreen.jsx';
@@ -299,6 +300,8 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           arenas={state.arenas}
           setup={setup}
           actions={actions}
+          friends={state.friends}
+          recent={state.recent}
           onStore={() => {
             setStoreTab('cards');
             setPage('store');
@@ -410,6 +413,15 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
       {/* Friends slide in from the right, never over a round in play. The lobby has its own Friends button; results get a corner one. */}
       {screen !== 'match' && <FriendsDock launcher={screen === 'end'} room={seats} me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={friendActions} />}
       {screen !== 'match' && <PartyInvite invites={state.partyInvites} onRespond={actions.respondParty} />}
+      {screen !== 'match' && (
+        <RoomInvite
+          invites={state.roomInvites}
+          onRespond={(code, accept) => {
+            actions.respondRoomInvite(code, accept);
+            if (accept && screen === 'home') setPage('room');
+          }}
+        />
+      )}
       {screen !== 'match' && <CupInvite invites={state.cupInvites} onRespond={actions.respondCup} />}
       {screen !== 'match' && <ProfileModal
           view={state.profileView}

@@ -73,6 +73,7 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.ROOM_JOIN]: z.object({ code: z.string().regex(ROOM_CODE_RULE) }).strict(),
   [C.ROOM_LEAVE]: z.object({}).strict(),
   [C.ROOM_KICK]: z.object({ uid: gameUid }).strict(),
+  [C.ROOM_INVITE]: z.object({ uid: gameUid }).strict(),
   [C.ROOM_TEAM]: z.object({ team: z.number().int().min(1).max(2) }).strict(),
   [C.ROOM_CARD_BUY]: z.object({ count: z.number().int().min(1).max(ROOM_CARD.maxBuy) }).strict(),
   [C.ROOM_START]: z.object({}).strict(),
