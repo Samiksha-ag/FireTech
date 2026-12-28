@@ -32,6 +32,8 @@ import { matchChoice } from '../features/home/matchChoice.js';
 import { partyCapacity, modeForInvite } from '../features/home/lobbyText.js';
 import { takeJoinCode } from '../lib/partyLink.js';
 import ModesScreen from '../features/modes/ModesScreen.jsx';
+import TopicScreen from '../features/modes/TopicScreen.jsx';
+import { arenaPage, arenaOfPage } from '../lib/routes.js';
 import CharacterScreen from '../features/home/CharacterScreen.jsx';
 import StoreScreen from '../features/store/StoreScreen.jsx';
 import MissionsScreen from '../features/missions/MissionsScreen.jsx';
@@ -236,7 +238,20 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
         />
       )}
       {onPage && page === 'modes' && (
-        <ModesScreen me={state.me} profile={state.profile} arenas={state.arenas} party={state.party} setup={setup} onSetup={changeSetup} onSetLoadout={actions.setLoadout} onRoom={() => setPage('room')} onClose={back} />
+        <ModesScreen me={state.me} profile={state.profile} arenas={state.arenas} party={state.party} setup={setup} onSetup={changeSetup} onSetLoadout={actions.setLoadout} onRoom={() => setPage('room')} onOpenArena={(id) => setPage(arenaPage(id))} onClose={back} />
+      )}
+      {onPage && arenaOfPage(page) && (
+        <TopicScreen
+          arenaId={arenaOfPage(page)}
+          me={state.me}
+          profile={state.profile}
+          arenas={state.arenas}
+          party={state.party}
+          setup={setup}
+          onSetup={changeSetup}
+          onConfirm={() => setPage('home')}
+          onClose={back}
+        />
       )}
       {onPage && page === 'character' && (
         <CharacterScreen

@@ -1,6 +1,6 @@
 // Selects every question for a match up front, with answer keys, so no database
 // query sits between rounds and a rejoin resumes a deterministic plan.
-import { bandForRound } from '@firetech/shared/constants';
+import { bandForRound, answerTimeMs } from '@firetech/shared/constants';
 import { shuffle } from './random.js';
 
 // Everyone in a match answers the same question each round (one shared plan,
@@ -105,8 +105,9 @@ export function buildRoundPlan({ pool, playerIds, format, recentlySeen = {}, lan
     for (const uid of playerIds) {
       assignments[uid] = { questionId: best.id, optionOrder: shuffle(optionIds, rng) };
     }
-    // A topic match keeps the round's answer window but shows the question's own difficulty.
-    rounds.push({ roundNumber, difficulty: loose ? best.difficulty : band.difficulty, windowMs: band.windowMs, assignments });
+    // The answer time fits the question (its difficulty and reading length), not the round number.
+    // A topic match shows the question's own difficulty.
+    rounds.push({ roundNumber, difficulty: loose ? best.difficulty : band.difficulty, windowMs: answerTimeMs(best), assignments });
   }
 
   return { rounds, questions };

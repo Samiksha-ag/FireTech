@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ARENAS, MATCHMAKING, EMOTE_PLAY_MS, characterById, languageName, mailBadge } from '@firetech/shared/constants';
 import ProfileCard from './ProfileCard.jsx';
 import LobbyStage, { LobbyScenery } from './LobbyStage.jsx';
+import { levelLook } from '../modes/levelLook.js';
 import { stageSlots, partyCapacity, seatMenu, notReadyCount, modeForInvite } from './lobbyText.js';
 import InviteLinkModal from '../party/InviteLinkModal.jsx';
 import EmotePicker from './EmotePicker.jsx';
@@ -42,7 +43,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
   const closeShare = useCallback(() => setSharing(false), []);
   const calm = useReducedMotion();
   const choice = matchChoice({ setup, profile, arenas, party, languages: loadLanguages() });
-  const { arena, mode, tier, offered, language, characterId, level, topic } = choice;
+  const { arena, mode, tier, offered, language, characterId, level, topic, difficulty } = choice;
   const character = characterById(characterId);
   const look = arenaLook(arena);
   const modeInfo = modeLook(mode);
@@ -273,7 +274,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
         )}
 
         {searching ? (
-          <SearchPanel queue={queue} arena={arena} tierName={topic ? topic.title : tier.name} language={language} onCancel={onLeaveQueue} />
+          <SearchPanel queue={queue} arena={arena} tierName={`${topic ? topic.title : 'Mix'} · ${difficulty ? levelLook(difficulty).name : tier.name}`} language={language} onCancel={onLeaveQueue} />
         ) : (
           <>
             {/* the match you'll play: tap to change it on the Modes page */}
@@ -287,9 +288,14 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
                 {look.icon}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-display text-base font-bold uppercase leading-tight tracking-wider lg:text-lg">{arenaName}</span>
+                <span className="flex items-center gap-1.5 font-display text-base font-bold uppercase leading-tight tracking-wider lg:text-lg">
+                  <span className="truncate">{arenaName}</span>
+                  <span className="shrink-0 px-1 text-[9px] leading-4 text-ink lg:text-[10px]" style={{ background: levelLook(difficulty).hue }}>
+                    {difficulty ? levelLook(difficulty).name : tier.name}
+                  </span>
+                </span>
                 <span className="block truncate text-[11px] text-fg/80">
-                  <span style={{ color: modeInfo.hue }}>{modeInfo.name}</span> · {topic ? <span className="text-cyan">{topic.title}</span> : `🎲 Mix · ${tier.name}`}
+                  <span style={{ color: modeInfo.hue }}>{modeInfo.name}</span> · <span className="text-cyan">{topic ? topic.title : '🎲 Mix'}</span>
                   {offered.length > 1 && language ? ` · ${languageName(language)}` : ''}
                 </span>
               </span>
@@ -307,7 +313,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
                 <PlayButton
                   disabled={!choice.canStart || waitingOn > 0}
                   label={!arenas ? 'Connecting…' : party ? `Play · ${party.members.length}` : 'Play'}
-                  onClick={() => onQueue({ mode, arena, characterId, ...(language ? { language } : {}), ...(topic ? { topic: topic.key } : {}) })}
+                  onClick={() => onQueue({ mode, arena, characterId, ...(language ? { language } : {}), ...(topic ? { topic: topic.key } : {}), ...(difficulty ? { difficulty } : {}) })}
                 />
               </>
             )}

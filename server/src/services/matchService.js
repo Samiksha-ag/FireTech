@@ -3,7 +3,7 @@
 // through the `out` port (realtime/emitters.js) and to storage only through
 // `persistence` and `profiles`.
 import { randomUUID } from 'node:crypto';
-import { MODES, RANKED_MODES, teamSizeFor, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked, learningLevel, nextStreak, WAR_MODE, abilitiesAllowed, unlockedAbilities, LOADOUT_SIZE, cleanOutfit, lobbySizeFor, chapterByKey, TOPIC_MIN_QUESTIONS } from '@firetech/shared/constants';
+import { MODES, RANKED_MODES, teamSizeFor, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked, learningLevel, nextStreak, WAR_MODE, abilitiesAllowed, unlockedAbilities, LOADOUT_SIZE, cleanOutfit, lobbySizeFor, chapterByKey, TOPIC_MIN_QUESTIONS, enoughQuestions, fixedDifficultyFormat } from '@firetech/shared/constants';
 import { SERVER_EVENTS as S, INTERNAL_EVENTS as I, ERROR_CODES as ERR } from '@firetech/shared/events';
 import { Match } from '../game/Match.js';
 import { MatchRegistry } from '../game/MatchRegistry.js';
@@ -19,8 +19,9 @@ import { assignTeams } from '../matchmaking/teams.js';
 // same ones first, then nearby tiers and mixed languages as the wait grows
 // (MatchmakingQueue). Worldwide, with few players online, that finds humans
 // where strict queues would find only bots.
-// A topic match (one chapter of the arena) has its own queue: players there all chose it.
-const queueKey = ({ mode, arena, ranked, topic = null }) => `${mode}:${arena}:${topic ?? 'mix'}:${ranked ? 'ranked' : 'casual'}`;
+// A topic match (one chapter of the arena) or a picked level (Easy, Medium, Hard)
+// has its own queue: players there all chose it.
+const queueKey = ({ mode, arena, ranked, topic = null, difficulty = null }) => `${mode}:${arena}:${topic ?? 'mix'}:${difficulty ?? 'auto'}:${ranked ? 'ranked' : 'casual'}`;
 
 /**
  * Players who chose different languages share no code: concept and language-free
@@ -37,7 +38,7 @@ export const WRITE_RETRY_DELAYS_MS = Object.freeze([1_000, 5_000, 15_000, 40_000
 
 export class MatchService {
   #registry = new MatchRegistry();
-  /** key → { queue, mode, arena, topic, ranked } */
+  /** key → { queue, mode, arena, topic, difficulty, ranked } */
   #queues = new Map();
   /** uid → { key, ticketId } */
   #queued = new Map();
@@ -149,12 +150,13 @@ export class MatchService {
   }
 
   /** Queues the player, or their whole party if they lead one (one indivisible ticket). */
-  joinQueue(uid, { mode, arena, ranked, characterId, language = null, topic = null }) {
+  joinQueue(uid, { mode, arena, ranked, characterId, language = null, topic = null, difficulty = null }) {
     const teamSize = teamSizeFor(mode);
     if (!teamSize) return ERR.MODE_UNAVAILABLE;
     if (ranked && !RANKED_MODES.includes(mode)) return ERR.RANKED_SOLO_ONLY;
-    if (topic && ranked) return ERR.TOPIC_UNRANKED;
+    if ((topic || difficulty) && ranked) return ERR.TOPIC_UNRANKED;
     if (topic && !this.questionBank.topics(arena).some((t) => t.key === topic)) return ERR.TOPIC_UNAVAILABLE;
+    if (difficulty && !enoughQuestions(this.questionBank.counts(arena, topic), difficulty)) return ERR.TOPIC_UNAVAILABLE;
     const party = this.partyOf(uid);
     if (party && party.leader !== uid) return ERR.PARTY_LEADER_ONLY;
     const members = (party?.members ?? [uid]).map((m) => this.profiles.get(m)).filter(Boolean);
@@ -164,7 +166,7 @@ export class MatchService {
     // The level decides the questions, not a menu. In a party the newest player
     // sets the tier, so nobody meets questions beyond their own path.
     const tier = tierForLevel(Math.min(...members.map((m) => learningLevel(m.level, m.placements, arena)))).id;
-    if (!topic && !this.questionBank.supports(arena, tier)) return ERR.ARENA_UNAVAILABLE;
+    if (!topic && !difficulty && !this.questionBank.supports(arena, tier)) return ERR.ARENA_UNAVAILABLE;
     if (language && !this.questionBank.languages(arena).includes(language)) return ERR.LANGUAGE_UNAVAILABLE;
     for (const m of members) {
       if (this.inCup(m.uid)) return m.uid === uid ? ERR.IN_CUP : ERR.PLAYER_BUSY;
@@ -180,7 +182,7 @@ export class MatchService {
     }
 
     const now = this.clock.now();
-    const key = queueKey({ mode, arena, ranked, topic });
+    const key = queueKey({ mode, arena, ranked, topic, difficulty });
     if (!this.#queues.has(key)) {
       this.#queues.set(key, {
         queue: new MatchmakingQueue({
@@ -191,6 +193,7 @@ export class MatchService {
         mode,
         arena,
         topic,
+        difficulty,
         ranked,
       });
     }
@@ -389,7 +392,7 @@ export class MatchService {
    * The newest player's level sets the tier. Resolves to the match id, or null
    * if someone is already in another match.
    */
-  startRoomMatch({ uids, teams = null, mode, arena, language = null, topic = null, bots, room }) {
+  startRoomMatch({ uids, teams = null, mode, arena, language = null, topic = null, difficulty = null, bots, room }) {
     const now = this.clock.now();
     const players = uids.map((u) => this.profiles.get(u));
     if (players.some((p) => !p || this.matchIdFor(p.uid))) return null;
@@ -410,19 +413,21 @@ export class MatchService {
       });
     }
     const playable = topic && this.questionBank.topics(arena).some((t) => t.key === topic) ? topic : null;
-    return this.#formMatch({ mode, arena, ranked: false, topic: playable }, { tickets, bots: botCount, tier: tierIndex, language: lang, mixedLanguages: !lang, room, teamOf }, now).id;
+    const level = difficulty && enoughQuestions(this.questionBank.counts(arena, playable), difficulty) ? difficulty : null;
+    return this.#formMatch({ mode, arena, ranked: false, topic: playable, difficulty: level }, { tickets, bots: botCount, tier: tierIndex, language: lang, mixedLanguages: !lang, room, teamOf }, now).id;
   }
 
-  #formMatch({ mode, arena, ranked, topic = null }, { tickets, bots, tier: tierIndex, language, mixedLanguages = false, cup = null, fixedPlan = null, showdown = null, war = null, room = null, teamOf: fixedTeams = null }, now) {
+  #formMatch({ mode, arena, ranked, topic = null, difficulty = null }, { tickets, bots, tier: tierIndex, language, mixedLanguages = false, cup = null, fixedPlan = null, showdown = null, war = null, room = null, teamOf: fixedTeams = null }, now) {
     const tier = LEARNING_TIERS[tierIndex].id;
     const humans = tickets.flatMap((t) => t.members).map(({ uid }) => this.profiles.get(uid));
     const botUids = Array.from({ length: bots }, (_, i) => `bot-${i + 1}`);
     // One question per round for everyone, so it must be open at every human's level.
     // A question's own arena decides (Mixed Tech plays questions from all of them).
-    // A topic match plays the chapter the players chose, whatever their level.
+    // A topic or a picked level is what the players chose, whatever their own level:
+    // only Auto on the mix keeps to the topics their level has opened.
     const chapter = topic ? chapterByKey(arena, topic) : null;
     const eligible = {};
-    if (!chapter) for (const h of humans) eligible[h.uid] = (q) => topicUnlocked(q.arena, topicOf(q), learningLevel(h.level, h.placements, q.arena));
+    if (!chapter && !difficulty) for (const h of humans) eligible[h.uid] = (q) => topicUnlocked(q.arena, topicOf(q), learningLevel(h.level, h.placements, q.arena));
     const arenaPool = chapter ? this.questionBank.topicPool(arena, topic) : this.questionBank.pool(arena);
     const playerIds = [...humans.map((h) => h.uid), ...botUids];
     const plan = fixedPlan
@@ -431,7 +436,7 @@ export class MatchService {
           // Players who chose different languages share no code: concept and language-free questions only.
           pool: mixedLanguages ? languageFree(arenaPool, Boolean(chapter)) : arenaPool,
           playerIds,
-          format: matchFormatFor(tier),
+          format: difficulty ? fixedDifficultyFormat(difficulty) : matchFormatFor(tier),
           language,
           eligible,
           loose: Boolean(chapter),
@@ -486,6 +491,7 @@ export class MatchService {
         ranked,
         language,
         topic: chapter ? { key: topic, title: chapter.title } : null, // a topic match; null: the mix
+        level: difficulty, // 'easy' | 'medium' | 'hard' picked for every round; null: Auto (the ramp)
         party: partyOf[h.uid] ?? [],
         ...(cup ? { cup } : {}), // { id, roundIndex }: a Friends Cup duel
         ...(room ? { room } : {}), // a Custom Room's code: no rewards

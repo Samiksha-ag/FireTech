@@ -22,13 +22,27 @@ const ROUTES = Object.freeze({
   pass: '/pass',
 });
 
+// An arena's own page (its topics and question level), opened from Modes: page
+// 'arena:dsa' lives at /modes/dsa.
+const ARENA_PAGE = 'arena:';
+const ARENA_PATH = /^\/modes\/([a-z][a-z-]{1,30})$/;
+
+/** The page of one arena, for go(). */
+export const arenaPage = (arenaId) => `${ARENA_PAGE}${arenaId}`;
+/** The arena an arena page is about, or null for any other page. */
+export const arenaOfPage = (page) => (typeof page === 'string' && page.startsWith(ARENA_PAGE) ? page.slice(ARENA_PAGE.length) : null);
+
 /** The address of a page, or null for screens that have none (a practice run, a placement test). */
 export function pathFor(page) {
+  const arena = arenaOfPage(page);
+  if (arena) return `/modes/${arena}`;
   return ROUTES[page] ?? null;
 }
 
 /** The page at an address. Anything unknown is the lobby. */
 export function pageFor(path) {
   const clean = (path || '/').replace(/\/+$/, '') || '/';
+  const arena = clean.match(ARENA_PATH)?.[1];
+  if (arena) return arenaPage(arena);
   return Object.keys(ROUTES).find((page) => ROUTES[page] === clean) ?? 'home';
 }

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { matchFormatFor } from '@firetech/shared/constants';
+import { matchFormatFor, answerTimeMs, ANSWER_TIME, fixedDifficultyFormat } from '@firetech/shared/constants';
 import { buildRoundPlan } from '../../src/game/RoundPlanner.js';
 import { planBotPerformances } from '../../src/game/bots/BotDirector.js';
 import { mulberry32 } from '../../src/game/random.js';
@@ -143,4 +143,17 @@ test('a topic match (loose) fills every round from a small pool: nearest difficu
   const tiny = buildRoundPlan({ pool: pool.slice(0, 3), playerIds: players, format: matchFormatFor('medium'), loose: true, rng: mulberry32(3) });
   assert.equal(tiny.rounds.length, 12, 'repeats rather than failing');
   assert.throws(() => buildRoundPlan({ pool: [], playerIds: players, format: matchFormatFor('medium'), loose: true, rng: mulberry32(3) }));
+});
+
+test('answer time follows the question: harder and longer questions get more time, within limits', () => {
+  const easy = answerTimeMs({ difficulty: 'easy', prompt: 'Short?' });
+  const hard = answerTimeMs({ difficulty: 'hard', prompt: 'Short?' });
+  assert.ok(hard > easy, 'hard beats easy');
+  const code = answerTimeMs({ difficulty: 'easy', prompt: 'What does this print?', codeBlock: Array.from({ length: 10 }, (_, i) => `line ${i}`).join('\n') });
+  assert.equal(code - easy, 6 * ANSWER_TIME.PER_CODE_LINE_MS, 'every code line past four adds reading time');
+  const huge = answerTimeMs({ difficulty: 'hard', prompt: 'x'.repeat(5000), codeBlock: 'y\n'.repeat(200) });
+  assert.equal(huge, Math.min(ANSWER_TIME.MAX_MS, ANSWER_TIME.BASE_MS.hard + ANSWER_TIME.MAX_READING_MS), 'reading time is capped');
+  const plan = buildRoundPlan({ pool: makePool(), playerIds: players, format: fixedDifficultyFormat('hard'), rng: mulberry32(5) });
+  assert.ok(plan.rounds.every((r) => r.difficulty === 'hard'), 'a picked level holds for every round');
+  for (const r of plan.rounds) assert.equal(r.windowMs, answerTimeMs(plan.questions[r.assignments.a.questionId]));
 });

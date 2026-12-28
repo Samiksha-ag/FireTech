@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ARENAS, MATCHMAKING, MODES, COVER_FACTOR, languageName, teamSizeFor, tierForLevel, lobbySizeFor } from '@firetech/shared/constants';
 import GameScreen, { SegmentTabs } from '../../components/GameScreen.jsx';
@@ -8,19 +8,19 @@ import AbilityPicker from '../home/AbilityPicker.jsx';
 import { matchChoice } from '../home/matchChoice.js';
 import { loadLanguages, saveLanguages } from '../../lib/preferences.js';
 import { MODE_LOOK, arenaLook, modeLook } from './arenaLook.js';
+import { pickText } from './levelLook.js';
 
-/** Pick the arena (a big card each) and the mode (tabs on top), then confirm and go back to the lobby. */
-export default function ModesScreen({ me, profile, arenas, party, setup, onSetup, onSetLoadout = null, onRoom = null, onClose }) {
+/** Pick the mode (tabs on top) and an arena: tapping its card opens its page (topics and question level). */
+export default function ModesScreen({ me, profile, arenas, party, setup, onSetup, onSetLoadout = null, onRoom = null, onOpenArena = null, onClose }) {
   const [languages, setLanguages] = useState(loadLanguages);
   const [info, setInfo] = useState(null); // 'abilities' | 'rules'
   const choice = matchChoice({ setup, profile, arenas, party, languages });
-  const { arena, mode, offered, language, topics, topic } = choice;
-  const pickTopic = (key) => onSetup({ topics: { ...(setup.topics ?? {}), [arena]: key } });
-  // The picked topic stays in view, also after switching arenas.
-  const topicRow = useRef(null);
-  useEffect(() => {
-    topicRow.current?.querySelector('[aria-checked="true"]')?.scrollIntoView?.({ inline: 'center', block: 'nearest' });
-  }, [arena, topic?.key]);
+  const { arena, mode, offered, language } = choice;
+  /** Each arena's own topic and level, for its card. */
+  const pickOf = (id) => {
+    const c = matchChoice({ setup: { ...setup, arena: id }, profile, arenas, party, languages });
+    return [c.topic, c.difficulty];
+  };
   const arenaName = ARENAS.find((a) => a.id === arena)?.name.replace(' Arena', '') ?? arena;
   const loadout = profile?.loadout?.length ?? 0;
 
@@ -98,30 +98,8 @@ export default function ModesScreen({ me, profile, arenas, party, setup, onSetup
       footer={footer}
       scroll={false}
     >
-      <div className="flex h-full min-h-0 flex-col gap-1.5 lg:gap-2.5">
-      {topics.length > 0 && (
-        <div
-          ref={topicRow}
-          className="flex shrink-0 items-center gap-1.5 overflow-x-auto pb-0.5"
-          role="radiogroup"
-          aria-label={`${arenaName} topic`}
-          onWheel={(e) => {
-            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) e.currentTarget.scrollLeft += e.deltaY;
-          }}
-        >
-          <span className="shrink-0 text-[10px] font-bold uppercase tracking-widest text-muted">{arenaName} topic</span>
-          <TopicChip on={!topic} onPick={() => pickTopic(null)} title={`Questions from every ${arenaName} topic open at your level`}>
-            🎲 Mix
-          </TopicChip>
-          {topics.map((t) => (
-            <TopicChip key={t.key} on={topic?.key === t.key} onPick={() => pickTopic(t.key)} title={`Only ${t.title} questions`}>
-              {t.title}
-            </TopicChip>
-          ))}
-        </div>
-      )}
       <div
-        className="flex min-h-0 flex-1 snap-x gap-2.5 overflow-x-auto overflow-y-hidden pb-1 lg:gap-4"
+        className="flex h-full snap-x gap-2.5 overflow-x-auto overflow-y-hidden pb-1 lg:gap-4"
         role="radiogroup"
         aria-label="Arena"
         // A mouse wheel scrolls the cards sideways.
@@ -138,10 +116,13 @@ export default function ModesScreen({ me, profile, arenas, party, setup, onSetup
             open={choice.isOpen(a.id)}
             active={arena === a.id}
             index={i}
-            onPick={() => onSetup({ arena: a.id })}
+            pick={choice.isOpen(a.id) ? pickText(...pickOf(a.id)) : null}
+            onPick={() => {
+              onSetup({ arena: a.id });
+              onOpenArena?.(a.id);
+            }}
           />
         ))}
-      </div>
       </div>
 
       <Sheet open={info === 'abilities'} title="Abilities" onClose={() => setInfo(null)}>
@@ -160,23 +141,7 @@ export default function ModesScreen({ me, profile, arenas, party, setup, onSetup
   );
 }
 
-/** A topic to play: Mix (every topic) or one chapter, open at any level. */
-function TopicChip({ on, onPick, title, children }) {
-  return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={on}
-      title={title}
-      onClick={onPick}
-      className={`clip-corner-sm shrink-0 whitespace-nowrap border px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider lg:text-xs ${on ? 'border-cyan bg-cyan text-ink' : 'border-line bg-panel/90 text-fg/80 hover:border-cyan'}`}
-    >
-      {children}
-    </button>
-  );
-}
-
-function ArenaCard({ id, name, tierName, open, active, index, onPick }) {
+function ArenaCard({ id, name, tierName, open, active, index, pick = null, onPick }) {
   const look = arenaLook(id);
   const calm = useReducedMotion();
   return (
@@ -219,6 +184,12 @@ function ArenaCard({ id, name, tierName, open, active, index, onPick }) {
           {name}
         </span>
         <span className="mt-1 block truncate text-[10px] text-fg/75 lg:text-xs">{look.skills}</span>
+        {pick && (
+          <span className="mt-1 flex items-center justify-between gap-1 border-t border-white/15 pt-1 font-display text-[10px] font-bold uppercase tracking-wider lg:text-xs" style={{ color: look.hue }}>
+            <span className="truncate">📚 {pick}</span>
+            <span className="shrink-0 text-fg/80">▸</span>
+          </span>
+        )}
       </span>
 
       {!open && (

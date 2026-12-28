@@ -40,7 +40,7 @@ export default function ArenaScreen({ state, actions }) {
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col px-3 pb-6 pt-3 sm:px-4 lg:max-w-6xl lg:px-6 short:max-w-none short:px-4 short:pb-3 short:pt-2">
       <div className="mb-2 flex items-center justify-between gap-3 short:mb-1">
         <span className="truncate text-[11px] font-bold uppercase tracking-widest text-muted">
-          {ARENAS.find((a) => a.id === match.arena)?.name.replace(' Arena', '')} · {match.topic ? match.topic.title : tierLabel(match.difficulty)}
+          {ARENAS.find((a) => a.id === match.arena)?.name.replace(' Arena', '')} · {match.topic ? match.topic.title : 'Mix'} · {match.level ? `${match.level[0].toUpperCase()}${match.level.slice(1)}` : tierLabel(match.difficulty)}
           {match.language && <span className="normal-case"> · {languageName(match.language)}</span>}
           {match.war && team && <span className="normal-case text-accent"> · ⚔ {warVersus(match.war, team)}</span>}
         </span>

@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { pathFor, pageFor } from '../src/lib/routes.js';
+import { pathFor, pageFor, arenaPage, arenaOfPage } from '../src/lib/routes.js';
 import { matchChoice } from '../src/features/home/matchChoice.js';
 
 describe('page addresses', () => {
@@ -8,6 +8,14 @@ describe('page addresses', () => {
     for (const page of ['home', 'modes', 'character', 'learn', 'events', 'leaderboard', 'campus', 'community', 'skillcard', 'notes', 'skills', 'tracks', 'cup']) {
       assert.equal(pageFor(pathFor(page)), page, page);
     }
+  });
+
+  test('each arena has its own page under Modes', () => {
+    assert.equal(pathFor(arenaPage('dsa')), '/modes/dsa');
+    assert.equal(pageFor('/modes/system-design'), arenaPage('system-design'));
+    assert.equal(arenaOfPage(pageFor('/modes/core-cs/')), 'core-cs');
+    assert.equal(arenaOfPage('modes'), null);
+    assert.equal(pageFor('/modes/DSA!'), 'home', 'nothing odd becomes an arena page');
   });
 
   test('a trailing slash or an unknown address is fine', () => {

@@ -187,13 +187,24 @@ export function topicOf(question) {
  * Topic matches: Modes → an arena → one chapter of its CURRICULUM (or the mix of
  * all of them, the default). A chapter's key (topicKeyOf) is its first topic. Every chapter
  * can be picked at any level: the player chose it. A chapter needs enough
- * questions for a full match to be offered. Ranked always plays the mix.
+ * questions for a full match to be offered (at the picked difficulty, when there
+ * is one: enoughQuestions). Ranked always plays the mix at Auto.
  */
 export const TOPIC_MIN_QUESTIONS = 12;
 export const topicKeyOf = (chapter) => chapter.topics[0];
 export function chapterByKey(arena, key) {
   return (CURRICULUM[arena] ?? []).find((c) => topicKeyOf(c) === key) ?? null;
 }
+/**
+ * Whether a match can be played on these questions: `counts` is { easy, medium, hard }
+ * for the mix or one topic; `difficulty` is the level picked on the arena page, or
+ * null for Auto (the player's ramp, any difficulty may stand in).
+ */
+export function enoughQuestions(counts, difficulty = null) {
+  const n = difficulty ? (counts?.[difficulty] ?? 0) : (counts?.easy ?? 0) + (counts?.medium ?? 0) + (counts?.hard ?? 0);
+  return n >= TOPIC_MIN_QUESTIONS;
+}
+
 /** Whether a question belongs to a chapter (by its topic, the same rule the curriculum uses). */
 export function inChapter(chapter, question) {
   return chapter.topics.includes(topicOf(question));

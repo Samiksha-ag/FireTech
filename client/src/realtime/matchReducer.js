@@ -398,6 +398,7 @@ export function matchReducer(state, action) {
           ranked: payload.ranked,
           language: payload.language ?? null,
           topic: payload.topic ?? null, // { key, title } in a topic match; null: the mix
+          level: payload.level ?? null, // 'easy' | 'medium' | 'hard' picked for every round; null: Auto
           party: payload.party ?? [], // uids who queued together with you (you included), or []
           showdown: payload.showdown?.day ?? null, // a Daily Showdown lobby: the day it counts for
           war: payload.war?.colleges ?? null, // a College War: team id → college

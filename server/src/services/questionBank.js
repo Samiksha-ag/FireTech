@@ -3,7 +3,7 @@
 // files feed it through the import script, and this becomes a cache.
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { ARENAS, DIFFICULTIES, LANGUAGES, LEARNING_TIERS, QUESTION_FORMATS, CURRICULUM, TOPIC_MIN_QUESTIONS, matchFormatFor, topicKeyOf, chapterByKey, inChapter } from '@firetech/shared/constants';
+import { ARENAS, DIFFICULTIES, LANGUAGES, LEARNING_TIERS, QUESTION_FORMATS, CURRICULUM, matchFormatFor, topicKeyOf, chapterByKey, inChapter, enoughQuestions } from '@firetech/shared/constants';
 
 const ARENA_IDS = new Set(ARENAS.map((a) => a.id));
 /**
@@ -37,7 +37,7 @@ export class QuestionBank {
   #byArena = new Map();
   /** Every question, retired ones too, so Battle Notes from old matches still resolve. */
   #byId = new Map();
-  /** arena → topics(arena), worked out once (every player gets it on connect); upsert clears it. */
+  /** arena → topics(arena) (and `<arena>:mix` → counts), worked out once (every player gets it on connect); upsert clears it. */
   #topics = new Map();
 
   /** @param {object[]} questions */
@@ -91,16 +91,26 @@ export class QuestionBank {
 
   /**
    * The chapters a topic match can be played on: enough questions for a full
-   * match, in curriculum order. [{ key, title, level, count }]
+   * match at Auto, in curriculum order, with how many questions each difficulty
+   * has (the arena page greys out a level a topic is short of).
+   * [{ key, title, level, counts: { easy, medium, hard } }]
    */
   topics(arena) {
     if (!this.#topics.has(arena)) {
       const list = (CURRICULUM[arena] ?? [])
-        .map((c) => ({ key: topicKeyOf(c), title: c.title, level: c.level, count: this.topicPool(arena, topicKeyOf(c)).length }))
-        .filter((t) => t.count >= TOPIC_MIN_QUESTIONS);
+        .map((c) => ({ key: topicKeyOf(c), title: c.title, level: c.level, counts: countByDifficulty(this.topicPool(arena, topicKeyOf(c))) }))
+        .filter((t) => enoughQuestions(t.counts));
       this.#topics.set(arena, Object.freeze(list));
     }
     return this.#topics.get(arena);
+  }
+
+  /** Questions per difficulty for the mix (topic null) or one topic: { easy, medium, hard }. */
+  counts(arena, topic = null) {
+    if (topic) return this.topics(arena).find((t) => t.key === topic)?.counts ?? countByDifficulty([]);
+    const key = `${arena}:mix`;
+    if (!this.#topics.has(key)) this.#topics.set(key, Object.freeze(countByDifficulty(this.pool(arena))));
+    return this.#topics.get(key);
   }
 
   /** True when every difficulty the ramp needs (a learning tier, or a plain difficulty) has at least one question. */
@@ -127,11 +137,18 @@ export class QuestionBank {
       id: a.id,
       tiers: LEARNING_TIERS.filter((t) => this.supports(a.id, t.id)).map((t) => t.id),
       languages: this.languages(a.id),
-      topics: this.topics(a.id).map(({ key, title, level }) => ({ key, title, level })),
+      counts: this.counts(a.id),
+      topics: this.topics(a.id),
     })).filter(
       (a) => a.tiers.length > 0,
     );
   }
+}
+
+function countByDifficulty(questions) {
+  const counts = Object.fromEntries(DIFFICULTIES.map((d) => [d, 0]));
+  for (const q of questions) if (q.difficulty in counts) counts[q.difficulty] += 1;
+  return counts;
 }
 
 export async function loadQuestionBank(dir) {

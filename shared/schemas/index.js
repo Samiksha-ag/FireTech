@@ -19,6 +19,7 @@ const roomSettings = z
     arena: z.enum(ARENAS.map((a) => a.id)),
     language: z.enum(LANGUAGES.map((l) => l.id)).nullable().default(null),
     topic: topicKey.nullable().default(null),
+    difficulty: z.enum(DIFFICULTIES).nullable().default(null),
     bots: z.boolean().default(false),
   })
   .strict();
@@ -35,6 +36,8 @@ export const CLIENT_SCHEMAS = Object.freeze({
       language: z.enum(LANGUAGES.map((l) => l.id)).optional(),
       // One chapter of the arena (learning.js topicKeyOf); left out: the mix of every topic.
       topic: topicKey.optional(),
+      // Every question at this level (the arena page); left out: Auto, the player's own ramp.
+      difficulty: z.enum(DIFFICULTIES).optional(),
     })
     .strict(),
   [C.QUEUE_LEAVE]: z.object({}).strict(),

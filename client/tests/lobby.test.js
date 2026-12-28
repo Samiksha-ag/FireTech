@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { stageSlots, setupSummary, partyCapacity, seatsLeft, seatMenu, notReadyCount, modeForInvite } from '../src/features/home/lobbyText.js';
 import { captureJoinCode, takeJoinCode, inviteUrl, inviteMessage, whatsappUrl } from '../src/lib/partyLink.js';
 import { matchChoice } from '../src/features/home/matchChoice.js';
+import { pickText, canPlay } from '../src/features/modes/levelLook.js';
 
 const me = { uid: '100000001', username: 'ana' };
 const member = (uid, extra = {}) => ({ uid, username: `p${uid}`, characterId: 'pixel', level: 4, ...extra });
@@ -203,5 +204,31 @@ describe('topic picked in Modes', () => {
     assert.equal(pick({ arena: 'dsa', topics: { dsa: 'gone-topic' } }), null);
     assert.equal(pick({ arena: 'core-cs', topics: { dsa: 'dynamic-programming' } }), null, "another arena's topic does not carry over");
     assert.equal(matchChoice({ setup: { arena: 'dsa' }, arenas, party: null }).topics.length, 2);
+  });
+});
+
+describe('question level picked on the arena page', () => {
+  const arenas = [
+    {
+      id: 'dsa',
+      tiers: ['starter'],
+      languages: [],
+      counts: { easy: 500, medium: 300, hard: 200 },
+      topics: [{ key: 'dynamic-programming', title: 'Dynamic programming', level: 50, counts: { easy: 0, medium: 14, hard: 83 } }],
+    },
+  ];
+  const pick = (setup) => matchChoice({ setup: { arena: 'dsa', ...setup }, arenas, party: null });
+  test('each arena keeps its own level; one its topic is short of falls back to Auto', () => {
+    assert.equal(pick({}).difficulty, null, 'Auto by default');
+    assert.equal(pick({ levels: { dsa: 'hard' } }).difficulty, 'hard');
+    assert.equal(pick({ levels: { dsa: 'easy' }, topics: { dsa: 'dynamic-programming' } }).difficulty, null, 'DP has no easy questions');
+    assert.equal(pick({ levels: { dsa: 'medium' }, topics: { dsa: 'dynamic-programming' } }).difficulty, 'medium');
+    assert.equal(pick({ levels: { dsa: 'insane' } }).difficulty, null);
+  });
+  test('a pick reads in a few words, and short topics cannot be played', () => {
+    assert.equal(pickText(null, null), 'Mix · Auto');
+    assert.equal(pickText({ title: 'Sorting and recursion' }, 'hard'), 'Sorting and recursion · Hard');
+    assert.equal(canPlay({ easy: 0, medium: 14, hard: 83 }, 'easy'), false);
+    assert.equal(canPlay({ easy: 0, medium: 14, hard: 83 }, null), true);
   });
 });

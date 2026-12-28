@@ -1,4 +1,5 @@
 import { tierById } from './learning.js';
+import { DIFFICULTIES } from './catalogue.js';
 
 // Match engine tuning. Every number the game feel depends on lives here.
 
@@ -80,6 +81,45 @@ export function matchFormatFor(key) {
       difficulty: ladder[i],
     })),
   };
+}
+
+/**
+ * Every round at one difficulty: a player who picked Easy, Medium or Hard for
+ * their match (the arena page) instead of Auto (their level's ramp).
+ */
+export function fixedDifficultyFormat(difficulty) {
+  if (!DIFFICULTIES.includes(difficulty)) throw new RangeError(`Unknown difficulty "${difficulty}"`);
+  const auto = matchFormatFor('medium');
+  return { ...auto, bands: auto.bands.map((b) => ({ ...b, difficulty })) };
+}
+
+/**
+ * Answer time for one question: what it takes to read and think it through,
+ * not where it falls in the match. A hard question gets more time than an easy
+ * one, and a long code block or prompt adds reading time.
+ */
+export const ANSWER_TIME = Object.freeze({
+  BASE_MS: Object.freeze({ easy: 20_000, medium: 28_000, hard: 38_000 }),
+  /** Per line of code beyond FREE_LINES. */
+  PER_CODE_LINE_MS: 1_000,
+  FREE_LINES: 4,
+  /** Per CHARS_PER_STEP characters of prompt beyond FREE_CHARS. */
+  PER_PROMPT_STEP_MS: 1_000,
+  CHARS_PER_STEP: 35,
+  FREE_CHARS: 140,
+  MAX_READING_MS: 12_000,
+  MIN_MS: 15_000,
+  MAX_MS: 50_000,
+});
+
+export function answerTimeMs(question) {
+  const t = ANSWER_TIME;
+  const base = t.BASE_MS[question?.difficulty] ?? t.BASE_MS.medium;
+  const lines = question?.codeBlock ? question.codeBlock.split('\n').length : 0;
+  const chars = question?.prompt?.length ?? 0;
+  const reading =
+    Math.max(0, lines - t.FREE_LINES) * t.PER_CODE_LINE_MS + Math.floor(Math.max(0, chars - t.FREE_CHARS) / t.CHARS_PER_STEP) * t.PER_PROMPT_STEP_MS;
+  return Math.max(t.MIN_MS, Math.min(t.MAX_MS, base + Math.min(t.MAX_READING_MS, reading)));
 }
 
 export function bandForRound(format, roundNumber) {

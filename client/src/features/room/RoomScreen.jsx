@@ -3,6 +3,7 @@ import { ARENAS, ROOM_FORMATS, ROOM_CARD, roomFormatById, languageName, normalis
 import GameScreen from '../../components/GameScreen.jsx';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import { arenaLook } from '../modes/arenaLook.js';
+import { LEVEL_LOOK, levelLook, canPlay } from '../modes/levelLook.js';
 import { roomSeats, roomStartBlock, botsText } from './roomText.js';
 import { roomUrl, roomMessage } from '../../lib/roomLink.js';
 import { whatsappUrl } from '../../lib/partyLink.js';
@@ -50,6 +51,7 @@ function NoRoom({ setup, open, arenas, actions, cards, onStore }) {
     arena: open.some((a) => a.id === setup?.arena) ? setup.arena : (open[0]?.id ?? 'dsa'),
     language: null,
     topic: null,
+    difficulty: null,
     bots: false,
   }));
   const [code, setCode] = useState('');
@@ -124,12 +126,12 @@ function InRoom({ me, room, open, arenas, actions, cards, onStore }) {
         <section className="clip-corner-sm border border-line bg-panel/90 p-2.5">
           <h3 className="mb-1 font-display text-xs font-bold uppercase tracking-[0.25em] text-muted">Match settings</h3>
           {host && !room.playing ? (
-            <Settings value={room} players={room.players.length} onChange={(patch) => actions.setRoom({ format: room.format, arena: room.arena, language: room.language, topic: room.topic ?? null, bots: room.bots, ...patch })} open={open} arenas={arenas} />
+            <Settings value={room} players={room.players.length} onChange={(patch) => actions.setRoom({ format: room.format, arena: room.arena, language: room.language, topic: room.topic ?? null, difficulty: room.difficulty ?? null, bots: room.bots, ...patch })} open={open} arenas={arenas} />
           ) : (
             <p className="text-sm">
               <span style={{ color: look.hue }}>{look.name}</span> · {ARENAS.find((a) => a.id === room.arena)?.name ?? room.arena}
               {room.language ? ` · ${languageName(room.language)}` : ''}
-              {` · ${topicTitle(arenas, room) ?? '🎲 Mix'}`}
+              {` · ${topicTitle(arenas, room) ?? '🎲 Mix'} · ${levelLook(room.difficulty).name}`}
               <span className="block text-[11px] text-muted">{botsText(room)}. Only {hostName} can change this.</span>
             </p>
           )}
@@ -272,7 +274,8 @@ function topicTitle(arenas, room) {
 /** Format, arena, topic, language and bots: the host's controls (also used before the room exists). */
 function Settings({ value, onChange, open, arenas, players = 1 }) {
   const offered = arenas?.find((a) => a.id === value.arena)?.languages ?? [];
-  const topics = arenas?.find((a) => a.id === value.arena)?.topics ?? [];
+  const here = arenas?.find((a) => a.id === value.arena) ?? null;
+  const topics = here?.topics ?? [];
   const topicChip = (on) => `clip-corner-sm border px-2 py-0.5 font-display text-[11px] font-bold uppercase tracking-wider ${on ? 'border-cyan bg-cyan text-ink' : 'border-line bg-ink/60 text-fg/80 hover:border-cyan'}`;
   const chip = (on) => `clip-corner-sm border px-2 py-1 font-display text-xs font-bold uppercase tracking-wider disabled:opacity-35 ${on ? 'border-accent bg-accent text-ink' : 'border-line bg-ink/60 text-fg/80 hover:border-accent'}`;
   return (
@@ -296,7 +299,7 @@ function Settings({ value, onChange, open, arenas, players = 1 }) {
       </div>
       <div className="flex flex-wrap gap-1" role="group" aria-label="Arena">
         {open.map((a) => (
-          <button key={a.id} type="button" aria-pressed={value.arena === a.id} onClick={() => onChange({ arena: a.id, language: null, topic: null })} className={chip(value.arena === a.id)}>
+          <button key={a.id} type="button" aria-pressed={value.arena === a.id} onClick={() => onChange({ arena: a.id, language: null, topic: null, difficulty: null })} className={chip(value.arena === a.id)}>
             <span style={{ color: value.arena === a.id ? undefined : arenaLook(a.id).hue }}>{arenaLook(a.id).icon}</span> {a.name.replace(' Arena', '')}
           </button>
         ))}
@@ -304,16 +307,38 @@ function Settings({ value, onChange, open, arenas, players = 1 }) {
       {topics.length > 0 && (
         <div className="flex max-h-[3.4rem] flex-wrap items-center gap-1 overflow-y-auto" role="group" aria-label="Topic">
           <span className="text-[10px] font-bold uppercase tracking-widest text-muted">Topic</span>
-          <button type="button" aria-pressed={!value.topic} onClick={() => onChange({ topic: null })} className={topicChip(!value.topic)}>
+          <button type="button" aria-pressed={!value.topic} onClick={() => onChange({ topic: null, ...(canPlay(here?.counts, value.difficulty) ? {} : { difficulty: null }) })} className={topicChip(!value.topic)}>
             🎲 Mix
           </button>
           {topics.map((t) => (
-            <button key={t.key} type="button" aria-pressed={value.topic === t.key} onClick={() => onChange({ topic: t.key })} className={topicChip(value.topic === t.key)}>
+            <button key={t.key} type="button" aria-pressed={value.topic === t.key} onClick={() => onChange({ topic: t.key, ...(canPlay(t.counts, value.difficulty) ? {} : { difficulty: null }) })} className={topicChip(value.topic === t.key)}>
               {t.title}
             </button>
           ))}
         </div>
       )}
+      <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Question level">
+        <span className="text-[10px] font-bold uppercase tracking-widest text-muted">Level</span>
+        {LEVEL_LOOK.map((l) => {
+          const counts = value.topic ? topics.find((t) => t.key === value.topic)?.counts : here?.counts;
+          const ok = canPlay(counts, l.id);
+          const on = (value.difficulty ?? null) === l.id;
+          return (
+            <button
+              key={l.name}
+              type="button"
+              aria-pressed={on}
+              disabled={!ok}
+              title={ok ? l.blurb : `Not enough ${l.name.toLowerCase()} questions here yet`}
+              onClick={() => onChange({ difficulty: l.id })}
+              className="clip-corner-sm border px-2 py-0.5 font-display text-[11px] font-bold uppercase tracking-wider disabled:opacity-35"
+              style={on ? { background: l.hue, borderColor: l.hue, color: '#0d0d10' } : { borderColor: 'var(--color-line)', color: l.hue }}
+            >
+              {l.name}
+            </button>
+          );
+        })}
+      </div>
       {offered.length > 0 && (
         <div className="flex flex-wrap gap-1" role="group" aria-label="Code language">
           <button type="button" aria-pressed={!value.language} onClick={() => onChange({ language: null })} className={chip(!value.language)}>
