@@ -202,4 +202,19 @@ describe('custom rooms', () => {
     b.socket.emit(C.ROOM_JOIN, { code });
     assert.equal(await errorOf(b), 'ROOM_NOT_FOUND');
   });
+  test('a room can play one topic: the host picks it, a new arena resets it to the mix, and the match carries it', async () => {
+    const a = await online('100000951', 'topic_host');
+    const b = await online('100000952', 'topic_guest');
+    await withCards(a, 1);
+    const code = await makeRoom(a, { ...DUEL, topic: 'sorting' });
+    const view = await joinRoom(b, code, 2);
+    assert.equal(view.room.topic, 'sorting');
+    a.socket.emit(C.ROOM_SETTINGS, { ...DUEL, arena: 'core-cs', topic: 'sorting' });
+    assert.equal((await a.inbox.waitFor(S.ROOM_UPDATE, (v) => v.room?.arena === 'core-cs')).room.topic, null, 'a DSA topic is not a Core CS one');
+    a.socket.emit(C.ROOM_SETTINGS, { ...DUEL, topic: 'dynamic-programming' });
+    await a.inbox.waitFor(S.ROOM_UPDATE, (v) => v.room?.topic === 'dynamic-programming');
+    a.socket.emit(C.ROOM_START, {});
+    const [found] = await Promise.all([a, b].map((p) => p.inbox.waitFor(S.MATCH_FOUND)));
+    assert.deepEqual(found.topic, { key: 'dynamic-programming', title: 'Dynamic programming' });
+  });
 });

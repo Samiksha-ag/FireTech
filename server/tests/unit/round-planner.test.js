@@ -128,3 +128,19 @@ test('when open topics run out, a locked topic beats repeating a question', () =
   const ids = plan.rounds.map((r) => r.assignments.new.questionId);
   assert.equal(new Set(ids).size, ids.length, 'no repeats');
 });
+
+test('a topic match (loose) fills every round from a small pool: nearest difficulty first, repeats only when it runs out', () => {
+  const q = (id, difficulty, language = null) => ({ id, difficulty, language, options: [{ id: 'a' }, { id: 'b' }], correctOptionId: 'a' });
+  const pool = [...Array.from({ length: 6 }, (_, i) => q(`e${i}`, 'easy')), ...Array.from({ length: 6 }, (_, i) => q(`h${i}`, 'hard')), q('j1', 'medium', 'java')];
+  const plan = buildRoundPlan({ pool, playerIds: players, format: matchFormatFor('medium'), language: 'python', loose: true, rng: mulberry32(3) });
+  assert.equal(plan.rounds.length, 12);
+  const ids = plan.rounds.map((r) => r.assignments.a.questionId);
+  assert.equal(new Set(ids).size, 12, 'twelve questions, no repeats, the Java one left out');
+  assert.ok(!ids.includes('j1'));
+  assert.deepEqual(ids.slice(0, 3).map((id) => id[0]), ['e', 'e', 'e'], 'easy rounds get easy questions');
+  assert.ok(ids.slice(7).every((id) => id[0] === 'h'), 'hard rounds get hard ones');
+  assert.equal(plan.rounds[0].difficulty, 'easy', "a round shows its question's own difficulty");
+  const tiny = buildRoundPlan({ pool: pool.slice(0, 3), playerIds: players, format: matchFormatFor('medium'), loose: true, rng: mulberry32(3) });
+  assert.equal(tiny.rounds.length, 12, 'repeats rather than failing');
+  assert.throws(() => buildRoundPlan({ pool: [], playerIds: players, format: matchFormatFor('medium'), loose: true, rng: mulberry32(3) }));
+});

@@ -3,7 +3,7 @@
 // files feed it through the import script, and this becomes a cache.
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { ARENAS, DIFFICULTIES, LANGUAGES, LEARNING_TIERS, QUESTION_FORMATS, matchFormatFor } from '@firetech/shared/constants';
+import { ARENAS, DIFFICULTIES, LANGUAGES, LEARNING_TIERS, QUESTION_FORMATS, CURRICULUM, TOPIC_MIN_QUESTIONS, matchFormatFor, topicKeyOf, chapterByKey, inChapter } from '@firetech/shared/constants';
 
 const ARENA_IDS = new Set(ARENAS.map((a) => a.id));
 /**
@@ -37,6 +37,8 @@ export class QuestionBank {
   #byArena = new Map();
   /** Every question, retired ones too, so Battle Notes from old matches still resolve. */
   #byId = new Map();
+  /** arena → topics(arena), worked out once (every player gets it on connect); upsert clears it. */
+  #topics = new Map();
 
   /** @param {object[]} questions */
   constructor(questions) {
@@ -69,6 +71,7 @@ export class QuestionBank {
     const frozen = Object.freeze(structuredClone(q));
     const old = this.#byId.get(q.id);
     this.#byId.set(q.id, frozen);
+    this.#topics.clear();
     for (const arena of [q.arena, ...(q.language == null && q.arena !== MIXED_ARENA ? [MIXED_ARENA] : [])]) {
       const pool = (this.#byArena.get(arena) ?? []).filter((x) => x !== old);
       if ((q.status ?? 'live') === 'live') pool.push(frozen);
@@ -78,6 +81,26 @@ export class QuestionBank {
 
   pool(arena) {
     return this.#byArena.get(arena) ?? [];
+  }
+
+  /** One chapter's live questions in an arena (a topic match), or [] when the arena has no such chapter. */
+  topicPool(arena, key) {
+    const chapter = chapterByKey(arena, key);
+    return chapter ? this.pool(arena).filter((q) => inChapter(chapter, q)) : [];
+  }
+
+  /**
+   * The chapters a topic match can be played on: enough questions for a full
+   * match, in curriculum order. [{ key, title, level, count }]
+   */
+  topics(arena) {
+    if (!this.#topics.has(arena)) {
+      const list = (CURRICULUM[arena] ?? [])
+        .map((c) => ({ key: topicKeyOf(c), title: c.title, level: c.level, count: this.topicPool(arena, topicKeyOf(c)).length }))
+        .filter((t) => t.count >= TOPIC_MIN_QUESTIONS);
+      this.#topics.set(arena, Object.freeze(list));
+    }
+    return this.#topics.get(arena);
   }
 
   /** True when every difficulty the ramp needs (a learning tier, or a plain difficulty) has at least one question. */
@@ -100,7 +123,12 @@ export class QuestionBank {
 
   /** Every arena with the learning tiers it can run and its languages, in catalogue order. */
   openArenas() {
-    return ARENAS.map((a) => ({ id: a.id, tiers: LEARNING_TIERS.filter((t) => this.supports(a.id, t.id)).map((t) => t.id), languages: this.languages(a.id) })).filter(
+    return ARENAS.map((a) => ({
+      id: a.id,
+      tiers: LEARNING_TIERS.filter((t) => this.supports(a.id, t.id)).map((t) => t.id),
+      languages: this.languages(a.id),
+      topics: this.topics(a.id).map(({ key, title, level }) => ({ key, title, level })),
+    })).filter(
       (a) => a.tiers.length > 0,
     );
   }

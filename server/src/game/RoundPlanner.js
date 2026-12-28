@@ -14,6 +14,13 @@ const PENALTY_USED_IN_MATCH = 4;
 const PENALTY_LOCKED_TOPIC = 3;
 // Scaled by the share of players who saw it recently: 2 when everyone did.
 const PENALTY_SEEN_RECENTLY = 2;
+// Topic matches (loose): one chapter rarely has every difficulty or language, so
+// those become costs instead of filters. A step away from the round's difficulty
+// costs this much (easy for a hard round: twice), still less than a repeat.
+const PENALTY_PER_DIFFICULTY_STEP = 1.5;
+// Code in another language than the match's: better than a repeat, worse than a step off.
+const PENALTY_OTHER_LANGUAGE = 3.5;
+const DIFFICULTY_ORDER = ['easy', 'medium', 'hard'];
 
 function validateQuestion(q) {
   if (!q?.id) throw new TypeError('Question is missing an id');
@@ -36,10 +43,13 @@ function validateQuestion(q) {
  * @param {Object<string, (q: object) => boolean>} [a.eligible] uid → whether a question suits the
  *   player's learning path (its topic is open at their level). A question must suit everyone;
  *   others are used only to avoid a repeat.
+ * @param {boolean} [a.loose] a topic match: any difficulty and language may stand in, at a cost,
+ *   so a small pool still fills every round (repeats only once it runs out)
  * @param {() => number} a.rng
  * @returns {{ rounds: object[], questions: Object<string, object> }}
  */
-export function buildRoundPlan({ pool, playerIds, format, recentlySeen = {}, language = null, eligible = {}, rng }) {
+export function buildRoundPlan({ pool, playerIds, format, recentlySeen = {}, language = null, eligible = {}, loose = false, rng }) {
+  if (loose && !pool?.length) throw new Error('Question pool is empty');
   if (!playerIds?.length) throw new TypeError('buildRoundPlan needs at least one player');
   pool.forEach(validateQuestion);
 
@@ -57,11 +67,16 @@ export function buildRoundPlan({ pool, playerIds, format, recentlySeen = {}, lan
 
   for (let roundNumber = 1; roundNumber <= format.roundCap; roundNumber++) {
     const band = bandForRound(format, roundNumber);
-    const candidates = byDifficulty.get(band.difficulty);
+    const candidates = loose ? pool : byDifficulty.get(band.difficulty);
     if (!candidates?.length) {
       throw new Error(`Question pool has no "${band.difficulty}" questions`);
     }
-    const inLanguage = language ? candidates.filter((q) => q.language == null || q.language === language) : candidates;
+    const inLanguage = language && !loose ? candidates.filter((q) => q.language == null || q.language === language) : candidates;
+    const want = DIFFICULTY_ORDER.indexOf(band.difficulty);
+    const looseCost = (q) =>
+      loose
+        ? PENALTY_PER_DIFFICULTY_STEP * Math.abs(DIFFICULTY_ORDER.indexOf(q.difficulty) - want) + (language && q.language != null && q.language !== language ? PENALTY_OTHER_LANGUAGE : 0)
+        : 0;
 
     let best = null;
     let bestPenalty = Infinity;
@@ -71,7 +86,8 @@ export function buildRoundPlan({ pool, playerIds, format, recentlySeen = {}, lan
       const penalty =
         (used.has(q.id) ? PENALTY_USED_IN_MATCH : 0) +
         (rules.every((suits) => suits(q)) ? 0 : PENALTY_LOCKED_TOPIC) +
-        (PENALTY_SEEN_RECENTLY * seenBy) / playerIds.length;
+        (PENALTY_SEEN_RECENTLY * seenBy) / playerIds.length +
+        looseCost(q);
       if (penalty < bestPenalty) {
         best = q;
         bestPenalty = penalty;
@@ -89,7 +105,8 @@ export function buildRoundPlan({ pool, playerIds, format, recentlySeen = {}, lan
     for (const uid of playerIds) {
       assignments[uid] = { questionId: best.id, optionOrder: shuffle(optionIds, rng) };
     }
-    rounds.push({ roundNumber, difficulty: band.difficulty, windowMs: band.windowMs, assignments });
+    // A topic match keeps the round's answer window but shows the question's own difficulty.
+    rounds.push({ roundNumber, difficulty: loose ? best.difficulty : band.difficulty, windowMs: band.windowMs, assignments });
   }
 
   return { rounds, questions };

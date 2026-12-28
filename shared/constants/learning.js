@@ -183,6 +183,22 @@ export function topicOf(question) {
   return question.tags?.find((t) => !BOOKKEEPING_TAGS.has(t)) ?? null;
 }
 
+/**
+ * Topic matches: Modes → an arena → one chapter of its CURRICULUM (or the mix of
+ * all of them, the default). A chapter's key (topicKeyOf) is its first topic. Every chapter
+ * can be picked at any level: the player chose it. A chapter needs enough
+ * questions for a full match to be offered. Ranked always plays the mix.
+ */
+export const TOPIC_MIN_QUESTIONS = 12;
+export const topicKeyOf = (chapter) => chapter.topics[0];
+export function chapterByKey(arena, key) {
+  return (CURRICULUM[arena] ?? []).find((c) => topicKeyOf(c) === key) ?? null;
+}
+/** Whether a question belongs to a chapter (by its topic, the same rule the curriculum uses). */
+export function inChapter(chapter, question) {
+  return chapter.topics.includes(topicOf(question));
+}
+
 export function topicUnlockLevel(arena, topic) {
   for (const chapter of CURRICULUM[arena] ?? []) if (chapter.topics.includes(topic)) return chapter.level;
   return 0;

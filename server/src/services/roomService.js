@@ -7,10 +7,10 @@
 // so the same group can go again. Rooms live in memory, like parties.
 import { randomInt } from 'node:crypto';
 import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
-import { ARENAS, cleanOutfit, roomFormatById, ROOM_MIN_PLAYERS, ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH, ROOM_IDLE_MS } from '@firetech/shared/constants';
+import { ARENAS, cleanOutfit, roomFormatById, ROOM_MIN_PLAYERS, ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH, ROOM_IDLE_MS, chapterByKey } from '@firetech/shared/constants';
 
 export class RoomService {
-  /** code → { code, host, format, arena, language, bots, members: uid[], team: Map<uid, number>, matchId, touchedAt } */
+  /** code → { code, host, format, arena, language, topic, bots, members: uid[], team: Map<uid, number>, matchId, touchedAt } */
   #rooms = new Map();
   /** uid → code */
   #roomOf = new Map();
@@ -61,7 +61,7 @@ export class RoomService {
     if (this.matches.matchIdFor(uid)) return ERR.ALREADY_IN_MATCH;
     if (this.#roomOf.has(uid)) this.leave(uid); // one room at a time
     const code = this.#newCode();
-    const room = { code, host: uid, format: '1v1', arena: ARENAS[0].id, language: null, bots: false, members: [uid], team: new Map(), matchId: null, touchedAt: this.clock.now() };
+    const room = { code, host: uid, format: '1v1', arena: ARENAS[0].id, language: null, topic: null, bots: false, members: [uid], team: new Map(), matchId: null, touchedAt: this.clock.now() };
     Object.assign(room, pickSettings(settings));
     this.#rooms.set(code, room);
     this.#roomOf.set(uid, code);
@@ -165,7 +165,7 @@ export class RoomService {
       plan = { uids: teams.flat(), teams, bots: teams.map((t) => (room.bots ? f.teamSize - t.length : 0)) };
     }
     if (!this.profiles.roomCardsOf(uid)) return ERR.NO_ROOM_CARD;
-    const matchId = this.matches.startRoomMatch({ ...plan, mode: f.mode, arena: room.arena, language: room.language, room: room.code });
+    const matchId = this.matches.startRoomMatch({ ...plan, mode: f.mode, arena: room.arena, language: room.language, topic: room.topic, room: room.code });
     if (!matchId) return ERR.PLAYER_BUSY; // someone is in another match
     this.profiles.useRoomCard(uid); // only once the match is really on
     this.out.toUser(uid, S.PROFILE_UPDATE, this.profiles.view(uid));
@@ -249,6 +249,7 @@ export class RoomService {
       format: room.format,
       arena: room.arena,
       language: room.language,
+      topic: room.topic,
       bots: room.bots,
       playing: Boolean(room.matchId),
       teams: f.teams,
@@ -262,7 +263,7 @@ export class RoomService {
   }
 }
 
-/** Only the settings a host may set, already checked by the schema. */
-function pickSettings({ format, arena, language = null, bots = false }) {
-  return { format, arena, language, bots: Boolean(bots) };
+/** Only the settings a host may set, already checked by the schema. A topic the arena lacks becomes the mix. */
+function pickSettings({ format, arena, language = null, topic = null, bots = false }) {
+  return { format, arena, language, topic: topic && chapterByKey(arena, topic) ? topic : null, bots: Boolean(bots) };
 }

@@ -2,6 +2,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { stageSlots, setupSummary, partyCapacity, seatsLeft, seatMenu, notReadyCount, modeForInvite } from '../src/features/home/lobbyText.js';
 import { captureJoinCode, takeJoinCode, inviteUrl, inviteMessage, whatsappUrl } from '../src/lib/partyLink.js';
+import { matchChoice } from '../src/features/home/matchChoice.js';
 
 const me = { uid: '100000001', username: 'ana' };
 const member = (uid, extra = {}) => ({ uid, username: `p${uid}`, characterId: 'pixel', level: 4, ...extra });
@@ -190,5 +191,17 @@ describe('party invite links', () => {
     const wa = whatsappUrl(text);
     assert.ok(wa.startsWith('https://wa.me/?text='));
     assert.equal(decodeURIComponent(wa.slice('https://wa.me/?text='.length)), text);
+  });
+});
+
+describe('topic picked in Modes', () => {
+  const arenas = [{ id: 'dsa', tiers: ['starter'], languages: ['python'], topics: [{ key: 'arrays', title: 'Basics', level: 0 }, { key: 'dynamic-programming', title: 'Dynamic programming', level: 50 }] }];
+  test('each arena remembers its own topic; an unknown or missing one is the mix', () => {
+    const pick = (setup) => matchChoice({ setup, profile: null, arenas, party: null }).topic;
+    assert.equal(pick({ arena: 'dsa' }), null, 'the mix by default');
+    assert.deepEqual(pick({ arena: 'dsa', topics: { dsa: 'dynamic-programming' } }), arenas[0].topics[1]);
+    assert.equal(pick({ arena: 'dsa', topics: { dsa: 'gone-topic' } }), null);
+    assert.equal(pick({ arena: 'core-cs', topics: { dsa: 'dynamic-programming' } }), null, "another arena's topic does not carry over");
+    assert.equal(matchChoice({ setup: { arena: 'dsa' }, arenas, party: null }).topics.length, 2);
   });
 });

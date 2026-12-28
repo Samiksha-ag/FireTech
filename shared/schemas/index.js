@@ -10,11 +10,15 @@ const id = z.string().min(1).max(64);
 const gameUid = z.string().regex(/^\d{9}$/); // players only: bots have no UID
 
 // A Custom Room's settings, from the host.
+/** A chapter key (learning.js topicKeyOf); the services check that the arena has it. */
+const topicKey = z.string().regex(/^[a-z0-9-]{1,40}$/);
+
 const roomSettings = z
   .object({
     format: z.enum(ROOM_FORMAT_IDS),
     arena: z.enum(ARENAS.map((a) => a.id)),
     language: z.enum(LANGUAGES.map((l) => l.id)).nullable().default(null),
+    topic: topicKey.nullable().default(null),
     bots: z.boolean().default(false),
   })
   .strict();
@@ -29,6 +33,8 @@ export const CLIENT_SCHEMAS = Object.freeze({
       // No partyId: the server knows your party, and only its leader can queue it.
       characterId: z.enum(CHARACTERS.map((ch) => ch.id)).optional(),
       language: z.enum(LANGUAGES.map((l) => l.id)).optional(),
+      // One chapter of the arena (learning.js topicKeyOf); left out: the mix of every topic.
+      topic: topicKey.optional(),
     })
     .strict(),
   [C.QUEUE_LEAVE]: z.object({}).strict(),

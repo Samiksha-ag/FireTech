@@ -42,7 +42,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
   const closeShare = useCallback(() => setSharing(false), []);
   const calm = useReducedMotion();
   const choice = matchChoice({ setup, profile, arenas, party, languages: loadLanguages() });
-  const { arena, mode, tier, offered, language, characterId, level } = choice;
+  const { arena, mode, tier, offered, language, characterId, level, topic } = choice;
   const character = characterById(characterId);
   const look = arenaLook(arena);
   const modeInfo = modeLook(mode);
@@ -273,7 +273,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
         )}
 
         {searching ? (
-          <SearchPanel queue={queue} arena={arena} tierName={tier.name} language={language} onCancel={onLeaveQueue} />
+          <SearchPanel queue={queue} arena={arena} tierName={topic ? topic.title : tier.name} language={language} onCancel={onLeaveQueue} />
         ) : (
           <>
             {/* the match you'll play: tap to change it on the Modes page */}
@@ -289,7 +289,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-display text-base font-bold uppercase leading-tight tracking-wider lg:text-lg">{arenaName}</span>
                 <span className="block truncate text-[11px] text-fg/80">
-                  <span style={{ color: modeInfo.hue }}>{modeInfo.name}</span> · {tier.name}
+                  <span style={{ color: modeInfo.hue }}>{modeInfo.name}</span> · {topic ? <span className="text-cyan">{topic.title}</span> : `🎲 Mix · ${tier.name}`}
                   {offered.length > 1 && language ? ` · ${languageName(language)}` : ''}
                 </span>
               </span>
@@ -307,7 +307,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
                 <PlayButton
                   disabled={!choice.canStart || waitingOn > 0}
                   label={!arenas ? 'Connecting…' : party ? `Play · ${party.members.length}` : 'Play'}
-                  onClick={() => onQueue({ mode, arena, characterId, ...(language ? { language } : {}) })}
+                  onClick={() => onQueue({ mode, arena, characterId, ...(language ? { language } : {}), ...(topic ? { topic: topic.key } : {}) })}
                 />
               </>
             )}
