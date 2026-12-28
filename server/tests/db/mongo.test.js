@@ -129,8 +129,9 @@ describe('match persistence', () => {
   test('a finished match pays every human once, in one transaction, even if saved twice', async () => {
     await db.users.create(user(10));
     await db.users.create(user(11));
-    await db.persistence.saveMatchSummary(summary('m-1'));
-    await db.persistence.saveMatchSummary(summary('m-1')); // a retry must not pay twice
+    await db.models.User.updateOne({ uid: '100000010' }, { $unset: { mvps: 1 } }); // an account from before MVPs were counted
+    await db.persistence.saveMatchSummary(summary('m-1', { mvp: '100000010' }));
+    await db.persistence.saveMatchSummary(summary('m-1', { mvp: '100000010' })); // a retry must not pay twice
 
     const winner = await db.users.findProfile('100000010');
     assert.deepEqual(
@@ -139,6 +140,8 @@ describe('match persistence', () => {
     );
     const second = await db.users.findProfile('100000011');
     assert.equal(second.wins, 0);
+    assert.equal(winner.mvps, 1, 'the MVP count starts from nothing');
+    assert.equal(second.mvps, 0);
     assert.equal(second.rating, 1190);
     assert.equal(await db.models.Match.countDocuments({ _id: 'm-1' }), 1);
   });

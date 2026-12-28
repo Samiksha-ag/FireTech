@@ -84,6 +84,9 @@ describe('a full match over real sockets', () => {
     const benProfile = h.profiles.get(ben.uid);
     assert.equal(benProfile.matchesPlayed, 1);
     assert.equal(benProfile.wins, 1);
+    const mvpUid = h.persistence.summaries[0].mvp;
+    assert.equal(mvpUid, benEnd.mvp.isBot ? null : benEnd.mvp.uid, 'the summary names a human MVP, never a bot');
+    if (mvpUid) assert.equal(h.profiles.get(mvpUid).mvps, 1, 'the MVP count goes up');
     assert.ok(benProfile.xp > 0);
     assert.equal(h.app.service.liveMatches, 0);
 

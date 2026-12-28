@@ -6,21 +6,9 @@ import { relationIn } from '../../realtime/matchReducer.js';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 import { OPEN_FRIENDS } from '../../lib/uiEvents.js';
-
-const STATUS = {
-  [PRESENCE.ONLINE]: { label: 'Online', dot: 'bg-success', text: 'text-success', order: 0 },
-  [PRESENCE.IN_MATCH]: { label: 'In match', dot: 'bg-warn', text: 'text-warn', order: 1 },
-  [PRESENCE.OFFLINE]: { label: 'Offline', dot: 'bg-muted/50', text: 'text-muted', order: 2 },
-};
+import { STATUS, sortFriends, groupFriends } from './friendsText.js';
 
 const UID_RULE = /^\d{9}$/;
-
-/** Online first, then in a match, then offline; by name inside each group. */
-export function sortFriends(list) {
-  return [...list].sort(
-    (a, b) => (STATUS[a.status]?.order ?? 3) - (STATUS[b.status]?.order ?? 3) || a.username.localeCompare(b.username),
-  );
-}
 
 /**
  * The friends section: a drawer that slides in from the right on every screen,
@@ -153,14 +141,15 @@ export function FriendsPanel({ me, friends, blocked = [], recent = null, search,
   );
 }
 
-function PlayerLine({ player, children, sub, onOpen }) {
+function PlayerLine({ player, children, sub, onOpen, ring = null, dim = false }) {
   return (
-    <li className="clip-corner-sm flex items-center gap-2.5 border border-line bg-panel-2 p-2">
+    <li className={`clip-corner-sm flex items-center gap-2.5 border border-line bg-panel-2 p-2 ${dim ? 'opacity-75' : ''}`} style={ring ? { background: `linear-gradient(100deg, ${ring}14, transparent 55%), var(--color-panel-2)` } : undefined}>
       <button
         type="button"
         onClick={() => onOpen?.(player.uid)}
         disabled={!onOpen}
-        className="overflow-hidden border border-line disabled:cursor-default"
+        className={`overflow-hidden border-2 disabled:cursor-default ${dim ? 'grayscale-[60%]' : ''}`}
+        style={{ borderColor: ring ?? 'var(--color-line)' }}
         aria-label={`View ${player.username}'s profile`}
       >
         <CharacterAvatar characterId={player.characterId} size={40} />
@@ -191,7 +180,7 @@ function PlayerLine({ player, children, sub, onOpen }) {
  * Online friends can be invited by the party leader (or by anyone not in a party
  * yet), while the picked mode has a seat left: none in Solo, one in Duo, three in Squad.
  */
-function inviteState(friend, me, party, room) {
+export function inviteState(friend, me, party, room) {
   if (party?.members.some((m) => m.uid === friend.uid)) return 'member';
   if (party?.invited.includes(friend.uid)) return 'invited';
   if (friend.status !== PRESENCE.ONLINE) return null;
@@ -214,59 +203,71 @@ function FriendList({ list, me, party, actions, room, onAdd }) {
     );
   }
   return (
-    <ul className="space-y-2">
-      {list.map((f) => {
-        const s = STATUS[f.status] ?? STATUS[PRESENCE.OFFLINE];
-        return (
-          <PlayerLine
-            key={f.uid}
-            player={f}
-            onOpen={actions.openProfile}
-            sub={
-              <span className={`ml-auto flex items-center gap-1 ${s.text}`}>
-                <span aria-hidden className={`size-1.5 rounded-full ${s.dot}`} />
-                {s.label}
-              </span>
-            }
-          >
-            {inviteState(f, me, party, room) === 'can' && confirming !== f.uid && (
-              <button
-                type="button"
-                onClick={() => actions.inviteToParty(f.uid)}
-                className="clip-corner-sm border border-success px-2 py-1 font-display text-[11px] font-bold uppercase text-success hover:bg-success/10"
-                aria-label={`Invite ${f.username} to your party`}
-              >
-                Invite
-              </button>
-            )}
-            {inviteState(f, me, party, room) === 'invited' && <span className="text-[11px] text-muted">Invited</span>}
-            {inviteState(f, me, party, room) === 'member' && <span className="text-[11px] text-success">In party</span>}
-            {inviteState(f, me, party, room) === 'full' && <span className="text-[11px] text-muted" title="Every seat in this mode is taken or invited">Team full</span>}
-            {inviteState(f, me, party, room) === 'solo' && <span className="text-[11px] text-muted" title="Solo is just you. Pick Duo or Squad on the Modes page to invite.">Solo mode</span>}
-            {confirming === f.uid ? (
-              <span className="flex flex-col gap-1">
-                <button type="button" onClick={() => onRemove(f.uid)} className="bg-danger px-2 py-0.5 text-[11px] font-bold text-white">
-                  Remove
-                </button>
-                <button type="button" onClick={() => setConfirming(null)} className="px-2 py-0.5 text-[11px] text-muted">
-                  Keep
-                </button>
-              </span>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setConfirming(f.uid)}
-                className="px-1.5 text-lg leading-none text-muted hover:text-danger"
-                aria-label={`Remove ${f.username}`}
-              >
-                ×
-              </button>
-            )}
-          </PlayerLine>
-        );
-      })}
-    </ul>
+    <div className="space-y-3">
+      {groupFriends(list).map((g) => (
+        <section key={g.status} aria-label={`${g.label} friends`}>
+          <h3 className={`mb-1.5 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest ${STATUS[g.status].text}`}>
+            <span aria-hidden className={`size-1.5 rounded-full ${STATUS[g.status].dot}`} />
+            {g.label} · {g.friends.length}
+          </h3>
+          <ul className="space-y-1.5">{g.friends.map((f) => friendLine(f))}</ul>
+        </section>
+      ))}
+    </div>
   );
+
+  function friendLine(f) {
+    const s = STATUS[f.status] ?? STATUS[PRESENCE.OFFLINE];
+    return (
+      <PlayerLine
+        key={f.uid}
+        player={f}
+        ring={s.ring}
+        dim={f.status === PRESENCE.OFFLINE}
+        onOpen={actions.openProfile}
+        sub={
+          <span className={`ml-auto flex items-center gap-1 ${s.text}`}>
+            <span aria-hidden className={`size-1.5 rounded-full ${s.dot}`} />
+            {s.label}
+          </span>
+        }
+      >
+        {inviteState(f, me, party, room) === 'can' && confirming !== f.uid && (
+          <button
+            type="button"
+            onClick={() => actions.inviteToParty(f.uid)}
+            className="clip-corner-sm border border-success px-2 py-1 font-display text-[11px] font-bold uppercase text-success hover:bg-success/10"
+            aria-label={`Invite ${f.username} to your party`}
+          >
+            Invite
+          </button>
+        )}
+        {inviteState(f, me, party, room) === 'invited' && <span className="text-[11px] text-muted">Invited</span>}
+        {inviteState(f, me, party, room) === 'member' && <span className="text-[11px] text-success">In party</span>}
+        {inviteState(f, me, party, room) === 'full' && <span className="text-[11px] text-muted" title="Every seat in this mode is taken or invited">Team full</span>}
+        {inviteState(f, me, party, room) === 'solo' && <span className="text-[11px] text-muted" title="Solo is just you. Pick Duo or Squad on the Modes page to invite.">Solo mode</span>}
+        {confirming === f.uid ? (
+          <span className="flex flex-col gap-1">
+            <button type="button" onClick={() => onRemove(f.uid)} className="bg-danger px-2 py-0.5 text-[11px] font-bold text-white">
+              Remove
+            </button>
+            <button type="button" onClick={() => setConfirming(null)} className="px-2 py-0.5 text-[11px] text-muted">
+              Keep
+            </button>
+          </span>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setConfirming(f.uid)}
+            className="px-1.5 text-lg leading-none text-muted hover:text-danger"
+            aria-label={`Remove ${f.username}`}
+          >
+            ×
+          </button>
+        )}
+      </PlayerLine>
+    );
+  }
 }
 
 function Requests({ incoming, outgoing, blocked, actions }) {

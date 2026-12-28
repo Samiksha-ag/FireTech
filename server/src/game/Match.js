@@ -818,7 +818,7 @@ export class Match {
         badges: [],
       });
     });
-    events.push(event(I.MATCH_FINISHED, SYSTEM, { summary: this.#summary(now, { rated, isVoid: false, results }) }));
+    events.push(event(I.MATCH_FINISHED, SYSTEM, { summary: { ...this.#summary(now, { rated, isVoid: false, results }), mvp: best && !best.isBot ? best.uid : null } }));
     return events;
   }
 

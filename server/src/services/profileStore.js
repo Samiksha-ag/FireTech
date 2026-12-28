@@ -5,7 +5,7 @@
 //   - match results: applied here for the live view, and persisted by
 //     MatchPersistence.saveMatchSummary in the same transaction as the match.
 // One process owns all live state (PRD), so the cache can't go stale.
-import { DEFAULT_CHARACTER_ID, START_RATING, rankProgress, levelProgress, seasonOf, nextSeason, cleanOutfit } from '@firetech/shared/constants';
+import { DEFAULT_CHARACTER_ID, START_RATING, rankProgress, levelProgress, seasonOf, nextSeason, cleanOutfit, passSeasonAt, passTierOf, showcaseOf } from '@firetech/shared/constants';
 import { levelForXp } from '../game/rating.js';
 import { NEW_PROFILE, BOARD_FIELD, onBoard, byBoard, DuplicateKeyError } from '../repos/memory.js';
 
@@ -274,11 +274,28 @@ export class ProfileStore {
     return { position: ahead + 1, ...publicCard(p), xp: p.xp };
   }
 
-  /** Another player's public profile: their card plus match stats. Null if there is no such player. */
-  async publicProfile(uid) {
+  /**
+   * Another player's public profile: their card, match stats, badges and the
+   * rarest pieces they own. Null if there is no such player.
+   */
+  async publicProfile(uid, now = Date.now()) {
     const p = this.#profiles.get(uid) ?? (this.#repo ? await this.#repo.findProfile(uid) : null);
     if (!p) return null;
-    return { ...publicCard(p), xp: p.xp, matchesPlayed: p.matchesPlayed ?? 0, wins: p.wins ?? 0, rankedMatches: p.rankedMatches ?? 0, college: p.campus?.college ?? null };
+    const season = passSeasonAt(now);
+    const owned = p.owned ?? [];
+    return {
+      ...publicCard(p),
+      xp: p.xp,
+      matchesPlayed: p.matchesPlayed ?? 0,
+      wins: p.wins ?? 0,
+      mvps: p.mvps ?? 0,
+      rankedMatches: p.rankedMatches ?? 0,
+      college: p.campus?.college ?? null,
+      showdownBest: p.showdown?.best ?? 0,
+      pass: season && p.pass?.season === season.id ? { season: season.number, tier: passTierOf(p.pass.xp) } : null,
+      collection: owned.length,
+      showcase: showcaseOf(owned),
+    };
   }
 
   /** What a Proof-of-Skill card shows about its owner, online or not. Null if there is no such player. */
@@ -379,6 +396,7 @@ export class ProfileStore {
       p.coins += r.coins;
       p.matchesPlayed += 1;
       if (r.placement === 1) p.wins += 1;
+      if (summary.mvp === r.uid) p.mvps = (p.mvps ?? 0) + 1;
       if (r.showdownStreak) p.showdown = { ...r.showdownStreak };
       p.season = nextSeason(p.season, { season: seasonOf(summary.endedAt), ratingBefore: r.ratingBefore ?? p.rating });
       if (summary.rated) p.lastRankedAt = summary.endedAt;

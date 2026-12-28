@@ -30,7 +30,7 @@ export class LeaderboardService {
   }
 
   async profile(uid, target) {
-    const player = await this.profiles.publicProfile(target);
+    const player = await this.profiles.publicProfile(target, this.clock.now());
     this.out.toUser(uid, S.PROFILE_VIEW, { uid: target, player: player && { ...player, authored: await this.authoredCount(target) } });
     return null;
   }

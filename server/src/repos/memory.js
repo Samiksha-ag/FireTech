@@ -71,6 +71,7 @@ export const NEW_PROFILE = Object.freeze({
   rankedMatches: 0,
   matchesPlayed: 0,
   wins: 0,
+  mvps: 0, // matches finished as MVP (the result screen's star player)
   characterId: DEFAULT_CHARACTER_ID,
   blocked: Object.freeze([]),
   suspendedUntil: null, // a Date while a moderator has suspended the account

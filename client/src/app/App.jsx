@@ -116,6 +116,8 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
   // A page opened straight from its address waits for the connection (the profile) before it asks for its data.
   const pageWaiting = page !== 'home' && screen === 'home' && !state.profile;
   const onPage = page !== 'home' && screen === 'home' && !pageWaiting;
+  // Seats in the mode you'd play next: who the friends list and profiles can invite.
+  const seats = partyCapacity(matchChoice({ setup, profile: state.profile, arenas: state.arenas, party: state.party, languages: loadLanguages() }).mode);
   const [accountOpen, setAccountOpen] = useState(false);
   // A cup you just made or joined opens its page.
   const cupId = state.cup?.id ?? null;
@@ -353,10 +355,23 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
       {/* Phones and tablets play sideways: held upright, this asks to turn. */}
       <RotateGate />
       {/* Friends slide in from the right, never over a round in play. The lobby has its own Friends button; results get a corner one. */}
-      {screen !== 'match' && <FriendsDock launcher={screen === 'end'} room={partyCapacity(matchChoice({ setup, profile: state.profile, arenas: state.arenas, party: state.party, languages: loadLanguages() }).mode)} me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={actions} />}
+      {screen !== 'match' && <FriendsDock launcher={screen === 'end'} room={seats} me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={actions} />}
       {screen !== 'match' && <PartyInvite invites={state.partyInvites} onRespond={actions.respondParty} />}
       {screen !== 'match' && <CupInvite invites={state.cupInvites} onRespond={actions.respondCup} />}
-      {screen !== 'match' && <ProfileModal view={state.profileView} me={state.me} friends={state.friends} blocked={state.blocked} reported={state.reported} actions={actions} />}
+      {screen !== 'match' && <ProfileModal
+          view={state.profileView}
+          me={state.me}
+          friends={state.friends}
+          blocked={state.blocked}
+          reported={state.reported}
+          party={state.party}
+          room={seats}
+          actions={actions}
+          onGo={(to) => {
+            actions.closeProfile();
+            if (screen === 'home') setPage(to);
+          }}
+        />}
       <AccountSettings open={accountOpen && screen !== 'match'} me={state.me} onClose={() => setAccountOpen(false)} onDeleted={onDeleted} />
       <Toast toast={state.toast} onClear={actions.clearToast} />
     </>

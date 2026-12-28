@@ -68,7 +68,8 @@ describe('leaderboards', () => {
     const view = await a.inbox.waitFor(S.PROFILE_VIEW);
     assert.equal(view.player.username, 'viewed');
     assert.equal(view.player.matchesPlayed, 1);
-    assert.deepEqual(Object.keys(view.player).sort(), ['authored', 'characterId', 'college', 'level', 'matchesPlayed', 'outfit', 'rankedMatches', 'rating', 'uid', 'username', 'wins', 'xp']);
+    assert.deepEqual(Object.keys(view.player).sort(), ['authored', 'characterId', 'collection', 'college', 'level', 'matchesPlayed', 'mvps', 'outfit', 'pass', 'rankedMatches', 'rating', 'showcase', 'showdownBest', 'uid', 'username', 'wins', 'xp']);
+    assert.deepEqual([view.player.mvps, view.player.pass, view.player.collection, view.player.showcase], [0, null, 0, []]);
     assert.equal(view.player.college, null, 'only a verified college is shown');
     a.socket.emit(C.PROFILE_GET, { uid: '999999999' });
     assert.equal((await a.inbox.waitFor(S.PROFILE_VIEW)).player, null);

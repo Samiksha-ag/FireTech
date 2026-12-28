@@ -19,6 +19,7 @@ const userSchema = new Schema(
     rankedMatches: { type: Number, default: 0 },
     matchesPlayed: { type: Number, default: 0 },
     wins: { type: Number, default: 0 },
+    mvps: { type: Number, default: 0 }, // matches finished as MVP
     characterId: { type: String, default: DEFAULT_CHARACTER_ID },
     blocked: { type: [String], default: [] },
     suspendedUntil: { type: Date, default: null },

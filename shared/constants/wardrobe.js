@@ -129,6 +129,18 @@ export function cleanOutfit(outfit, owned) {
 export const legendCount = (outfit) =>
   Object.entries(outfit ?? {}).filter(([slot, id]) => slot !== 'emote' && itemById(id)?.rarity === 'legend').length;
 
+const RARITY_ORDER = { legend: 0, epic: 1, rare: 2, common: 3 };
+
+/** The pieces a profile shows off: owned legend and Tech Pass items, rarest first (pass items before Store ones of the same rarity). */
+export function showcaseOf(owned = [], max = 8) {
+  return owned
+    .map(itemById)
+    .filter((it) => it && (it.rarity === 'legend' || it.pass))
+    .sort((a, b) => RARITY_ORDER[a.rarity] - RARITY_ORDER[b.rarity] || Number(Boolean(b.pass)) - Number(Boolean(a.pass)))
+    .slice(0, max)
+    .map((it) => it.id);
+}
+
 /** The emotes a player can play: the ones they own, and the free ones. */
 export function emotesOwned(owned = []) {
   return WARDROBE.filter((i) => i.slot === 'emote' && (i.price === 0 || owned.includes(i.id)));
