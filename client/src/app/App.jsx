@@ -7,6 +7,7 @@ import ArenaScreen from '../features/arena/ArenaScreen.jsx';
 import ResultScreen from '../features/results/ResultScreen.jsx';
 import FriendsDock from '../features/friends/FriendsPanel.jsx';
 import RotateGate from '../components/RotateGate.jsx';
+import UpdateBanner from '../components/UpdateBanner.jsx';
 import PartyInvite from '../features/party/PartyInvite.jsx';
 import ChatPanel from '../features/chat/ChatPanel.jsx';
 import CupInvite from '../features/cup/CupInvite.jsx';
@@ -389,6 +390,8 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
       )}
       {/* Phones and tablets play sideways: held upright, this asks to turn. */}
       <RotateGate />
+      {/* A deploy while this tab was open: offers a refresh, never during a round. */}
+      <UpdateBanner hidden={screen === 'match'} />
       {/* Friends slide in from the right, never over a round in play. The lobby has its own Friends button; results get a corner one. */}
       {screen !== 'match' && <FriendsDock launcher={screen === 'end'} room={seats} me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={friendActions} />}
       {screen !== 'match' && <PartyInvite invites={state.partyInvites} onRespond={actions.respondParty} />}
