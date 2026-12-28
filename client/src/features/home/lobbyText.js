@@ -75,7 +75,7 @@ export function seatMenu({ relation, iLead }) {
   if (relation === 'none') items.push('add');
   else if (relation === 'incoming') items.push('accept');
   else if (relation === 'outgoing') items.push('sent');
-  if (iLead) items.push('kick');
+  if (iLead) items.push('lead', 'kick'); // only the leader runs the party
   return items;
 }
 

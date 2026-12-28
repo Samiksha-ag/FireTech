@@ -198,6 +198,25 @@ export class PartyService {
     return null;
   }
 
+  /**
+   * The leader hands the party to another member, who now starts the searches.
+   * A search under way stops (the new leader starts it again); the old leader
+   * taps Ready like any member.
+   */
+  promote(uid, target) {
+    const party = this.#parties.get(this.#partyOf.get(uid));
+    if (!party) return ERR.NOT_IN_PARTY;
+    if (party.leader !== uid) return ERR.PARTY_LEADER_ONLY;
+    if (target === uid) return ERR.FRIEND_SELF;
+    if (!party.members.includes(target)) return ERR.NOT_PARTY_MEMBER;
+    this.#stopSearch(party);
+    party.leader = target;
+    party.ready.delete(target);
+    party.ready.delete(uid);
+    this.#broadcast(party);
+    return null;
+  }
+
   // ------------------------------------------------------------- private
 
   #create(uid) {

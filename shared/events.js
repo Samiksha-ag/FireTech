@@ -8,6 +8,7 @@ export const CLIENT_EVENTS = Object.freeze({
   PARTY_RESPOND: 'party:respond', // accept or decline a party invite
   PARTY_LEAVE: 'party:leave',
   PARTY_KICK: 'party:kick', // the leader removes a member, or takes back an invite
+  PARTY_PROMOTE: 'party:promote', // the leader hands the party to another member: { uid }
   PARTY_READY: 'party:ready', // a member (not the leader) says they are ready, or not
   PARTY_LINK: 'party:link', // the leader makes an invite link anyone can open (WhatsApp, copy)
   PARTY_JOIN: 'party:join', // join a party from its invite link

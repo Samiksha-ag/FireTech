@@ -241,6 +241,35 @@ describe('team modes', () => {
     assert.equal((await b.inbox.waitFor(S.PARTY_UPDATE, (v) => v.party === null)).kickedBy, 'kick_lead');
     assert.equal((await a.inbox.waitFor(S.PARTY_UPDATE, (v) => v.party === null)).party, null, 'a leader left alone has no party');
   });
+
+  test('the leader hands the party to a member; then only the new leader can kick or hand it on', async () => {
+    const a = await online('100000435', 'prom_lead');
+    const b = await online('100000436', 'prom_b');
+    const c = await online('100000437', 'prom_c');
+    await befriend(a, b);
+    await befriend(a, c);
+    await party(a, b);
+    await party(a, c);
+    b.socket.emit(C.PARTY_PROMOTE, { uid: c.uid });
+    assert.equal((await b.inbox.waitFor(S.ERROR)).code, 'PARTY_LEADER_ONLY');
+    a.socket.emit(C.PARTY_PROMOTE, { uid: a.uid });
+    assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'FRIEND_SELF');
+    a.socket.emit(C.PARTY_PROMOTE, { uid: '100000499' });
+    assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'NOT_PARTY_MEMBER');
+
+    b.socket.emit(C.PARTY_READY, { ready: true });
+    await a.inbox.waitFor(S.PARTY_UPDATE, (v) => v.party?.ready.includes(b.uid));
+    a.socket.emit(C.PARTY_PROMOTE, { uid: b.uid });
+    const handed = await c.inbox.waitFor(S.PARTY_UPDATE, (v) => v.party?.leader === b.uid);
+    assert.deepEqual(handed.party.members.map((m) => m.uid), [a.uid, b.uid, c.uid], 'everyone stays');
+    assert.ok(!handed.party.ready.includes(b.uid), 'the new leader needs no Ready');
+    assert.ok(!handed.party.ready.includes(a.uid), 'the old leader taps it like anyone');
+
+    a.socket.emit(C.PARTY_KICK, { uid: c.uid });
+    assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'PARTY_LEADER_ONLY');
+    b.socket.emit(C.PARTY_KICK, { uid: c.uid });
+    assert.equal((await c.inbox.waitFor(S.PARTY_UPDATE, (v) => v.party === null)).kickedBy, 'prom_b');
+  });
 });
 
 describe('ready and invite links', () => {

@@ -239,6 +239,10 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       kickFromParty(uid) {
         emit(C.PARTY_KICK, { uid });
       },
+      /** The leader hands the party to another member. */
+      promoteInParty(uid) {
+        emit(C.PARTY_PROMOTE, { uid });
+      },
       /** Mail: open one (it's read), take its coins (id null: all of them), delete it (id null: every finished one). */
       readMail(id) {
         emit(C.MAIL_READ, { id });

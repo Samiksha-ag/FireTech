@@ -9,11 +9,14 @@ const me = { uid: '100000001', username: 'ana' };
 const member = (uid, extra = {}) => ({ uid, username: `p${uid}`, characterId: 'pixel', level: 4, ...extra });
 
 describe('lobby stage', () => {
-  test('tapping a teammate: inspect always, add friend if not friends, kick only for the leader', () => {
+  test('tapping a teammate: inspect and add friend for everyone; make leader and kick only for the leader', () => {
     assert.deepEqual(seatMenu({ relation: 'friends', iLead: false }), ['inspect']);
-    assert.deepEqual(seatMenu({ relation: 'none', iLead: false }), ['inspect', 'add']);
-    assert.deepEqual(seatMenu({ relation: 'incoming', iLead: true }), ['inspect', 'accept', 'kick']);
-    assert.deepEqual(seatMenu({ relation: 'outgoing', iLead: true }), ['inspect', 'sent', 'kick']);
+    assert.deepEqual(seatMenu({ relation: 'none', iLead: false }), ['inspect', 'add'], 'a member can inspect and add a friend');
+    assert.deepEqual(seatMenu({ relation: 'incoming', iLead: false }), ['inspect', 'accept']);
+    assert.deepEqual(seatMenu({ relation: 'friends', iLead: true }), ['inspect', 'lead', 'kick']);
+    assert.deepEqual(seatMenu({ relation: 'none', iLead: true }), ['inspect', 'add', 'lead', 'kick']);
+    assert.deepEqual(seatMenu({ relation: 'incoming', iLead: true }), ['inspect', 'accept', 'lead', 'kick']);
+    assert.deepEqual(seatMenu({ relation: 'outgoing', iLead: true }), ['inspect', 'sent', 'lead', 'kick']);
   });
 
   test('squad, alone: you stand first with your picked character, three open seats beside you', () => {

@@ -1,5 +1,8 @@
 // Small page-wide signals between parts of the UI that don't share a parent.
 
-/** The lobby's "+ Invite" seat asks the Friends panel to open. */
+/**
+ * Asks the Friends panel to open: every tab, or only some (the lobby's arrow
+ * shows just Friends and Recent). Anything but an array (a click event) means every tab.
+ */
 export const OPEN_FRIENDS = 'firetech:open-friends';
-export const openFriends = () => window.dispatchEvent(new Event(OPEN_FRIENDS));
+export const openFriends = (only = null) => window.dispatchEvent(new CustomEvent(OPEN_FRIENDS, { detail: { only: Array.isArray(only) ? only : null } }));

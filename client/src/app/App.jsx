@@ -362,6 +362,8 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           friends={state.friends}
           onAddFriend={actions.requestFriend}
           onKick={actions.kickFromParty}
+          onPromote={actions.promoteInParty}
+          chatLast={state.chat.party.at(-1) ?? null}
           onReady={actions.setPartyReady}
           emotes={state.emotes}
           room={state.room}

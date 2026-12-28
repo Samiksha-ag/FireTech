@@ -64,6 +64,7 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.PARTY_RESPOND]: z.object({ partyId: id, accept: z.boolean() }).strict(),
   [C.PARTY_LEAVE]: z.object({}).strict(),
   [C.PARTY_KICK]: z.object({ uid: gameUid }).strict(),
+  [C.PARTY_PROMOTE]: z.object({ uid: gameUid }).strict(),
   [C.PARTY_READY]: z.object({ ready: z.boolean() }).strict(),
   // The seats the link offers: the team size of the mode the leader picked (Duo 2, Squad 4).
   [C.PARTY_LINK]: z.object({ size: z.number().int().min(2).max(MAX_PARTY_SIZE) }).strict(),

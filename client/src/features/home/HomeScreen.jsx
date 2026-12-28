@@ -1,6 +1,8 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ARENAS, MATCHMAKING, EMOTE_PLAY_MS, characterById, languageName, mailBadge } from '@firetech/shared/constants';
+import { ARENAS, MATCHMAKING, EMOTE_PLAY_MS, PRESENCE, characterById, languageName, mailBadge } from '@firetech/shared/constants';
+import CharacterAvatar from '../../components/CharacterAvatar.jsx';
+import { sortFriends } from '../friends/friendsText.js';
 import ProfileCard from './ProfileCard.jsx';
 import LobbyStage, { LobbyScenery } from './LobbyStage.jsx';
 import { levelLook } from '../modes/levelLook.js';
@@ -35,7 +37,7 @@ export function onlineText({ online, inMatch, searching }) {
  * your character turning in the middle, and the match you'll play with PLAY at
  * the bottom right. Modes, characters, learning and events open their own pages.
  */
-export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null, onReady = null, emotes = {}, onEmote = null, room = null, mail = null, pass = null, missions = null, onClaimReward = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null, onPromote = null, onReady = null, chatLast = null, emotes = {}, onEmote = null, room = null, mail = null, pass = null, missions = null, onClaimReward = null }) {
   const [chatOpen, setChatOpen] = useState(false);
   const [finding, setFinding] = useState(false);
   const calm = useReducedMotion();
@@ -92,17 +94,18 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
     linkOf: (uid) => v.links[uid] ?? null,
   };
 
-  // Tap a teammate: Inspect, Add friend (if you aren't friends yet), and Kick out for the leader.
+  // Tap a teammate: Inspect and Add friend (if you aren't friends yet); the leader also gets Make leader and Kick out.
   const iLead = Boolean(party && party.leader === me.uid);
   const seatActions = party
     ? {
         menuFor: (uid) =>
           seatMenu({ relation: friends ? relationIn(friends, uid, me.uid) : 'friends', iLead: iLead && Boolean(onKick) }).filter(
-            (item) => (item !== 'inspect' || onOpenProfile) && ((item !== 'add' && item !== 'accept') || onAddFriend),
+            (item) => (item !== 'inspect' || onOpenProfile) && ((item !== 'add' && item !== 'accept') || onAddFriend) && (item !== 'lead' || onPromote),
           ),
         onPick: (item, slot) => {
           if (item === 'inspect') onOpenProfile(slot.uid);
           else if (item === 'add' || item === 'accept') onAddFriend(slot.uid);
+          else if (item === 'lead') onPromote(slot.uid);
           else if (item === 'kick') onKick(slot.uid);
         },
       }
@@ -154,7 +157,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
           </span>
         )}
         <InstallButton />
-        <button type="button" onClick={go('missions')} aria-label="Missions and daily rewards" title="Missions" className="relative grid size-9 shrink-0 place-items-center border border-accent/60 bg-ink/70 text-base backdrop-blur hover:border-accent">
+        <button type="button" onClick={go('missions')} aria-label="Missions and daily rewards" title="Missions" className="relative grid size-9 shrink-0 place-items-center short:size-8 border border-accent/60 bg-ink/70 text-base backdrop-blur hover:border-accent">
           <span aria-hidden>📋</span>
           {claimableCount(missions) > 0 && <span className="absolute -right-1.5 -top-1.5 min-w-4 rounded-full bg-danger px-1 text-center font-mono text-[10px] font-bold leading-4 text-white">{claimableCount(missions)}</span>}
         </button>
@@ -162,13 +165,13 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
           <span aria-hidden>🔑</span>
           {room && <span className="absolute -right-1 -top-1 size-2.5 rounded-full bg-accent shadow-[0_0_6px] shadow-accent" />}
         </button>
-        <button type="button" onClick={go('mail')} aria-label="Mail" title="Mail" className="relative grid size-9 shrink-0 place-items-center border border-line bg-ink/70 text-base backdrop-blur hover:border-accent">
+        <button type="button" onClick={go('mail')} aria-label="Mail" title="Mail" className="relative grid size-9 shrink-0 place-items-center short:size-8 border border-line bg-ink/70 text-base backdrop-blur hover:border-accent">
           <span aria-hidden>📬</span>
           {mailBadge(mail, now) > 0 && <span className="absolute -right-1.5 -top-1.5 min-w-4 rounded-full bg-danger px-1 text-center font-mono text-[10px] font-bold leading-4 text-white">{mailBadge(mail, now)}</span>}
         </button>
         {onOpenProfile && <HudIcon label="Find a player" icon="🔍" onClick={() => setFinding(true)} />}
-        <HudIcon label="Friends" icon="👥" onClick={openFriends} />
-        <SoundToggle className="size-9 bg-ink/70 backdrop-blur" />
+        <HudIcon label="Friends" icon="👥" onClick={() => openFriends()} />
+        <SoundToggle className="size-9 bg-ink/70 backdrop-blur short:size-8" />
         <SettingsMenu onOpenAccount={onOpenAccount} onSignOut={onSignOut} />
       </div>
 
@@ -187,28 +190,44 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
         rating={profile?.rating ?? null}
         voice={lobbyVoice}
         seatActions={seatActions}
-        selfExtra={onEmote && profile && !searching ? <EmotePicker owned={profile.owned ?? []} equipped={profile.outfit?.emote ?? null} onPlay={(id) => onEmote(id, { share: teamed })} onStore={go('store')} /> : null}
+        selfExtra={
+          (onEmote && profile && !searching) || (party && onLeaveParty) ? (
+            <>
+              {onEmote && profile && !searching && <EmotePicker owned={profile.owned ?? []} equipped={profile.outfit?.emote ?? null} onPlay={(id) => onEmote(id, { share: teamed })} onStore={go('store')} />}
+              {party && onLeaveParty && <LeaveButton onLeave={onLeaveParty} />}
+            </>
+          ) : null
+        }
         onInvite={full ? null : openFriends}
         className="bottom-0 left-16 right-[236px] top-12 sm:right-[270px] short:left-28 short:right-[226px] lg:left-28 lg:right-[360px] lg:top-16 portrait:bottom-56 portrait:left-2 portrait:right-2 portrait:top-32"
       />
 
-      {/* bottom left: character and party */}
-      <div className="absolute bottom-2 left-2 z-20 flex max-w-[45%] flex-col items-start gap-1.5 lg:bottom-4 lg:left-4 short:bottom-auto short:left-16 short:top-[64px] short:gap-1 portrait:bottom-[200px]">
-        {party && (
-          <div className="clip-corner-sm flex items-center gap-2 border border-success/50 bg-ink/80 px-2.5 py-1 text-xs backdrop-blur short:gap-1.5 short:px-2 short:py-0.5 short:text-[10px]">
-            <span className="font-display font-bold uppercase tracking-wider text-success">
-              Party {party.members.length}/{Math.max(capacity, party.members.length)}
+      {/* top right, under the icons: friends online, and the arrow that opens the Friends panel */}
+      <FriendsStrip friends={friends} onOpen={() => openFriends(['friends', 'recent'])} onInspect={onOpenProfile} />
+
+      {/* bottom left: party chat, character and store */}
+      <div className="absolute bottom-2 left-2 z-20 flex max-w-[45%] flex-col items-start gap-1.5 lg:bottom-4 lg:left-4 short:left-16 short:gap-1 portrait:bottom-[200px]">
+        {partyChat && (
+          <button
+            type="button"
+            onClick={() => setChatOpen(true)}
+            aria-label="Party chat"
+            title="Party chat"
+            className="clip-corner-sm flex max-w-full items-center gap-1.5 border border-line bg-ink/75 py-1 pl-1 pr-2 text-left text-[11px] backdrop-blur hover:border-accent short:pr-1"
+          >
+            <span aria-hidden className="grid size-6 shrink-0 place-items-center bg-accent/20 text-sm">
+              💬
             </span>
-            {party.invited.length > 0 && <span className="text-muted">{party.invited.length} invited</span>}
-            {partyChat && (
-              <button type="button" onClick={() => setChatOpen(true)} className="font-bold text-accent hover:underline">
-                💬 Chat
-              </button>
-            )}
-            <button type="button" onClick={onLeaveParty} className="text-muted underline hover:text-danger">
-              Leave
-            </button>
-          </div>
+            <span className="min-w-0 truncate text-fg/80 short:hidden">
+              {chatLast ? (
+                <>
+                  <b className="text-accent">{chatLast.from?.username}:</b> {chatLast.text}
+                </>
+              ) : (
+                'Party chat'
+              )}
+            </span>
+          </button>
         )}
         {!searching && (
           <div className="flex items-stretch gap-1.5 short:hidden">
@@ -341,7 +360,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
 
 function HudIcon({ label, icon, onClick }) {
   return (
-    <button type="button" onClick={onClick} aria-label={label} title={label} className="grid size-9 shrink-0 place-items-center border border-line bg-ink/70 text-base backdrop-blur hover:border-accent">
+    <button type="button" onClick={onClick} aria-label={label} title={label} className="grid size-9 shrink-0 place-items-center border border-line bg-ink/70 text-base backdrop-blur hover:border-accent short:size-8">
       <span aria-hidden>{icon}</span>
     </button>
   );
@@ -364,7 +383,7 @@ function SettingsMenu({ onOpenAccount, onSignOut }) {
   }, [open]);
   return (
     <div ref={box} className="relative">
-      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label="Settings" title="Settings" className="grid size-9 place-items-center border border-line bg-ink/70 text-base backdrop-blur hover:border-accent">
+      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label="Settings" title="Settings" className="grid size-9 place-items-center short:size-8 border border-line bg-ink/70 text-base backdrop-blur hover:border-accent">
         <span aria-hidden>⚙</span>
       </button>
       {open && (
@@ -519,5 +538,68 @@ function SearchPanel({ queue, arena, tierName, language, onCancel }) {
         Cancel
       </button>
     </section>
+  );
+}
+
+/**
+ * Friends online, as faces down the right edge (tap one to inspect them), and
+ * the ‹ arrow that slides the Friends panel in: friends, requests, recent players.
+ * Phones held sideways show two faces, laptops up to five.
+ */
+function FriendsStrip({ friends, onOpen, onInspect }) {
+  const list = sortFriends(friends?.friends ?? []).filter((f) => f.status !== PRESENCE.OFFLINE);
+  const requests = friends?.incoming.length ?? 0;
+  return (
+    <div className="absolute right-2 top-14 z-20 flex flex-col items-center gap-1 lg:right-4 lg:top-24 lg:gap-1.5 short:top-[52px] portrait:top-32">
+      {list.slice(0, 5).map((f, i) => (
+        <button
+          key={f.uid}
+          type="button"
+          onClick={() => onInspect?.(f.uid)}
+          title={`${f.username} · ${f.status === PRESENCE.IN_MATCH ? 'in a match' : 'online'}`}
+          aria-label={`${f.username}, ${f.status === PRESENCE.IN_MATCH ? 'in a match' : 'online'}`}
+          className={`flex-col items-center ${i >= 3 ? 'hidden lg:flex' : i >= 2 ? 'flex short:hidden' : 'flex'}`}
+        >
+          <CharacterAvatar characterId={f.characterId} size={34} className={`border-2 bg-ink/70 ${f.status === PRESENCE.IN_MATCH ? 'border-warn' : 'border-success'}`} />
+          <span className="max-w-14 truncate text-[9px] font-bold leading-tight text-fg/80 short:hidden">{f.username}</span>
+        </button>
+      ))}
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={`Friends: ${list.length} online${requests ? `, ${requests} new requests` : ''}`}
+        title="Friends · Recent"
+        className="clip-corner-sm relative flex items-center gap-1 border border-accent/60 bg-ink/80 px-1.5 py-1 font-display text-xs font-bold text-accent backdrop-blur hover:border-accent"
+      >
+        <span aria-hidden className="text-base leading-none">‹</span>
+        <span aria-hidden className="text-sm leading-none">👥</span>
+        <span className="font-mono text-[11px] text-success">{list.length}</span>
+        {requests > 0 && <span className="absolute -left-1.5 -top-1.5 min-w-4 rounded-full bg-danger px-1 text-center font-mono text-[10px] leading-4 text-white">{requests}</span>}
+      </button>
+    </div>
+  );
+}
+
+/** Leave the party: a small door beside your name. The first tap asks, the second leaves. */
+function LeaveButton({ onLeave }) {
+  const [sure, setSure] = useState(false);
+  useEffect(() => {
+    if (!sure) return undefined;
+    const t = setTimeout(() => setSure(false), 3000);
+    return () => clearTimeout(t);
+  }, [sure]);
+  return (
+    <button
+      type="button"
+      onClick={() => (sure ? onLeave() : setSure(true))}
+      aria-label={sure ? 'Tap again to leave the party' : 'Leave the party'}
+      title="Leave the party"
+      className={`relative grid size-7 place-items-center border backdrop-blur ${sure ? 'border-danger bg-danger/25 text-danger' : 'border-line bg-ink/80 text-fg/70 hover:border-danger hover:text-danger'}`}
+    >
+      <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden>
+        <path d="M6.5 2.5h-4v11h4M10 4.5 13.5 8 10 11.5M13.5 8H6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      {sure && <span className="absolute bottom-[calc(100%+4px)] right-0 whitespace-nowrap bg-danger px-1.5 py-0.5 text-[10px] font-bold text-white">Tap again to leave</span>}
+    </button>
   );
 }

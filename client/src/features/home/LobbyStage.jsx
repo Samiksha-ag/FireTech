@@ -297,11 +297,12 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, vo
   );
 }
 
-const MENU_LABEL = { inspect: '🔍 Inspect', add: '➕ Add friend', accept: '✅ Accept friend', sent: 'Request sent', kick: '🚫 Kick out' };
+const MENU_LABEL = { inspect: '🔍 Inspect', add: '➕ Add friend', accept: '✅ Accept friend', sent: 'Request sent', lead: '👑 Make leader', kick: '🚫 Kick out' };
+const MENU_SURE = { lead: 'Tap again: make leader', kick: 'Tap again to kick' };
 
 /**
- * Tap a teammate: their profile, a friend request if you aren't friends, and
- * for the leader, Kick out (asks once more, so a stray tap never kicks anyone).
+ * Tap a teammate: their profile and a friend request (if you aren't friends).
+ * The leader also gets Make leader and Kick out (both ask once more, so a stray tap does nothing).
  * The tap target covers the teammate's name and figure.
  */
 function TeammateMenu({ slot, seatActions, onOpen }) {
@@ -322,7 +323,7 @@ function TeammateMenu({ slot, seatActions, onOpen }) {
   }, [open]);
 
   const pick = (item) => {
-    if (item === 'kick' && !sure) return setSure(true);
+    if (MENU_SURE[item] && sure !== item) return setSure(item); // handing over or kicking asks once more
     setOpen(false);
     seatActions.onPick(item, slot);
   };
@@ -341,7 +342,7 @@ function TeammateMenu({ slot, seatActions, onOpen }) {
         className="absolute inset-0 cursor-pointer"
       />
       {open && (
-        <div role="menu" aria-label={slot.username} className="clip-corner-sm absolute bottom-[calc(100%+4px)] left-1/2 w-40 -translate-x-1/2 border border-accent/50 bg-panel/95 py-1 text-sm shadow-xl backdrop-blur">
+        <div role="menu" aria-label={slot.username} className="clip-corner-sm absolute bottom-[calc(100%+4px)] left-1/2 w-40 -translate-x-1/2 short:bottom-auto short:left-auto short:right-[calc(100%+4px)] short:top-[18%] short:translate-x-0 border border-accent/50 bg-panel/95 py-1 text-sm shadow-xl backdrop-blur">
           <p className="truncate border-b border-line px-3 pb-1 font-display text-xs font-bold uppercase tracking-wider text-muted">{slot.username}</p>
           {seatActions.menuFor(slot.uid).map((item) =>
             item === 'sent' ? (
@@ -354,9 +355,9 @@ function TeammateMenu({ slot, seatActions, onOpen }) {
                 type="button"
                 role="menuitem"
                 onClick={() => pick(item)}
-                className={`block w-full px-3 py-1.5 text-left hover:bg-panel-2 ${item === 'kick' ? 'text-danger' : ''}`}
+                className={`block w-full px-3 py-1.5 text-left hover:bg-panel-2 ${item === 'kick' ? 'text-danger' : item === 'lead' ? 'text-accent' : ''}`}
               >
-                {item === 'kick' && sure ? 'Tap again to kick' : MENU_LABEL[item]}
+                {sure === item ? MENU_SURE[item] : MENU_LABEL[item]}
               </button>
             ),
           )}

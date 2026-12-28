@@ -17,12 +17,16 @@ const UID_RULE = /^\d{9}$/;
  */
 export default function FriendsDock({ me, friends, blocked = [], recent = null, search, party, actions, launcher = true, room = MAX_PARTY_SIZE }) {
   const [open, setOpen] = useState(false);
+  const [only, setOnly] = useState(null); // tab ids to show, or null for every tab
   const online = friends?.friends.filter((f) => f.status !== PRESENCE.OFFLINE).length ?? 0;
   const requests = friends?.incoming.length ?? 0;
 
   // The lobby's "+ Invite" seats open this panel.
   useEffect(() => {
-    const show = () => setOpen(true);
+    const show = (e) => {
+      setOnly(e.detail?.only ?? null);
+      setOpen(true);
+    };
     window.addEventListener(OPEN_FRIENDS, show);
     return () => window.removeEventListener(OPEN_FRIENDS, show);
   }, []);
@@ -39,7 +43,10 @@ export default function FriendsDock({ me, friends, blocked = [], recent = null, 
       {launcher && (
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setOnly(null);
+          setOpen(true);
+        }}
         className="clip-corner-sm fixed bottom-4 right-4 z-30 flex items-center gap-2 border-2 border-accent bg-panel-2 px-3 py-2 font-display text-sm font-bold uppercase tracking-wider shadow-lg"
         aria-label={`Friends: ${online} online${requests ? `, ${requests} new requests` : ''}`}
       >
@@ -66,7 +73,7 @@ export default function FriendsDock({ me, friends, blocked = [], recent = null, 
               exit={{ x: '100%' }}
               transition={{ type: 'tween', duration: 0.2 }}
             >
-              <FriendsPanel me={me} friends={friends} blocked={blocked} recent={recent} search={search} party={party} actions={actions} room={room} onClose={() => setOpen(false)} />
+              <FriendsPanel me={me} friends={friends} blocked={blocked} recent={recent} search={search} party={party} actions={actions} room={room} only={only} onClose={() => setOpen(false)} />
             </motion.aside>
           </motion.div>
         )}
@@ -75,8 +82,8 @@ export default function FriendsDock({ me, friends, blocked = [], recent = null, 
   );
 }
 
-export function FriendsPanel({ me, friends, blocked = [], recent = null, search, party, actions, room = MAX_PARTY_SIZE, onClose }) {
-  const [tab, setTab] = useState('friends');
+export function FriendsPanel({ me, friends, blocked = [], recent = null, search, party, actions, room = MAX_PARTY_SIZE, only = null, onClose }) {
+  const [tab, setTab] = useState(only?.[0] ?? 'friends');
   const underlineId = useId(); // the column and the drawer are both mounted: each needs its own underline
   const list = sortFriends(friends?.friends ?? []);
   const online = list.filter((f) => f.status !== PRESENCE.OFFLINE).length;
@@ -87,7 +94,7 @@ export function FriendsPanel({ me, friends, blocked = [], recent = null, search,
     { id: 'requests', label: 'Requests', count: incoming.length, alert: incoming.length > 0 },
     { id: 'recent', label: 'Recent' },
     { id: 'add', label: 'Add' },
-  ];
+  ].filter((t) => !only || only.includes(t.id));
 
   const pick = (id) => {
     setTab(id);
@@ -107,7 +114,7 @@ export function FriendsPanel({ me, friends, blocked = [], recent = null, search,
         )}
       </header>
 
-      <div className="grid grid-cols-4 border-b border-line" role="tablist" aria-label="Friends sections">
+      <div className="grid border-b border-line" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }} role="tablist" aria-label="Friends sections">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -420,12 +427,18 @@ export function timeAgo(at, now = Date.now()) {
 /** Who you met in your last few matches: open their profile, or add them. */
 function RecentPlayers({ recent, me, friends, blocked, actions }) {
   if (!recent || (recent.pending && !recent.players.length)) return <p className="p-3 text-sm text-muted">Loading…</p>;
-  if (!recent.players.length) {
-    return <p className="p-3 text-sm text-muted">Players you meet in matches show up here, so you can add them as friends.</p>;
-  }
   const blockedIds = new Set(blocked.map((b) => b.uid));
   return (
-    <ul className="space-y-2">
+    <>
+      {/* fresh names and who is online now, e.g. after a match or when you come back online */}
+      <div className="mb-2 flex items-center justify-between text-[11px] text-muted">
+        <span>Players from your last matches</span>
+        <button type="button" onClick={() => actions.getRecent()} disabled={recent.pending} className="clip-corner-sm border border-line px-2 py-0.5 font-display font-bold uppercase tracking-wider text-fg/80 hover:border-accent disabled:opacity-50">
+          {recent.pending ? '⟳ …' : '⟳ Refresh'}
+        </button>
+      </div>
+      {!recent.players.length && <p className="p-3 text-sm text-muted">Players you meet in matches show up here, so you can add them as friends.</p>}
+      <ul className="space-y-2">
       {recent.players.map((p) => {
         // Worked out from your lists now, so an Add or Accept you just did shows straight away.
         const relation = blockedIds.has(p.uid) ? 'blocked' : relationIn(friends, p.uid, me.uid);
@@ -440,7 +453,8 @@ function RecentPlayers({ recent, me, friends, blocked, actions }) {
           </PlayerLine>
         );
       })}
-    </ul>
+      </ul>
+    </>
   );
 }
 
