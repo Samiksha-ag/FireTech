@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ARENAS, MATCHMAKING, EMOTE_PLAY_MS, characterById, languageName, mailBadge } from '@firetech/shared/constants';
 import ProfileCard from './ProfileCard.jsx';
 import LobbyStage, { LobbyScenery } from './LobbyStage.jsx';
-import { stageSlots, partyCapacity, seatsLeft, seatMenu, notReadyCount } from './lobbyText.js';
+import { stageSlots, partyCapacity, seatMenu, notReadyCount, modeForInvite } from './lobbyText.js';
 import InviteLinkModal from '../party/InviteLinkModal.jsx';
 import EmotePicker from './EmotePicker.jsx';
 import { matchChoice } from './matchChoice.js';
@@ -62,8 +62,10 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
     const timer = setTimeout(redraw, Math.max(...ends) + 30);
     return () => clearTimeout(timer);
   }, [emotes]);
-  const slots = stageSlots({ me, party, characterId, level, capacity, outfit: profile?.outfit ?? null, emotes, now });
-  const full = follower || seatsLeft(party, capacity) === 0;
+  // Solo still shows one open seat: inviting a friend from it moves the lobby to Duo.
+  const stageSeats = capacity === 1 && !follower ? 2 : capacity;
+  const slots = stageSlots({ me, party, characterId, level, capacity: stageSeats, outfit: profile?.outfit ?? null, emotes, now });
+  const full = follower || !modeForInvite(mode, party);
   // Ready: every member but the leader taps it before the leader can start.
   const waitingOn = notReadyCount(party);
   const iAmReady = Boolean(party?.ready?.includes(me.uid));
@@ -247,11 +249,6 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
             style={{ background: 'linear-gradient(100deg, #25d366, #14e0c8)' }}
           >
             <span aria-hidden>🔗</span> Invite link · WhatsApp
-          </button>
-        )}
-        {!party && capacity === 1 && !searching && (
-          <button type="button" onClick={go('modes')} className="text-[10px] text-fg/70 underline decoration-dotted hover:text-accent">
-            👥 Pick Duo or Squad to team up
           </button>
         )}
         <p className="hidden text-[10px] text-fg/60 sm:block short:hidden">⟲ Drag your character to turn it</p>

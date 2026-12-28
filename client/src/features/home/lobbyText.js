@@ -34,6 +34,19 @@ export function seatsLeft(party, capacity) {
 }
 
 /**
+ * The mode to switch to so one more friend can be invited: Solo moves up to Duo,
+ * a full Duo to Squad. The mode itself when it already has a seat; null when
+ * even Squad is full. Invites still waiting hold a seat.
+ */
+export function modeForInvite(mode, party) {
+  const needed = (party?.members.length ?? 1) + (party?.invited?.length ?? 0) + 1;
+  if (partyCapacity(mode) >= needed) return mode;
+  if (needed <= partyCapacity(MODES.DUO)) return MODES.DUO;
+  if (needed <= partyCapacity(MODES.SQUAD)) return MODES.SQUAD;
+  return null;
+}
+
+/**
  * The seats on the lobby stage: you with the character you have picked, party
  * members beside you, and open seats that invite friends, as many as the mode
  * has room for (none in Solo, one in Duo, three in Squad).

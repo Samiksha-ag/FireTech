@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { stageSlots, setupSummary, partyCapacity, seatsLeft, seatMenu, notReadyCount } from '../src/features/home/lobbyText.js';
+import { stageSlots, setupSummary, partyCapacity, seatsLeft, seatMenu, notReadyCount, modeForInvite } from '../src/features/home/lobbyText.js';
 import { captureJoinCode, takeJoinCode, inviteUrl, inviteMessage, whatsappUrl } from '../src/lib/partyLink.js';
 
 const me = { uid: '100000001', username: 'ana' };
@@ -32,6 +32,19 @@ describe('lobby stage', () => {
       slots.map((s) => s.kind),
       ['player', 'open'],
     );
+  });
+
+  test('inviting a friend moves Solo up to Duo and a full Duo up to Squad; a full Squad cannot invite', () => {
+    const party = (members, invited = []) => ({ members: Array.from({ length: members }, () => ({})), invited });
+    assert.equal(modeForInvite('solo', null), 'duo');
+    assert.equal(modeForInvite('duo', null), 'duo', 'Duo already has the seat');
+    assert.equal(modeForInvite('squad', null), 'squad');
+    assert.equal(modeForInvite('duo', party(2)), 'squad');
+    assert.equal(modeForInvite('duo', party(1, ['x'])), 'squad', 'a waiting invite holds a seat');
+    assert.equal(modeForInvite('solo', party(2)), 'squad');
+    assert.equal(modeForInvite('squad', party(3)), 'squad');
+    assert.equal(modeForInvite('squad', party(3, ['x'])), null);
+    assert.equal(modeForInvite('squad', party(4)), null);
   });
 
   test('solo: just you, in the middle, no seats to invite into', () => {

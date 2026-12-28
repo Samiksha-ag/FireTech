@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { rankFor, PRESENCE, MAX_PARTY_SIZE, ARENAS } from '@firetech/shared/constants';
-import { seatsLeft } from '../home/lobbyText.js';
+import { modeForInvite } from '../home/lobbyText.js';
 import { relationIn } from '../../realtime/matchReducer.js';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
@@ -178,15 +178,15 @@ function PlayerLine({ player, children, sub, onOpen, ring = null, dim = false })
 
 /**
  * Online friends can be invited by the party leader (or by anyone not in a party
- * yet), while the picked mode has a seat left: none in Solo, one in Duo, three in Squad.
+ * yet) until a Squad is full. Inviting from Solo switches the lobby to Duo, and
+ * from a full Duo to Squad (App's inviteToParty, with modeForInvite).
  */
-export function inviteState(friend, me, party, room) {
+export function inviteState(friend, me, party) {
   if (party?.members.some((m) => m.uid === friend.uid)) return 'member';
   if (party?.invited.includes(friend.uid)) return 'invited';
   if (friend.status !== PRESENCE.ONLINE) return null;
   if (party && party.leader !== me.uid) return null;
-  if (seatsLeft(party, room) === 0) return room === 1 ? 'solo' : 'full';
-  return 'can';
+  return modeForInvite('squad', party) ? 'can' : 'full';
 }
 
 function FriendList({ list, me, party, actions, room, onAdd }) {
@@ -218,6 +218,7 @@ function FriendList({ list, me, party, actions, room, onAdd }) {
 
   function friendLine(f) {
     const s = STATUS[f.status] ?? STATUS[PRESENCE.OFFLINE];
+    const invite = inviteState(f, me, party);
     return (
       <PlayerLine
         key={f.uid}
@@ -232,7 +233,7 @@ function FriendList({ list, me, party, actions, room, onAdd }) {
           </span>
         }
       >
-        {inviteState(f, me, party, room) === 'can' && confirming !== f.uid && (
+        {invite === 'can' && confirming !== f.uid && (
           <button
             type="button"
             onClick={() => actions.inviteToParty(f.uid)}
@@ -242,10 +243,9 @@ function FriendList({ list, me, party, actions, room, onAdd }) {
             Invite
           </button>
         )}
-        {inviteState(f, me, party, room) === 'invited' && <span className="text-[11px] text-muted">Invited</span>}
-        {inviteState(f, me, party, room) === 'member' && <span className="text-[11px] text-success">In party</span>}
-        {inviteState(f, me, party, room) === 'full' && <span className="text-[11px] text-muted" title="Every seat in this mode is taken or invited">Team full</span>}
-        {inviteState(f, me, party, room) === 'solo' && <span className="text-[11px] text-muted" title="Solo is just you. Pick Duo or Squad on the Modes page to invite.">Solo mode</span>}
+        {invite === 'invited' && <span className="text-[11px] text-muted">Invited</span>}
+        {invite === 'member' && <span className="text-[11px] text-success">In party</span>}
+        {invite === 'full' && <span className="text-[11px] text-muted" title="A squad is four: every seat is taken or invited">Party full</span>}
         {confirming === f.uid ? (
           <span className="flex flex-col gap-1">
             <button type="button" onClick={() => onRemove(f.uid)} className="bg-danger px-2 py-0.5 text-[11px] font-bold text-white">

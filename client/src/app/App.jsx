@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import AuthScreen from '../features/auth/AuthScreen.jsx';
 import HomeScreen from '../features/home/HomeScreen.jsx';
@@ -28,7 +28,7 @@ import { DEFAULT_CHARACTER_ID } from '@firetech/shared/constants';
 import { useRoute } from '../lib/useRoute.js';
 import { loadSetup, saveSetup, loadLanguages } from '../lib/preferences.js';
 import { matchChoice } from '../features/home/matchChoice.js';
-import { partyCapacity } from '../features/home/lobbyText.js';
+import { partyCapacity, modeForInvite } from '../features/home/lobbyText.js';
 import { takeJoinCode } from '../lib/partyLink.js';
 import ModesScreen from '../features/modes/ModesScreen.jsx';
 import CharacterScreen from '../features/home/CharacterScreen.jsx';
@@ -117,7 +117,21 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
   const pageWaiting = page !== 'home' && screen === 'home' && !state.profile;
   const onPage = page !== 'home' && screen === 'home' && !pageWaiting;
   // Seats in the mode you'd play next: who the friends list and profiles can invite.
-  const seats = partyCapacity(matchChoice({ setup, profile: state.profile, arenas: state.arenas, party: state.party, languages: loadLanguages() }).mode);
+  const nextMode = matchChoice({ setup, profile: state.profile, arenas: state.arenas, party: state.party, languages: loadLanguages() }).mode;
+  const seats = partyCapacity(nextMode);
+  // Inviting a friend from Solo moves the lobby to Duo (a full Duo to Squad), so the invite always has a seat.
+  const party = state.party;
+  const friendActions = useMemo(
+    () => ({
+      ...actions,
+      inviteToParty(uid) {
+        const mode = modeForInvite(nextMode, party);
+        if (mode && mode !== nextMode) changeSetup({ mode });
+        actions.inviteToParty(uid);
+      },
+    }),
+    [actions, nextMode, party, changeSetup],
+  );
   const [accountOpen, setAccountOpen] = useState(false);
   const [storeTab, setStoreTab] = useState('top'); // the Custom Room's "Buy" opens the Store on its Cards tab
   // A cup you just made or joined opens its page.
@@ -376,7 +390,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
       {/* Phones and tablets play sideways: held upright, this asks to turn. */}
       <RotateGate />
       {/* Friends slide in from the right, never over a round in play. The lobby has its own Friends button; results get a corner one. */}
-      {screen !== 'match' && <FriendsDock launcher={screen === 'end'} room={seats} me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={actions} />}
+      {screen !== 'match' && <FriendsDock launcher={screen === 'end'} room={seats} me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={friendActions} />}
       {screen !== 'match' && <PartyInvite invites={state.partyInvites} onRespond={actions.respondParty} />}
       {screen !== 'match' && <CupInvite invites={state.cupInvites} onRespond={actions.respondCup} />}
       {screen !== 'match' && <ProfileModal
@@ -387,7 +401,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           reported={state.reported}
           party={state.party}
           room={seats}
-          actions={actions}
+          actions={friendActions}
           onGo={(to) => {
             actions.closeProfile();
             if (screen === 'home') setPage(to);

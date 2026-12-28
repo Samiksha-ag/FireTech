@@ -96,7 +96,7 @@ function Details({ player: p, me, friends, blocked, reported, party, room, actio
   const relation = self ? 'self' : isBlocked ? 'blocked' : relationIn(friends, p.uid, me.uid);
   const status = self ? null : statusOf(friends, p.uid);
   const friend = friends?.friends?.find((f) => f.uid === p.uid);
-  const invite = friend ? inviteState(friend, me, party, room) : null;
+  const invite = friend ? inviteState(friend, me, party) : null;
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -198,6 +198,7 @@ function Details({ player: p, me, friends, blocked, reported, party, room, actio
               )}
               {invite === 'invited' && <span className="text-[11px] text-muted">Invited</span>}
               {invite === 'member' && <span className="text-[11px] text-success">In your party</span>}
+              {invite === 'full' && <span className="text-[11px] text-muted">Party full</span>}
               <RelationButton player={{ ...p, relation }} actions={actions} />
             </span>
           </>
