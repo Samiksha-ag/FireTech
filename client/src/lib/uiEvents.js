@@ -6,3 +6,5 @@
  */
 export const OPEN_FRIENDS = 'firetech:open-friends';
 export const openFriends = (only = null) => window.dispatchEvent(new CustomEvent(OPEN_FRIENDS, { detail: { only: Array.isArray(only) ? only : null } }));
+/** The lobby's arrow: opens the small Friends box, or closes it when it is open. */
+export const toggleFriendsBox = (only) => window.dispatchEvent(new CustomEvent(OPEN_FRIENDS, { detail: { only, toggle: true } }));

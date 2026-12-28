@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { rankFor, PRESENCE, MAX_PARTY_SIZE, ARENAS } from '@firetech/shared/constants';
 import { modeForInvite } from '../home/lobbyText.js';
@@ -17,13 +17,17 @@ const UID_RULE = /^\d{9}$/;
  */
 export default function FriendsDock({ me, friends, blocked = [], recent = null, search, party, actions, launcher = true, room = MAX_PARTY_SIZE }) {
   const [open, setOpen] = useState(false);
-  const [only, setOnly] = useState(null); // tab ids to show, or null for every tab
+  const [only, setOnly] = useState(null); // tab ids to show (the lobby's small box), or null for the full panel
+  const openRef = useRef(false);
+  openRef.current = open;
+  const box = useRef(null);
   const online = friends?.friends.filter((f) => f.status !== PRESENCE.OFFLINE).length ?? 0;
   const requests = friends?.incoming.length ?? 0;
 
   // The lobby's "+ Invite" seats open this panel.
   useEffect(() => {
     const show = (e) => {
+      if (e.detail?.toggle && openRef.current) return setOpen(false); // the arrow again: close the box
       setOnly(e.detail?.only ?? null);
       setOpen(true);
     };
@@ -34,9 +38,15 @@ export default function FriendsDock({ me, friends, blocked = [], recent = null, 
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    // The small box closes on a tap anywhere else in the lobby (the arrow toggles it itself).
+    const away = (e) => only && !box.current?.contains(e.target) && !e.target.closest?.('[data-friends-toggle]') && setOpen(false);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
+    window.addEventListener('pointerdown', away);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pointerdown', away);
+    };
+  }, [open, only]);
 
   return (
     <>
@@ -59,8 +69,26 @@ export default function FriendsDock({ me, friends, blocked = [], recent = null, 
       </button>
       )}
 
+      {/* the lobby's arrow: a small box on the lobby itself, which stays in view and usable */}
       <AnimatePresence>
-        {open && (
+        {open && only && (
+          <motion.aside
+            ref={box}
+            role="dialog"
+            aria-label="Friends"
+            className="clip-corner fixed right-14 top-12 z-40 flex max-h-[min(78dvh,440px)] w-[min(290px,calc(100vw-4.5rem))] flex-col overflow-hidden border border-accent/50 bg-panel/95 shadow-2xl shadow-black/60 backdrop-blur lg:right-20 lg:top-24"
+            initial={{ opacity: 0, x: 16, scale: 0.97 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: 16, scale: 0.97 }}
+            transition={{ duration: 0.16 }}
+          >
+            <FriendsPanel me={me} friends={friends} blocked={blocked} recent={recent} search={search} party={party} actions={actions} room={room} only={only} compact onClose={() => setOpen(false)} />
+          </motion.aside>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {open && !only && (
           <motion.div className="fixed inset-0 z-40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <button type="button" aria-label="Close friends" className="absolute inset-0 bg-ink/70" onClick={() => setOpen(false)} />
             <motion.aside
@@ -82,7 +110,7 @@ export default function FriendsDock({ me, friends, blocked = [], recent = null, 
   );
 }
 
-export function FriendsPanel({ me, friends, blocked = [], recent = null, search, party, actions, room = MAX_PARTY_SIZE, only = null, onClose }) {
+export function FriendsPanel({ me, friends, blocked = [], recent = null, search, party, actions, room = MAX_PARTY_SIZE, only = null, compact = false, onClose }) {
   const [tab, setTab] = useState(only?.[0] ?? 'friends');
   const underlineId = useId(); // the column and the drawer are both mounted: each needs its own underline
   const list = sortFriends(friends?.friends ?? []);
@@ -103,8 +131,8 @@ export function FriendsPanel({ me, friends, blocked = [], recent = null, search,
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <header className="flex items-center justify-between border-b border-line px-4 py-3">
-        <h2 className="font-display text-lg font-bold uppercase tracking-wider">
+      <header className={`flex items-center justify-between border-b border-line ${compact ? 'px-3 py-1.5' : 'px-4 py-3'}`}>
+        <h2 className={`font-display font-bold uppercase tracking-wider ${compact ? 'text-sm' : 'text-lg'}`}>
           Friends <span className="font-mono text-xs font-normal text-muted">{online} online</span>
         </h2>
         {onClose && (
@@ -122,7 +150,7 @@ export function FriendsPanel({ me, friends, blocked = [], recent = null, search,
             role="tab"
             aria-selected={tab === t.id}
             onClick={() => pick(t.id)}
-            className={`relative py-2.5 font-display text-xs font-bold uppercase tracking-widest ${tab === t.id ? 'text-accent' : 'text-muted hover:text-fg'}`}
+            className={`relative ${compact ? 'py-1.5' : 'py-2.5'} font-display text-xs font-bold uppercase tracking-widest ${tab === t.id ? 'text-accent' : 'text-muted hover:text-fg'}`}
           >
             {t.label}
             {t.count > 0 && <span className={`ml-1 font-mono ${t.alert ? 'text-danger' : ''}`}>{t.count}</span>}
@@ -131,7 +159,7 @@ export function FriendsPanel({ me, friends, blocked = [], recent = null, search,
         ))}
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto p-3" role="tabpanel">
+      <div className={`min-h-0 flex-1 overflow-y-auto ${compact ? 'p-2' : 'p-3'}`} role="tabpanel">
         {!friends ? (
           <p className="p-3 text-sm text-muted">Loading…</p>
         ) : tab === 'friends' ? (

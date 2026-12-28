@@ -298,16 +298,14 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, vo
 }
 
 const MENU_LABEL = { inspect: '🔍 Inspect', add: '➕ Add friend', accept: '✅ Accept friend', sent: 'Request sent', lead: '👑 Make leader', kick: '🚫 Kick out' };
-const MENU_SURE = { lead: 'Tap again: make leader', kick: 'Tap again to kick' };
 
 /**
  * Tap a teammate: their profile and a friend request (if you aren't friends).
- * The leader also gets Make leader and Kick out (both ask once more, so a stray tap does nothing).
+ * The leader also gets Make leader and Kick out.
  * The tap target covers the teammate's name and figure.
  */
 function TeammateMenu({ slot, seatActions, onOpen }) {
   const [open, setOpen] = useState(false);
-  const [sure, setSure] = useState(false);
   const box = useRef(null);
   useEffect(() => onOpen(open), [open, onOpen]);
   useEffect(() => {
@@ -323,7 +321,6 @@ function TeammateMenu({ slot, seatActions, onOpen }) {
   }, [open]);
 
   const pick = (item) => {
-    if (MENU_SURE[item] && sure !== item) return setSure(item); // handing over or kicking asks once more
     setOpen(false);
     seatActions.onPick(item, slot);
   };
@@ -334,7 +331,6 @@ function TeammateMenu({ slot, seatActions, onOpen }) {
         type="button"
         onClick={() => {
           setOpen((o) => !o);
-          setSure(false);
         }}
         aria-expanded={open}
         aria-haspopup="menu"
@@ -357,7 +353,7 @@ function TeammateMenu({ slot, seatActions, onOpen }) {
                 onClick={() => pick(item)}
                 className={`block w-full px-3 py-1.5 text-left hover:bg-panel-2 ${item === 'kick' ? 'text-danger' : item === 'lead' ? 'text-accent' : ''}`}
               >
-                {sure === item ? MENU_SURE[item] : MENU_LABEL[item]}
+                {MENU_LABEL[item]}
               </button>
             ),
           )}

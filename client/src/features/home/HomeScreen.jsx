@@ -16,7 +16,7 @@ import LoginPopup from '../missions/LoginPopup.jsx';
 import { claimableCount } from '../missions/missionsText.js';
 import { passClaimable, tierProgress } from '../pass/passText.js';
 import { useNow } from '../../lib/useNow.js';
-import { openFriends } from '../../lib/uiEvents.js';
+import { openFriends, toggleFriendsBox } from '../../lib/uiEvents.js';
 import FindPlayer from '../friends/FindPlayer.jsx';
 import { loadLanguages } from '../../lib/preferences.js';
 import { VoiceEngine } from '../../realtime/voice.js';
@@ -203,7 +203,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
       />
 
       {/* top right, under the icons: friends online, and the arrow that opens the Friends panel */}
-      <FriendsStrip friends={friends} onOpen={() => openFriends(['friends', 'recent'])} onInspect={onOpenProfile} />
+      <FriendsStrip friends={friends} onOpen={() => toggleFriendsBox(['friends', 'recent'])} onInspect={onOpenProfile} />
 
       {/* bottom left: party chat, character and store */}
       <div className="absolute bottom-2 left-2 z-20 flex max-w-[45%] flex-col items-start gap-1.5 lg:bottom-4 lg:left-4 short:left-16 short:gap-1 portrait:bottom-[200px]">
@@ -569,6 +569,7 @@ function FriendsStrip({ friends, onOpen, onInspect }) {
         onClick={onOpen}
         aria-label={`Friends: ${list.length} online${requests ? `, ${requests} new requests` : ''}`}
         title="Friends · Recent"
+        data-friends-toggle
         className="clip-corner-sm relative flex items-center gap-1 border border-accent/60 bg-ink/80 px-1.5 py-1 font-display text-xs font-bold text-accent backdrop-blur hover:border-accent"
       >
         <span aria-hidden className="text-base leading-none">‹</span>
