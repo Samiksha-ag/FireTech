@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ARENAS, ROOM_FORMATS, ROOM_CARD, roomFormatById, languageName, normaliseRoomCode, ROOM_CODE_LENGTH, ROOM_CODE_RULE } from '@firetech/shared/constants';
 import GameScreen from '../../components/GameScreen.jsx';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
@@ -118,12 +119,14 @@ function InRoom({ me, room, open, arenas, actions, cards, onStore, friends, rece
   const groups = roomSeats(room);
   const format = roomFormatById(room.format);
   const look = { name: format?.name ?? room.format, hue: FORMAT_HUE[room.format] ?? '#ffb400' };
+  // Small screens: the invite list slides in from the right. Wide ones keep it as a column.
+  const [inviteOpen, setInviteOpen] = useState(false);
+  const invitePanel = (fill, onClose = null) => <InvitePanel room={room} friends={friends} recent={recent} actions={actions} fill={fill} onClose={onClose} />;
 
   return (
-    <div className="mx-auto grid h-full max-w-5xl gap-3 md:grid-cols-[minmax(220px,34%)_1fr]">
+    <div className="mx-auto grid h-full max-w-6xl gap-3 md:grid-cols-[minmax(200px,32%)_1fr] lg:grid-cols-[minmax(210px,26%)_1fr_minmax(230px,25%)]">
       <aside className="flex min-h-0 flex-col gap-2 overflow-y-auto pr-1">
         <CodeCard me={me} room={room} />
-        {!room.playing && <InvitePanel room={room} friends={friends} recent={recent} actions={actions} />}
         <section className="clip-corner-sm border border-line bg-panel/90 p-2.5">
           <h3 className="mb-1 font-display text-xs font-bold uppercase tracking-[0.25em] text-muted">Match settings</h3>
           {host && !room.playing ? (
@@ -144,6 +147,15 @@ function InRoom({ me, room, open, arenas, actions, cards, onStore, friends, rece
       </aside>
 
       <section className="flex min-h-0 flex-col gap-2">
+        {!room.playing && (
+          <button
+            type="button"
+            onClick={() => setInviteOpen(true)}
+            className="clip-corner-sm flex items-center justify-center gap-1.5 border border-accent/60 bg-accent/10 py-1.5 font-display text-xs font-bold uppercase tracking-wider text-accent hover:bg-accent/20 lg:hidden"
+          >
+            ➕ Invite friends & recent players
+          </button>
+        )}
         <div className="min-h-0 flex-1 overflow-y-auto pr-1">
           <div className={`grid gap-2 ${groups.length === 2 ? 'grid-cols-2' : ''}`}>
             {groups.map((g) => (
@@ -223,6 +235,35 @@ function InRoom({ me, room, open, arenas, actions, cards, onStore, friends, rece
           </p>
         )}
       </section>
+
+      {/* wide screens: its own column on the right */}
+      {!room.playing && <aside className="hidden min-h-0 lg:flex lg:flex-col">{invitePanel(true)}</aside>}
+
+      {/* small screens: a list that slides in from the right */}
+      <AnimatePresence>
+        {inviteOpen && !room.playing && (
+          <>
+            <motion.button
+              type="button"
+              aria-label="Close the invite list"
+              onClick={() => setInviteOpen(false)}
+              className="fixed inset-0 z-40 bg-black/55 lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            />
+            <motion.aside
+              className="fixed inset-y-0 right-0 z-40 flex w-[min(320px,86vw)] flex-col border-l border-accent/50 bg-ink/95 p-2 shadow-2xl backdrop-blur lg:hidden"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', stiffness: 380, damping: 36 }}
+            >
+              {invitePanel(true, () => setInviteOpen(false))}
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -276,7 +317,7 @@ const INVITE_TAG = {
 };
 
 /** Ask friends, or players from your recent matches, into the room. */
-function InvitePanel({ room, friends, recent, actions }) {
+function InvitePanel({ room, friends, recent, actions, fill = false, onClose = null }) {
   const [tab, setTab] = useState('friends');
   const pick = (t) => {
     setTab(t);
@@ -285,8 +326,15 @@ function InvitePanel({ room, friends, recent, actions }) {
   const list = invitable(tab === 'friends' ? friends?.friends : recent?.players);
   const tabCls = (on) => `flex-1 py-1 font-display text-[11px] font-bold uppercase tracking-wider ${on ? 'bg-accent text-ink' : 'text-fg/75 hover:text-accent'}`;
   return (
-    <section className="clip-corner-sm border border-accent/50 bg-panel/90 p-2.5">
-      <h3 className="mb-1.5 font-display text-xs font-bold uppercase tracking-[0.25em] text-accent">➕ Invite players</h3>
+    <section className={`clip-corner-sm border border-accent/50 bg-panel/90 p-2.5 ${fill ? 'flex min-h-0 flex-1 flex-col' : ''}`}>
+      <div className="mb-1.5 flex items-center justify-between">
+        <h3 className="font-display text-xs font-bold uppercase tracking-[0.25em] text-accent">➕ Invite players</h3>
+        {onClose && (
+          <button type="button" onClick={onClose} aria-label="Close" className="px-1 text-lg leading-none text-muted hover:text-fg">
+            ×
+          </button>
+        )}
+      </div>
       <div className="mb-1.5 flex border border-line" role="tablist" aria-label="Invite from">
         <button type="button" role="tab" aria-selected={tab === 'friends'} onClick={() => pick('friends')} className={tabCls(tab === 'friends')}>
           👥 Friends
@@ -298,7 +346,7 @@ function InvitePanel({ room, friends, recent, actions }) {
       {list.length === 0 ? (
         <p className="py-1 text-[11px] text-muted">{tab === 'friends' ? 'No friends yet. Add players from the Friends menu, or share the code.' : 'Players from your last matches show here.'}</p>
       ) : (
-        <ul className="max-h-44 space-y-1 overflow-y-auto pr-0.5">
+        <ul className={`space-y-1 overflow-y-auto pr-0.5 ${fill ? 'min-h-0 flex-1' : 'max-h-44'}`}>
           {list.map((p) => {
             const state = roomInviteState(p, room);
             return (
