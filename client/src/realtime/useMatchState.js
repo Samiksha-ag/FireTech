@@ -358,6 +358,10 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       closeProfile() {
         dispatch({ type: 'local:closeProfile' });
       },
+      /** 1 like, -1 dislike, 0 take your vote back. */
+      likeProfile(uid, value) {
+        emit(C.PROFILE_LIKE, { uid, value });
+      },
       blockPlayer(uid) {
         emit(C.PLAYER_BLOCK, { uid });
       },

@@ -65,6 +65,10 @@ function Privacy() {
             why and when), and any action a moderator takes on your account (a rename or a suspension) with its reason.
           </li>
           <li>
+            <b>Likes:</b> the like or dislike you gave each profile (one per player, which you can change or take back). A profile shows only the
+            totals, never who voted.
+          </li>
+          <li>
             <b>Chat and voice:</b> team and party chat messages are passed to your teammates and not saved. The server keeps your last few typed
             lines in memory for 30 minutes, so that if someone reports you for chat, the report includes what you actually wrote; that report is
             then kept like any other. Links, emails, phone numbers and social handles are hidden from messages, and abuse is masked. Voice goes
@@ -105,7 +109,7 @@ function Privacy() {
       <Section title="Your choices">
         You can change your password or delete your account yourself under Account on the home screen. For a copy of your data, or if you can&apos;t
         sign in, write to <Contact />; we answer within 30 days. Deleting an account removes your email, password hash, profile, friends, blocks,
-        reports and sessions. Results of matches other players took part in are kept, so their
+        reports, likes (given and received) and sessions. Results of matches other players took part in are kept, so their
         history stays correct.
       </Section>
       <Section title="Age">

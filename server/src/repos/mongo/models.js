@@ -43,6 +43,7 @@ const userSchema = new Schema(
     campus: { type: Schema.Types.Mixed, default: null }, // { college, emailHash, graduationYear, verifiedAt }
     card: { type: Schema.Types.Mixed, default: null }, // public Proof-of-Skill card: { id, since }, or null
     season: { type: Schema.Types.Mixed, default: null }, // { id: '2026-Q4', matches, ratingStart }
+    winMonths: { type: Schema.Types.Mixed, default: () => ({}) }, // Victory Badges: 'YYYY-MM' (India time) → wins that month
     lastRankedAt: { type: Number, default: null },
   },
   { timestamps: true, versionKey: false },
@@ -128,6 +129,20 @@ const passwordResetSchema = new Schema(
   },
   { versionKey: false },
 );
+
+// Profile likes: one document per voter and profile, so voting again only changes it.
+const likeSchema = new Schema(
+  {
+    _id: { type: String }, // "<from>:<to>"
+    from: { type: String, required: true },
+    to: { type: String, required: true },
+    value: { type: Number, required: true }, // 1 like, -1 dislike
+    at: { type: Date, required: true },
+  },
+  { versionKey: false },
+);
+likeSchema.index({ to: 1, value: 1 }); // a profile's counts
+likeSchema.index({ from: 1 }); // a deleted account's votes
 
 // One document per reporter, player and reason, so repeating a report changes nothing.
 const reportSchema = new Schema(
@@ -249,6 +264,7 @@ export function bindModels(conn) {
     Match: conn.model('Match', matchSchema, 'matches'),
     Friendship: conn.model('Friendship', friendshipSchema, 'friendships'),
     Report: conn.model('Report', reportSchema, 'reports'),
+    Like: conn.model('Like', likeSchema, 'likes'),
     PasswordReset: conn.model('PasswordReset', passwordResetSchema, 'passwordResets'),
     ModerationAction: conn.model('ModerationAction', moderationSchema, 'moderationActions'),
     CheatFlag: conn.model('CheatFlag', cheatFlagSchema, 'cheatFlags'),

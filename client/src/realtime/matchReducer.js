@@ -261,6 +261,12 @@ export function matchReducer(state, action) {
     case S.PROFILE_VIEW:
       if (state.profileView?.uid !== payload.uid) return state;
       return { ...state, profileView: { uid: payload.uid, player: payload.player } };
+    case S.PROFILE_LIKES: {
+      const p = state.profileView?.player;
+      if (!p || p.uid !== payload.uid) return state;
+      const { likes, dislikes, mine } = payload;
+      return { ...state, profileView: { ...state.profileView, player: { ...p, likes: { likes, dislikes, mine } } } };
+    }
 
     // -------------------------------------------------------------- party
     case S.CHAT_MESSAGE:

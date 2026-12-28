@@ -1,5 +1,5 @@
 // Pure helpers for the player profile card.
-import { rankFor, PRESENCE } from '@firetech/shared/constants';
+import { rankFor, PRESENCE, winMonthOf, victoryTier } from '@firetech/shared/constants';
 
 /** Wins out of matches, as a whole percent (0 before the first match). */
 export const winRate = (p) => (p?.matchesPlayed ? Math.round((p.wins / p.matchesPlayed) * 100) : 0);
@@ -41,4 +41,17 @@ const STATUS = {
 export function statusOf(friends, uid) {
   const f = friends?.friends?.find((x) => x.uid === uid);
   return f ? (STATUS[f.status] ?? STATUS[PRESENCE.OFFLINE]) : null;
+}
+
+/** Tapping 👍 (1) or 👎 (-1): the same one again takes the vote back. */
+export const likeAfter = (mine, tapped) => (mine === tapped ? 0 : tapped);
+
+/**
+ * The Victory Badges on a profile's Gallery, newest first. This month always
+ * leads: earned, or locked until the first win.
+ */
+export function galleryCrests(victories, now) {
+  const month = winMonthOf(now);
+  const list = (victories ?? []).map((v) => ({ ...v, tier: victoryTier(v.wins), locked: false }));
+  return list[0]?.month === month ? list : [{ month, wins: 0, tier: null, locked: true }, ...list];
 }

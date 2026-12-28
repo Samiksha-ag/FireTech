@@ -20,7 +20,8 @@ import { PracticeService } from './services/practiceService.js';
 import { WardrobeService } from './services/wardrobeService.js';
 import { MissionService } from './services/missionService.js';
 import { LeaderboardService } from './services/leaderboardService.js';
-import { MemoryFriendRepo, MemoryReportRepo, MemoryDailyStatsRepo, MemoryCommunityRepo, MemoryUserRepo } from './repos/memory.js';
+import { MemoryFriendRepo, MemoryReportRepo, MemoryDailyStatsRepo, MemoryCommunityRepo, MemoryUserRepo, MemoryLikeRepo } from './repos/memory.js';
+import { LikeService } from './services/likeService.js';
 import { SiteStats, STATS_FLUSH_MS } from './services/siteStats.js';
 import { ReportService } from './services/reportService.js';
 import { BlockService } from './services/blockService.js';
@@ -48,6 +49,7 @@ export function createApp({
   persistence,
   friendRepo = new MemoryFriendRepo(),
   reportRepo = new MemoryReportRepo(),
+  likeRepo = new MemoryLikeRepo(), // profile likes and dislikes
   cheatFlagRepo = null, // CheatFlagRepo: where flagged answer patterns go (always logged either way)
   moderationRepo = null, // ModerationRepo: when set, moderator actions are applied to live players
   statsRepo = new MemoryDailyStatsRepo(), // daily counts: views, visitors, players, sign-ups, matches
@@ -198,7 +200,8 @@ export function createApp({
   const cards = new SkillCardService({ profiles, persistence, out, clock, log });
   const community = new CommunityService({ repo: communityRepo, profiles, questionBank, out, clock, log });
   const campus = new CampusService({ profiles, mailer, out, clock, log });
-  const boards = new LeaderboardService({ profiles, out, clock, authoredCount: (uid) => community.authoredCount(uid) });
+  const likes = new LikeService({ repo: likeRepo, profiles, out, clock, log });
+  const boards = new LeaderboardService({ profiles, out, clock, authoredCount: (uid) => community.authoredCount(uid), likes });
   const chat = new ChatService({ out, clock, profiles, matches: service, parties, turn, log });
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock, chat });
   const blocks = new BlockService({ profiles, friends, parties, out });
@@ -244,6 +247,8 @@ export function createApp({
     campus.forget(uid);
     const formerFriends = await friendRepo.removeUser(uid);
     await reportRepo.removeUser(uid);
+    await likeRepo.removeUser(uid);
+    likes.forget(uid);
     await cheatFlagRepo?.removeUser(uid);
     profiles.forget(uid);
     io.in(userRoom(uid)).disconnectSockets(true);

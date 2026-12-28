@@ -5,7 +5,7 @@
 //   - match results: applied here for the live view, and persisted by
 //     MatchPersistence.saveMatchSummary in the same transaction as the match.
 // One process owns all live state (PRD), so the cache can't go stale.
-import { DEFAULT_CHARACTER_ID, START_RATING, rankProgress, levelProgress, seasonOf, nextSeason, cleanOutfit, passSeasonAt, passTierOf, showcaseOf } from '@firetech/shared/constants';
+import { DEFAULT_CHARACTER_ID, START_RATING, rankProgress, levelProgress, seasonOf, nextSeason, cleanOutfit, passSeasonAt, passTierOf, showcaseOf, winMonthOf, victoryBadges } from '@firetech/shared/constants';
 import { levelForXp } from '../game/rating.js';
 import { NEW_PROFILE, BOARD_FIELD, onBoard, byBoard, DuplicateKeyError } from '../repos/memory.js';
 
@@ -330,6 +330,7 @@ export class ProfileStore {
       pass: season && p.pass?.season === season.id ? { season: season.number, tier: passTierOf(p.pass.xp) } : null,
       collection: owned.length,
       showcase: showcaseOf(owned),
+      victories: victoryBadges(p.winMonths),
     };
   }
 
@@ -431,7 +432,11 @@ export class ProfileStore {
       p.level = levelForXp(p.xp);
       p.coins += r.coins;
       p.matchesPlayed += 1;
-      if (r.placement === 1) p.wins += 1;
+      if (r.placement === 1) {
+        p.wins += 1;
+        const month = winMonthOf(summary.endedAt ?? Date.now());
+        p.winMonths = { ...p.winMonths, [month]: (p.winMonths?.[month] ?? 0) + 1 };
+      }
       if (summary.mvp === r.uid) p.mvps = (p.mvps ?? 0) + 1;
       if (r.showdownStreak) p.showdown = { ...r.showdownStreak };
       p.season = nextSeason(p.season, { season: seasonOf(summary.endedAt), ratingBefore: r.ratingBefore ?? p.rating });

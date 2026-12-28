@@ -1,7 +1,7 @@
 // MongoDB (Atlas) repositories: the same interfaces as repos/memory.js and
 // services/persistence.js, backed by Mongoose.
 import mongoose from 'mongoose';
-import { seasonOf } from '@firetech/shared/constants';
+import { seasonOf, winMonthOf } from '@firetech/shared/constants';
 import { bindModels } from './models.js';
 import { opponentsFrom, answersFrom, showdownRowsFrom, warRowsFrom, ratedRowsFrom } from '../../services/persistence.js';
 import { summarizeCheatFlags } from '../../game/cheatSignals.js';
@@ -31,6 +31,7 @@ export async function connectMongo(uri, { log } = {}) {
     refreshTokens: new MongoRefreshTokenRepo(models),
     friends: new MongoFriendRepo(models),
     reports: new MongoReportRepo(models),
+    likes: new MongoLikeRepo(models),
     resetTokens: new MongoResetTokenRepo(models),
     moderation: new MongoModerationRepo(models),
     cheatFlags: new MongoCheatFlagRepo(models),
@@ -297,6 +298,37 @@ export class MongoCommunityRepo {
       { $set: { votes: { $filter: { input: '$votes', cond: { $ne: ['$$this.uid', uid] } } } } },
       { $set: { approvals: count('approve'), rejections: count('reject') } },
     ], { updatePipeline: true });
+  }
+}
+
+export class MongoLikeRepo {
+  constructor({ Like }) {
+    this.Like = Like;
+  }
+
+  /** value 1 or -1 sets the vote, 0 takes it back. */
+  async set(from, to, value, at) {
+    const _id = `${from}:${to}`;
+    if (!value) return void (await this.Like.deleteOne({ _id }));
+    try {
+      await this.Like.updateOne({ _id }, { $set: { from, to, value, at } }, { upsert: true });
+    } catch (err) {
+      if (err?.code !== 11000) throw err;
+      await this.Like.updateOne({ _id }, { $set: { value, at } }); // two taps at once: the other one created it
+    }
+  }
+
+  async counts(to) {
+    const [likes, dislikes] = await Promise.all([this.Like.countDocuments({ to, value: 1 }), this.Like.countDocuments({ to, value: -1 })]);
+    return { likes, dislikes };
+  }
+
+  async mine(from, to) {
+    return (await this.Like.findById(`${from}:${to}`, 'value').lean())?.value ?? 0;
+  }
+
+  async removeUser(uid) {
+    await this.Like.deleteMany({ $or: [{ from: uid }, { to: uid }] });
   }
 }
 
@@ -571,6 +603,7 @@ export class MongoPersistence {
         await this.Match.create([{ _id: matchId, ...rest }], { session });
         if (summary.void || summary.custom) return; // Custom Rooms: kept as history, no rewards
         const season = seasonOf(summary.endedAt);
+        const month = winMonthOf(summary.endedAt); // Victory Badges
         // An update pipeline, so a leave penalty (negative xp) is clamped at zero in the same atomic write.
         const add = (field, n) => ({ $add: [`$${field}`, n] });
         const ops = summary.players
@@ -598,6 +631,7 @@ export class MongoPersistence {
                       ],
                     },
                     ...(summary.rated ? { lastRankedAt: { $literal: summary.endedAt } } : {}),
+                    ...(p.placement === 1 ? { winMonths: { $mergeObjects: [{ $ifNull: ['$winMonths', {}] }, { [month]: { $add: [{ $ifNull: [`$winMonths.${month}`, 0] }, 1] } }] } } : {}),
                   },
                 },
               ],

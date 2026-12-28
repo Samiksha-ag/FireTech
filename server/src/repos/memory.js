@@ -96,6 +96,7 @@ export const NEW_PROFILE = Object.freeze({
   card: null, // public Proof-of-Skill card: { id, since }, or null while it is private
   season: null, // this season's record: { id: '2026-Q4', matches, ratingStart }
   lastRankedAt: null, // when the last ranked match ended (ms): "active" on the campus boards
+  winMonths: Object.freeze({}), // Victory Badges: 'YYYY-MM' (India time) → matches won that month
 });
 
 export const PROFILE_FIELDS = Object.keys(NEW_PROFILE);
@@ -397,6 +398,35 @@ export class MemoryReportRepo {
   /** Reports by or about a deleted account. */
   async removeUser(uid) {
     for (const [key, r] of this.#reports) if (r.reporter === uid || r.target === uid) this.#reports.delete(key);
+  }
+}
+
+/** Profile likes (services/likeService.js): one vote per player per profile. */
+export class MemoryLikeRepo {
+  /** 'from:to' → { from, to, value, at } */
+  #votes = new Map();
+
+  /** value 1 or -1 sets the vote, 0 takes it back. */
+  async set(from, to, value, at) {
+    const key = `${from}:${to}`;
+    if (value) this.#votes.set(key, { from, to, value, at });
+    else this.#votes.delete(key);
+  }
+
+  async counts(to) {
+    let likes = 0;
+    let dislikes = 0;
+    for (const v of this.#votes.values()) if (v.to === to) v.value > 0 ? likes++ : dislikes++;
+    return { likes, dislikes };
+  }
+
+  async mine(from, to) {
+    return this.#votes.get(`${from}:${to}`)?.value ?? 0;
+  }
+
+  /** A deleted account: its votes and the votes on it. */
+  async removeUser(uid) {
+    for (const [key, v] of this.#votes) if (v.from === uid || v.to === uid) this.#votes.delete(key);
   }
 }
 

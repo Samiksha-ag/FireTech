@@ -419,6 +419,38 @@ describe('match persistence', () => {
     await db.models.College.updateOne({ _id: 'iitb.ac.in' }, { $set: { name: 'IIT Bombay' } }, { upsert: true });
     assert.equal((await db.users.collegeNames()).get('iitb.ac.in'), 'IIT Bombay');
   });
+
+  test('Victory Badges: wins count per India-time month; losses and Custom Rooms add nothing', async () => {
+    const a = user(58);
+    await db.users.create(a);
+    const game = (matchId, endedAt, placement, extra = {}) => summary(matchId, { ranked: false, rated: false, endedAt, ...extra, players: [{ uid: a.uid, isBot: false, placement, xp: 10, coins: 1 }] });
+    await db.persistence.saveMatchSummary(game('v-1', Date.UTC(2026, 11, 5), 1));
+    await db.persistence.saveMatchSummary(game('v-2', Date.UTC(2026, 11, 6), 1));
+    await db.persistence.saveMatchSummary(game('v-3', Date.UTC(2026, 11, 7), 2));
+    await db.persistence.saveMatchSummary(game('v-4', Date.UTC(2026, 11, 8), 1, { custom: true }));
+    await db.persistence.saveMatchSummary(game('v-5', Date.UTC(2026, 11, 31, 20), 1)); // already January in India
+    await db.persistence.saveMatchSummary(game('v-5', Date.UTC(2026, 11, 31, 20), 1)); // a retry counts once
+    assert.deepEqual((await db.users.findProfile(a.uid)).winMonths, { '2026-12': 2, '2027-01': 1 });
+  });
+});
+
+describe('likes', () => {
+  test('one vote per voter and profile; counts; taking it back; a deleted account takes its votes', async () => {
+    const at = new Date(5);
+    await db.likes.set('100000801', '100000803', 1, at);
+    await db.likes.set('100000801', '100000803', 1, at);
+    await db.likes.set('100000802', '100000803', -1, at);
+    assert.deepEqual(await db.likes.counts('100000803'), { likes: 1, dislikes: 1 });
+    assert.equal(await db.likes.mine('100000801', '100000803'), 1);
+    await db.likes.set('100000801', '100000803', -1, at);
+    assert.deepEqual(await db.likes.counts('100000803'), { likes: 0, dislikes: 2 });
+    await db.likes.set('100000802', '100000803', 0, at);
+    assert.equal(await db.likes.mine('100000802', '100000803'), 0);
+    await db.likes.set('100000803', '100000801', 1, at);
+    await db.likes.removeUser('100000801');
+    assert.deepEqual(await db.likes.counts('100000803'), { likes: 0, dislikes: 0 });
+    assert.deepEqual(await db.likes.counts('100000801'), { likes: 0, dislikes: 0 });
+  });
 });
 
 describe('friends', () => {

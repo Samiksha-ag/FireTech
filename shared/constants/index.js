@@ -18,3 +18,4 @@ export * from './missions.js';
 export * from './rooms.js';
 export * from './mail.js';
 export * from './pass.js';
+export * from './victory.js';

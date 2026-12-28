@@ -12,9 +12,10 @@ export class LeaderboardService {
   /**
    * @param {{ profiles: import('./profileStore.js').ProfileStore, out: object, clock: { now(): number }, authoredCount?: (uid: string) => Promise<number> }} a
    * authoredCount: accepted community questions, for the Author badge
+   * likes: the LikeService, for the like and dislike counts on a profile
    */
-  constructor({ profiles, out, clock, authoredCount = async () => 0 }) {
-    Object.assign(this, { profiles, out, clock, authoredCount });
+  constructor({ profiles, out, clock, authoredCount = async () => 0, likes = null }) {
+    Object.assign(this, { profiles, out, clock, authoredCount, likes });
   }
 
   async send(uid, board) {
@@ -31,7 +32,13 @@ export class LeaderboardService {
 
   async profile(uid, target) {
     const player = await this.profiles.publicProfile(target, this.clock.now());
-    this.out.toUser(uid, S.PROFILE_VIEW, { uid: target, player: player && { ...player, authored: await this.authoredCount(target) } });
+    const extra = player && (await Promise.all([this.authoredCount(target), this.likes ? this.likes.summary(uid, target) : { likes: 0, dislikes: 0, mine: 0 }]));
+    this.out.toUser(uid, S.PROFILE_VIEW, { uid: target, player: player && { ...player, authored: extra[0], likes: extra[1] } });
     return null;
+  }
+
+  /** A like (1), dislike (-1) or neither (0) on someone's profile. */
+  like(uid, target, value) {
+    return this.likes.vote(uid, target, value);
   }
 }
