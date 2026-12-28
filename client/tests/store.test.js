@@ -8,7 +8,7 @@ const me = (extra = {}) => ({ level: { level: 0 }, matchesPlayed: 0, coins: 0, o
 describe('store', () => {
   test('every slot has items from common to legend, and legends need a high level and many matches', () => {
     for (const slot of ['top', 'legs', 'feet', 'head', 'eyes', 'hand']) {
-      const items = WARDROBE.filter((i) => i.slot === slot);
+      const items = WARDROBE.filter((i) => i.slot === slot && !i.pass); // the Store's own: Tech Pass items are earned
       assert.ok(items.some((i) => i.rarity === 'common'), slot);
       const legends = items.filter((i) => i.rarity === 'legend');
       assert.equal(legends.length, 1, slot);

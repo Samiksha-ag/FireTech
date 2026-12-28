@@ -98,7 +98,7 @@ export class ProfileStore {
    */
   async buyItem(uid, it) {
     const p = this.#profiles.get(uid);
-    if (!p || p.coins < it.price || p.owned?.includes(it.id)) return false;
+    if (!p || typeof it.price !== 'number' || it.pass || p.coins < it.price || p.owned?.includes(it.id)) return false;
     p.coins -= it.price;
     p.owned = [...(p.owned ?? []), it.id];
     if (!this.#repo || p.dev) return true;
@@ -141,28 +141,39 @@ export class ProfileStore {
   }
 
   /**
-   * A reward: coins in and the claim mark set ({ daily } or { login }). The cache
-   * changes first, so the same reward can't be claimed twice; if the repository
+   * A reward: coins (and Wardrobe items) in and the claim mark set ({ daily },
+   * { login }, { passClaimed }...). The cache changes first, so the same reward can't be claimed twice; if the repository
    * fails, the cache is put back. @returns {Promise<boolean>}
    */
-  async grant(uid, coins, set) {
+  async grant(uid, coins, set, items = []) {
     const p = this.#profiles.get(uid);
     if (!p) return false;
     const before = Object.fromEntries(Object.keys(set).map((k) => [k, p[k]]));
+    const added = items.filter((id) => !(p.owned ?? []).includes(id));
     p.coins += coins;
     Object.assign(p, structuredClone(set));
+    if (added.length) p.owned = [...(p.owned ?? []), ...added];
     if (!this.#repo || p.dev) return true;
     let ok = false;
     try {
-      ok = await this.#repo.grant(uid, coins, set);
+      ok = await this.#repo.grant(uid, coins, set, added);
     } catch (err) {
       this.#log?.error('could not save a reward', { uid, err });
     }
     if (!ok) {
       p.coins -= coins; // not a restore: a match may have paid coins meanwhile
       Object.assign(p, before);
+      if (added.length) p.owned = p.owned.filter((id) => !added.includes(id));
     }
     return ok;
+  }
+
+  /** Tech Pass progress ({ season, xp }), written through. */
+  setPass(uid, pass) {
+    const p = this.#profiles.get(uid);
+    if (!p) return;
+    p.pass = { ...pass };
+    if (this.#repo && !p.dev) this.#repo.setPass(uid, p.pass).catch((err) => this.#log?.error('could not save the Tech Pass', { uid, err }));
   }
 
   /** A placement test result, written through like the character. Placements only ever rise. */

@@ -36,6 +36,7 @@ import StoreScreen from '../features/store/StoreScreen.jsx';
 import MissionsScreen from '../features/missions/MissionsScreen.jsx';
 import RoomScreen from '../features/room/RoomScreen.jsx';
 import MailScreen from '../features/mail/MailScreen.jsx';
+import PassScreen from '../features/pass/PassScreen.jsx';
 import { takeRoomCode } from '../lib/roomLink.js';
 import LearnScreen from '../features/home/LearnScreen.jsx';
 import EventsScreen from '../features/showdown/EventsScreen.jsx';
@@ -235,6 +236,18 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           characterId={setup.characterId ?? state.profile?.characterId ?? DEFAULT_CHARACTER_ID}
           onBuy={actions.buyItem}
           onWear={actions.setOutfit}
+          onPass={() => setPage('pass')}
+          onClose={back}
+        />
+      )}
+      {onPage && page === 'pass' && (
+        <PassScreen
+          me={state.me}
+          profile={state.profile}
+          characterId={setup.characterId ?? state.profile?.characterId ?? DEFAULT_CHARACTER_ID}
+          pass={state.pass}
+          onClaim={actions.claimPass}
+          onPlay={back}
           onClose={back}
         />
       )}
@@ -298,6 +311,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           emotes={state.emotes}
           room={state.room}
           mail={state.mail}
+          pass={state.pass}
           onEmote={actions.playEmote}
           missions={state.missions}
           onClaimReward={actions.claimReward}

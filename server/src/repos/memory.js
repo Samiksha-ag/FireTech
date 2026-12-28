@@ -15,7 +15,8 @@
 //   buyItem(uid, itemId, price): Promise<boolean>        // false: not enough coins, or already owned; nothing changes
 //   setOutfit(uid, outfit): Promise<void>
 //   setDaily(uid, daily): Promise<void>                  // today's missions and their progress
-//   grant(uid, coins, set): Promise<boolean>              // a reward: coins added and the claim mark set, in one update
+//   grant(uid, coins, set, items?): Promise<boolean>      // a reward: coins (and Wardrobe items) added and the claim mark set, in one update
+//   setPass(uid, pass): Promise<void>                    // Tech Pass progress: { season, xp }
 //   setMail(uid, mail, mailGot): Promise<void>           // the inbox and the keys already delivered
 //   news(now): Promise<News[]>                           // announcements still running: { id, title, body, coins, sentAt, expiresAt }
 //   setPasswordHash(uid, passwordHash): Promise<void>
@@ -84,6 +85,8 @@ export const NEW_PROFILE = Object.freeze({
   login: null, // the login calendar: { last: 'YYYY-MM-DD', streak: 1..7 }
   mail: Object.freeze([]), // the Mail inbox, newest first: { id, kind, title, body, coins, sentAt, expiresAt, read, claimed }
   mailGot: Object.freeze([]), // keys of mails already delivered (welcome, level-10, news-…), so none comes twice
+  pass: null, // Tech Pass progress this season: { season: 's1', xp }
+  passClaimed: Object.freeze([]), // Tech Pass tiers whose reward was taken (that season's)
   showdown: null, // Daily Showdown streak: { day, count, best, shield }, or null before the first one
   campus: null, // Campus Wars: { college, emailHash, graduationYear, verifiedAt } once a college email is verified
   card: null, // public Proof-of-Skill card: { id, since }, or null while it is private
@@ -197,12 +200,18 @@ export class MemoryUserRepo {
     if (u) u.daily = structuredClone(daily);
   }
 
-  async grant(uid, coins, set) {
+  async grant(uid, coins, set, items = []) {
     const u = this.#byUid.get(uid);
     if (!u) return false;
     u.coins += coins;
     Object.assign(u, structuredClone(set));
+    if (items.length) u.owned = [...new Set([...(u.owned ?? []), ...items])];
     return true;
+  }
+
+  async setPass(uid, pass) {
+    const u = this.#byUid.get(uid);
+    if (u) u.pass = structuredClone(pass);
   }
 
   async setPlacement(uid, arena, placement) {

@@ -5,7 +5,16 @@
 // offset = serverNow - localReceivedAt and convert server times to local ones
 // once, so the client never needs its own clock to be right.
 import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
-import { CHAT } from '@firetech/shared/constants';
+import { CHAT, itemById } from '@firetech/shared/constants';
+
+/** The toast for a reward: coins, and any Tech Pass items that came with them. */
+export function rewardMessage({ coins, items = [] }) {
+  const names = (items ?? []).map((id) => itemById(id)?.name).filter(Boolean);
+  if (!names.length) return `+${coins} coins! Spend them in the Store.`;
+  const got = names.join(', ');
+  const wear = names.length > 1 ? 'Wear them' : 'Wear it';
+  return coins > 0 ? `+${coins} coins and ${got}! ${wear} from the Store.` : `You got ${got}! ${wear} from the Store.`;
+}
 
 /** What leaving cost, in one sentence for the toast. */
 export function leftMessage({ placement, penalty }) {
@@ -32,6 +41,7 @@ export function initialState(me) {
     players: [],
     missions: null, // today's missions and login calendar, with resetsAt (local)
     reward: null, // the last reward claimed: { kind, id, coins, at }, for the celebration
+    pass: null, // pass — your Tech Pass: { season: { id, number, name, endsAt } | null, next: { ..., startsAt } | null, xp, tier, perTier, claimed }
     mail: null, // mail — your inbox, newest first: [{ id, kind, title, body, coins, sentAt, expiresAt, read, claimed }]
     room: null, // room:update — your Custom Room { code, host, mode, arena, language, bots, playing, teams, max, players }
     emotes: {}, // uid → { id, at }: the last emote each lobby player played (you, and your party via party:emote)
@@ -161,7 +171,7 @@ export function matchReducer(state, action) {
       return { ...state, missions: { ...rest, resetsAt: receivedAt + resetsInMs } };
     }
     case S.REWARD_CLAIMED:
-      return { ...state, reward: { ...payload, at: receivedAt }, toast: { kind: 'info', message: `+${payload.coins} coins! Spend them in the Store.`, at: receivedAt } };
+      return { ...state, reward: { ...payload, at: receivedAt }, toast: { kind: 'info', message: rewardMessage(payload), at: receivedAt } };
     case S.ARENAS_STATUS:
       return { ...state, arenas: payload.arenas };
     case S.ONLINE:
@@ -269,6 +279,17 @@ export function matchReducer(state, action) {
       };
     case S.MAIL:
       return { ...state, mail: payload.mail };
+    case S.PASS: {
+      const { season, next, ...rest } = payload;
+      return {
+        ...state,
+        pass: {
+          ...rest,
+          season: season ? { id: season.id, number: season.number, name: season.name, endsAt: receivedAt + season.endsInMs } : null,
+          next: next ? { id: next.id, number: next.number, name: next.name, startsAt: receivedAt + next.startsInMs } : null,
+        },
+      };
+    }
     case S.ROOM_UPDATE: {
       const why = payload.kickedBy ? `${payload.kickedBy} removed you from the room.` : payload.closed ? 'Your room closed: nobody used it for a while.' : null;
       return { ...state, room: payload.room, ...(why ? { toast: { kind: 'info', message: why, at: receivedAt } } : {}) };

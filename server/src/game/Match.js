@@ -22,6 +22,8 @@ import {
   LEAVE_RATING_PENALTY,
   topicOf,
   scanRemoves,
+  passSeasonAt,
+  passXpFor,
 } from '@firetech/shared/constants';
 import {
   SERVER_EVENTS as S,
@@ -808,6 +810,8 @@ export class Match {
           placement: r.placement,
           xp: r.xp,
           coins: r.coins,
+          // Tech Pass XP (services/passService.js adds the same): none in a Custom Room, after leaving, or between seasons
+          passXp: this.room || r.left || !passSeasonAt(now) ? 0 : passXpFor({ placement: r.placement, correct: r.correct }),
           ratingBefore: r.ratingBefore,
           ratingAfter: r.ratingAfter,
         },

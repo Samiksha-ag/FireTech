@@ -37,6 +37,7 @@ const emotePlay = ({ uid, data, wardrobe }) => wardrobe.emote(uid, data.id);
 const mailRead = ({ uid, data, mail }) => mail.read(uid, data.id);
 const mailClaim = ({ uid, data, mail }) => mail.claim(uid, data.id);
 const mailDelete = ({ uid, data, mail }) => mail.delete(uid, data.id);
+const passClaim = ({ uid, data, pass }) => pass.claim(uid, data.tier);
 const showdownJoin = ({ uid, showdown }) => showdown.join(uid);
 const showdownLeave = ({ uid, showdown }) => showdown.leave(uid);
 const campusVerifyStart = ({ uid, data, campus }) => campus.start(uid, data);
@@ -68,6 +69,7 @@ export const HANDLERS = Object.freeze({
   [C.MAIL_READ]: mailRead,
   [C.MAIL_CLAIM]: mailClaim,
   [C.MAIL_DELETE]: mailDelete,
+  [C.PASS_CLAIM]: passClaim,
   [C.MATCH_LEAVE]: matchLeave,
   [C.FRIEND_SEARCH]: friendSearch,
   [C.FRIEND_REQUEST]: friendRequest,

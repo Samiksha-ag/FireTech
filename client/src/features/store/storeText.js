@@ -1,5 +1,5 @@
 // Pure helpers for the Store: what a card says and which button it shows.
-import { buyBlocked } from '@firetech/shared/constants';
+import { buyBlocked, passRewardOf, passSeasonById } from '@firetech/shared/constants';
 
 export const RARITY_LOOK = Object.freeze({
   common: { name: 'Common', hue: '#9aa4b2' },
@@ -20,7 +20,8 @@ export function unlockText(item) {
 
 /**
  * Where an item stands for this player:
- *   wearing | owned (wear it) | buy | short (not enough coins: `need` more) | locked (`why`).
+ *   wearing | owned (wear it) | buy | short (not enough coins: `need` more) | locked (`why`) |
+ *   pass (a Tech Pass reward: `season` number and `tier`, never sold).
  * Free items count as owned.
  */
 export function itemStatus(item, profile) {
@@ -28,10 +29,22 @@ export function itemStatus(item, profile) {
   const worn = profile?.outfit ?? {};
   if (worn[item.slot] === item.id) return { kind: 'wearing' };
   if (item.price === 0 || owned.includes(item.id)) return { kind: 'owned' };
+  if (item.pass) {
+    const from = passRewardOf(item.id);
+    return { kind: 'pass', season: from?.season.number ?? null, tier: from?.tier ?? null };
+  }
   const why = buyBlocked(item, { level: profile?.level?.level ?? 0, matchesPlayed: profile?.matchesPlayed ?? 0, coins: profile?.coins ?? 0, owned });
   if (!why) return { kind: 'buy' };
   if (why.code === 'COINS') return { kind: 'short', need: why.coins };
   return { kind: 'locked', why: unlockText(item) };
+}
+
+/**
+ * The items a Store tab shows: everything in the slot, except Tech Pass items
+ * from a season that has ended, unless you own them (they're gone for good).
+ */
+export function shelf(wardrobe, slot, owned = [], now = Date.now()) {
+  return wardrobe.filter((i) => i.slot === slot && (!i.pass || owned.includes(i.id) || (passSeasonById(i.pass)?.endsAt ?? 0) > now));
 }
 
 /** The outfit on the preview: what you wear, with the item you're looking at tried on. */

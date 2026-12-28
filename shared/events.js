@@ -21,6 +21,7 @@ export const CLIENT_EVENTS = Object.freeze({
   MAIL_READ: 'mail:read', // open a mail: it's read
   MAIL_CLAIM: 'mail:claim', // take a mail's coins: { id }, or { id: null } for every mail at once
   MAIL_DELETE: 'mail:delete', // { id }, or { id: null } for every read mail with nothing left to claim
+  PASS_CLAIM: 'pass:claim', // take a Tech Pass tier's reward: { tier }, or { tier: null } for every tier reached
   CUP_CREATE: 'cup:create', // host a Friends Cup: a 1v1 knockout among friends
   CUP_INVITE: 'cup:invite', // the host invites an online friend
   CUP_RESPOND: 'cup:respond', // accept or decline a cup invite
@@ -95,7 +96,7 @@ export const SERVER_EVENTS = Object.freeze({
   MATCH_LEFT: 'match:left', // to the leaver only: you are out of the match, with your placement and penalty
   PROFILE_UPDATE: 'profile:update', // your own profile: on connect and after every match
   MISSIONS: 'missions', // { day, resetsInMs, missions: [{ id, title, goal, coins, progress, claimed }], bonus, login: { streak, claimedToday, coins, rewards } }
-  REWARD_CLAIMED: 'reward:claimed', // { kind, id, coins }: coins just added, for the celebration
+  REWARD_CLAIMED: 'reward:claimed', // { kind, id, coins, items? }: coins (and Tech Pass items) just added, for the celebration
   ARENAS_STATUS: 'arenas:status', // which arenas, tiers and languages the question bank can run, on connect
   FRIENDS_UPDATE: 'friends:update', // your whole friends list and requests: on connect and after every change
   FRIEND_PRESENCE: 'friend:presence', // one friend went online, into a match, or offline
@@ -104,6 +105,7 @@ export const SERVER_EVENTS = Object.freeze({
   PARTY_INVITED: 'party:invited', // a friend invited you to their party
   PARTY_EMOTE: 'party:emote', // { uid, id }: a party member played an emote
   MAIL: 'mail', // { mail: [...] }: your inbox, on connect and after every change
+  PASS: 'pass', // your Tech Pass: { season, next, xp, tier, claimed }, on connect and after every match or claim
   ROOM_UPDATE: 'room:update', // your Custom Room, or null when you have none (kickedBy / closed say why)
   CUP_UPDATE: 'cup:update', // your Friends Cup (entrants, invites, bracket), or null when you have none
   CUP_INVITED: 'cup:invited', // a friend invited you to their cup
@@ -217,6 +219,9 @@ export const ERROR_CODES = Object.freeze({
   ITEM_NOT_OWNED: 'ITEM_NOT_OWNED',
   NOTHING_TO_CLAIM: 'NOTHING_TO_CLAIM',
   MISSION_NOT_DONE: 'MISSION_NOT_DONE',
+  PASS_ITEM: 'PASS_ITEM',
+  PASS_TIER_LOCKED: 'PASS_TIER_LOCKED',
+  NO_PASS_SEASON: 'NO_PASS_SEASON',
   NOTHING_TO_PRACTISE: 'NOTHING_TO_PRACTISE',
   NOT_COLLEGE_EMAIL: 'NOT_COLLEGE_EMAIL',
   CAMPUS_EMAIL_TAKEN: 'CAMPUS_EMAIL_TAKEN',
@@ -339,6 +344,9 @@ export const ERROR_MESSAGES = Object.freeze({
   ITEM_NOT_OWNED: 'Get that item in the Store first.',
   NOTHING_TO_CLAIM: 'Nothing to claim there right now.',
   MISSION_NOT_DONE: 'Finish the mission first, then claim it.',
+  PASS_ITEM: "That item comes from the Tech Pass: it can't be bought. Climb the pass to earn it.",
+  PASS_TIER_LOCKED: 'Reach that tier first: every match you play earns Pass XP.',
+  NO_PASS_SEASON: 'No Tech Pass season is running right now. The next one starts soon!',
   NOTHING_TO_PRACTISE: 'There are no questions for that chapter in your language yet.',
   NOT_COLLEGE_EMAIL: 'Use your college email: one ending in .ac.in or .edu.in.',
   CAMPUS_EMAIL_TAKEN: 'That college email already verified another FireTech account.',

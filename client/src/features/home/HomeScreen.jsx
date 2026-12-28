@@ -12,6 +12,7 @@ import SoundToggle from '../../components/SoundToggle.jsx';
 import InstallButton from '../../components/InstallButton.jsx';
 import LoginPopup from '../missions/LoginPopup.jsx';
 import { claimableCount } from '../missions/missionsText.js';
+import { passClaimable, tierProgress } from '../pass/passText.js';
 import { useNow } from '../../lib/useNow.js';
 import { openFriends } from '../../lib/uiEvents.js';
 import FindPlayer from '../friends/FindPlayer.jsx';
@@ -34,7 +35,7 @@ export function onlineText({ online, inMatch, searching }) {
  * your character turning in the middle, and the match you'll play with PLAY at
  * the bottom right. Modes, characters, learning and events open their own pages.
  */
-export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null, onReady = null, onMakeLink = null, emotes = {}, onEmote = null, room = null, mail = null, missions = null, onClaimReward = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null, onReady = null, onMakeLink = null, emotes = {}, onEmote = null, room = null, mail = null, pass = null, missions = null, onClaimReward = null }) {
   const [chatOpen, setChatOpen] = useState(false);
   const [finding, setFinding] = useState(false);
   const [sharing, setSharing] = useState(false);
@@ -258,6 +259,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
 
       {/* bottom right: events, the match you'll play, and PLAY */}
       <div className="absolute bottom-2 right-2 z-20 flex w-[228px] flex-col gap-1.5 sm:w-[262px] lg:bottom-4 lg:right-4 lg:w-[340px] lg:gap-2 2xl:bottom-6 2xl:right-6 2xl:w-[400px] portrait:inset-x-2 portrait:w-auto">
+        {pass?.season && !searching && <PassCard pass={pass} onOpen={go('pass')} />}
         {(showdown || cup) && (
           <button
             type="button"
@@ -396,6 +398,39 @@ function SettingsMenu({ onOpenAccount, onSignOut }) {
         </div>
       )}
     </div>
+  );
+}
+
+/** The Tech Pass on the lobby: season, tier, the bar to the next one, and a count of rewards to claim. */
+function PassCard({ pass, onOpen }) {
+  const p = tierProgress(pass);
+  const waiting = passClaimable(pass);
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="clip-corner-sm relative flex items-center gap-2 border border-accent/70 px-2 py-1 text-left backdrop-blur hover:brightness-125"
+      style={{ background: 'linear-gradient(100deg, #5a1d08dd, #17171ccc 80%)' }}
+      aria-label={`Tech Pass, tier ${p.tier}${waiting ? `, ${waiting} to claim` : ''}`}
+    >
+      <span aria-hidden className="text-lg leading-none">🎫</span>
+      <span className="min-w-0 flex-1">
+        <span className="flex items-baseline justify-between gap-1 text-[11px] leading-tight">
+          <span className="truncate font-display font-bold uppercase tracking-wider">
+            Tech Pass <span className="text-accent">· S{pass.season.number}</span>
+          </span>
+          <span className="shrink-0 font-display font-bold">Tier {p.tier}</span>
+        </span>
+        <span className="mt-0.5 block h-1 overflow-hidden bg-ink/80">
+          <span className="block h-full" style={{ width: `${p.pct}%`, background: 'linear-gradient(100deg, #ff5a1f, #ffb400)' }} />
+        </span>
+      </span>
+      {waiting > 0 ? (
+        <span className="shrink-0 animate-pulse bg-accent px-1.5 font-display text-[10px] font-bold uppercase text-ink">Claim {waiting}</span>
+      ) : (
+        <span className="shrink-0 font-display text-[11px] font-bold text-accent">▸</span>
+      )}
+    </button>
   );
 }
 

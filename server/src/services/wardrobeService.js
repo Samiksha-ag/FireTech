@@ -2,9 +2,9 @@
 // Cosmetic only. The rules live in shared/constants/wardrobe.js so the client
 // shows the same locks the server enforces; the server decides.
 import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
-import { OUTFIT_SLOTS, EMOTE_COOLDOWN_MS, itemById, buyBlocked, cleanOutfit, levelForXp } from '@firetech/shared/constants';
+import { OUTFIT_SLOTS, EMOTE_COOLDOWN_MS, itemById, isFree, buyBlocked, cleanOutfit, levelForXp } from '@firetech/shared/constants';
 
-const REFUSED = { OWNED: ERR.ITEM_OWNED, LEVEL: ERR.ITEM_LOCKED, MATCHES: ERR.ITEM_LOCKED, COINS: ERR.NOT_ENOUGH_COINS };
+const REFUSED = { OWNED: ERR.ITEM_OWNED, PASS: ERR.PASS_ITEM, LEVEL: ERR.ITEM_LOCKED, MATCHES: ERR.ITEM_LOCKED, COINS: ERR.NOT_ENOUGH_COINS };
 
 export class WardrobeService {
   /**
@@ -31,7 +31,7 @@ export class WardrobeService {
     const p = this.profiles.get(uid);
     const it = itemById(id);
     if (!p || it?.slot !== 'emote') return ERR.INTERNAL;
-    if (it.price > 0 && !(p.owned ?? []).includes(id)) return ERR.ITEM_NOT_OWNED;
+    if (!isFree(it) && !(p.owned ?? []).includes(id)) return ERR.ITEM_NOT_OWNED;
     const now = this.clock.now();
     if (now - (this.#lastEmote.get(uid) ?? -Infinity) < EMOTE_COOLDOWN_MS) return null;
     this.#lastEmote.set(uid, now);

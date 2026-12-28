@@ -294,6 +294,22 @@ describe('match persistence', () => {
     assert.deepEqual((await db.users.news(now)).map((n) => [n.id, n.coins]), [['news-live', 50]]);
   });
 
+  test('Tech Pass: progress round-trips; a tier reward adds coins and items without dropping a Store buy', async () => {
+    const u = user(94);
+    await db.users.create(u);
+    const fresh = await db.users.findProfile(u.uid);
+    assert.deepEqual([fresh.pass, fresh.passClaimed], [null, []], 'an old account has no pass yet');
+    await db.users.setPass(u.uid, { season: 's1', xp: 520 });
+    await db.models.User.updateOne({ uid: u.uid }, { $set: { coins: 500 } });
+    assert.equal(await db.users.buyItem(u.uid, 'tee-ember', 150), true);
+    assert.equal(await db.users.grant(u.uid, 90, { passClaimed: [1, 2, 3, 4, 5] }, ['cap-ignition']), true);
+    const after = await db.users.findProfile(u.uid);
+    assert.deepEqual(after.pass, { season: 's1', xp: 520 });
+    assert.deepEqual(after.passClaimed, [1, 2, 3, 4, 5]);
+    assert.deepEqual([...after.owned].sort(), ['cap-ignition', 'tee-ember']);
+    assert.equal(after.coins, 500 - 150 + 90);
+  });
+
   test('Proof-of-Skill: rated history with only the answer fields, and a card id that belongs to one player', async () => {
     const [a, b] = [user(55), user(56)];
     await db.users.create(a);

@@ -130,6 +130,7 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
           </div>
           <div className="font-mono text-sm tabular-nums">
             <span className="text-warn">◆</span> +{you.coins}
+            {you.passXp > 0 && <span className="ml-2 text-accent" title="Tech Pass XP">🎫 +{you.passXp}</span>}
           </div>
           {profile && <Bar fraction={profile.level.fraction} color="var(--color-accent)" label="Level progress" delay={0.7} />}
         </div>

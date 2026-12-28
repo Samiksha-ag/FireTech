@@ -6,6 +6,9 @@
 // client (components/outfit/), and `colors` tint it: [main, trim].
 // Emotes are bought the same way. Any emote you own plays in the lobby (your
 // party sees it); the one you equip plays on the result screen when you're MVP.
+// Tech Pass items (`pass` set to a season id) are never sold: they are the
+// season's tier rewards (shared/constants/pass.js), so only players who climbed
+// the pass wear them.
 
 export const OUTFIT_SLOTS = Object.freeze(['top', 'legs', 'feet', 'head', 'eyes', 'hand', 'emote']);
 
@@ -18,7 +21,9 @@ export const EMOTE_COOLDOWN_MS = 2000;
 /** Rarity sets the frame colour in the Store; legend is the pro tier. */
 export const RARITIES = Object.freeze(['common', 'rare', 'epic', 'legend']);
 
-const item = (id, slot, name, style, colors, price, rarity, unlock = {}) => Object.freeze({ id, slot, name, style, colors: Object.freeze(colors), price, rarity, minLevel: unlock.level ?? 0, minMatches: unlock.matches ?? 0 });
+const item = (id, slot, name, style, colors, price, rarity, unlock = {}) => Object.freeze({ id, slot, name, style, colors: Object.freeze(colors), price, rarity, minLevel: unlock.level ?? 0, minMatches: unlock.matches ?? 0, pass: null });
+/** A Tech Pass reward: no price, only earned on the season's pass. */
+const passItem = (id, slot, name, style, colors, rarity, season) => Object.freeze({ ...item(id, slot, name, style, colors, null, rarity), pass: season });
 
 export const WARDROBE = Object.freeze([
   // tops
@@ -73,21 +78,32 @@ export const WARDROBE = Object.freeze([
   item('emote-dance', 'emote', 'Merge Dance', 'dance', ['#b06cff', '#14e0c8'], 1000, 'epic', { level: 10 }),
   item('emote-spin', 'emote', 'Recursion Spin', 'spin', ['#14e0c8', '#b06cff'], 1400, 'epic', { level: 20 }),
   item('emote-inferno', 'emote', 'Inferno Rising', 'inferno', ['#ff3d00', '#ffd27a'], 5000, 'legend', { level: 50, matches: 300 }),
+  // Tech Pass Season 1: Ignition (earned on the pass, never sold)
+  passItem('cap-ignition', 'head', 'Ignition Cap', 'cap', ['#24140e', '#ff7a1a'], 'rare', 's1'),
+  passItem('emote-salute', 'emote', 'Season Salute', 'salute', ['#ff7a1a', '#ffe08a'], 'rare', 's1'),
+  passItem('hoodie-ignition', 'top', 'Ignition Hoodie', 'hoodie', ['#2a0f08', '#ff7a1a'], 'epic', 's1'),
+  passItem('hitops-afterburner', 'feet', 'Afterburner Hi-Tops', 'hightop', ['#ff5a1f', '#1a1210'], 'epic', 's1'),
+  passItem('blade-ignition', 'hand', 'Ignition Blade', 'blade', ['#ff3d00', '#ffe08a'], 'epic', 's1'),
+  passItem('varsity-ignition', 'top', 'Ignition Varsity', 'varsity', ['#1a1210', '#ff3d00'], 'legend', 's1'),
 ]);
 
 const BY_ID = new Map(WARDROBE.map((i) => [i.id, i]));
 
 export const itemById = (id) => BY_ID.get(id) ?? null;
 
+/** Free items: everyone has them without buying. */
+export const isFree = (it) => it?.price === 0;
+
 /** What every new player owns: the free starter tee. */
 export const STARTER_ITEMS = Object.freeze(WARDROBE.filter((i) => i.price === 0).map((i) => i.id));
 
 /**
  * Why a player can't buy this yet, or null when they can.
- * @returns {null | { code: 'OWNED' } | { code: 'LEVEL', level } | { code: 'MATCHES', matches } | { code: 'COINS', coins }}
+ * @returns {null | { code: 'OWNED' } | { code: 'PASS' } | { code: 'LEVEL', level } | { code: 'MATCHES', matches } | { code: 'COINS', coins }}
  */
 export function buyBlocked(it, { level = 0, matchesPlayed = 0, coins = 0, owned = [] }) {
   if (owned.includes(it.id)) return { code: 'OWNED' };
+  if (it.pass || typeof it.price !== 'number') return { code: 'PASS' }; // Tech Pass rewards are earned, never sold
   if (level < it.minLevel) return { code: 'LEVEL', level: it.minLevel };
   if (matchesPlayed < it.minMatches) return { code: 'MATCHES', matches: it.minMatches };
   if (coins < it.price) return { code: 'COINS', coins: it.price - coins };

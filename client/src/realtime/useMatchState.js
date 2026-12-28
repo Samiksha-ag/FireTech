@@ -245,6 +245,10 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       deleteMail(id = null) {
         emit(C.MAIL_DELETE, { id });
       },
+      /** Tech Pass: take one tier's reward, or (null) every tier reached. */
+      claimPass(tier = null) {
+        emit(C.PASS_CLAIM, { tier });
+      },
       /** Custom Rooms: host one ({ mode, arena, language, bots }), join by code, and the rest. */
       createRoom(settings) {
         emit(C.ROOM_CREATE, settings);

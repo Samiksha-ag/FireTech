@@ -60,8 +60,8 @@ export class Inbox {
   }
 }
 
-export async function startHarness({ matchmakingConfig, persistence = new MemoryPersistence(), log = silentLogger, writeRetryDelaysMs, moderationRepo = null, cheatFlagRepo = null, mailer } = {}) {
-  const clock = new FakeClock(1_000_000);
+export async function startHarness({ matchmakingConfig, persistence = new MemoryPersistence(), log = silentLogger, writeRetryDelaysMs, moderationRepo = null, cheatFlagRepo = null, mailer, startAt = 1_000_000 } = {}) {
+  const clock = new FakeClock(startAt);
   const profiles = new ProfileStore();
   const app = createApp({
     clock,

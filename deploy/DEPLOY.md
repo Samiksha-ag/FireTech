@@ -281,3 +281,16 @@ sudo -u firetech env ENV_FILE=/etc/firetech/firetech.env npm run announce -- sen
 sudo -u firetech env ENV_FILE=/etc/firetech/firetech.env npm run announce -- list
 sudo -u firetech env ENV_FILE=/etc/firetech/firetech.env npm run announce -- stop news-xxxxxxx
 ```
+
+## Tech Pass seasons
+
+The Tech Pass runs in seasons, set in `shared/constants/pass.js` (`PASS_SEASONS`).
+Season 1 "Ignition" runs from 26 Dec 2026 to 1 Mar 2027 (India time).
+
+- When a season ends, every tier a player reached but did not claim is paid out by
+  itself the next time they open the game. Nothing is lost.
+- Between seasons the lobby card hides and the pass page says the next one is coming.
+- A new season needs its own exclusive items in `shared/constants/wardrobe.js`
+  (`passItem(..., 's2')`) and an entry in `PASS_SEASONS` that starts when the last
+  one ends. Then push and run `bash /opt/firetech/deploy/update.sh` as usual.
+- Nothing in the pass is sold: the only way up is to play matches.

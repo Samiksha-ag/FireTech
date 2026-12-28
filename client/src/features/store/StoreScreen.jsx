@@ -5,7 +5,7 @@ import GameScreen from '../../components/GameScreen.jsx';
 import TurntableFigure from '../../components/TurntableFigure.jsx';
 import ItemIcon from '../../components/outfit/ItemIcon.jsx';
 import { Platform } from '../home/LobbyStage.jsx';
-import { RARITY_LOOK, SLOT_ICONS, itemStatus, tryOn } from './storeText.js';
+import { RARITY_LOOK, SLOT_ICONS, itemStatus, tryOn, shelf } from './storeText.js';
 
 /**
  * The Store and Wardrobe in one: pick a category on the left, tap an item to
@@ -13,7 +13,7 @@ import { RARITY_LOOK, SLOT_ICONS, itemStatus, tryOn } from './storeText.js';
  * Everything here is for looks only. Legend pieces need a high level and many
  * matches, so they mark a player who has played a lot.
  */
-export default function StoreScreen({ me, profile, characterId, onBuy, onWear, onClose }) {
+export default function StoreScreen({ me, profile, characterId, onBuy, onWear, onPass = null, onClose }) {
   const [slot, setSlot] = useState('top');
   const [pickedId, setPickedId] = useState(null);
   const [sure, setSure] = useState(false); // buying asks twice
@@ -21,7 +21,7 @@ export default function StoreScreen({ me, profile, characterId, onBuy, onWear, o
   const calm = useReducedMotion();
   const c = characterById(characterId);
   const level = profile?.level.level ?? 0;
-  const items = WARDROBE.filter((i) => i.slot === slot);
+  const items = shelf(WARDROBE, slot, profile?.owned ?? []);
   const picked = pickedId ? itemById(pickedId) : null;
   const outfit = profile?.outfit ?? {};
   const status = picked ? itemStatus(picked, profile) : null;
@@ -43,6 +43,7 @@ export default function StoreScreen({ me, profile, characterId, onBuy, onWear, o
     if (!picked) return;
     if (status.kind === 'wearing') onWear({ [picked.slot]: null });
     else if (status.kind === 'owned') onWear({ [picked.slot]: picked.id });
+    else if (status.kind === 'pass') onPass?.();
     else if (status.kind === 'buy') {
       if (!sure) return setSure(true);
       setSure(false);
@@ -129,7 +130,7 @@ function ItemCard({ item, status, picked, onPick }) {
     >
       <span className="relative grid aspect-[4/3] place-items-center overflow-hidden">
         {legend && <span aria-hidden className="absolute inset-2 rounded-full blur-xl" style={{ background: `${r.hue}44` }} />}
-        <ItemIcon item={item} className={`relative h-full max-h-28 w-auto ${status.kind === 'locked' ? 'opacity-70 saturate-75' : ''}`} />
+        <ItemIcon item={item} className={`relative h-full max-h-28 w-auto ${status.kind === 'locked' || status.kind === 'pass' ? 'opacity-70 saturate-75' : ''}`} />
       </span>
       <span className="mt-1 truncate font-display text-xs font-bold uppercase tracking-wide text-fg lg:text-sm">{item.name}</span>
       <span className="flex items-center justify-between gap-1 text-[10px] lg:text-xs">
@@ -144,6 +145,7 @@ function ItemCard({ item, status, picked, onPick }) {
 function StatusChip({ status, item }) {
   if (status.kind === 'wearing' || status.kind === 'owned') return <span className="font-bold text-success">{item.price === 0 ? 'Free' : 'Owned'}</span>;
   if (status.kind === 'locked') return <span className="truncate text-muted">🔒 {status.why}</span>;
+  if (status.kind === 'pass') return <span className="truncate font-bold text-accent">🎫 Pass · Tier {status.tier}</span>;
   return (
     <span className={`font-mono font-bold ${status.kind === 'short' ? 'text-muted' : 'text-accent'}`}>
       <span className="text-accent">◆</span> {item.price}
@@ -158,6 +160,13 @@ function ActionButton({ status, item, sure, onClick }) {
       <p className={`${base} border border-line text-center text-muted`}>
         🔒 Unlocks at {status.why}
       </p>
+    );
+  }
+  if (status.kind === 'pass') {
+    return (
+      <button type="button" onClick={onClick} className={`${base} border border-accent/70 bg-ink/60 text-accent hover:bg-accent/10`}>
+        🎫 Tech Pass · Tier {status.tier} ▸
+      </button>
     );
   }
   if (status.kind === 'short') {

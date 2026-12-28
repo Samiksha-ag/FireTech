@@ -34,6 +34,8 @@ const userSchema = new Schema(
     login: { type: Schema.Types.Mixed, default: null }, // login calendar: { last, streak }
     mail: { type: Schema.Types.Mixed, default: undefined }, // the Mail inbox (newest 30)
     mailGot: { type: [String], default: undefined }, // keys of mails already delivered
+    pass: { type: Schema.Types.Mixed, default: null }, // Tech Pass progress: { season, xp }
+    passClaimed: { type: [Number], default: undefined }, // Tech Pass tiers taken this season
     showdown: { type: Schema.Types.Mixed, default: null }, // Daily Showdown streak: { day, count, best, shield }
     // Campus Wars. Never the college email itself: a one-way hash, so one email verifies one account.
     campus: { type: Schema.Types.Mixed, default: null }, // { college, emailHash, graduationYear, verifiedAt }
