@@ -91,7 +91,7 @@ export default function ArenaScreen({ state, actions }) {
 
       {/* Phones and tablets: the players in a row above the question (sideways phones: question left, answers right). Laptops: a side column with your fighter on top. */}
       <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-x-6">
-      {inRounds && <section aria-label="Players" className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 lg:sticky lg:top-3 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-3 lg:grid-cols-1 lg:gap-1.5">
+      {inRounds && <section aria-label="Players" className={`-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid ${players.length > 8 ? 'sm:grid-cols-5' : 'sm:grid-cols-4'} sm:overflow-visible sm:px-0 lg:sticky lg:top-3 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-3 lg:grid-cols-1 lg:gap-1.5`}>
         {mine && <MyFighter player={mine} level={state.profile?.level.level ?? 0} outfit={state.profile?.outfit ?? null} />}
         {ordered.map((p) => (
           <div key={p.uid} className="w-36 shrink-0 sm:w-auto">

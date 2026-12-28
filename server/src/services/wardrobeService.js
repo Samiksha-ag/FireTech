@@ -2,7 +2,7 @@
 // Cosmetic only. The rules live in shared/constants/wardrobe.js so the client
 // shows the same locks the server enforces; the server decides.
 import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
-import { OUTFIT_SLOTS, EMOTE_COOLDOWN_MS, itemById, isFree, buyBlocked, cleanOutfit, levelForXp } from '@firetech/shared/constants';
+import { OUTFIT_SLOTS, ROOM_CARD, EMOTE_COOLDOWN_MS, itemById, isFree, buyBlocked, cleanOutfit, levelForXp } from '@firetech/shared/constants';
 
 const REFUSED = { OWNED: ERR.ITEM_OWNED, PASS: ERR.PASS_ITEM, LEVEL: ERR.ITEM_LOCKED, MATCHES: ERR.ITEM_LOCKED, COINS: ERR.NOT_ENOUGH_COINS };
 
@@ -52,6 +52,17 @@ export class WardrobeService {
     const why = buyBlocked(it, { level: levelForXp(p.xp ?? 0), matchesPlayed: p.matchesPlayed ?? 0, coins: p.coins ?? 0, owned: p.owned ?? [] });
     if (why) return REFUSED[why.code];
     if (!(await this.profiles.buyItem(uid, it))) return ERR.NOT_ENOUGH_COINS; // the stored balance disagreed: nothing was spent
+    this.out.toUser(uid, S.PROFILE_UPDATE, this.profiles.view(uid));
+    return null;
+  }
+
+  /** room:card:buy. Resolves to an error code, or null once the cards are yours. */
+  async buyRoomCards(uid, count) {
+    const p = this.profiles.get(uid);
+    if (!p) return ERR.INTERNAL;
+    const cost = ROOM_CARD.price * count;
+    if ((p.coins ?? 0) < cost) return ERR.NOT_ENOUGH_COINS;
+    if (!(await this.profiles.buyRoomCards(uid, count, cost))) return ERR.NOT_ENOUGH_COINS; // the stored balance disagreed: nothing was spent
     this.out.toUser(uid, S.PROFILE_UPDATE, this.profiles.view(uid));
     return null;
   }

@@ -1,31 +1,52 @@
 import { useState } from 'react';
-import { ARENAS, MODES, languageName, normaliseRoomCode, ROOM_CODE_LENGTH, ROOM_CODE_RULE } from '@firetech/shared/constants';
+import { ARENAS, ROOM_FORMATS, ROOM_CARD, roomFormatById, languageName, normaliseRoomCode, ROOM_CODE_LENGTH, ROOM_CODE_RULE } from '@firetech/shared/constants';
 import GameScreen from '../../components/GameScreen.jsx';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
-import { arenaLook, modeLook } from '../modes/arenaLook.js';
+import { arenaLook } from '../modes/arenaLook.js';
 import { roomSeats, roomStartBlock, botsText } from './roomText.js';
 import { roomUrl, roomMessage } from '../../lib/roomLink.js';
 import { whatsappUrl } from '../../lib/partyLink.js';
 
-const MODE_LIST = [MODES.SOLO, MODES.DUO, MODES.SQUAD];
+const FORMAT_HUE = { '1v1': '#ff5a1f', '2v2': '#14e0c8', '3v3': '#b06cff', '4v4': '#ffb400', ffa: '#4ade80' };
 
 /**
- * Custom Rooms: host a private match for friends (or a whole class), share
- * the code, pick teams, and start when everyone's in. For fun and practice:
+ * Custom Rooms: host a private match for friends (or a whole class): pick a
+ * format (1v1 to 4v4, or Free-for-all), share the code, pick sides, and start
+ * with two or more players. Starting uses one Room Card. For fun and practice:
  * no XP, coins or rank.
  */
-export default function RoomScreen({ me, profile, room, arenas, setup, actions, onClose }) {
+export default function RoomScreen({ me, profile, room, arenas, setup, actions, onStore = null, onClose }) {
   const open = ARENAS.filter((a) => arenas?.some((x) => x.id === a.id));
+  const cards = profile?.roomCards ?? 0;
   return (
     <GameScreen title="Custom Room" icon="🔑" me={me} profile={profile} onClose={onClose}>
-      {room ? <InRoom me={me} room={room} open={open} arenas={arenas} actions={actions} /> : <NoRoom setup={setup} open={open} arenas={arenas} actions={actions} />}
+      {room ? <InRoom me={me} room={room} open={open} arenas={arenas} actions={actions} cards={cards} onStore={onStore} /> : <NoRoom setup={setup} open={open} arenas={arenas} actions={actions} cards={cards} onStore={onStore} />}
     </GameScreen>
   );
 }
 
-function NoRoom({ setup, open, arenas, actions }) {
+/** How many Room Cards you hold, and where to get more. */
+function CardsLine({ cards, onStore, host = true }) {
+  if (!host) return null;
+  return (
+    <div className={`clip-corner-sm flex items-center gap-2 border px-2 py-1 text-xs ${cards ? 'border-accent/50 bg-accent/5' : 'border-danger/60 bg-danger/10'}`}>
+      <span aria-hidden className="text-base">🔑</span>
+      <span className="min-w-0 flex-1 leading-tight">
+        <b className="font-display uppercase tracking-wider">{cards} Room Card{cards === 1 ? '' : 's'}</b>
+        <span className="block text-[10px] text-muted">One is used when you start a match · ◆ {ROOM_CARD.price} each</span>
+      </span>
+      {onStore && (
+        <button type="button" onClick={onStore} className="clip-corner-sm shrink-0 border border-accent px-2 py-0.5 font-display text-[10px] font-bold uppercase text-accent hover:bg-accent/10">
+          {cards ? 'Get more' : 'Buy ▸'}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function NoRoom({ setup, open, arenas, actions, cards, onStore }) {
   const [settings, setSettings] = useState(() => ({
-    mode: MODE_LIST.includes(setup?.mode) ? setup.mode : MODES.SOLO,
+    format: '1v1',
     arena: open.some((a) => a.id === setup?.arena) ? setup.arena : (open[0]?.id ?? 'dsa'),
     language: null,
     bots: false,
@@ -37,8 +58,11 @@ function NoRoom({ setup, open, arenas, actions }) {
     <div className="mx-auto grid max-w-4xl gap-3 md:grid-cols-2">
       <section className="clip-corner border-2 border-accent/70 bg-panel/90 p-3 lg:p-4">
         <h2 className="font-display text-xl font-bold uppercase tracking-wider text-accent">Host a room</h2>
-        <p className="mb-2 text-xs text-fg/70">You pick the mode and arena, share the code, and start when your friends are in.</p>
+        <p className="mb-2 text-xs text-fg/70">Pick a format and arena, share the code, and start once 2 or more friends are in. The room doesn't need to be full.</p>
         <Settings value={settings} onChange={(patch) => setSettings((s) => ({ ...s, ...patch }))} open={open} arenas={arenas} />
+        <div className="mt-2">
+          <CardsLine cards={cards} onStore={onStore} />
+        </div>
         <button
           type="button"
           disabled={!open.length}
@@ -83,22 +107,23 @@ function NoRoom({ setup, open, arenas, actions }) {
   );
 }
 
-function InRoom({ me, room, open, arenas, actions }) {
+function InRoom({ me, room, open, arenas, actions, cards, onStore }) {
   const host = room.host === me.uid;
   const hostName = room.players.find((p) => p.uid === room.host)?.username ?? 'the host';
   const myTeam = room.players.find((p) => p.uid === me.uid)?.team ?? null;
-  const blocked = roomStartBlock(room);
+  const blocked = roomStartBlock(room, host ? cards : 1);
   const groups = roomSeats(room);
-  const look = modeLook(room.mode);
+  const format = roomFormatById(room.format);
+  const look = { name: format?.name ?? room.format, hue: FORMAT_HUE[room.format] ?? '#ffb400' };
 
   return (
     <div className="mx-auto grid h-full max-w-5xl gap-3 md:grid-cols-[minmax(220px,34%)_1fr]">
-      <aside className="flex min-h-0 flex-col gap-2">
+      <aside className="flex min-h-0 flex-col gap-2 overflow-y-auto pr-1">
         <CodeCard me={me} room={room} />
         <section className="clip-corner-sm border border-line bg-panel/90 p-2.5">
           <h3 className="mb-1 font-display text-xs font-bold uppercase tracking-[0.25em] text-muted">Match settings</h3>
           {host && !room.playing ? (
-            <Settings value={room} onChange={(patch) => actions.setRoom({ mode: room.mode, arena: room.arena, language: room.language, bots: room.bots, ...patch })} open={open} arenas={arenas} />
+            <Settings value={room} players={room.players.length} onChange={(patch) => actions.setRoom({ format: room.format, arena: room.arena, language: room.language, bots: room.bots, ...patch })} open={open} arenas={arenas} />
           ) : (
             <p className="text-sm">
               <span style={{ color: look.hue }}>{look.name}</span> · {ARENAS.find((a) => a.id === room.arena)?.name ?? room.arena}
@@ -107,6 +132,7 @@ function InRoom({ me, room, open, arenas, actions }) {
             </p>
           )}
         </section>
+        {host && !room.playing && <CardsLine cards={cards} onStore={onStore} />}
         <button type="button" onClick={actions.leaveRoom} className="text-left text-xs text-muted underline hover:text-danger">
           Leave the room
         </button>
@@ -114,7 +140,7 @@ function InRoom({ me, room, open, arenas, actions }) {
 
       <section className="flex min-h-0 flex-col gap-2">
         <div className="min-h-0 flex-1 overflow-y-auto pr-1">
-          <div className={`grid gap-2 ${groups.length > 2 ? 'sm:grid-cols-2' : groups.length === 2 ? 'grid-cols-2' : ''}`}>
+          <div className={`grid gap-2 ${groups.length === 2 ? 'grid-cols-2' : ''}`}>
             {groups.map((g) => (
               <div key={g.team ?? 'all'} className={`clip-corner-sm border bg-panel/80 p-2 ${g.team && g.team === myTeam ? 'border-success/70' : 'border-line'}`}>
                 {g.team && (
@@ -129,7 +155,7 @@ function InRoom({ me, room, open, arenas, actions }) {
                     )}
                   </div>
                 )}
-                <ul className={`grid gap-1 ${g.team ? '' : 'sm:grid-cols-2'}`}>
+                <ul className={`grid gap-1 ${g.team ? '' : 'grid-cols-2'}`}>
                   {g.seats.map((p, i) => (
                     <li key={p?.uid ?? `empty-${i}`} className="flex min-h-10 items-center gap-2 border border-line/70 bg-ink/50 px-2 py-1">
                       {p ? (
@@ -152,7 +178,7 @@ function InRoom({ me, room, open, arenas, actions }) {
                           )}
                         </>
                       ) : (
-                        <span className="text-xs text-muted/70">{room.bots ? 'Bot' : g.team && g.seats.some(Boolean) ? 'Empty seat · a bot plays here' : 'Empty seat'}</span>
+                        <span className="text-xs text-muted/70">{room.bots && room.format !== '1v1' ? 'Empty seat · a bot plays here' : 'Empty seat'}</span>
                       )}
                     </li>
                   ))}
@@ -166,7 +192,16 @@ function InRoom({ me, room, open, arenas, actions }) {
           <p className="clip-corner border border-accent bg-ink/80 py-3 text-center font-display font-bold uppercase tracking-wider text-accent">⚔ Match in progress</p>
         ) : host ? (
           <div>
-            {blocked && <p className="mb-1 text-center text-[11px] text-fg/75">{blocked}</p>}
+            {blocked && (
+              <p className="mb-1 text-center text-[11px] text-fg/75">
+                {blocked}
+                {cards < 1 && onStore && (
+                  <button type="button" onClick={onStore} className="ml-2 font-display font-bold uppercase text-accent underline">
+                    Buy a Room Card ▸
+                  </button>
+                )}
+              </p>
+            )}
             <button
               type="button"
               disabled={Boolean(blocked)}
@@ -174,7 +209,7 @@ function InRoom({ me, room, open, arenas, actions }) {
               className="clip-corner w-full py-3 font-display text-2xl font-bold uppercase tracking-[0.25em] text-ink shadow-[0_0_30px_-6px] shadow-orange-500 disabled:opacity-40 disabled:shadow-none"
               style={{ background: 'linear-gradient(100deg, #f97316 0%, #fb923c 45%, #facc15 100%)' }}
             >
-              ▶ Start · {room.players.length}
+              ▶ Start {look.name} · {room.players.length}/{room.max}
             </button>
           </div>
         ) : (
@@ -227,16 +262,26 @@ function CodeCard({ me, room }) {
   );
 }
 
-/** Mode, arena, language and bots: the host's controls (also used before the room exists). */
-function Settings({ value, onChange, open, arenas }) {
+/** Format, arena, language and bots: the host's controls (also used before the room exists). */
+function Settings({ value, onChange, open, arenas, players = 1 }) {
   const offered = arenas?.find((a) => a.id === value.arena)?.languages ?? [];
-  const chip = (on) => `clip-corner-sm border px-2 py-1 font-display text-xs font-bold uppercase tracking-wider ${on ? 'border-accent bg-accent text-ink' : 'border-line bg-ink/60 text-fg/80 hover:border-accent'}`;
+  const chip = (on) => `clip-corner-sm border px-2 py-1 font-display text-xs font-bold uppercase tracking-wider disabled:opacity-35 ${on ? 'border-accent bg-accent text-ink' : 'border-line bg-ink/60 text-fg/80 hover:border-accent'}`;
   return (
     <div className="space-y-2">
-      <div className="flex flex-wrap gap-1" role="group" aria-label="Mode">
-        {MODE_LIST.map((m) => (
-          <button key={m} type="button" aria-pressed={value.mode === m} onClick={() => onChange({ mode: m })} className={chip(value.mode === m)}>
-            {modeLook(m).name}
+      <div className="grid grid-cols-5 gap-1" role="group" aria-label="Format">
+        {ROOM_FORMATS.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            aria-pressed={value.format === f.id}
+            disabled={players > f.max}
+            title={players > f.max ? `Too many players for ${f.name}` : `${f.name}: up to ${f.max} players`}
+            onClick={() => onChange({ format: f.id })}
+            className={`${chip(value.format === f.id)} flex flex-col items-center px-1 leading-tight`}
+            style={value.format === f.id ? { background: FORMAT_HUE[f.id], borderColor: FORMAT_HUE[f.id] } : undefined}
+          >
+            <span className="text-sm">{f.id === 'ffa' ? 'FFA' : f.name}</span>
+            <span className="text-[9px] font-semibold normal-case tracking-normal opacity-80">{f.teams ? `${f.teams} teams` : `up to ${f.max}`}</span>
           </button>
         ))}
       </div>
@@ -262,7 +307,7 @@ function Settings({ value, onChange, open, arenas }) {
       <label className="flex cursor-pointer items-center gap-2 text-sm">
         <input type="checkbox" checked={value.bots} onChange={(e) => onChange({ bots: e.target.checked })} className="size-4 accent-[#ffb400]" />
         Fill with bots
-        <span className="text-[11px] text-muted">· {botsText({ ...value, max: 8 })}</span>
+        <span className="text-[11px] text-muted">· {botsText(value)}</span>
       </label>
     </div>
   );

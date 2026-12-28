@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ARENAS, MATCHMAKING, MODES, COVER_FACTOR, languageName, teamSizeFor, tierForLevel } from '@firetech/shared/constants';
+import { ARENAS, MATCHMAKING, MODES, COVER_FACTOR, languageName, teamSizeFor, tierForLevel, lobbySizeFor } from '@firetech/shared/constants';
 import GameScreen, { SegmentTabs } from '../../components/GameScreen.jsx';
 import CharacterFigure from '../../components/CharacterFigure.jsx';
 import Sheet from '../../components/Sheet.jsx';
@@ -190,7 +190,7 @@ function ModeRules({ mode }) {
   if (mode === MODES.SOLO) {
     return (
       <ul className="space-y-2 text-sm text-fg/85">
-        <li>👤 8 players drop in with 100 HP each.</li>
+        <li>👤 {lobbySizeFor(MODES.SOLO)} players drop in with 100 HP each. Bots take the seats nobody fills.</li>
         <li>💥 Every wrong or late answer costs HP, and the zone grows each round.</li>
         <li>🏆 Last one standing wins. Ranked unlocks at level 5.</li>
         <li>📘 {notes}</li>
@@ -199,7 +199,7 @@ function ModeRules({ mode }) {
   }
   return (
     <ul className="space-y-2 text-sm text-fg/85">
-      <li>👥 8 players in teams of {teamSizeFor(mode)}, 100 HP each. Your party is one team; bots fill empty seats.</li>
+      <li>👥 {lobbySizeFor(mode)} players in teams of {teamSizeFor(mode)}, 100 HP each. Your party is one team; random players, then bots, fill the empty seats.</li>
       <li>🛡 Cover: when a teammate answers right, your wrong answer costs only {Math.round(COVER_FACTOR * 100)}% of the damage.</li>
       <li>🏆 A team is out when its last player falls; the last team standing wins. Duo and Squad are casual.</li>
       <li>📘 {notes}</li>

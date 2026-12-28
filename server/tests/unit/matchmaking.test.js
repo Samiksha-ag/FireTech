@@ -38,12 +38,15 @@ test('a full lobby forms immediately without bots', () => {
   assert.equal(q.size, 0);
 });
 
-test('a lone player waits for the hard start, then gets bots up to the minimum', () => {
-  const q = new MatchmakingQueue();
+test('a lone player waits for the hard start, then bots fill the whole lobby', () => {
+  const q = new MatchmakingQueue({ config: { TARGET_PLAYERS: 10 } });
   q.enqueue(solo('lonely', 0));
   assert.deepEqual(q.tryForm(44_999), []);
   const [formed] = q.tryForm(45_000);
-  assert.equal(formed.bots, 3);
+  assert.equal(formed.bots, 9);
+  const small = new MatchmakingQueue({ config: { FILL_LOBBY: false } });
+  small.enqueue(solo('lonely', 0));
+  assert.equal(small.tryForm(45_000)[0].bots, 3, 'without FILL_LOBBY: just up to the minimum');
 });
 
 test('the rating window widens while waiting and must accept both players', () => {

@@ -119,6 +119,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
   // Seats in the mode you'd play next: who the friends list and profiles can invite.
   const seats = partyCapacity(matchChoice({ setup, profile: state.profile, arenas: state.arenas, party: state.party, languages: loadLanguages() }).mode);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [storeTab, setStoreTab] = useState('top'); // the Custom Room's "Buy" opens the Store on its Cards tab
   // A cup you just made or joined opens its page.
   const cupId = state.cup?.id ?? null;
   useEffect(() => {
@@ -233,13 +234,19 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
       )}
       {onPage && page === 'store' && (
         <StoreScreen
+          key={storeTab}
           me={state.me}
           profile={state.profile}
           characterId={setup.characterId ?? state.profile?.characterId ?? DEFAULT_CHARACTER_ID}
           onBuy={actions.buyItem}
           onWear={actions.setOutfit}
           onPass={() => setPage('pass')}
-          onClose={back}
+          onBuyCards={actions.buyRoomCards}
+          startTab={storeTab}
+          onClose={() => {
+            setStoreTab('top');
+            back();
+          }}
         />
       )}
       {onPage && page === 'pass' && (
@@ -254,7 +261,21 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
         />
       )}
       {onPage && page === 'mail' && <MailScreen me={state.me} profile={state.profile} mail={state.mail} actions={actions} onClose={back} />}
-      {onPage && page === 'room' && <RoomScreen me={state.me} profile={state.profile} room={state.room} arenas={state.arenas} setup={setup} actions={actions} onClose={back} />}
+      {onPage && page === 'room' && (
+        <RoomScreen
+          me={state.me}
+          profile={state.profile}
+          room={state.room}
+          arenas={state.arenas}
+          setup={setup}
+          actions={actions}
+          onStore={() => {
+            setStoreTab('cards');
+            setPage('store');
+          }}
+          onClose={back}
+        />
+      )}
       {onPage && page === 'missions' && (
         <MissionsScreen me={state.me} profile={state.profile} missions={state.missions} onGet={actions.getMissions} onClaim={actions.claimReward} onPlay={back} onClose={back} />
       )}

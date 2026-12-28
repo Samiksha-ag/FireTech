@@ -13,14 +13,14 @@ afterEach(async () => {
 });
 
 describe('a full match over real sockets', () => {
-  test('two humans and two backfilled bots play to the end; nothing leaks; one summary is written', async () => {
+  test('two humans and eight backfilled bots (a full Solo lobby of ten) play to the end; nothing leaks; one summary is written', async () => {
     const ana = await h.player('100000001', 'ana');
     const ben = await h.player('100000002', 'ben');
     const humans = [ana, ben];
 
     const found = await h.formMatch(humans);
-    assert.equal(found.players.length, 4, 'two humans plus two bots');
-    assert.deepEqual(found.botFlags.filter(Boolean).length, 2, 'bots are labelled');
+    assert.equal(found.players.length, 10, 'two humans plus eight bots');
+    assert.deepEqual(found.botFlags.filter(Boolean).length, 8, 'bots are labelled');
 
     for (const p of humans) p.socket.emit(C.MATCH_READY, { matchId: found.matchId });
     const [countdown] = await Promise.all(humans.map((p) => p.inbox.waitFor(S.MATCH_COUNTDOWN)));

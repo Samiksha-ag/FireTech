@@ -1,6 +1,6 @@
 import { test, describe, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { ROOM_CODE_RULE } from '@firetech/shared/constants';
+import { ROOM_CODE_RULE, ROOM_CARD } from '@firetech/shared/constants';
 import { CLIENT_EVENTS as C, SERVER_EVENTS as S } from '@firetech/shared/events';
 import { startHarness } from './harness.js';
 
@@ -18,10 +18,17 @@ async function online(uid, name) {
   return p;
 }
 
-const SOLO = { mode: 'solo', arena: 'dsa', language: null, bots: false };
+const DUEL = { format: '1v1', arena: 'dsa', language: null, bots: false };
+
+/** Coins for `n` Room Cards, then the cards bought through the Store event. */
+async function withCards(p, n = 1) {
+  await h.profiles.grant(p.uid, ROOM_CARD.price * n, {});
+  p.socket.emit(C.ROOM_CARD_BUY, { count: n });
+  await p.inbox.waitFor(S.PROFILE_UPDATE, (v) => v.roomCards >= n);
+}
 
 /** `host` makes a room; resolves to its code. */
-async function makeRoom(host, settings = SOLO) {
+async function makeRoom(host, settings = DUEL) {
   host.socket.emit(C.ROOM_CREATE, settings);
   return (await host.inbox.waitFor(S.ROOM_UPDATE, (v) => v.room)).room.code;
 }
@@ -38,7 +45,7 @@ describe('custom rooms', () => {
     const a = await online('100000971', 'room_host');
     const b = await online('100000972', 'room_b'); // not a friend: the code is the invite
     const c = await online('100000973', 'room_c');
-    const code = await makeRoom(a);
+    const code = await makeRoom(a, { ...DUEL, format: '2v2' });
     assert.match(code, ROOM_CODE_RULE);
 
     a.socket.emit(C.ROOM_START, {});
@@ -52,7 +59,7 @@ describe('custom rooms', () => {
 
     b.socket.emit(C.ROOM_START, {});
     assert.equal(await errorOf(b), 'ROOM_HOST_ONLY');
-    b.socket.emit(C.ROOM_SETTINGS, { ...SOLO, mode: 'duo' });
+    b.socket.emit(C.ROOM_SETTINGS, { ...DUEL, format: '2v2' });
     assert.equal(await errorOf(b), 'ROOM_HOST_ONLY');
     b.socket.emit(C.ROOM_KICK, { uid: a.uid });
     assert.equal(await errorOf(b), 'ROOM_HOST_ONLY');
@@ -73,7 +80,15 @@ describe('custom rooms', () => {
     await joinRoom(b, code, 2);
 
     a.socket.emit(C.ROOM_START, {});
+    assert.equal(await errorOf(a), 'NO_ROOM_CARD', 'starting needs a Room Card');
+    a.socket.emit(C.ROOM_CARD_BUY, { count: 1 });
+    assert.equal(await errorOf(a), 'NOT_ENOUGH_COINS');
+    await withCards(a, 1);
+    assert.equal(h.profiles.get(a.uid).coins, 0, 'the card cost its price');
+
+    a.socket.emit(C.ROOM_START, {});
     const [found] = await Promise.all([a, b].map((p) => p.inbox.waitFor(S.MATCH_FOUND)));
+    assert.equal(h.profiles.get(a.uid).roomCards, 0, 'one card used');
     assert.equal(found.room, code);
     assert.equal(found.players.length, 2, 'bots off: just the two of you');
     assert.equal((await a.inbox.waitFor(S.ROOM_UPDATE, (v) => v.room?.playing)).room.playing, true);
@@ -101,52 +116,81 @@ describe('custom rooms', () => {
       const p = h.profiles.get(uid);
       assert.deepEqual([p.xp, p.coins, p.matchesPlayed, p.wins], [0, 0, 0, 0], 'a custom match changes nobody');
     }
+    a.socket.emit(C.ROOM_START, {});
+    assert.equal(await errorOf(a), 'NO_ROOM_CARD', 'the next match needs another card');
+    {
+    }
     await h.app.service.flush();
     assert.equal(h.persistence.summaries.at(-1).custom, true);
   });
 
-  test('Duo and Squad: players pick teams; bots fill the empty seats; one team alone needs bots on', async () => {
+  test('4v4: players pick a side; bots fill the empty seats; one side alone needs bots on', async () => {
     const a = await online('100000991', 'sq_a');
     const b = await online('100000992', 'sq_b');
     const c = await online('100000993', 'sq_c');
-    const code = await makeRoom(a, { ...SOLO, mode: 'squad' });
+    await withCards(a, 2);
+    const code = await makeRoom(a, { ...DUEL, format: '4v4' });
     await joinRoom(b, code, 2);
     const three = await joinRoom(c, code, 3);
-    assert.deepEqual(three.room.players.map((p) => p.team), [1, 1, 1], 'first free seats');
-    assert.equal(three.room.teams, 2);
+    assert.deepEqual(three.room.players.map((p) => p.team), [1, 2, 1], 'the smaller side first');
+    assert.deepEqual([three.room.teams, three.room.teamSize, three.room.max], [2, 4, 8]);
 
-    a.socket.emit(C.ROOM_START, {});
-    assert.equal(await errorOf(a), 'ROOM_ONE_TEAM');
-    c.socket.emit(C.ROOM_TEAM, { team: 3 });
-    assert.equal(await errorOf(c), 'ROOM_TEAM_FULL', 'Squad has two teams');
     c.socket.emit(C.ROOM_TEAM, { team: 2 });
     await a.inbox.waitFor(S.ROOM_UPDATE, (v) => v.room?.players.find((p) => p.uid === c.uid)?.team === 2);
+    a.socket.emit(C.ROOM_TEAM, { team: 2 });
+    await a.inbox.waitFor(S.ROOM_UPDATE, (v) => v.room?.players.every((p) => p.team === 2));
+    a.socket.emit(C.ROOM_START, {});
+    assert.equal(await errorOf(a), 'ROOM_ONE_TEAM');
+    a.socket.emit(C.ROOM_TEAM, { team: 1 });
+    await a.inbox.waitFor(S.ROOM_UPDATE, (v) => v.room?.players.find((p) => p.uid === a.uid)?.team === 1);
 
+    a.socket.emit(C.ROOM_SETTINGS, { ...DUEL, format: '4v4', bots: true });
+    await a.inbox.waitFor(S.ROOM_UPDATE, (v) => v.room?.bots);
     a.socket.emit(C.ROOM_START, {});
     const [found] = await Promise.all([a, b, c].map((p) => p.inbox.waitFor(S.MATCH_FOUND)));
     assert.equal(found.mode, 'squad');
     assert.equal(found.players.length, 8);
     const teamOf = Object.fromEntries(found.players.map((p) => [p.uid, p.team]));
-    assert.equal(teamOf[a.uid], teamOf[b.uid]);
-    assert.notEqual(teamOf[a.uid], teamOf[c.uid]);
+    assert.equal(teamOf[b.uid], teamOf[c.uid]);
+    assert.notEqual(teamOf[a.uid], teamOf[b.uid]);
     const sizes = Object.values(Object.groupBy(found.players, (p) => p.team)).map((t) => t.length);
     assert.deepEqual(sizes, [4, 4]);
   });
 
-  test('a new mode deals the teams again; bots on fills the lobby', async () => {
-    const a = await online('100000961', 'duo_a');
-    const b = await online('100000962', 'duo_b');
-    const code = await makeRoom(a, { ...SOLO, mode: 'duo' });
-    const two = await joinRoom(b, code, 2);
-    assert.deepEqual(two.room.players.map((p) => p.team), [1, 1]);
-    a.socket.emit(C.ROOM_SETTINGS, { ...SOLO, mode: 'solo', bots: true });
-    const solo = await b.inbox.waitFor(S.ROOM_UPDATE, (v) => v.room?.mode === 'solo');
-    assert.deepEqual(solo.room.players.map((p) => p.team), [null, null]);
-    assert.equal(solo.room.bots, true);
+  test('3v3 short-handed: without bots a 2v1 plays as it is; a format too small for the room is refused', async () => {
+    const a = await online('100000961', 'tri_a');
+    const b = await online('100000962', 'tri_b');
+    const c = await online('100000963', 'tri_c');
+    await withCards(a, 1);
+    const code = await makeRoom(a, { ...DUEL, format: '3v3' });
+    await joinRoom(b, code, 2);
+    await joinRoom(c, code, 3);
+    a.socket.emit(C.ROOM_SETTINGS, { ...DUEL, format: '1v1' });
+    assert.equal(await errorOf(a), 'ROOM_FULL', 'three players do not fit a 1v1');
     a.socket.emit(C.ROOM_START, {});
     const found = await b.inbox.waitFor(S.MATCH_FOUND);
-    assert.equal(found.players.length, 8);
-    assert.equal(found.players.filter((p) => p.isBot).length, 6);
+    assert.equal(found.mode, 'squad');
+    assert.equal(found.players.length, 3, 'no bots');
+    const sizes = Object.values(Object.groupBy(found.players, (p) => p.team)).map((t) => t.length).sort();
+    assert.deepEqual(sizes, [1, 2]);
+  });
+
+  test('Free-for-all: everyone on their own; bots on fills the lobby to ten', async () => {
+    const a = await online('100000941', 'ffa_a');
+    const b = await online('100000942', 'ffa_b');
+    await withCards(a, 1);
+    const code = await makeRoom(a, { ...DUEL, format: '2v2' });
+    const two = await joinRoom(b, code, 2);
+    assert.deepEqual(two.room.players.map((p) => p.team), [1, 2]);
+    a.socket.emit(C.ROOM_SETTINGS, { ...DUEL, format: 'ffa', bots: true });
+    const ffa = await b.inbox.waitFor(S.ROOM_UPDATE, (v) => v.room?.format === 'ffa');
+    assert.deepEqual(ffa.room.players.map((p) => p.team), [null, null]);
+    assert.equal(ffa.room.max, 10);
+    a.socket.emit(C.ROOM_START, {});
+    const found = await b.inbox.waitFor(S.MATCH_FOUND);
+    assert.equal(found.mode, 'solo');
+    assert.equal(found.players.length, 10);
+    assert.equal(found.players.filter((p) => p.isBot).length, 8);
   });
 
   test('a player who blocked someone in the room cannot come in', async () => {

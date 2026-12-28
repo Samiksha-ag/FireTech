@@ -121,8 +121,8 @@ export class MatchmakingQueue {
       const headcount = cfg.TARGET_PLAYERS - slots;
       const waited = now - seed.joinedAt;
       let bots = null;
-      // Team modes always play full teams, so bots take every empty seat.
-      const fill = (n) => (this.teamSize > 1 ? cfg.TARGET_PLAYERS - headcount : n);
+      // Every lobby plays full (ten in Solo, full teams in Duo and Squad): bots take every empty seat.
+      const fill = (n) => (cfg.FILL_LOBBY || this.teamSize > 1 ? cfg.TARGET_PLAYERS - headcount : n);
       if (headcount === cfg.TARGET_PLAYERS) {
         bots = 0;
       } else if (waited >= cfg.BACKFILL_AFTER_MS && headcount >= 2) {

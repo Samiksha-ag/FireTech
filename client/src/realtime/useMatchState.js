@@ -227,6 +227,10 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       buyItem(itemId) {
         emit(C.STORE_BUY, { itemId });
       },
+      /** Store: buy Room Cards (one starts one Custom Room match). */
+      buyRoomCards(count = 1) {
+        emit(C.ROOM_CARD_BUY, { count });
+      },
       /** Wardrobe: { slot: itemId | null } wears or takes off. */
       setOutfit(outfit) {
         emit(C.OUTFIT_SET, { outfit });

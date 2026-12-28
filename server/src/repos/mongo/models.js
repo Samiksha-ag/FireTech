@@ -30,6 +30,7 @@ const userSchema = new Schema(
     track: { type: String, default: null }, // learning track followed
     loadout: { type: [String], default: undefined }, // Knowledge Abilities brought to casual matches
     owned: { type: [String], default: undefined }, // Wardrobe items bought with coins
+    roomCards: { type: Number, default: 0, min: 0 }, // Room Cards: one starts one Custom Room match
     outfit: { type: Schema.Types.Mixed, default: null }, // slot → item id: what the character wears
     daily: { type: Schema.Types.Mixed, default: null }, // today's missions: { day, ids, progress, claimed, bonus, arenas }
     login: { type: Schema.Types.Mixed, default: null }, // login calendar: { last, streak }

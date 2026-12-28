@@ -1,15 +1,16 @@
 // Custom Rooms (shared/constants/rooms.js): a private match among friends.
 // The host makes a room and shares its code; anyone with the code joins (no
 // friendship needed: that's what sharing the code means). The host picks the
-// mode, arena and bots, can remove a player, and starts the match. In Duo and
-// Squad everyone picks a team. After the match the room is still there, so
-// the same group can go again. Rooms live in memory, like parties.
+// format (1v1 to 4v4, or Free-for-all), arena and bots, can remove a player,
+// and starts the match with two or more players, using one Room Card. In the
+// team formats everyone picks a side. After the match the room is still there,
+// so the same group can go again. Rooms live in memory, like parties.
 import { randomInt } from 'node:crypto';
 import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
-import { MODES, ARENAS, teamSizeFor, cleanOutfit, ROOM_MAX_PLAYERS, ROOM_MIN_PLAYERS, ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH, ROOM_IDLE_MS } from '@firetech/shared/constants';
+import { ARENAS, cleanOutfit, roomFormatById, ROOM_MIN_PLAYERS, ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH, ROOM_IDLE_MS } from '@firetech/shared/constants';
 
 export class RoomService {
-  /** code → { code, host, mode, arena, language, bots, members: uid[], team: Map<uid, number>, matchId, touchedAt } */
+  /** code → { code, host, format, arena, language, bots, members: uid[], team: Map<uid, number>, matchId, touchedAt } */
   #rooms = new Map();
   /** uid → code */
   #roomOf = new Map();
@@ -60,7 +61,7 @@ export class RoomService {
     if (this.matches.matchIdFor(uid)) return ERR.ALREADY_IN_MATCH;
     if (this.#roomOf.has(uid)) this.leave(uid); // one room at a time
     const code = this.#newCode();
-    const room = { code, host: uid, mode: MODES.SOLO, arena: ARENAS[0].id, language: null, bots: false, members: [uid], team: new Map(), matchId: null, touchedAt: this.clock.now() };
+    const room = { code, host: uid, format: '1v1', arena: ARENAS[0].id, language: null, bots: false, members: [uid], team: new Map(), matchId: null, touchedAt: this.clock.now() };
     Object.assign(room, pickSettings(settings));
     this.#rooms.set(code, room);
     this.#roomOf.set(uid, code);
@@ -79,7 +80,7 @@ export class RoomService {
     }
     if (room.matchId) return ERR.ROOM_PLAYING;
     if (this.matches.matchIdFor(uid)) return ERR.ALREADY_IN_MATCH;
-    if (room.members.length >= ROOM_MAX_PLAYERS) return ERR.ROOM_FULL;
+    if (room.members.length >= roomFormatById(room.format).max) return ERR.ROOM_FULL;
     // Blocking keeps two players apart, either way round: the same answer as a wrong code.
     const mine = this.profiles.get(uid)?.blocked ?? [];
     if (room.members.some((m) => mine.includes(m) || (this.profiles.get(m)?.blocked ?? []).includes(uid))) return ERR.ROOM_NOT_FOUND;
@@ -111,29 +112,35 @@ export class RoomService {
     return null;
   }
 
-  /** The host changes the mode, arena, language or bots. A new mode deals the teams again. */
+  /**
+   * The host changes the format, arena, language or bots. A new format deals
+   * the teams again. A smaller format than the players in the room is refused:
+   * remove someone first.
+   */
   configure(uid, settings) {
     const room = this.#hosted(uid);
     if (typeof room === 'string') return room;
     if (room.matchId) return ERR.ROOM_PLAYING;
-    const modeBefore = room.mode;
-    Object.assign(room, pickSettings({ ...room, ...settings }));
-    if (room.mode !== modeBefore) room.team.clear();
+    const next = pickSettings({ ...room, ...settings });
+    if (room.members.length > roomFormatById(next.format).max) return ERR.ROOM_FULL;
+    const formatBefore = room.format;
+    Object.assign(room, next);
+    if (room.format !== formatBefore) room.team.clear();
     room.touchedAt = this.clock.now();
     this.#seat(room);
     this.#broadcast(room);
     return null;
   }
 
-  /** Duo and Squad: move to another team, if it has a free seat. */
+  /** Team formats: move to the other team, if it has a free seat. */
   pickTeam(uid, team) {
     const room = this.#rooms.get(this.#roomOf.get(uid));
     if (!room) return ERR.NOT_IN_ROOM;
     if (room.matchId) return ERR.ROOM_PLAYING;
-    const size = teamSizeFor(room.mode);
-    if (size === 1 || team > ROOM_MAX_PLAYERS / size) return ERR.ROOM_TEAM_FULL;
+    const f = roomFormatById(room.format);
+    if (!f.teams || team > f.teams) return ERR.ROOM_TEAM_FULL;
     if (room.team.get(uid) === team) return null;
-    if (this.#teamCount(room, team) >= size) return ERR.ROOM_TEAM_FULL;
+    if (this.#teamCount(room, team) >= f.teamSize) return ERR.ROOM_TEAM_FULL;
     room.team.set(uid, team);
     room.touchedAt = this.clock.now();
     this.#broadcast(room);
@@ -145,22 +152,23 @@ export class RoomService {
     if (typeof room === 'string') return room;
     if (room.matchId) return ERR.ROOM_PLAYING;
     if (room.members.length < ROOM_MIN_PLAYERS) return ERR.ROOM_NOT_ENOUGH;
-    const size = teamSizeFor(room.mode);
+    const f = roomFormatById(room.format);
     let plan;
-    if (size === 1) {
-      plan = { uids: [...room.members], bots: room.bots ? ROOM_MAX_PLAYERS - room.members.length : 0 };
+    if (!f.teams || f.teamSize === 1) {
+      // Free-for-all, or a 1v1 (a two-player Solo): everyone for themselves.
+      if (f.teams && new Set(room.members.map((m) => room.team.get(m))).size < 2) return ERR.ROOM_ONE_TEAM;
+      plan = { uids: [...room.members], bots: room.bots ? f.max - room.members.length : 0 };
     } else {
-      // The teams with players in them; with bots on, all-bot teams fill the lobby.
-      const teams = [];
-      for (let t = 1; t <= ROOM_MAX_PLAYERS / size; t++) {
-        const members = room.members.filter((m) => room.team.get(m) === t);
-        if (members.length || room.bots) teams.push(members);
-      }
-      if (teams.filter((t) => t.length).length < 2 && !room.bots) return ERR.ROOM_ONE_TEAM;
-      plan = { uids: teams.flat(), teams, bots: teams.map((t) => size - t.length) };
+      // Two teams. Short a player? Bots on fills the seat; bots off plays short-handed (a 2v1 is fine).
+      const teams = [1, 2].map((t) => room.members.filter((m) => room.team.get(m) === t));
+      if (teams.some((t) => !t.length) && !room.bots) return ERR.ROOM_ONE_TEAM;
+      plan = { uids: teams.flat(), teams, bots: teams.map((t) => (room.bots ? f.teamSize - t.length : 0)) };
     }
-    const matchId = this.matches.startRoomMatch({ ...plan, mode: room.mode, arena: room.arena, language: room.language, room: room.code });
+    if (!this.profiles.roomCardsOf(uid)) return ERR.NO_ROOM_CARD;
+    const matchId = this.matches.startRoomMatch({ ...plan, mode: f.mode, arena: room.arena, language: room.language, room: room.code });
     if (!matchId) return ERR.PLAYER_BUSY; // someone is in another match
+    this.profiles.useRoomCard(uid); // only once the match is really on
+    this.out.toUser(uid, S.PROFILE_UPDATE, this.profiles.view(uid));
     room.matchId = matchId;
     room.touchedAt = this.clock.now();
     this.#broadcast(room);
@@ -189,21 +197,18 @@ export class RoomService {
     this.#broadcast(room);
   }
 
-  /** Duo and Squad: everyone without a team takes the first free seat. */
+  /** Team formats: everyone without a team takes a seat on the smaller side (team 1 on a tie). */
   #seat(room) {
-    const size = teamSizeFor(room.mode);
-    if (size === 1) {
+    const f = roomFormatById(room.format);
+    if (!f.teams) {
       room.team.clear();
       return;
     }
     for (const m of room.members) {
       if (room.team.has(m)) continue;
-      for (let t = 1; t <= ROOM_MAX_PLAYERS / size; t++) {
-        if (this.#teamCount(room, t) < size) {
-          room.team.set(m, t);
-          break;
-        }
-      }
+      const [a, b] = [this.#teamCount(room, 1), this.#teamCount(room, 2)];
+      const t = a <= b ? 1 : 2;
+      if (this.#teamCount(room, t) < f.teamSize) room.team.set(m, t);
     }
   }
 
@@ -237,17 +242,18 @@ export class RoomService {
   }
 
   #view(room) {
-    const size = teamSizeFor(room.mode);
+    const f = roomFormatById(room.format);
     return {
       code: room.code,
       host: room.host,
-      mode: room.mode,
+      format: room.format,
       arena: room.arena,
       language: room.language,
       bots: room.bots,
       playing: Boolean(room.matchId),
-      teams: size === 1 ? 0 : ROOM_MAX_PLAYERS / size,
-      max: ROOM_MAX_PLAYERS,
+      teams: f.teams,
+      teamSize: f.teamSize,
+      max: f.max,
       players: room.members.map((uid) => {
         const p = this.profiles.get(uid);
         return { uid, username: p?.username ?? uid, characterId: p?.characterId ?? null, level: p?.level ?? 0, outfit: cleanOutfit(p?.outfit, p?.owned ?? []), team: room.team.get(uid) ?? null };
@@ -257,6 +263,6 @@ export class RoomService {
 }
 
 /** Only the settings a host may set, already checked by the schema. */
-function pickSettings({ mode, arena, language = null, bots = false }) {
-  return { mode, arena, language, bots: Boolean(bots) };
+function pickSettings({ format, arena, language = null, bots = false }) {
+  return { format, arena, language, bots: Boolean(bots) };
 }

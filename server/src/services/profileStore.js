@@ -115,6 +115,39 @@ export class ProfileStore {
     return ok;
   }
 
+  /** Room Cards: bought with coins like an item (the same atomic check), as many as `count`. @returns {Promise<boolean>} */
+  async buyRoomCards(uid, count, cost) {
+    const p = this.#profiles.get(uid);
+    if (!p || p.coins < cost) return false;
+    p.coins -= cost;
+    p.roomCards = (p.roomCards ?? 0) + count;
+    if (!this.#repo || p.dev) return true;
+    let ok = false;
+    try {
+      ok = await this.#repo.buyRoomCards(uid, count, cost);
+    } catch (err) {
+      this.#log?.error('could not save a Room Card purchase', { uid, err });
+    }
+    if (!ok) {
+      p.coins += cost;
+      p.roomCards -= count;
+    }
+    return ok;
+  }
+
+  roomCardsOf(uid) {
+    return this.#profiles.get(uid)?.roomCards ?? 0;
+  }
+
+  /** A custom match started: one Room Card used. The cache first (so it can't start two on one card), then the repository. */
+  useRoomCard(uid) {
+    const p = this.#profiles.get(uid);
+    if (!p || !(p.roomCards > 0)) return false;
+    p.roomCards -= 1;
+    if (this.#repo && !p.dev) this.#repo.useRoomCard(uid).catch((err) => this.#log?.error('could not save a used Room Card', { uid, err }));
+    return true;
+  }
+
   /** What the character wears (already checked by the Wardrobe). Written through. */
   setOutfit(uid, outfit) {
     const p = this.#profiles.get(uid);
@@ -326,6 +359,7 @@ export class ProfileStore {
       loadout: [...(p.loadout ?? [])],
       owned: [...(p.owned ?? [])],
       outfit: cleanOutfit(p.outfit, p.owned ?? []),
+      roomCards: p.roomCards ?? 0,
       showdown: p.showdown ? { ...p.showdown } : null,
       // Never the email hash: only what the player chose to show.
       campus: p.campus ? { college: p.campus.college, graduationYear: p.campus.graduationYear, verifiedAt: p.campus.verifiedAt } : null,

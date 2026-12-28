@@ -3,7 +3,7 @@
 // through the `out` port (realtime/emitters.js) and to storage only through
 // `persistence` and `profiles`.
 import { randomUUID } from 'node:crypto';
-import { MODES, RANKED_MODES, teamSizeFor, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked, learningLevel, nextStreak, WAR_MODE, abilitiesAllowed, unlockedAbilities, LOADOUT_SIZE, cleanOutfit } from '@firetech/shared/constants';
+import { MODES, RANKED_MODES, teamSizeFor, RANKED_MIN_LEVEL, CHARACTERS, LEARNING_TIERS, MATCHMAKING, characterById, matchFormatFor, tierForLevel, topicOf, topicUnlocked, learningLevel, nextStreak, WAR_MODE, abilitiesAllowed, unlockedAbilities, LOADOUT_SIZE, cleanOutfit, lobbySizeFor } from '@firetech/shared/constants';
 import { SERVER_EVENTS as S, INTERNAL_EVENTS as I, ERROR_CODES as ERR } from '@firetech/shared/events';
 import { Match } from '../game/Match.js';
 import { MatchRegistry } from '../game/MatchRegistry.js';
@@ -172,7 +172,7 @@ export class MatchService {
       this.#queues.set(key, {
         queue: new MatchmakingQueue({
           key,
-          config: { ...(ranked ? { TIER_REACH_MAX: MATCHMAKING.RANKED_TIER_REACH_MAX } : {}), ...this.matchmakingConfig },
+          config: { TARGET_PLAYERS: lobbySizeFor(mode), ...(ranked ? { TIER_REACH_MAX: MATCHMAKING.RANKED_TIER_REACH_MAX } : {}), ...this.matchmakingConfig },
           teamSize,
         }),
         mode,

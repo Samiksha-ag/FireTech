@@ -5,32 +5,36 @@ import { roomSeats, roomStartBlock, botsText } from '../src/features/room/roomTe
 import { captureRoomCode, takeRoomCode, roomUrl, roomMessage } from '../src/lib/roomLink.js';
 
 const player = (uid, team = null) => ({ uid, username: `p${uid}`, characterId: 'pixel', level: 3, team });
-const room = (extra) => ({ code: 'ABC234', host: '1', mode: 'solo', arena: 'dsa', language: null, bots: false, playing: false, teams: 0, max: 8, players: [player('1'), player('2')], ...extra });
+const room = (extra) => ({ code: 'ABC234', host: '1', format: 'ffa', arena: 'dsa', language: null, bots: false, playing: false, teams: 0, teamSize: 1, max: 10, players: [player('1'), player('2')], ...extra });
+const four = (players) => room({ format: '4v4', teams: 2, teamSize: 4, max: 8, players });
 
 describe('custom room page', () => {
-  test('solo: one list of eight seats; squad: two teams of four', () => {
-    const solo = roomSeats(room());
-    assert.equal(solo.length, 1);
-    assert.equal(solo[0].seats.length, 8);
-    assert.deepEqual(solo[0].seats.slice(0, 3).map((s) => s?.uid ?? null), ['1', '2', null]);
+  test('Free-for-all: one list of ten seats; 4v4: two teams of four; 3v3: two of three', () => {
+    const ffa = roomSeats(room());
+    assert.equal(ffa.length, 1);
+    assert.equal(ffa[0].seats.length, 10);
+    assert.deepEqual(ffa[0].seats.slice(0, 3).map((s) => s?.uid ?? null), ['1', '2', null]);
 
-    const squad = roomSeats(room({ mode: 'squad', teams: 2, players: [player('1', 1), player('2', 2), player('3', 1)] }));
+    const squad = roomSeats(four([player('1', 1), player('2', 2), player('3', 1)]));
     assert.deepEqual(squad.map((t) => t.team), [1, 2]);
     assert.deepEqual(squad[0].seats.map((s) => s?.uid ?? null), ['1', '3', null, null]);
     assert.deepEqual(squad[1].seats.map((s) => s?.uid ?? null), ['2', null, null, null]);
-    assert.equal(roomSeats(room({ mode: 'duo', teams: 4 })).length, 4);
+    assert.deepEqual(roomSeats(room({ format: '3v3', teams: 2, teamSize: 3, max: 6 })).map((t) => t.seats.length), [3, 3]);
     assert.deepEqual(roomSeats(null), []);
   });
 
-  test('the host can start with two players, on two teams or with bots', () => {
-    assert.equal(roomStartBlock(room()), null);
-    assert.match(roomStartBlock(room({ players: [player('1')] })), /at least 2/);
-    assert.match(roomStartBlock(room({ playing: true })), /match is on/);
-    const oneTeam = room({ mode: 'squad', teams: 2, players: [player('1', 1), player('2', 1)] });
-    assert.match(roomStartBlock(oneTeam), /one team/);
-    assert.equal(roomStartBlock({ ...oneTeam, bots: true }), null);
-    assert.match(botsText(room({ bots: true })), /fill the lobby to 8/);
-    assert.match(botsText(room({ mode: 'duo' })), /empty seats in your teams/);
+  test('the host starts with two players on two sides (or bots) and a Room Card', () => {
+    assert.equal(roomStartBlock(room(), 1), null);
+    assert.match(roomStartBlock(room(), 0), /Room Card/);
+    assert.match(roomStartBlock(room({ players: [player('1')] }), 1), /at least 2/);
+    assert.match(roomStartBlock(room({ playing: true }), 1), /match is on/);
+    const oneTeam = four([player('1', 1), player('2', 1)]);
+    assert.match(roomStartBlock(oneTeam, 1), /one team/);
+    assert.equal(roomStartBlock({ ...oneTeam, bots: true }, 1), null);
+    assert.match(roomStartBlock(room({ format: '1v1', teams: 2, teamSize: 1, max: 2, bots: true, players: [player('1', 1), player('2', 1)] }), 1), /one team/, 'bots never join a 1v1');
+    assert.match(botsText(room({ bots: true })), /fill the lobby to 10/);
+    assert.match(botsText({ format: '3v3', bots: false }), /2v1 is fine/);
+    assert.match(botsText({ format: '1v1', bots: true }), /two of you/);
   });
 
   test('codes typed by hand: lower case and spaces are fine', () => {

@@ -313,6 +313,20 @@ describe('match persistence', () => {
     assert.equal(after.coins, 500 - 150 + 90);
   });
 
+  test('Room Cards: bought only with enough coins; used one at a time, never below zero', async () => {
+    const u = user(95);
+    await db.users.create(u);
+    assert.equal((await db.users.findProfile(u.uid)).roomCards, 0);
+    assert.equal(await db.users.buyRoomCards(u.uid, 1, 500), false, 'no coins yet');
+    await db.models.User.updateOne({ uid: u.uid }, { $set: { coins: 1200 } });
+    assert.equal(await db.users.buyRoomCards(u.uid, 2, 1000), true);
+    await db.users.useRoomCard(u.uid);
+    await db.users.useRoomCard(u.uid);
+    await db.users.useRoomCard(u.uid);
+    const after = await db.users.findProfile(u.uid);
+    assert.deepEqual([after.coins, after.roomCards], [200, 0]);
+  });
+
   test('Proof-of-Skill: rated history with only the answer fields, and a card id that belongs to one player', async () => {
     const [a, b] = [user(55), user(56)];
     await db.users.create(a);

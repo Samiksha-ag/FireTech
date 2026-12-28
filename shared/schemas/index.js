@@ -2,7 +2,7 @@
 // Strict objects: unknown keys are rejected, never silently passed through.
 import { z } from 'zod';
 import { CLIENT_EVENTS as C } from '../events.js';
-import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, REPORT_REASONS, TRACK_IDS, ABILITY_IDS, LOADOUT_SIZE, COMMUNITY, DIFFICULTIES, REJECT_REASON_IDS, CHAT, QUICK_CHAT_IDS, VOICE, WARDROBE, OUTFIT_SLOTS, MISSIONS, MAX_PARTY_SIZE, PARTY_CODE_RULE, ROOM_CODE_RULE, ROOM_MAX_PLAYERS, MAIL_ID_RULE, PASS_TIERS } from '../constants/index.js';
+import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, REPORT_REASONS, TRACK_IDS, ABILITY_IDS, LOADOUT_SIZE, COMMUNITY, DIFFICULTIES, REJECT_REASON_IDS, CHAT, QUICK_CHAT_IDS, VOICE, WARDROBE, OUTFIT_SLOTS, MISSIONS, MAX_PARTY_SIZE, PARTY_CODE_RULE, ROOM_CODE_RULE, ROOM_FORMAT_IDS, ROOM_CARD, MAIL_ID_RULE, PASS_TIERS } from '../constants/index.js';
 
 const itemId = z.enum(WARDROBE.map((i) => i.id));
 
@@ -12,7 +12,7 @@ const gameUid = z.string().regex(/^\d{9}$/); // players only: bots have no UID
 // A Custom Room's settings, from the host.
 const roomSettings = z
   .object({
-    mode: z.enum(Object.values(MODES)),
+    format: z.enum(ROOM_FORMAT_IDS),
     arena: z.enum(ARENAS.map((a) => a.id)),
     language: z.enum(LANGUAGES.map((l) => l.id)).nullable().default(null),
     bots: z.boolean().default(false),
@@ -64,7 +64,8 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.ROOM_JOIN]: z.object({ code: z.string().regex(ROOM_CODE_RULE) }).strict(),
   [C.ROOM_LEAVE]: z.object({}).strict(),
   [C.ROOM_KICK]: z.object({ uid: gameUid }).strict(),
-  [C.ROOM_TEAM]: z.object({ team: z.number().int().min(1).max(ROOM_MAX_PLAYERS / 2) }).strict(),
+  [C.ROOM_TEAM]: z.object({ team: z.number().int().min(1).max(2) }).strict(),
+  [C.ROOM_CARD_BUY]: z.object({ count: z.number().int().min(1).max(ROOM_CARD.maxBuy) }).strict(),
   [C.ROOM_START]: z.object({}).strict(),
   [C.MAIL_READ]: z.object({ id: z.string().regex(MAIL_ID_RULE) }).strict(),
   [C.MAIL_CLAIM]: z.object({ id: z.string().regex(MAIL_ID_RULE).nullable() }).strict(),

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { WARDROBE, OUTFIT_SLOTS, SLOT_NAMES, characterById, itemById } from '@firetech/shared/constants';
+import { WARDROBE, OUTFIT_SLOTS, SLOT_NAMES, ROOM_CARD, characterById, itemById } from '@firetech/shared/constants';
 import GameScreen from '../../components/GameScreen.jsx';
 import TurntableFigure from '../../components/TurntableFigure.jsx';
 import ItemIcon from '../../components/outfit/ItemIcon.jsx';
@@ -13,8 +13,8 @@ import { RARITY_LOOK, SLOT_ICONS, itemStatus, tryOn, shelf } from './storeText.j
  * Everything here is for looks only. Legend pieces need a high level and many
  * matches, so they mark a player who has played a lot.
  */
-export default function StoreScreen({ me, profile, characterId, onBuy, onWear, onPass = null, onClose }) {
-  const [slot, setSlot] = useState('top');
+export default function StoreScreen({ me, profile, characterId, onBuy, onWear, onPass = null, onBuyCards = null, startTab = 'top', onClose }) {
+  const [slot, setSlot] = useState(startTab);
   const [pickedId, setPickedId] = useState(null);
   const [sure, setSure] = useState(false); // buying asks twice
   const [wearNext, setWearNext] = useState(null); // put on what was just bought
@@ -52,7 +52,10 @@ export default function StoreScreen({ me, profile, characterId, onBuy, onWear, o
     }
   }
 
-  const tabs = OUTFIT_SLOTS.map((s) => ({ id: s, label: SLOT_NAMES[s], icon: SLOT_ICONS[s], badge: outfit[s] ? '✓' : null }));
+  const tabs = [
+    ...OUTFIT_SLOTS.map((s) => ({ id: s, label: SLOT_NAMES[s], icon: SLOT_ICONS[s], badge: outfit[s] ? '✓' : null })),
+    ...(onBuyCards ? [{ id: 'cards', label: 'Cards', icon: '🔑', badge: profile?.roomCards ? String(profile.roomCards) : null }] : []),
+  ];
   const rarity = picked ? RARITY_LOOK[picked.rarity] : null;
 
   return (
@@ -72,6 +75,9 @@ export default function StoreScreen({ me, profile, characterId, onBuy, onWear, o
       }}
       scroll={false}
     >
+      {slot === 'cards' ? (
+        <CardsShelf profile={profile} onBuy={onBuyCards} />
+      ) : (
       <div className="grid h-full grid-cols-[minmax(150px,38%)_1fr] gap-2 lg:gap-4 portrait:grid-cols-1 portrait:grid-rows-[46%_1fr]">
         {/* you, trying it on */}
         <div className="relative min-h-0">
@@ -108,7 +114,73 @@ export default function StoreScreen({ me, profile, characterId, onBuy, onWear, o
           ))}
         </div>
       </div>
+      )}
     </GameScreen>
+  );
+}
+
+/**
+ * Room Cards: one starts one Custom Room match (the host's card; joining is
+ * free). Bought with coins earned by playing, never with money.
+ */
+function CardsShelf({ profile, onBuy }) {
+  const [count, setCount] = useState(1);
+  const [sure, setSure] = useState(false);
+  const have = profile?.roomCards ?? 0;
+  const coins = profile?.coins ?? 0;
+  const cost = ROOM_CARD.price * count;
+  const short = coins < cost;
+  useEffect(() => setSure(false), [count, have]);
+  return (
+    <div className="mx-auto grid h-full max-w-3xl items-center gap-3 sm:grid-cols-[minmax(180px,40%)_1fr]">
+      <div className="clip-corner relative mx-auto aspect-[3/4] w-40 overflow-hidden border-2 border-accent shadow-[0_0_40px_-8px] shadow-orange-500 sm:w-48 lg:w-56" style={{ background: 'linear-gradient(160deg, #ff5a1f, #ffb400 55%, #1a1210)' }}>
+        <div aria-hidden className="absolute inset-2 border border-ink/40" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-ink">
+          <span aria-hidden className="text-5xl lg:text-6xl">🔑</span>
+          <span className="mt-1 font-display text-xl font-bold uppercase tracking-[0.2em] lg:text-2xl">Room Card</span>
+          <span className="font-display text-[10px] font-bold uppercase tracking-[0.3em] opacity-75">FireTech · Custom</span>
+        </div>
+        <span className="absolute right-2 top-2 bg-ink px-1.5 font-mono text-xs font-bold text-accent">×{have}</span>
+      </div>
+      <div className="clip-corner border border-line bg-panel/90 p-3 lg:p-4">
+        <h2 className="font-display text-xl font-bold uppercase tracking-wider">Room Card</h2>
+        <p className="mt-1 text-xs text-fg/80 lg:text-sm">Host a private match with friends: 1v1, 2v2, 3v3, 4v4 or Free-for-all. One card is used when you, the host, start a match. Joining someone's room is free.</p>
+        <p className="mt-2 text-sm">
+          You have <b className="text-accent">{have}</b> card{have === 1 ? '' : 's'}.
+        </p>
+        <div className="mt-2 flex items-center gap-2" role="group" aria-label="How many">
+          <button type="button" onClick={() => setCount((n) => Math.max(1, n - 1))} disabled={count <= 1} className="clip-corner-sm size-8 border border-line font-bold disabled:opacity-40" aria-label="One fewer">
+            −
+          </button>
+          <span className="w-8 text-center font-mono text-lg font-bold">{count}</span>
+          <button type="button" onClick={() => setCount((n) => Math.min(ROOM_CARD.maxBuy, n + 1))} disabled={count >= ROOM_CARD.maxBuy} className="clip-corner-sm size-8 border border-line font-bold disabled:opacity-40" aria-label="One more">
+            +
+          </button>
+          <span className="ml-auto font-mono text-sm">
+            <span className="text-accent">◆</span> {cost}
+          </span>
+        </div>
+        {short ? (
+          <p className="clip-corner-sm mt-2 w-full border border-line py-2 text-center font-display text-sm font-bold uppercase tracking-wider text-muted">
+            Need <span className="text-accent">◆ {cost - coins}</span> more · play to earn
+          </p>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              if (!sure) return setSure(true);
+              setSure(false);
+              onBuy(count);
+            }}
+            className="clip-corner-sm mt-2 w-full py-2 font-display text-sm font-bold uppercase tracking-wider text-ink lg:py-2.5 lg:text-base"
+            style={{ background: 'linear-gradient(100deg, #ff5a1f, #ffb400)' }}
+          >
+            {sure ? `Tap again · ◆ ${cost}` : `Buy ${count} · ◆ ${cost}`}
+          </button>
+        )}
+        <p className="mt-2 text-[10px] text-muted">Coins come only from playing. Nothing here is sold for money.</p>
+      </div>
+    </div>
   );
 }
 

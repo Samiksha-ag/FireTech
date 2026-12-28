@@ -14,6 +14,8 @@
 //   setLoadout(uid, abilityIds): Promise<void>
 //   buyItem(uid, itemId, price): Promise<boolean>        // false: not enough coins, or already owned; nothing changes
 //   setOutfit(uid, outfit): Promise<void>
+//   buyRoomCards(uid, count, cost): Promise<boolean>    // false: not enough coins; nothing changes
+//   useRoomCard(uid): Promise<void>                      // one card fewer (never below zero)
 //   setDaily(uid, daily): Promise<void>                  // today's missions and their progress
 //   grant(uid, coins, set, items?): Promise<boolean>      // a reward: coins (and Wardrobe items) added and the claim mark set, in one update
 //   setPass(uid, pass): Promise<void>                    // Tech Pass progress: { season, xp }
@@ -81,6 +83,7 @@ export const NEW_PROFILE = Object.freeze({
   track: null, // the learning track followed, or null
   loadout: Object.freeze([]), // Knowledge Abilities brought to casual matches (up to two ids)
   owned: Object.freeze([]), // Wardrobe items bought in the Store
+  roomCards: 0, // Room Cards bought in the Store: one starts one Custom Room match
   outfit: Object.freeze({}), // what the character wears: slot → item id
   daily: null, // today's missions: { day, ids, progress, claimed, bonus, arenas }
   login: null, // the login calendar: { last: 'YYYY-MM-DD', streak: 1..7 }
@@ -208,6 +211,19 @@ export class MemoryUserRepo {
     Object.assign(u, structuredClone(set));
     if (items.length) u.owned = [...new Set([...(u.owned ?? []), ...items])];
     return true;
+  }
+
+  async buyRoomCards(uid, count, cost) {
+    const u = this.#byUid.get(uid);
+    if (!u || u.coins < cost) return false;
+    u.coins -= cost;
+    u.roomCards = (u.roomCards ?? 0) + count;
+    return true;
+  }
+
+  async useRoomCard(uid) {
+    const u = this.#byUid.get(uid);
+    if (u && u.roomCards > 0) u.roomCards -= 1;
   }
 
   async setPass(uid, pass) {

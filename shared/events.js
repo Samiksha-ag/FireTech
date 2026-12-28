@@ -15,9 +15,10 @@ export const CLIENT_EVENTS = Object.freeze({
   ROOM_JOIN: 'room:join', // join a Custom Room by its code
   ROOM_LEAVE: 'room:leave',
   ROOM_KICK: 'room:kick', // the host removes a player
-  ROOM_SETTINGS: 'room:settings', // the host changes the mode, arena, language or bots
+  ROOM_SETTINGS: 'room:settings', // the host changes the format, arena, language or bots
   ROOM_TEAM: 'room:team', // Duo and Squad: move to another team
-  ROOM_START: 'room:start', // the host starts the match
+  ROOM_START: 'room:start', // the host starts the match (uses one of their Room Cards)
+  ROOM_CARD_BUY: 'room:card:buy', // { count }: buy Room Cards in the Store with coins
   MAIL_READ: 'mail:read', // open a mail: it's read
   MAIL_CLAIM: 'mail:claim', // take a mail's coins: { id }, or { id: null } for every mail at once
   MAIL_DELETE: 'mail:delete', // { id }, or { id: null } for every read mail with nothing left to claim
@@ -202,6 +203,7 @@ export const ERROR_CODES = Object.freeze({
   ROOM_TEAM_FULL: 'ROOM_TEAM_FULL',
   NOT_IN_ROOM: 'NOT_IN_ROOM',
   NOT_ROOM_MEMBER: 'NOT_ROOM_MEMBER',
+  NO_ROOM_CARD: 'NO_ROOM_CARD',
   NO_SUCH_MAIL: 'NO_SUCH_MAIL',
   MAIL_HAS_COINS: 'MAIL_HAS_COINS',
   NOT_IN_CUP: 'NOT_IN_CUP',
@@ -318,7 +320,7 @@ export const ERROR_MESSAGES = Object.freeze({
   PARTY_NOT_READY: 'Wait until everyone in your party taps Ready.',
   LINK_INVALID: 'That party link has expired or the party is closed.',
   ROOM_NOT_FOUND: 'No room has that code. Check it with the host.',
-  ROOM_FULL: 'That room is full (8 players).',
+  ROOM_FULL: 'That room is full.',
   ROOM_PLAYING: 'That room is in a match right now. Try again when it ends.',
   ROOM_HOST_ONLY: 'Only the room host can do that.',
   ROOM_NOT_ENOUGH: 'You need at least 2 players to start. Share the code!',
@@ -326,6 +328,7 @@ export const ERROR_MESSAGES = Object.freeze({
   ROOM_TEAM_FULL: 'That team is full.',
   NOT_IN_ROOM: 'You are not in a room.',
   NOT_ROOM_MEMBER: 'That player is not in your room.',
+  NO_ROOM_CARD: 'You need a Room Card to start. Buy one in the Store (Cards tab) with coins.',
   NO_SUCH_MAIL: 'That mail is gone (it may have expired).',
   MAIL_HAS_COINS: 'Claim the coins first: deleting would throw them away.',
   IN_CUP: "You're in a Friends Cup: your matches start from the cup. Leave it to play normal matches.",
