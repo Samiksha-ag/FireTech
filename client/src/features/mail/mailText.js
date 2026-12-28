@@ -1,6 +1,6 @@
 const DAY = 24 * 60 * 60_000;
 
-export const MAIL_ICONS = Object.freeze({ welcome: '🎁', level: '⭐', news: '📣' });
+export const MAIL_ICONS = Object.freeze({ welcome: '🎁', gift: '🔑', level: '⭐', news: '📣' });
 
 /** When a mail came, in a few words. */
 export function sentText(sentAt, now) {
@@ -24,3 +24,17 @@ export function expiryText(expiresAt, now) {
 
 /** Coins waiting across the whole inbox. */
 export const coinsWaiting = (mail) => (mail ?? []).filter((m) => m.coins > 0 && !m.claimed).reduce((n, m) => n + m.coins, 0);
+
+/** Room Cards waiting across the whole inbox. */
+export const cardsWaiting = (mail) => (mail ?? []).filter((m) => m.roomCards > 0 && !m.claimed).reduce((n, m) => n + m.roomCards, 0);
+
+/** Mails with a gift still to claim (coins or Room Cards). */
+export const giftsWaiting = (mail) => (mail ?? []).filter((m) => (m.coins > 0 || m.roomCards > 0) && !m.claimed).length;
+
+/** What a mail holds, in a few words: "◆ 200", "🔑 ×1", "◆ 100 · 🔑 ×1", or ''. */
+export function giftText(m) {
+  const parts = [];
+  if (m.coins > 0) parts.push(`◆ ${m.coins}`);
+  if (m.roomCards > 0) parts.push(`🔑 ×${m.roomCards}`);
+  return parts.join(' · ');
+}

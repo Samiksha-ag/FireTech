@@ -66,7 +66,12 @@ export function createHttpApp({ auth, corsOrigins, cookie, clock, log, health, t
     next();
   });
 
-  app.get('/api/v1/health', (req, res) => res.json({ ok: true, ...health() }));
+  /** 503 while the database is unreachable, so an uptime monitor (DEPLOY.md) raises the alarm. */
+  app.get('/api/v1/health', (req, res) => {
+    const h = health();
+    const ok = h.db !== 'down';
+    res.status(ok ? 200 : 503).json({ ok, ...h });
+  });
 
   /**
    * One page view, sent by the client as a beacon on load. No body, no cookie,

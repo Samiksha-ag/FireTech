@@ -68,7 +68,9 @@ describe('PassService', () => {
   test('matches add Pass XP; Custom Rooms, void matches and leavers add none', async () => {
     const t = await setup();
     await t.join('100000901');
-    assert.deepEqual(t.last(S.PASS, '100000901'), { season: { id: 's1', number: 1, name: S1.name, endsInMs: S1.endsAt - IN_S1 }, next: null, xp: 0, tier: 0, perTier: 100, claimed: [] });
+    const first = t.last(S.PASS, '100000901');
+    assert.deepEqual({ ...first, next: undefined }, { season: { id: 's1', number: 1, name: S1.name, endsInMs: S1.endsAt - IN_S1 }, next: undefined, xp: 0, tier: 0, perTier: 100, claimed: [] });
+    assert.deepEqual(first.next, PASS_SEASONS[1] ? { id: PASS_SEASONS[1].id, number: 2, name: PASS_SEASONS[1].name, startsInMs: PASS_SEASONS[1].startsAt - IN_S1 } : null, 'the next season is announced');
     t.play('100000901', { placement: 1, correct: 20 });
     await t.settle();
     assert.equal(t.last(S.PASS, '100000901').xp, 65);

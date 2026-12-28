@@ -23,9 +23,11 @@ export const EMOTE_MOVES = Object.freeze({
   inferno: { body: { y: [0, -12, -9, -12, 0], scale: [1, 1.04, 1.04, 1.04, 1] }, left: [0, 170, 160, 170, 0], right: [0, -170, -160, -170, 0], burst: true },
   // Tech Pass Season 1: a salute, then a fist up
   salute: { body: { y: [0, -2, -2, -2, -10, 0] }, left: [0, 8, 8, 8, 20, 0], right: [0, -135, -135, -135, -165, 0] },
+  // Tech Pass Season 2: both hands hammer an invisible keyboard
+  typing: { body: { y: [0, -2, 0, -2, 0, -2, 0, -2, 0] }, left: [0, 70, 50, 70, 50, 70, 50, 70, 0], right: [0, -50, -70, -50, -70, -50, -70, -50, 0] },
   // Not for sale: the MVP card's move for a bot, or a player with no emote equipped.
   victory: { body: { y: [0, -14, 0, -14, 0] }, left: [0, 20, 20, 20, 0], right: [0, -165, -150, -165, 0] },
 });
 
 /** The picture on each emote's Store tile and in the lobby's emote list. */
-export const EMOTE_ICONS = Object.freeze({ wave: '👋', fistpump: '✊', shrug: '🤷', cheer: '🙌', flex: '💪', hop: '🐇', dance: '🕺', spin: '🌀', inferno: '🔥', salute: '🫡', victory: '🏆' });
+export const EMOTE_ICONS = Object.freeze({ wave: '👋', fistpump: '✊', shrug: '🤷', cheer: '🙌', flex: '💪', hop: '🐇', dance: '🕺', spin: '🌀', inferno: '🔥', salute: '🫡', typing: '⌨️', victory: '🏆' });

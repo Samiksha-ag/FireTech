@@ -177,8 +177,8 @@ export class MongoUserRepo {
   }
 
   /** A reward: coins in and the claim mark ({ daily } or { login }) set in one update. */
-  async grant(uid, coins, set, items = []) {
-    const update = { $inc: { coins }, $set: set };
+  async grant(uid, coins, set, items = [], roomCards = 0) {
+    const update = { $inc: { coins, ...(roomCards ? { roomCards } : {}) }, $set: set };
     if (items.length) update.$addToSet = { owned: { $each: items } }; // never $set: a Store buy may land meanwhile
     const r = await this.User.updateOne({ uid }, update);
     return r.matchedCount === 1;

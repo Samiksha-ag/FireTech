@@ -44,6 +44,10 @@ describe('Tech Pass page', () => {
     assert.ok(during.includes(cap.id));
     assert.ok(!shelf(WARDROBE, 'head', [], S1.endsAt + 1).some((i) => i.id === cap.id), 'gone after the season');
     assert.ok(shelf(WARDROBE, 'head', [cap.id], S1.endsAt + 1).some((i) => i.id === cap.id), 'still yours');
+    const s2 = PASS_SEASONS[1];
+    const headset = WARDROBE.find((i) => i.pass === 's2' && i.slot === 'head');
+    assert.ok(!shelf(WARDROBE, 'head', [], S1.startsAt + 1).some((i) => i.id === headset.id), 'next season stays a surprise');
+    assert.ok(shelf(WARDROBE, 'head', [], s2.startsAt + 1).some((i) => i.id === headset.id), 'shown once it starts');
   });
 
   test('the reducer keeps the pass with local times; the reward toast names the items', () => {

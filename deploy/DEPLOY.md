@@ -285,7 +285,8 @@ sudo -u firetech env ENV_FILE=/etc/firetech/firetech.env npm run announce -- sto
 ## Tech Pass seasons
 
 The Tech Pass runs in seasons, set in `shared/constants/pass.js` (`PASS_SEASONS`).
-Season 1 "Ignition" runs from 26 Dec 2026 to 1 Mar 2027 (India time).
+Season 1 "Ignition" runs from 26 Dec 2026 to 1 Mar 2027, Season 2 "Neon Circuit"
+from 1 Mar 2027 to 1 May 2027 (India time). Season 3 is needed before 1 May 2027.
 
 - When a season ends, every tier a player reached but did not claim is paid out by
   itself the next time they open the game. Nothing is lost.
@@ -294,3 +295,68 @@ Season 1 "Ignition" runs from 26 Dec 2026 to 1 Mar 2027 (India time).
   (`passItem(..., 's2')`) and an entry in `PASS_SEASONS` that starts when the last
   one ends. Then push and run `bash /opt/firetech/deploy/update.sh` as usual.
 - Nothing in the pass is sold: the only way up is to play matches.
+
+## Backups
+
+Atlas M0 (the free tier) keeps no backups of its own, so the VM copies the whole
+database every night at 03:00 India time into `/var/backups/firetech`, one gzipped
+file per night (`firetech-2026-12-28_2130.ndjson.gz`, UTC time), keeping the newest 14.
+A backup holds player data (emails, password hashes): never commit one, never
+share one. `.gitignore` already keeps `backups/` and `*.ndjson.gz` out of git.
+
+Set it up once, on the VM:
+
+```bash
+sudo install -d -o firetech -g firetech -m 750 /var/backups/firetech
+sudo cp /opt/firetech/deploy/firetech-backup.service /opt/firetech/deploy/firetech-backup.timer /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now firetech-backup.timer
+sudo systemctl start firetech-backup.service && sudo journalctl -u firetech-backup -n 20 --no-pager
+```
+
+The last line takes a backup straight away and prints `Backup saved: ...` with the
+document count of each collection. Check the timer with `systemctl list-timers firetech-backup`
+and the files with:
+
+```bash
+cd /opt/firetech && sudo -u firetech env ENV_FILE=/etc/firetech/firetech.env npm run backup -- --dir /var/backups/firetech --list
+```
+
+### A copy off the VM (weekly, on your laptop)
+
+If the VM itself is lost, its backups go with it. Once a week, copy them to your
+laptop (outside the repo). The ubuntu user first needs to read the folder, once:
+`sudo usermod -aG firetech ubuntu`, then log out and back in. In PowerShell:
+
+```powershell
+mkdir C:\dev\FireTech-backups -Force; scp -i $HOME\.ssh\YOUR_KEY "ubuntu@YOUR_VM_IP:/var/backups/firetech/*.ndjson.gz" C:\dev\FireTech-backups\
+```
+
+### Restoring
+
+Stop the server first: its cache would write over what comes back. The first
+command only shows what is in the file. `--replace` empties those collections
+before filling them, so everything played since that backup is gone.
+
+```bash
+sudo systemctl stop firetech
+cd /opt/firetech && sudo -u firetech env ENV_FILE=/etc/firetech/firetech.env npm run restore -- /var/backups/firetech/<file>
+cd /opt/firetech && sudo -u firetech env ENV_FILE=/etc/firetech/firetech.env npm run restore -- /var/backups/firetech/<file> --yes --replace
+sudo systemctl start firetech
+```
+
+Without `--replace` a restore refuses to touch a database that already has data,
+so restoring into a fresh, empty Atlas cluster needs only `--yes`.
+
+## Uptime monitoring (free)
+
+`/api/v1/health` answers 200 with `"db":"up"` while all is well, and **503** when the
+server has lost Atlas. If the server is down, Caddy answers 502. Either way a monitor sees it.
+
+- **UptimeRobot** (free, checks every 5 minutes): New monitor → HTTP(s) →
+  URL `https://YOUR_DOMAIN/api/v1/health` → alert contact: your email.
+  It emails when the site goes down and again when it is back.
+- **Healthchecks.io** (free) for the backups: New check → name `firetech-backup`,
+  period 1 day, grace 2 hours → copy its ping URL (`https://hc-ping.com/...`). On the VM,
+  `sudo nano /etc/firetech/firetech.env` and add `BACKUP_PING_URL=<that URL>`. Then
+  `sudo systemctl start firetech-backup.service`: the check turns green. A failed backup,
+  or a night with none, sends an email. Treat the ping URL like a password.

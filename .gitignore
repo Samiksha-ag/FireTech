@@ -5,3 +5,6 @@ node_modules/
 coverage/
 dist/
 !.env.example
+# Database backups hold player data: never commit them.
+backups/
+*.ndjson.gz

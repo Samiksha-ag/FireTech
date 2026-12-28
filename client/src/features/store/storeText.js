@@ -40,11 +40,16 @@ export function itemStatus(item, profile) {
 }
 
 /**
- * The items a Store tab shows: everything in the slot, except Tech Pass items
- * from a season that has ended, unless you own them (they're gone for good).
+ * The items a Store tab shows: everything in the slot. Tech Pass items show
+ * only while their season runs (a later season's stay a surprise; an ended
+ * season's are gone for good), unless you own them.
  */
 export function shelf(wardrobe, slot, owned = [], now = Date.now()) {
-  return wardrobe.filter((i) => i.slot === slot && (!i.pass || owned.includes(i.id) || (passSeasonById(i.pass)?.endsAt ?? 0) > now));
+  const running = (id) => {
+    const s = passSeasonById(id);
+    return Boolean(s && s.startsAt <= now && now < s.endsAt);
+  };
+  return wardrobe.filter((i) => i.slot === slot && (!i.pass || owned.includes(i.id) || running(i.pass)));
 }
 
 /** The outfit on the preview: what you wear, with the item you're looking at tried on. */

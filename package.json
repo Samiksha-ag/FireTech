@@ -21,7 +21,9 @@
     "delete-account": "npm run delete-account --workspace server --",
     "moderate": "npm run moderate --workspace server --",
     "cheat-log": "npm run cheat-log --workspace server --",
-    "stats": "npm run stats --workspace server --"
+    "stats": "npm run stats --workspace server --",
+    "backup": "npm run backup --workspace server --",
+    "restore": "npm run restore --workspace server --"
   },
   "engines": {
     "node": ">=22.12"

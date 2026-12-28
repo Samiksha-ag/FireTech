@@ -1,0 +1,31 @@
+# One database backup (server/scripts/backup.js), started each night by
+# firetech-backup.timer. Install: see deploy/DEPLOY.md, "Backups".
+[Unit]
+Description=FireTech database backup
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=firetech
+Group=firetech
+WorkingDirectory=/opt/firetech
+Environment=NODE_ENV=production
+Environment=ENV_FILE=/etc/firetech/firetech.env
+ExecStart=/usr/bin/node server/scripts/backup.js --dir /var/backups/firetech --keep 14
+# New files: owner read/write, the firetech group read, nobody else.
+UMask=0027
+TimeoutStartSec=15min
+
+# Hardening: reads the code, talks to Atlas, writes only the backup folder.
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/backups/firetech
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true

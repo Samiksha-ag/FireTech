@@ -17,7 +17,7 @@
 //   buyRoomCards(uid, count, cost): Promise<boolean>    // false: not enough coins; nothing changes
 //   useRoomCard(uid): Promise<void>                      // one card fewer (never below zero)
 //   setDaily(uid, daily): Promise<void>                  // today's missions and their progress
-//   grant(uid, coins, set, items?): Promise<boolean>      // a reward: coins (and Wardrobe items) added and the claim mark set, in one update
+//   grant(uid, coins, set, items?, roomCards?): Promise<boolean>  // a reward: coins (Wardrobe items, Room Cards) added and the claim mark set, in one update
 //   setPass(uid, pass): Promise<void>                    // Tech Pass progress: { season, xp }
 //   setMail(uid, mail, mailGot): Promise<void>           // the inbox and the keys already delivered
 //   news(now): Promise<News[]>                           // announcements still running: { id, title, body, coins, sentAt, expiresAt }
@@ -204,10 +204,11 @@ export class MemoryUserRepo {
     if (u) u.daily = structuredClone(daily);
   }
 
-  async grant(uid, coins, set, items = []) {
+  async grant(uid, coins, set, items = [], roomCards = 0) {
     const u = this.#byUid.get(uid);
     if (!u) return false;
     u.coins += coins;
+    u.roomCards = (u.roomCards ?? 0) + roomCards;
     Object.assign(u, structuredClone(set));
     if (items.length) u.owned = [...new Set([...(u.owned ?? []), ...items])];
     return true;

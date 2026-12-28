@@ -74,6 +74,7 @@ const app = createApp({
   communityRepo: db?.community ?? new MemoryCommunityRepo(),
   newsRepo: users,
   turn: config.turn,
+  dbUp: db ? () => db.conn.readyState === 1 : null,
   authenticate,
   auth,
   cookie: config.cookie,

@@ -64,6 +64,7 @@ export function createApp({
   communityRepo = new MemoryCommunityRepo(), // Community Questions: submissions and votes
   newsRepo = new MemoryUserRepo(), // announcements for every player's Mail (the users repository)
   turn = null, // voice relay (TURN_URLS + TURN_SECRET): { urls, secret }; without it voice uses STUN only
+  dbUp = null, // () => is the database connected; null: no database (memory storage)
 }) {
   const siteStats = new SiteStats({ repo: statsRepo, clock, log });
   /** Open tabs per connected player: a player with three tabs is one person online. */
@@ -99,7 +100,7 @@ export function createApp({
     clock,
     log,
     trustProxy,
-    health: () => ({ liveMatches: service.liveMatches, online: tabs.size }),
+    health: () => ({ liveMatches: service.liveMatches, online: tabs.size, ...(dbUp ? { db: dbUp() ? 'up' : 'down' } : {}) }),
     stats: siteStats,
     cards: { publicCard: (id) => cards.publicCard(id) },
     accounts: {

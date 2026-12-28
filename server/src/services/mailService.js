@@ -4,7 +4,7 @@
 // arrives once (its key goes into mailGot) and its coins are claimed once,
 // through profiles.grant: the cache first, then one database update.
 import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events';
-import { WELCOME_MAIL, LEVEL_GIFTS, MAIL_MAX, levelMail, liveMail, levelForXp } from '@firetech/shared/constants';
+import { WELCOME_MAIL, ROOM_CARD_MAIL, LEVEL_GIFTS, MAIL_MAX, levelMail, liveMail, holdsGift, levelForXp } from '@firetech/shared/constants';
 
 const NEWS_REFRESH_MS = 5 * 60_000; // `npm run announce` reaches players within five minutes
 const GOT_MAX = 200;
@@ -67,6 +67,7 @@ export class MailService {
     const level = levelForXp(p.xp ?? 0);
     const due = [];
     if (!got.has(WELCOME_MAIL.key)) due.push({ ...WELCOME_MAIL, expiresAt: null });
+    if (!got.has(ROOM_CARD_MAIL.key)) due.push({ ...ROOM_CARD_MAIL, expiresAt: null });
     for (const gift of LEVEL_GIFTS) {
       const m = levelMail(gift);
       if (level >= gift.level && !got.has(m.key)) due.push({ ...m, expiresAt: null });
@@ -93,18 +94,19 @@ export class MailService {
     return null;
   }
 
-  /** Takes one mail's coins, or (id null) every mail's at once. */
+  /** Takes one mail's gift (coins, Room Cards), or (id null) every mail's at once. */
   async claim(uid, id) {
     const p = this.profiles.get(uid);
     if (!p) return ERR.INTERNAL;
     const now = this.clock.now();
-    const open = liveMail(p.mail, now).filter((m) => m.coins > 0 && !m.claimed && (id === null || m.id === id));
+    const open = liveMail(p.mail, now).filter((m) => holdsGift(m) && (id === null || m.id === id));
     if (!open.length) return id === null ? ERR.NOTHING_TO_CLAIM : p.mail?.some((m) => m.id === id) ? ERR.NOTHING_TO_CLAIM : ERR.NO_SUCH_MAIL;
     const ids = new Set(open.map((m) => m.id));
-    const coins = open.reduce((n, m) => n + m.coins, 0);
+    const coins = open.reduce((n, m) => n + (m.coins ?? 0), 0);
+    const roomCards = open.reduce((n, m) => n + (m.roomCards ?? 0), 0);
     const mail = liveMail(p.mail, now).map((m) => (ids.has(m.id) ? { ...m, read: true, claimed: true } : m));
-    if (!(await this.profiles.grant(uid, coins, { mail }))) return ERR.INTERNAL;
-    this.out.toUser(uid, S.REWARD_CLAIMED, { kind: 'mail', id: id ?? 'all', coins });
+    if (!(await this.profiles.grant(uid, coins, { mail }, [], roomCards))) return ERR.INTERNAL;
+    this.out.toUser(uid, S.REWARD_CLAIMED, { kind: 'mail', id: id ?? 'all', coins, ...(roomCards ? { roomCards } : {}) });
     this.out.toUser(uid, S.PROFILE_UPDATE, this.profiles.view(uid));
     this.#send(uid);
     return null;
@@ -115,7 +117,7 @@ export class MailService {
     const p = this.profiles.get(uid);
     if (!p) return ERR.INTERNAL;
     const now = this.clock.now();
-    const holdsCoins = (m) => m.coins > 0 && !m.claimed;
+    const holdsCoins = holdsGift;
     const mail = liveMail(p.mail, now);
     let next;
     if (id === null) next = mail.filter((m) => !m.read || holdsCoins(m));
@@ -140,7 +142,7 @@ export class MailService {
 function keepNewest(mail) {
   const sorted = [...mail].sort((a, b) => b.sentAt - a.sentAt);
   if (sorted.length <= MAIL_MAX) return sorted;
-  const done = (m) => m.read && !(m.coins > 0 && !m.claimed);
+  const done = (m) => m.read && !holdsGift(m);
   const drop = new Set();
   for (let i = sorted.length - 1; i >= 0 && sorted.length - drop.size > MAIL_MAX; i--) if (done(sorted[i])) drop.add(sorted[i].id);
   return sorted.filter((m) => !drop.has(m.id)).slice(0, MAIL_MAX);

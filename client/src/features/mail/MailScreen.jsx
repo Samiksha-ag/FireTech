@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import GameScreen from '../../components/GameScreen.jsx';
-import { MAIL_ICONS, sentText, expiryText, coinsWaiting } from './mailText.js';
+import { MAIL_ICONS, sentText, expiryText, coinsWaiting, cardsWaiting, giftsWaiting, giftText } from './mailText.js';
 
 /**
  * 📬 Mail: gifts and news from FireTech. Open a mail to read it; mail with
@@ -12,8 +12,10 @@ export default function MailScreen({ me, profile, mail, actions, onClose }) {
   const [openId, setOpenId] = useState(null);
   const open = list.find((m) => m.id === openId) ?? null;
   const now = Date.now();
-  const waiting = coinsWaiting(list);
-  const finished = list.filter((m) => m.read && !(m.coins > 0 && !m.claimed)).length;
+  const waiting = giftText({ coins: coinsWaiting(list), roomCards: cardsWaiting(list) });
+  const gifts = giftsWaiting(list);
+  const holds = (m) => (m.coins > 0 || m.roomCards > 0) && !m.claimed;
+  const finished = list.filter((m) => m.read && !holds(m)).length;
 
   // Opening a mail reads it.
   useEffect(() => {
@@ -39,12 +41,12 @@ export default function MailScreen({ me, profile, mail, actions, onClose }) {
       </button>
       <button
         type="button"
-        disabled={!waiting}
+        disabled={!gifts}
         onClick={() => actions.claimMail(null)}
         className="clip-corner ml-auto px-5 py-2 font-display text-sm font-bold uppercase tracking-[0.2em] text-ink disabled:opacity-40 lg:px-8 lg:text-base"
         style={{ background: 'linear-gradient(100deg, #ff5a1f, #ffb400)' }}
       >
-        Claim all{waiting ? ` · ◆ ${waiting}` : ''}
+        Claim all{waiting ? ` · ${waiting}` : ''}
       </button>
     </div>
   );
@@ -65,7 +67,7 @@ export default function MailScreen({ me, profile, mail, actions, onClose }) {
         <div className="grid h-full min-h-0 gap-2 sm:grid-cols-[minmax(200px,38%)_1fr] lg:gap-3">
           <ul className={`min-h-0 space-y-1 overflow-y-auto pr-1 ${open ? 'hidden sm:block' : ''}`} aria-label="Inbox">
             {list.map((m) => {
-              const coins = m.coins > 0 && !m.claimed;
+              const coins = holds(m);
               return (
                 <li key={m.id}>
                   <button
@@ -81,7 +83,7 @@ export default function MailScreen({ me, profile, mail, actions, onClose }) {
                       <span className={`block truncate text-sm ${m.read ? 'text-fg/75' : 'font-bold text-fg'}`}>{m.title}</span>
                       <span className="text-[10px] text-muted">{sentText(m.sentAt, now)}</span>
                     </span>
-                    {coins && <span className="shrink-0 font-mono text-xs font-bold text-accent">◆ {m.coins}</span>}
+                    {coins && <span className="shrink-0 font-mono text-xs font-bold text-accent">{giftText(m)}</span>}
                     {!m.read && <span className="size-2 shrink-0 rounded-full bg-danger" aria-label="Unread" />}
                   </button>
                 </li>
@@ -108,10 +110,10 @@ export default function MailScreen({ me, profile, mail, actions, onClose }) {
               </div>
               <p className="mt-3 min-h-0 flex-1 overflow-y-auto whitespace-pre-line text-sm leading-relaxed text-fg/90">{open.body}</p>
               <div className="mt-3 flex items-center gap-2 border-t border-line/60 pt-2">
-                {open.coins > 0 && (
-                  <span className={`clip-corner-sm border px-2.5 py-1 font-mono text-base font-bold ${open.claimed ? 'border-line text-muted line-through' : 'border-accent text-accent'}`}>◆ {open.coins}</span>
+                {giftText(open) && (
+                  <span className={`clip-corner-sm border px-2.5 py-1 font-mono text-base font-bold ${open.claimed ? 'border-line text-muted line-through' : 'border-accent text-accent'}`}>{giftText(open)}</span>
                 )}
-                {open.coins > 0 && !open.claimed ? (
+                {holds(open) ? (
                   <button
                     type="button"
                     onClick={() => actions.claimMail(open.id)}
@@ -122,7 +124,7 @@ export default function MailScreen({ me, profile, mail, actions, onClose }) {
                   </button>
                 ) : (
                   <>
-                    {open.coins > 0 && <span className="text-xs text-success">✓ Claimed</span>}
+                    {giftText(open) && <span className="text-xs text-success">✓ Claimed</span>}
                     <button
                       type="button"
                       onClick={() => {

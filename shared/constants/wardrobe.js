@@ -85,6 +85,13 @@ export const WARDROBE = Object.freeze([
   passItem('hitops-afterburner', 'feet', 'Afterburner Hi-Tops', 'hightop', ['#ff5a1f', '#1a1210'], 'epic', 's1'),
   passItem('blade-ignition', 'hand', 'Ignition Blade', 'blade', ['#ff3d00', '#ffe08a'], 'epic', 's1'),
   passItem('varsity-ignition', 'top', 'Ignition Varsity', 'varsity', ['#1a1210', '#ff3d00'], 'legend', 's1'),
+  // Tech Pass Season 2: Neon Circuit
+  passItem('shades-circuit', 'eyes', 'Circuit Shades', 'shades', ['#0b1a2a', '#14e0c8'], 'rare', 's2'),
+  passItem('emote-typing', 'emote', 'Speed Typing', 'typing', ['#14e0c8', '#b06cff'], 'rare', 's2'),
+  passItem('joggers-circuit', 'legs', 'Circuit Joggers', 'joggers', ['#101826', '#14e0c8'], 'epic', 's2'),
+  passItem('headset-signal', 'head', 'Signal Headset', 'headset', ['#1b1030', '#b06cff'], 'epic', 's2'),
+  passItem('staff-packet', 'hand', 'Packet Staff', 'staff', ['#0f2a33', '#14e0c8'], 'epic', 's2'),
+  passItem('coat-circuit', 'top', 'Circuit Overcoat', 'forge-coat', ['#0a1420', '#14e0c8'], 'legend', 's2'),
 ]);
 
 const BY_ID = new Map(WARDROBE.map((i) => [i.id, i]));

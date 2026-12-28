@@ -8,8 +8,12 @@ import { SERVER_EVENTS as S, ERROR_CODES as ERR } from '@firetech/shared/events'
 import { CHAT, itemById } from '@firetech/shared/constants';
 
 /** The toast for a reward: coins, and any Tech Pass items that came with them. */
-export function rewardMessage({ coins, items = [] }) {
+export function rewardMessage({ coins, items = [], roomCards = 0 }) {
   const names = (items ?? []).map((id) => itemById(id)?.name).filter(Boolean);
+  if (roomCards > 0 && !names.length) {
+    const cards = `${roomCards} Room Card${roomCards === 1 ? '' : 's'}`;
+    return coins > 0 ? `+${coins} coins and ${cards}! Host a match from 🔑 Custom Room.` : `+${cards}! Host a match from 🔑 Custom Room.`;
+  }
   if (!names.length) return `+${coins} coins! Spend them in the Store.`;
   const got = names.join(', ');
   const wear = names.length > 1 ? 'Wear them' : 'Wear it';

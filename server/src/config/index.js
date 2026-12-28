@@ -117,6 +117,8 @@ export function loadConfig({ env = process.env, argv = process.argv, dotEnvFile 
     showdownStartUtcMinutes,
     warSchedule,
     contentDir: e.CONTENT_DIR ?? path.join(repoRoot, 'content', 'questions'),
+    /** scripts/backup.js pings it after each nightly backup (DEPLOY.md, "Backups"); https only. */
+    backupPingUrl: /^https:\/\//.test(e.BACKUP_PING_URL ?? '') ? e.BACKUP_PING_URL.replace(/\/+$/, '') : null,
     warnings: Object.freeze(warnings),
   });
 }

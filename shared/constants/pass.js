@@ -40,6 +40,15 @@ export const PASS_SEASONS = Object.freeze([
     ends: '2027-03-01',
     items: { 5: 'cap-ignition', 10: 'emote-salute', 15: 'hoodie-ignition', 20: 'hitops-afterburner', 25: 'blade-ignition', 30: 'varsity-ignition' },
   }),
+  season({
+    id: 's2',
+    number: 2,
+    name: 'Neon Circuit',
+    tagline: 'Season 2 lights up in teal and violet. Climb 30 tiers and wear the Circuit set.',
+    starts: '2027-03-01',
+    ends: '2027-05-01',
+    items: { 5: 'shades-circuit', 10: 'emote-typing', 15: 'joggers-circuit', 20: 'headset-signal', 25: 'staff-packet', 30: 'coat-circuit' },
+  }),
 ]);
 
 const BY_ID = new Map(PASS_SEASONS.map((s) => [s.id, s]));

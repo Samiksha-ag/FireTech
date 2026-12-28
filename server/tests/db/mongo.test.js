@@ -11,6 +11,10 @@ import { ProfileStore } from '../../src/services/profileStore.js';
 import { AuthService } from '../../src/auth/authService.js';
 import { createAccessTokens } from '../../src/auth/tokens.js';
 import { FakeClock } from '../../src/lib/clock.js';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { writeBackup, listBackups, backupInfo, restoreBackup, backupName } from '../../src/services/backup.js';
 
 let replSet;
 let db;
@@ -667,5 +671,48 @@ describe('daily site stats', () => {
       { day: '2026-12-20', views: 4, visitors: 2, players: 0, signups: 0, matches: 0 },
     ]);
     assert.equal((await db.dailyStats.recent(1)).length, 1);
+  });
+});
+
+describe('backups', () => {
+  test('a backup restores into an empty database with the same documents and types; old backups go', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'ft-backup-'));
+    const copy = await connectMongo(replSet.getUri('firetech_restore'));
+    try {
+      await db.users.create(user(90));
+      await db.users.grant('100000090', 75, {}, ['cap-ignition'], 2);
+      const day = Date.UTC(2026, 11, 28, 3, 0);
+      await writeFile(join(dir, 'notes.txt'), 'not a backup');
+      const old = [];
+      for (let i = 3; i >= 1; i--) old.push((await writeBackup(db.conn, dir, { now: day - i * 86_400_000, keep: 14 })).file);
+      const { file, collections, removed } = await writeBackup(db.conn, dir, { now: day, keep: 2 });
+      assert.equal(file, join(dir, backupName(day)));
+      assert.equal(backupName(day), 'firetech-2026-12-28_0300.ndjson.gz');
+      assert.equal(removed.length, 2, 'keeps only the newest 2');
+      assert.deepEqual(await listBackups(dir), [backupName(day - 86_400_000), backupName(day)]);
+      assert.ok(collections.users >= 1);
+
+      const header = await backupInfo(file);
+      assert.equal(header.at, new Date(day).toISOString());
+      assert.deepEqual(header.collections, collections);
+
+      const { collections: back } = await restoreBackup(copy.conn, file);
+      assert.deepEqual(back, collections);
+      const a = await db.models.User.findOne({ uid: '100000090' }).lean();
+      const b = await copy.models.User.findOne({ uid: '100000090' }).lean();
+      assert.deepEqual(b, a, 'same document, same _id and dates');
+      assert.ok(b.createdAt instanceof Date);
+      assert.equal(b.roomCards, a.roomCards);
+      assert.ok(b.owned.includes('cap-ignition'));
+
+      await assert.rejects(restoreBackup(copy.conn, file), { code: 'NOT_EMPTY' }, 'never mixes into live data by accident');
+      await copy.models.User.deleteOne({ uid: '100000090' });
+      await restoreBackup(copy.conn, file, { replace: true });
+      assert.equal(await copy.models.User.countDocuments(), await db.models.User.countDocuments());
+    } finally {
+      await copy.conn.db.dropDatabase();
+      await copy.close();
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 });

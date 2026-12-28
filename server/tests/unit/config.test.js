@@ -42,3 +42,10 @@ test('TURN_URLS + TURN_SECRET turn the voice relay on; half a setting or a wrong
   assert.equal(wrong.turn, null);
   assert.equal(loadConfig({ env: { ENV_FILE: 'none' }, argv: [] }).turn, null);
 });
+
+test('BACKUP_PING_URL is used only when it is https', () => {
+  const at = (v) => loadConfig({ env: { ENV_FILE: 'none', BACKUP_PING_URL: v }, argv: [] }).backupPingUrl;
+  assert.equal(at('https://hc-ping.com/abc/'), 'https://hc-ping.com/abc');
+  assert.equal(at('http://hc-ping.com/abc'), null);
+  assert.equal(loadConfig({ env: { ENV_FILE: 'none' }, argv: [] }).backupPingUrl, null);
+});

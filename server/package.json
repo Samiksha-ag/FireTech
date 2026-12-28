@@ -20,7 +20,9 @@
     "college": "node scripts/college.js",
     "community": "node scripts/community.js",
     "check-mail": "node scripts/check-mail.js",
-    "announce": "node scripts/announce.js"
+    "announce": "node scripts/announce.js",
+    "backup": "node scripts/backup.js",
+    "restore": "node scripts/restore.js"
   },
   "dependencies": {
     "@firetech/shared": "*",

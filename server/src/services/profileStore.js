@@ -178,23 +178,25 @@ export class ProfileStore {
    * { login }, { passClaimed }...). The cache changes first, so the same reward can't be claimed twice; if the repository
    * fails, the cache is put back. @returns {Promise<boolean>}
    */
-  async grant(uid, coins, set, items = []) {
+  async grant(uid, coins, set, items = [], roomCards = 0) {
     const p = this.#profiles.get(uid);
     if (!p) return false;
     const before = Object.fromEntries(Object.keys(set).map((k) => [k, p[k]]));
     const added = items.filter((id) => !(p.owned ?? []).includes(id));
     p.coins += coins;
+    p.roomCards = (p.roomCards ?? 0) + roomCards;
     Object.assign(p, structuredClone(set));
     if (added.length) p.owned = [...(p.owned ?? []), ...added];
     if (!this.#repo || p.dev) return true;
     let ok = false;
     try {
-      ok = await this.#repo.grant(uid, coins, set, added);
+      ok = await this.#repo.grant(uid, coins, set, added, roomCards);
     } catch (err) {
       this.#log?.error('could not save a reward', { uid, err });
     }
     if (!ok) {
       p.coins -= coins; // not a restore: a match may have paid coins meanwhile
+      p.roomCards -= roomCards;
       Object.assign(p, before);
       if (added.length) p.owned = p.owned.filter((id) => !added.includes(id));
     }

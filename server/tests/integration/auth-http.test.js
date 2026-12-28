@@ -19,7 +19,7 @@ const ORIGIN = 'http://localhost:5173';
 const apps = [];
 after(async () => Promise.all(apps.map((a) => a.close())));
 
-async function start() {
+async function start(extra = {}) {
   const clock = new FakeClock(Date.UTC(2026, 11, 13));
   const users = new MemoryUserRepo();
   const friendRepo = new MemoryFriendRepo();
@@ -35,6 +35,7 @@ async function start() {
     auth,
     friendRepo,
     corsOrigins: [ORIGIN],
+    ...extra,
   });
   const port = await app.listen(0);
   apps.push(app);
@@ -215,6 +216,19 @@ describe('REST auth + socket handshake', () => {
     const missing = await t.call('/api/v1/nope', { method: 'GET' });
     assert.equal(missing.status, 404);
     assert.equal(missing.body.error.code, 'NOT_FOUND');
+  });
+
+  test('health turns 503 while the database is down, so the uptime monitor sends an alert', async () => {
+    let up = true;
+    const t = await start({ dbUp: () => up });
+    const fine = await t.call('/api/v1/health', { method: 'GET' });
+    assert.equal(fine.status, 200);
+    assert.deepEqual(fine.body, { ok: true, liveMatches: 0, online: 0, db: 'up' });
+    up = false;
+    const down = await t.call('/api/v1/health', { method: 'GET' });
+    assert.equal(down.status, 503);
+    assert.equal(down.body.ok, false);
+    assert.equal(down.body.db, 'down');
   });
 });
 
