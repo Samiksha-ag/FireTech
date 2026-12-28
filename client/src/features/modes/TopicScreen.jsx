@@ -5,31 +5,46 @@ import { matchChoice } from '../home/matchChoice.js';
 import { loadLanguages } from '../../lib/preferences.js';
 import { arenaLook } from './arenaLook.js';
 import { LEVEL_LOOK, levelLook, canPlay } from './levelLook.js';
+import { topicLook } from './topicLook.js';
 
 const secs = (ms) => `${Math.round(ms / 1000)}s`;
 
 /**
  * One arena's page (/modes/<arena>), opened by tapping its card in Modes: the
- * question level on top (Auto, Easy, Medium, Hard) and a card per topic, Mix
- * first. A topic short of questions at the picked level is greyed out.
+ * level on top (Auto, Easy, Medium, Hard) and a card per topic, Mix first. Only
+ * the topics that can be played at the picked level are shown.
  */
 export default function TopicScreen({ arenaId, me, profile, arenas, party, setup, onSetup, onConfirm, onClose }) {
   const arena = ARENAS.find((a) => a.id === arenaId);
   const look = arenaLook(arenaId);
   const name = arena?.name.replace(' Arena', '') ?? arenaId;
-  const here = arenas?.find((a) => a.id === arenaId) ?? null;
   // Read the pick for this arena, whatever arena the lobby had before.
   const choice = matchChoice({ setup: { ...setup, arena: arenaId }, profile, arenas, party, languages: loadLanguages() });
   const { topic, difficulty, topics } = choice;
-  const countsNow = topic ? topic.counts : (here?.counts ?? null);
+  const shown = topics.filter((t) => canPlay(t.counts, difficulty));
 
   const pickTopic = (key) => onSetup({ arena: arenaId, topics: { ...(setup.topics ?? {}), [arenaId]: key } });
-  const pickLevel = (id) => onSetup({ arena: arenaId, levels: { ...(setup.levels ?? {}), [arenaId]: id === 'auto' ? null : id } });
+  const pickLevel = (id) => {
+    const level = id === 'auto' ? null : id;
+    // A topic that isn't played at the new level gives way to Mix.
+    const keep = !topic || canPlay(topic.counts, level);
+    onSetup({
+      arena: arenaId,
+      levels: { ...(setup.levels ?? {}), [arenaId]: level },
+      ...(keep ? {} : { topics: { ...(setup.topics ?? {}), [arenaId]: null } }),
+    });
+  };
 
   const footer = (
     <div className="flex items-center gap-2 border-t border-line/70 bg-ink/80 px-2 py-1.5 backdrop-blur lg:gap-3 lg:px-4 lg:py-2.5">
-      <p className="min-w-0 text-[10px] leading-snug text-fg/75 lg:text-xs">
-        ⏱ Time fits each question: easy {secs(ANSWER_TIME.BASE_MS.easy)}, medium {secs(ANSWER_TIME.BASE_MS.medium)}, hard {secs(ANSWER_TIME.BASE_MS.hard)}, plus reading time for long code.
+      <p className="flex min-w-0 flex-wrap items-center gap-x-2 text-[10px] text-fg/75 lg:text-xs">
+        <span>⏱ Round timer</span>
+        {LEVEL_LOOK.filter((l) => l.id).map((l) => (
+          <span key={l.id} style={{ color: l.hue }}>
+            {l.name} {secs(ANSWER_TIME.BASE_MS[l.id])}
+          </span>
+        ))}
+        <span className="text-muted">+ extra for long code</span>
       </p>
       <button
         type="button"
@@ -51,15 +66,7 @@ export default function TopicScreen({ arenaId, me, profile, arenas, party, setup
       characterId={choice.characterId}
       onClose={onClose}
       topTabs={
-        <SegmentTabs
-          label="Question level"
-          value={difficulty ?? 'auto'}
-          onChange={pickLevel}
-          items={LEVEL_LOOK.map((l) => {
-            const ok = canPlay(countsNow, l.id);
-            return { id: l.id ?? 'auto', label: l.name, hue: l.hue, disabled: !ok, title: ok ? l.blurb : `Not enough ${l.name.toLowerCase()} questions in ${topic ? topic.title : name} yet` };
-          })}
-        />
+        <SegmentTabs label="Level" value={difficulty ?? 'auto'} onChange={pickLevel} items={LEVEL_LOOK.map((l) => ({ id: l.id ?? 'auto', label: l.name, hue: l.hue, title: l.blurb }))} />
       }
       footer={footer}
     >
@@ -67,65 +74,104 @@ export default function TopicScreen({ arenaId, me, profile, arenas, party, setup
         <h2 className="font-display text-sm font-bold uppercase tracking-[0.25em] lg:text-base" style={{ color: look.hue }}>
           Pick a topic
         </h2>
-        <span className="text-[11px] text-muted">{levelLook(difficulty).blurb}</span>
+        <span className="text-[11px]" style={{ color: levelLook(difficulty).hue }}>
+          {levelLook(difficulty).blurb}
+        </span>
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 lg:gap-3" role="radiogroup" aria-label={`${name} topics`}>
-        <TopicCard
-          title="Mix"
-          sub={`Every ${name} topic`}
-          icon="🎲"
-          counts={here?.counts}
-          level={difficulty}
-          on={!topic}
-          hue={look.hue}
-          index={0}
-          onPick={() => pickTopic(null)}
-        />
-        {topics.map((t, i) => (
-          <TopicCard key={t.key} title={t.title} counts={t.counts} level={difficulty} on={topic?.key === t.key} hue={look.hue} index={i + 1} onPick={() => pickTopic(t.key)} />
+      {/* keyed by level, so switching level deals the cards again */}
+      <div key={difficulty ?? 'auto'} className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 lg:gap-3" role="radiogroup" aria-label={`${name} topics`}>
+        <MixCard name={name} arenaHue={look.hue} on={!topic} onPick={() => pickTopic(null)} />
+        {shown.map((t, i) => (
+          <TopicCard key={t.key} look={topicLook(arenaId, t, i)} title={t.title} on={topic?.key === t.key} index={i + 1} onPick={() => pickTopic(t.key)} />
         ))}
       </div>
     </GameScreen>
   );
 }
 
-/** A topic: its name, how many questions each level has, and whether it can be played at the picked level. */
-function TopicCard({ title, sub = null, icon = null, counts, level, on, hue, index, onPick }) {
+function useDeal(index) {
   const calm = useReducedMotion();
-  const ok = canPlay(counts, level);
+  return calm
+    ? {}
+    : { initial: { opacity: 0, y: 14, scale: 0.96 }, animate: { opacity: 1, y: 0, scale: 1 }, transition: { delay: Math.min(index, 14) * 0.03, type: 'spring', stiffness: 380, damping: 26 } };
+}
+
+/** The mix of every topic: a wide card in fire colours. */
+function MixCard({ name, arenaHue, on, onPick }) {
+  const deal = useDeal(0);
   return (
     <motion.button
       type="button"
       role="radio"
       aria-checked={on}
-      disabled={!ok}
       onClick={onPick}
-      initial={calm ? false : { opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: Math.min(index, 12) * 0.025 }}
-      className="clip-corner-sm relative flex min-h-[72px] flex-col justify-between border-2 bg-panel/90 p-2 text-left transition-colors hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-40 lg:min-h-[96px] lg:p-3"
-      style={{ borderColor: on ? hue : 'var(--color-line)', boxShadow: on ? `0 0 18px -6px ${hue}` : 'none', background: on ? `linear-gradient(150deg, ${hue}33, transparent 70%)` : undefined }}
+      {...deal}
+      className="clip-corner group relative col-span-2 h-[92px] overflow-hidden border-2 text-left lg:h-[124px]"
+      style={{
+        borderColor: on ? '#ffb400' : '#ff5a1f88',
+        background: `linear-gradient(115deg, #ff5a1fcc 0%, #ffb40055 45%, ${arenaHue}33 75%, #121216 100%)`,
+        boxShadow: on ? '0 0 28px -4px #ffb400' : 'none',
+      }}
     >
-      {on && (
-        <span className="absolute right-1.5 top-1.5 grid size-5 place-items-center text-xs font-black text-ink" style={{ background: hue }}>
-          ✓
-        </span>
-      )}
-      <span className="pr-6">
-        <span className="block font-display text-sm font-bold uppercase leading-tight tracking-wide lg:text-base">
-          {icon && <span className="mr-1">{icon}</span>}
-          {title}
-        </span>
-        {sub && <span className="block text-[10px] text-muted">{sub}</span>}
+      <Sparks hue="#ffdf6b" />
+      <span aria-hidden className="absolute -right-1 top-1/2 -translate-y-1/2 text-[64px] leading-none opacity-40 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110 lg:text-[92px]">
+        🎲
       </span>
-      <span className="mt-1.5 flex gap-1.5 font-mono text-[10px] lg:text-[11px]">
-        {LEVEL_LOOK.filter((l) => l.id).map((l) => (
-          <span key={l.id} title={`${counts?.[l.id] ?? 0} ${l.name.toLowerCase()} questions`} className={(counts?.[l.id] ?? 0) === 0 ? 'opacity-30' : ''} style={{ color: l.hue }}>
-            {l.name[0]} {counts?.[l.id] ?? 0}
-          </span>
-        ))}
-        {!ok && <span className="ml-auto text-muted">too few</span>}
+      {on && <Tick />}
+      <span className="absolute bottom-2 left-3 lg:bottom-3 lg:left-4">
+        <span className="block font-display text-2xl font-black uppercase leading-none tracking-wider text-white drop-shadow-[0_2px_8px_#ff5a1f] lg:text-4xl">Mix</span>
+        <span className="mt-1 block font-display text-[10px] font-bold uppercase tracking-[0.2em] text-ink/80 lg:text-xs">Every {name} topic, shuffled</span>
       </span>
     </motion.button>
+  );
+}
+
+/** One topic: its colour, icon, how far along it sits (Starter … Pro) and what it covers. */
+function TopicCard({ look, title, on, index, onPick }) {
+  const deal = useDeal(index);
+  const { hue, icon, stage, covers } = look;
+  return (
+    <motion.button
+      type="button"
+      role="radio"
+      aria-checked={on}
+      onClick={onPick}
+      {...deal}
+      className="clip-corner group relative h-[92px] overflow-hidden border-2 text-left transition-[filter] hover:brightness-125 lg:h-[124px]"
+      style={{
+        borderColor: on ? '#ffb400' : `${hue}66`,
+        background: `linear-gradient(150deg, ${hue}66 0%, ${hue}22 45%, #121216 100%)`,
+        boxShadow: on ? `0 0 26px -4px ${hue}` : 'none',
+      }}
+    >
+      <Sparks hue={hue} />
+      <span aria-hidden className="absolute -right-1 bottom-0 text-[52px] leading-none opacity-35 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 lg:text-[76px]" style={{ filter: `drop-shadow(0 0 12px ${hue})` }}>
+        {icon}
+      </span>
+      <span className="absolute left-0 top-1.5 bg-ink/80 px-1.5 py-0.5 font-display text-[9px] font-bold uppercase tracking-wider lg:text-[10px]" style={{ color: stage.hue }}>
+        {stage.name}
+      </span>
+      {on && <Tick />}
+      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-2 pb-1.5 pt-6 lg:px-3 lg:pb-2.5">
+        <span className="block pr-8 font-display text-[13px] font-bold uppercase leading-tight tracking-wide text-white lg:text-lg" style={{ textShadow: `0 0 10px ${hue}` }}>
+          {title}
+        </span>
+        <span className="mt-0.5 block truncate pr-8 text-[9px] capitalize text-fg/70 lg:text-[11px]">{covers}</span>
+      </span>
+    </motion.button>
+  );
+}
+
+function Tick() {
+  return <span className="absolute right-1.5 top-1.5 z-10 grid size-5 place-items-center bg-accent text-xs font-black text-ink lg:size-7 lg:text-sm">✓</span>;
+}
+
+/** A faint dot grid and a light ray, in the card's colour. */
+function Sparks({ hue }) {
+  return (
+    <>
+      <span aria-hidden className="absolute inset-0 opacity-20" style={{ backgroundImage: `radial-gradient(${hue} 1px, transparent 1.5px)`, backgroundSize: '12px 12px' }} />
+      <span aria-hidden className="absolute inset-0" style={{ background: `conic-gradient(from 210deg at 80% 10%, transparent 0deg, ${hue}33 12deg, transparent 28deg)` }} />
+    </>
   );
 }

@@ -329,7 +329,7 @@ function Settings({ value, onChange, open, arenas, players = 1 }) {
               type="button"
               aria-pressed={on}
               disabled={!ok}
-              title={ok ? l.blurb : `Not enough ${l.name.toLowerCase()} questions here yet`}
+              title={ok ? l.blurb : `${l.name} is not open for this topic yet`}
               onClick={() => onChange({ difficulty: l.id })}
               className="clip-corner-sm border px-2 py-0.5 font-display text-[11px] font-bold uppercase tracking-wider disabled:opacity-35"
               style={on ? { background: l.hue, borderColor: l.hue, color: '#0d0d10' } : { borderColor: 'var(--color-line)', color: l.hue }}
