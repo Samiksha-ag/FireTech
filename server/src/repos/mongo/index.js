@@ -306,25 +306,19 @@ export class MongoLikeRepo {
     this.Like = Like;
   }
 
-  /** value 1 or -1 sets the vote, 0 takes it back. */
-  async set(from, to, value, at) {
-    const _id = `${from}:${to}`;
-    if (!value) return void (await this.Like.deleteOne({ _id }));
+  /** @returns {Promise<boolean>} false when this like was already given */
+  async add(matchId, from, to, at) {
     try {
-      await this.Like.updateOne({ _id }, { $set: { from, to, value, at } }, { upsert: true });
+      await this.Like.create({ _id: `${matchId}:${from}:${to}`, matchId, from, to, at });
+      return true;
     } catch (err) {
-      if (err?.code !== 11000) throw err;
-      await this.Like.updateOne({ _id }, { $set: { value, at } }); // two taps at once: the other one created it
+      if (err?.code === 11000) return false;
+      throw err;
     }
   }
 
-  async counts(to) {
-    const [likes, dislikes] = await Promise.all([this.Like.countDocuments({ to, value: 1 }), this.Like.countDocuments({ to, value: -1 })]);
-    return { likes, dislikes };
-  }
-
-  async mine(from, to) {
-    return (await this.Like.findById(`${from}:${to}`, 'value').lean())?.value ?? 0;
+  async count(to) {
+    return this.Like.countDocuments({ to, matchId: { $type: 'string' } });
   }
 
   async removeUser(uid) {

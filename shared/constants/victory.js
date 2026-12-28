@@ -1,4 +1,4 @@
-// Victory Badges and profile likes: what other players see on a profile.
+// Victory Badges and likes: what other players see on a profile.
 //
 // A Victory Badge belongs to a calendar month (India time, like missions). The
 // first match a player wins that month earns it, and more wins that month raise
@@ -45,7 +45,11 @@ export function victoryBadges(winMonths, limit = VICTORY_BADGES_SHOWN) {
     .map(([month, wins]) => ({ month, wins }));
 }
 
-/** A like is 1, a dislike -1; 0 takes your vote back. One vote per player per profile. */
-export const LIKE_VALUES = Object.freeze([1, -1, 0]);
-/** Votes a player can cast: a few at once, then one every few seconds. */
+/**
+ * Likes come only from matches: one per player you played with, per match,
+ * during it or this long after it ends. They add up on the profile.
+ * Custom Room matches give none (friends could farm them).
+ */
+export const LIKE_WINDOW_MS = 10 * 60_000;
+/** Likes a player can give: a squad's worth at once, then one every few seconds. */
 export const LIKE_LIMIT = Object.freeze({ capacity: 10, refillPerSec: 1 / 3 });

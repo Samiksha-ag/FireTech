@@ -31,7 +31,7 @@ export const CLIENT_EVENTS = Object.freeze({
   CUP_LEAVE: 'cup:leave', // before the start: drop out; during it: forfeit; after: close the cup
   LEADERBOARD_GET: 'leaderboard:get', // top players by level (XP) or by rank (rating)
   PROFILE_GET: 'profile:get', // another player's public profile
-  PROFILE_LIKE: 'profile:like', // { uid, value: 1 like | -1 dislike | 0 take it back }
+  MATCH_LIKE: 'match:like', // { matchId, uid }: like another player of your match, during it or soon after
   MATCH_READY: 'match:ready',
   ANSWER_SUBMIT: 'answer:submit',
   MATCH_REJOIN: 'match:rejoin',
@@ -116,7 +116,8 @@ export const SERVER_EVENTS = Object.freeze({
   QUEUE_CANCELLED: 'queue:cancelled', // a party member cancelled the search (or the party changed)
   LEADERBOARD: 'leaderboard', // { board, entries, you }
   PROFILE_VIEW: 'profile:view', // { uid, player | null }
-  PROFILE_LIKES: 'profile:likes', // { uid, likes, dislikes, mine }: after your vote on that profile
+  MATCH_LIKED: 'match:liked', // { matchId, uid, likes }: your like counted; likes is their new total
+  LIKE_RECEIVED: 'like:received', // { matchId, from: { uid, username } }: someone from your match liked you
   REPORT_RECEIVED: 'report:received', // { uid }: your report was stored
   BLOCKED_UPDATE: 'blocked:update', // { blocked: [card] }: your block list, on connect and after every change
   NOTES: 'notes:page', // { matches: [{ matchId, arena, mode, endedAt, notes }], from, next }: next is the cursor for older ones, or null
@@ -212,6 +213,7 @@ export const ERROR_CODES = Object.freeze({
   NO_ROOM_CARD: 'NO_ROOM_CARD',
   ROOM_INVITE_NOT_ALLOWED: 'ROOM_INVITE_NOT_ALLOWED',
   LIKE_NOT_ALLOWED: 'LIKE_NOT_ALLOWED',
+  LIKE_TOO_LATE: 'LIKE_TOO_LATE',
   NO_SUCH_MAIL: 'NO_SUCH_MAIL',
   MAIL_HAS_COINS: 'MAIL_HAS_COINS',
   NOT_IN_CUP: 'NOT_IN_CUP',
@@ -340,7 +342,8 @@ export const ERROR_MESSAGES = Object.freeze({
   NOT_ROOM_MEMBER: 'That player is not in your room.',
   NO_ROOM_CARD: 'You need a Room Card to start. Buy one in the Store (Cards tab) with coins.',
   ROOM_INVITE_NOT_ALLOWED: 'You can invite your friends and players from your recent matches.',
-  LIKE_NOT_ALLOWED: "You can't rate this player.",
+  LIKE_NOT_ALLOWED: 'You can like the other players of your match (Custom Rooms aside).',
+  LIKE_TOO_LATE: 'Likes for that match are closed: like players during a match or within 10 minutes after it.',
   NO_SUCH_MAIL: 'That mail is gone (it may have expired).',
   MAIL_HAS_COINS: 'Claim the coins first: deleting would throw them away.',
   IN_CUP: "You're in a Friends Cup: your matches start from the cup. Leave it to play normal matches.",

@@ -147,6 +147,7 @@ export function createApp({
       rooms.matchFinished(summary);
       mail.matchFinished(summary);
       pass.matchFinished(summary);
+      likes.matchFinished(summary); // declared further down, long before any match can end
       chat.refresh();
     },
     cheatFlags: cheatFlagRepo,
@@ -200,13 +201,13 @@ export function createApp({
   const cards = new SkillCardService({ profiles, persistence, out, clock, log });
   const community = new CommunityService({ repo: communityRepo, profiles, questionBank, out, clock, log });
   const campus = new CampusService({ profiles, mailer, out, clock, log });
-  const likes = new LikeService({ repo: likeRepo, profiles, out, clock, log });
+  const likes = new LikeService({ repo: likeRepo, profiles, matches: service, out, clock, log });
   const boards = new LeaderboardService({ profiles, out, clock, authoredCount: (uid) => community.authoredCount(uid), likes });
   const chat = new ChatService({ out, clock, profiles, matches: service, parties, turn, log });
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock, chat });
   const blocks = new BlockService({ profiles, friends, parties, out });
   const isSuspended = (uid) => profiles.isSuspended(uid, clock.now());
-  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, chat, wardrobe, missions, rooms, mail, pass, boards, reports, blocks, isSuspended, presence, out, clock, log });
+  attachGateway({ io, authenticate, service, friends, parties, cups, notes, placement, practice, showdown, campus, war, cards, community, chat, wardrobe, missions, rooms, mail, pass, boards, reports, blocks, likes, isSuspended, presence, out, clock, log });
 
   /**
    * Applies moderator actions written by scripts/moderate.js to players online

@@ -108,6 +108,13 @@ export class MatchService {
     return this.#registry.matchIdForPlayer(uid);
   }
 
+  /** A live match's human players and whether it is a Custom Room match, or null when there is no such live match (likes). */
+  humansIn(matchId) {
+    const match = this.#registry.get(matchId);
+    if (!match) return null;
+    return { humans: [...match.players.values()].filter((p) => !p.isBot).map((p) => p.uid), custom: Boolean(match.room) };
+  }
+
   /** For chat and voice: `uid`'s team in their live match, or null (see Match.teamOf). */
   teamOf(uid) {
     const matchId = this.matchIdFor(uid);

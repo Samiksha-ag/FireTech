@@ -10,7 +10,7 @@ import { relationIn } from '../../realtime/matchReducer.js';
 import ShareResult from './ShareResult.jsx';
 import MvpCard from './MvpCard.jsx';
 
-export default function ResultScreen({ me, end, characterId, profile, profileAtStart, arena, notes = [], friends = null, friendActions = null, reported = [], matchId = null, playAgainLabel = null, onPlayAgain, onHome }) {
+export default function ResultScreen({ me, end, characterId, profile, profileAtStart, arena, notes = [], friends = null, friendActions = null, reported = [], matchId = null, liked = [], onLike = null, playAgainLabel = null, onPlayAgain, onHome }) {
   const reduce = useReducedMotion();
 
   if (end.void) {
@@ -171,7 +171,9 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
               {myTeam && p.team === myTeam && p.uid !== me.uid && <span className="ml-2 bg-success px-1 text-[10px] uppercase text-ink">ally</span>}
             </span>
             <span className="font-mono tabular-nums text-muted">{p.score} pts</span>
-            {/* Met someone good? Add them straight from the standings. Bots have no profile to add. */}
+            {/* Played well? A like adds to their profile: one per player, per match. Bots have no profile. */}
+            {onLike && !p.isBot && p.uid !== me.uid && <LikeButton player={p} liked={liked.includes(p.uid)} onLike={() => onLike(p.uid)} />}
+            {/* Met someone good? Add them straight from the standings. */}
             {friends && friendActions && !p.isBot && p.uid !== me.uid && (
               <RelationButton player={{ uid: p.uid, username: p.username, relation: relationIn(friends, p.uid, me.uid) }} actions={friendActions} compact />
             )}
@@ -193,5 +195,22 @@ export default function ResultScreen({ me, end, characterId, profile, profileAtS
         </button>
       </div>
     </main>
+  );
+}
+
+/** 👍 for one player of the match; once tapped it stays lit (one like per player per match). */
+function LikeButton({ player, liked, onLike }) {
+  return (
+    <button
+      type="button"
+      onClick={onLike}
+      disabled={liked}
+      aria-label={liked ? `You liked ${player.username}` : `Like ${player.username}`}
+      title={liked ? 'Liked: it shows on their profile' : 'Like: adds to their profile'}
+      className={`clip-corner-sm flex items-center gap-1 border px-2 py-0.5 font-display text-[11px] font-bold uppercase ${liked ? 'border-success bg-success text-ink' : 'border-success/70 text-success hover:bg-success/10'}`}
+    >
+      <span aria-hidden>👍</span>
+      {liked ? 'Liked' : 'Like'}
+    </button>
   );
 }

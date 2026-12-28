@@ -392,6 +392,8 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           friendActions={actions}
           reported={state.reported}
           matchId={state.match?.matchId}
+          liked={state.liked.matchId === state.match?.matchId ? state.liked.uids : []}
+          onLike={state.match && !state.match.custom ? (uid) => actions.likePlayer(state.match.matchId, uid) : null}
           onHome={actions.goHome}
           playAgainLabel={state.room ? 'Back to room' : state.cup && state.cup.status !== 'complete' ? 'Back to cup' : state.match?.showdown ? 'See the Showdown board' : null}
           onPlayAgain={() => {

@@ -68,6 +68,7 @@ export function initialState(me) {
     cupInvites: [], // cup:invited, newest last — { cupId, from, arena, size, expiresAt (local) }
     leaderboards: {}, // board → { entries, you }
     profileView: null, // { uid, pending } while loading, then { uid, player | null }
+    liked: { matchId: null, uids: [] }, // match:liked — who you liked in your latest match
     reported: [], // uids you reported this session, so the button shows "Reported"
     blocked: [], // blocked:update — cards of players you blocked
     recent: null, // { pending } while loading, then recent:players — { players: [card + lastPlayedAt, arena] }
@@ -261,12 +262,15 @@ export function matchReducer(state, action) {
     case S.PROFILE_VIEW:
       if (state.profileView?.uid !== payload.uid) return state;
       return { ...state, profileView: { uid: payload.uid, player: payload.player } };
-    case S.PROFILE_LIKES: {
+    case S.MATCH_LIKED: {
+      const same = state.liked.matchId === payload.matchId;
+      const uids = same ? (state.liked.uids.includes(payload.uid) ? state.liked.uids : [...state.liked.uids, payload.uid]) : [payload.uid];
       const p = state.profileView?.player;
-      if (!p || p.uid !== payload.uid) return state;
-      const { likes, dislikes, mine } = payload;
-      return { ...state, profileView: { ...state.profileView, player: { ...p, likes: { likes, dislikes, mine } } } };
+      const profileView = p?.uid === payload.uid ? { ...state.profileView, player: { ...p, likes: payload.likes } } : state.profileView;
+      return { ...state, liked: { matchId: payload.matchId, uids }, profileView };
     }
+    case S.LIKE_RECEIVED:
+      return { ...state, toast: { kind: 'info', message: `👍 ${payload.from.username} liked you`, at: receivedAt } };
 
     // -------------------------------------------------------------- party
     case S.CHAT_MESSAGE:
@@ -417,6 +421,7 @@ export function matchReducer(state, action) {
           party: payload.party ?? [], // uids who queued together with you (you included), or []
           showdown: payload.showdown?.day ?? null, // a Daily Showdown lobby: the day it counts for
           war: payload.war?.colleges ?? null, // a College War: team id → college
+          custom: Boolean(payload.room), // a Custom Room match: no rewards, no likes
           abilities: payload.abilities ?? [], // Knowledge Abilities for this match: [{ id, used }]
           phase: 'LOBBY',
           phaseEndsAt: null,

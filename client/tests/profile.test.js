@@ -2,7 +2,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { PRESENCE, winMonthOf, monthLabel, victoryTier, victoryBadges } from '@firetech/shared/constants';
 import { SERVER_EVENTS as S } from '@firetech/shared/events';
-import { badgesOf, statsOf, statusOf, winRate, likeAfter, galleryCrests } from '../src/features/leaderboard/profileText.js';
+import { badgesOf, statsOf, statusOf, winRate, galleryCrests } from '../src/features/leaderboard/profileText.js';
 import { matchReducer, initialState } from '../src/realtime/matchReducer.js';
 import { groupFriends } from '../src/features/friends/friendsText.js';
 
@@ -70,19 +70,22 @@ describe('Victory Badges', () => {
   });
 });
 
-describe('profile likes', () => {
-  test('tapping the same one again takes the vote back; the other one switches', () => {
-    assert.equal(likeAfter(0, 1), 1);
-    assert.equal(likeAfter(1, 1), 0);
-    assert.equal(likeAfter(1, -1), -1);
-    assert.equal(likeAfter(-1, -1), 0);
+const ME = { uid: '123456789', username: 'samiksha' };
+
+describe('likes from matches', () => {
+  test('a like lights up that player for this match and updates their open profile', () => {
+    const open = { ...initialState(ME), profileView: { uid: '222222222', player: { uid: '222222222', likes: 3 } } };
+    const a = matchReducer(open, { type: S.MATCH_LIKED, payload: { matchId: 'm1', uid: '222222222', likes: 4 } });
+    assert.deepEqual(a.liked, { matchId: 'm1', uids: ['222222222'] });
+    assert.equal(a.profileView.player.likes, 4);
+    const b = matchReducer(a, { type: S.MATCH_LIKED, payload: { matchId: 'm1', uid: '333333333', likes: 1 } });
+    assert.deepEqual(b.liked.uids, ['222222222', '333333333']);
+    assert.equal(b.profileView.player.likes, 4, 'another player: the open profile stays');
+    assert.deepEqual(matchReducer(b, { type: S.MATCH_LIKED, payload: { matchId: 'm2', uid: '333333333', likes: 2 } }).liked, { matchId: 'm2', uids: ['333333333'] }, 'a new match starts a new list');
   });
 
-  test('new counts update the open profile, and only that one', () => {
-    const open = { ...initialState, profileView: { uid: '222222222', player: { uid: '222222222', likes: { likes: 3, dislikes: 0, mine: 0 } } } };
-    const next = matchReducer(open, { type: S.PROFILE_LIKES, payload: { uid: '222222222', likes: 4, dislikes: 0, mine: 1 } });
-    assert.deepEqual(next.profileView.player.likes, { likes: 4, dislikes: 0, mine: 1 });
-    assert.equal(matchReducer(open, { type: S.PROFILE_LIKES, payload: { uid: '333333333', likes: 9, dislikes: 9, mine: 1 } }), open);
-    assert.equal(matchReducer(initialState, { type: S.PROFILE_LIKES, payload: { uid: '222222222', likes: 1, dislikes: 0, mine: 1 } }), initialState);
+  test('being liked shows a toast', () => {
+    const next = matchReducer(initialState(ME), { type: S.LIKE_RECEIVED, payload: { matchId: 'm1', from: { uid: '1', username: 'riya' } }, receivedAt: 5 });
+    assert.match(next.toast.message, /riya liked you/);
   });
 });

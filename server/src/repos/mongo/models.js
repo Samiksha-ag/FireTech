@@ -130,19 +130,20 @@ const passwordResetSchema = new Schema(
   { versionKey: false },
 );
 
-// Profile likes: one document per voter and profile, so voting again only changes it.
+// Likes from matches: one document per match, giver and player, so a second tap changes nothing.
+// (Documents without matchId are from the short-lived profile votes and aren't counted.)
 const likeSchema = new Schema(
   {
-    _id: { type: String }, // "<from>:<to>"
+    _id: { type: String }, // "<matchId>:<from>:<to>"
+    matchId: { type: String, required: true },
     from: { type: String, required: true },
     to: { type: String, required: true },
-    value: { type: Number, required: true }, // 1 like, -1 dislike
     at: { type: Date, required: true },
   },
   { versionKey: false },
 );
-likeSchema.index({ to: 1, value: 1 }); // a profile's counts
-likeSchema.index({ from: 1 }); // a deleted account's votes
+likeSchema.index({ to: 1, matchId: 1 }); // a profile's total
+likeSchema.index({ from: 1 }); // a deleted account's likes
 
 // One document per reporter, player and reason, so repeating a report changes nothing.
 const reportSchema = new Schema(

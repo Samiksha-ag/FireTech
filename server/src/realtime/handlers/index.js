@@ -10,7 +10,7 @@ import matchRejoin from './matchRejoin.js';
 import matchLeave from './matchLeave.js';
 import { friendSearch, friendRequest, friendRespond, friendRemove, recentGet } from './friends.js';
 import { partyInvite, partyRespond, partyLeave, partyKick, partyReady, partyLink, partyJoin, roomCreate, roomJoin, roomLeave, roomKick, roomSettings, roomTeam, roomStart, roomInvite } from './party.js';
-import { leaderboardGet, profileGet, profileLike } from './leaderboard.js';
+import { leaderboardGet, profileGet, matchLike } from './leaderboard.js';
 import { playerReport } from './report.js';
 import { playerBlock, playerUnblock } from './block.js';
 import { cupCreate, cupInvite, cupRespond, cupStart, cupLeave } from './cup.js';
@@ -119,7 +119,7 @@ export const HANDLERS = Object.freeze({
   [C.ROOM_START]: roomStart,
   [C.LEADERBOARD_GET]: leaderboardGet,
   [C.PROFILE_GET]: profileGet,
-  [C.PROFILE_LIKE]: profileLike,
+  [C.MATCH_LIKE]: matchLike,
   [C.PLAYER_REPORT]: playerReport,
   [C.PLAYER_BLOCK]: playerBlock,
   [C.PLAYER_UNBLOCK]: playerUnblock,

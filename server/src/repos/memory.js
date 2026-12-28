@@ -401,32 +401,28 @@ export class MemoryReportRepo {
   }
 }
 
-/** Profile likes (services/likeService.js): one vote per player per profile. */
+/** Likes from matches (services/likeService.js): one per match, giver and player. */
 export class MemoryLikeRepo {
-  /** 'from:to' → { from, to, value, at } */
-  #votes = new Map();
+  /** 'matchId:from:to' → { matchId, from, to, at } */
+  #likes = new Map();
 
-  /** value 1 or -1 sets the vote, 0 takes it back. */
-  async set(from, to, value, at) {
-    const key = `${from}:${to}`;
-    if (value) this.#votes.set(key, { from, to, value, at });
-    else this.#votes.delete(key);
+  /** @returns {Promise<boolean>} false when this like was already given */
+  async add(matchId, from, to, at) {
+    const key = `${matchId}:${from}:${to}`;
+    if (this.#likes.has(key)) return false;
+    this.#likes.set(key, { matchId, from, to, at });
+    return true;
   }
 
-  async counts(to) {
-    let likes = 0;
-    let dislikes = 0;
-    for (const v of this.#votes.values()) if (v.to === to) v.value > 0 ? likes++ : dislikes++;
-    return { likes, dislikes };
+  async count(to) {
+    let n = 0;
+    for (const l of this.#likes.values()) if (l.to === to) n++;
+    return n;
   }
 
-  async mine(from, to) {
-    return this.#votes.get(`${from}:${to}`)?.value ?? 0;
-  }
-
-  /** A deleted account: its votes and the votes on it. */
+  /** A deleted account: the likes it gave and got. */
   async removeUser(uid) {
-    for (const [key, v] of this.#votes) if (v.from === uid || v.to === uid) this.#votes.delete(key);
+    for (const [key, l] of this.#likes) if (l.from === uid || l.to === uid) this.#likes.delete(key);
   }
 }
 

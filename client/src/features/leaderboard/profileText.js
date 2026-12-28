@@ -43,9 +43,6 @@ export function statusOf(friends, uid) {
   return f ? (STATUS[f.status] ?? STATUS[PRESENCE.OFFLINE]) : null;
 }
 
-/** Tapping 👍 (1) or 👎 (-1): the same one again takes the vote back. */
-export const likeAfter = (mine, tapped) => (mine === tapped ? 0 : tapped);
-
 /**
  * The Victory Badges on a profile's Gallery, newest first. This month always
  * leads: earned, or locked until the first win.

@@ -1,6 +1,6 @@
 import { test, describe, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { xpForLevel, LEADERBOARD_CACHE_MS, LIKE_LIMIT } from '@firetech/shared/constants';
+import { xpForLevel, LEADERBOARD_CACHE_MS } from '@firetech/shared/constants';
 import { CLIENT_EVENTS as C, SERVER_EVENTS as S } from '@firetech/shared/events';
 import { startHarness } from './harness.js';
 
@@ -70,7 +70,7 @@ describe('leaderboards', () => {
     assert.equal(view.player.matchesPlayed, 1);
     assert.deepEqual(Object.keys(view.player).sort(), ['authored', 'characterId', 'collection', 'college', 'level', 'likes', 'matchesPlayed', 'mvps', 'outfit', 'pass', 'rankedMatches', 'rating', 'showcase', 'showdownBest', 'uid', 'username', 'victories', 'wins', 'xp']);
     assert.deepEqual([view.player.mvps, view.player.pass, view.player.collection, view.player.showcase, view.player.victories], [0, null, 0, [], []]);
-    assert.deepEqual(view.player.likes, { likes: 0, dislikes: 0, mine: 0 });
+    assert.equal(view.player.likes, 0);
     assert.equal(view.player.college, null, 'only a verified college is shown');
     a.socket.emit(C.PROFILE_GET, { uid: '999999999' });
     assert.equal((await a.inbox.waitFor(S.PROFILE_VIEW)).player, null);
@@ -107,50 +107,39 @@ describe('Victory Badges', () => {
   });
 });
 
-describe('profile likes', () => {
-  test('one vote per player: like, switch to dislike, take it back; counts are on the profile', async () => {
-    const a = await h.player('100000531', 'voter_a');
-    const b = await h.player('100000532', 'voter_b');
-    const t = await h.player('100000533', 'target');
-    a.socket.emit(C.PROFILE_LIKE, { uid: t.uid, value: 1 });
-    assert.deepEqual(await a.inbox.waitFor(S.PROFILE_LIKES), { uid: t.uid, likes: 1, dislikes: 0, mine: 1 });
-    a.socket.emit(C.PROFILE_LIKE, { uid: t.uid, value: 1 });
-    assert.deepEqual(await a.inbox.waitFor(S.PROFILE_LIKES), { uid: t.uid, likes: 1, dislikes: 0, mine: 1 }, 'liking twice still counts once');
-    b.socket.emit(C.PROFILE_LIKE, { uid: t.uid, value: -1 });
-    assert.deepEqual(await b.inbox.waitFor(S.PROFILE_LIKES), { uid: t.uid, likes: 1, dislikes: 1, mine: -1 });
-    a.socket.emit(C.PROFILE_LIKE, { uid: t.uid, value: -1 });
-    assert.deepEqual(await a.inbox.waitFor(S.PROFILE_LIKES), { uid: t.uid, likes: 0, dislikes: 2, mine: -1 });
-    b.socket.emit(C.PROFILE_LIKE, { uid: t.uid, value: 0 });
-    assert.deepEqual(await b.inbox.waitFor(S.PROFILE_LIKES), { uid: t.uid, likes: 0, dislikes: 1, mine: 0 });
-    t.socket.emit(C.PROFILE_GET, { uid: t.uid });
-    assert.deepEqual((await t.inbox.waitFor(S.PROFILE_VIEW)).player.likes, { likes: 0, dislikes: 1, mine: 0 });
-    a.socket.emit(C.PROFILE_GET, { uid: t.uid });
-    assert.deepEqual((await a.inbox.waitFor(S.PROFILE_VIEW)).player.likes, { likes: 0, dislikes: 1, mine: -1 }, 'the viewer sees their own vote');
+describe('likes from matches', () => {
+  test('during a match: one like per player you play with; it adds to their profile; they hear about it', async () => {
+    const a = await h.player('100000531', 'liker_a');
+    const b = await h.player('100000532', 'liked_b');
+    const found = await h.formMatch([a, b]);
+    const bot = found.players.find((p) => p.isBot);
+    a.socket.emit(C.MATCH_LIKE, { matchId: found.matchId, uid: b.uid });
+    assert.deepEqual(await a.inbox.waitFor(S.MATCH_LIKED), { matchId: found.matchId, uid: b.uid, likes: 1 });
+    assert.deepEqual(await b.inbox.waitFor(S.LIKE_RECEIVED), { matchId: found.matchId, from: { uid: a.uid, username: 'liker_a' } });
+    a.socket.emit(C.MATCH_LIKE, { matchId: found.matchId, uid: b.uid });
+    assert.equal((await a.inbox.waitFor(S.MATCH_LIKED)).likes, 1, 'twice in one match still counts once');
+    a.socket.emit(C.MATCH_LIKE, { matchId: found.matchId, uid: a.uid });
+    assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'LIKE_NOT_ALLOWED', 'not yourself');
+    if (bot) {
+      a.socket.emit(C.MATCH_LIKE, { matchId: found.matchId, uid: bot.uid });
+      assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'INVALID_PAYLOAD', 'not a bot: a bot has no player UID');
+    }
+    a.socket.emit(C.MATCH_LIKE, { matchId: 'no-such-match', uid: b.uid });
+    assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'LIKE_TOO_LATE');
+    a.socket.emit(C.PROFILE_GET, { uid: b.uid });
+    assert.equal((await a.inbox.waitFor(S.PROFILE_VIEW)).player.likes, 1);
   });
 
-  test('not on yourself, not on an unknown UID, not across a block, and not a bad value', async () => {
-    const a = await h.player('100000534', 'liker');
-    const b = await h.player('100000535', 'blocker');
-    a.socket.emit(C.PROFILE_LIKE, { uid: a.uid, value: 1 });
-    assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'LIKE_NOT_ALLOWED');
-    a.socket.emit(C.PROFILE_LIKE, { uid: '999999999', value: 1 });
-    assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'PLAYER_NOT_FOUND');
+  test('only the players of that match, and not across a block', async () => {
+    const a = await h.player('100000534', 'in_match_a');
+    const b = await h.player('100000535', 'in_match_b');
+    const c = await h.player('100000536', 'outsider');
+    const found = await h.formMatch([a, b]);
+    c.socket.emit(C.MATCH_LIKE, { matchId: found.matchId, uid: b.uid });
+    assert.equal((await c.inbox.waitFor(S.ERROR)).code, 'LIKE_NOT_ALLOWED');
     b.socket.emit(C.PLAYER_BLOCK, { uid: a.uid });
     await b.inbox.waitFor(S.BLOCKED_UPDATE, (v) => v.blocked.length === 1);
-    a.socket.emit(C.PROFILE_LIKE, { uid: b.uid, value: 1 });
+    a.socket.emit(C.MATCH_LIKE, { matchId: found.matchId, uid: b.uid });
     assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'LIKE_NOT_ALLOWED');
-    a.socket.emit(C.PROFILE_LIKE, { uid: b.uid, value: 5 });
-    assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'INVALID_PAYLOAD');
-  });
-
-  test('votes are rate limited', async () => {
-    const a = await h.player('100000536', 'spammer');
-    const t = await h.player('100000537', 'spammed');
-    for (let i = 0; i < LIKE_LIMIT.capacity; i++) {
-      a.socket.emit(C.PROFILE_LIKE, { uid: t.uid, value: i % 2 ? 1 : -1 });
-      await a.inbox.waitFor(S.PROFILE_LIKES);
-    }
-    a.socket.emit(C.PROFILE_LIKE, { uid: t.uid, value: 1 });
-    assert.equal((await a.inbox.waitFor(S.ERROR)).code, 'RATE_LIMITED');
   });
 });

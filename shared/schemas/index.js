@@ -88,7 +88,7 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.CUP_LEAVE]: z.object({}).strict(),
   [C.LEADERBOARD_GET]: z.object({ board: z.enum(LEADERBOARDS) }).strict(),
   [C.PROFILE_GET]: z.object({ uid: gameUid }).strict(),
-  [C.PROFILE_LIKE]: z.object({ uid: gameUid, value: z.union([z.literal(1), z.literal(-1), z.literal(0)]) }).strict(),
+  [C.MATCH_LIKE]: z.object({ matchId: id, uid: gameUid }).strict(),
   [C.RECENT_GET]: z.object({}).strict(),
   [C.NOTES_GET]: z.object({ before: z.number().int().positive().optional() }).strict(), // endedAt of the oldest match shown
   [C.STORE_BUY]: z.object({ itemId }).strict(),

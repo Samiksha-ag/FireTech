@@ -12,7 +12,7 @@ import ReportButton from '../../components/ReportButton.jsx';
 import BlockButton from '../../components/BlockButton.jsx';
 import { relationIn } from '../../realtime/matchReducer.js';
 import { RARITY_LOOK } from '../store/storeText.js';
-import { badgesOf, statsOf, statusOf, likeAfter, galleryCrests } from './profileText.js';
+import { badgesOf, statsOf, statusOf, galleryCrests } from './profileText.js';
 
 const FADE = 'linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent)';
 
@@ -163,7 +163,7 @@ function Card({ player: p, tab, me, friends, blocked, reported, party, room, act
             )}
           </div>
         </div>
-        <Likes player={p} self={self} blocked={isBlocked} onLike={(v) => actions.likeProfile?.(p.uid, v)} />
+        <Likes count={p.likes ?? 0} />
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto p-3 lg:p-4 short:p-2">
@@ -210,32 +210,15 @@ function Card({ player: p, tab, me, friends, blocked, reported, party, room, act
   );
 }
 
-/** 👍 and 👎 with their counts. Tap one to vote, the same one again to take it back. Your own profile only shows them. */
-function Likes({ player: p, self, blocked, onLike }) {
-  const l = p.likes ?? { likes: 0, dislikes: 0, mine: 0 };
-  const off = self || blocked;
-  const button = (value, icon, count, hue, label) => {
-    const on = l.mine === value;
-    return (
-      <button
-        type="button"
-        disabled={off}
-        onClick={() => onLike(likeAfter(l.mine, value))}
-        aria-pressed={on}
-        aria-label={`${label}: ${count}`}
-        title={off ? (self ? `${count} ${label.toLowerCase()}s` : 'You blocked this player') : on ? `Take back your ${label.toLowerCase()}` : label}
-        className={`clip-corner-sm flex min-w-14 items-center justify-center gap-1 border px-2 py-1 font-mono text-sm font-bold tabular-nums disabled:cursor-default lg:min-w-16 lg:text-base ${on ? 'text-ink' : 'bg-ink/70 text-fg enabled:hover:brightness-125'}`}
-        style={{ borderColor: `${hue}${on ? '' : '88'}`, ...(on ? { background: hue } : {}) }}
-      >
-        <span aria-hidden>{icon}</span>
-        {count}
-      </button>
-    );
-  };
+/** Total likes, given by players in matches (one per player per match). */
+function Likes({ count }) {
   return (
-    <div className="flex shrink-0 flex-col gap-1" role="group" aria-label="Likes">
-      {button(1, '👍', l.likes, '#4ade80', 'Like')}
-      {button(-1, '👎', l.dislikes, '#f87171', 'Dislike')}
+    <div className="clip-corner-sm flex shrink-0 flex-col items-center border border-success/60 bg-ink/70 px-2.5 py-1 lg:px-3" title="Likes from players they met in matches" aria-label={`${count} likes`}>
+      <span className="flex items-center gap-1 font-mono text-lg font-bold tabular-nums leading-tight lg:text-xl">
+        <span aria-hidden>👍</span>
+        {count}
+      </span>
+      <span className="text-[9px] font-bold uppercase tracking-widest text-success">Likes</span>
     </div>
   );
 }

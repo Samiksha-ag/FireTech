@@ -435,23 +435,21 @@ describe('match persistence', () => {
 });
 
 describe('likes', () => {
-  test('one vote per voter and profile; counts; taking it back; a deleted account takes its votes', async () => {
+  test('one per match, giver and player; totals add up across matches; old profile votes are not counted; a deleted account takes its likes', async () => {
     const at = new Date(5);
-    await db.likes.set('100000801', '100000803', 1, at);
-    await db.likes.set('100000801', '100000803', 1, at);
-    await db.likes.set('100000802', '100000803', -1, at);
-    assert.deepEqual(await db.likes.counts('100000803'), { likes: 1, dislikes: 1 });
-    assert.equal(await db.likes.mine('100000801', '100000803'), 1);
-    await db.likes.set('100000801', '100000803', -1, at);
-    assert.deepEqual(await db.likes.counts('100000803'), { likes: 0, dislikes: 2 });
-    await db.likes.set('100000802', '100000803', 0, at);
-    assert.equal(await db.likes.mine('100000802', '100000803'), 0);
-    await db.likes.set('100000803', '100000801', 1, at);
+    assert.equal(await db.likes.add('m-1', '100000801', '100000803', at), true);
+    assert.equal(await db.likes.add('m-1', '100000801', '100000803', at), false);
+    await db.likes.add('m-2', '100000801', '100000803', at);
+    await db.likes.add('m-1', '100000802', '100000803', at);
+    await db.models.Like.collection.insertOne({ _id: '100000804:100000803', from: '100000804', to: '100000803', value: 1, at }); // the old shape
+    assert.equal(await db.likes.count('100000803'), 3);
+    await db.likes.add('m-1', '100000803', '100000801', at);
     await db.likes.removeUser('100000801');
-    assert.deepEqual(await db.likes.counts('100000803'), { likes: 0, dislikes: 0 });
-    assert.deepEqual(await db.likes.counts('100000801'), { likes: 0, dislikes: 0 });
+    assert.equal(await db.likes.count('100000803'), 1);
+    assert.equal(await db.likes.count('100000801'), 0);
   });
 });
+
 
 describe('friends', () => {
   const A = '100000701';
