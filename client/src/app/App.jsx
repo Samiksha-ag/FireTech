@@ -363,7 +363,6 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onAddFriend={actions.requestFriend}
           onKick={actions.kickFromParty}
           onReady={actions.setPartyReady}
-          onMakeLink={actions.makePartyLink}
           emotes={state.emotes}
           room={state.room}
           mail={state.mail}

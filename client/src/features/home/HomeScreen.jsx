@@ -1,11 +1,10 @@
-import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ARENAS, MATCHMAKING, EMOTE_PLAY_MS, characterById, languageName, mailBadge } from '@firetech/shared/constants';
 import ProfileCard from './ProfileCard.jsx';
 import LobbyStage, { LobbyScenery } from './LobbyStage.jsx';
 import { levelLook } from '../modes/levelLook.js';
 import { stageSlots, partyCapacity, seatMenu, notReadyCount, modeForInvite } from './lobbyText.js';
-import InviteLinkModal from '../party/InviteLinkModal.jsx';
 import EmotePicker from './EmotePicker.jsx';
 import { matchChoice } from './matchChoice.js';
 import { arenaLook, modeLook } from '../modes/arenaLook.js';
@@ -36,11 +35,9 @@ export function onlineText({ online, inMatch, searching }) {
  * your character turning in the middle, and the match you'll play with PLAY at
  * the bottom right. Modes, characters, learning and events open their own pages.
  */
-export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null, onReady = null, onMakeLink = null, emotes = {}, onEmote = null, room = null, mail = null, pass = null, missions = null, onClaimReward = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null, onReady = null, emotes = {}, onEmote = null, room = null, mail = null, pass = null, missions = null, onClaimReward = null }) {
   const [chatOpen, setChatOpen] = useState(false);
   const [finding, setFinding] = useState(false);
-  const [sharing, setSharing] = useState(false);
-  const closeShare = useCallback(() => setSharing(false), []);
   const calm = useReducedMotion();
   const choice = matchChoice({ setup, profile, arenas, party, languages: loadLanguages() });
   const { arena, mode, tier, offered, language, characterId, level, topic, difficulty } = choice;
@@ -70,12 +67,6 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
   // Ready: every member but the leader taps it before the leader can start.
   const waitingOn = notReadyCount(party);
   const iAmReady = Boolean(party?.ready?.includes(me.uid));
-  const seatsFree = Math.max(0, capacity - (party?.members.length ?? 1));
-  const canLink = Boolean(onMakeLink) && !follower && capacity > 1 && seatsFree > 0;
-  const shareLink = () => {
-    onMakeLink(capacity);
-    setSharing(true);
-  };
   const go = (page) => () => onOpen(page);
 
   // Party voice: the mic and speaker by your nameplate, your teammates' mics by theirs.
@@ -133,6 +124,11 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
     { label: 'Cup', icon: '⚔', page: 'cup', hue: '#fb923c', badge: cup && cup.status !== 'complete' ? '•' : null },
     { label: 'Card', icon: '🪪', page: 'skillcard', hue: '#ff6b3d' },
     { label: 'Write', icon: '✍', page: 'community', hue: '#b06cff' },
+    // on a phone held sideways these two join the menu, under Write (elsewhere they sit in the bottom left)
+    ...(searching ? [] : [
+      { label: character.name, icon: '🎭', page: 'character', hue: character.primary, phone: true },
+      { label: 'Store', icon: '🛒', page: 'store', hue: '#ff8a1f', phone: true },
+    ]),
   ];
 
   return (
@@ -197,7 +193,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
       />
 
       {/* bottom left: character and party */}
-      <div className="absolute bottom-2 left-2 z-20 flex max-w-[45%] flex-col items-start gap-1.5 lg:bottom-4 lg:left-4 short:left-16 short:gap-1 portrait:bottom-[200px]">
+      <div className="absolute bottom-2 left-2 z-20 flex max-w-[45%] flex-col items-start gap-1.5 lg:bottom-4 lg:left-4 short:bottom-auto short:left-16 short:top-[64px] short:gap-1 portrait:bottom-[200px]">
         {party && (
           <div className="clip-corner-sm flex items-center gap-2 border border-success/50 bg-ink/80 px-2.5 py-1 text-xs backdrop-blur short:gap-1.5 short:px-2 short:py-0.5 short:text-[10px]">
             <span className="font-display font-bold uppercase tracking-wider text-success">
@@ -215,42 +211,32 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
           </div>
         )}
         {!searching && (
-          <div className="flex items-stretch gap-1.5 short:flex-col short:gap-1">
+          <div className="flex items-stretch gap-1.5 short:hidden">
             <button
               type="button"
               onClick={go('character')}
-              className="clip-corner-sm flex items-center gap-2 border-2 px-3 py-1.5 backdrop-blur hover:brightness-125 short:w-24 short:gap-1.5 short:px-2 short:py-0.5"
+              className="clip-corner-sm flex items-center gap-2 border-2 px-3 py-1.5 backdrop-blur hover:brightness-125"
               style={{ borderColor: character.primary, background: `linear-gradient(100deg, ${character.secondary}cc, #0d0d10cc)` }}
             >
-              <span aria-hidden className="text-lg short:text-sm">🎭</span>
+              <span aria-hidden className="text-lg">🎭</span>
               <span className="min-w-0 text-left leading-tight">
-                <span className="block font-display text-sm font-bold uppercase tracking-wider short:truncate short:text-[11px]">{character.name}</span>
-                <span className="block text-[10px] text-fg/70 short:hidden">Characters ▸</span>
+                <span className="block font-display text-sm font-bold uppercase tracking-wider">{character.name}</span>
+                <span className="block text-[10px] text-fg/70">Characters ▸</span>
               </span>
             </button>
             <button
               type="button"
               onClick={go('store')}
-              className="clip-corner-sm relative flex items-center gap-2 border-2 border-accent px-3 py-1.5 text-ink shadow-[0_0_18px_-6px] shadow-orange-500 hover:brightness-110 short:w-24 short:gap-1.5 short:px-2 short:py-0.5"
+              className="clip-corner-sm relative flex items-center gap-2 border-2 border-accent px-3 py-1.5 text-ink shadow-[0_0_18px_-6px] shadow-orange-500 hover:brightness-110"
               style={{ background: 'linear-gradient(100deg, #ff5a1f, #ffb400)' }}
             >
-              <span aria-hidden className="text-lg short:text-sm">🛒</span>
+              <span aria-hidden className="text-lg">🛒</span>
               <span className="min-w-0 text-left leading-tight">
-                <span className="block font-display text-sm font-bold uppercase tracking-wider short:text-[11px]">Store</span>
-                <span className="block text-[10px] font-semibold short:hidden">Outfits · Weapons</span>
+                <span className="block font-display text-sm font-bold uppercase tracking-wider">Store</span>
+                <span className="block text-[10px] font-semibold">Outfits · Weapons</span>
               </span>
             </button>
           </div>
-        )}
-        {canLink && !searching && (
-          <button
-            type="button"
-            onClick={shareLink}
-            className="clip-corner-sm flex items-center gap-1.5 border border-success/70 px-2.5 py-1 font-display text-xs font-bold uppercase tracking-wider text-ink hover:brightness-110"
-            style={{ background: 'linear-gradient(100deg, #25d366, #14e0c8)' }}
-          >
-            <span aria-hidden>🔗</span> Invite link · WhatsApp
-          </button>
         )}
         <p className="hidden text-[10px] text-fg/60 sm:block short:hidden">⟲ Drag your character to turn it</p>
       </div>
@@ -349,7 +335,6 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
 
       {onOpenProfile && <FindPlayer open={finding} onClose={() => setFinding(false)} onFind={onOpenProfile} />}
       {onClaimReward && !searching && <LoginPopup missions={missions} onClaim={onClaimReward} />}
-      <InviteLinkModal open={sharing && !searching} link={party?.link ?? null} username={me.username} seatsFree={seatsFree} onClose={closeShare} />
     </main>
   );
 }
@@ -437,18 +422,18 @@ function PassCard({ pass, onOpen }) {
   );
 }
 
-function MenuButton({ label, icon, onClick, hue, badge = null }) {
+function MenuButton({ label, icon, onClick, hue, badge = null, phone = false }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="clip-corner-sm relative flex w-12 shrink-0 flex-col items-center gap-0.5 border bg-ink/75 py-1 backdrop-blur hover:brightness-125 lg:w-16 lg:py-2 2xl:w-20 2xl:py-3 short:gap-0 short:py-0.5 portrait:min-w-0 portrait:flex-1"
+      className={`clip-corner-sm relative w-12 shrink-0 flex-col items-center gap-0.5 border bg-ink/75 py-1 backdrop-blur hover:brightness-125 lg:w-16 lg:py-2 2xl:w-20 2xl:py-3 short:gap-0 short:py-0 portrait:min-w-0 portrait:flex-1 ${phone ? 'hidden short:flex' : 'flex'}`}
       style={{ borderColor: `${hue}66`, backgroundImage: `linear-gradient(180deg, ${hue}26, transparent 80%)` }}
     >
       <span aria-hidden className="text-base leading-none lg:text-xl 2xl:text-2xl short:text-sm">
         {icon}
       </span>
-      <span className="font-display text-[9px] font-bold uppercase tracking-wider lg:text-[11px] 2xl:text-xs short:text-[8px]" style={{ color: hue }}>
+      <span className="font-display text-[9px] font-bold uppercase tracking-wider lg:text-[11px] 2xl:text-xs short:text-[8px] max-w-full truncate px-0.5" style={{ color: hue }}>
         {label}
       </span>
       {badge && <span className="absolute -right-0.5 -top-0.5 bg-success px-1 font-display text-[9px] font-bold uppercase text-ink">{badge}</span>}
