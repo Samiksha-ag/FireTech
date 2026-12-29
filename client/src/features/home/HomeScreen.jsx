@@ -37,7 +37,7 @@ export function onlineText({ online, inMatch, searching }) {
  * your character turning in the middle, and the match you'll play with PLAY at
  * the bottom right. Modes, characters, learning and events open their own pages.
  */
-export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null, onPromote = null, onReady = null, chatLast = null, emotes = {}, onEmote = null, room = null, mail = null, pass = null, missions = null, onClaimReward = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, onLeaveGroup = null, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null, onPromote = null, onReady = null, chatLast = null, emotes = {}, onEmote = null, room = null, mail = null, pass = null, missions = null, onClaimReward = null }) {
   const [chatOpen, setChatOpen] = useState(false);
   const [finding, setFinding] = useState(false);
   const calm = useReducedMotion();
@@ -66,6 +66,8 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
   const stageSeats = capacity === 1 && !follower ? 2 : capacity;
   const slots = stageSlots({ me, party, characterId, level, capacity: stageSeats, outfit: profile?.outfit ?? null, emotes, now });
   const full = follower || !modeForInvite(mode, party);
+  // Leave the group: shown in Duo and Squad (even before anyone joins) and in any party; never in Solo.
+  const canLeave = Boolean(party ? onLeaveGroup ?? onLeaveParty : onLeaveGroup && mode !== 'solo' && !searching);
   // Ready: every member but the leader taps it before the leader can start.
   const waitingOn = notReadyCount(party);
   const iAmReady = Boolean(party?.ready?.includes(me.uid));
@@ -191,10 +193,10 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
         voice={lobbyVoice}
         seatActions={seatActions}
         selfExtra={
-          (onEmote && profile && !searching) || (party && onLeaveParty) ? (
+          (onEmote && profile && !searching) || canLeave ? (
             <>
               {onEmote && profile && !searching && <EmotePicker owned={profile.owned ?? []} equipped={profile.outfit?.emote ?? null} onPlay={(id) => onEmote(id, { share: teamed })} onStore={go('store')} />}
-              {party && onLeaveParty && <LeaveButton onLeave={onLeaveParty} />}
+              {canLeave && <LeaveButton onLeave={onLeaveGroup ?? onLeaveParty} />}
             </>
           ) : null
         }
@@ -580,7 +582,7 @@ function FriendsStrip({ friends, onOpen, onInspect }) {
   );
 }
 
-/** Leave the party: a red LEAVE button beside your name. One tap leaves. */
+/** Leave the group: a small red door icon beside your name. One tap leaves (and the lobby goes back to Solo). */
 function LeaveButton({ onLeave }) {
   return (
     <button
@@ -588,12 +590,11 @@ function LeaveButton({ onLeave }) {
       onClick={onLeave}
       aria-label="Leave the party"
       title="Leave the party"
-      className="flex h-7 items-center gap-1 border border-danger/70 bg-danger/20 px-1.5 font-display text-[10px] font-bold uppercase tracking-wider text-danger backdrop-blur hover:bg-danger/35 lg:h-8 lg:px-2 lg:text-xs"
+      className="grid size-7 place-items-center border border-danger/70 bg-danger/20 text-danger backdrop-blur hover:bg-danger/35 lg:size-8"
     >
       <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden>
         <path d="M6.5 2.5h-4v11h4M10 4.5 13.5 8 10 11.5M13.5 8H6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      Leave
     </button>
   );
 }

@@ -355,6 +355,10 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           queue={state.queue}
           party={state.party}
           onLeaveParty={actions.leaveParty}
+          onLeaveGroup={() => {
+            if (state.party) actions.leaveParty();
+            changeSetup({ mode: 'solo' });
+          }}
           partyChat={state.party?.members.length > 1 ? <ChatPanel channel="party" state={state} actions={actions} level={state.profile?.level.level ?? 0} className="bg-panel/95 backdrop-blur" /> : null}
           setup={setup}
           onOpen={setPage}

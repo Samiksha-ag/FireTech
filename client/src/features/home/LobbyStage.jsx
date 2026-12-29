@@ -212,9 +212,13 @@ function Seat({ slot, searching, calm, onInvite, bare = false, rating = null, vo
           <span className="relative h-full opacity-25 transition-opacity group-hover:opacity-45">
             <CharacterFigure characterId="kernel" idle={false} locked className="h-full w-auto" title="" />
           </span>
-          <span className="clip-corner-sm absolute top-[38%] border border-dashed border-fg/40 bg-ink/70 px-2 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-fg/80 group-hover:border-accent group-hover:text-accent">
-            {slot.invited ? 'Invited…' : '+ Invite'}
-          </span>
+          {slot.invited ? (
+            <span className="clip-corner-sm absolute top-[38%] border border-dashed border-fg/40 bg-ink/70 px-2 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-fg/80">Invited…</span>
+          ) : (
+            <span aria-hidden className="absolute top-[36%] grid size-9 place-items-center border-2 border-dashed border-fg/50 bg-ink/70 font-display text-2xl font-bold leading-none text-fg/85 group-hover:border-accent group-hover:text-accent lg:size-11 lg:text-3xl">
+              +
+            </span>
+          )}
         </button>
         <Platform hue="#8392a5" dim />
       </div>
