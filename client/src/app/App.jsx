@@ -23,6 +23,7 @@ import CampusScreen from '../features/campus/CampusScreen.jsx';
 import SkillCardScreen from '../features/skillcard/SkillCardScreen.jsx';
 import CommunityScreen from '../features/community/CommunityScreen.jsx';
 import ProfileModal from '../features/leaderboard/ProfileModal.jsx';
+import TrainingScreen from '../features/training/TrainingScreen.jsx';
 import { useMatchState } from '../realtime/useMatchState.js';
 import { loadIdentity, clearIdentity } from '../lib/identity.js';
 import { resume, signOut } from '../lib/session.js';
@@ -239,7 +240,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
         />
       )}
       {onPage && page === 'modes' && (
-        <ModesScreen me={state.me} profile={state.profile} arenas={state.arenas} party={state.party} setup={setup} onSetup={changeSetup} onSetLoadout={actions.setLoadout} onRoom={() => setPage('room')} onOpenArena={(id) => setPage(arenaPage(id))} onClose={back} />
+        <ModesScreen me={state.me} profile={state.profile} arenas={state.arenas} party={state.party} setup={setup} onSetup={changeSetup} onSetLoadout={actions.setLoadout} onRoom={() => setPage('room')} onPractice={() => setPage('learn')} onTraining={() => setPage('training')} onOpenArena={(id) => setPage(arenaPage(id))} onClose={back} />
       )}
       {onPage && arenaOfPage(page) && (
         <TopicScreen
@@ -312,6 +313,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
       {onPage && page === 'missions' && (
         <MissionsScreen me={state.me} profile={state.profile} missions={state.missions} onGet={actions.getMissions} onClaim={actions.claimReward} onPlay={back} onClose={back} />
       )}
+      {onPage && page === 'training' && <TrainingScreen me={state.me} profile={state.profile} arena={setup.arena} onClose={back} />}
       {onPage && page === 'learn' && (
         <LearnScreen
           me={state.me}

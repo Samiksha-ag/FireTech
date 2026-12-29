@@ -5,7 +5,7 @@ import { matchChoice } from '../src/features/home/matchChoice.js';
 
 describe('page addresses', () => {
   test('every page opens at its own address and comes back from it', () => {
-    for (const page of ['home', 'modes', 'character', 'learn', 'events', 'leaderboard', 'campus', 'community', 'skillcard', 'notes', 'skills', 'tracks', 'cup']) {
+    for (const page of ['home', 'modes', 'character', 'learn', 'events', 'leaderboard', 'campus', 'community', 'skillcard', 'notes', 'skills', 'tracks', 'cup', 'training']) {
       assert.equal(pageFor(pathFor(page)), page, page);
     }
   });
