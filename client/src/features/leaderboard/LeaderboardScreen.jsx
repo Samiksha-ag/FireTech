@@ -1,11 +1,17 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { characterById, rankFor } from '@firetech/shared/constants';
+import { characterById, rankFor, LEADERBOARD_SIZE } from '@firetech/shared/constants';
 import GameScreen from '../../components/GameScreen.jsx';
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import CharacterFigure from '../../components/CharacterFigure.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 import { Platform } from '../home/LobbyStage.jsx';
+
+// Who you are compared with: your friends, or every registered player (top 100, plus your own position).
+const SCOPES = [
+  { id: 'friends', label: 'Friends' },
+  { id: 'region', label: 'Region' },
+];
 
 const BOARDS = [
   { id: 'level', label: 'Level', icon: '⬆', hint: 'Most XP earned. Every match counts.' },
@@ -21,12 +27,14 @@ const MEDALS = {
 
 export default function LeaderboardScreen({ me, profile = null, leaderboards, onLoad, onOpenProfile, onBack }) {
   const [board, setBoard] = useState('level');
-  const data = leaderboards[board];
+  const [scope, setScope] = useState('region');
+  const data = leaderboards[`${scope}:${board}`];
   const characterId = profile?.characterId;
+  const outside = scope === 'region' && data?.you && data.you.position > LEADERBOARD_SIZE;
 
   useEffect(() => {
-    onLoad(board);
-  }, [board, onLoad]);
+    onLoad(board, scope);
+  }, [board, scope, onLoad]);
 
   const aside = characterId ? (
     <div className="absolute inset-0 flex flex-col items-center justify-end pb-[10%]">
@@ -55,6 +63,24 @@ export default function LeaderboardScreen({ me, profile = null, leaderboards, on
       scroll={false}
       bodyClassName="flex flex-col"
     >
+      <div className="mb-1.5 flex shrink-0 items-center gap-2 lg:mb-2.5">
+        <div className="flex border border-line bg-ink/80 p-0.5" role="tablist" aria-label="Compare with">
+          {SCOPES.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              role="tab"
+              aria-selected={scope === s.id}
+              onClick={() => setScope(s.id)}
+              className={`px-4 py-1 font-display text-xs font-bold uppercase tracking-wider lg:px-8 lg:py-1.5 lg:text-base ${scope === s.id ? 'bg-fg text-ink' : 'text-fg/80 hover:text-fg'}`}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+        <p className="min-w-0 truncate text-[10px] text-muted lg:text-xs">{scope === 'friends' ? 'You and your friends' : `Top ${LEADERBOARD_SIZE} of all players${outside ? ` · you are #${data.you.position}` : ''}`}</p>
+      </div>
+
       <div className="clip-corner flex min-h-0 flex-1 flex-col border border-line bg-ink/60">
         <div className="grid shrink-0 grid-cols-[64px_minmax(0,1fr)_96px] items-center gap-2 border-b border-line px-2 py-1.5 font-display text-[11px] font-bold uppercase tracking-widest text-muted lg:grid-cols-[110px_minmax(0,1fr)_150px] lg:px-4 lg:text-sm">
           <span className="text-center">Rank</span>
@@ -66,7 +92,7 @@ export default function LeaderboardScreen({ me, profile = null, leaderboards, on
           {!data ? (
             <p className="p-4 text-sm text-muted">Loading…</p>
           ) : data.entries.length === 0 ? (
-            <p className="p-4 text-sm text-muted">Nobody here yet. Play ranked matches to be the first.</p>
+            <p className="p-4 text-sm text-muted">{scope === 'friends' ? 'None of your friends are on this board yet. Add friends from the lobby to compare.' : 'Nobody here yet. Play ranked matches to be the first.'}</p>
           ) : (
             <ol className="space-y-1.5 lg:space-y-2">
               {data.entries.map((e, i) => (
@@ -79,9 +105,11 @@ export default function LeaderboardScreen({ me, profile = null, leaderboards, on
         {/* you, pinned at the bottom */}
         <div className="shrink-0 border-t-2 border-accent/50 bg-panel-2/90 p-1.5 lg:p-2.5">
           {data?.you ? (
-            <ol>
-              <Row entry={data.you} board={board} mine onOpen={onOpenProfile} />
-            </ol>
+            <>
+              <ol>
+                <Row entry={data.you} board={board} mine onOpen={onOpenProfile} />
+              </ol>
+            </>
           ) : (
             <p className="px-2 py-2 text-center text-xs text-muted lg:text-sm">
               {data ? (board === 'rank' ? 'Play a ranked match (LV 5+) to join this board.' : 'Play a match to join this board.') : BOARDS.find((b) => b.id === board).hint}
@@ -145,7 +173,7 @@ function PositionBadge({ position, hue }) {
       <path d="M8 12 L22 16 L20 22 L4 18 Z M10 22 L22 24 L20 29 L7 27 Z" fill={color} opacity={hue ? 0.95 : 0.55} />
       <path d="M56 12 L42 16 L44 22 L60 18 Z M54 22 L42 24 L44 29 L57 27 Z" fill={color} opacity={hue ? 0.95 : 0.55} />
       <path d="M32 3 L44 9 L44 26 L32 37 L20 26 L20 9 Z" fill="#0d0d10" stroke={color} strokeWidth="2.5" />
-      <text x="32" y="26" textAnchor="middle" fontFamily="Rajdhani, sans-serif" fontWeight="700" fontSize={position > 99 ? 11 : 16} fill={hue ? color : '#f5f1ea'}>
+      <text x="32" y="26" textAnchor="middle" fontFamily="Rajdhani, sans-serif" fontWeight="700" fontSize={position > 9999 ? 8 : position > 999 ? 9.5 : position > 99 ? 11 : 16} fill={hue ? color : '#f5f1ea'}>
         {position}
       </text>
     </svg>

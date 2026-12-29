@@ -15,10 +15,12 @@ export const PRESENCE = Object.freeze({
 export const FRIEND_SEARCH_LIMIT = Object.freeze({ capacity: 6, refillPerSec: 1 / 3 });
 
 /** Leaderboards: how many rows, and how long one computed list is reused (Atlas has ~100 ops/s). */
-export const LEADERBOARD_SIZE = 50;
+export const LEADERBOARD_SIZE = 100;
 export const LEADERBOARD_CACHE_MS = 30_000;
 /** level: total XP. rank: rating, among players with at least one ranked match. */
 export const LEADERBOARDS = Object.freeze(['level', 'rank']);
+/** region: every registered player (top LEADERBOARD_SIZE, plus your own position). friends: you and your friends only. */
+export const LEADERBOARD_SCOPES = Object.freeze(['region', 'friends']);
 
 /** Friends who queue together and land in the same match (still every player for themselves). */
 export const MAX_PARTY_SIZE = 4;

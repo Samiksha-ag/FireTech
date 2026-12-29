@@ -2,7 +2,7 @@
 // Strict objects: unknown keys are rejected, never silently passed through.
 import { z } from 'zod';
 import { CLIENT_EVENTS as C } from '../events.js';
-import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, REPORT_REASONS, TRACK_IDS, ABILITY_IDS, LOADOUT_SIZE, COMMUNITY, DIFFICULTIES, REJECT_REASON_IDS, CHAT, QUICK_CHAT_IDS, VOICE, WARDROBE, OUTFIT_SLOTS, MISSIONS, MAX_PARTY_SIZE, PARTY_CODE_RULE, ROOM_CODE_RULE, ROOM_FORMAT_IDS, ROOM_CARD, MAIL_ID_RULE, PASS_TIERS } from '../constants/index.js';
+import { MODES, ARENAS, LANGUAGES, ROUND_CAP, CHARACTERS, USERNAME_RULE, PASSWORD_MIN, PASSWORD_MAX, LEADERBOARDS, LEADERBOARD_SCOPES, REPORT_REASONS, TRACK_IDS, ABILITY_IDS, LOADOUT_SIZE, COMMUNITY, DIFFICULTIES, REJECT_REASON_IDS, CHAT, QUICK_CHAT_IDS, VOICE, WARDROBE, OUTFIT_SLOTS, MISSIONS, MAX_PARTY_SIZE, PARTY_CODE_RULE, ROOM_CODE_RULE, ROOM_FORMAT_IDS, ROOM_CARD, MAIL_ID_RULE, PASS_TIERS } from '../constants/index.js';
 
 const itemId = z.enum(WARDROBE.map((i) => i.id));
 
@@ -87,7 +87,7 @@ export const CLIENT_SCHEMAS = Object.freeze({
   [C.CUP_RESPOND]: z.object({ cupId: id, accept: z.boolean() }).strict(),
   [C.CUP_START]: z.object({}).strict(),
   [C.CUP_LEAVE]: z.object({}).strict(),
-  [C.LEADERBOARD_GET]: z.object({ board: z.enum(LEADERBOARDS) }).strict(),
+  [C.LEADERBOARD_GET]: z.object({ board: z.enum(LEADERBOARDS), scope: z.enum(LEADERBOARD_SCOPES).optional() }).strict(),
   [C.PROFILE_GET]: z.object({ uid: gameUid }).strict(),
   [C.MATCH_LIKE]: z.object({ matchId: id, uid: gameUid }).strict(),
   [C.RECENT_GET]: z.object({}).strict(),

@@ -66,7 +66,7 @@ export function initialState(me) {
     savedNotes: null, // notes:page — { matches, next, pending }: Battle Notes from past matches, newest first
     cup: null, // cup:update — your Friends Cup (entrants, bracket); nextRoundAt is local time
     cupInvites: [], // cup:invited, newest last — { cupId, from, arena, size, expiresAt (local) }
-    leaderboards: {}, // board → { entries, you }
+    leaderboards: {}, // 'scope:board' (region:level, friends:rank…) → { entries, you }
     profileView: null, // { uid, pending } while loading, then { uid, player | null }
     liked: { matchId: null, uids: [] }, // match:liked — who you liked in your latest match
     reported: [], // uids you reported this session, so the button shows "Reported"
@@ -240,7 +240,7 @@ export function matchReducer(state, action) {
       return { ...state, friends: { ...state.friends, friends: updatePlayer(state.friends.friends, payload.uid, { status: payload.status }) } };
     // -------------------------------------------------------- leaderboards
     case S.LEADERBOARD:
-      return { ...state, leaderboards: { ...state.leaderboards, [payload.board]: { entries: payload.entries, you: payload.you } } };
+      return { ...state, leaderboards: { ...state.leaderboards, [`${payload.scope ?? 'region'}:${payload.board}`]: { entries: payload.entries, you: payload.you } } };
     case 'local:openProfile':
       return { ...state, profileView: { uid: payload.uid, pending: true } };
     case 'local:closeProfile':

@@ -352,8 +352,8 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       setSkillCardPublic(on) {
         emit(C.SKILL_CARD_SET, { public: Boolean(on) });
       },
-      getLeaderboard(board) {
-        emit(C.LEADERBOARD_GET, { board });
+      getLeaderboard(board, scope = 'region') {
+        emit(C.LEADERBOARD_GET, { board, scope });
       },
       openProfile(uid) {
         dispatch({ type: 'local:openProfile', payload: { uid } });

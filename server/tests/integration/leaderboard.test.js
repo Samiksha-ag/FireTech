@@ -60,6 +60,38 @@ describe('leaderboards', () => {
     assert.equal((await late.inbox.waitFor(S.LEADERBOARD)).entries[0].uid, late.uid);
   });
 
+  test('the friends board ranks you among your friends only; region is everyone', async () => {
+    const me = await h.player('100000531', 'fb_me');
+    const pal = await h.player('100000532', 'fb_pal');
+    const stranger = await h.player('100000533', 'fb_stranger');
+    me.socket.emit(C.FRIEND_REQUEST, { uid: pal.uid });
+    await pal.inbox.waitFor(S.FRIENDS_UPDATE, (v) => v.incoming.length > 0);
+    pal.socket.emit(C.FRIEND_RESPOND, { uid: me.uid, accept: true });
+    await me.inbox.waitFor(S.FRIENDS_UPDATE, (v) => v.friends.some((f) => f.uid === pal.uid));
+    award(stranger.uid, { xp: xpForLevel(9) });
+    award(pal.uid, { xp: xpForLevel(4) });
+    award(me.uid, { xp: xpForLevel(2) });
+
+    me.socket.emit(C.LEADERBOARD_GET, { board: 'level', scope: 'friends' });
+    const fb = await me.inbox.waitFor(S.LEADERBOARD, (v) => v.scope === 'friends');
+    assert.deepEqual(fb.entries.map((e) => [e.position, e.username]), [[1, 'fb_pal'], [2, 'fb_me']]);
+    assert.equal(fb.you.position, 2);
+
+    me.socket.emit(C.LEADERBOARD_GET, { board: 'level', scope: 'region' });
+    const rb = await me.inbox.waitFor(S.LEADERBOARD, (v) => v.scope === 'region');
+    assert.equal(rb.entries[0].username, 'fb_stranger');
+    assert.equal(rb.you.position, 3);
+  });
+
+  test('with no friends, the friends board is just you; a bad scope is refused', async () => {
+    const me = await h.player('100000534', 'fb_alone');
+    me.socket.emit(C.LEADERBOARD_GET, { board: 'level', scope: 'friends' });
+    const fb = await me.inbox.waitFor(S.LEADERBOARD, (v) => v.scope === 'friends');
+    assert.deepEqual(fb.entries.map((e) => e.username), ['fb_alone']);
+    me.socket.emit(C.LEADERBOARD_GET, { board: 'level', scope: 'galaxy' });
+    assert.equal((await me.inbox.waitFor(S.ERROR)).code, 'INVALID_PAYLOAD');
+  });
+
   test('a public profile shows stats but no private fields', async () => {
     const a = await h.player('100000508', 'viewer');
     const b = await h.player('100000509', 'viewed');

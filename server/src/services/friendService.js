@@ -38,6 +38,11 @@ export class FriendService {
     return this.inMatch(uid) ? PRESENCE.IN_MATCH : PRESENCE.ONLINE;
   }
 
+  /** An online player's friends' uids (from memory; empty while offline). */
+  friendUids(uid) {
+    return [...(this.#friendsOf.get(uid) ?? [])];
+  }
+
   /** From the in-memory set: answers only while `uid` is online, which is when it is asked. */
   areFriends(uid, other) {
     return Boolean(this.#friendsOf.get(uid)?.has(other));

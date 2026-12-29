@@ -296,6 +296,25 @@ export class ProfileStore {
       .map((p, i) => ({ position: i + 1, ...publicCard(p), xp: p.xp }));
   }
 
+  /**
+   * A board among a few players only (you and your friends): fresh numbers from
+   * the cache for those online, the repository for the rest.
+   */
+  async boardAmong(board, uids) {
+    const found = new Map();
+    const missing = [];
+    for (const uid of new Set(uids)) {
+      const p = this.#profiles.get(uid);
+      if (p) found.set(uid, p);
+      else missing.push(uid);
+    }
+    if (missing.length && this.#repo) for (const p of await this.#repo.findProfiles(missing)) found.set(p.uid, p);
+    return [...found.values()]
+      .filter(onBoard(board))
+      .sort(byBoard(board))
+      .map((p, i) => ({ position: i + 1, ...publicCard(p), xp: p.xp }));
+  }
+
   /** Where an online player stands on a board: their row if listed, else a count. Null if not on that board. */
   async standing(board, uid, listed) {
     const row = listed.find((e) => e.uid === uid);

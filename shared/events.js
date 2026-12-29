@@ -30,7 +30,7 @@ export const CLIENT_EVENTS = Object.freeze({
   CUP_RESPOND: 'cup:respond', // accept or decline a cup invite
   CUP_START: 'cup:start', // the host starts the bracket
   CUP_LEAVE: 'cup:leave', // before the start: drop out; during it: forfeit; after: close the cup
-  LEADERBOARD_GET: 'leaderboard:get', // top players by level (XP) or by rank (rating)
+  LEADERBOARD_GET: 'leaderboard:get', // { board, scope? } top players by level (XP) or by rank (rating), among everyone (region) or your friends
   PROFILE_GET: 'profile:get', // another player's public profile
   MATCH_LIKE: 'match:like', // { matchId, uid }: like another player of your match, during it or soon after
   MATCH_READY: 'match:ready',
@@ -115,7 +115,7 @@ export const SERVER_EVENTS = Object.freeze({
   CUP_UPDATE: 'cup:update', // your Friends Cup (entrants, invites, bracket), or null when you have none
   CUP_INVITED: 'cup:invited', // a friend invited you to their cup
   QUEUE_CANCELLED: 'queue:cancelled', // a party member cancelled the search (or the party changed)
-  LEADERBOARD: 'leaderboard', // { board, entries, you }
+  LEADERBOARD: 'leaderboard', // { board, scope, entries, you }
   PROFILE_VIEW: 'profile:view', // { uid, player | null }
   MATCH_LIKED: 'match:liked', // { matchId, uid, likes }: your like counted; likes is their new total
   LIKE_RECEIVED: 'like:received', // { matchId, from: { uid, username } }: someone from your match liked you

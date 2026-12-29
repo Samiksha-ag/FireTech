@@ -202,7 +202,7 @@ export function createApp({
   const community = new CommunityService({ repo: communityRepo, profiles, questionBank, out, clock, log });
   const campus = new CampusService({ profiles, mailer, out, clock, log });
   const likes = new LikeService({ repo: likeRepo, profiles, matches: service, out, clock, log });
-  const boards = new LeaderboardService({ profiles, out, clock, authoredCount: (uid) => community.authoredCount(uid), likes });
+  const boards = new LeaderboardService({ profiles, out, clock, authoredCount: (uid) => community.authoredCount(uid), likes, friendsOf: (uid) => friends.friendUids(uid) });
   const chat = new ChatService({ out, clock, profiles, matches: service, parties, turn, log });
   const reports = new ReportService({ repo: reportRepo, profiles, out, clock, chat });
   const blocks = new BlockService({ profiles, friends, parties, out });

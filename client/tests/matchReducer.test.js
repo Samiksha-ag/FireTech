@@ -378,10 +378,11 @@ describe('sounds', () => {
 describe('leaderboards and profiles', () => {
   const me = { uid: '100000001', username: 'me' };
   test('boards are kept per board; a profile answer for another uid is ignored', () => {
-    let s = matchReducer(initialState(me), { type: S.LEADERBOARD, payload: { board: 'level', entries: [{ uid: 'x', position: 1 }], you: null } });
-    s = matchReducer(s, { type: S.LEADERBOARD, payload: { board: 'rank', entries: [], you: null } });
-    assert.equal(s.leaderboards.level.entries.length, 1);
-    assert.deepEqual(s.leaderboards.rank.entries, []);
+    let s = matchReducer(initialState(me), { type: S.LEADERBOARD, payload: { board: 'level', scope: 'region', entries: [{ uid: 'x', position: 1 }], you: null } });
+    s = matchReducer(s, { type: S.LEADERBOARD, payload: { board: 'rank', scope: 'friends', entries: [], you: null } });
+    assert.equal(s.leaderboards['region:level'].entries.length, 1);
+    assert.deepEqual(s.leaderboards['friends:rank'].entries, []);
+    assert.equal(s.leaderboards['region:rank'], undefined, 'friends and region are kept apart');
     s = matchReducer(s, { type: 'local:openProfile', payload: { uid: '100000009' } });
     s = matchReducer(s, { type: S.PROFILE_VIEW, payload: { uid: '100000008', player: { uid: '100000008' } } });
     assert.equal(s.profileView.pending, true);
