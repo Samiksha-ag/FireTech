@@ -257,7 +257,6 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
             </button>
           </div>
         )}
-        <p className="hidden text-[10px] text-fg/60 sm:block short:hidden">⟲ Drag your character to turn it</p>
       </div>
 
       {/* bottom right: events, the match you'll play, and PLAY */}
