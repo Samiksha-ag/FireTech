@@ -1,7 +1,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { CURRICULUM } from '@firetech/shared/constants';
-import { LESSON_FILES, hasLessons, trainingChapters, loadRead, markRead } from '../src/features/training/trainingText.js';
+import { LESSON_FILES, hasLessons, trainingChapters, loadRead, markRead, chapterProgress } from '../src/features/training/trainingText.js';
 
 const memory = () => {
   const m = new Map();
@@ -9,29 +9,31 @@ const memory = () => {
 };
 
 describe('training lessons', () => {
-  test('every arena with lessons has a lesson for each of its chapters', async () => {
-    for (const arena of Object.keys(LESSON_FILES)) {
-      const lessons = (await LESSON_FILES[arena]()).default;
-      const chapters = trainingChapters(arena);
-      assert.ok(chapters.length > 0, arena);
-      for (const c of chapters) {
-        const l = lessons[c.key];
-        assert.ok(l, `${arena}: no lesson for ${c.key}`);
-        assert.ok(l.intro?.length > 10, `${c.key} intro`);
-        assert.ok(l.cards.length >= 2, `${c.key} needs at least two cards`);
-        for (const card of l.cards) {
-          for (const f of ['icon', 'title', 'idea', 'example']) assert.ok(typeof card[f] === 'string' && card[f].length > 0, `${c.key}: ${card.title} ${f}`);
-          assert.ok(Array.isArray(card.points) && card.points.length > 0, `${c.key}: ${card.title} points`);
+  test('every topic of every arena has notes, with real-life examples', async () => {
+    for (const arena of Object.keys(CURRICULUM)) {
+      assert.ok(LESSON_FILES[arena], `${arena} has a notes file`);
+      const notes = (await LESSON_FILES[arena]()).default;
+      const topics = trainingChapters(arena).flatMap((c) => c.topics);
+      for (const t of topics) {
+        const n = notes[t];
+        assert.ok(n, `${arena}: no notes for ${t}`);
+        for (const f of ['icon', 'title', 'summary']) assert.ok(typeof n[f] === 'string' && n[f].length > 0, `${arena}/${t} ${f}`);
+        assert.ok(n.sections.length >= 2, `${arena}/${t} needs at least two sections`);
+        assert.ok(n.sections.some((s) => s.example), `${arena}/${t} needs a real-life example`);
+        for (const s of n.sections) {
+          assert.ok(s.heading && (typeof s.text === 'string' || (Array.isArray(s.text) && s.text.length)), `${arena}/${t}: ${s.heading}`);
+          assert.equal(new Set(n.sections.map((x) => x.heading)).size, n.sections.length, `${arena}/${t} headings are unique`);
         }
+        assert.ok(n.remember?.length > 0, `${arena}/${t} remember`);
       }
-      for (const key of Object.keys(lessons)) assert.ok(chapters.some((c) => c.key === key), `${arena}: ${key} is not a chapter`);
+      for (const key of Object.keys(notes)) assert.ok(topics.includes(key), `${arena}: ${key} is not a topic`);
     }
   });
 
   test('chapters follow the curriculum order, and arenas without lessons are marked', () => {
     assert.deepEqual(trainingChapters('dsa').map((c) => c.title), CURRICULUM.dsa.map((c) => c.title));
     assert.equal(hasLessons('dsa'), true);
-    assert.equal(hasLessons('ai'), false);
+    assert.equal(hasLessons('nope'), false);
     assert.deepEqual(trainingChapters('nope'), []);
   });
 
@@ -44,5 +46,7 @@ describe('training lessons', () => {
     assert.deepEqual(loadRead(s), []);
     s.setItem('firetech.training.read', '[1,"dsa:heaps"]');
     assert.deepEqual(loadRead(s), ['dsa:heaps']);
+    const ch = trainingChapters('dsa').find((c) => c.key === 'stack');
+    assert.equal(chapterProgress('dsa', ch, ['dsa:stack', 'dsa:queue', 'ai:deque']), 2);
   });
 });

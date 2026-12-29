@@ -1,10 +1,16 @@
-// Training: read-only lessons per CURRICULUM chapter, one arena file each,
-// loaded only when that arena is opened (a separate download per arena).
+// Training: read-only notes per CURRICULUM topic, one file per arena, loaded
+// only when that arena is opened (a separate download per arena).
 import { CURRICULUM, topicKeyOf } from '@firetech/shared/constants';
 
-/** Arenas whose lessons are written so far → their lesson file. The rest show "coming soon". */
+/** Each arena's notes file. A note is keyed by its topic tag (e.g. 'stack'). */
 export const LESSON_FILES = Object.freeze({
   dsa: () => import('./lessons/dsa.js'),
+  development: () => import('./lessons/development.js'),
+  ai: () => import('./lessons/ai.js'),
+  debugging: () => import('./lessons/debugging.js'),
+  'system-design': () => import('./lessons/systemDesign.js'),
+  cybersecurity: () => import('./lessons/cybersecurity.js'),
+  'core-cs': () => import('./lessons/coreCs.js'),
 });
 
 export const hasLessons = (arena) => Boolean(LESSON_FILES[arena]);
@@ -14,9 +20,15 @@ export function trainingChapters(arena) {
   return (CURRICULUM[arena] ?? []).map((c) => ({ key: topicKeyOf(c), title: c.title, level: c.level, topics: c.topics }));
 }
 
+/** The 'arena:topic' id a read topic is saved under. */
+export const readId = (arena, topic) => `${arena}:${topic}`;
+
+/** How many of a chapter's topics are read. */
+export const chapterProgress = (arena, chapter, read) => chapter.topics.filter((t) => read.includes(readId(arena, t))).length;
+
 const READ_KEY = 'firetech.training.read';
 
-/** Chapters you finished reading, as 'arena:key' (this device only). */
+/** Topics you finished reading, as 'arena:topic' (this device only). */
 export function loadRead(storage = globalThis.localStorage) {
   try {
     const list = JSON.parse(storage?.getItem(READ_KEY) ?? '[]');
@@ -26,8 +38,8 @@ export function loadRead(storage = globalThis.localStorage) {
   }
 }
 
-export function markRead(arena, key, storage = globalThis.localStorage) {
-  const id = `${arena}:${key}`;
+export function markRead(arena, topic, storage = globalThis.localStorage) {
+  const id = readId(arena, topic);
   const list = loadRead(storage);
   if (list.includes(id)) return list;
   const next = [...list, id];
