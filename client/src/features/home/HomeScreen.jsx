@@ -581,26 +581,20 @@ function FriendsStrip({ friends, onOpen, onInspect }) {
   );
 }
 
-/** Leave the party: a small door beside your name. The first tap asks, the second leaves. */
+/** Leave the party: a red LEAVE button beside your name. One tap leaves. */
 function LeaveButton({ onLeave }) {
-  const [sure, setSure] = useState(false);
-  useEffect(() => {
-    if (!sure) return undefined;
-    const t = setTimeout(() => setSure(false), 3000);
-    return () => clearTimeout(t);
-  }, [sure]);
   return (
     <button
       type="button"
-      onClick={() => (sure ? onLeave() : setSure(true))}
-      aria-label={sure ? 'Tap again to leave the party' : 'Leave the party'}
+      onClick={onLeave}
+      aria-label="Leave the party"
       title="Leave the party"
-      className={`relative grid size-7 place-items-center border backdrop-blur ${sure ? 'border-danger bg-danger/25 text-danger' : 'border-line bg-ink/80 text-fg/70 hover:border-danger hover:text-danger'}`}
+      className="flex h-7 items-center gap-1 border border-danger/70 bg-danger/20 px-1.5 font-display text-[10px] font-bold uppercase tracking-wider text-danger backdrop-blur hover:bg-danger/35 lg:h-8 lg:px-2 lg:text-xs"
     >
       <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden>
         <path d="M6.5 2.5h-4v11h4M10 4.5 13.5 8 10 11.5M13.5 8H6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      {sure && <span className="absolute bottom-[calc(100%+4px)] right-0 whitespace-nowrap bg-danger px-1.5 py-0.5 text-[10px] font-bold text-white">Tap again to leave</span>}
+      Leave
     </button>
   );
 }
