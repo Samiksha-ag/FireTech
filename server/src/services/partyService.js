@@ -62,9 +62,9 @@ export class PartyService {
     if (party && this.matches.matchIdFor(uid) && party.ready.delete(uid)) this.#broadcast(party);
   }
 
-  /** The player's last tab closed: they leave their party. */
+  /** The player's last tab closed: they leave their party, and the others are told they went offline. */
   disconnected(uid) {
-    if (this.#partyOf.has(uid)) this.leave(uid);
+    if (this.#partyOf.has(uid)) this.leave(uid, 'offline');
   }
 
   // ------------------------------------------------------------ commands
@@ -164,17 +164,20 @@ export class PartyService {
     return null;
   }
 
-  leave(uid) {
+  /** reason: 'left' (they chose to) or 'offline' (their last tab closed); the others are told which. */
+  leave(uid, reason = 'left') {
     const party = this.#parties.get(this.#partyOf.get(uid));
     if (!party) return ERR.NOT_IN_PARTY;
+    const username = this.#card(uid).username;
+    const wasLeader = party.leader === uid;
     this.#stopSearch(party);
     party.members = party.members.filter((m) => m !== uid);
     party.ready.delete(uid);
     this.#partyOf.delete(uid);
-    if (party.leader === uid) party.leader = party.members[0] ?? null;
+    if (wasLeader) party.leader = party.members[0] ?? null;
     party.ready.delete(party.leader);
     this.out.toUser(uid, S.PARTY_UPDATE, { party: null });
-    this.#settle(party);
+    this.#settle(party, { uid, username, reason, newLeader: wasLeader && party.leader ? this.#card(party.leader).username : null });
     return null;
   }
 
@@ -194,7 +197,7 @@ export class PartyService {
     party.ready.delete(target);
     this.#partyOf.delete(target);
     this.out.toUser(target, S.PARTY_UPDATE, { party: null, kickedBy: this.#card(uid).username });
-    this.#settle(party);
+    this.#settle(party, { uid: target, username: this.#card(target).username, reason: 'kicked', by: uid });
     return null;
   }
 
@@ -242,18 +245,21 @@ export class PartyService {
     if (searching) this.matches.cancelSearch(searching);
   }
 
-  /** Keeps a party that still means something; disbands one left alone with nobody invited and no live link. */
-  #settle(party) {
+  /**
+   * Keeps a party that still means something; disbands one left alone with nobody invited and no live link.
+   * `left`: who just went and why ({ uid, username, reason, newLeader?, by? }), told to those still there.
+   */
+  #settle(party, left = null) {
     this.#dropExpired(party);
     if (party.members.length > 1 || (party.members.length === 1 && (party.invites.size > 0 || party.link))) {
-      this.#broadcast(party);
+      this.#broadcast(party, left);
       return;
     }
     this.#parties.delete(party.id);
     if (party.link) this.#codes.delete(party.link.code);
     for (const m of party.members) {
       this.#partyOf.delete(m);
-      this.out.toUser(m, S.PARTY_UPDATE, { party: null });
+      this.out.toUser(m, S.PARTY_UPDATE, { party: null, ...(left ? { left } : {}) });
     }
   }
 
@@ -266,10 +272,10 @@ export class PartyService {
     }
   }
 
-  #broadcast(party) {
+  #broadcast(party, left = null) {
     this.#dropExpired(party);
     const view = this.#view(party);
-    for (const m of party.members) this.out.toUser(m, S.PARTY_UPDATE, { party: view });
+    for (const m of party.members) this.out.toUser(m, S.PARTY_UPDATE, { party: view, ...(left ? { left } : {}) });
   }
 
   #view(party) {

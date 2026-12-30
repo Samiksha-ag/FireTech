@@ -117,6 +117,15 @@ export function addChatLine(chat, muted, message) {
   return { ...chat, [message.channel]: [...lines, message].slice(-CHAT.SHOWN) };
 }
 
+/** The toast when a teammate went: they left, went offline, or the leader removed them. Null if it was you who did it. */
+export function teammateLeftMessage(left, myUid) {
+  if (!left || left.uid === myUid || left.by === myUid) return null;
+  const lead = left.newLeader ? ` ${left.newLeader} leads the team now.` : '';
+  if (left.reason === 'offline') return `📴 Your teammate ${left.username} went offline and left the team.${lead}`;
+  if (left.reason === 'kicked') return `${left.username} was removed from the team.`;
+  return `🚪 Your friend ${left.username} left the team.${lead}`;
+}
+
 /** The toast for a friends:update notice: someone sent you a request, or accepted yours. */
 export function friendNotice(notice) {
   if (!notice?.username) return null;
@@ -284,14 +293,17 @@ export function matchReducer(state, action) {
     }
     case S.VOICE_PEERS:
       return { ...state, voice: { channel: payload.channel ?? null, peers: payload.peers ?? [] } };
-    case S.PARTY_UPDATE:
+    case S.PARTY_UPDATE: {
+      const gone = teammateLeftMessage(payload.left, state.me?.uid);
       return {
         ...state,
         chat: payload.party ? state.chat : { ...state.chat, party: [] },
         party: payload.party,
         partyInvites: payload.party ? state.partyInvites.filter((i) => i.partyId !== payload.party.id) : state.partyInvites,
         ...(payload.kickedBy ? { toast: { kind: 'info', message: `${payload.kickedBy} removed you from the party.`, at: receivedAt } } : {}),
+        ...(gone ? { toast: { kind: 'info', message: gone, at: receivedAt } } : {}),
       };
+    }
     case S.MAIL:
       return { ...state, mail: payload.mail };
     case S.PASS: {

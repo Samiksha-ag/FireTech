@@ -148,6 +148,46 @@ describe('parties', () => {
     assert.equal(view.party.leader, b.uid);
   });
 
+  test('the others are told who left the team and why: left, went offline, or removed', async () => {
+    const a = await online('100000571', 'why_lead');
+    const b = await online('100000572', 'why_b');
+    const c = await online('100000573', 'why_c');
+    const d = await online('100000574', 'why_d');
+    await befriend(a, b);
+    await befriend(a, c);
+    await befriend(a, d);
+    await party(a, b);
+    await party(a, c);
+    await party(a, d);
+
+    b.socket.emit(C.PARTY_LEAVE);
+    const left = await a.inbox.waitFor(S.PARTY_UPDATE, (v) => v.left?.uid === b.uid);
+    assert.deepEqual(left.left, { uid: b.uid, username: 'why_b', reason: 'left', newLeader: null });
+
+    c.socket.disconnect();
+    const off = await d.inbox.waitFor(S.PARTY_UPDATE, (v) => v.left?.uid === c.uid);
+    assert.equal(off.left.reason, 'offline');
+
+    a.socket.emit(C.PARTY_KICK, { uid: d.uid });
+    // a and d were the last two: the party ends, and a (who kicked) still gets the reason
+    const kicked = await a.inbox.waitFor(S.PARTY_UPDATE, (v) => v.left?.uid === d.uid);
+    assert.equal(kicked.left.reason, 'kicked');
+    assert.equal(kicked.left.by, a.uid);
+  });
+
+  test('when the leader leaves, the others hear who leads now', async () => {
+    const a = await online('100000575', 'old_lead');
+    const b = await online('100000576', 'new_lead');
+    const c = await online('100000577', 'stays_c');
+    await befriend(a, b);
+    await befriend(a, c);
+    await party(a, b);
+    await party(a, c);
+    a.socket.emit(C.PARTY_LEAVE);
+    const view = await c.inbox.waitFor(S.PARTY_UPDATE, (v) => v.left?.uid === a.uid);
+    assert.equal(view.left.newLeader, 'new_lead');
+  });
+
   test('the party stays together after a match', async () => {
     const a = await online('100000416', 'stay_a');
     const b = await online('100000417', 'stay_b');

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { stageSlots, setupSummary, partyCapacity, seatsLeft, seatMenu, notReadyCount, modeForInvite } from '../src/features/home/lobbyText.js';
 import { captureJoinCode, takeJoinCode, inviteUrl, inviteMessage, whatsappUrl } from '../src/lib/partyLink.js';
 import { matchChoice } from '../src/features/home/matchChoice.js';
+import { matchReducer, initialState, teammateLeftMessage } from '../src/realtime/matchReducer.js';
+import { SERVER_EVENTS as S } from '@firetech/shared/events';
 import { pickText, canPlay } from '../src/features/modes/levelLook.js';
 
 const me = { uid: '100000001', username: 'ana' };
@@ -233,5 +235,26 @@ describe('question level picked on the arena page', () => {
     assert.equal(pickText({ title: 'Sorting and recursion' }, 'hard'), 'Sorting and recursion · Hard');
     assert.equal(canPlay({ easy: 0, medium: 14, hard: 83 }, 'easy'), false);
     assert.equal(canPlay({ easy: 0, medium: 14, hard: 83 }, null), true);
+  });
+});
+
+describe('a teammate leaving', () => {
+  const ME = { uid: '111111111', username: 'me' };
+  test('says who went and why, and who leads now', () => {
+    assert.equal(teammateLeftMessage({ uid: 'b', username: 'kabir', reason: 'left', newLeader: null }, ME.uid), '🚪 Your friend kabir left the team.');
+    assert.equal(teammateLeftMessage({ uid: 'b', username: 'kabir', reason: 'offline', newLeader: 'riya' }, ME.uid), '📴 Your teammate kabir went offline and left the team. riya leads the team now.');
+    assert.equal(teammateLeftMessage({ uid: 'b', username: 'kabir', reason: 'kicked', by: 'c' }, ME.uid), 'kabir was removed from the team.');
+  });
+
+  test('no toast for what you did yourself', () => {
+    assert.equal(teammateLeftMessage({ uid: 'b', username: 'kabir', reason: 'kicked', by: ME.uid }, ME.uid), null);
+    assert.equal(teammateLeftMessage({ uid: ME.uid, username: 'me', reason: 'left' }, ME.uid), null);
+    assert.equal(teammateLeftMessage(undefined, ME.uid), null);
+  });
+
+  test('the party update shows it as a toast at the top', () => {
+    const s = matchReducer(initialState(ME), { type: S.PARTY_UPDATE, payload: { party: null, left: { uid: 'b', username: 'kabir', reason: 'offline', newLeader: null } }, receivedAt: 5 });
+    assert.equal(s.party, null);
+    assert.match(s.toast.message, /kabir went offline/);
   });
 });

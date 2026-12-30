@@ -105,7 +105,7 @@ export const SERVER_EVENTS = Object.freeze({
   FRIENDS_UPDATE: 'friends:update', // your whole friends list and requests: on connect and after every change
   FRIEND_PRESENCE: 'friend:presence', // one friend went online, into a match, or offline
   FRIEND_SEARCH_RESULT: 'friend:search:result', // the player behind a UID, or null
-  PARTY_UPDATE: 'party:update', // your party (leader, members, pending invites), or null when you have none (with kickedBy when the leader removed you)
+  PARTY_UPDATE: 'party:update', // your party (leader, members, pending invites), or null when you have none (with kickedBy when the leader removed you; with left { uid, username, reason: left|offline|kicked, newLeader?, by? } when a teammate just went)
   PARTY_INVITED: 'party:invited', // a friend invited you to their party
   PARTY_EMOTE: 'party:emote', // { uid, id }: a party member played an emote
   MAIL: 'mail', // { mail: [...] }: your inbox, on connect and after every change
