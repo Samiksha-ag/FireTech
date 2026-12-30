@@ -16,7 +16,6 @@ import LoginPopup from '../missions/LoginPopup.jsx';
 import { claimableCount } from '../missions/missionsText.js';
 import { passClaimable, tierProgress } from '../pass/passText.js';
 import { useNow } from '../../lib/useNow.js';
-import { openFriends } from '../../lib/uiEvents.js';
 import FriendsSide from '../friends/FriendsSide.jsx';
 import FindPlayer from '../friends/FindPlayer.jsx';
 import { loadLanguages } from '../../lib/preferences.js';
@@ -209,7 +208,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
             </>
           ) : null
         }
-        onInvite={full ? null : openFriends}
+        onInvite={full || !friendsSide ? null : () => setSideOpen(true)}
         className="bottom-0 left-16 right-[236px] top-12 sm:right-[270px] short:left-28 short:right-[226px] lg:left-28 lg:right-[360px] lg:top-16 portrait:bottom-56 portrait:left-2 portrait:right-2 portrait:top-32"
       />
 
