@@ -3,7 +3,7 @@
 import CodeBlock from './CodeBlock.jsx';
 import OptionCard from './OptionCard.jsx';
 
-export default function QuizQuestion({ question, picked, reveal, onPick }) {
+export default function QuizQuestion({ question, picked, reveal, onPick, hue = null }) {
   const locked = Boolean(picked) || Boolean(reveal);
   const isCode = question.format === 'output-prediction' || question.format === 'debugging';
   const optionState = (id) => {
@@ -16,8 +16,11 @@ export default function QuizQuestion({ question, picked, reveal, onPick }) {
   };
   return (
     <>
-      <div className="clip-corner mt-3 border border-line bg-panel p-4">
-        <p className="text-[15px] font-semibold leading-snug">{question.prompt}</p>
+      <div
+        className="clip-corner mt-3 border border-line bg-panel p-4"
+        style={hue ? { borderColor: `${hue}66`, background: `linear-gradient(160deg, ${hue}1a, #17171c 55%)`, boxShadow: `inset 0 0 26px -16px ${hue}` } : undefined}
+      >
+        <p className="text-[15px] font-semibold leading-snug lg:text-lg">{question.prompt}</p>
         {question.codeBlock && (
           <CodeBlock code={question.codeBlock} language={question.language} label={question.codeLabel} numbered={question.format === 'debugging'} className="mt-3" />
         )}

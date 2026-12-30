@@ -190,6 +190,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
       )}
       {onPage && page === 'community' && (
         <CommunityScreen
+          me={state.me}
           profile={state.profile}
           community={state.community}
           review={state.communityReview}
@@ -199,12 +200,13 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onBack={back}
         />
       )}
-      {onPage && page === 'skillcard' && <SkillCardScreen profile={state.profile} skillCard={state.skillCard} actions={actions} onBack={back} />}
+      {onPage && page === 'skillcard' && <SkillCardScreen me={state.me} profile={state.profile} skillCard={state.skillCard} actions={actions} onBack={back} />}
       {onPage && page === 'review' && (
         <NotesScreen me={state.me} profile={state.profile} saved={state.savedNotes} onLoad={actions.getNotes} onBack={back} onRetry={() => actions.startPractice({ kind: 'mistakes' })} />
       )}
       {onPage && page === 'skills' && (
         <SkillsScreen
+          me={state.me}
           skills={state.skills}
           profile={state.profile}
           onLoad={actions.getSkills}
@@ -224,8 +226,8 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onBack={back}
         />
       )}
-      {onPage && page === 'practice' && <PracticeScreen practice={state.practice} actions={actions} onClose={() => setPage(practiceFrom)} />}
-      {onPage && page === 'placement' && <PlacementScreen placement={state.placement} actions={actions} onClose={back} />}
+      {onPage && page === 'practice' && <PracticeScreen me={state.me} profile={state.profile} practice={state.practice} actions={actions} onClose={() => setPage(practiceFrom)} />}
+      {onPage && page === 'placement' && <PlacementScreen me={state.me} profile={state.profile} placement={state.placement} actions={actions} onClose={back} />}
       {onPage && page === 'cup' && (
         <CupScreen
           me={state.me}

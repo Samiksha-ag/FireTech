@@ -40,7 +40,7 @@ test('a community question in the live Battle Notes carries its author', () => {
 test('community page text', () => {
   assert.equal(gateText(10, 'write'), null);
   assert.equal(gateText(7, 'write'), 'Writing questions opens at level 10. You are level 7: 3 to go.');
-  assert.match(gateText(12, 'review'), /^Reviewing opens at level 15/);
+  assert.match(gateText(12, 'review'), /^Voting on questions opens at level 15/);
   assert.equal(todayText({ today: 2, perDay: 3 }), '2 of 3 today');
   assert.equal(left('abc', 10), 7);
   assert.equal(STATUS_TEXT.accepted, '✅ In the game');

@@ -12,7 +12,7 @@ export const STATUS_TEXT = Object.freeze({
 export function gateText(level, what) {
   const need = what === 'review' ? COMMUNITY.REVIEW_MIN_LEVEL : COMMUNITY.SUBMIT_MIN_LEVEL;
   if (level >= need) return null;
-  return `${what === 'review' ? 'Reviewing' : 'Writing questions'} opens at level ${need}. You are level ${level}: ${need - level} to go.`;
+  return `${what === 'review' ? 'Voting on questions' : 'Writing questions'} opens at level ${need}. You are level ${level}: ${need - level} to go.`;
 }
 
 /** "2 of 3 today" */

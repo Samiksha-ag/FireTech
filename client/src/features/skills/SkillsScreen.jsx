@@ -2,11 +2,15 @@
 // laid out along each arena's chapters, with what to work on next.
 import { useEffect } from 'react';
 import { ARENAS, CURRICULUM, SKILLS_MIN_ANSWERS, learningLevel } from '@firetech/shared/constants';
+import GameScreen from '../../components/GameScreen.jsx';
+import { arenaLook } from '../modes/arenaLook.js';
+import { topicName } from '../../lib/topicName.js';
 
 const arenaName = (id) => ARENAS.find((a) => a.id === id)?.name.replace(' Arena', '') ?? id;
-const pretty = (topic) => topic.replace(/-/g, ' ');
+const pretty = topicName;
 const pct = (t) => Math.round((100 * t.right) / t.total);
-const barColor = (p) => (p >= 80 ? 'bg-success' : p >= 50 ? 'bg-warn' : 'bg-danger');
+const barColor = (p) => (p >= 80 ? '#4ade80' : p >= 50 ? '#ffb400' : '#f87171');
+const FIRE = 'linear-gradient(100deg, #ff5a1f, #ffb400)';
 
 /** Topics with enough answers to judge, weakest first. */
 export function focusTopics(arenas, limit = 3) {
@@ -20,12 +24,12 @@ export function focusTopics(arenas, limit = 3) {
 function TopicBar({ t }) {
   const p = pct(t);
   return (
-    <li className="grid grid-cols-[minmax(0,1fr)_5rem_3.5rem] items-center gap-2 text-xs">
-      <span className="truncate capitalize">{pretty(t.topic)}</span>
-      <span className="h-1.5 bg-ink" aria-hidden>
-        <span className={`block h-full ${barColor(p)}`} style={{ width: `${p}%` }} />
+    <li className="grid grid-cols-[minmax(0,1fr)_5.5rem_3rem] items-center gap-2 text-xs lg:text-sm">
+      <span className="truncate capitalize text-fg/90">{pretty(t.topic)}</span>
+      <span className="h-2 bg-ink/80" aria-hidden>
+        <span className="block h-full" style={{ width: `${Math.max(p, 4)}%`, background: barColor(p), boxShadow: `0 0 6px ${barColor(p)}88` }} />
       </span>
-      <span className="text-right font-mono tabular-nums text-muted">
+      <span className="text-right font-mono tabular-nums text-fg/70">
         {t.right}/{t.total}
       </span>
     </li>
@@ -33,55 +37,71 @@ function TopicBar({ t }) {
 }
 
 function ArenaMap({ arena, topics, mistakes = 0, level, onPractise }) {
+  const look = arenaLook(arena);
   const byTopic = new Map(topics.map((t) => [t.topic, t]));
   const total = topics.reduce((n, t) => n + t.total, 0);
   const right = topics.reduce((n, t) => n + t.right, 0);
+  const score = total ? Math.round((100 * right) / total) : 0;
   const chapters = (CURRICULUM[arena] ?? []).filter((c) => c.topics.some((t) => byTopic.has(t)));
   return (
-    <section className="clip-corner-sm mt-4 border border-line bg-panel p-3">
-      <div className="flex items-baseline justify-between">
-        <h2 className="font-display text-lg font-bold uppercase tracking-wider">{arenaName(arena)}</h2>
-        <span className="font-mono text-sm tabular-nums text-muted">
-          {total ? Math.round((100 * right) / total) : 0}% · {total} answers
+    <section className="clip-corner overflow-hidden border" style={{ borderColor: `${look.hue}55`, background: '#121216e6' }} aria-label={arenaName(arena)}>
+      <header className="flex items-center gap-2.5 px-3 py-2 lg:px-4 lg:py-2.5" style={{ background: `linear-gradient(100deg, ${look.from}cc, ${look.to}aa 55%, transparent)` }}>
+        <span aria-hidden className="grid size-9 shrink-0 place-items-center border-2 bg-ink/60 font-display text-lg lg:size-11" style={{ borderColor: look.hue, color: look.hue }}>
+          {look.icon}
         </span>
+        <div className="min-w-0 flex-1 leading-tight">
+          <h2 className="truncate font-display text-base font-bold uppercase tracking-wider text-white lg:text-lg">{arenaName(arena)}</h2>
+          <p className="text-[11px] text-fg/70">{total} answers</p>
+        </div>
+        <span className="font-display text-2xl font-bold leading-none lg:text-3xl" style={{ color: barColor(score), textShadow: `0 0 12px ${barColor(score)}66` }}>
+          {score}%
+        </span>
+      </header>
+      <div className="p-3 lg:p-4">
+        {onPractise && mistakes > 0 && (
+          <button
+            type="button"
+            onClick={() => onPractise({ kind: 'mistakes', arena })}
+            className="clip-corner-sm mb-3 w-full py-1.5 font-display text-xs font-bold uppercase tracking-wider text-ink hover:brightness-110 lg:text-sm"
+            style={{ background: FIRE }}
+          >
+            🔁 Retry my mistakes · {mistakes}
+          </button>
+        )}
+        <ol className="space-y-3">
+          {chapters.map((c) => (
+            <li key={c.title}>
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <span className="font-display text-[11px] font-bold uppercase tracking-widest lg:text-xs" style={{ color: look.hue }}>
+                  {c.title} {c.level > level && <span className="font-sans normal-case tracking-normal text-muted">· opens at LV {c.level}</span>}
+                </span>
+                {onPractise && c.level <= level && (
+                  <button
+                    type="button"
+                    onClick={() => onPractise({ kind: 'chapter', arena, chapter: c.level })}
+                    className="clip-corner-sm shrink-0 border px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider hover:brightness-125 lg:text-[11px]"
+                    style={{ borderColor: `${look.hue}88`, color: look.hue }}
+                  >
+                    Practise ▸
+                  </button>
+                )}
+              </div>
+              <ul className="space-y-1">
+                {c.topics
+                  .filter((t) => byTopic.has(t))
+                  .map((t) => (
+                    <TopicBar key={t} t={byTopic.get(t)} />
+                  ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
       </div>
-      {onPractise && mistakes > 0 && (
-        <button
-          type="button"
-          onClick={() => onPractise({ kind: 'mistakes', arena })}
-          className="clip-corner-sm mt-2 w-full border border-danger/50 bg-danger/10 py-1.5 text-xs font-bold uppercase tracking-wider text-danger"
-        >
-          🔁 Retry my mistakes ({mistakes})
-        </button>
-      )}
-      <ol className="mt-2 space-y-2">
-        {chapters.map((c) => (
-          <li key={c.title}>
-            <div className="flex items-baseline justify-between gap-2 text-[11px] font-bold uppercase tracking-widest text-muted">
-              <span>
-                {c.title} {c.level > level && <span className="normal-case tracking-normal">· opens at LV {c.level}</span>}
-              </span>
-              {onPractise && c.level <= level && (
-                <button type="button" onClick={() => onPractise({ kind: 'chapter', arena, chapter: c.level })} className="normal-case tracking-normal text-accent underline">
-                  Practise
-                </button>
-              )}
-            </div>
-            <ul className="mt-1 space-y-1">
-              {c.topics
-                .filter((t) => byTopic.has(t))
-                .map((t) => (
-                  <TopicBar key={t} t={byTopic.get(t)} />
-                ))}
-            </ul>
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }
 
-export default function SkillsScreen({ skills, profile, onLoad, onBack, onOpenNotes, onPractise = null }) {
+export default function SkillsScreen({ me = null, skills, profile, onLoad, onBack, onOpenNotes, onPractise = null }) {
   useEffect(() => {
     onLoad();
   }, [onLoad]);
@@ -90,50 +110,61 @@ export default function SkillsScreen({ skills, profile, onLoad, onBack, onOpenNo
   const level = profile?.level.level ?? 0;
 
   return (
-    <main className="mx-auto max-w-xl px-4 lg:max-w-3xl pb-24 pt-5 xl:pb-10">
-      <header className="flex items-center gap-3">
-        <button type="button" onClick={onBack} className="clip-corner-sm border border-line px-3 py-1 text-sm font-bold uppercase" aria-label="Back to home">
-          ← Back
-        </button>
-        <h1 className="font-display text-2xl font-bold uppercase tracking-wider">
-          Skill <span className="text-accent">map</span>
-        </h1>
-      </header>
-
+    <GameScreen title="Skill map" icon="📈" me={me} profile={profile} onClose={onBack}>
       {!skills || (skills.pending && !arenas.length) ? (
-        <p className="mt-6 text-sm text-muted">Loading…</p>
+        <p className="p-3 text-sm text-muted">Loading…</p>
       ) : !arenas.length ? (
-        <p className="clip-corner mt-6 border border-line bg-panel p-4 text-sm text-muted">
-          Play a few matches and this map fills in: how often you get each topic right, chapter by chapter, and what to practise next.
-        </p>
+        <div className="clip-corner relative mx-auto mt-4 max-w-xl overflow-hidden border border-accent/40 p-5 text-center lg:mt-10 lg:p-8" style={{ background: 'radial-gradient(ellipse 80% 70% at 50% 120%, #ff5a1f40, transparent 70%), linear-gradient(160deg, #ffb4001f, #121216 60%)' }}>
+          <div aria-hidden className="text-5xl" style={{ filter: 'drop-shadow(0 0 16px #ffb400)' }}>
+            📈
+          </div>
+          <h2 className="mt-2 font-display text-xl font-bold uppercase tracking-wider">Your map is empty</h2>
+          <p className="mt-1 text-sm text-fg/75">Play a few matches and this map fills in: how often you get each topic right, chapter by chapter, and what to practise next.</p>
+        </div>
       ) : (
-        <>
-          <p className="mt-3 text-xs text-muted">From your last {skills.matches} match{skills.matches === 1 ? '' : 'es'}.</p>
-          <section className="clip-corner-sm mt-3 border border-accent/50 bg-accent/5 p-3 text-sm">
-            <h2 className="text-[10px] font-bold uppercase tracking-widest text-accent">Work on next</h2>
+        <div className="space-y-3 lg:space-y-4">
+          <section
+            aria-label="Work on next"
+            className="clip-corner relative overflow-hidden border border-accent/45 p-3 lg:p-4"
+            style={{ background: 'radial-gradient(ellipse 70% 90% at 100% 0%, #ff5a1f33, transparent 70%), linear-gradient(110deg, #ffb4001f, #15151bf0 50%, #0d0d10f5)' }}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display text-sm font-bold uppercase tracking-widest text-accent lg:text-base">🎯 Work on next</h2>
+              <span className="text-[11px] text-fg/60">From your last {skills.matches} match{skills.matches === 1 ? '' : 'es'}</span>
+            </div>
             {focus.length ? (
-              <ul className="mt-1 space-y-1">
-                {focus.map((t) => (
-                  <li key={`${t.arena}/${t.topic}`}>
-                    <b className="capitalize">{pretty(t.topic)}</b> <span className="text-muted">in {arenaName(t.arena)}</span> ·{' '}
-                    <span className="font-mono text-danger">{pct(t)}%</span>
-                  </li>
-                ))}
+              <ul className="mt-2 grid gap-1.5 sm:grid-cols-3">
+                {focus.map((t) => {
+                  const al = arenaLook(t.arena);
+                  return (
+                    <li key={`${t.arena}/${t.topic}`} className="clip-corner-sm flex items-center gap-2 border border-danger/40 bg-danger/10 px-2.5 py-1.5">
+                      <span className="min-w-0 flex-1 leading-tight">
+                        <b className="block truncate capitalize text-white">{pretty(t.topic)}</b>
+                        <span className="text-[10px] font-bold uppercase tracking-wide" style={{ color: al.hue }}>
+                          {al.icon} {arenaName(t.arena)}
+                        </span>
+                      </span>
+                      <span className="font-display text-xl font-bold text-danger">{pct(t)}%</span>
+                    </li>
+                  );
+                })}
               </ul>
             ) : (
-              <p className="mt-1 text-muted">Nothing below 70% with at least {SKILLS_MIN_ANSWERS} answers. Keep climbing.</p>
+              <p className="mt-1 text-sm text-fg/75">🔥 Nothing below 70% with at least {SKILLS_MIN_ANSWERS} answers. Keep climbing.</p>
             )}
             {focus.length > 0 && onOpenNotes && (
-              <button type="button" onClick={onOpenNotes} className="mt-2 text-xs text-accent underline">
-                Revise your mistakes in Review →
+              <button type="button" onClick={onOpenNotes} className="clip-corner-sm mt-2 border border-accent/60 bg-ink/60 px-3 py-1 font-display text-xs font-bold uppercase tracking-wider text-accent hover:bg-accent/10">
+                🔁 Revise your mistakes in Review ›
               </button>
             )}
           </section>
-          {arenas.map((a) => (
-            <ArenaMap key={a.arena} arena={a.arena} topics={a.topics} mistakes={a.mistakes} level={learningLevel(level, profile?.placements, a.arena)} onPractise={onPractise} />
-          ))}
-        </>
+          <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+            {arenas.map((a) => (
+              <ArenaMap key={a.arena} arena={a.arena} topics={a.topics} mistakes={a.mistakes} level={learningLevel(level, profile?.placements, a.arena)} onPractise={onPractise} />
+            ))}
+          </div>
+        </div>
       )}
-    </main>
+    </GameScreen>
   );
 }
