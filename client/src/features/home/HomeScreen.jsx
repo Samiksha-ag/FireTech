@@ -181,7 +181,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
           {mailBadge(mail, now) > 0 && <span className="absolute -right-1.5 -top-1.5 min-w-4 rounded-full bg-danger px-1 text-center font-mono text-[10px] font-bold leading-4 text-white">{mailBadge(mail, now)}</span>}
         </button>
         {onOpenProfile && <HudIcon label="Find a player" icon="🔍" onClick={() => setFinding(true)} />}
-        <HudIcon label="Friends" icon="👥" onClick={() => openFriends()} />
+        <HudIcon label="Friends" icon="👥" onClick={go('friends')} />
         <SoundToggle className="size-9 bg-ink/70 backdrop-blur short:size-8" />
         <SettingsMenu onOpenAccount={onOpenAccount} onSignOut={onSignOut} />
       </div>

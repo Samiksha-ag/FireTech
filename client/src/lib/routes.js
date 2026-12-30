@@ -21,6 +21,7 @@ const ROUTES = Object.freeze({
   mail: '/mail',
   pass: '/pass',
   training: '/training',
+  friends: '/friends',
 });
 
 // An arena's own page (its topics and question level), opened from Modes: page

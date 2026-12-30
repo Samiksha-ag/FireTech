@@ -24,6 +24,7 @@ import SkillCardScreen from '../features/skillcard/SkillCardScreen.jsx';
 import CommunityScreen from '../features/community/CommunityScreen.jsx';
 import ProfileModal from '../features/leaderboard/ProfileModal.jsx';
 import TrainingScreen from '../features/training/TrainingScreen.jsx';
+import FriendsScreen from '../features/friends/FriendsScreen.jsx';
 import { useMatchState } from '../realtime/useMatchState.js';
 import { loadIdentity, clearIdentity } from '../lib/identity.js';
 import { resume, signOut } from '../lib/session.js';
@@ -312,6 +313,9 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
       )}
       {onPage && page === 'missions' && (
         <MissionsScreen me={state.me} profile={state.profile} missions={state.missions} onGet={actions.getMissions} onClaim={actions.claimReward} onPlay={back} onClose={back} />
+      )}
+      {onPage && page === 'friends' && (
+        <FriendsScreen me={state.me} profile={state.profile} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={friendActions} onClose={back} />
       )}
       {onPage && page === 'training' && <TrainingScreen me={state.me} profile={state.profile} arena={setup.arena} onClose={back} />}
       {onPage && page === 'learn' && (

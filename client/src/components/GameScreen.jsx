@@ -111,7 +111,7 @@ export function TabRail({ tabs, tab, onTab }) {
               on ? 'border-accent bg-accent text-ink shadow-[0_0_18px_-4px] shadow-accent' : 'border-line bg-panel/85 text-fg/85 hover:border-accent/60'
             }`}
           >
-            <span className="truncate">
+            <span className="line-clamp-2 min-w-0 leading-tight">
               {t.icon && <span aria-hidden>{t.icon} </span>}
               {t.label}
             </span>
