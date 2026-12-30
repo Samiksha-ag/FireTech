@@ -7,6 +7,7 @@ import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 import { OPEN_FRIENDS } from '../../lib/uiEvents.js';
 import { STATUS, sortFriends, groupFriends } from './friendsText.js';
+import FriendsSide from './FriendsSide.jsx';
 
 const UID_RULE = /^\d{9}$/;
 
@@ -15,7 +16,7 @@ const UID_RULE = /^\d{9}$/;
  * so the lobby keeps the whole screen. A corner button opens it on pages that
  * have no Friends button of their own (`launcher`).
  */
-export default function FriendsDock({ me, friends, blocked = [], recent = null, search, party, actions, launcher = true, room = MAX_PARTY_SIZE }) {
+export default function FriendsDock({ me, friends, blocked = [], recent = null, search, party, actions, launcher = true, room = MAX_PARTY_SIZE, onLeaderboard = null }) {
   const [open, setOpen] = useState(false);
   const [only, setOnly] = useState(null); // tab ids to show (the lobby's small box), or null for the full panel
   const openRef = useRef(false);
@@ -69,20 +70,20 @@ export default function FriendsDock({ me, friends, blocked = [], recent = null, 
       </button>
       )}
 
-      {/* the lobby's arrow: a small box on the lobby itself, which stays in view and usable */}
+      {/* the lobby's arrow: a column docked on the right of the lobby, over the event cards and above Play */}
       <AnimatePresence>
         {open && only && (
           <motion.aside
             ref={box}
             role="dialog"
             aria-label="Friends"
-            className="clip-corner fixed right-14 top-12 z-40 flex max-h-[min(78dvh,440px)] w-[min(290px,calc(100vw-4.5rem))] flex-col overflow-hidden border border-accent/50 bg-panel/95 shadow-2xl shadow-black/60 backdrop-blur lg:right-20 lg:top-24"
-            initial={{ opacity: 0, x: 16, scale: 0.97 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, x: 16, scale: 0.97 }}
+            className="fixed right-2 top-12 bottom-[128px] z-40 flex w-[226px] flex-col border border-line bg-[#15151b]/95 shadow-2xl shadow-black/60 backdrop-blur sm:w-[258px] lg:right-4 lg:top-20 lg:bottom-[206px] lg:w-[340px] portrait:inset-x-8 portrait:bottom-[210px] portrait:top-28 portrait:w-auto"
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 40 }}
             transition={{ duration: 0.16 }}
           >
-            <FriendsPanel me={me} friends={friends} blocked={blocked} recent={recent} search={search} party={party} actions={actions} room={room} only={only} compact onClose={() => setOpen(false)} />
+            <FriendsSide me={me} friends={friends} blocked={blocked} recent={recent} search={search} party={party} actions={actions} onLeaderboard={onLeaderboard && (() => { setOpen(false); onLeaderboard(); })} onClose={() => setOpen(false)} />
           </motion.aside>
         )}
       </AnimatePresence>
@@ -305,7 +306,7 @@ function FriendList({ list, me, party, actions, room, onAdd }) {
   }
 }
 
-function Requests({ incoming, outgoing, blocked, actions }) {
+export function Requests({ incoming, outgoing, blocked, actions }) {
   return (
     <div className="space-y-4">
       {!incoming.length && !outgoing.length && <p className="p-3 text-sm text-muted">No requests right now.</p>}
@@ -364,7 +365,7 @@ function Requests({ incoming, outgoing, blocked, actions }) {
   );
 }
 
-function AddFriend({ me, search, actions }) {
+export function AddFriend({ me, search, actions }) {
   const [uid, setUid] = useState(search?.uid ?? '');
   const [copied, setCopied] = useState(false);
   const valid = UID_RULE.test(uid);
