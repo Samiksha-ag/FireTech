@@ -87,14 +87,6 @@ export function initialState(me) {
     // Squad revive round: knocked out with your team still in, so the next
     // questions can bring you back (once a match). Cleared when it can't any more.
     reviveChance: false,
-    // Campus Wars: campus:boards (endsAt local) with `pending` while loading, and
-    // the verification in progress: { pending } while a code is asked for, then
-    // campus:code:sent with expiresAt / resendAt local, plus `confirming`.
-    campus: null,
-    campusVerify: null,
-    // College Wars: war:status (startsAt / joinOpensAt / endsAt local) and your war:entry.
-    war: null,
-    warEntry: null,
     skillCard: null, // skillcard — { card: { id, since } | null, stats }: your Proof-of-Skill card
     // Community Questions: your list (community:list), the question you review
     // ({ pending } while asked for, then { question | null }), and `sending` while a submission is out.
@@ -197,12 +189,6 @@ export function matchReducer(state, action) {
     }
     case S.SHOWDOWN_ENTRY:
       return { ...state, showdownEntry: payload };
-    case S.WAR_STATUS: {
-      const { startsInMs, joinOpensInMs, endsInMs, ...rest } = payload;
-      return { ...state, war: { ...rest, startsAt: receivedAt + startsInMs, joinOpensAt: receivedAt + joinOpensInMs, endsAt: receivedAt + endsInMs } };
-    }
-    case S.WAR_ENTRY:
-      return { ...state, warEntry: payload };
     case S.SKILL_CARD:
       return { ...state, skillCard: payload };
     case 'local:communitySend':
@@ -217,24 +203,6 @@ export function matchReducer(state, action) {
       return { ...state, communityReview: { question: payload.question } };
     case S.COMMUNITY_VOTED:
       return { ...state, communityReview: state.communityReview?.question?.id === payload.id ? { voted: payload.id } : state.communityReview };
-    case 'local:campus':
-      return { ...state, campus: { ...(state.campus ?? {}), pending: true } };
-    case S.CAMPUS_BOARDS: {
-      const { endsInMs, ...boards } = payload;
-      return { ...state, campus: { ...boards, endsAt: receivedAt + endsInMs } };
-    }
-    case 'local:campusStart':
-      return { ...state, campusVerify: { ...(state.campusVerify ?? {}), pending: true } };
-    case S.CAMPUS_CODE_SENT: {
-      const { expiresInMs, resendInMs, ...sent } = payload;
-      return { ...state, campusVerify: { ...sent, expiresAt: receivedAt + expiresInMs, resendAt: receivedAt + resendInMs } };
-    }
-    case 'local:campusConfirm':
-      return state.campusVerify ? { ...state, campusVerify: { ...state.campusVerify, confirming: true } } : state;
-    case 'local:campusCancel':
-      return { ...state, campusVerify: null };
-    case S.CAMPUS_VERIFIED:
-      return { ...state, campusVerify: null, campus: state.campus ? { ...state.campus, stale: true } : null, toast: { kind: 'info', message: `Verified: you play for ${payload.college}.`, at: receivedAt } };
 
     // ------------------------------------------------------------ friends
     case S.FRIENDS_UPDATE: {
@@ -619,14 +587,8 @@ export function matchReducer(state, action) {
       if (base.placement?.pending) base = { ...base, placement: null }; // the test was refused (cooldown, busy)
       if (base.practice?.pending) base = { ...base, practice: null }; // nothing to practise, or busy
       if (base.skills?.pending) base = { ...base, skills: { matches: base.skills.matches, arenas: base.skills.arenas } };
-      if (base.campus?.pending) base = { ...base, campus: { ...base.campus, pending: false } };
       if (base.communitySending) base = { ...base, communitySending: false }; // the submission was refused: the form stays filled in
       if (base.communityReview?.pending) base = { ...base, communityReview: null };
-      // A refused code request or a wrong code: the form stays, ready for another try.
-      if (base.campusVerify?.pending || base.campusVerify?.confirming) {
-        const { pending, confirming, ...rest } = base.campusVerify;
-        base = { ...base, campusVerify: rest.email ? rest : null };
-      }
       if (LEAVE_MATCH_ERRORS.has(payload.code) && base.screen === 'match') {
         return { ...base, toast, screen: 'home', match: null, round: null, reveal: null };
       }

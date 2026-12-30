@@ -305,32 +305,11 @@ export function useMatchState(identity, { onAuthLost } = {}) {
       joinParty(code) {
         emit(C.PARTY_JOIN, { code });
       },
-      getCampus() {
-        dispatch({ type: 'local:campus' });
-        emit(C.CAMPUS_GET, {});
-      },
-      startCampusVerify({ email, graduationYear }) {
-        dispatch({ type: 'local:campusStart' });
-        emit(C.CAMPUS_VERIFY_START, { email, graduationYear });
-      },
-      confirmCampusCode(code) {
-        dispatch({ type: 'local:campusConfirm' });
-        emit(C.CAMPUS_VERIFY_CONFIRM, { code });
-      },
-      cancelCampusVerify() {
-        dispatch({ type: 'local:campusCancel' });
-      },
       joinShowdown() {
         emit(C.SHOWDOWN_JOIN, {});
       },
       leaveShowdown() {
         emit(C.SHOWDOWN_LEAVE, {});
-      },
-      joinWar() {
-        emit(C.WAR_JOIN, {});
-      },
-      leaveWar() {
-        emit(C.WAR_LEAVE, {});
       },
       submitCommunityQuestion(question) {
         dispatch({ type: 'local:communitySend' });

@@ -8,7 +8,6 @@ const ROUTES = Object.freeze({
   learn: '/learn',
   events: '/events',
   leaderboard: '/leaderboard',
-  campus: '/campus',
   community: '/write',
   skillcard: '/skill-card', // /card/<id> is the public card page, so not /card
   notes: '/notes',

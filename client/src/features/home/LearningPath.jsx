@@ -2,14 +2,14 @@ import { LEARNING_TIERS, PLACEMENT, CURRICULUM, tierForLevel, nextTier, topicKey
 import { arenaLook } from '../modes/arenaLook.js';
 import { topicLook } from '../modes/topicLook.js';
 import { subjectOf } from '../training/subjects.js';
+import { topicName } from '../../lib/topicName.js';
 
 const DIFF = {
   easy: { label: 'Easy', cls: 'border-success/50 bg-success/10 text-success' },
   medium: { label: 'Medium', cls: 'border-warn/50 bg-warn/10 text-warn' },
   hard: { label: 'Hard', cls: 'border-danger/50 bg-danger/10 text-danger' },
 };
-const ACRONYMS = new Set(['oop', 'dbms', 'sql', 'os', 'ai', 'ml', 'api', 'cdn', 'xss', 'ci', 'cd', 'http', 'dns', 'tcp', 'udp', 'llm', 'rag']);
-const pretty = (topic) => topic.split('-').map((w) => (ACRONYMS.has(w) ? w.toUpperCase() : w)).join(' ');
+const pretty = topicName;
 
 /**
  * Where the player is on the learning path of one arena: a card for their tier

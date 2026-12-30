@@ -37,7 +37,7 @@ export function onlineText({ online, inMatch, searching }) {
  * your character turning in the middle, and the match you'll play with PLAY at
  * the bottom right. Modes, characters, learning and events open their own pages.
  */
-export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, onLeaveGroup = null, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, friendsSide = null, onAddFriend = null, onKick = null, onPromote = null, onReady = null, chatLast = null, emotes = {}, onEmote = null, room = null, mail = null, pass = null, missions = null, onClaimReward = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, onLeaveGroup = null, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, friendsSide = null, onAddFriend = null, onKick = null, onPromote = null, onReady = null, chatLast = null, emotes = {}, onEmote = null, room = null, mail = null, pass = null, missions = null, onClaimReward = null }) {
   const [chatOpen, setChatOpen] = useState(false);
   const [sideOpen, setSideOpen] = useState(false); // the friends column, from the arrow
   const [finding, setFinding] = useState(false);
@@ -133,7 +133,6 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
     { label: 'Ranks', icon: '🏆', page: 'leaderboard', hue: '#ffb400' },
     { label: 'Learn', icon: '📚', page: 'learn', hue: '#14e0c8' },
     { label: 'Notes', icon: '📘', page: 'notes', hue: '#60a5fa' },
-    { label: 'Campus', icon: '🎓', page: 'campus', hue: '#4ade80', badge: warOpen ? 'War' : null },
     { label: 'Cup', icon: '⚔', page: 'cup', hue: '#fb923c', badge: cup && cup.status !== 'complete' ? '•' : null },
     { label: 'Card', icon: '🪪', page: 'skillcard', hue: '#ff6b3d' },
     { label: 'Write', icon: '✍', page: 'community', hue: '#b06cff' },
