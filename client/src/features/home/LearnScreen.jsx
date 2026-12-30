@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ARENAS, CURRICULUM } from '@firetech/shared/constants';
 import GameScreen from '../../components/GameScreen.jsx';
 import LearningPath from './LearningPath.jsx';
-import TrackCard from './TrackCard.jsx';
+import TracksTab from './TrackCard.jsx';
 import { matchChoice } from './matchChoice.js';
 import { arenaLook } from '../modes/arenaLook.js';
 import { loadLanguages } from '../../lib/preferences.js';
@@ -13,7 +13,7 @@ const TABS = [
 ];
 
 /** Learning: chapters of the arena you picked (switch arenas on top), and your learning tracks. */
-export default function LearnScreen({ me, profile, arenas, party, setup, onSetup, onPlacement = null, onOpenSkills = null, onPractise = null, onOpenTracks = null, onClose }) {
+export default function LearnScreen({ me, profile, arenas, party, setup, onSetup, onPlacement = null, onOpenSkills = null, onPractise = null, onOpenTracks = null, onChooseTrack = null, onClose }) {
   const [tab, setTab] = useState('path');
   const choice = matchChoice({ setup, profile, arenas, party, languages: loadLanguages() });
   const { arena, language } = choice;
@@ -42,7 +42,7 @@ export default function LearnScreen({ me, profile, arenas, party, setup, onSetup
               );
             })}
           </div>
-          <div className="clip-corner mt-2 border border-line bg-panel/85 p-3 lg:p-5">
+          <div className="mt-2">
             <LearningPath
               arena={arena}
               level={choice.levelIn(arena)}
@@ -55,13 +55,13 @@ export default function LearnScreen({ me, profile, arenas, party, setup, onSetup
           </div>
         </>
       ) : (
-        <div className="clip-corner border border-line bg-panel/85 p-3 lg:p-5">
+        <>
           {profile && onOpenTracks ? (
-            <TrackCard profile={profile} arenas={arenas} onOpen={onOpenTracks} onPractise={onPractise && solo ? onPractise : null} />
+            <TracksTab profile={profile} arenas={arenas} onOpen={onOpenTracks} onChoose={onChooseTrack} onPractise={onPractise && solo ? onPractise : null} />
           ) : (
             <p className="text-sm text-muted">Loading…</p>
           )}
-        </div>
+        </>
       )}
     </GameScreen>
   );

@@ -217,6 +217,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
       )}
       {onPage && page === 'tracks' && (
         <TracksScreen
+          me={state.me}
           profile={state.profile}
           arenas={state.arenas}
           onChoose={actions.chooseTrack}
@@ -330,6 +331,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           onOpenSkills={() => setPage('skills')}
           onPractise={actions.startPractice}
           onOpenTracks={() => setPage('tracks')}
+          onChooseTrack={actions.chooseTrack}
           onClose={back}
         />
       )}
