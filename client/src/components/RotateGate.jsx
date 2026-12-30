@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import InstallButton from './InstallButton.jsx';
 import { dismissPortrait, goLandscape, needsTurning, portraitDismissed, readDevice } from './orientation.js';
 
 /**
@@ -49,6 +50,10 @@ export default function RotateGate() {
         >
           ⛶ Full screen &amp; turn
         </button>
+        <div className="mt-3">
+          <InstallButton wide />
+        </div>
+        <p className="mt-1.5 text-[11px] text-muted">The installed app opens sideways and full screen by itself.</p>
         <button
           type="button"
           onClick={() => {

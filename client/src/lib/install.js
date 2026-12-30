@@ -30,11 +30,29 @@ export function isIos(nav = globalThis.navigator) {
   return /iPhone|iPad|iPod/.test(nav.userAgent ?? '') || (nav.platform === 'MacIntel' && nav.maxTouchPoints > 1);
 }
 
-/** What the install button should do: 'prompt', 'ios' (show the steps) or null (hide it). */
-export function installMode({ installed, ios, canPrompt }) {
+/** An Android phone or tablet (or another phone browser). */
+export function isMobile(nav = globalThis.navigator) {
+  if (!nav) return false;
+  return /Android|Mobi/i.test(nav.userAgent ?? '');
+}
+
+/** Opened inside an app (Instagram, Facebook, Android web views), where a page can't be installed. */
+export function isInApp(nav = globalThis.navigator) {
+  if (!nav) return false;
+  return /FBAN|FBAV|Instagram|Line\/|; wv\)/.test(nav.userAgent ?? '');
+}
+
+/**
+ * What the install button should do: 'prompt' (the browser's own dialog), 'ios'
+ * (Safari's Share steps), 'inapp' (open in Chrome first), 'android' (the browser
+ * menu steps, when the browser offers no dialog) or null (hide it).
+ */
+export function installMode({ installed, ios, canPrompt, inApp = false, mobile = false }) {
   if (installed) return null;
+  if (inApp) return 'inapp';
   if (canPrompt) return 'prompt';
   if (ios) return 'ios';
+  if (mobile) return 'android';
   return null;
 }
 

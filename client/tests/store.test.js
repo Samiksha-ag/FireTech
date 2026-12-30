@@ -38,12 +38,19 @@ describe('store', () => {
 });
 
 describe('install', () => {
-  test('the button prompts where the browser can, explains on iPhone, and hides once installed', async () => {
-    const { installMode, isIos, isInstalled } = await import('../src/lib/install.js');
+  test('the button prompts where the browser can, explains on iPhone and Android, and hides once installed', async () => {
+    const { installMode, isIos, isInstalled, isMobile, isInApp } = await import('../src/lib/install.js');
     assert.equal(installMode({ installed: false, ios: false, canPrompt: true }), 'prompt');
     assert.equal(installMode({ installed: false, ios: true, canPrompt: false }), 'ios');
     assert.equal(installMode({ installed: true, ios: true, canPrompt: true }), null);
-    assert.equal(installMode({ installed: false, ios: false, canPrompt: false }), null);
+    assert.equal(installMode({ installed: false, ios: false, canPrompt: false }), null, 'desktop with no dialog: nothing to show');
+    assert.equal(installMode({ installed: false, ios: false, canPrompt: false, mobile: true }), 'android', 'a phone with no dialog still gets the steps');
+    assert.equal(installMode({ installed: false, ios: false, canPrompt: true, inApp: true, mobile: true }), 'inapp');
+    assert.equal(installMode({ installed: true, ios: false, canPrompt: false, inApp: true, mobile: true }), null);
+    assert.equal(isMobile({ userAgent: 'Mozilla/5.0 (Linux; Android 14; SM-A146B) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36' }), true);
+    assert.equal(isMobile({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131' }), false);
+    assert.equal(isInApp({ userAgent: 'Mozilla/5.0 (Linux; Android 14; wv) AppleWebKit/537.36 Instagram 350.0' }), true);
+    assert.equal(isInApp({ userAgent: 'Mozilla/5.0 (Linux; Android 14) Chrome/131 Mobile Safari/537.36' }), false);
     assert.equal(isIos({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)' }), true);
     assert.equal(isIos({ userAgent: 'Mozilla/5.0 (Linux; Android 14)', platform: 'Linux' }), false);
     assert.equal(isInstalled({ matchMedia: () => ({ matches: true }), navigator: {} }), true);
