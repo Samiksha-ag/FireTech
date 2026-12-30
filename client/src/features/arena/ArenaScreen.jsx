@@ -645,7 +645,7 @@ function EliminatedBanner({ placement, total, teamPlaysOn = false, notes, onLeav
               </p>
             )}
             <p className="mt-3 text-sm text-muted">
-              {right} of {notes.length} answered right. Every question is waiting in your <b className="text-fg">Battle Notes</b> at the
+              {right} of {notes.length} answered right. Every question is waiting in <b className="text-fg">Review</b> at the
               end, with the answer and why.
             </p>
             <div className="mt-6 grid grid-cols-2 gap-2">

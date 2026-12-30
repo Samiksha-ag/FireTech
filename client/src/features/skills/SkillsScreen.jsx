@@ -125,7 +125,7 @@ export default function SkillsScreen({ skills, profile, onLoad, onBack, onOpenNo
             )}
             {focus.length > 0 && onOpenNotes && (
               <button type="button" onClick={onOpenNotes} className="mt-2 text-xs text-accent underline">
-                Revise your mistakes in Battle Notes →
+                Revise your mistakes in Review →
               </button>
             )}
           </section>

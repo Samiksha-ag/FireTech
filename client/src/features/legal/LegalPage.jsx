@@ -47,7 +47,7 @@ function Privacy() {
           </li>
           <li>
             <b>Community questions (only if you write or review one):</b> the questions you send, with when you sent them, and your reviews of others' questions (approve or
-            reject, and why). Reviewers never see who wrote a question. An accepted question is played by everyone and shows your username in Battle Notes. If you delete your
+            reject, and why). Reviewers never see who wrote a question. An accepted question is played by everyone and shows your username in Review. If you delete your
             account, questions still in review are deleted and your reviews are taken back; accepted questions stay in the game without your name.
           </li>
           <li>

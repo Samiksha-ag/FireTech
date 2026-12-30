@@ -10,7 +10,7 @@ const ROUTES = Object.freeze({
   leaderboard: '/leaderboard',
   community: '/write',
   skillcard: '/skill-card', // /card/<id> is the public card page, so not /card
-  notes: '/notes',
+  review: '/review', // your past matches' questions (was Battle Notes at /notes)
   skills: '/skills',
   tracks: '/tracks',
   cup: '/cup',
@@ -40,10 +40,14 @@ export function pathFor(page) {
   return ROUTES[page] ?? null;
 }
 
+// Addresses that moved: old links and bookmarks still land on the right page.
+const OLD_PATHS = Object.freeze({ '/notes': 'review' });
+
 /** The page at an address. Anything unknown is the lobby. */
 export function pageFor(path) {
   const clean = (path || '/').replace(/\/+$/, '') || '/';
   const arena = clean.match(ARENA_PATH)?.[1];
   if (arena) return arenaPage(arena);
+  if (OLD_PATHS[clean]) return OLD_PATHS[clean];
   return Object.keys(ROUTES).find((page) => ROUTES[page] === clean) ?? 'home';
 }

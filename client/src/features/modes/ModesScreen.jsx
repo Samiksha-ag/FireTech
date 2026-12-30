@@ -207,7 +207,7 @@ function ArenaCard({ id, name, tierName, open, active, index, big = false, pick 
 }
 
 function ModeRules({ mode }) {
-  const notes = 'After the match, Battle Notes explain every question you faced.';
+  const notes = 'After the match, Review explains every question you faced.';
   if (mode === MODES.SOLO) {
     return (
       <ul className="space-y-2 text-sm text-fg/85">

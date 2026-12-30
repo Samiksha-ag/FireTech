@@ -104,7 +104,7 @@ function NoRoom({ setup, open, arenas, actions, cards, onStore }) {
           </button>
         </form>
         <p className="mt-4 border-l-2 border-accent/60 pl-2 text-[11px] text-fg/70">
-          Custom matches are for fun and practice: no XP, coins, rank or mission progress. Battle Notes still show what to revise.
+          Custom matches are for fun and practice: no XP, coins, rank or mission progress. Review still shows what to revise.
         </p>
       </section>
     </div>

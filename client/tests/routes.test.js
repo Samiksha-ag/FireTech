@@ -5,7 +5,7 @@ import { matchChoice } from '../src/features/home/matchChoice.js';
 
 describe('page addresses', () => {
   test('every page opens at its own address and comes back from it', () => {
-    for (const page of ['home', 'modes', 'character', 'learn', 'events', 'leaderboard', 'community', 'skillcard', 'notes', 'skills', 'tracks', 'cup', 'training', 'friends']) {
+    for (const page of ['home', 'modes', 'character', 'learn', 'events', 'leaderboard', 'community', 'skillcard', 'review', 'skills', 'tracks', 'cup', 'training', 'friends']) {
       assert.equal(pageFor(pathFor(page)), page, page);
     }
   });
@@ -20,6 +20,7 @@ describe('page addresses', () => {
 
   test('a trailing slash or an unknown address is fine', () => {
     assert.equal(pageFor('/modes/'), 'modes');
+    assert.equal(pageFor('/notes'), 'review', 'old Battle Notes links open Review');
     assert.equal(pageFor('/nope'), 'home');
     assert.equal(pageFor(''), 'home');
   });

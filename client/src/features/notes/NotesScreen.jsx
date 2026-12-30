@@ -1,4 +1,4 @@
-// Saved Battle Notes: every question from your past matches, with your answer,
+// Review (was Battle Notes): every question from your past matches, with your answer,
 // the right one and why. Built for revision: misses first, and the topics you
 // keep missing across every match loaded so far.
 import { useEffect, useState } from 'react';
@@ -34,15 +34,15 @@ export default function NotesScreen({ me = null, profile = null, saved, onLoad, 
   const pct = total ? Math.round((100 * right) / total) : 0;
 
   return (
-    <GameScreen title="Battle Notes" icon="📘" me={me} profile={profile} onClose={onBack}>
+    <GameScreen title="Review" icon="🔁" me={me} profile={profile} onClose={onBack}>
       {!saved || (saved.pending && !matches.length) ? (
         <p className="p-3 text-sm text-muted">Loading…</p>
       ) : !matches.length ? (
         <div className="clip-corner relative mx-auto mt-4 max-w-xl overflow-hidden border border-accent/40 p-5 text-center lg:mt-10 lg:p-8" style={{ background: 'radial-gradient(ellipse 80% 70% at 50% 120%, #ff5a1f40, transparent 70%), linear-gradient(160deg, #ffb4001f, #121216 60%)' }}>
           <div aria-hidden className="text-5xl lg:text-6xl" style={{ filter: 'drop-shadow(0 0 16px #ffb400)' }}>
-            📘
+            🔁
           </div>
-          <h2 className="mt-2 font-display text-xl font-bold uppercase tracking-wider lg:text-2xl">No notes yet</h2>
+          <h2 className="mt-2 font-display text-xl font-bold uppercase tracking-wider lg:text-2xl">Nothing to review yet</h2>
           <p className="mt-1 text-sm text-fg/75">Every question you answer in a match lands here, with the right answer and why. Play a match, then come back to revise.</p>
         </div>
       ) : (

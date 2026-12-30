@@ -200,7 +200,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
         />
       )}
       {onPage && page === 'skillcard' && <SkillCardScreen profile={state.profile} skillCard={state.skillCard} actions={actions} onBack={back} />}
-      {onPage && page === 'notes' && (
+      {onPage && page === 'review' && (
         <NotesScreen me={state.me} profile={state.profile} saved={state.savedNotes} onLoad={actions.getNotes} onBack={back} onRetry={() => actions.startPractice({ kind: 'mistakes' })} />
       )}
       {onPage && page === 'skills' && (
@@ -209,7 +209,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           profile={state.profile}
           onLoad={actions.getSkills}
           onBack={back}
-          onOpenNotes={() => setPage('notes')}
+          onOpenNotes={() => setPage('review')}
           onPractise={actions.startPractice}
         />
       )}

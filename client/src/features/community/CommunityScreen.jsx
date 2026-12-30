@@ -31,7 +31,7 @@ export default function CommunityScreen({ profile, community, review, sending, s
         </h1>
       </header>
       <p className="mt-1 text-xs text-muted">
-        Write questions for System Design and Cybersecurity. Reviewers check them, a moderator gives the final yes, and accepted ones show your name in everyone's Battle Notes.
+        Write questions for System Design and Cybersecurity. Reviewers check them, a moderator gives the final yes, and accepted ones show your name in everyone's Review.
         {community?.accepted > 0 && ` You have ${community.accepted} in the game: ✍ Author.`}
       </p>
 

@@ -7,7 +7,7 @@ import { topicName } from '../../lib/topicName.js';
  * the right answer and why. Misses open by default; hits stay folded.
  * `title` null leaves out the heading (the Notes page has its own per match).
  */
-export default function BattleNotes({ notes, title = '📘 Battle Notes', summary = true }) {
+export default function BattleNotes({ notes, title = '🔁 Review', summary = true }) {
   const reduce = useReducedMotion();
   if (!notes.length) return null;
 

@@ -132,7 +132,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
   const rail = [
     { label: 'Ranks', icon: '🏆', page: 'leaderboard', hue: '#ffb400' },
     { label: 'Learn', icon: '📚', page: 'learn', hue: '#14e0c8' },
-    { label: 'Notes', icon: '📘', page: 'notes', hue: '#60a5fa' },
+    { label: 'Review', icon: '🔁', page: 'review', hue: '#60a5fa' },
     { label: 'Cup', icon: '⚔', page: 'cup', hue: '#fb923c', badge: cup && cup.status !== 'complete' ? '•' : null },
     { label: 'Card', icon: '🪪', page: 'skillcard', hue: '#ff6b3d' },
     { label: 'Write', icon: '✍', page: 'community', hue: '#b06cff' },

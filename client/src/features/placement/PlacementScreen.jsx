@@ -39,7 +39,7 @@ function Result({ done, onClose }) {
         <>
           <div className="mt-2 font-display text-3xl font-bold uppercase tracking-wider">Learning path unchanged</div>
           <p className="mt-2 text-sm text-muted">
-            No new chapter this time, and that's fine: play matches here and the Battle Notes after each one explain every question. Levelling up opens chapters too.
+            No new chapter this time, and that's fine: play matches here and Review after each one explains every question. Levelling up opens chapters too.
           </p>
         </>
       )}

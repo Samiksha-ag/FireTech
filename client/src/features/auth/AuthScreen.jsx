@@ -169,7 +169,7 @@ const LINEUP = [
 const FEATURES = [
   ['⚔', '8-player battle royale', 'Wrong answers cost HP. The zone shrinks. Last one standing wins.'],
   ['🧠', '8 tech arenas', 'DSA, Core CS, Dev, AI, Debugging, System Design, Cyber and more.'],
-  ['📘', 'Learn as you fight', 'Battle Notes explain every question after the match.'],
+  ['📘', 'Learn as you fight', 'Review explains every question after the match.'],
   ['🎙', 'Squad up', 'Duo and Squad with friends, team chat and voice.'],
 ];
 
