@@ -2,6 +2,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { CURRICULUM } from '@firetech/shared/constants';
 import { LESSON_FILES, hasLessons, trainingChapters, loadRead, markRead, chapterProgress } from '../src/features/training/trainingText.js';
+import { SUBJECTS, subjectOf } from '../src/features/training/subjects.js';
 
 const memory = () => {
   const m = new Map();
@@ -13,7 +14,7 @@ describe('training lessons', () => {
     for (const arena of Object.keys(CURRICULUM)) {
       assert.ok(LESSON_FILES[arena], `${arena} has a notes file`);
       const notes = (await LESSON_FILES[arena]()).default;
-      const topics = trainingChapters(arena).flatMap((c) => c.topics);
+      const topics = [...trainingChapters(arena).flatMap((c) => c.topics), ...(SUBJECTS[arena] ?? []).flatMap((s) => s.topics)];
       for (const t of topics) {
         const n = notes[t];
         assert.ok(n, `${arena}: no notes for ${t}`);
@@ -28,6 +29,17 @@ describe('training lessons', () => {
       }
       for (const key of Object.keys(notes)) assert.ok(topics.includes(key), `${arena}: ${key} is not a topic`);
     }
+  });
+
+  test('Core CS is split by subject, each topic in exactly one subject, and every chapter topic has a subject', () => {
+    const subjects = SUBJECTS['core-cs'];
+    assert.deepEqual(subjects.slice(0, 4).map((s) => s.short), ['DBMS', 'CN', 'OS', 'OOP']);
+    const all = subjects.flatMap((s) => s.topics);
+    assert.equal(new Set(all).size, all.length, 'no topic sits in two subjects');
+    for (const t of CURRICULUM['core-cs'].flatMap((c) => c.topics)) assert.ok(subjectOf('core-cs', t), `${t} has a subject`);
+    assert.equal(subjectOf('core-cs', 'normalization').short, 'DBMS');
+    assert.equal(subjectOf('core-cs', 'os-advanced').short, 'OS');
+    assert.equal(subjectOf('dsa', 'stack'), null);
   });
 
   test('chapters follow the curriculum order, and arenas without lessons are marked', () => {

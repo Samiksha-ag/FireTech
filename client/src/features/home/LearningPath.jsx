@@ -1,12 +1,15 @@
-import { LEARNING_TIERS, PLACEMENT, CURRICULUM, tierForLevel, nextTier } from '@firetech/shared/constants';
+import { LEARNING_TIERS, PLACEMENT, CURRICULUM, tierForLevel, nextTier, topicKeyOf } from '@firetech/shared/constants';
 import { arenaLook } from '../modes/arenaLook.js';
+import { topicLook } from '../modes/topicLook.js';
+import { subjectOf } from '../training/subjects.js';
 
 const DIFF = {
   easy: { label: 'Easy', cls: 'border-success/50 bg-success/10 text-success' },
   medium: { label: 'Medium', cls: 'border-warn/50 bg-warn/10 text-warn' },
   hard: { label: 'Hard', cls: 'border-danger/50 bg-danger/10 text-danger' },
 };
-const pretty = (topic) => topic.replace(/-/g, ' ');
+const ACRONYMS = new Set(['oop', 'dbms', 'sql', 'os', 'ai', 'ml', 'api', 'cdn', 'xss', 'ci', 'cd', 'http', 'dns', 'tcp', 'udp', 'llm', 'rag']);
+const pretty = (topic) => topic.split('-').map((w) => (ACRONYMS.has(w) ? w.toUpperCase() : w)).join(' ');
 
 /**
  * Where the player is on the learning path of one arena: a card for their tier
@@ -121,7 +124,7 @@ export default function LearningPath({ arena, level, realLevel = level, placemen
           </div>
           <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:gap-3 xl:grid-cols-3">
             {chapters.map((c, i) => (
-              <ChapterCard key={c.level} chapter={c} index={i} hue={look.hue} state={c.level <= level ? 'open' : c === nextChapter ? 'next' : 'locked'} onPractise={onPractise} />
+              <ChapterCard key={c.level} arena={arena} chapter={c} index={i} state={c.level <= level ? 'open' : c === nextChapter ? 'next' : 'locked'} onPractise={onPractise} />
             ))}
           </ol>
         </section>
@@ -130,49 +133,74 @@ export default function LearningPath({ arena, level, realLevel = level, placemen
   );
 }
 
-function ChapterCard({ chapter, index, hue, state, onPractise }) {
+function ChapterCard({ arena, chapter, index, state, onPractise }) {
   const open = state === 'open';
-  const shown = chapter.topics.slice(0, 4);
+  const next = state === 'next';
+  const cl = topicLook(arena, { key: topicKeyOf(chapter), level: chapter.level }, index);
+  const subject = subjectOf(arena, chapter.topics[0]);
+  const shown = chapter.topics.slice(0, 3);
   const more = chapter.topics.length - shown.length;
   return (
     <li
-      className={`clip-corner-sm relative flex flex-col border p-2.5 lg:p-3 ${state === 'locked' ? 'opacity-55' : ''}`}
+      className={`clip-corner group relative flex min-h-[124px] flex-col overflow-hidden border-2 p-2.5 transition-[filter,transform] lg:min-h-[156px] lg:p-3 ${open ? 'hover:-translate-y-0.5 hover:brightness-125' : ''} ${state === 'locked' ? 'opacity-60 grayscale-[45%]' : ''}`}
       style={{
-        borderColor: open ? `${hue}80` : state === 'next' ? '#ffb40099' : '#ffffff1f',
-        background: open ? `linear-gradient(135deg, ${hue}1f, #121216f0 60%)` : '#111115e6',
+        borderColor: open ? `${cl.hue}99` : next ? '#ffb400' : '#ffffff1f',
+        background: open
+          ? `radial-gradient(ellipse 90% 55% at 50% 125%, #ff5a1f40, transparent 70%), linear-gradient(150deg, ${cl.hue}55 0%, ${cl.hue}1a 45%, #121216 100%)`
+          : next
+            ? 'radial-gradient(ellipse 90% 60% at 50% 125%, #ff5a1f55, transparent 70%), linear-gradient(150deg, #ffb40033 0%, #16130f 60%)'
+            : 'linear-gradient(150deg, #1a1a20, #111115)',
+        boxShadow: next ? '0 0 18px -6px #ffb400' : open ? `inset 0 0 22px -12px ${cl.hue}` : 'none',
       }}
     >
-      <span aria-hidden className="absolute inset-y-0 left-0 w-1" style={{ background: open ? hue : state === 'next' ? '#ffb400' : '#ffffff1a' }} />
-      <div className="flex items-center justify-between gap-2 pl-1.5">
-        <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted lg:text-[11px]">Chapter {index + 1}</span>
-        {open ? (
-          <span className="text-[10px] font-bold uppercase tracking-wider text-success lg:text-[11px]">✓ Open</span>
-        ) : (
-          <span className={`text-[10px] font-bold uppercase tracking-wider lg:text-[11px] ${state === 'next' ? 'text-accent' : 'text-muted'}`}>🔒 LV {chapter.level}</span>
+      {open && <span aria-hidden className="absolute inset-0 opacity-15" style={{ backgroundImage: `radial-gradient(${cl.hue} 1px, transparent 1.5px)`, backgroundSize: '12px 12px' }} />}
+      <span
+        aria-hidden
+        className="absolute -right-1 top-3 text-[52px] leading-none opacity-35 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 lg:text-[72px]"
+        style={{ filter: open ? `drop-shadow(0 0 12px ${cl.hue})` : 'none' }}
+      >
+        {open ? cl.icon : '🔒'}
+      </span>
+
+      <div className="relative flex flex-wrap items-center gap-1">
+        <span className="bg-ink/80 px-1.5 py-0.5 font-display text-[9px] font-bold uppercase tracking-wider lg:text-[10px]" style={{ color: cl.stage.hue }}>
+          {cl.stage.name}
+        </span>
+        {subject && (
+          <span className="px-1.5 py-0.5 font-display text-[9px] font-bold uppercase tracking-wider text-ink lg:text-[10px]" style={{ background: subject.hue }}>
+            {subject.icon} {subject.short}
+          </span>
         )}
+        <span className="font-mono text-[9px] text-fg/60 lg:text-[10px]">CH {index + 1}</span>
       </div>
-      <h4 className="mt-1 pl-1.5 font-display text-base font-bold uppercase leading-tight tracking-wide text-white lg:text-lg">{chapter.title}</h4>
-      <ul className="mt-1.5 flex flex-wrap gap-1 pl-1.5" aria-label="Topics">
+
+      <h4 className="relative mt-1.5 pr-10 font-display text-[15px] font-bold uppercase leading-tight tracking-wide text-white lg:text-lg" style={{ textShadow: open ? `0 0 10px ${cl.hue}` : 'none' }}>
+        {chapter.title}
+      </h4>
+      <ul className="relative mt-1.5 flex flex-wrap gap-1 pr-8" aria-label="Topics">
         {shown.map((t) => (
-          <li key={t} className="border border-line/80 bg-ink/70 px-1.5 py-0.5 text-[10px] capitalize text-fg/75 lg:text-[11px]">
+          <li key={t} className="bg-ink/70 px-1.5 py-0.5 text-[10px] capitalize text-fg/80 lg:text-[11px]">
             {pretty(t)}
           </li>
         ))}
-        {more > 0 && <li className="px-1 py-0.5 text-[10px] text-muted lg:text-[11px]">+{more} more</li>}
+        {more > 0 && <li className="px-1 py-0.5 text-[10px] text-fg/60 lg:text-[11px]">+{more}</li>}
       </ul>
-      <div className="mt-auto flex items-center justify-between gap-2 pl-1.5 pt-2">
+
+      <div className="relative mt-auto flex items-center justify-between gap-2 pt-2">
         {open ? (
-          <span className="text-[11px] text-muted">{chapter.topics.length} topic{chapter.topics.length === 1 ? '' : 's'}</span>
+          <span className="font-display text-[10px] font-bold uppercase tracking-wider text-success lg:text-[11px]">✓ Unlocked</span>
         ) : (
-          <span className={`text-[11px] ${state === 'next' ? 'text-accent' : 'text-muted'}`}>{state === 'next' ? `Up next · opens at LV ${chapter.level}` : `Opens at LV ${chapter.level}`}</span>
+          <span className={`font-display text-[10px] font-bold uppercase tracking-wider lg:text-[11px] ${next ? 'text-accent' : 'text-muted'}`}>
+            {next ? `🔥 Up next · LV ${chapter.level}` : `Opens at LV ${chapter.level}`}
+          </span>
         )}
         {open && onPractise && (
           <button
             type="button"
             onClick={() => onPractise(chapter.level)}
             aria-label={`Practise ${chapter.title}`}
-            className="clip-corner-sm px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-ink hover:brightness-110 lg:text-xs"
-            style={{ background: hue }}
+            className="clip-corner-sm shrink-0 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-ink hover:brightness-110 lg:text-xs"
+            style={{ background: `linear-gradient(100deg, #ff5a1f, #ffb400)`, color: '#0d0d10' }}
           >
             Practise ▸
           </button>

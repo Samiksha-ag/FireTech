@@ -5,12 +5,14 @@ import GameScreen from '../../components/GameScreen.jsx';
 import { arenaLook } from '../modes/arenaLook.js';
 import { topicLook } from '../modes/topicLook.js';
 import { LESSON_FILES, trainingChapters, loadRead, markRead, readId, chapterProgress } from './trainingText.js';
+import { subjectsOf } from './subjects.js';
 
 /**
  * Training: learn the concepts before you battle. Pick an arena, tap a chapter
  * card to see its topic cards, tap a topic to read its notes: plain words,
  * real-life examples, small code samples, what to remember and the usual
- * mistakes. Nothing to answer here.
+ * mistakes. Nothing to answer here. Core CS is split by subject instead (DBMS,
+ * networks, OS, OOP…), each a card with its own topics.
  */
 export default function TrainingScreen({ me, profile, arena: startArena = 'dsa', onClose }) {
   const [arena, setArena] = useState(LESSON_FILES[startArena] ? startArena : 'dsa');
@@ -28,11 +30,12 @@ export default function TrainingScreen({ me, profile, arena: startArena = 'dsa',
     };
   }, [arena, notes]);
 
-  const chapters = trainingChapters(arena);
+  const subjects = subjectsOf(arena);
+  const chapters = subjects ? subjects.map((s) => ({ key: s.key, title: s.name, level: 0, topics: s.topics })) : trainingChapters(arena);
   const book = notes[arena];
   const at = chapters.findIndex((c) => c.key === chapterKey);
   const chapter = chapters[at] ?? null;
-  const look = chapter ? topicLook(arena, chapter, at) : null;
+  const look = chapter ? (subjects ? { icon: subjects[at].icon, hue: subjects[at].hue } : topicLook(arena, chapter, at)) : null;
 
   const back = topic ? () => setTopic(null) : chapter ? () => setChapterKey(null) : onClose;
 
@@ -65,7 +68,9 @@ export default function TrainingScreen({ me, profile, arena: startArena = 'dsa',
       {!book ? (
         <p className="mt-6 text-center text-sm text-muted">Loading notes…</p>
       ) : chapter ? (
-        <ChapterTopics arena={arena} chapter={chapter} look={look} book={book} read={read} onBack={() => setChapterKey(null)} onOpen={setTopic} />
+        <ChapterTopics arena={arena} chapter={chapter} look={look} book={book} read={read} backLabel={subjects ? '‹ Subjects' : '‹ Chapters'} onBack={() => setChapterKey(null)} onOpen={setTopic} />
+      ) : subjects ? (
+        <SubjectCards arena={arena} subjects={subjects} read={read} onOpen={setChapterKey} />
       ) : (
         <>
           <p className="mb-2 mt-1 text-xs text-fg/75 lg:text-sm">Tap a chapter, then a topic, to read its notes: simple words, real-life examples and small code samples. No questions here.</p>
@@ -129,13 +134,69 @@ export default function TrainingScreen({ me, profile, arena: startArena = 'dsa',
   );
 }
 
+/** Core CS by subject: one big card per subject (DBMS, CN, OS…), with how much of it you have read. */
+function SubjectCards({ arena, subjects, read, onOpen }) {
+  return (
+    <>
+      <p className="mb-2 mt-1 text-xs text-fg/75 lg:text-sm">Pick a subject, then a topic, to read its notes: simple words, real-life examples and small code samples. Everything placements ask, subject by subject.</p>
+      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 lg:gap-3">
+        {subjects.map((s) => {
+          const done = s.topics.filter((t) => read.includes(readId(arena, t))).length;
+          const all = done === s.topics.length;
+          const pct = Math.round((100 * done) / s.topics.length);
+          return (
+            <li key={s.key}>
+              <button
+                type="button"
+                onClick={() => onOpen(s.key)}
+                aria-label={`${s.name}: ${s.topics.length} topics, ${done} read`}
+                className="clip-corner group relative flex h-[128px] w-full flex-col overflow-hidden border-2 p-2 text-left transition-[filter,transform] hover:-translate-y-0.5 hover:brightness-125 lg:h-[184px] lg:p-3"
+                style={{
+                  borderColor: all ? '#4ade80' : `${s.hue}88`,
+                  background: `radial-gradient(ellipse 90% 60% at 50% 120%, #ff5a1f55, transparent 70%), linear-gradient(150deg, ${s.hue}77 0%, ${s.hue}22 45%, #121216 100%)`,
+                  boxShadow: `inset 0 0 24px -12px ${s.hue}`,
+                }}
+              >
+                <span aria-hidden className="absolute inset-0 opacity-20" style={{ backgroundImage: `radial-gradient(${s.hue} 1px, transparent 1.5px)`, backgroundSize: '12px 12px' }} />
+                <span
+                  aria-hidden
+                  className="absolute -right-2 top-1 text-[58px] leading-none opacity-40 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 lg:text-[92px]"
+                  style={{ filter: `drop-shadow(0 0 14px ${s.hue})` }}
+                >
+                  {s.icon}
+                </span>
+                <span className="relative font-display text-2xl font-bold uppercase leading-none tracking-wider text-white lg:text-4xl" style={{ textShadow: `0 0 14px ${s.hue}` }}>
+                  {s.short}
+                </span>
+                <span className="relative mt-0.5 block pr-8 text-[10px] font-semibold uppercase leading-tight tracking-wide lg:text-xs" style={{ color: s.hue }}>
+                  {s.name}
+                </span>
+                <span className="relative mt-1 hidden line-clamp-2 pr-4 text-[11px] leading-snug text-fg/75 lg:block">{s.blurb}</span>
+                <span className="relative mt-auto">
+                  <span className="flex items-center justify-between font-display text-[10px] font-bold uppercase tracking-wider lg:text-xs">
+                    <span className="text-fg/80">{s.topics.length} topics</span>
+                    <span className={all ? 'bg-success px-1.5 text-ink' : 'text-success'}>{all ? '✓ Done' : `${done}/${s.topics.length} read`}</span>
+                  </span>
+                  <span className="mt-1 block h-1.5 bg-ink/80">
+                    <span className="block h-full" style={{ width: `${pct}%`, background: all ? '#4ade80' : `linear-gradient(90deg, #ff5a1f, ${s.hue})` }} />
+                  </span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}
+
 /** A chapter opened: one card per topic in it. */
-function ChapterTopics({ arena, chapter, look, book, read, onBack, onOpen }) {
+function ChapterTopics({ arena, chapter, look, book, read, backLabel = '‹ Chapters', onBack, onOpen }) {
   return (
     <section className="mt-1">
       <div className="mb-2 flex items-center gap-2">
         <button type="button" onClick={onBack} className="clip-corner-sm shrink-0 border border-line bg-ink/70 px-2.5 py-1 font-display text-xs font-bold uppercase tracking-wider hover:border-accent hover:text-accent lg:text-sm">
-          ‹ Chapters
+          {backLabel}
         </button>
         <h2 className="min-w-0 truncate font-display text-base font-bold uppercase tracking-wide lg:text-2xl" style={{ color: look.hue, textShadow: `0 0 12px ${look.hue}66` }}>
           {look.icon} {chapter.title}
@@ -180,19 +241,27 @@ function ChapterTopics({ arena, chapter, look, book, read, onBack, onOpen }) {
   );
 }
 
-/** Text with `inline code` marked by backticks. */
+/** Text with `inline code` marked by backticks and **key words** marked by double stars. */
 function Rich({ text }) {
   return String(text)
-    .split(/(`[^`]+`)/)
-    .map((part, i) =>
-      part.startsWith('`') && part.endsWith('`') && part.length > 2 ? (
-        <code key={i} className="rounded bg-ink px-1 py-px font-mono text-[0.9em] text-cyan">
-          {part.slice(1, -1)}
-        </code>
-      ) : (
-        part
-      ),
-    );
+    .split(/(`[^`]+`|\*\*[^*]+\*\*)/)
+    .map((part, i) => {
+      if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+        return (
+          <code key={i} className="rounded bg-ink px-1 py-px font-mono text-[0.9em] text-cyan">
+            {part.slice(1, -1)}
+          </code>
+        );
+      }
+      if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+        return (
+          <b key={i} className="font-semibold text-white">
+            {part.slice(2, -2)}
+          </b>
+        );
+      }
+      return part;
+    });
 }
 
 const paras = (text) => (Array.isArray(text) ? text : text ? [text] : []);
