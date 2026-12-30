@@ -8,7 +8,7 @@ import { mvpEmote, mvpStats } from './mvpText.js';
  * everyone. Their character plays their equipped emote (a victory pose if they
  * have none), with the numbers that earned it.
  */
-export default function MvpCard({ mvp, me }) {
+export default function MvpCard({ mvp, me, className = 'mt-3' }) {
   const reduce = useReducedMotion();
   const c = characterById(mvp.characterId);
   const mine = mvp.uid === me.uid;
@@ -21,7 +21,7 @@ export default function MvpCard({ mvp, me }) {
       initial={reduce ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.45, type: 'spring', stiffness: 220, damping: 22 }}
-      className="clip-corner relative mt-3 flex items-center gap-3 overflow-hidden border-2 border-accent px-3 py-2"
+      className={`clip-corner relative flex items-center gap-3 overflow-hidden border-2 border-accent px-3 py-2 ${className}`}
       style={{ background: `radial-gradient(circle at 18% 60%, ${c.primary}55, transparent 55%), linear-gradient(100deg, #2a1a0c, #17171c 70%)` }}
     >
       <div className="relative h-44 w-24 shrink-0">

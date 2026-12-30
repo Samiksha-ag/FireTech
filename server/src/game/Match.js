@@ -790,6 +790,10 @@ export class Match {
       placement: r.placement,
       score: r.score,
       hp: r.hpLeft,
+      // The scoreboard: each player's look, right answers and speed.
+      characterId: this.players.get(r.uid).characterId ?? null,
+      correct: r.correct,
+      avgLatencyMs: r.avgLatencyMs,
     }));
     // The MVP card: who, how they played, and their look (their equipped emote plays on it).
     const best = pickMvp(results.map((r) => ({ ...r, quit: this.players.get(r.uid).eliminatedReason === 'left' })));
