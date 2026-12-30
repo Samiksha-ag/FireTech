@@ -23,11 +23,11 @@ export default function OptionCard({ index, option, state, disabled, onPick, cod
       onClick={() => onPick(option.id)}
       animate={state === 'correct' ? { scale: [1, 1.03, 1] } : { scale: 1 }}
       transition={{ duration: 0.35 }}
-      className={`clip-corner-sm flex min-h-12 w-full items-center gap-3 border-2 px-3 py-2.5 text-left transition-colors ${styles} disabled:cursor-default`}
+      className={`clip-corner-sm flex min-h-12 w-full items-center gap-3 border-2 px-3 py-2.5 text-left lg:min-h-16 lg:px-4 transition-colors ${styles} disabled:cursor-default`}
       aria-label={`Option ${index + 1}: ${option.text}${state === 'correct' ? ' (correct)' : state === 'wrong' ? ' (your answer, wrong)' : ''}`}
     >
       <kbd className="grid size-7 shrink-0 place-items-center border border-line bg-ink font-mono text-xs text-muted">{index + 1}</kbd>
-      <span className={`flex-1 text-[15px] leading-snug ${code ? 'font-mono' : ''}`}>{option.text}</span>
+      <span className={`flex-1 text-[15px] leading-snug lg:text-lg ${code ? 'font-mono' : ''}`}>{option.text}</span>
       {icon && (
         <span
           aria-hidden

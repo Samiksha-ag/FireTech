@@ -5,12 +5,13 @@ import { ARENAS, DAMAGE_CAP, LEAVE_XP_PENALTY, LEAVE_RATING_PENALTY, REVIVE, cha
 /** A match's `difficulty` is its learning tier id (older matches: a plain difficulty). */
 const tierLabel = (key) => tierById(key)?.name ?? key;
 import CharacterAvatar from '../../components/CharacterAvatar.jsx';
-import CharacterFigure from '../../components/CharacterFigure.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 import CountdownRing from '../../components/CountdownRing.jsx';
 import SoundToggle from '../../components/SoundToggle.jsx';
 import OptionCard from '../../components/OptionCard.jsx';
-import PlayerTile from '../../components/PlayerTile.jsx';
+import HPBar from '../../components/HPBar.jsx';
+import { GameBackdrop } from '../../components/GameScreen.jsx';
+import { MY_HUE, RIVAL_HUES } from '../results/resultText.js';
 import CodeBlock from '../../components/CodeBlock.jsx';
 import { useNow } from '../../lib/useNow.js';
 import TeamChatDock from '../chat/TeamChatDock.jsx';
@@ -35,22 +36,45 @@ export default function ArenaScreen({ state, actions }) {
   // Team chat and voice: only with at least one other human on your team.
   const hasMates = Boolean(team) && players.some((p) => p.team === team && !p.isBot && p.uid !== me.uid);
 
+  const hues = teamHues(ordered, team);
+  const arenaLine = (
+    <>
+      {ARENAS.find((a) => a.id === match.arena)?.name.replace(' Arena', '')} · {match.topic ? match.topic.title : 'Mix'} · {match.level ? `${match.level[0].toUpperCase()}${match.level.slice(1)}` : tierLabel(match.difficulty)}
+      {match.language && <span className="normal-case"> · {languageName(match.language)}</span>}
+    </>
+  );
+  const knocked = resolving
+    ? feed
+        .filter((e) => (e.revived ? reveal?.revived?.includes(e.uid) : reveal?.eliminated?.includes(e.uid)))
+        .filter((e, i, all) => all.findLastIndex((x) => x.uid === e.uid && Boolean(x.revived) === Boolean(e.revived)) === i) // knocked out twice: the latest
+    : [];
+
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col px-3 pb-6 pt-3 sm:px-4 lg:max-w-6xl lg:px-6 short:max-w-none short:px-4 short:pb-3 short:pt-2">
-      <div className="mb-2 flex items-center justify-between gap-3 short:mb-1">
-        <span className="truncate text-[11px] font-bold uppercase tracking-widest text-muted">
-          {ARENAS.find((a) => a.id === match.arena)?.name.replace(' Arena', '')} · {match.topic ? match.topic.title : 'Mix'} · {match.level ? `${match.level[0].toUpperCase()}${match.level.slice(1)}` : tierLabel(match.difficulty)}
-          {match.language && <span className="normal-case"> · {languageName(match.language)}</span>}
-        </span>
-        <SoundToggle className="ml-auto" />
-        <button
-          type="button"
-          onClick={() => setConfirmLeave(true)}
-          className="clip-corner-sm shrink-0 border border-danger/50 px-3 py-1 font-display text-sm font-bold uppercase tracking-wider text-danger hover:bg-danger/10"
-        >
-          Exit
-        </button>
-      </div>
+    <main className="relative flex h-dvh w-full select-none flex-col overflow-hidden">
+      <GameBackdrop />
+      {/* top: what you're playing, the battle bar, your points and the way out */}
+      <header className="relative z-20 grid shrink-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-2 pt-1.5 lg:px-4 lg:pt-3">
+        <span className="truncate font-display text-[10px] font-bold uppercase tracking-widest text-fg/55 lg:text-xs">{arenaLine}</span>
+        {inRounds ? <BattleHud players={ordered} mine={mine} round={round} resolving={resolving} team={team} hues={hues} /> : <span />}
+        <div className="flex items-center justify-end gap-1.5 lg:gap-2">
+          {inRounds && (
+            <div className="mr-1 text-right leading-none">
+              <div className="font-mono text-lg font-black tabular-nums text-accent lg:text-2xl">{mine?.score ?? 0}</div>
+              <div className="mt-0.5 font-display text-[9px] font-bold uppercase tracking-widest text-fg/55 lg:text-[11px]">
+                {mine?.streak >= 2 ? <span className="text-warn">🔥 ×{mine.streak}</span> : 'Points'}
+              </div>
+            </div>
+          )}
+          <SoundToggle />
+          <button
+            type="button"
+            onClick={() => setConfirmLeave(true)}
+            className="clip-corner-sm h-9 shrink-0 border border-danger/60 bg-ink/70 px-3 font-display text-sm font-bold uppercase tracking-wider text-danger hover:bg-danger/10"
+          >
+            Exit
+          </button>
+        </div>
+      </header>
       {confirmLeave && (
         <LeaveDialog
           spectating={spectating}
@@ -65,13 +89,6 @@ export default function ArenaScreen({ state, actions }) {
         />
       )}
 
-      {connection !== 'connected' && (
-        <div className="clip-corner-sm mb-2 border border-warn/60 bg-warn/10 px-3 py-2 text-center text-sm text-warn" role="status">
-          Connection lost — reconnecting. Your HP is safe for 45 s.
-        </div>
-      )}
-
-      {inRounds && <BattleHud players={players} mine={mine} round={round} resolving={resolving} teams={Boolean(team)} />}
       {resolving && reveal?.you && <HitFlash key={reveal.roundIndex} correct={reveal.you.correct} />}
       <AnimatePresence>
         {resolving && reveal?.you?.correct && mine?.streak >= 2 && <StreakBurst key={`s${reveal.roundIndex}`} streak={mine.streak} />}
@@ -87,105 +104,166 @@ export default function ArenaScreen({ state, actions }) {
         />
       )}
 
-      {/* Phones and tablets: the players in a row above the question (sideways phones: question left, answers right). Laptops: a side column with your fighter on top. */}
-      <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-x-6">
-      {inRounds && <section aria-label="Players" className={`-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid ${players.length > 8 ? 'sm:grid-cols-5' : 'sm:grid-cols-4'} sm:overflow-visible sm:px-0 lg:sticky lg:top-3 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-3 lg:grid-cols-1 lg:gap-1.5`}>
-        {mine && <MyFighter player={mine} level={state.profile?.level.level ?? 0} outfit={state.profile?.outfit ?? null} />}
-        {ordered.map((p) => (
-          <div key={p.uid} className="w-36 shrink-0 sm:w-auto">
-            <PlayerTile player={p} isMe={p.uid === me.uid} ally={Boolean(team) && p.team === team && p.uid !== me.uid} revealDelay={resolving ? STAGE.hp : 0} />
-          </div>
-        ))}
-      </section>}
+      <div className="relative z-10 flex min-h-0 flex-1 gap-2 px-2 pb-2 pt-1.5 lg:gap-4 lg:px-4 lg:pb-4 lg:pt-3 portrait:flex-col">
+        {/* left: everyone in the match, and the team chat under them */}
+        {inRounds && (
+          <aside className="flex w-40 shrink-0 flex-col gap-1.5 lg:w-64 portrait:w-full" aria-label="Players">
+            <PlayerList players={ordered} me={me} team={team} hues={hues} revealDelay={resolving ? STAGE.hp : 0} />
+            {hasMates && <TeamChatDock state={state} actions={actions} level={state.profile?.level.level ?? 0} questionOpen={match.phase === 'ROUND_ACTIVE'} inline />}
+          </aside>
+        )}
 
-      {spectating && (
-        <div className="clip-corner-sm mt-3 border border-line bg-panel-2 px-3 py-2 text-center text-sm lg:col-start-1">
-          <span className="font-bold text-danger">Eliminated</span>
-          {state.reviveChance
-            ? ` — but your team is still in. Get ${REVIVE.STREAK} right in a row to come back with ${REVIVE.HP} HP (once a match).`
-            : teamPlaysOn
-              ? ' — your team plays on, and you share its result. Cheer them on!'
-              : ` — ${team ? 'your team' : 'you'} placed #${mine.placement}. Spectating until the end.`}
+        {/* the middle: the question */}
+        <div className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto">
+          {connection !== 'connected' && (
+            <div className="clip-corner-sm mb-2 border border-warn/60 bg-warn/10 px-3 py-1.5 text-center text-sm text-warn" role="status">
+              Connection lost — reconnecting. Your HP is safe for 45 s.
+            </div>
+          )}
+          {spectating && (
+            <div className="clip-corner-sm mb-1.5 border border-line bg-ink/70 px-3 py-1.5 text-center text-xs lg:text-sm">
+              <span className="font-bold text-danger">Eliminated</span>
+              {state.reviveChance
+                ? ` — but your team is still in. Get ${REVIVE.STREAK} right in a row to come back with ${REVIVE.HP} HP (once a match).`
+                : teamPlaysOn
+                  ? ' — your team plays on, and you share its result. Cheer them on!'
+                  : ` — ${team ? 'your team' : 'you'} placed #${mine.placement}. Spectating until the end.`}
+            </div>
+          )}
+          {/* The lineup stays up through the first countdown; the lobby itself lasts only until everyone loads. */}
+          {(match.phase === 'LOBBY' || (match.phase === 'COUNTDOWN' && !round)) && (
+            <div className="m-auto w-full max-w-4xl">
+              <Lobby match={match} players={players} me={me} startsAt={match.phase === 'COUNTDOWN' ? match.phaseEndsAt : null} />
+            </div>
+          )}
+          {match.phase === 'COUNTDOWN' && round && <Countdown endsAt={match.phaseEndsAt} resuming />}
+          {/* Spectators don't get new questions; they still see the round that knocked them out. */}
+          {(match.phase === 'ROUND_ACTIVE' || resolving) && round && (!spectating || reveal?.you || reviving) && (
+            <div className="mx-auto w-full max-w-5xl lg:my-auto">
+              <Round
+                round={round}
+                reveal={resolving ? reveal : null}
+                spectating={spectating && !round.revive}
+                actions={actions}
+                abilities={spectating ? [] : (match.abilities ?? [])}
+                othersUsed={feed.filter((e) => e.ability && e.roundIndex === round.roundIndex && e.uid !== me.uid).map((e) => ({ ...e, username: players.find((p) => p.uid === e.uid)?.username ?? 'A player' }))}
+              />
+            </div>
+          )}
         </div>
-      )}
 
-      <div className={`mt-3 flex-1 lg:col-start-1 short:mt-1 ${inRounds ? '' : 'lg:col-span-2'}`}>
-        {/* The lineup stays up through the first countdown; the lobby itself lasts only until everyone loads. */}
-        {(match.phase === 'LOBBY' || (match.phase === 'COUNTDOWN' && !round)) && (
-          <Lobby match={match} players={players} me={me} startsAt={match.phase === 'COUNTDOWN' ? match.phaseEndsAt : null} />
-        )}
-        {match.phase === 'COUNTDOWN' && round && <Countdown endsAt={match.phaseEndsAt} resuming />}
-        {/* Spectators don't get new questions; they still see the round that knocked them out. */}
-        {(match.phase === 'ROUND_ACTIVE' || resolving) && round && (!spectating || reveal?.you || reviving) && (
-          <Round
-            round={round}
-            reveal={resolving ? reveal : null}
-            spectating={spectating && !round.revive}
-            actions={actions}
-            abilities={spectating ? [] : (match.abilities ?? [])}
-            othersUsed={feed.filter((e) => e.ability && e.roundIndex === round.roundIndex && e.uid !== me.uid).map((e) => ({ ...e, username: players.find((p) => p.uid === e.uid)?.username ?? 'A player' }))}
-          />
-        )}
-      </div>
-
-      <AnimatePresence>
-        {feed.length > 0 && resolving && (
-          <motion.ul
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0, transition: { delay: STAGE.eliminations } }}
-            exit={{ opacity: 0 }}
-            className="mt-3 space-y-1 text-sm lg:col-start-1"
-            aria-live="polite"
-          >
-            {feed
-              .filter((e) => (e.revived ? reveal?.revived?.includes(e.uid) : reveal?.eliminated?.includes(e.uid)))
-              .filter((e, i, all) => all.findLastIndex((x) => x.uid === e.uid && Boolean(x.revived) === Boolean(e.revived)) === i) // knocked out twice: the latest
-              .map((e) =>
-                e.revived ? (
-                  <li key={`r${e.uid}`} className="clip-corner-sm flex items-center gap-2 border border-success/50 bg-success/10 px-3 py-1.5">
+        {/* knock-outs and revives this round, in the top corner */}
+        <AnimatePresence>
+          {knocked.length > 0 && (
+            <motion.ul
+              initial={{ opacity: 0, x: 16 }}
+              animate={{ opacity: 1, x: 0, transition: { delay: STAGE.eliminations } }}
+              exit={{ opacity: 0 }}
+              className="pointer-events-none absolute bottom-2 right-2 z-30 w-56 space-y-1 text-xs lg:bottom-4 lg:right-4 lg:w-72 lg:text-sm"
+              aria-live="polite"
+            >
+              {knocked.map((e) => {
+                const name = players.find((p) => p.uid === e.uid)?.username ?? e.uid;
+                return e.revived ? (
+                  <li key={`r${e.uid}`} className="clip-corner-sm flex items-center gap-2 border border-success/50 bg-ink/90 px-2.5 py-1">
                     <span aria-hidden>✚</span>
-                    <span className="flex-1">
-                      <b>{players.find((p) => p.uid === e.uid)?.username ?? e.uid}</b> is back in the fight with {REVIVE.HP} HP
+                    <span className="min-w-0 flex-1 truncate">
+                      <b>{name}</b> is back with {REVIVE.HP} HP
                     </span>
                   </li>
                 ) : (
-                  <li key={e.uid} className="clip-corner-sm flex items-center gap-2 border border-danger/50 bg-danger/10 px-3 py-1.5">
+                  <li key={e.uid} className="clip-corner-sm flex items-center gap-2 border border-danger/50 bg-ink/90 px-2.5 py-1">
                     <span aria-hidden>💀</span>
-                    <span className="flex-1">
-                      <b>{players.find((p) => p.uid === e.uid)?.username ?? e.uid}</b>{' '}
-                      {e.reason === 'disconnect' ? 'dropped out (disconnected)' : e.reason === 'left' ? 'left the match' : 'knocked out by the zone'}
+                    <span className="min-w-0 flex-1 truncate">
+                      <b>{name}</b> {e.reason === 'disconnect' ? 'dropped out' : e.reason === 'left' ? 'left' : 'knocked out'}
                     </span>
                     {e.placement != null && <span className="font-mono font-bold">#{e.placement}</span>}
                   </li>
-                ),
-              )}
-          </motion.ul>
-        )}
-      </AnimatePresence>
+                );
+              })}
+            </motion.ul>
+          )}
+        </AnimatePresence>
       </div>
-      {hasMates && <TeamChatDock state={state} actions={actions} level={state.profile?.level.level ?? 0} questionOpen={match.phase === 'ROUND_ACTIVE'} />}
     </main>
   );
 }
 
-/** The lineup: every fighter's card drops in, one after another. */
-/** Laptops only: your character, in the look your level has earned, above the player list. */
-function MyFighter({ player, level, outfit }) {
-  const c = characterById(player.characterId);
+/** Team colours for the bar and the list: yours teal, each rival team its own warm colour. */
+function teamHues(players, myTeam) {
+  const hues = new Map();
+  let i = 0;
+  for (const p of players) {
+    if (!p.team || hues.has(p.team)) continue;
+    hues.set(p.team, p.team === myTeam ? MY_HUE : RIVAL_HUES[i++ % RIVAL_HUES.length]);
+  }
+  return hues;
+}
+
+/** Everyone in the match, small: number, name, HP. You and your team on top. */
+function PlayerList({ players, me, team, hues, revealDelay }) {
+  const groups = team
+    ? [
+        { label: 'Your team', list: players.filter((p) => p.team === team) },
+        { label: 'Rivals', list: players.filter((p) => p.team !== team) },
+      ]
+    : [{ label: null, list: players }];
+  let n = 0;
   return (
-    <div
-      className="clip-corner relative hidden h-56 items-end justify-center overflow-hidden border border-line lg:flex short:hidden"
-      style={{ background: `radial-gradient(ellipse 60% 55% at 50% 70%, ${c.primary}40, transparent 70%), linear-gradient(180deg, #1a1512, #0a0a0c)` }}
-    >
-      <CharacterFigure characterId={c.id} level={level} outfit={outfit} height={200} locked={!player.alive} className="mb-1" />
-      <div className="absolute left-2 top-2 font-display text-xs font-bold uppercase tracking-wider" style={{ color: c.primary }}>
-        {c.name}
-      </div>
-      <div className="absolute right-2 top-2 text-right font-mono text-[10px] text-muted">
-        LV {level}
-        <div className={`font-display text-lg font-bold ${player.alive ? 'text-fg' : 'text-danger'}`}>{player.alive ? `${player.hp} HP` : 'OUT'}</div>
-      </div>
+    <div className="clip-corner-sm min-h-0 flex-1 overflow-hidden border border-white/10 bg-[#0b0b0ecc] py-1 backdrop-blur-sm portrait:grid portrait:grid-cols-2 portrait:gap-x-2">
+      {groups.map((g) => (
+        <div key={g.label ?? 'all'} className="portrait:col-span-2 portrait:grid portrait:grid-cols-2 portrait:gap-x-2">
+          {g.label && <p className="px-2 py-0.5 font-display text-[9px] font-bold uppercase leading-none tracking-widest text-fg/50 lg:py-1 lg:text-[11px] portrait:col-span-2">{g.label}</p>}
+          {g.list.map((p) => {
+            n += 1;
+            return <PlayerRow key={p.uid} n={n} player={p} isMe={p.uid === me.uid} hue={p.team ? hues.get(p.team) : p.uid === me.uid ? '#ffb400' : '#ffffff40'} revealDelay={revealDelay} />;
+          })}
+        </div>
+      ))}
     </div>
+  );
+}
+
+function PlayerRow({ n, player, isMe, hue, revealDelay }) {
+  const out = !player.alive;
+  const hp = useDelayed(player.hp, revealDelay * 1000);
+  return (
+    <motion.div
+      animate={{ opacity: out ? 0.45 : 1 }}
+      transition={{ duration: 0.4, delay: out ? revealDelay + 0.6 : 0 }}
+      className={`relative flex items-center gap-1.5 px-1.5 py-[3px] short:py-px lg:gap-2 lg:px-2 lg:py-1.5 ${isMe ? 'bg-accent/10' : ''}`}
+    >
+      {isMe && <span aria-hidden className="absolute inset-y-0 left-0 w-0.5 bg-accent" />}
+      <span className="grid size-4 shrink-0 place-items-center font-mono text-[10px] font-bold text-ink lg:size-6 lg:text-xs" style={{ background: hue }}>
+        {n}
+      </span>
+      <CharacterAvatar characterId={player.characterId} size={26} className={`hidden shrink-0 lg:block ${out ? 'grayscale' : ''}`} />
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-1">
+          <span className={`min-w-0 flex-1 truncate text-[11px] font-semibold leading-tight lg:text-sm ${isMe ? 'text-accent' : 'text-fg/90'} ${out ? 'line-through' : ''}`}>
+            {player.username}
+          </span>
+          {!player.connected && !out && (
+            <span className="text-[10px] text-warn" title="Reconnecting">
+              ⚠<span className="sr-only">disconnected</span>
+            </span>
+          )}
+          {player.answered && !out && (
+            <span className="text-[10px] text-accent" title="Answered">
+              ●<span className="sr-only">answered</span>
+            </span>
+          )}
+          {out ? (
+            <span className="font-display text-[10px] font-bold uppercase text-danger">{player.placement != null ? `#${player.placement}` : 'Out'}</span>
+          ) : (
+            <span className="w-5 text-right font-mono text-[10px] tabular-nums text-fg/60 lg:w-7 lg:text-xs">{hp}</span>
+          )}
+        </div>
+        <div className="mt-0.5 short:mt-0">
+          <HPBar hp={player.hp} own={isMe} delay={revealDelay} thin />
+        </div>
+      </div>
+    </motion.div>
   );
 }
 
@@ -326,10 +404,9 @@ function Round({ round, reveal, spectating, actions, abilities = [], othersUsed 
       <header className="flex items-center gap-3">
         <CountdownRing deadlineAt={round.deadlineAt} windowMs={round.windowMs} frozen={Boolean(reveal)} tick={!round.submitted} />
         <div className="min-w-0 flex-1">
-          <div className="text-xs font-bold uppercase tracking-widest text-muted">
+          <div className="font-display text-xs font-bold uppercase tracking-widest text-fg/60 lg:text-sm">
             Round {round.roundIndex + 1}
-            {round.totalRounds ? ` / ${round.totalRounds}` : ''}
-            {round.difficulty && <span className="ml-2 capitalize text-fg">{round.difficulty}</span>}
+            {round.difficulty && <span className="ml-2 capitalize text-accent">{round.difficulty}</span>}
           </div>
           <div className="truncate text-sm text-muted">{FORMAT_HINT[question.format] ?? 'Pick one answer'}</div>
         </div>
@@ -345,9 +422,10 @@ function Round({ round, reveal, spectating, actions, abilities = [], othersUsed 
         initial={reduce ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="clip-corner mt-3 border border-line bg-panel p-4 short:mt-2 short:p-3"
+        className="clip-corner mt-3 border border-accent/30 p-4 shadow-[inset_0_0_30px_-18px_#ffb400] short:mt-2 short:p-3 lg:p-6"
+        style={{ background: 'linear-gradient(150deg, #ffb4001a, #121216f0 55%)' }}
       >
-        <p className="text-[15px] font-semibold leading-snug">{question.prompt}</p>
+        <p className="text-base font-semibold leading-snug text-white lg:text-2xl">{question.prompt}</p>
         {question.codeBlock && (
           <CodeBlock code={question.codeBlock} language={question.language} label={question.codeLabel} numbered={question.format === 'debugging'} className="mt-3" />
         )}
@@ -480,43 +558,61 @@ function useDelayed(value, ms) {
   return shown;
 }
 
-/** Battle-royale strip: survivors, the zone (this round's miss damage), your score and streak. */
-function BattleHud({ players, mine, round, resolving, teams = false }) {
-  // In Duo and Squad the count that matters is teams still in.
-  const standing = players.filter((p) => p.alive);
-  const alive = useDelayed(teams ? new Set(standing.map((p) => p.team)).size : standing.length, resolving ? STAGE.eliminations * 1000 : 0);
+/**
+ * The battle bar on top: your side on the left, the round and the zone in the
+ * middle, the rivals on the right. One block per player: lit while they are in.
+ * Solo: everyone still standing on the left.
+ */
+function BattleHud({ players, mine, round, resolving, team, hues }) {
+  const delay = resolving ? STAGE.eliminations * 1000 : 0;
+  const ours = team ? players.filter((p) => p.team === team) : players;
+  const theirs = team ? players.filter((p) => p.team !== team) : [];
+  const oursIn = useDelayed(ours.filter((p) => p.alive).length, delay);
+  const theirsIn = useDelayed(team ? new Set(theirs.filter((p) => p.alive).map((p) => p.team)).size : 0, delay);
+  const alive = useDelayed(players.map((p) => (p.alive ? 1 : 0)).join(''), delay);
   const damage = round?.damage ?? 0;
   const zone = Math.min(1, damage / DAMAGE_CAP);
+  const seg = (p, hue) => (
+    <span
+      key={p.uid}
+      className="h-2.5 w-5 lg:h-3.5 lg:w-9"
+      style={{ background: alive[players.indexOf(p)] === '1' ? hue : '#ffffff1a', boxShadow: alive[players.indexOf(p)] === '1' ? `0 0 6px ${hue}88` : 'none', transform: 'skewX(-20deg)' }}
+    />
+  );
   return (
-    <section aria-label="Battle status" className="clip-corner-sm mb-2 grid grid-cols-[auto_1fr_auto] items-center gap-3 border border-line bg-panel px-3 py-1.5 short:mb-1 short:py-1">
-      <div className="text-center leading-none">
-        <motion.div key={alive} initial={{ scale: 1.5, color: '#f43f5e' }} animate={{ scale: 1, color: '#e6edf3' }} className="font-mono text-xl font-black tabular-nums">
-          {alive}
-        </motion.div>
-        <div className="mt-0.5 text-[9px] font-bold uppercase tracking-widest text-muted">{teams ? 'Teams' : 'Alive'}</div>
-      </div>
-      <div className="min-w-0">
-        <div className="flex items-baseline justify-between text-[10px] font-bold uppercase tracking-widest">
-          <span className="text-danger">Zone</span>
-          <span className="font-mono normal-case tracking-normal text-muted">miss = −{damage} HP</span>
+    <section aria-label="Battle status" className="flex items-center gap-1.5 lg:gap-2.5">
+      <div className="hidden items-center gap-0.5 sm:flex lg:gap-1">{ours.map((p) => seg(p, team ? MY_HUE : '#ffb400'))}</div>
+      <Count value={oursIn} hue={team ? MY_HUE : '#ffb400'} label={team ? 'Team' : 'Alive'} />
+      <div className="clip-corner-sm min-w-24 border border-white/10 bg-ink/80 px-2.5 py-0.5 text-center leading-none lg:min-w-40 lg:px-4 lg:py-1.5">
+        <div className="font-display text-sm font-bold uppercase tracking-wider text-white lg:text-xl">
+          R {round ? round.roundIndex + 1 : '–'}
+          <span className="text-fg/50">/{round?.totalRounds ?? '–'}</span>
         </div>
-        <div className="mt-1 h-1.5 overflow-hidden bg-ink" role="meter" aria-label="Zone damage" aria-valuemin={0} aria-valuemax={DAMAGE_CAP} aria-valuenow={damage}>
-          <motion.div
-            className="h-full"
-            style={{ background: 'linear-gradient(90deg, #f59e0b, #f43f5e)' }}
-            initial={false}
-            animate={{ width: `${Math.max(6, zone * 100)}%` }}
-            transition={{ duration: 0.6 }}
-          />
+        <div className="mt-0.5 h-1 overflow-hidden bg-white/10" role="meter" aria-label="Zone damage" aria-valuemin={0} aria-valuemax={DAMAGE_CAP} aria-valuenow={damage}>
+          <motion.div className="h-full" style={{ background: 'linear-gradient(90deg, #f59e0b, #f43f5e)' }} initial={false} animate={{ width: `${Math.max(6, zone * 100)}%` }} transition={{ duration: 0.6 }} />
         </div>
+        <div className="mt-0.5 font-mono text-[9px] text-danger lg:text-[11px]">zone · miss −{damage} HP</div>
       </div>
-      <div className="text-right leading-none">
-        <div className="font-mono text-xl font-black tabular-nums text-accent">{mine?.score ?? 0}</div>
-        <div className="mt-0.5 text-[9px] font-bold uppercase tracking-widest text-muted">
-          {mine?.streak >= 2 ? <span className="text-warn">🔥 ×{mine.streak}</span> : 'Points'}
-        </div>
-      </div>
+      {team ? (
+        <>
+          <Count value={theirsIn} hue="#ff5a1f" label="Rivals" />
+          <div className="hidden items-center gap-0.5 sm:flex lg:gap-1">{theirs.map((p) => seg(p, hues.get(p.team) ?? '#ff5a1f'))}</div>
+        </>
+      ) : (
+        <Count value={mine?.placement && !mine.alive ? `#${mine.placement}` : players.length} hue="#ffffff99" label="Players" />
+      )}
     </section>
+  );
+}
+
+function Count({ value, hue, label }) {
+  return (
+    <div className="text-center leading-none">
+      <motion.div key={value} initial={{ scale: 1.5 }} animate={{ scale: 1 }} className="font-mono text-xl font-black tabular-nums lg:text-3xl" style={{ color: hue, textShadow: `0 0 10px ${hue}66` }}>
+        {value}
+      </motion.div>
+      <div className="mt-0.5 font-display text-[8px] font-bold uppercase tracking-widest text-fg/55 lg:text-[10px]">{label}</div>
+    </div>
   );
 }
 

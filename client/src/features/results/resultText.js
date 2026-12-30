@@ -11,7 +11,7 @@ export const teamName = (team) => {
 
 /** Team colours: yours teal, rivals warm. */
 export const MY_HUE = '#14e0c8';
-const RIVAL_HUES = ['#ff5a1f', '#b06cff', '#f472b6', '#facc15', '#60a5fa'];
+export const RIVAL_HUES = ['#ff5a1f', '#b06cff', '#f472b6', '#facc15', '#60a5fa'];
 
 /**
  * The standings as the scoreboard shows them.
