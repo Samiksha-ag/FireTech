@@ -16,7 +16,8 @@ import LoginPopup from '../missions/LoginPopup.jsx';
 import { claimableCount } from '../missions/missionsText.js';
 import { passClaimable, tierProgress } from '../pass/passText.js';
 import { useNow } from '../../lib/useNow.js';
-import { openFriends, toggleFriendsBox } from '../../lib/uiEvents.js';
+import { openFriends } from '../../lib/uiEvents.js';
+import FriendsSide from '../friends/FriendsSide.jsx';
 import FindPlayer from '../friends/FindPlayer.jsx';
 import { loadLanguages } from '../../lib/preferences.js';
 import { VoiceEngine } from '../../realtime/voice.js';
@@ -37,8 +38,9 @@ export function onlineText({ online, inMatch, searching }) {
  * your character turning in the middle, and the match you'll play with PLAY at
  * the bottom right. Modes, characters, learning and events open their own pages.
  */
-export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, onLeaveGroup = null, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, onAddFriend = null, onKick = null, onPromote = null, onReady = null, chatLast = null, emotes = {}, onEmote = null, room = null, mail = null, pass = null, missions = null, onClaimReward = null }) {
+export default function HomeScreen({ me, profile, arenas, screen, queue, party, onLeaveParty, onLeaveGroup = null, partyChat = null, setup, onQueue, onLeaveQueue, onSignOut, onOpenAccount = null, online = null, cup = null, warOpen = false, showdown = null, showdownEntry = null, onOpenProfile = null, onOpen, voiceEngine = null, voice = null, friends = null, friendsSide = null, onAddFriend = null, onKick = null, onPromote = null, onReady = null, chatLast = null, emotes = {}, onEmote = null, room = null, mail = null, pass = null, missions = null, onClaimReward = null }) {
   const [chatOpen, setChatOpen] = useState(false);
+  const [sideOpen, setSideOpen] = useState(false); // the friends column, from the arrow
   const [finding, setFinding] = useState(false);
   const calm = useReducedMotion();
   const choice = matchChoice({ setup, profile, arenas, party, languages: loadLanguages() });
@@ -66,6 +68,13 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
   const stageSeats = capacity === 1 && !follower ? 2 : capacity;
   const slots = stageSlots({ me, party, characterId, level, capacity: stageSeats, outfit: profile?.outfit ?? null, emotes, now });
   const full = follower || !modeForInvite(mode, party);
+  const side = sideOpen && !searching && Boolean(friendsSide);
+  useEffect(() => {
+    if (!side) return undefined;
+    const onKey = (e) => e.key === 'Escape' && !document.querySelector('[aria-modal="true"]') && setSideOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [side]);
   // Leave the group: shown in Duo and Squad (even before anyone joins) and in any party; never in Solo.
   const canLeave = Boolean(party ? onLeaveGroup ?? onLeaveParty : onLeaveGroup && mode !== 'solo' && !searching);
   // Ready: every member but the leader taps it before the leader can start.
@@ -205,7 +214,7 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
       />
 
       {/* top right, under the icons: friends online, and the arrow that opens the Friends panel */}
-      <FriendsStrip friends={friends} onOpen={() => toggleFriendsBox(['friends', 'recent'])} onInspect={onOpenProfile} />
+      {!side && <FriendsStrip friends={friends} onOpen={() => setSideOpen(true)} onInspect={onOpenProfile} />}
 
       {/* bottom left: party chat, character and store */}
       <div className="absolute bottom-2 left-2 z-20 flex max-w-[45%] flex-col items-start gap-1.5 lg:bottom-4 lg:left-4 short:left-16 short:gap-1 portrait:bottom-[200px]">
@@ -262,9 +271,15 @@ export default function HomeScreen({ me, profile, arenas, screen, queue, party, 
       </div>
 
       {/* bottom right: events, the match you'll play, and PLAY */}
-      <div className="absolute bottom-2 right-2 z-20 flex w-[228px] flex-col gap-1.5 sm:w-[262px] short:w-[218px] short:gap-1 lg:bottom-4 lg:right-4 lg:w-[340px] lg:gap-2 2xl:bottom-6 2xl:right-6 2xl:w-[400px] portrait:inset-x-2 portrait:w-auto">
-        {pass?.season && !searching && <PassCard pass={pass} onOpen={go('pass')} />}
-        {(showdown || cup) && (
+      <div className={`absolute bottom-2 right-2 z-20 flex w-[228px] flex-col gap-1.5 sm:w-[262px] short:w-[218px] short:gap-1 lg:bottom-4 lg:right-4 lg:w-[340px] lg:gap-2 2xl:bottom-6 2xl:right-6 2xl:w-[400px] portrait:inset-x-2 portrait:w-auto ${side ? 'top-12 lg:top-20 2xl:top-24 portrait:top-28' : ''}`}>
+        {/* the friends column takes the event cards' place, from under the icons down to the match card */}
+        {side && (
+          <div className="min-h-0 flex-1 border border-line bg-[#15151b]/95 shadow-2xl shadow-black/60 backdrop-blur">
+            <FriendsSide me={me} friends={friends} party={party} {...friendsSide} onLeaderboard={go('leaderboard')} onClose={() => setSideOpen(false)} />
+          </div>
+        )}
+        {pass?.season && !searching && !side && <PassCard pass={pass} onOpen={go('pass')} />}
+        {(showdown || cup) && !side && (
           <button
             type="button"
             onClick={go('events')}

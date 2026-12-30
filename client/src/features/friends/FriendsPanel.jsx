@@ -7,7 +7,6 @@ import CharacterAvatar from '../../components/CharacterAvatar.jsx';
 import RankBadge from '../../components/RankBadge.jsx';
 import { OPEN_FRIENDS } from '../../lib/uiEvents.js';
 import { STATUS, sortFriends, groupFriends } from './friendsText.js';
-import FriendsSide from './FriendsSide.jsx';
 
 const UID_RULE = /^\d{9}$/;
 
@@ -16,7 +15,7 @@ const UID_RULE = /^\d{9}$/;
  * so the lobby keeps the whole screen. A corner button opens it on pages that
  * have no Friends button of their own (`launcher`).
  */
-export default function FriendsDock({ me, friends, blocked = [], recent = null, search, party, actions, launcher = true, room = MAX_PARTY_SIZE, onLeaderboard = null }) {
+export default function FriendsDock({ me, friends, blocked = [], recent = null, search, party, actions, launcher = true, room = MAX_PARTY_SIZE }) {
   const [open, setOpen] = useState(false);
   const [only, setOnly] = useState(null); // tab ids to show (the lobby's small box), or null for the full panel
   const openRef = useRef(false);
@@ -69,24 +68,6 @@ export default function FriendsDock({ me, friends, blocked = [], recent = null, 
         {requests > 0 && <span className="grid size-5 place-items-center bg-danger font-mono text-[11px] text-white">{requests}</span>}
       </button>
       )}
-
-      {/* the lobby's arrow: a column docked on the right of the lobby, over the event cards and above Play */}
-      <AnimatePresence>
-        {open && only && (
-          <motion.aside
-            ref={box}
-            role="dialog"
-            aria-label="Friends"
-            className="fixed right-2 top-12 bottom-[128px] z-40 flex w-[226px] flex-col border border-line bg-[#15151b]/95 shadow-2xl shadow-black/60 backdrop-blur sm:w-[258px] lg:right-4 lg:top-20 lg:bottom-[206px] lg:w-[340px] portrait:inset-x-8 portrait:bottom-[210px] portrait:top-28 portrait:w-auto"
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 40 }}
-            transition={{ duration: 0.16 }}
-          >
-            <FriendsSide me={me} friends={friends} blocked={blocked} recent={recent} search={search} party={party} actions={actions} onLeaderboard={onLeaderboard && (() => { setOpen(false); onLeaderboard(); })} onClose={() => setOpen(false)} />
-          </motion.aside>
-        )}
-      </AnimatePresence>
 
       <AnimatePresence>
         {open && !only && (

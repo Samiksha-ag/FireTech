@@ -366,6 +366,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
           voice={state.voice}
           onOpenProfile={actions.openProfile}
           friends={state.friends}
+          friendsSide={{ blocked: state.blocked, recent: state.recent, search: state.friendSearch, actions: friendActions }}
           onAddFriend={actions.requestFriend}
           onKick={actions.kickFromParty}
           onPromote={actions.promoteInParty}
@@ -420,7 +421,7 @@ function Game({ identity, onSignOut, onDeleted, onAuthLost }) {
       {/* A deploy while this tab was open: offers a refresh, never during a round. */}
       <UpdateBanner hidden={screen === 'match'} />
       {/* Friends slide in from the right, never over a round in play. The lobby has its own Friends button; results get a corner one. */}
-      {screen !== 'match' && <FriendsDock launcher={screen === 'end'} room={seats} me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={friendActions} onLeaderboard={() => setPage('leaderboard')} />}
+      {screen !== 'match' && <FriendsDock launcher={screen === 'end'} room={seats} me={state.me} friends={state.friends} blocked={state.blocked} recent={state.recent} search={state.friendSearch} party={state.party} actions={friendActions} />}
       {screen !== 'match' && <PartyInvite invites={state.partyInvites} onRespond={actions.respondParty} />}
       {screen !== 'match' && (
         <RoomInvite
