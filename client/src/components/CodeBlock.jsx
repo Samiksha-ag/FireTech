@@ -13,7 +13,7 @@ export default function CodeBlock({ code, language, label = null, compact = fals
           {caption}
         </figcaption>
       )}
-      <pre className={`overflow-auto font-mono leading-relaxed ${compact ? 'max-h-48 p-2.5 text-[12px]' : 'max-h-[60vh] p-3 text-[13px]'}`}>
+      <pre className={`overflow-auto font-mono leading-relaxed ${compact ? 'max-h-48 p-2.5 text-[12px]' : 'max-h-[60vh] p-3 text-[13px] short:max-h-[36vh] short:p-2 short:text-[11px] short:leading-snug'}`}>
         {numbered ? (
           <code className="grid grid-cols-[auto_1fr] gap-x-3">
             {code.split('\n').map((line, i) => (

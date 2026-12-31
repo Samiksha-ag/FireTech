@@ -369,6 +369,8 @@ function Round({ round, reveal, spectating, actions, abilities = [], othersUsed 
   const { question } = round;
   const locked = Boolean(round.submitted) || Boolean(reveal) || spectating;
   const isCode = question.format === 'output-prediction' || question.format === 'debugging';
+  // A question with code: on a laptop the code sits left and the answers right, so nothing scrolls.
+  const wide = Boolean(question.codeBlock);
 
   useEffect(() => {
     if (locked) return undefined;
@@ -400,7 +402,10 @@ function Round({ round, reveal, spectating, actions, abilities = [], othersUsed 
   }
 
   return (
-    <section aria-label={`Round ${round.roundIndex + 1}`} className="short:grid short:grid-flow-dense short:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] short:content-start short:gap-x-3 short:[&>*]:col-start-1">
+    <section
+      aria-label={`Round ${round.roundIndex + 1}`}
+      className={`short:grid short:grid-flow-dense short:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] short:content-start short:gap-x-3 short:[&>*]:col-start-1 ${wide ? 'lg:grid lg:grid-flow-dense lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:content-start lg:gap-x-5 lg:[&>*]:col-start-1' : ''}`}
+    >
       <header className="flex items-center gap-3">
         <CountdownRing deadlineAt={round.deadlineAt} windowMs={round.windowMs} frozen={Boolean(reveal)} tick={!round.submitted} />
         <div className="min-w-0 flex-1">
@@ -440,7 +445,7 @@ function Round({ round, reveal, spectating, actions, abilities = [], othersUsed 
         </p>
       )}
 
-      <div className="mt-3 space-y-2 lg:grid lg:grid-cols-2 lg:gap-2 lg:space-y-0 short:col-start-2! short:row-span-6 short:row-start-1 short:mt-0 short:space-y-1.5">
+      <div className={`mt-3 space-y-2 lg:grid lg:gap-2 lg:space-y-0 short:col-start-2! short:row-span-6 short:row-start-1 short:mt-0 short:space-y-1.5 ${wide ? 'lg:col-start-2! lg:row-span-6 lg:row-start-1 lg:mt-0 lg:grid-cols-1 lg:content-center' : 'lg:grid-cols-2'}`}>
         {question.options.map((o, i) => (
           <OptionCard
             key={o.id}
@@ -568,7 +573,8 @@ function BattleHud({ players, mine, round, resolving, team, hues }) {
   const ours = team ? players.filter((p) => p.team === team) : players;
   const theirs = team ? players.filter((p) => p.team !== team) : [];
   const oursIn = useDelayed(ours.filter((p) => p.alive).length, delay);
-  const theirsIn = useDelayed(team ? new Set(theirs.filter((p) => p.alive).map((p) => p.team)).size : 0, delay);
+  // Both sides count players still in, so a 4v4 reads 4 against 4.
+  const theirsIn = useDelayed(theirs.filter((p) => p.alive).length, delay);
   const alive = useDelayed(players.map((p) => (p.alive ? 1 : 0)).join(''), delay);
   const damage = round?.damage ?? 0;
   const zone = Math.min(1, damage / DAMAGE_CAP);
@@ -582,7 +588,7 @@ function BattleHud({ players, mine, round, resolving, team, hues }) {
   return (
     <section aria-label="Battle status" className="flex items-center gap-1.5 lg:gap-2.5">
       <div className="hidden items-center gap-0.5 sm:flex lg:gap-1">{ours.map((p) => seg(p, team ? MY_HUE : '#ffb400'))}</div>
-      <Count value={oursIn} hue={team ? MY_HUE : '#ffb400'} label={team ? 'Team' : 'Alive'} />
+      <Count value={oursIn} hue={team ? MY_HUE : '#ffb400'} label={team ? 'Your team' : 'Alive'} />
       <div className="clip-corner-sm min-w-24 border border-white/10 bg-ink/80 px-2.5 py-0.5 text-center leading-none lg:min-w-40 lg:px-4 lg:py-1.5">
         <div className="font-display text-sm font-bold uppercase tracking-wider text-white lg:text-xl">
           R {round ? round.roundIndex + 1 : '–'}
